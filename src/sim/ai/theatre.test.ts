@@ -16,7 +16,8 @@ import { type Position, bearingDegrees, destination, distanceNmi, samplePath } f
 import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength, dayOfEstimates } from './estimate.ts'
 import { weigh } from './risk.ts'
-import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
+import { plannedFor } from './redeploy.ts'
+import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -218,6 +219,53 @@ describe('the staff\'s operations', () => {
     hourOfMissions(state, world)
     for (const taskForce of state.taskForces) if (taskForce.mission?.kind === 'retire' && !taskForce.outOfFuel) expect(taskForce.route.length + (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) || taskForce.unloading ? 1 : 0)).toBeGreaterThan(0)
   }, 120_000)
+})
+
+describe('the men to hold what is taken', () => {
+  it('are for what the enemy is believed able to bring back in a week: by convoy, or by night alone where aircraft would sink it', () => {
+    const state = createWar(world, '1942-06-08', 1)
+    const target = state.bases.find(base => base.id === 'guadalcanal')!
+    const believe = (men: number): void => {
+      state.estimates.allies.garrisons.rabaul = { men, quality: 1, asOf: state.time, from: 'fought' }
+    }
+    for (const base of state.bases) if (base.side === 'japan') state.estimates.allies.garrisons[base.id] = { men: 0, quality: 1, asOf: state.time, from: 'fought' }
+    state.squadrons = state.squadrons.filter(each => each.side === 'japan')
+    believe(4000)
+    // Three quarters of them could come, and would want half as many again as they met.
+    expect(menToHold(state, world, 'allies', target)).toBe(2000)
+    // The true garrison makes no odds.
+    state.bases.find(base => base.id === 'rabaul')!.garrison = []
+    expect(menToHold(state, world, 'allies', target)).toBe(2000)
+    // However many he has, no more came in a week than the record has.
+    believe(40_000)
+    expect(menToHold(state, world, 'allies', target)).toBe(3334)
+    // From Truk, 1,150 miles off, only a convoy could: none does where it would be sunk.
+    believe(0)
+    state.estimates.allies.garrisons.truk = { men: 4000, quality: 1, asOf: state.time, from: 'fought' }
+    expect(menToHold(state, world, 'allies', target)).toBe(2000)
+    const bombers = structuredClone(createWar(world, '1942-06-08', 1).squadrons.find(each => each.side === 'allies' && each.aircraft === 'sbd-3')!)
+    state.squadrons.push({ ...bombers, home: { baseId: 'tulagi' }, strength: 24 })
+    expect(menToHold(state, world, 'allies', target)).toBe(0)
+    believe(4000)
+    expect(menToHold(state, world, 'allies', target)).toBe(2000)
+  })
+
+  it('on Guadalcanal are the 1st Marine Division, brought by troopships sent to it in time', () => {
+    const state = createWar(world, '1942-06-08', 4)
+    state.time = timeOfDate('1942-07-28')
+    const wellington = baseOf(state, 'wellington')
+    wellington.garrison = [{ unitId: '1st-marine-division', men: 15_000 }]
+    expect([...plannedFor(state, world, 'allies', 'guadalcanal')]).toEqual(['1st-marine-division'])
+    // The ships are at Sydney: they are sent for the division, though it lies further from Guadalcanal than a landing's staging bases.
+    for (const base of state.bases) if (base.side === 'allies') base.shipping = {}
+    baseOf(state, 'sydney').shipping = { 'attack-transport': 15 }
+    // No field waits for builders, who would have the ships first.
+    for (const base of state.bases) if (base.side === 'allies') for (const field of base.fields ?? []) field.open = true
+    Object.assign(state.estimates.allies, { fields: {}, groups: [] })
+    state.contests = []
+    dayOfTheatre(state, world)
+    expect(state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Wellington')).toHaveLength(1)
+  })
 })
 
 describe('the men building a field', () => {
@@ -455,6 +503,22 @@ describe('the staff\'s care of its ships', () => {
     expect(force!.shipIds.length).toBeGreaterThanOrEqual(3)
     expect(force!.shipIds.filter(id => typeOf(id) === 'destroyer').length).toBeGreaterThanOrEqual(2)
     expect(force!.shipIds.some(id => typeOf(id).startsWith('battle'))).toBe(false)
+  })
+
+  it('sends nothing after a contact through hours of daylight under ship-killers, without cover', () => {
+    const sentFrom = (strikers: boolean): number => {
+      const state = createWar(world, '1942-06-08', 1)
+      put(state, 'midway', 'allies', 'destroyer', 12)
+      state.squadrons = []
+      state.contacts = []
+      state.estimates.allies.groups = []
+      // Between Midway and Wake, the nearer to Wake.
+      contact(state, 'midway', { cargoShip: 2 }).position = { lat: 23.9, lon: 173.2 }
+      state.estimates.allies.fields = { wake: { aircraft: 40, asOf: state.time, ...(strikers && { strikers: { aircraft: 40, asOf: state.time, reachNmi: 690 } }) } }
+      dayOfTheatre(state, world)
+      return striking(state).filter(each => each.side === 'allies').length
+    }
+    expect([sentFrom(false), sentFrom(true)]).toEqual([1, 0])
   })
 
   it('makes up a striking force with its screen, of battleships only where they are wanted, or none', () => {

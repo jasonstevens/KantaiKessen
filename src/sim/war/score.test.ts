@@ -113,6 +113,13 @@ describe('a side\'s standing', () => {
     expect(standing(state, world, 'japan').shipsScore).toBe(10)
   })
 
+  it('counts every loss for the tools, seen or not, so that the two sides\' ships come to nought between them', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    state.ships.find(each => each.id === 'enterprise')!.sunk = { time: state.time, position: { lat: 0, lon: 0 }, how: 'Test' }
+    expect(standing(state, world, 'japan', true).shipsScore).toBe(10)
+    expect(standing(state, world, 'allies', true).shipsScore).toBe(-10)
+  })
+
   it('counts merchant ships apart, with no figure from history', () => {
     const state = createWar(world, '1941-12-08', 1)
     state.ships.push({ ...state.ships.find(each => each.side === 'japan')!, id: 'japanese-transport~1', sunk: { time: state.time, position: { lat: 0, lon: 0 }, how: 'Test' } })

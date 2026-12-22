@@ -8,7 +8,7 @@ import type { Base } from '../data/schema.ts'
 import { newBase } from '../logistics/supply.ts'
 import { type BaseState, type SimState, type World, createState } from '../state.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { basedThere, dayOfFields, fieldRoom, hasStrip, nextFieldWork, repairAirfields, runwaysOf } from './fields.ts'
+import { basedThere, dayOfFields, fieldRoom, hasStrip, nextFieldWork, repairAirfields, roomNow, runwaysOf } from './fields.ts'
 import { capture } from './invasion.ts'
 
 const loaded = loadWorld()
@@ -78,6 +78,22 @@ describe('building a field', () => {
     expect(base.fields).toEqual(done)
     until(state, record, base, '1942-08-12')
     expect(hasStrip(base)).toBe(true)
+  })
+
+  it('is wrecked by a garrison that loses it, and fills again over the days its new men mend it', () => {
+    const { state, world, base, record } = scene([BUILT], { men: 1000 })
+    until(state, record, base, '1942-08-20')
+    expect(hasStrip(base)).toBe(true)
+    const whole = roomNow(world, base)
+    expect(whole).toBe(fieldRoom(world, base))
+    base.ashore = { side: 'allies', troops: [{ unitId: 'unused', men: 5000 }], since: state.time, suppliesTons: 1000 }
+    capture(state, world, base, 'allies', [{ unitId: 'unused', men: 5000 }])
+    expect(roomNow(world, base)).toBe(0)
+    base.suppliesTons = 1000
+    repairAirfields(state, 24)
+    expect(roomNow(world, base)).toBe(whole / 2)
+    repairAirfields(state, 24)
+    expect(roomNow(world, base)).toBe(whole)
   })
 
   it('has the work done so far in a war that opens part way, where one side held it throughout', () => {

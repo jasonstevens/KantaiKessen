@@ -215,6 +215,23 @@ describe('the enemy\'s fields the staff believes in use', () => {
     raidedFrom(state, world, 'allies', raid, 27, destination(at('saigon'), 60, reach * 0.9))
     expect(fieldsInUse(state, 'allies')).toMatchObject([{ base: { id: 'saigon' }, aircraft: 27 }])
   })
+
+  it('are known to hold ship-killers, and how far those reach, only once some have come from there', () => {
+    const state = war('1941-12-08')
+    expect(fieldsInUse(state, 'allies').every(field => field.strikers === undefined)).toBe(true)
+    state.estimates.allies.fields = { saigon: { aircraft: 24, asOf: state.time } }
+    const place = destination(at('saigon'), 180, 100)
+    const raid = (aircraft: string): Flight => ({ side: 'japan', home: { baseId: 'saigon' }, parts: [{ squadronId: state.squadrons.find(each => each.aircraft === aircraft && 'baseId' in each.home)!.id, count: 20 }] }) as unknown as Flight
+    raidedFrom(state, world, 'allies', raid('ki-21-ii'), 20, place)
+    expect(state.estimates.allies.fields.saigon!.strikers).toBeUndefined()
+    raidedFrom(state, world, 'allies', raid('g3m2'), 20, place)
+    expect(state.estimates.allies.fields.saigon!.strikers).toEqual({ aircraft: 20, asOf: state.time, reachNmi: world.data.aircraft.g3m2!.radiusNmi })
+    // Fighters go on coming from it, but the others are forgotten in their turn.
+    state.time += 14 * SECONDS_PER_DAY
+    state.estimates.allies.fields.saigon!.asOf = state.time
+    dayOfEstimates(state, world, false)
+    expect(state.estimates.allies.fields.saigon).toEqual({ aircraft: 24, asOf: state.time })
+  })
 })
 
 describe('a side\'s view', () => {

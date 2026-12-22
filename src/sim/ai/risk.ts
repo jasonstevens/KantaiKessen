@@ -27,6 +27,8 @@ export interface Proposal {
   risk: Risk
   /** Aircraft aboard carriers that go with it or are ordered there. */
   carrierAircraft?: number
+  /** The way it goes, where that is not straight; and with it, that it stays where it is going, and has no way back to weigh. */
+  way?: Position[]
 }
 
 export type Types = Partial<Record<ShipType, number>>
@@ -35,7 +37,7 @@ export type Types = Partial<Record<ShipType, number>>
 export interface Weighing {
   ours: number
   theirs: number
-  /** Enemy aircraft believed within reach, and the daylight hours spent in their reach. */
+  /** Enemy aircraft believed within reach, and the daylight hours spent in their reach, each by how much of a day's strikes comes so far. */
   aircraft: number
   daylightHours: number
   /** Unset where nothing is believed within reach. */
@@ -54,9 +56,11 @@ export interface Weighing {
 /** An enemy force is reckoned to make this good on its way to meet one of ours, and one in port to need so long to sail. */
 const MEET_KNOTS = 22
 const ALARM_HOURS = 6
-/** Aircraft search this far from their field, and ships within this of it are in danger by day. */
+/** Aircraft search this far from their field, and ships within this of it are in danger by day from whatever flies there. */
 const SEARCH_NMI = 350
 export const DAY_DANGER_NMI = 170
+/** The time a strike spends on its field between two, and forming up, as so many miles of flying: 80 minutes at 150 knots. */
+const TURN_ROUND_NMI = 100
 /** Carriers count in full against a force they have this many hours of daylight to find and strike. */
 const CARRIER_DAY_HOURS = 6
 /** The enemy can't tell where a force he has seen is bound sooner than this before it gets there. */
@@ -117,7 +121,7 @@ export function coveredByFighters(state: SimState, world: World, side: Side, at:
 }
 
 /** Whether an aircraft can sink ships under way: a dive bomber, or one that drops torpedoes. */
-const strikesShips = (aircraft: { role: string; torpedo?: string | undefined }): boolean => aircraft.role === 'diveBomber' || aircraft.role === 'torpedoBomber' || (aircraft.role === 'levelBomber' && aircraft.torpedo !== undefined)
+export const strikesShips = (aircraft: { role: string; torpedo?: string | undefined }): boolean => aircraft.role === 'diveBomber' || aircraft.role === 'torpedoBomber' || (aircraft.role === 'levelBomber' && aircraft.torpedo !== undefined)
 
 /** How many of a side's own aircraft ashore that can sink ships reach a place. */
 export function strikeAircraftNear(state: SimState, world: World, side: Side, at: Position): number {
@@ -130,6 +134,29 @@ export function strikeAircraftNear(state: SimState, world: World, side: Side, at
   }
   return count
 }
+
+/**
+ * How much of what a field can send in a day comes at ships so far off, against ships close by: aircraft that can sink
+ * ships go out to their radius, but fewer times in the day for each mile they have to fly. Nothing beyond it.
+ */
+export function strikesAt(nmi: number, reachNmi: number): number {
+  if (nmi < DAY_DANGER_NMI) return 1
+  return nmi > reachNmi ? 0 : (DAY_DANGER_NMI + TURN_ROUND_NMI) / (nmi + TURN_ROUND_NMI)
+}
+
+/** Somewhere so far along a way, or at its end. */
+function along(way: readonly Position[], nmi: number): Position {
+  let left = nmi
+  for (let index = 1; index < way.length; index++) {
+    const [a, b] = [way[index - 1] as Position, way[index] as Position]
+    const leg = distanceNmi(a, b)
+    if (left <= leg && leg > 0) return between(a, b, Math.max(0, left) / leg)
+    left -= leg
+  }
+  return way.at(-1) as Position
+}
+
+export const lengthOf = (way: readonly Position[]): number => way.reduce((sum, point, index) => (index === 0 ? 0 : sum + distanceNmi(way[index - 1] as Position, point)), 0)
 
 const between = (a: Position, b: Position, share: number): Position => {
   const lon = ((b.lon - a.lon + 540) % 360) - 180
@@ -168,9 +195,11 @@ const plainName = (world: World, baseId: string): string => (world.data.bases[ba
 export function weigh(state: SimState, world: World, proposal: Proposal): Weighing {
   const { at, arrive, from, side, leave, risk } = proposal
   const estimate = state.estimates[side]
-  const legHours = distanceNmi(from, at) / Math.max(1, proposal.speedKnots)
+  const { way } = proposal
+  const legHours = (way ? lengthOf(way) : distanceNmi(from, at)) / Math.max(1, proposal.speedKnots)
   // Hour by hour from sailing to getting back, as it lies along its way.
   const positionAt = (time: SimTime): Position => {
+    if (way) return along(way, ((time - arrive) / 3600 + legHours) * proposal.speedKnots)
     const out = time < arrive ? (arrive - time) / 3600 : time > leave ? (time - leave) / 3600 : 0
     return between(at, from, legHours > 0 ? Math.min(1, out / legHours) : 0)
   }
@@ -178,19 +207,34 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
     const position = world.data.bases[field.base.id]?.position
     return position ? [{ ...field, position }] : []
   })
-  const near = new Set<string>()
   let firstSeen = arrive
   let daylightHours = 0
-  for (let time = Math.max(state.time, arrive - legHours * 3600); time <= leave + legHours * 3600; time += 3600) {
+  // Those of them with no cover from the air: close by a field, and further off within reach of its ship-killers.
+  const bare = { close: 0, far: 0 }
+  const most = new Map<string, number>()
+  const carried = proposal.carrierAircraft ?? 0
+  for (let time = Math.max(state.time, arrive - legHours * 3600); time <= leave + (way ? 0 : legHours * 3600); time += 3600) {
     const position = positionAt(time)
-    const reach = fields.filter(field => distanceNmi(field.position, position) <= SEARCH_NMI)
-    if (reach.length === 0) continue
-    const close = reach.filter(field => distanceNmi(field.position, position) < DAY_DANGER_NMI)
-    for (const field of close) near.add(field.base.id)
-    if (lightAt(time, position).daylight < 0.5) continue
-    firstSeen = Math.min(firstSeen, time)
-    if (close.length > 0) daylightHours++
+    const off = fields.map(field => ({ field, nmi: distanceNmi(field.position, position) }))
+    const searched = off.some(({ nmi }) => nmi <= SEARCH_NMI)
+    let share = 0
+    let there = 0
+    for (const { field, nmi } of off) {
+      const sends = strikesAt(nmi, field.strikers?.reachNmi ?? 0)
+      if (sends <= 0) continue
+      const count = sends >= 1 ? field.aircraft : (field.strikers?.aircraft ?? 0)
+      share = Math.max(share, sends)
+      there += count
+      most.set(field.base.id, Math.max(most.get(field.base.id) ?? 0, count))
+    }
+    if ((!searched && share === 0) || lightAt(time, position).daylight < 0.5) continue
+    if (searched) firstSeen = Math.min(firstSeen, time)
+    daylightHours += share
+    if (share === 0 || there < HOLDS_THE_DAY || carried >= there || coveredByFighters(state, world, side, position, Infinity, there)) continue
+    if (share >= 1) bare.close++
+    else bare.far += share
   }
+  daylightHours = round(daylightHours)
   firstSeen = Math.max(firstSeen, arrive - BOUND_KNOWN_HOURS * 3600)
   const hours = (leave - firstSeen) / 3600
   let daylight = 0
@@ -211,11 +255,14 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   const ships = worthOf(Object.fromEntries(Object.entries(proposal.ships).map(([type, count]) => [type, TRANSPORTS.has(type as ShipType) ? Math.min(1, count) : count])))
   const ours = ships + ourAir
   const theirs = meeting.reduce((sum, each) => sum + each.worth, 0)
-  const aircraft = fields.reduce((sum, field) => sum + (near.has(field.base.id) ? field.aircraft : 0), 0)
+  const aircraft = [...most.values()].reduce((sum, count) => sum + count, 0)
   const enough = ours >= theirs * NEED[risk]
   const covered = aircraft < HOLDS_THE_DAY || (proposal.carrierAircraft ?? 0) >= aircraft || coveredByFighters(state, world, side, at, Infinity, aircraft)
   const lift = (Object.keys(proposal.ships) as ShipType[]).some(type => TRANSPORTS.has(type) && (proposal.ships[type] as number) > 0)
-  const underAir = covered || daylightHours <= (lift ? 0 : HOURS_UNDER_AIR[risk])
+  // Cover over the place is cover close by; what lies further off along the way must have its own.
+  if (covered) bare.close = 0
+  const bareHours = bare.close + bare.far
+  const underAir = aircraft < HOLDS_THE_DAY || (bareHours <= HOURS_UNDER_AIR[risk] && !(lift && bare.close > 0))
   const go = enough && underAir
   const parts: string[] = []
   meeting.sort((a, b) => b.worth - a.worth)
@@ -229,7 +276,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   }
   const force = describeTypes(proposal.ships)
   parts.push(`the force has ${force || 'no fighting ship'} (worth ${round(ships)})${strikers > 0 ? `, and ${strikers} of its side's aircraft ashore can strike ships there (worth ${round(ourAir)})` : ''}${enough ? '' : `${strikers > 0 ? '; it' : ', and'} needs to be worth ${round(theirs * NEED[risk])}`}`)
-  if (aircraft > 0) parts.push(`it would spend ${daylightHours} ${daylightHours === 1 ? 'hour' : 'hours'} of daylight in reach of ${aircraft} aircraft or more${aircraft < HOLDS_THE_DAY ? ', too few to stop it' : covered ? ', with cover of its own' : underAir ? '' : lift ? ', and transports go nowhere without cover by day' : `, and ${HOURS_UNDER_AIR[risk]} is the most it should`}`)
+  if (aircraft > 0) parts.push(`it would spend ${daylightHours} ${daylightHours === 1 ? 'hour' : 'hours'} of daylight in reach of ${aircraft} aircraft or more${aircraft < HOLDS_THE_DAY ? ', too few to stop it' : bareHours === 0 ? ', with cover of its own' : underAir ? '' : lift && bare.close > 0 ? ', and transports go nowhere near a field without cover by day' : `, and ${HOURS_UNDER_AIR[risk]} without cover is the most it should`}`)
   const all = parts.join('; ')
   const why = `${all.charAt(0).toUpperCase()}${all.slice(1)}.`
   return { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(ourAir > 0 && { ourAir: round(ourAir) }), ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!enough && { wantsShips: true as const }), ...(!underAir && { wantsAir: true as const }) }

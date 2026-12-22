@@ -7,9 +7,9 @@ import type { Side } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { contestFor } from './contest.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
-import { type Weighing, addTypes, typesOfShips, weigh } from './risk.ts'
+import { type Weighing, addTypes, typesOfShips } from './risk.ts'
 import { wantsAt } from './runs.ts'
-import { HOLD_LANDED_ON_SECONDS, LANDING_KNOTS, LANDING_STAY_SECONDS, STAGING_REACH_NMI, basesNear, escortsAt, expedition, nameOf, send, spareMen } from './theatre.ts'
+import { HOLD_LANDED_ON_SECONDS, LANDING_KNOTS, STAGING_REACH_NMI, basesNear, escortsAt, expedition, keptForReliefs, nameOf, send, spareMen, weighPassage } from './theatre.ts'
 
 /**
  * Men moved between a side's bases (`doc/ai.md`, "Troop moves"): each formation to where the side's own plan has it
@@ -69,11 +69,8 @@ const boundTo = (state: SimState, side: Side, baseId: string): number =>
 /** Whether troops could sail from one base of the side's to another now, with the escort there is. */
 function weighMove(state: SimState, world: World, side: Side, from: BaseState, to: BaseState, nmi: number): Weighing {
   const nowhere = { lat: 0, lon: 0 }
-  const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
-  return weigh(state, world, {
-    side, at: world.data.bases[to.id]?.position ?? nowhere, from: world.data.bases[from.id]?.position ?? nowhere, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS, risk: 'medium',
-    ships: addTypes({ transport: 1 }, typesOfShips(world, escortsAt(state, world, side, from, nmi, to.id).ships)),
-  })
+  const ships = addTypes({ transport: 1 }, typesOfShips(world, escortsAt(state, world, side, from, nmi, to.id).ships))
+  return weighPassage(state, world, side, world.data.bases[from.id]?.position ?? nowhere, world.data.bases[to.id]?.position ?? nowhere, ships, LANDING_KNOTS, 'medium')
 }
 
 /** Men sent to where a base being fought for is run to from, as many as are wanted there and not yet gathered. */
@@ -100,11 +97,11 @@ function gather(state: SimState, world: World, side: Side): number {
   return sent
 }
 
-/** Sends one formation, whole, from one base of the side's to another, if the weighing lets it go. */
+/** Sends one formation from one base of the side's to another, as much of it as there are troopships for, if the weighing lets it go. */
 function move(state: SimState, world: World, side: Side, from: BaseState, to: BaseState, unitId: string): boolean {
   const [fromAt, at] = [world.data.bases[from.id]?.position, world.data.bases[to.id]?.position]
   if (!fromAt || !at) return false
-  const found = expedition(state, world, from, to.id, 0, 'invade', false, new Set([unitId]))
+  const found = expedition(state, world, from, to.id, 0, 'invade', true, new Set([unitId]))
   if (!found) return false
   const nmi = distanceNmi(fromAt, at)
   const weighing = weighMove(state, world, side, from, to, nmi)
@@ -115,13 +112,14 @@ function move(state: SimState, world: World, side: Side, from: BaseState, to: Ba
   }
   const known = new Set(state.taskForces.map(each => each.id))
   if (!send(state, world, side, to, from, nmi, found, 'reinforce')) return false
-  notePlan(state, world, { side, kind: 'troopMove', base: to.id, standing: 'ordered', weighing, taskForceIds: state.taskForces.filter(each => !known.has(each.id)).map(each => each.id), why: `Moving the ${name} from ${nameOf(world, from.id)} to ${nameOf(world, to.id)}, where it is next wanted. ${weighing.why}` })
+  notePlan(state, world, { side, kind: 'troopMove', base: to.id, standing: 'ordered', weighing, taskForceIds: state.taskForces.filter(each => !known.has(each.id)).map(each => each.id), why: `Moving ${found.stay.length > 0 ? `${menOf(found.units).toLocaleString('en-GB')} men of the` : 'the'} ${name} from ${nameOf(world, from.id)} to ${nameOf(world, to.id)}, where it is next wanted. ${weighing.why}` })
   return true
 }
 
 /** Once a day: what a contest wants first, then the formations due at another of the side's bases. */
 export function dayOfMoves(state: SimState, world: World, side: Side): void {
   let sent = gather(state, world, side)
+  const kept = keptForReliefs(state, world, side)
   for (const from of state.bases) {
     if (from.side !== side || foughtFor(from) || contestFor(state, side, from.id)) continue
     for (const troops of [...from.garrison]) {
@@ -129,7 +127,7 @@ export function dayOfMoves(state: SimState, world: World, side: Side): void {
       const to = state.bases.find(base => base.id === plannedBase(state, world, troops.unitId))
       // No base is left with nobody in it for the sake of the plan.
       if (menOf(from.garrison) <= troops.men || staysToHold(state, world, from, troops.unitId)) continue
-      if (!to || to === from || to.side !== side || foughtFor(to)) continue
+      if (!to || to === from || to.side !== side || foughtFor(to) || kept(from)) continue
       if (move(state, world, side, from, to, troops.unitId)) sent++
     }
   }

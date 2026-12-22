@@ -1040,7 +1040,7 @@ days in brackets:
 | Japanese submarines | 25 (29) | 17 (29) | 10 (29) | 17 (36) |
 | Merchant ships lost, Allied and Japanese | 31 and 162 | 49 and 117 | 46 and 143 | 60 and 58 |
 | Bases held at the end, Allied and Japanese | 88 and 142 | 77 and 153 | 74 and 156 | 88 and 142 |
-| Japan against history at the end (bases, ships) | −130.1 (−64, −66.1) | −22.5 (−7, −15.5) | 3.1 (−1, 4.1) | −11.3 (3, −14.3) |
+| Japan against history at the end (bases, ships), on the losses it saw: understated | −130.1 (−64, −66.1) | −22.5 (−7, −15.5) | 3.1 (−1, 4.1) | −11.3 (3, −14.3) |
 | Seconds to run | 604.0 | 572.5 | 553.2 | 753.4 |
 
 What the runs of that day found, and what was done:
@@ -1080,13 +1080,14 @@ how a war goes; it shows how ships go down.
 | Japanese battleships, heavy cruisers, light cruisers, destroyers lost | 4, 4, 6, 42 | 1, 3, 4, 34 | 2, 3, 2, 16 |
 | Ships of cruiser size and up blown up, both sides | 10 | 2 | |
 | Task forces at sea on the last day | 165 | 145 | |
-| Japan against history on the last day | 28 | 14 | 0 |
+| Japan against history on the last day, on the losses it saw: understated | 28 | 14 | 0 |
 
 ### With the staff's fleets (22 December 2026)
 
 200 days, both sides the staff's, without the staff's fleets and with them, eight pairs: seeds 1 (December) and 1 to 3
 (June) before the sourced ship and aircraft data were merged, and 1 and 2 of each start after. The fleets were as first built,
-their commanders ashore. "Score" is Japan against history on the last day; ships are warships of destroyer size and
+their commanders ashore. "Score" is Japan against history on the last day, on the
+losses it saw, and so understated (no saves are left to correct it by); ships are warships of destroyer size and
 up, less escorts.
 
 | Start, seed | Score without | With | Allies' ships lost without | With | Japan's without | With |
@@ -1216,7 +1217,9 @@ The first build of the staff held Japan's landings for battleships far off and s
 wrong and how it was mended is in `doc/theatre-staff-design.md`, 3.2, 3.7, 3.9 and 3.10. The wars are from 8 December
 1941, 180 days, three seeds: "before" is main at `63fa7681`, without the theatre staff; "as built" is the mended
 staff. A base is given the first day it is Japan's, and – where it never was. "Score" is Japan against history, bases
-and ships.
+and ships. "As built" is corrected here to all losses, from the wars' saves (23 December 2026); "before" is on the losses
+Japan saw, which is all that was kept, and is understated, so the two can no longer be set side by side. On the losses it
+saw "as built" stood at −47, −64.3 and −36.5 on day 90 and −67, −77.5 and −58 on day 180.
 
 | Day it fell | History | before, 1 | before, 2 | before, 3 | as built, 1 | as built, 2 | as built, 3 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1229,12 +1232,12 @@ and ships.
 | Batavia | 87 | – | – | 80 | – | – | 87 |
 | Surabaya | 90 | – | 94 | 83 | – | – | 91 |
 | Rangoon | 90 | – | – | – | – | – | 126 |
-| Score on day 30 | 0 | 1.8 | −39.8 | −14 | 17.9 | 20.4 | 10.4 |
-| Score on day 60 | 0 | −29.6 | −40.1 | −16.1 | 15.9 | 3.1 | 3.8 |
-| Score on day 90 | 0 | −131 | −98 | −67.8 | −47 | −64.3 | −36.5 |
-| Score on day 120 | 0 | −170.5 | −91 | −84.7 | −60.5 | −60.3 | −43 |
-| Score on day 150 | 0 | −210.2 | −119.4 | −123.7 | −88.5 | −102.8 | −99 |
-| Score on day 180 | 0 | −192.2 | −138.8 | −111.1 | −67 | −77.5 | −58 |
+| Score on day 30 | 0 | 1.8 | −39.8 | −14 | 36 | 24.6 | 23.9 |
+| Score on day 60 | 0 | −29.6 | −40.1 | −16.1 | 38.8 | 12.3 | 21.5 |
+| Score on day 90 | 0 | −131 | −98 | −67.8 | −12.6 | −48.6 | −16.3 |
+| Score on day 120 | 0 | −170.5 | −91 | −84.7 | −21.2 | −44.1 | −21.9 |
+| Score on day 150 | 0 | −210.2 | −119.4 | −123.7 | −49 | not kept | −74.9 |
+| Score on day 180 | 0 | −192.2 | −138.8 | −111.1 | −27 | −61.3 | −33 |
 
 Forces that sailed with men for a base of the Allies' own, by the month they sailed:
 
@@ -1251,7 +1254,7 @@ Forces that sailed with men for a base of the Allies' own, by the month they sai
 What the three pairs show, and don't:
 
 - **Japan's advance keeps to history for two months and falls behind in the third**, where main was behind by the
-  second: on day 90 the score is −47, −64 and −37 against −131, −98 and −68, and on day 180 −67, −78 and −58 against
+  second: on day 90 the score on the losses it saw is −47, −64 and −37 against −131, −98 and −68, and on day 180 −67, −78 and −58 against
   −192, −139 and −111. The first build of the staff, before the mend, was no better than main in the two seeds played:
   −95 and −107 on day 90. All three pairs go the same way; how large the gain is, three can't say.
 - **Singapore never falls, in main or now, and Rangoon once in six wars.** That is older than the staff (its first
@@ -1295,11 +1298,15 @@ brackets. No ship was found on land in any.
 | Japanese submarines | 13 (32) | 5 (32) | 8 (32) | 14 (41) |
 | Merchant ships lost, Allied and Japanese | 129 and 229 | 164 and 199 | 157 and 196 | 108 and 90 |
 | Bases held at the end, Allied and Japanese | 93 and 143 | 89 and 147 | 84 and 152 | 83 and 153 |
-| Japan against history at the end (bases, ships) | −106.6 (−71, −35.6) | −64.1 (−44, −20.1) | −76.9 (−25, −51.9) | 37.1 (22, 15.1) |
+| Japan against history at the end, on all losses (bases, ships) | −19 (−71, 52) | not kept | −21.2 (−25, 3.8) | 121.9 (22, 99.9) |
+| The same on the losses it saw, as first given here: understated | −106.6 (−71, −35.6) | −64.1 (−44, −20.1) | −76.9 (−25, −51.9) | 37.1 (22, 15.1) |
 | Seconds to run, four at once | 2999.6 | 2973.1 | 2946.0 | 2526.8 |
 
 Against what the design expected (`doc/theatre-staff-design.md`, 8.2):
 
+- **On all losses no war of the three that can be corrected ends worse than −60** (−19, −21 and +122): the next two
+  points were written on the losses Japan saw, which leave out most of what the Allies lost, and are kept as they were. By
+  the true standing the war from June 1942 is the one far from history, for Japan.
 - **Three wars of four end worse than −60, the most that was to be allowed**: −107, −64 and −77, all from December
   1941. Before the mend the first two of them had ended at −33 and −47 (the third was stopped), so the better first
   six months are not kept, and four wars can't say whether the end is worse by rule or by seed. In the worst, seed 1,
@@ -1317,6 +1324,67 @@ Against what the design expected (`doc/theatre-staff-design.md`, 8.2):
 - **Merchant ships**: the Allies lose 108 to 164, where fewer than on 5 December (31 to 60) were expected. The cause
   was not looked for.
 - The Allies' reliefs run on through the whole of each war, in most months from June 1942.
+
+### The staff mended (23 December 2026)
+
+What the staff's long wars were found to do wrong (`theatre-staff-design.md`, 3.2, "Mended again"), before and after, by
+`scripts/staffWatch.ts`. "Before" is main at `46c53025`; "after" is the same with the mends. Both are from before the carrier
+battles' new weather and wind were merged. Standings are Japan against history **on all losses** (bases, ships). Seeds 1, 2 and 3.
+Three seeds show faults, not balance.
+
+| 8 December 1941, 180 days | Before | After |
+| --- | --- | --- |
+| Allied destroyers lost, day 30 | 38, 30, 36 | 20, 30, 21 |
+| Allied destroyers lost, day 180 | 67, 46, 53 | 51, 47, 38 |
+| Japanese destroyers lost, day 180 | 43, 41, 35 | 45, 37, 25 |
+| Runs sailed, and got there | 49 and 32, 116 and 96, 35 and 11 | 140 and 87, 12 and 5, 11 and 2 |
+| Bombardments | 10, 22, 16 | 3, 10, 19 |
+| Night actions off contested bases | 17, 2, 2 | 1, 0, 2 |
+| Allied reliefs | 70, 42, 40 | 52, 38, 45 |
+| Bases taken by Japan by day 90 | 38, 27, 44 | 41, 36, 40 |
+| Manila falls, day | 21, 141, 17 | 23, 25, not |
+| Rabaul falls, day | 113, not, 44 | 45, 172, 51 |
+| Balikpapan falls, day | 39, not, 38 | 45, 37, 41 |
+| Standing, day 30 | 45 (16, 29), 36 (−8, 44), 18 (16, 2) | 39 (6, 33), 36 (9, 27), 1 (−8, 9) |
+| Standing, day 90 | −68 (−68, 0), −96 (−112, 16), −38 (−32, −6) | −38 (−54, 16), −74 (−73, −1), −80 (−72, −8) |
+| Standing, day 180 | −70 (−100, 30), −150 (−169, 19), −11 (−26, 15) | −48 (−69, 21), −67 (−94, 27), −99 (−100, 1) |
+| Carriers lost on raids, Allies and Japan | 0 and 2, 0 and 2, 0 and 2 | 0 and 4, 0 and 0, 0 and 2 |
+
+| 8 June 1942, 300 days | Before | After |
+| --- | --- | --- |
+| Allied destroyers lost, day 300 | 20, 47, 38 | 28, 25, 28 |
+| Japanese destroyers lost, day 300 | 16, 24, 32 | 28, 31, 29 |
+| Runs sailed, and got there | 7 and 0, 65 and 12, 31 and 6 | 22 and 15, 27 and 23, 1 and 0 |
+| Bombardments | 24, 32, 29 | 13, 16, 9 |
+| Night actions off contested bases | 6, 3, 1 | 10, 1, 2 |
+| Allied reliefs | 14, 52, 42 | 65, 69, 169 |
+| Guadalcanal, each 30 days: Allied on days | none; 90 to 210; 90 and 120 | 90 to 300; 270; 120 to 210 |
+| Standing, day 90 | 32, 17, 16 | 41, −1, 46 |
+| Standing, day 180 | 21, 65, 39 | 25, 7, 11 |
+| Standing, day 300 | 34 (6, 28), 55 (8, 47), 41 (6, 35) | 34 (2, 32), 18 (4, 14), 7 (8, −1) |
+| Carriers lost on raids, Allies and Japan | 2 and 0, 0 and 2, 0 and 0 | 3 and 1, 1 and 0, 3 and 2 |
+
+- **Destroyers**: the Allies lose 136 in the three December wars where they lost 166, and 81 where they lost 105 from June
+  1942: fewer in four wars of six.
+- **Runs**: from June 1942, 38 of 50 get there where 18 of 103 did. In December 94 of 163 do where 139 of 200 did, and two of
+  the three wars have hardly any: what turned those back was not looked into.
+- **It is not a side that never sails.** Japan has 117 bases by day 90 in the three wars where it had 109; the Allied reliefs
+  are 135 where they were 152 in December, and 303 where they were 108 from June. Before main was merged in, eight seeds of 40
+  days had Manila fall in four before and after, and Penang in five and three. Kavieng, taken by day 39 in all eight, was so in
+  one: a landing looks for the men to hold what it takes until history's day, which for Kavieng and Rabaul is day 46.
+- **Night fighting off contested bases is rarer in December**: 3 actions where there were 21, 17 of them in one war.
+- **Guadalcanal** is Allied from August 1942 to the end in one war of three, and for some four months in another. The first
+  landing is of 3,900 to 4,280 men, where 818 were first sent before (at `2ad97ac8`).
+- **What still holds the Allies back** is what they believe of Japan's fleet. All that is not seen is put at the fleet
+  bases by how often ships have been seen to go to each (`placeGroups`, design 3.1), so where only one has been seen in use
+  every heavy ship is there: on day 90 of one war "seven carriers, four light carriers, 11 battleships" at Truk, where in truth
+  two fleet and three light carriers and three heavy cruisers lay. The rule was there before, and is not mended: it is the
+  first thing to look at next.
+- **Carriers are still lost on raids, and more of them**: 16 over the six wars, where there were 10. Weighing the danger ashore
+  does not mend it. A carrier force with as many aircraft of any kind aboard as are believed ashore counts as covered; and
+  larger landings take fleet carriers with them, which may be why there are more.
+- **Cost**: four days of December take 33 to 35 s of processor time where main takes 28 to 31. Most of that is a gun action
+  main's war does not have; the staff's work as a whole costs no more than it did, and weighing its passages is 0.8 s of it.
 
 ### Bases (22 December 2026)
 

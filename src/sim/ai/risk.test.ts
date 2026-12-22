@@ -6,7 +6,7 @@ import { type Position, destination } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { lightAt } from '../world/sky.ts'
 import type { PlacedGroup } from './estimate.ts'
-import { type Proposal, bolder, weigh } from './risk.ts'
+import { type Proposal, bolder, strikesAt, weigh } from './risk.ts'
 
 const world = loadWorld()
 const at = (baseId: string): Position => ({ ...world.data.bases[baseId]!.position })
@@ -124,6 +124,39 @@ describe('weighing an operation', () => {
     expect(weigh(state, world, landing).go).toBe(true)
     state.estimates.allies.fields.guadalcanal!.aircraft = 12
     expect(weigh(state, world, landing).go).toBe(false)
+  })
+
+  it('fears a field as far as the ship-killers seen from it reach, and less the further it is', () => {
+    const state = quiet()
+    const dawn = first(START + 24 * HOUR, GUADALCANAL, false)
+    // At Rabaul, 561 miles off, for two days.
+    const day = (): ReturnType<typeof weigh> => weigh(state, world, proposal(36, { arrive: dawn }))
+    state.estimates.allies.fields = { rabaul: { aircraft: 40, asOf: state.time } }
+    expect(day()).toMatchObject({ go: true, aircraft: 0, daylightHours: 0 })
+    state.estimates.allies.fields.rabaul!.strikers = { aircraft: 27, asOf: state.time, reachNmi: 580 }
+    const far = day()
+    expect(far).toMatchObject({ go: false, wantsAir: true, aircraft: 27 })
+    expect(far.daylightHours).toBeLessThan(15)
+    state.estimates.allies.fields.rabaul!.strikers.reachNmi = 500
+    expect(weigh(state, world, proposal(12, { arrive: dawn, from: GUADALCANAL })).daylightHours).toBe(0)
+    // A night there costs little, however far they reach.
+    state.estimates.allies.fields.rabaul!.strikers.reachNmi = 690
+    expect(weigh(state, world, proposal(6, { arrive: first(START + 24 * HOUR, GUADALCANAL, true) + HOUR })).go).toBe(true)
+    const shares = [100, 169, 200, 400, 580, 581].map(nmi => strikesAt(nmi, 580))
+    expect(shares.slice(0, 2)).toEqual([1, 1])
+    expect(shares.at(-1)).toBe(0)
+    for (let index = 2; index < shares.length; index++) expect(shares[index]).toBeLessThan(shares[index - 1]!)
+  })
+
+  it('weighs a way into port for the way alone', () => {
+    const state = quiet()
+    // Four cruisers a day and a half off would be there in the two days a landing lies off, and not before ships are in.
+    state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 600), { heavyCruiser: 4 }, 'rabaul')]
+    state.estimates.allies.fields = { tulagi: { aircraft: 1, asOf: state.time } }
+    const from = destination(GUADALCANAL, 180, 200)
+    const arrive = START + 14 * HOUR
+    expect(weigh(state, world, proposal(48, { arrive })).theirs).toBe(12)
+    expect(weigh(state, world, proposal(0, { arrive, way: [from, GUADALCANAL] })).theirs).toBe(0)
   })
 
   it('answers each risk order its own way', () => {

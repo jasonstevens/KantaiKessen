@@ -17,6 +17,7 @@ import { yardsOff } from '../combat/shore.ts'
 import { RUNS_PER_HOUR } from '../logistics/unloading.ts'
 import { inBattle } from '../logistics/convoy.ts'
 import { lightAt } from '../world/sky.ts'
+import { hasStrip } from './fields.ts'
 import { foughtFor, lose, shellTroops, supportAgainst } from './targets.ts'
 import { PACE, PREPARED, SHELTERED, coversBeaches, hasCountry, hasWorks } from './ground.ts'
 
@@ -137,6 +138,8 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   base.shipping = {}
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.
   base.oilTons = Math.round(base.oilTons / 2)
+  // And a garrison that has a field in use blows it up before it goes; one with nobody at it falls as it is.
+  if (hasStrip(base) && (menOf(survivors) > 0 || base.ashore?.side === to)) base.airfieldDamage = 1
   base.suppliesTons = Math.round(base.suppliesTons / 2) + (base.ashore?.suppliesTons ?? 0)
   const faced = state.estimates[to].garrisons[base.id]
   baseFell(state, base, to)

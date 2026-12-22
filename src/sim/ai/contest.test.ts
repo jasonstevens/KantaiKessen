@@ -10,7 +10,7 @@ import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { boundFor, dayAir, dayOfContests, hourOfContest, nightAt, nightHours } from './contest.ts'
+import { passesGuns, boundFor, dayAir, dayOfContests, hourOfContest, nightAt, nightHours } from './contest.ts'
 import { hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
@@ -267,5 +267,19 @@ describe('a covering force', () => {
     hourOfMissions(state, world)
     expect(cover.mission!.kind).toBe('cover')
     expect(distanceNmi(cover.route.at(-1)!, GUADALCANAL)).toBeGreaterThan(170)
+  })
+})
+
+describe('coast guns on the way in', () => {
+  it('stop lighter ships bound for Manila past Corregidor, but not those bound elsewhere, nor once it has fallen', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const at = world.data.bases.takao!.position
+    const baseOf = (id: string) => state.bases.find(base => base.id === id)!
+    const ship = state.ships.find(each => each.side === 'japan' && classOf(world.data, each.id)?.type === 'destroyer')!
+    expect(passesGuns(state, world, 'japan', at, baseOf('manila'), [ship])).toBe(true)
+    expect(passesGuns(state, world, 'japan', at, baseOf('lingayen'), [ship])).toBe(false)
+    expect(passesGuns(state, world, 'allies', at, baseOf('manila'), [ship])).toBe(false)
+    baseOf('corregidor').side = 'japan'
+    expect(passesGuns(state, world, 'japan', at, baseOf('manila'), [ship])).toBe(false)
   })
 })

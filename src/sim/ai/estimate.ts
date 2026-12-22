@@ -14,7 +14,7 @@ import type { BaseState, SimState, Troops, World } from '../state.ts'
 import { SIDES, type Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
-import { HOLDS_THE_DAY, strikeAircraftNear } from './risk.ts'
+import { HOLDS_THE_DAY, strikeAircraftNear, strikesShips } from './risk.ts'
 
 /**
  * The staff's picture of the enemy (`doc/ai.md`, "The staff's picture"): what it thinks he has afloat, where, how many
@@ -66,6 +66,8 @@ export interface BelievedField {
   /** The most aircraft it has been seen to send or put up while that is remembered. */
   aircraft: number
   asOf: SimTime
+  /** Those of them seen to be of a kind that sinks ships under way, how far such aircraft reach, and when they were last met. */
+  strikers?: { aircraft: number; asOf: SimTime; reachNmi: number }
   /** The staff believes it out of use until then: its own ships shelled it enough. */
   outUntil?: SimTime
 }
@@ -340,7 +342,22 @@ export function raidedFrom(state: SimState, world: World, side: Side, raid: Flig
     const known = used.has(base.id)
     if (nmi <= reach && (!nearest || (known && !nearest.used) || (known === nearest.used && nmi < nearest.nmi))) nearest = { id: base.id, nmi, used: known }
   }
-  if (nearest) fieldUsed(state, side, nearest.id, aircraft)
+  if (!nearest) return
+  fieldUsed(state, side, nearest.id, aircraft)
+  // The kinds that came are known to those they came for, and how far such aircraft go to the staff.
+  const met = { aircraft: 0, reachNmi: 0 }
+  for (const part of raid.parts) {
+    const type = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']
+    if (!type || !strikesShips(type)) continue
+    met.aircraft += part.count
+    met.reachNmi = Math.max(met.reachNmi, type.radiusNmi)
+  }
+  if (met.aircraft === 0) return
+  const field = state.estimates[side].fields[nearest.id] as BelievedField
+  const known = field.strikers
+  // The raid has had its losses by now: as many of those that came as are left of that kind.
+  const came = Math.round((aircraft * met.aircraft) / Math.max(1, raid.parts.reduce((sum, part) => sum + part.count, 0)))
+  field.strikers = { aircraft: Math.max(came, known?.aircraft ?? 0), asOf: state.time, reachNmi: Math.max(met.reachNmi, known?.reachNmi ?? 0) }
 }
 
 /** Aircraft have been seen to come from, or to be at, an enemy field. */
@@ -354,11 +371,11 @@ export function fieldUsed(state: SimState, side: Side, baseId: string, aircraft:
 }
 
 /** The enemy bases whose fields a side believes in use now, with the aircraft it believes at each. */
-export function fieldsInUse(state: SimState, side: Side): { base: BaseState; aircraft: number }[] {
+export function fieldsInUse(state: SimState, side: Side): { base: BaseState; aircraft: number; strikers?: { aircraft: number; reachNmi: number } }[] {
   const { fields } = state.estimates[side]
   return state.bases.flatMap(base => {
     const field = base.side === side ? undefined : fields[base.id]
-    return field && field.aircraft > 0 && (field.outUntil ?? -Infinity) <= state.time ? [{ base, aircraft: field.aircraft }] : []
+    return field && field.aircraft > 0 && (field.outUntil ?? -Infinity) <= state.time ? [{ base, aircraft: field.aircraft, ...(field.strikers && { strikers: field.strikers }) }] : []
   })
 }
 
@@ -434,7 +451,10 @@ export function dayOfEstimates(state: SimState, world: World, fought = true): vo
   if (fought) learnAshore(state, world)
   for (const side of SIDES) {
     const estimate = state.estimates[side]
-    for (const [id, field] of Object.entries(estimate.fields)) if (state.time - field.asOf >= FIELD_MEMORY_SECONDS) delete estimate.fields[id]
+    for (const [id, field] of Object.entries(estimate.fields)) {
+      if (state.time - field.asOf >= FIELD_MEMORY_SECONDS) delete estimate.fields[id]
+      else if (field.strikers && state.time - field.strikers.asOf >= FIELD_MEMORY_SECONDS) delete field.strikers
+    }
     for (const [id, seen] of Object.entries(estimate.goingIn)) {
       const kept = seen.filter(each => state.time - each.time <= LANDING_SEEN_SECONDS || state.contacts.some(contact => contact.id === each.contactId))
       if (kept.length > 0) estimate.goingIn[id] = kept
