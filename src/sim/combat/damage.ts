@@ -657,7 +657,7 @@ function officer(context: Context, ship: ShipState, shipClass: ShipClass, model:
   }
   const burning = damage.fire.filter(fire => fire > 0.6).length / damage.fire.length
   const sinking = damage.floodTons > model.reserveTons * 0.85 || Math.abs(damage.list) > 25
-  const crewGone = damage.crewLost > shipClass.crew * CREW_LOST_SHARE
+  const crewGone = !damage.salvage && damage.crewLost > shipClass.crew * CREW_LOST_SHARE
   // A carrier's hangar alight from end to end can't be fought: it is the ship's whole length, open and full of fuel.
   const hangars = model.compartments.filter(c => c.kind === 'hangar')
   const hangarAblaze = hangars.length > 0 && hangars.every(c => (damage.fire[c.index] as number) > 0.6)
@@ -676,7 +676,9 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
   const damage = ship.damage
   if (!found || !damage || ship.sunk) return
   const { shipClass, model } = found
-  const now = condition(shipClass, model, damage)
+  // Ships alongside pass over hoses, pumps and power (`disabled.ts`).
+  const own = condition(shipClass, model, damage)
+  const now = damage.alongside ? { ...own, fireMain: true, pumps: own.pumps + 1 } : own
 
   // Water comes in through holes, spreads through damaged bulkheads, and goes out by the pumps.
   for (const c of model.compartments) {

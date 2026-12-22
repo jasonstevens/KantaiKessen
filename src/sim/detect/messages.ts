@@ -35,6 +35,7 @@ export const MESSAGE_KINDS = [
   'rendezvous',
   'shipArrived',
   'shipCrippled',
+  'shipDisabled',
   'shipFit',
   'shipHit',
   'shipRebuilt',

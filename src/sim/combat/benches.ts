@@ -80,11 +80,12 @@ export const BENCHES: Record<string, Bench> = {
   },
   surigaoStrait: {
     name: 'Surigao Strait, 25 October 1944',
-    // 03:00 (GMT+9), as the first destroyers came down the strait at Nishimura's column.
+    // 03:00 (GMT+9), as the first destroyers came down the strait at Nishimura's column. He held on up it whatever hit
+    // him, for some fifty minutes, before what was left turned west and then back south: his column is on that track.
     time: timeFromGmt(1944, 10, 24, 18, 0),
     minutes: 120,
     forces: [
-      { side: 'japan', name: 'Force C', position: SURIGAO, heading: 0, speedKnots: 20, ships: ['michishio', 'asagumo', 'yamagumo', 'shigure', 'yamashiro', 'fuso', 'mogami'] },
+      { side: 'japan', name: 'Force C', position: SURIGAO, heading: 0, speedKnots: 20, ships: ['michishio', 'asagumo', 'yamagumo', 'shigure', 'yamashiro', 'fuso', 'mogami'], track: [{ lat: 10.43, lon: 125.38 }, { lat: 10.44, lon: 125.33 }, { lat: 9.9, lon: 125.3 }], torpedoes: true },
       { side: 'allies', name: 'Battle line', position: { lat: 10.58, lon: 125.42 }, heading: 90, speedKnots: 5, ships: ['west-virginia', 'maryland', 'mississippi', 'tennessee', 'california', 'pennsylvania'] },
       { side: 'allies', name: 'Left flank cruisers', position: { lat: 10.5, lon: 125.45 }, heading: 90, speedKnots: 5, ships: ['louisville', 'portland', 'minneapolis', 'denver', 'columbia'] },
       { side: 'allies', name: 'Right flank cruisers', position: { lat: 10.5, lon: 125.3 }, heading: 90, speedKnots: 5, ships: ['phoenix', 'boise', 'shropshire'] },

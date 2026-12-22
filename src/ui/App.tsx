@@ -13,6 +13,7 @@ import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
 import { type LoneParts, ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
+import { DisabledShip, disabledShipChoices } from './panels/DisabledShip.tsx'
 import { TaskForceFuel, dryShipChoices } from './panels/TaskForceFuel.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
 import { FUNCTION_HELP, type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
@@ -499,7 +500,7 @@ export function App() {
               onClose={() => select(undefined, undefined)}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
-              fuel={<TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
+              fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}
               fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
@@ -640,6 +641,10 @@ export function App() {
               if (message.kind === 'shipRunningDry' && decision && decision.shipId === message.shipId) {
                 const decisionId = decision.id
                 return dryShipChoices(taskForce).map(({ choice, label }) => ({ label, onChoose: () => sim.send({ type: 'DecideDryShip', taskForceId: taskForce.id, decisionId, choice }) }))
+              }
+              const disabled = taskForce.disabled
+              if (message.kind === 'shipDisabled' && disabled && disabled.shipId === message.shipId) {
+                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label }) => ({ label, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {

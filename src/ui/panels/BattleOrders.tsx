@@ -17,6 +17,15 @@ interface BattleOrdersProps {
 }
 
 /** One per line, in name order. */
+/** What a force fighting on its own is doing, one per line, in name order. */
+const MODE_WORDS: Record<NonNullable<TaskForceView['battle']>['mode'], string> = {
+  close: 'closing',
+  engage: 'engaging',
+  openOut: 'opening the range',
+  orders: 'as ordered',
+  retire: 'retiring',
+}
+
 const FORMATION_LABELS: Record<Formation, string> = {
   abreast: 'Line abreast',
   column: 'Column',
@@ -63,7 +72,7 @@ export function BattleOrders({ taskForce, contacts, time, onOrders, onLaunchTorp
         Fight on its own
       </label>
       {auto ? (
-        <p className="hint">Its admiral closes, engages or retires as he judges: {taskForce.battle?.mode === 'retire' ? 'retiring' : taskForce.battle?.mode === 'engage' ? 'engaging' : 'closing'}, steering {formatBearing(taskForce.battle?.heading ?? taskForce.heading)}.</p>
+        <p className="hint">Its admiral closes, engages, opens the range or retires on their own judgement: {MODE_WORDS[taskForce.battle?.mode ?? 'close']}, steering {formatBearing(taskForce.battle?.heading ?? taskForce.heading)}.</p>
       ) : (
         <>
           <div className="conn-fields">

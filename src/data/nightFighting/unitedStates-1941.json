@@ -1,8 +1,10 @@
 {
   "navy": "unitedStates",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "withoutRadar",
   "starShell": "withoutRadar",
+  "torpedoesFirst": false,
   "sources": [
     "Cape Esperance, 11-12 October 1942: Helena opened fire on her SG radar's ranges without lighting the target, and Boise switched on her searchlight and drew Kinugasa's fire, a shell reaching her forward magazines (Morison, vol. V, 1949).",
     "Guadalcanal, 14-15 November 1942: Washington fired on Kirishima by radar, unlit, while the Japanese lit South Dakota with searchlights (Morison, vol. V; Frank, \"Guadalcanal\", 1990)."

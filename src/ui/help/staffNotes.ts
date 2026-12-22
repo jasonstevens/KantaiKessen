@@ -25,6 +25,7 @@ export const STAFF_NOTES = {
   decision: { kinds: ['decisionNeeded'], text: "Damage control waits for your word until time runs out, then follows the officer's advice.", page: 'damage' },
   outOfFuel: { kinds: ['outOfFuel'], text: "A force has the fuel of its thirstiest ship, and can't make way while a dry ship is with it and not in tow. Leave her with an escort to wait for oil, or tow her, and the rest sail on.", page: 'fuel' },
   rendezvous: { kinds: ['rendezvous'], text: 'Forces that meet an oiler sail on together at fuelling speed until they are fuelled, then take up their orders again. No ship fuels at sea in a gale.', page: 'fuel' },
+  shipDisabled: { kinds: ['shipDisabled'], text: "A ship lies disabled. Take her in tow if the enemy will let us, stand by her while her people fight for her, or sink her before he finds her. Leave it to us, and we'll judge it.", page: 'damage' },
   shipRunningDry: { kinds: ['shipRunningDry'], text: "A ship about to run dry needn't stop the force: slow down so a big ship can fuel her, tow her, or leave her with an escort to wait for oil. Leave it to us, and we'll leave her.", page: 'fuel' },
   shortOfFuel: { kinds: ['shortOfFuel'], text: "This force hasn't the fuel to get there at its speed. Slow it, or meet an oiler: Meet for oil is on its Orders, with the speed that would do it.", page: 'fuel' },
   raid: { kinds: ['airRaidDetected'], text: 'A raid seen in time meets our whole fighter patrol; one that arrives unseen meets only part of it.', page: 'air' },

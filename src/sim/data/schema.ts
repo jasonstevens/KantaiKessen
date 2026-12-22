@@ -459,15 +459,20 @@ const berth = z.strictObject({
 export const NIGHT_LIGHTS = ['always', 'never', 'withoutRadar'] as const
 
 /**
- * How a navy's ships used light in a night action from a date, until the navy's next entry: searchlights trained on
- * the target, and star shell burst beyond it (`doc/simulation/engagements.md`, "The night action").
+ * How a navy's ships fought at night from a date, until the navy's next entry: searchlights trained on the target, star
+ * shell burst beyond it, torpedoes before guns, and a plot kept by radar (`doc/simulation/engagements.md`, "The night
+ * action").
  */
 export const nightFightingSchema = z.strictObject({
   navy,
   /** The day it held from. */
   from: date,
+  /** Whether its forces fought from a plot kept off surface radar (a combat information centre), not from the bridge. */
+  radarPlot: z.boolean(),
   searchlights: z.enum(NIGHT_LIGHTS),
   starShell: z.enum(NIGHT_LIGHTS),
+  /** Whether guns were held until the torpedoes had run. */
+  torpedoesFirst: z.boolean(),
   ...sourced,
 })
 

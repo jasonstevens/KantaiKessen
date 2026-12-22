@@ -1,8 +1,10 @@
 {
   "navy": "japan",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "always",
   "starShell": "always",
+  "torpedoesFirst": true,
   "sources": [
     "D. C. Evans and M. R. Peattie, \"Kaigun: Strategy, Tactics, and Technology in the Imperial Japanese Navy, 1887-1941\" (1997), on the night battle the Imperial Navy trained for between the wars: an approach unseen, torpedoes first, then the target lit by searchlights, star shell and aircraft flares for the guns.",
     "Savo Island, 9 August 1942: the Japanese cruisers' searchlights, with their floatplanes' flares, on the Allied cruisers (S. E. Morison, \"History of United States Naval Operations in World War II\", vol. V, \"The Struggle for Guadalcanal\", 1949).",

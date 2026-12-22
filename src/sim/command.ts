@@ -16,9 +16,10 @@ import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/ren
 import { splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
+import { decideDisabled } from './combat/disabled.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
 import { type Directive, assignAdmiral, flyFlagAshore, promoteAdmiral, relieveAdmiral, restAdmiral, setDirective } from './unit/admiral.ts'
-import { DRY_SHIP_CHOICES, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
+import { DISABLED_CHOICES, DRY_SHIP_CHOICES, type DisabledChoice, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { findRoute } from './world/pathfinding.ts'
@@ -32,6 +33,7 @@ export type Command =
   | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
   | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
+  | { type: 'DecideDisabledShip'; taskForceId: number; decisionId: number; choice: DisabledChoice; staff?: boolean }
   | { type: 'DecideDryShip'; taskForceId: number; decisionId: number; choice: DryShipChoice; staff?: boolean }
   | { type: 'DeferRefit'; shipId: string; defer: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
@@ -164,6 +166,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const ship = state.ships.find(candidate => candidate.id === command.shipId && candidate.side === side)
       if (!ship || !decide({ state, world }, ship, command.decisionId, command.accept)) return refuse('That decision is no longer waiting.')
       return { ok: true }
+    }
+    case 'DecideDisabledShip': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce || taskForce.disabled?.id !== command.decisionId) return refuse('That decision is no longer waiting.')
+      if (!DISABLED_CHOICES.includes(command.choice)) return refuse('No such choice.')
+      return done(decideDisabled(state, world, taskForce, command.choice))
     }
     case 'DecideDryShip': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
