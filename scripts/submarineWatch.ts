@@ -171,4 +171,4 @@ for (const side of SIDES) {
   console.log(`${side} lost, by submarines of all (history, all causes): ${types.map(type => `${type} ${mine.filter(each => each.type === type && each.by === 'submarine').length} of ${mine.filter(each => each.type === type).length} (${inHistory[side].filter(id => typeOf(id) === type).length})`).join(', ')}`)
   console.log(`  carriers: ${mine.filter(each => CARRIERS.has(each.type)).map(each => `${shipRecord(data, each.id)?.name} (${each.by})`).join(', ') || 'none'}`)
 }
-console.log(`Submarines lost to: ${[...lostTo].sort().map(([to, count]) => `${to} ${count}`).join(', ') || 'none'}`)
+console.log(`Submarines lost to: ${[...lostTo].sort((a, b) => a[0].localeCompare(b[0])).map(([to, count]) => `${to} ${count}`).join(', ') || 'none'}`)

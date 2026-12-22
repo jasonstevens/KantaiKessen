@@ -518,7 +518,9 @@ Each says in its notes what was not found.
   passage or a first action and the day was worked out from it. The old rule, the first dated sentence naming a place
   in the theatre, had put some ships up to two years late.
 - **The two start dates:** submarines at sea are placed on patrol by an estimate from where each patrol was, one force to
-  a boat (`patrolFrom`, `doc/data/README.md`). Ships whose note says "Placed by rule" had no day on record.
+  a boat (`patrolFrom`, `doc/data/README.md`). The days Japan's boats left those stations, and where nine were sent on to
+  (`patrolUntil`, `patrolThen`), are from the same records (23 December 2026), or worked out from the day they reached port, as
+  each force's notes say. Ships whose note says "Placed by rule" had no day on record.
 - **Taken out because they never came to the theatre**, or were one hull entered under two names: 74 files, among
   them Block Island (CVE-21), Croatan, Guadalcanal, Mission Bay, Harlan R. Dickson and William T. Powell; the American
   building names of thirteen carriers that went to the Royal Navy; and Japanese submarines struck off before the war.
