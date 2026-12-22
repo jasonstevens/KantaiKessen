@@ -1,0 +1,251 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { applyCommand } from '../command.ts'
+import { rangeYards } from '../combat/kinematics.ts'
+import { timeFromGmt } from '../core/clock.ts'
+import type { ShipState, SimState, World } from '../state.ts'
+import { advanceSeconds, tick, tickSeconds } from '../step.ts'
+import type { Side } from '../unit/taskForce.ts'
+import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { fixWeather } from '../world/weather.ts'
+import { loadWorld } from '../world/testWorld.ts'
+import { type AirBench, airBenchState } from './airBench.ts'
+import { neighbourShare } from './attack.ts'
+import { planFlight } from './flights.ts'
+import { beginAttack } from './strike.ts'
+import type { Flight } from './types.ts'
+
+const loaded = loadWorld()
+const AT: Position = { lat: 30, lon: -179 }
+const FAIR = { cloud: 0.2, kind: 'cumulus' as const, visibilityNmi: 20, rain: false, fog: false, windKnots: 10, seaState: 3 }
+beforeEach(() => fixWeather(FAIR))
+afterEach(() => fixWeather())
+
+/** The world with one ship's class held to a speed. */
+function worldAt(shipId: string, knots?: number): World {
+  if (knots === undefined) return loaded
+  const id = loaded.data.ships[shipId]!.class
+  const shipClass = loaded.data.classes[id]!
+  return { ...loaded, data: { ...loaded.data, classes: { ...loaded.data.classes, [id]: { ...shipClass, machinery: { ...shipClass.machinery, maxSpeedKnots: knots } } } } }
+}
+
+interface Scene {
+  ship: string
+  escorts?: string[]
+  knots?: number
+  aircraft: string
+  /** Aircraft in each squadron. */
+  squadrons: readonly number[]
+  experience: 'trained' | 'veteran'
+  time: number
+  seed?: number
+}
+
+/** One ship, steaming north, and a squadron over her about to go in. */
+function scene({ ship, escorts = [], knots, aircraft, squadrons, experience, time, seed = 1 }: Scene): { world: World; state: SimState; raid: Flight; ship: ShipState } {
+  const world = worldAt(ship, knots)
+  const side: Side = world.data.ships[ship]!.navy === 'japan' ? 'japan' : 'allies'
+  const other: Side = side === 'japan' ? 'allies' : 'japan'
+  const from = other === 'japan' ? 'zuikaku' : 'enterprise'
+  const bench: AirBench = {
+    name: 'test',
+    recorded: '',
+    time,
+    hours: 0,
+    forces: [
+      { side, name: 'Ours', position: AT, heading: 0, speedKnots: knots ?? 25, ships: [ship, ...escorts] },
+      { side: other, name: 'Theirs', position: destination(AT, 90, 100), heading: 0, speedKnots: 20, ships: [from] },
+    ],
+    bases: [],
+    groups: [{ home: { shipId: from }, side: other, squadrons: squadrons.map((count, index): [string, string, number, 'trained' | 'veteran'] => [`Raiders ${index + 1}`, aircraft, count, experience]) }],
+    opening: [],
+  }
+  const state = airBenchState(world, seed, bench)
+  // Nobody's staff sends anything else.
+  state.airOrders.push({ home: { shipId: from }, cap: 0, staff: false }, { home: { shipId: ship }, cap: 0, staff: false })
+  state.human = side
+  const raid = planFlight(state, world, other, { mission: 'strike', parts: state.squadrons.filter(squadron => squadron.name.startsWith('Raiders')).map(squadron => ({ squadronId: squadron.id, count: squadron.strength })), target: { taskForceId: state.taskForces[0]!.id, position: AT } }) as Flight
+  expect(typeof raid === 'string' ? raid : '').toBe('')
+  Object.assign(raid, { phase: 'outbound', position: destination(AT, 90, 2), enduranceEnds: state.time + 9e4, detected: state.time })
+  beginAttack(state, world, raid, state.taskForces[0]!)
+  const found = state.ships.find(each => each.id === ship)!
+  found.battle!.speedKnots = knots ?? found.battle!.speedKnots
+  state.hot = true
+  return { world, state, raid, ship: found }
+}
+
+/** Runs an attack out, a second at a time. `each` is called before every tick. */
+function runOut(state: SimState, world: World, raid: Flight, each: () => void = () => undefined): void {
+  for (let second = 0; second < 1200 && raid.attack!.ended === undefined; second++) {
+    each()
+    tick(state, world)
+  }
+}
+
+/** Keeps a ship on her course and speed, as if her captain did nothing. */
+function holdOn(ship: ShipState): () => void {
+  ship.conned = true
+  ship.helm = { heading: ship.battle!.heading, speedKnots: ship.battle!.speedKnots }
+  return () => undefined
+}
+
+/** Hits for each torpedo dropped, over so many trials of one recorded attack: from both bows by turns, or all from one side, from between two ranges. */
+function torpedoHits(trials: number, what: Omit<Scene, 'seed'>, yards: [number, number], options: { oneSide?: boolean; holding?: boolean } = {}): number {
+  let hits = 0
+  let dropped = 0
+  for (let seed = 1; seed <= trials; seed++) {
+    const { world, state, raid, ship } = scene({ ...what, seed })
+    if (options.holding) holdOn(ship)
+    raid.attack!.sections.forEach((section, index) => {
+      section.dropYards = yards[0] + (yards[1] - yards[0]) * (((seed * 7 + index * 13) % 20) / 19)
+    })
+    runOut(state, world, raid, () => {
+      if (!options.oneSide) return
+      for (const section of raid.attack!.sections) if (section.at - 60 === state.time) section.commit = { time: state.time, shipId: ship.id, from: (ship.battle!.heading + 40) % 360 }
+    })
+    for (const section of raid.attack!.sections) {
+      hits += section.run?.torpedoHits ?? 0
+      dropped += section.run?.dropped ?? 0
+    }
+  }
+  return hits / dropped
+}
+
+// The fourteen that went for her were two carriers' squadrons, Shokaku's and Zuikaku's.
+const LEXINGTON = { ship: 'lexington', knots: 30, aircraft: 'b5n2', squadrons: [8, 6], experience: 'veteran', time: timeFromGmt(1942, 5, 8, 0, 0) } as const
+const ENTERPRISE = { ship: 'enterprise', knots: 28, aircraft: 'b5n2', squadrons: [9], experience: 'veteran', time: timeFromGmt(1942, 10, 26, 0, 0) } as const
+const YORKTOWN = { ship: 'yorktown', knots: 19, aircraft: 'b5n2', squadrons: [5], experience: 'veteran', time: timeFromGmt(1942, 6, 4, 2, 0) } as const
+const SHOKAKU = { ship: 'shokaku', knots: 34, aircraft: 'tbd-1', squadrons: [12], experience: 'trained', time: timeFromGmt(1942, 5, 8, 0, 0) } as const
+
+/** How many trials of each. Two hundred were run when the pilots' errors were set (`doc/verification.md`); these are enough to see them move. */
+const TRIALS = 60
+
+describe('torpedoes from the air, against four recorded attacks', () => {
+  it('hit Lexington, 8 May 1942: two hits, from both bows at 500 to 1,200 yards', () => {
+    const rate = torpedoHits(TRIALS, LEXINGTON, [500, 1200])
+    expect(rate).toBeGreaterThan(0.08)
+    expect(rate).toBeLessThan(0.3)
+  })
+
+  it('miss Enterprise, 26 October 1942: none of nine, at 1,000 to 2,000 yards', () => {
+    expect(torpedoHits(TRIALS, ENTERPRISE, [1000, 2000])).toBeLessThan(0.08)
+  })
+
+  it('hit Yorktown, slowed to 19 knots, 4 June 1942: two of four or five, at 500 to 900 yards', () => {
+    const rate = torpedoHits(TRIALS, YORKTOWN, [500, 900])
+    expect(rate).toBeGreaterThan(0.25)
+    expect(rate).toBeLessThan(0.6)
+  })
+
+  it('miss Shokaku, 8 May 1942: all from one side at 900 to 1,100 yards', () => {
+    expect(torpedoHits(TRIALS, SHOKAKU, [900, 1100], { oneSide: true })).toBeLessThan(0.08)
+  })
+})
+
+describe('the helm', () => {
+  it('halves the torpedo hits on a 28-knot carrier attacked from both bows, or better', () => {
+    expect(torpedoHits(TRIALS, ENTERPRISE, [1000, 1500], { holding: true })).toBeGreaterThan(2 * torpedoHits(TRIALS, ENTERPRISE, [1000, 1500]))
+  })
+
+  it('cuts the bombs that hit her from dive bombers by a third, to about one in four', () => {
+    const bombed = (holding: boolean): number => {
+      let hits = 0
+      let dropped = 0
+      for (let seed = 1; seed <= TRIALS; seed++) {
+        const { world, state, raid, ship } = scene({ ship: 'enterprise', knots: 30, aircraft: 'sbd-3', squadrons: [18], experience: 'trained', time: ENTERPRISE.time, seed })
+        if (holding) holdOn(ship)
+        // The first section's bombs, before any damage slows her.
+        runOut(state, world, raid, () => {
+          delete ship.damage
+        })
+        for (const section of raid.attack!.sections) {
+          hits += section.run?.bombHits ?? 0
+          dropped += section.run?.dropped ?? 0
+        }
+      }
+      return hits / dropped
+    }
+    const evading = bombed(false)
+    expect(bombed(true)).toBeGreaterThan(1.4 * evading)
+    expect(evading).toBeGreaterThan(0.15)
+    expect(evading).toBeLessThan(0.33)
+  })
+
+  it('is left alone by her staff when the player has the conn', () => {
+    const { world, state, raid, ship } = scene({ ...ENTERPRISE })
+    runOut(state, world, raid, () => undefined)
+    expect(raid.attack!.ended).toBeDefined()
+    const conned = scene({ ...ENTERPRISE })
+    expect(applyCommand(conned.state, conned.world, 'allies', { type: 'TakeConn', shipId: 'enterprise' })).toEqual({ ok: true })
+    expect(applyCommand(conned.state, conned.world, 'allies', { type: 'SetHelm', shipId: 'enterprise', heading: 90, speedKnots: 20 })).toEqual({ ok: true })
+    runOut(conned.state, conned.world, conned.raid)
+    expect(conned.ship.battle!.heading).toBeCloseTo(90, 0)
+    expect(ship.battle!.heading).not.toBeCloseTo(90, 0)
+  })
+})
+
+describe('an air action', () => {
+  it('gives the ships places of their own, steps by the second while sections go in, and puts the force back on its route', () => {
+    const { world, state, raid } = scene({ ...ENTERPRISE, escorts: ['northampton', 'balch'] })
+    const force = state.taskForces[0]!
+    force.route = [destination(AT, 0, 200)]
+    expect(state.airActions.map(action => action.taskForceId)).toEqual([force.id])
+    advanceSeconds(state, world, 60)
+    expect(tickSeconds(state)).toBe(1)
+    const places = force.shipIds.map(id => state.ships.find(ship => ship.id === id)!.battle!.position)
+    expect(distanceNmi(places[0]!, places[1]!)).toBeGreaterThan(0.2)
+    runOut(state, world, raid)
+    state.flights = []
+    advanceSeconds(state, world, 600)
+    expect(state.airActions).toEqual([])
+    expect(force.battle).toBeUndefined()
+    expect(state.ships.every(ship => ship.battle === undefined)).toBe(true)
+    expect(force.route.length).toBeGreaterThan(0)
+  })
+
+  it('puts torpedoes in the water, which run at their own speed and hit a ship that holds on', () => {
+    const { world, state, raid, ship } = scene({ ...ENTERPRISE, squadrons: [3] })
+    holdOn(ship)
+    raid.attack!.sections[0]!.dropYards = 600
+    while (state.torpedoes.length === 0 && raid.attack!.ended === undefined) tick(state, world)
+    const torpedo = state.torpedoes[0]!
+    expect(torpedo).toMatchObject({ knots: 42, sighted: true, air: { flightId: raid.id, section: 0 } })
+    expect(rangeYards(torpedo.position, ship.battle!.position)).toBeLessThan(800)
+    // The strike has turned for home; its report waits for them.
+    expect(raid.phase).toBe('returning')
+    expect(raid.attack!.ended).toBeUndefined()
+    runOut(state, world, raid)
+    expect(raid.attack!.sections[0]!.run!.torpedoHits).toBe(ship.damage?.torpedoHits ?? 0)
+    expect(state.messages.find(message => message.kind === 'strikeAttacked')!.time).toBe(raid.attack!.ended)
+  })
+
+  it('launches nothing from a carrier that is dodging', () => {
+    const { world, state, raid, ship } = scene({ ...ENTERPRISE })
+    state.squadrons.push({ id: state.nextId++, side: 'allies', name: 'VF-10', aircraft: 'f4f-4', home: { shipId: ship.id }, strength: 8, experience: 'trained', servicing: [] })
+    const patrol = planFlight(state, world, 'allies', { mission: 'cap', parts: [{ squadronId: state.squadrons.at(-1)!.id, count: 8 }] }) as Flight
+    patrol.phase = 'ready'
+    patrol.phaseEnds = state.time
+    let away = 0
+    runOut(state, world, raid, () => {
+      if (Math.abs(ship.battle!.turnRate) > 0.3 && patrol.phase === 'launching') away = Math.max(away, patrol.moved)
+    })
+    expect(away).toBeLessThan(8)
+  })
+
+  it('goes the same way, second by second, from the same seed', () => {
+    const played = (): string => {
+      const { world, state, raid } = scene({ ...LEXINGTON, seed: 7 })
+      runOut(state, world, raid)
+      return JSON.stringify(state)
+    }
+    expect(played()).toBe(played())
+  })
+})
+
+describe('the neighbours\' guns', () => {
+  it('cover a ship within 2,500 yards, less further off, and not at all from 5,000', () => {
+    expect(neighbourShare(2000)).toBe(0.3)
+    expect(neighbourShare(2500)).toBe(0.3)
+    expect(neighbourShare(3750)).toBeCloseTo(0.15, 5)
+    expect(neighbourShare(5000)).toBe(0)
+  })
+})

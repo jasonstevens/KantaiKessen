@@ -8,7 +8,7 @@ import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
-import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns } from './squadrons.ts'
+import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns, torpedoesRunning } from './squadrons.ts'
 import { holdStrike, planStrike } from './planStrike.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
@@ -76,7 +76,7 @@ export function detectFlights(state: SimState, world: World): void {
       break
     }
   }
-  state.flights = state.flights.filter(flight => flightCount(flight) > 0)
+  state.flights = state.flights.filter(flight => flightCount(flight) > 0 || torpedoesRunning(state, flight))
 }
 
 /** Every squadron by its home, for one pass of the staff. */

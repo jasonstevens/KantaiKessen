@@ -228,6 +228,13 @@ export interface AttackSection {
   at: SimTime
   /** The bearing, from the target, it comes in on. */
   from: number
+  /**
+   * Once it is going in on a ship under way: since when, the ship, the bearing from her it comes in on, and for a dive
+   * section the line of its dive and where its sights came off her.
+   */
+  commit?: { time: SimTime; shipId: string; from: number; line?: number; mark?: Position }
+  /** How far off its torpedoes were dropped, in yards. */
+  dropYards?: number
   /** The ship its squadron was told off for, at sea. */
   aim?: string
   /** Once it has gone in: what it went for, where she was, and what came of it. */
@@ -239,6 +246,8 @@ export interface SectionRun {
   shipId?: string
   /** Where the ship it went for was when it released, or the base it bombed. */
   position: Position
+  /** Where a torpedo section dropped. */
+  from?: Position
   /** The anti-aircraft fire it flew through, as the model weighs it. */
   fire: number
   /** Shot down by that fire, and how many were left to drop. */
@@ -263,7 +272,7 @@ export interface StrikeAttack {
   baseId?: string
   what?: 'airfield' | 'locks' | 'ships'
   began: SimTime
-  /** When the last section had gone in and the strike turned for home. */
+  /** When the last section had gone in, the strike had turned for home and its torpedoes had run. */
   ended?: SimTime
   /** The bearing from the force or the base the strike came in on. */
   approach: number

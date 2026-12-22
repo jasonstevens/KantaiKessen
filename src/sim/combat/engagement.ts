@@ -491,6 +491,14 @@ function report(state: SimState, world: World, ship: ShipState, what: string): v
   }
 }
 
+/** An air torpedo's hit, into the run of the section that dropped it. */
+function countAirHit(state: SimState, air: { flightId: number; section: number }): void {
+  const run = state.flights.find(flight => flight.id === air.flightId)?.attack?.sections[air.section]?.run
+  if (!run) return
+  run.torpedoHits++
+  run.claimed++
+}
+
 /** Whether a raid is going in on a force whose ships have places of their own for it: that is stepped by the second. */
 function attackedFromTheAir(state: SimState): boolean {
   return state.airActions.length > 0 && state.flights.some(flight => flight.attack?.taskForceId !== undefined && flight.attack.ended === undefined && state.airActions.some(action => action.taskForceId === flight.attack?.taskForceId))
@@ -667,6 +675,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     for (const event of stepTorpedoes(state, world, inBattle, seconds)) {
       const struck = ships.get(event.shipId)
       if (event.kind === 'hit') {
+        if (event.air) countAirHit(state, event.air)
         state.effects.push({ time: state.time, kind: 'torpedoHit', position: event.position, side: event.side })
         if (struck) report(state, world, struck, 'by a torpedo')
       }

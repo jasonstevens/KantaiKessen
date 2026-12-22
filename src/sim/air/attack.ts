@@ -1,5 +1,6 @@
 import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
+import { rangeYards } from '../combat/kinematics.ts'
 import { reliability } from '../combat/torpedo.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
@@ -12,6 +13,7 @@ import { objectiveWeight, objectivesOfShip } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
+import { dropBombs, dropTorpedoes } from './drop.ts'
 import { fireLoad } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, reach, seesLevel, stationOf, weaponOf } from './height.ts'
@@ -376,7 +378,7 @@ export function tellOff(state: SimState, world: World, raid: Flight, sections: A
 }
 
 /** The ship a section goes for: its squadron's, most of the time, while she is afloat and manned; else one by lot, by worth. */
-function chooseShip(state: SimState, world: World, raid: Flight, section: AttackSection, live: readonly Target[]): Target {
+export function chooseShip(state: SimState, world: World, raid: Flight, section: AttackSection, live: readonly Target[]): Target {
   const told = section.aim === undefined ? undefined : live.find(target => target.ship.id === section.aim && target.ship.damage?.abandoned === undefined)
   if (told && roll(state) < FOLLOW_SHARE) return told
   const worth = worthTo(state, world, raid)
@@ -397,25 +399,38 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   if (!squadron || !aircraft) return undefined
   const live = targets.filter(target => !target.ship.sunk)
   if (live.length === 0) return undefined
-  let heavyAll = 0
-  for (const target of targets) heavyAll += target.flak.heavy
   const { torpedo } = weaponOf(world, aircraft, stationary)
   const dive = aircraft.role === 'diveBomber'
   const level = !torpedo && !dive
-  const target = chooseShip(state, world, raid, section, live)
+  const target = live.find(candidate => candidate.ship.id === section.commit?.shipId) ?? chooseShip(state, world, raid, section, live)
+  let neighbours = 0
+  for (const other of targets) if (other !== target) neighbours += other.flak.heavy * neighbourShare(rangeYards(other.position, target.position))
   // Her own guns, and a share of her neighbours' heavy ones; level bombers fly above the light guns.
-  const fire = (level ? 0.5 * target.flak.heavy : target.flak.heavy + target.flak.light) + 0.3 * (heavyAll - target.flak.heavy) * (level ? 0.5 : 1)
+  const fire = (level ? 0.5 * target.flak.heavy : target.flak.heavy + target.flak.light) + neighbours * (level ? 0.5 : 1)
   const exposure = torpedo ? 1.5 : 1
   const downed = lose(state, raid, [section.part], chance(state, section.count * Math.min(0.5, 1 - Math.exp((-fire * exposure) / 400)) * fragility(aircraft) * (0.5 + roll(state))))
   const dropping = section.count - downed
   const run: SectionRun = { shipId: target.ship.id, position: { ...target.position }, fire, downed, dropped: dropping, bombHits: 0, torpedoHits: 0, nearMisses: 0, claimed: 0 }
-  // By its kind of attack, its crew, her size and how she can turn away, the fire it flew through and the cloud.
+  // A dive bomber is committed once it tips over, and comes down through a gap in the cloud; fire and cloud spoil it least.
+  const spoiled = (1 - Math.min(dive ? 0.25 : 0.4, fire / 150)) * (harried ? 0.85 : 1) * (1 - 0.4 * weather.cloud * (torpedo ? 0.3 : dive ? 0.6 : 1))
+  const bombKg = raid.bombKg ?? aircraft.bombs?.kg ?? 100
+  const hit = (along: number): void => {
+    const carrier = target.shipClass.aircraft.flightDeck !== undefined
+    const aboard = carrier ? fireLoad(state, world, target.ship.id, raid.met?.warned ?? raid.detected !== undefined) : 0
+    applyBombHit(context, target.ship, { bombKg, along, level, aircraft: aboard })
+    if (carrier) wreckAboard(state, target.ship.id, 0.25)
+  }
+  // At a ship with a place and a motion of her own, what is let go falls or runs where it was aimed (`drop.ts`).
+  if (target.ship.battle && !stationary && !level) {
+    if (torpedo && aircraft.torpedo) dropTorpedoes(state, raid, section, target.ship, run, aircraft.torpedo, torpedo, squadron.experience)
+    else dropBombs(state, world, section, target.ship, run, EXPERIENCE_FACTOR[squadron.experience] * spoiled, bombKg, hit)
+    return run
+  }
+  // Else by its kind of attack, its crew, her size and how she can turn away, the fire it flew through and the cloud.
   // A bomb dropped from height on a ship lying still hits about one time in fifty; on one under way, far fewer.
   const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.02 : 0.008
   const size = clamp(target.shipClass.dimensions.lengthM / 240, 0.35, 1.2) * (target.shipClass.type === 'destroyer' ? 0.6 : 1)
   const evading = level && target.knots < 1 ? 1 : target.knots >= 20 ? 1 : target.knots >= 8 ? 1.4 : 2
-  // A dive bomber is committed once it tips over, and comes down through a gap in the cloud; fire and cloud spoil it least.
-  const spoiled = (1 - Math.min(dive ? 0.25 : 0.4, fire / 150)) * (harried ? 0.85 : 1) * (1 - 0.4 * weather.cloud * (torpedo ? 0.3 : dive ? 0.6 : 1))
   const each = Math.min(0.9, base * EXPERIENCE_FACTOR[squadron.experience] * size * evading * spoiled)
   const drops = torpedo ? 1 : (aircraft.bombs?.count ?? 1)
   for (let plane = 0; plane < dropping; plane++) {
@@ -428,12 +443,8 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
       continue
     }
     // A dive bomber or a pattern lands one of its bombs, or none; the rest fall wide, and one now and then close alongside.
-    const bombKg = raid.bombKg ?? aircraft.bombs?.kg ?? 100
     if (roll(state) < Math.min(0.9, each * (level ? drops : 1))) {
-      const carrier = target.shipClass.aircraft.flightDeck !== undefined
-      const aboard = carrier ? fireLoad(state, world, target.ship.id, raid.met?.warned ?? raid.detected !== undefined) : 0
-      applyBombHit(context, target.ship, { bombKg, along: 0.05 + 0.9 * roll(state), level, aircraft: aboard })
-      if (carrier) wreckAboard(state, target.ship.id, 0.25)
+      hit(0.05 + 0.9 * roll(state))
       run.bombHits++
     } else if (roll(state) < 0.12) {
       applyNearMiss(context, target.ship, bombKg, 0.05 + 0.9 * roll(state), roll(state) < 0.5 ? 'port' : 'starboard')
@@ -441,6 +452,18 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
     }
   }
   return run
+}
+
+/**
+ * The share of a neighbour's heavy guns that cover a ship, by how far off she is: New Orleans at 4,300 yards was "too
+ * far away to render effective assistance", and the lesson drawn at Coral Sea put the screen at 1,500 to 2,500.
+ */
+const NEIGHBOUR_SHARE = 0.3
+const NEIGHBOUR_NEAR_YARDS = 2500
+const NEIGHBOUR_FAR_YARDS = 5000
+
+export function neighbourShare(yards: number): number {
+  return NEIGHBOUR_SHARE * clamp((NEIGHBOUR_FAR_YARDS - yards) / (NEIGHBOUR_FAR_YARDS - NEIGHBOUR_NEAR_YARDS), 0, 1)
 }
 
 /** A section's run counted into a raid's totals. */

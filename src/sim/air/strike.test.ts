@@ -105,6 +105,8 @@ describe('a strike as it goes in', () => {
       for (const section of attack.sections) if (section.run) expect(section.at).toBeLessThanOrEqual(state.time)
     }
     expect(raid.phase).toBe('returning')
+    // It has turned for home; what its torpedoes did is known once they have run.
+    until(state, () => attack.ended !== undefined)
     expect(attack.ended).toBeGreaterThanOrEqual(attack.began + RELEASE.dive.first)
     expect(raid.armed).toBe(false)
     // The reports go out as it leaves, on both sides.
@@ -168,12 +170,13 @@ describe('the fighters on the way in', () => {
 describe('what each side sees of a strike', () => {
   it('shows the side that flew it its claims, and the side it fell on its own ships hit, even unreported', () => {
     const { state, raid } = strike()
+    // As the force was when it came: one sunk under the attack is off its list by the end.
+    const japanIds = new Set(state.taskForces.find(taskForce => taskForce.side === 'japan')!.shipIds)
     until(state, () => raid.attack?.ended !== undefined)
     const flown = buildView(state, world, 'allies').flights.find(flight => flight.id === raid.id)!
     const fell = buildView(state, world, 'japan').raids.find(each => each.id === raid.id)!
     expect(flown.attack!.sections.length).toBe(raid.attack!.sections.length)
     expect(fell).toBeDefined()
-    const japanIds = new Set(state.taskForces.find(taskForce => taskForce.side === 'japan')!.shipIds)
     raid.attack!.sections.forEach((section, index) => {
       const own = flown.attack!.sections[index]!
       const theirs = fell.attack!.sections[index]!

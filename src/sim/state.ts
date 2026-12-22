@@ -289,6 +289,8 @@ export interface Torpedo {
   armsInNmi?: number
   /** Sighted by the other side. */
   sighted?: boolean
+  /** Dropped by an aircraft: its flight, and which section of its attack, by index. */
+  air?: { flightId: number; section: number }
 }
 
 /** Something to draw for a few seconds: where a salvo fell, a hit. */

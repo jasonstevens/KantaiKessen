@@ -204,6 +204,11 @@ export function staffRuns(state: SimState, home: Home, side: Side): boolean {
   return airOrderOf(state, home).staff ?? 'baseId' in home
 }
 
+/** Whether a strike's torpedoes are still in the water: its report waits for them, though none of it be left. */
+export function torpedoesRunning(state: SimState, flight: Flight): boolean {
+  return flight.attack !== undefined && flight.attack.ended === undefined && state.torpedoes.some(torpedo => torpedo.air?.flightId === flight.id)
+}
+
 /** Takes aircraft out of a flight for good, from the parts given, each chosen by how many it has. Returns how many went. */
 export function lose(state: SimState, flight: Flight, indices: number[], count: number): number {
   let lost = 0

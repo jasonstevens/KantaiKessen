@@ -198,6 +198,8 @@ export interface TorpedoEvent {
   shipId: string
   position: Position
   side: 'allies' | 'japan'
+  /** An air torpedo's flight and section. */
+  air?: { flightId: number; section: number }
 }
 
 /** Runs every torpedo on for a number of seconds, and explodes those that meet an enemy hull. */
@@ -231,8 +233,9 @@ export function stepTorpedoes(state: SimState, world: World, targets: ShipState[
     }
     if (struck) {
       const data = world.data.torpedoes[torpedo.torpedo]
-      const works = data !== undefined && torpedo.armsInNmi === undefined && goesOff(data, state.time, Math.abs(Math.sin(((torpedo.course - (struck.battle?.heading ?? 0)) * Math.PI) / 180)), classOf(world.data, struck.id)?.dimensions.draughtM ?? 5, () => nextRandom(state.random, state.seed, 'torpedo'))
-      events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side })
+      // One dropped from the air was tried for its faults as it went in (`air/drop.ts`).
+      const works = data !== undefined && torpedo.armsInNmi === undefined && (torpedo.air !== undefined || goesOff(data, state.time, Math.abs(Math.sin(((torpedo.course - (struck.battle?.heading ?? 0)) * Math.PI) / 180)), classOf(world.data, struck.id)?.dimensions.draughtM ?? 5, () => nextRandom(state.random, state.seed, 'torpedo')))
+      events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side, ...(torpedo.air && { air: torpedo.air }) })
       if (works && data) applyTorpedoHit({ state, world }, struck, { along, from: across > 0 ? 'starboard' : 'port', warheadKg: data.warheadKg })
       continue
     }

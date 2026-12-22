@@ -6,6 +6,7 @@ import type { SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { CAP_COVER_NMI } from './attack.ts'
+import { helmUnderAttack } from './helm.ts'
 import { stepAttack } from './strike.ts'
 import type { Flight } from './types.ts'
 import { inPort } from './wind.ts'
@@ -66,11 +67,13 @@ export function underAirAttack(state: SimState): Set<number> {
 export function airActionStep(state: SimState, world: World): void {
   if (state.airActions.length === 0) return
   const kept: typeof state.airActions = []
+  const ships = shipsById(state)
   for (const action of state.airActions) {
     const taskForce = state.taskForces.find(candidate => candidate.id === action.taskForceId)
     if (!taskForce) continue
     for (const flight of [...state.flights]) if (flight.attack?.taskForceId === taskForce.id && flight.attack.ended === undefined) stepAttack(state, world, flight)
     if (state.flights.some(flight => presses(flight, taskForce))) action.pressed = state.time
+    if (state.hot) helmUnderAttack(state, world, taskForce, taskForce.shipIds.flatMap(id => ships.get(id) ?? []))
     if (state.time - action.pressed > AIR_ACTION_QUIET_SECONDS) continue
     kept.push(action)
     if (taskForce.battle && taskForce.battle.mode === 'orders' && !state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) && state.time % 60 === 0) {

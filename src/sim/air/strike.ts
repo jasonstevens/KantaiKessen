@@ -3,8 +3,9 @@ import type { SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
-import { type AttackResult, CAP_COVER_NMI, RELEASE, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, meetRetiring, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
-import { chance, flightCount, partsOf } from './squadrons.ts'
+import { type AttackResult, type Target, CAP_COVER_NMI, RELEASE, addRun, bombsOnField, chooseShip, divedAway, harbourTargets, meetRaid, meetRetiring, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
+import { chance, flightCount, partsOf, torpedoesRunning } from './squadrons.ts'
+import { BOMB_LAG_SECONDS, DIVE_SECONDS, TORPEDO_RUN_IN_SECONDS, sightOn } from './drop.ts'
 import { openAirAction } from './action.ts'
 import { foundBy, watcherOver } from './direction.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
@@ -139,12 +140,12 @@ export function stepAttack(state: SimState, world: World, flight: Flight): void 
   }
   const taskForce = state.taskForces.find(candidate => candidate.id === attack.taskForceId)
   if (taskForce) flight.position = { ...taskForce.position }
-  const due = attack.sections.filter(section => !section.run && section.at <= state.time).sort((a, b) => a.at - b.at)
-  if (taskForce && due.length > 0) {
+  if (taskForce && attack.sections.some(section => !section.run && section.at - leadOf(section) <= state.time)) {
     // Her speed and guns as they are now: a ship slowed or silenced by the sections before is easier for the next.
     const targets = shipTargets(state, world, taskForce)
     const weather = weatherAt(state.seed, state.time, taskForce.position)
-    for (const section of due) {
+    for (const section of attack.sections) if (!section.run && section.at - leadOf(section) <= state.time) goIn(state, world, flight, section, targets)
+    for (const section of attack.sections.filter(each => !each.run && each.at <= state.time).toSorted((a, b) => a.at - b.at)) {
       const run = runSection(state, world, flight, section, targets, isHarried(flight, section), false, weather)
       if (!run) continue
       run.claimed = run.bombHits + run.torpedoHits + chance(state, run.dropped * FALSE_CLAIMS)
@@ -154,7 +155,39 @@ export function stepAttack(state: SimState, world: World, flight: Flight): void 
   // Done when every section has gone in, or there is nothing left to go in against.
   const waiting = attack.sections.some(section => !section.run && section.at > state.time)
   if (taskForce && waiting && shipTargets(state, world, taskForce).some(target => !target.ship.sunk)) return
+  if (flight.phase === 'attacking') {
+    if (taskForce) meetRetiring(state, world, flight, taskForce.position)
+    flight.armed = false
+    turnHomeAfter(flight)
+  }
+  // It is on its way home; what its torpedoes did is known when they have run.
+  if (torpedoesRunning(state, flight) && state.time - Math.max(...attack.sections.map(section => section.at)) < TORPEDO_WATCH_SECONDS) return
   finishAttack(state, world, flight, taskForce)
+}
+
+/** A strike's report waits this long at most for its last torpedoes. */
+const TORPEDO_WATCH_SECONDS = 180
+
+/** How long before it strikes a section is seen to be going in on a ship. */
+function leadOf(section: AttackSection): number {
+  return section.kind === 'torpedo' ? TORPEDO_RUN_IN_SECONDS : section.kind === 'dive' ? DIVE_SECONDS : 0
+}
+
+/** A section goes in on a ship under way: it picks her and settles its line, and a dive section's sights come off her in its last seconds. */
+function goIn(state: SimState, world: World, flight: Flight, section: AttackSection, targets: Target[]): void {
+  if (section.kind !== 'torpedo' && section.kind !== 'dive') return
+  const live = targets.filter(target => !target.ship.sunk && target.ship.battle)
+  if (live.length === 0) return
+  let ship = live.find(target => target.ship.id === section.commit?.shipId)?.ship
+  if (!ship) {
+    // The ship it was going in on has gone: it comes round again on another.
+    if (section.commit) section.at = state.time + leadOf(section)
+    ship = chooseShip(state, world, flight, section, live).ship
+    const nth = flight.attack?.sections.filter(other => other.part === section.part).indexOf(section) ?? 0
+    const heading = ship.battle?.heading ?? 0
+    section.commit = { time: state.time, shipId: ship.id, from: section.kind === 'torpedo' ? comesInFrom('torpedo', nth, section.from, heading) : section.from, ...(section.kind === 'dive' && { line: heading }) }
+  }
+  if (section.kind === 'dive' && ship.battle && state.time >= section.at - BOMB_LAG_SECONDS) section.commit = { ...(section.commit as NonNullable<AttackSection['commit']>), mark: section.commit?.mark ?? sightOn(state, ship.battle) }
 }
 
 /** Over a base: each section whose moment has come goes in, at what is there then; once the last is through, home. */
@@ -213,11 +246,8 @@ function finishAttack(state: SimState, world: World, flight: Flight, taskForce: 
     claimed.bombs += section.run.bombHits + (section.kind === 'torpedo' ? 0 : falsely)
     claimed.torpedoes += section.run.torpedoHits + (section.kind === 'torpedo' ? falsely : 0)
   }
-  if (taskForce) meetRetiring(state, world, flight, taskForce.position)
   if (taskForce) reportAttack(state, world, flight, taskForce, result, claimed, attack.before, flight.met)
   else flight.report = 'The ships it went for were gone.'
-  flight.armed = false
-  turnHomeAfter(flight)
 }
 
 function turnHomeAfter(flight: Flight): void {

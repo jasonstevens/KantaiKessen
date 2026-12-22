@@ -12,7 +12,7 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf } from './squadrons.ts'
+import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, torpedoesRunning } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
 
@@ -528,6 +528,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   const info = homeInfo(state, world, flight.home)
   const count = flightCount(flight)
   if (count <= 0) {
+    // None left, but their torpedoes are still running.
+    if (torpedoesRunning(state, flight)) return
     state.flights = state.flights.filter(candidate => candidate !== flight)
     return
   }
