@@ -483,7 +483,7 @@ types' silhouettes (`art/silhouettes/README.md`).
 
 ## Night fighting (12 December 2026)
 
-- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`): whether its
+- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`, or `<navy>-<year>-<month>` for a second change in one year): whether its
   ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
   ships has one from the war's opening; two of one navy may not start the same day (`checkData`).
 - Each also says whether its ships fired torpedoes before opening gunfire (`torpedoesFirst`) and fought from a radar

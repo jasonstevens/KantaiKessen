@@ -221,7 +221,11 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`nightFighting: ${navy} has two entries from one day.`)
   }
   for (const [id, entry] of Object.entries(data.nightFighting)) {
-    if (id !== `${entry.navy}-${entry.from.slice(0, 4)}`) problems.push(`nightFighting/${id}: is named for its navy and the year it holds from, "${entry.navy}-${entry.from.slice(0, 4)}".`)
+    // A navy's second change in one year is named for its month too.
+    const year = entry.from.slice(0, 4)
+    const second = Object.values(data.nightFighting).some(other => other.navy === entry.navy && other.from.startsWith(year) && other.from < entry.from)
+    const name = `${entry.navy}-${second ? entry.from.slice(0, 7) : year}`
+    if (id !== name) problems.push(`nightFighting/${id}: is named for its navy and when it holds from, "${name}".`)
   }
 
   if (Object.values(data.bases).filter(base => base.canal).length > 1) problems.push('bases: more than one holds the Panama Canal\'s locks.')
