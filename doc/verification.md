@@ -475,20 +475,46 @@ Where the runs still depart:
 
 ### With the staff's fleets (22 December 2026)
 
-200 days, both sides the staff's, without the staff's fleets and with them. "Score" is Japan against history on
-the last day; ships are warships of destroyer size and up, less escorts.
+200 days, both sides the staff's, without the staff's fleets and with them, eight pairs: seeds 1 (December) and 1 to 3
+(June) before the sourced ship and aircraft data were merged, and 1 and 2 of each start after. The fleets were as first built,
+their commanders ashore. "Score" is Japan against history on the last day; ships are warships of destroyer size and
+up, less escorts.
 
 | Start, seed | Score without | With | Allies' ships lost without | With | Japan's without | With |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8 December 1941, 1 | -20.1 | -27.9 | 26 | 33 | 17 | 20 |
-| 8 June 1942, 1 | -9.4 | -44.6 | 17 | 19 | 5 | 46 |
-| 8 June 1942, 2 | 18.6 | -27.4 | 19 | 6 | 8 | 32 |
-| 8 June 1942, 3 | -24.8 | -32.4 | 13 | 18 | 46 | 40 |
+| December 1941, 1, before the merge | -20.1 | -27.9 | 26 | 33 | 17 | 20 |
+| June 1942, 1, before | -9.4 | -44.6 | 17 | 19 | 5 | 46 |
+| June 1942, 2, before | 18.6 | -27.4 | 19 | 6 | 8 | 32 |
+| June 1942, 3, before | -24.8 | -32.4 | 13 | 18 | 46 | 40 |
+| December 1941, 1, after | -27.6 | -8.4 | 27 | 24 | 20 | 12 |
+| December 1941, 2, after | 7.6 | -22.0 | 35 | 31 | 13 | 16 |
+| June 1942, 1, after | -53.2 | -61.0 | 10 | 5 | 41 | 43 |
+| June 1942, 2, after | -41.7 | -20.2 | 11 | 11 | 48 | 32 |
 
-- With no fleet formed, seed 1 of each start is the same war as before fleets were built, line for line.
-- The score is lower for Japan with fleets in all four. Without them the June 1942 score runs from 18.6 to -24.8 by the
-  seed alone, so four pairs don't settle how much of it is the fleets' doing. The cause has not been looked for, and
-  nothing has been tuned to it.
+- **No effect is shown.** With fleets less without, the score is -11.7 on average with a spread (standard deviation) of
+  24.4 between pairs, 1.35 standard errors from none; Japan's ships lost +5.4, spread 18.5; the Allies' -1.4, spread 6.3.
+  Eight pairs would show only a large effect.
+- **What the extra losses are.** In June 1942 most of Japan's losses, with fleets or without, are off Guadalcanal and
+  Tulagi while the Allies hold the airfield: covering and landing forces lie or come there day after day under its bombers
+  until the last ship is sunk (81 of 89 ships in the two June wars without fleets after the merge, bombs sinking 80). A
+  covering force goes home only for fuel or when its days are up, whatever it has lost (`hourOfMissions`,
+  `src/sim/ai/theatre.ts`). A seed in which Japan retakes Guadalcanal in August and keeps it, as 1 and 2 did without fleets
+  before the merge, loses 5 or 8 ships; one in which it doesn't loses 32 to 48.
+- **Not the fleets' orders.** Kondo's to the Second Fleet, over the forces lost to the end of October, were the staff's
+  standard ones, which change no number.
+- With no fleet formed, seed 1 of each start is the same war as before fleets were built, line for line (tried before the
+  sourced data were merged).
+
+Since then the staff's fleet orders go by the fleet's task and strength, their commanders go to sea with the main force, and
+surface battles are merged. Two pairs on that code, one seed of each start, show no more than that it plays:
+
+| Start, seed | Score without | With | Allies' ships lost without | With | Japan's without | With |
+| --- | --- | --- | --- | --- | --- | --- |
+| December 1941, 1 | -93.4 | -46.8 | 24 | 25 | 34 | 31 |
+| June 1942, 1 | -22.3 | -44.6 | 18 | 17 | 16 | 44 |
+
+In the second, 38 of Japan's 44 are bombed in October: 19 in runs to Tulagi, the rest covering and striking forces about it and
+ships disabled there. 26 were under Kondo's orders, again the standard ones, and 12 in no fleet.
 
 ### Earlier findings
 
