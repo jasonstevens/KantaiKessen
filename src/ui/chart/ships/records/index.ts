@@ -119,6 +119,7 @@ import { newMexico } from './new-mexico.ts'
 import { newOrleans } from './new-orleans.ts'
 import { northCarolina } from './north-carolina.ts'
 import { northampton } from './northampton.ts'
+import { o19 } from './o-19.ts'
 import { omaha } from './omaha.ts'
 import { omahaTenGun } from './omaha-ten-gun.ts'
 import { oyodo, oyodo1944 } from './oyodo.ts'
@@ -333,6 +334,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   norfolk: london,
   'north-carolina': northCarolina,
   northampton,
+  'o-19': o19,
   omaha,
   'omaha-ten-gun': omahaTenGun,
   oyodo,

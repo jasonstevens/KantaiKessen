@@ -1635,6 +1635,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // O 20's plan from above by the design office, joined from the archive's three photographs by the lines they
+  // share, in register by points along its centre line. Heights are read by hand off the outside view.
+  'o-19': {
+    file: 'o-19-nlna-1937.png',
+    centre: 139,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   omaha: {
     // Omaha's booklet of general plans of 1943 (Internet Archive, public domain): the upper deck plan, with the
     // main deck plan's stern aft of the after gun platform, in register by the bows and the stacks, each inverted
