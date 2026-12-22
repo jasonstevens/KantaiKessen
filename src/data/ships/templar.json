@@ -1,0 +1,21 @@
+{
+  "name": "Templar",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1943-02-15",
+  "joins": {
+    "date": "1943-09-29",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1944-08-14",
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as target"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Templar (P316)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Templar, her dated events (uboat.net/allies/warships/ship/3509.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 29 September 1943, the day she arrived (uboat.net). She leaves on 14 August 1944, the day she sailed from the theatre for good (uboat.net)."
+}

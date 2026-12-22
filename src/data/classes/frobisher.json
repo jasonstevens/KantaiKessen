@@ -1,0 +1,135 @@
+{
+  "name": "Hawkins class (Frobisher)",
+  "navy": "britain",
+  "type": "heavyCruiser",
+  "asOf": "1942-03-31",
+  "displacement": {
+    "standardTons": 9800,
+    "fullLoadTons": 12110
+  },
+  "dimensions": {
+    "lengthM": 184.4,
+    "beamM": 19.8,
+    "draughtM": 5.9
+  },
+  "machinery": {
+    "shaftHorsepower": 65000,
+    "shafts": 4,
+    "boilers": 10,
+    "maxSpeedKnots": 30.5
+  },
+  "fuel": {
+    "tons": 2150,
+    "enduranceNmi": 7000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 38,
+    "turretFace": 25,
+    "barbette": 0,
+    "conningTower": 76
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.5,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.15,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "B",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "X",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "Y",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "Z",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.9,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 7,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 4,
+      "tubes": 1,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 712,
+  "sources": [
+    "Navypedia, \"HAWKINS heavy cruisers (4, 1919 - 1925)\", https://www.navypedia.org/ships/uk/brit_cr_hawkins.htm (read through the Internet Archive, 23 December 2026): 9,750 tons normal and 12,110-12,300 full; 184.4 m by 19.8 m, 5.9 m; four shafts, ten Yarrow boilers, 65,000 hp, 30.5 knots, 2,150 tons of oil, 7,000 nmi at 15 knots; belt 76-38 mm, deck 38-25 mm, conning tower 76 mm, bulges 1.5 m deep; 712 men; in March 1942 five 7.5-inch, five 4-inch, four quadruple 2-pounders, seven Oerlikons and four above-water tubes.",
+    "Wikipedia, \"Hawkins-class cruiser\" (read 23 December 2026): 9,800 tons standard, 12,110 deep; 1-inch gun shields; Frobisher never had her wing guns back, had four quadruple pom-poms and seven Oerlikons in 1942, and lost her underwater tubes and her catapult.",
+    "NavWeaps (navweaps.com), \"United Kingdom 7.5\"/45 (19 cm) Mark VI\" (WNBR_75-45_mk6.php, read 23 December 2026): the gun, 30 degrees and 150 rounds each."
+  ],
+  "notes": "Frobisher as rearmed in March 1942, with the five guns on the centreline: the hawkins class is her sister with all seven. UNSURE: Navypedia leaves the two tubes in the hull, Wikipedia has them out; they are left out. UNSURE, not found: the boiler and engine rooms. Gun stations are judged from her profile, not measured from plans."
+}

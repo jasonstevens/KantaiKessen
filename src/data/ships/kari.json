@@ -1,0 +1,16 @@
+{
+  "name": "Kari",
+  "class": "otori",
+  "navy": "japan",
+  "commissioned": "1937-09-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-16",
+    "how": "Torpedoed by USS Baya in the Java Sea"
+  },
+  "sources": [
+    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 23 December 2026): completion and fate from its table of the class.",
+    "combinedfleet.com, \"IJN Kari: Tabular Record of Movement\", https://www.combinedfleet.com/kari_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "UNSURE: her radar, if she had one; none was found."
+}

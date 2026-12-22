@@ -1,0 +1,21 @@
+{
+  "name": "Hanna",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-27",
+  "joins": {
+    "date": "1945-05-04",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hanna (DE-449)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Hanna (DE-449)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Pearl Harbor on 4 May 1945 (Wikipedia, \"USS Hanna (DE-449)\")."
+}

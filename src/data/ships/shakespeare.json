@@ -1,0 +1,21 @@
+{
+  "name": "Shakespeare",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1942-07-10",
+  "joins": {
+    "date": "1944-11-24",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-05-23",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Shakespeare (P221)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Shakespeare, her dated events (uboat.net/allies/warships/ship/3439.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 24 November 1944, the day she arrived (uboat.net). She leaves on 23 May 1945, the day she sailed from the theatre for good (uboat.net)."
+}

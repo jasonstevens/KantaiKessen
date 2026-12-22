@@ -1,0 +1,20 @@
+{
+  "name": "Terrapin",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-01-22",
+  "joins": {
+    "date": "1944-06-23",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1945-07-23",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Terrapin (P323)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Terrapin, her dated events (uboat.net/allies/warships/ship/3520.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 23 June 1944, the day she arrived (uboat.net). She leaves on 23 July 1945, the day she sailed from the theatre for good (uboat.net)."
+}

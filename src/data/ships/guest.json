@@ -1,0 +1,36 @@
+{
+  "name": "Guest",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-12-15",
+  "joins": {
+    "date": "1943-08-28",
+    "base": "efate",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-12-15"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-12-15"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-12-15"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Brazil"
+  },
+  "sources": [
+    "Wikipedia, \"USS Guest (DD-472)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Guest (DD-472)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_fletcher.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at Efate (Havannah Harbour) on 28 August 1943 (Wikipedia, \"USS Guest (DD-472)\"). Navypedia: SC, SG and Mark 4 or Mark 12 as built."
+}

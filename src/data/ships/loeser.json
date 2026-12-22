@@ -1,0 +1,21 @@
+{
+  "name": "Loeser",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-10",
+  "joins": {
+    "date": "1944-01-16",
+    "base": "funafuti",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as a target"
+  },
+  "sources": [
+    "Wikipedia, \"USS Loeser (DE-680)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Loeser (DE-680)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Funafuti on 16 January 1944 (Wikipedia, \"USS Loeser (DE-680)\")."
+}

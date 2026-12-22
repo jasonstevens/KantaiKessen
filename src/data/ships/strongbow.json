@@ -1,0 +1,21 @@
+{
+  "name": "Strongbow",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-12-23",
+  "joins": {
+    "date": "1944-08-10",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-05-23",
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Strongbow (P235)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Strongbow, her dated events (uboat.net/allies/warships/ship/3452.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 10 August 1944, the day she arrived (uboat.net). She leaves on 23 May 1945, the day she sailed from the theatre for good (uboat.net)."
+}

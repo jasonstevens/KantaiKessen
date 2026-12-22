@@ -1,0 +1,16 @@
+{
+  "name": "Kiji",
+  "class": "otori",
+  "navy": "japan",
+  "commissioned": "1937-07-31",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-02-20",
+    "how": "Surrendered at Surabaya; turned over to the Soviet Union in 1947"
+  },
+  "sources": [
+    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 23 December 2026): completion and fate from its table of the class.",
+    "combinedfleet.com, \"IJN Kiji: Tabular Record of Movement\", https://www.combinedfleet.com/kiji_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "UNSURE: her radar, if she had one; none was found."
+}

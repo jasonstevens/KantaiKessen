@@ -1,0 +1,21 @@
+{
+  "name": "Storm",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-07-09",
+  "joins": {
+    "date": "1944-02-22",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-02-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Storm (P233)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Storm, her dated events (uboat.net/allies/warships/ship/3450.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 22 February 1944, the day she arrived (uboat.net). She leaves on 24 February 1945, the day she sailed from the theatre for good (uboat.net)."
+}

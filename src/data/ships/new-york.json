@@ -1,0 +1,37 @@
+{
+  "name": "New York",
+  "class": "new-york",
+  "navy": "unitedStates",
+  "commissioned": "1914-04-15",
+  "joins": {
+    "date": "1944-12-06",
+    "base": "san-pedro",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sg",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-01-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as a target ship"
+  },
+  "sources": [
+    "Wikipedia, \"USS New York (BB-34)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Dictionary of American Naval Fighting Ships, \"New York (BB-34)\" (hyperwar copy, ibiblio.org/hyperwar/USN/ships/dafs/, read 23 December 2026).",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS New York (BB-34)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_york.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 6 December 1944 (the record above). Commissioned on 15 April 1914 by that record; her article has 15 May. Navypedia: SG, SK and Mark 3 early in 1942, before she came to the theatre, for which 1 March stands; the SK from the day the set first went to sea."
+}

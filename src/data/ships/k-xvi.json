@@ -1,0 +1,15 @@
+{
+  "name": "K XVI",
+  "class": "k-xiv",
+  "navy": "netherlands",
+  "commissioned": "1934-01-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-25",
+    "how": "Torpedoed by I-66 off Kuching"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XVI\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HrMs K XVI, her dated events (uboat.net/allies/warships/ship/2879.html), read 23 December 2026."
+  ]
+}

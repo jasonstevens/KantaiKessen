@@ -1,0 +1,21 @@
+{
+  "name": "Cross",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-08",
+  "joins": {
+    "date": "1945-04-20",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cross (DE-448)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cross (DE-448)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Pearl Harbor on 20 April 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Cross (DE-448)\")."
+}

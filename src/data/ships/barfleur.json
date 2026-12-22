@@ -1,0 +1,20 @@
+{
+  "name": "Barfleur",
+  "class": "battle-class",
+  "navy": "britain",
+  "commissioned": "1944-09-14",
+  "joins": {
+    "date": "1945-06-29",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Barfleur (D80)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Barfleur, her dated events (uboat.net/allies/warships/ship/4572.html), read 23 December 2026."
+  ],
+  "notes": "She is given Sydney on 29 June 1945, an estimate (uboat.net). She left Sydney for Manus with the fleet on that day; the day she came is not found. No radar is given: her class's page was not found."
+}

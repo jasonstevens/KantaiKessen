@@ -1,0 +1,21 @@
+{
+  "name": "O 23",
+  "class": "o-21",
+  "navy": "netherlands",
+  "commissioned": "1940-05-13",
+  "joins": {
+    "date": "1942-05-09",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1943-09-11",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1949"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 23\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HrMs O 23, her dated events (uboat.net/allies/warships/ship/2894.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 9 May 1942, the day she arrived (uboat.net). She leaves on 11 September 1943, the day she sailed from the theatre for good (uboat.net)."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Turpin",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-12-18",
+  "joins": {
+    "date": "1945-07-31",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Israeli Navy as INS Leviathan"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Turpin (P354)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Turpin, her dated events (uboat.net/allies/warships/ship/3383.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Fremantle on 31 July 1945, the day she arrived (uboat.net)."
+}

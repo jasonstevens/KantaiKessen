@@ -1,0 +1,21 @@
+{
+  "name": "S-45",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1925-03-31",
+  "joins": {
+    "date": "1941-12-31",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-45 (SS-156)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS S-45 (SS-156)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "Back at Panama from Bermuda after 7 December 1941; she had made two patrols by 1 February 1942 (Wikipedia, \"USS S-45 (SS-156)\"). UNSURE."
+}

@@ -7,7 +7,7 @@
       "timeOfFlightSeconds": 1.36,
       "angleOfFallDegrees": 0.58,
       "strikingVelocityMps": 663.2,
-      "sidePenetrationMm": 546,
+      "sidePenetrationMm": 547,
       "deckPenetrationMm": 3
     },
     {
@@ -16,7 +16,7 @@
       "timeOfFlightSeconds": 2.76,
       "angleOfFallDegrees": 1.18,
       "strikingVelocityMps": 649.6,
-      "sidePenetrationMm": 532,
+      "sidePenetrationMm": 533,
       "deckPenetrationMm": 6
     },
     {
@@ -25,7 +25,7 @@
       "timeOfFlightSeconds": 4.18,
       "angleOfFallDegrees": 1.83,
       "strikingVelocityMps": 636.1,
-      "sidePenetrationMm": 519,
+      "sidePenetrationMm": 520,
       "deckPenetrationMm": 10
     },
     {
@@ -34,7 +34,7 @@
       "timeOfFlightSeconds": 5.64,
       "angleOfFallDegrees": 2.51,
       "strikingVelocityMps": 622.8,
-      "sidePenetrationMm": 505,
+      "sidePenetrationMm": 506,
       "deckPenetrationMm": 13
     },
     {
@@ -43,7 +43,7 @@
       "timeOfFlightSeconds": 7.13,
       "angleOfFallDegrees": 3.23,
       "strikingVelocityMps": 609.7,
-      "sidePenetrationMm": 492,
+      "sidePenetrationMm": 493,
       "deckPenetrationMm": 17
     },
     {
@@ -52,7 +52,7 @@
       "timeOfFlightSeconds": 8.65,
       "angleOfFallDegrees": 3.99,
       "strikingVelocityMps": 596.8,
-      "sidePenetrationMm": 479,
+      "sidePenetrationMm": 480,
       "deckPenetrationMm": 21
     },
     {
@@ -61,7 +61,7 @@
       "timeOfFlightSeconds": 10.21,
       "angleOfFallDegrees": 4.8,
       "strikingVelocityMps": 584.2,
-      "sidePenetrationMm": 466,
+      "sidePenetrationMm": 468,
       "deckPenetrationMm": 25
     },
     {
@@ -70,7 +70,7 @@
       "timeOfFlightSeconds": 11.81,
       "angleOfFallDegrees": 5.65,
       "strikingVelocityMps": 571.8,
-      "sidePenetrationMm": 454,
+      "sidePenetrationMm": 455,
       "deckPenetrationMm": 30
     },
     {
@@ -79,7 +79,7 @@
       "timeOfFlightSeconds": 13.45,
       "angleOfFallDegrees": 6.55,
       "strikingVelocityMps": 559.8,
-      "sidePenetrationMm": 442,
+      "sidePenetrationMm": 443,
       "deckPenetrationMm": 34
     },
     {
@@ -88,7 +88,7 @@
       "timeOfFlightSeconds": 15.12,
       "angleOfFallDegrees": 7.51,
       "strikingVelocityMps": 548.1,
-      "sidePenetrationMm": 429,
+      "sidePenetrationMm": 430,
       "deckPenetrationMm": 39
     },
     {
@@ -106,7 +106,7 @@
       "timeOfFlightSeconds": 18.61,
       "angleOfFallDegrees": 9.59,
       "strikingVelocityMps": 525.7,
-      "sidePenetrationMm": 406,
+      "sidePenetrationMm": 407,
       "deckPenetrationMm": 48
     },
     {
@@ -115,7 +115,7 @@
       "timeOfFlightSeconds": 20.43,
       "angleOfFallDegrees": 10.71,
       "strikingVelocityMps": 515.2,
-      "sidePenetrationMm": 394,
+      "sidePenetrationMm": 395,
       "deckPenetrationMm": 53
     },
     {
@@ -124,7 +124,7 @@
       "timeOfFlightSeconds": 22.3,
       "angleOfFallDegrees": 11.9,
       "strikingVelocityMps": 505.1,
-      "sidePenetrationMm": 383,
+      "sidePenetrationMm": 384,
       "deckPenetrationMm": 58
     },
     {
@@ -133,8 +133,8 @@
       "timeOfFlightSeconds": 24.21,
       "angleOfFallDegrees": 13.15,
       "strikingVelocityMps": 495.4,
-      "sidePenetrationMm": 372,
-      "deckPenetrationMm": 63
+      "sidePenetrationMm": 373,
+      "deckPenetrationMm": 64
     },
     {
       "rangeYards": 16000,
@@ -142,7 +142,7 @@
       "timeOfFlightSeconds": 26.19,
       "angleOfFallDegrees": 14.47,
       "strikingVelocityMps": 486.1,
-      "sidePenetrationMm": 361,
+      "sidePenetrationMm": 362,
       "deckPenetrationMm": 69
     },
     {
@@ -151,7 +151,7 @@
       "timeOfFlightSeconds": 28.22,
       "angleOfFallDegrees": 15.85,
       "strikingVelocityMps": 477.4,
-      "sidePenetrationMm": 351,
+      "sidePenetrationMm": 352,
       "deckPenetrationMm": 75
     },
     {
@@ -169,7 +169,7 @@
       "timeOfFlightSeconds": 32.47,
       "angleOfFallDegrees": 18.83,
       "strikingVelocityMps": 461.5,
-      "sidePenetrationMm": 330,
+      "sidePenetrationMm": 331,
       "deckPenetrationMm": 86
     }
   ]

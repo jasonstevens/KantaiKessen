@@ -1,0 +1,36 @@
+{
+  "name": "Cleopatra",
+  "class": "dido-four-turret",
+  "navy": "britain",
+  "commissioned": "1941-12-05",
+  "joins": {
+    "date": "1945-07-07",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-281",
+      "from": "1941-12-05"
+    },
+    {
+      "sensor": "rn-type-272",
+      "from": "1942-06-30",
+      "until": "1944-11-30"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1944-11-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Cleopatra (33)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Cleopatra, her dated events (uboat.net/allies/warships/ship/4018.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_dido.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 7 July 1945, the day she arrived (uboat.net). Radar, from Navypedia: Type 281, Type 272 in the middle of 1942 and Type 277 in its place in November 1944, when her Q turret came out and three quadruple 40 mm went in; the last day of each month stands for the day."
+}

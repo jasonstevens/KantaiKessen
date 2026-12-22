@@ -1,0 +1,22 @@
+{
+  "name": "Walter B. Cobb",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-04-25",
+  "joins": {
+    "date": "1945-07-08",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "canal": {
+    "date": "1945-07-01"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Walter B. Cobb (DE-596)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Walter B. Cobb (DE-596)\")."
+  ],
+  "notes": "She is given San Diego on 8 July 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Walter B. Cobb (DE-596)\")."
+}

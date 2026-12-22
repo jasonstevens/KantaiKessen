@@ -1,0 +1,23 @@
+{
+  "name": "William J. Pattison",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-02-27",
+  "joins": {
+    "date": "1945-05-22",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1945-05-12"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS William J. Pattison (DE-594)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS William J. Pattison (DE-594)\")."
+  ],
+  "notes": "She was at San Diego on 22 May 1945 (Wikipedia, \"USS William J. Pattison (DE-594)\")."
+}

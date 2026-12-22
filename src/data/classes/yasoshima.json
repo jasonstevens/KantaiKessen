@@ -1,0 +1,80 @@
+{
+  "name": "Yasoshima",
+  "navy": "japan",
+  "type": "escort",
+  "asOf": "1944-06-10",
+  "displacement": {
+    "standardTons": 2448,
+    "fullLoadTons": 2600
+  },
+  "dimensions": {
+    "lengthM": 109.7,
+    "beamM": 11.9,
+    "draughtM": 4.0
+  },
+  "machinery": {
+    "shaftHorsepower": 7488,
+    "shafts": 2,
+    "boilers": 5,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 600,
+    "enduranceNmi": 5000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 25
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "Fore",
+      "gun": "ijn-12cm-45-10th-year-type",
+      "barrels": 1,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 75
+    },
+    {
+      "name": "After",
+      "gun": "ijn-12cm-45-10th-year-type",
+      "barrels": 1,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 75
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 5,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 340,
+  "sources": [
+    "Wikipedia, \"Ning Hai-class cruiser\" (read 23 December 2026): as rebuilt, 360 by 39 ft, 13 ft; 21 to 23 knots, 5,000 nmi at 12 knots; two 12 cm 10th Year Type, five triple 25 mm.",
+    "Wikipedia, \"Chinese cruiser Ping Hai\" (read 23 December 2026): 2,448 tonnes and 361 men as a cruiser; two shafts, five boilers, 7,488 hp, 21 knots; conning tower 25 mm."
+  ],
+  "notes": "The Chinese cruisers Ping Hai and Ning Hai, raised and rebuilt as escorts. UNSURE: the displacement and the men are Ping Hai's as a cruiser, and the full load and the coal are estimates. UNSURE: the machinery rooms. Gun stations are judged from her profile, not measured from plans."
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Swiftsure",
+  "class": "swiftsure",
+  "navy": "britain",
+  "commissioned": "1944-06-22",
+  "joins": {
+    "date": "1944-11-18",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-277",
+      "from": "1944-06-22"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1944-06-22"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1944-06-22"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Swiftsure (08)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Swiftsure, her dated events (uboat.net/allies/warships/ship/4037.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_swiftsure.htm (read through the Internet Archive, 23 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 18 November 1944, the day she arrived (uboat.net). Radar, from Navypedia: Types 277, 281B and 284 as built."
+}

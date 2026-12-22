@@ -1,0 +1,21 @@
+{
+  "name": "Surf",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-03-18",
+  "joins": {
+    "date": "1944-02-10",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1944-09-27",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Surf (P239)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Surf, her dated events (uboat.net/allies/warships/ship/3456.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 10 February 1944, the day she arrived (uboat.net). She leaves on 27 September 1944, the day she sailed from the theatre for good (uboat.net)."
+}

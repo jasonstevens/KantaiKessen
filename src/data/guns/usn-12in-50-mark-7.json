@@ -1,0 +1,98 @@
+{
+  "name": "12\"/50 Mark 7",
+  "navy": "unitedStates",
+  "calibreMm": 304.8,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 394.6,
+      "burstingChargeKg": 11.3,
+      "muzzleVelocityMps": 884
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 335.7,
+      "burstingChargeKg": 26.4,
+      "muzzleVelocityMps": 914
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 24000,
+    "elevationDegrees": 15.51
+  },
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.45,
+      "timeOfFlightSeconds": 4.46,
+      "angleOfFallDegrees": 1.62,
+      "strikingVelocityMps": 762
+    },
+    {
+      "rangeYards": 8000,
+      "elevationDegrees": 3.24,
+      "timeOfFlightSeconds": 9.63,
+      "angleOfFallDegrees": 3.95,
+      "strikingVelocityMps": 655
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 4.28,
+      "timeOfFlightSeconds": 12.55,
+      "angleOfFallDegrees": 5.48,
+      "strikingVelocityMps": 608
+    },
+    {
+      "rangeYards": 12000,
+      "elevationDegrees": 5.43,
+      "timeOfFlightSeconds": 15.68,
+      "angleOfFallDegrees": 7.32,
+      "strikingVelocityMps": 565
+    },
+    {
+      "rangeYards": 14000,
+      "sidePenetrationMm": 330,
+      "deckPenetrationMm": 38
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 8.12,
+      "timeOfFlightSeconds": 22.67,
+      "angleOfFallDegrees": 11.97,
+      "strikingVelocityMps": 493
+    },
+    {
+      "rangeYards": 17500,
+      "sidePenetrationMm": 279,
+      "deckPenetrationMm": 51
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 11.4,
+      "timeOfFlightSeconds": 30.73,
+      "angleOfFallDegrees": 18.12,
+      "strikingVelocityMps": 440,
+      "sidePenetrationMm": 254
+    },
+    {
+      "rangeYards": 22000,
+      "elevationDegrees": 13.34,
+      "timeOfFlightSeconds": 35.21,
+      "angleOfFallDegrees": 21.73,
+      "strikingVelocityMps": 420
+    },
+    {
+      "rangeYards": 24000,
+      "elevationDegrees": 15.51,
+      "timeOfFlightSeconds": 40.05,
+      "angleOfFallDegrees": 25.72,
+      "strikingVelocityMps": 403
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 12\"/50 (30.5 cm) Mark 7\" (WNUS_12-50_mk7.php, read 23 December 2026): AP Mark 15 870 lb with 25.0 lb burster at 2,900 ft/s, HC Mark 16 740 lb with 58.2 lb burster at 3,000 ft/s, 2 to 3 rounds a minute, 100 rounds a gun, the range table for AP Mark 15 (from BuOrd OP 1188), and penetration of AP Mark 15 from the 1942 curves."
+  ],
+  "notes": "Arkansas's guns alone in this war. The range table stops at 24,000 yards and 15.51 degrees, and the turrets elevated to 15; the greatest range is that last line. Rate of fire is the lower published figure. The striking velocity at 16,000 yards is worked from the 1,618 ft/s printed beside it: the page's own metric figure (305 m/s) is a slip."
+}

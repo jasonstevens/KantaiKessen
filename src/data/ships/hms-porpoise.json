@@ -1,0 +1,21 @@
+{
+  "name": "Porpoise",
+  "class": "porpoise-class-submarine",
+  "navy": "britain",
+  "commissioned": "1933-03-11",
+  "joins": {
+    "date": "1944-06-12",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-19",
+    "how": "Sunk by aircraft in the Strait of Malacca"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Porpoise (N14)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Porpoise, her dated events (uboat.net/allies/warships/ship/3412.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 12 June 1944, the day she arrived (uboat.net)."
+}

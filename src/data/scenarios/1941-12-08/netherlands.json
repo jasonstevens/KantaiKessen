@@ -51,6 +51,7 @@
       "ships": [
         "k-xiv",
         "k-xv",
+        "k-xvi",
         "k-xii",
         "k-xiii",
         "k-x",
@@ -58,7 +59,7 @@
         "o-20",
         "k-xi"
       ],
-      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE."
+      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV and K XVI off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE."
     },
     {
       "base": "singapore",
@@ -81,6 +82,24 @@
       "base": "surabaya",
       "until": "1942-01-04",
       "why": "Refitting at Surabaya; the refit ended on 4 January 1942 (uboat.net)"
+    },
+    {
+      "ship": "k-ix",
+      "base": "surabaya",
+      "until": "1942-03-01",
+      "why": "Arrived at Surabaya on 8 December for extensive repairs, which were done on 1 March 1942; her crew went to K X (uboat.net)."
+    },
+    {
+      "ship": "k-viii",
+      "base": "surabaya",
+      "until": "1942-01-07",
+      "why": "In reserve at Surabaya; commissioned with part of K XIII's crew on 7 January 1942 (uboat.net)."
+    },
+    {
+      "ship": "k-vii",
+      "base": "surabaya",
+      "until": "1942-02-18",
+      "why": "In reserve at Surabaya, where she was sunk on 18 February 1942 without having been brought back into service (Wikipedia, \"HNLMS K VII\")."
     }
   ],
   "elsewhere": [
@@ -105,6 +124,22 @@
       "where": "The Mediterranean, on patrol near Ustica; refitted at Dundee in 1942 and sent east round the Cape.",
       "arrives": {
         "date": "1942-10-03",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "o-21",
+      "where": "On passage from Gibraltar to Britain to refit (uboat.net).",
+      "arrives": {
+        "date": "1943-02-21",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "o-23",
+      "where": "Dundee, refitting (uboat.net).",
+      "arrives": {
+        "date": "1942-05-09",
         "base": "colombo"
       }
     }

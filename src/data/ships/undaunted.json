@@ -1,0 +1,27 @@
+{
+  "name": "Undaunted",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-03-03",
+  "joins": {
+    "date": "1944-11-22",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1944-03-03"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as target"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Undaunted (R53)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Undaunted, her dated events (uboat.net/allies/warships/ship/4222.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She is given Trincomalee on 22 November 1944, an estimate (uboat.net). She left Gibraltar with Striker and Fencer on 5 November and was past Suez on the 12th. Radar, from Navypedia: Type 272 as built."
+}

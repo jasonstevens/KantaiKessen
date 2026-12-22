@@ -1,0 +1,19 @@
+{
+  "name": "Virtue",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-02-29",
+  "joins": {
+    "date": "1945-02-17",
+    "base": "bombay",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Virtue (P75)\", and the works it cites: fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Virtue, her commissioning and her dated events (uboat.net/allies/warships/ship/3591.html), read 23 December 2026."
+  ],
+  "notes": "She is given Bombay on 17 February 1945, an estimate (uboat.net). She was there that day; the day she came is not found."
+}

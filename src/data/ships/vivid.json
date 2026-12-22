@@ -1,0 +1,20 @@
+{
+  "name": "Vivid",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-01-19",
+  "joins": {
+    "date": "1945-03-12",
+    "base": "bombay",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Faslane"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Vivid (P77)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Vivid, her dated events (uboat.net/allies/warships/ship/3595.html), read 23 December 2026."
+  ],
+  "notes": "She is given Bombay on 12 March 1945, an estimate (uboat.net). She was there that day; the day she came is not found."
+}

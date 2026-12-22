@@ -170,7 +170,7 @@
       "angleOfFallDegrees": 14.14,
       "strikingVelocityMps": 509.9,
       "sidePenetrationMm": 356,
-      "deckPenetrationMm": 71
+      "deckPenetrationMm": 70
     },
     {
       "rangeYards": 20000,
@@ -323,7 +323,7 @@
       "angleOfFallDegrees": 41.59,
       "strikingVelocityMps": 431.7,
       "sidePenetrationMm": 214,
-      "deckPenetrationMm": 177
+      "deckPenetrationMm": 176
     }
   ]
 }

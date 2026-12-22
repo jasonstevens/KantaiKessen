@@ -1,0 +1,15 @@
+{
+  "name": "K VII",
+  "class": "k-v",
+  "navy": "netherlands",
+  "commissioned": "1922-09-05",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-18",
+    "how": "Bombed in harbour at Surabaya"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K VII\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HrMs K VII, her dated events (uboat.net/allies/warships/ship/2888.html), read 23 December 2026."
+  ]
+}

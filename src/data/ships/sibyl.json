@@ -1,0 +1,20 @@
+{
+  "name": "Sibyl",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1942-08-16",
+  "joins": {
+    "date": "1945-04-21",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Sibyl (P217)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Sibyl, her dated events (uboat.net/allies/warships/ship/3436.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 21 April 1945, the day she arrived (uboat.net)."
+}

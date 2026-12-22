@@ -1,0 +1,21 @@
+{
+  "name": "Truant",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1939-10-31",
+  "joins": {
+    "date": "1942-01-25",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1942-09-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up, wrecked under tow"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Truant (N68)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Truant, her dated events (uboat.net/allies/warships/ship/3494.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 25 January 1942, the day she arrived (uboat.net). She leaves on 1 September 1942, the day she sailed from the theatre for good (uboat.net)."
+}

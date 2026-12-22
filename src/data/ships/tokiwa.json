@@ -1,0 +1,16 @@
+{
+  "name": "Tokiwa",
+  "class": "tokiwa",
+  "navy": "japan",
+  "commissioned": "1899-05-19",
+  "fate": {
+    "kind": "constructiveLoss",
+    "date": "1945-08-09",
+    "how": "Bombed by carrier aircraft at Ominato and beached; not repaired"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Tokiwa\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Tokiwa: Tabular Record of Movement\", https://www.combinedfleet.com/tokiwa_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "The article dates neither of the search radars it gives her (Types 13 and 21), so she has none here. UNSURE."
+}

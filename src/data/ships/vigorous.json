@@ -1,0 +1,20 @@
+{
+  "name": "Vigorous",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-01-13",
+  "joins": {
+    "date": "1945-03-22",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Stockton-on-Tees"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Vigorous (P74)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Vigorous, her dated events (uboat.net/allies/warships/ship/3588.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 22 March 1945, the day she arrived (uboat.net)."
+}

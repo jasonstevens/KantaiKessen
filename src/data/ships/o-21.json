@@ -1,0 +1,20 @@
+{
+  "name": "O 21",
+  "class": "o-21",
+  "navy": "netherlands",
+  "commissioned": "1940-05-10",
+  "joins": {
+    "date": "1943-02-21",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1958"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 21\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HrMs O 21, her dated events (uboat.net/allies/warships/ship/2892.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 21 February 1943, the day she arrived (uboat.net). She was away, in Britain, from 30 December 1943 to May 1945. The data has one stay for a ship, so she is kept in the theatre between."
+}

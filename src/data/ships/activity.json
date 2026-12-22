@@ -1,0 +1,21 @@
+{
+  "name": "Activity",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1942-09-29",
+  "joins": {
+    "date": "1944-10-23",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold into merchant service in 1946"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Activity (D94)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Activity, her dated events (uboat.net/allies/warships/ship/3295.html), read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Activity\", read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 23 October 1944, the day she arrived (Mason). She came as a ferry carrier with aircraft and no squadron of her own. She was at Colombo again on 20 February 1945 and went on to Sydney. The data has one stay for a ship, so she is kept in the theatre between. A DATA LIMIT: she was a class of her own, a converted fast cargo ship of 11,800 tons; the ruler class stands for her, as it does for Vindex. No radar is given: her class's page was not found."
+}

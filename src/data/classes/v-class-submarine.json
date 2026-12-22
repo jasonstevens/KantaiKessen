@@ -1,0 +1,75 @@
+{
+  "name": "V (submarine)",
+  "navy": "britain",
+  "type": "submarine",
+  "asOf": "1944-12-18",
+  "displacement": {
+    "standardTons": 545,
+    "fullLoadTons": 740
+  },
+  "dimensions": {
+    "lengthM": 62.3,
+    "beamM": 4.9,
+    "draughtM": 4.6
+  },
+  "machinery": {
+    "shaftHorsepower": 615,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 11.25,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 55,
+    "enduranceNmi": 4700,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 4
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 33,
+  "submerged": {
+    "maxSpeedKnots": 10,
+    "enduranceNmi": 61,
+    "atKnots": 4,
+    "testDepthM": 91
+  },
+  "sources": [
+    "Wikipedia, \"British V-class submarine\" (read 23 December 2026): 545 tons standard, 658 full and 740 submerged; 204 ft 6 in by 16 ft 1 in, 15 ft 3 in; 615 hp, 11.25 knots, 10 submerged; four bow tubes, 8 torpedoes, one 3 in; 33 men."
+  ],
+  "notes": "The boats sent east to train the escorts against submarines. UNSURE, not found and so estimated: the oil, the endurances, the depth and the engine rooms."
+}

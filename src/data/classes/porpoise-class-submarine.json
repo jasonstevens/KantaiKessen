@@ -1,0 +1,76 @@
+{
+  "name": "Porpoise (submarine)",
+  "navy": "britain",
+  "type": "submarine",
+  "asOf": "1944-06-12",
+  "displacement": {
+    "standardTons": 1810,
+    "fullLoadTons": 2157
+  },
+  "dimensions": {
+    "lengthM": 89.3,
+    "beamM": 7.8,
+    "draughtM": 5.1
+  },
+  "machinery": {
+    "shaftHorsepower": 3300,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 15.5,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 155,
+    "enduranceNmi": 6300,
+    "atKnots": 10.6
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4in-40-mark-xii",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "submerged",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 59,
+  "submerged": {
+    "maxSpeedKnots": 8.75,
+    "enduranceNmi": 64,
+    "atKnots": 4,
+    "testDepthM": 60
+  },
+  "sources": [
+    "Wikipedia, \"Grampus-class submarine\" (read 23 December 2026): 1,810 tons surfaced and 2,157 submerged; 293 ft by 25 ft 6 in, 16 ft 10 in; 3,300 hp, 15.5 knots, 8.75 submerged; six bow tubes, 12 torpedoes, one 4 in, 50 mines; 59 men.",
+    "Navypedia, \"PORPOISE minelaying submarine\", https://www.navypedia.org/ships/uk/brit_ss_porpoise.htm (read through the Internet Archive, 23 December 2026): 155 to 190 tons of oil, 6,300 nmi at 10.6 knots, 64 at 4 submerged; 60 m."
+  ],
+  "notes": "The minelaying boats Porpoise and Rorqual, on Rorqual's figures; Porpoise was 1,500 tons standard. A DATA LIMIT: the 50 mines they carried in the casing are not in the class. UNSURE, not found and so estimated: the engine rooms."
+}

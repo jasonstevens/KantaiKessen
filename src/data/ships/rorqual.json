@@ -1,0 +1,21 @@
+{
+  "name": "Rorqual",
+  "class": "porpoise-class-submarine",
+  "navy": "britain",
+  "commissioned": "1937-02-10",
+  "joins": {
+    "date": "1944-12-14",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-06-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Rorqual (N74)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Rorqual, her dated events (uboat.net/allies/warships/ship/3415.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 14 December 1944, the day she arrived (uboat.net). She leaves on 20 June 1945, the day she sailed from the theatre for good (uboat.net)."
+}

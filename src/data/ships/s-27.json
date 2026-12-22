@@ -1,0 +1,14 @@
+{
+  "name": "S-27",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1924-01-22",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-06-19",
+    "how": "Wrecked on Amchitka, in the Aleutians; her crew were taken off over the next days"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-27 (SS-132)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

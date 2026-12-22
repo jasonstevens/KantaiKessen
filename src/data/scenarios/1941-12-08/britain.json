@@ -144,6 +144,12 @@
       "base": "bombay",
       "until": "1942-07-14",
       "why": "Torpedoed by an Italian motor torpedo boat off Massawa in April 1941 and under repair at Bombay for a year; she sailed on 14 July 1942."
+    },
+    {
+      "ship": "rover",
+      "base": "singapore",
+      "until": "1942-01-25",
+      "why": "In dock at Singapore for the repair of her damage of April 1941; undocked on 25 January 1942 and gone from there within the week (uboat.net)."
     }
   ],
   "elsewhere": [
@@ -416,6 +422,198 @@
       "where": "South Atlantic; she refitted at Simonstown in the first half of 1942 and first reached Colombo with Force A in July.",
       "arrives": {
         "date": "1942-07-28",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "abdiel",
+      "where": "Alexandria, about to leave for Trincomalee (Mason).",
+      "arrives": {
+        "date": "1942-01-10",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "caradoc",
+      "where": "Brooklyn Navy Yard, New York, refitting since 29 October (uboat.net).",
+      "arrives": {
+        "date": "1942-10-09",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "ceres",
+      "where": "Off South Africa, escorting convoy CM 23 (uboat.net).",
+      "arrives": {
+        "date": "1942-05-05",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "cleopatra",
+      "where": "Rosyth, new from her builders (uboat.net).",
+      "arrives": {
+        "date": "1945-07-07",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "clyde",
+      "where": "On patrol out of Gibraltar (uboat.net).",
+      "arrives": {
+        "date": "1944-06-10",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "dauntless",
+      "where": "Port Victoria, Seychelles, from Colombo, which she had left on the 4th (uboat.net).",
+      "arrives": {
+        "date": "1943-03-09",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "duke-of-york",
+      "where": "Scapa Flow, working up (uboat.net).",
+      "arrives": {
+        "date": "1945-06-08",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "eskimo",
+      "where": "Home waters, with the Home Fleet at Scapa Flow (uboat.net).",
+      "arrives": {
+        "date": "1945-02-07",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "frobisher",
+      "where": "Devonport, being rearmed; recommissioned in February 1942 (uboat.net).",
+      "arrives": {
+        "date": "1942-08-27",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "hms-hawkins",
+      "where": "Portsmouth Dockyard, beginning a long refit (uboat.net).",
+      "arrives": {
+        "date": "1942-10-17",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "hms-porpoise",
+      "where": "The Mediterranean, on patrol off Navarino (uboat.net).",
+      "arrives": {
+        "date": "1944-06-12",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "hms-severn",
+      "where": "On passage from Freetown to Gibraltar (uboat.net).",
+      "arrives": {
+        "date": "1944-07-16",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "kenya",
+      "where": "Rosyth, going into dock (uboat.net).",
+      "arrives": {
+        "date": "1943-06-26",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "laforey",
+      "where": "East of Gibraltar, hunting submarines (uboat.net).",
+      "arrives": {
+        "date": "1942-06-05",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "lightning",
+      "where": "Gibraltar, with Force H (uboat.net).",
+      "arrives": {
+        "date": "1942-06-05",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "london",
+      "where": "Hebburn on the Tyne, refitting (uboat.net).",
+      "arrives": {
+        "date": "1944-03-13",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "nubian",
+      "where": "Bombay, under repair in the dockyard since 27 September 1941 and paid off; she went back to the Mediterranean in October 1942 and came east again in 1945 (Mason). The data has one stay, and this one is left out.",
+      "arrives": {
+        "date": "1945-03-23",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "rorqual",
+      "where": "Devonport, refitting (uboat.net).",
+      "arrives": {
+        "date": "1944-12-14",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "tartar",
+      "where": "Scapa Flow, with the Home Fleet (uboat.net).",
+      "arrives": {
+        "date": "1945-04-20",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "thrasher",
+      "where": "The Mediterranean, on patrol (uboat.net).",
+      "arrives": {
+        "date": "1944-12-12",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "torbay",
+      "where": "Alexandria (uboat.net).",
+      "arrives": {
+        "date": "1945-01-27",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "trident",
+      "where": "Blyth, refitting (uboat.net).",
+      "arrives": {
+        "date": "1944-12-10",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "truant",
+      "where": "The Mediterranean, on patrol off Crete (uboat.net).",
+      "arrives": {
+        "date": "1942-01-25",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "trusty",
+      "where": "The Mediterranean, on patrol; back at Alexandria on the 9th (uboat.net).",
+      "arrives": {
+        "date": "1942-01-09",
         "base": "colombo"
       }
     }

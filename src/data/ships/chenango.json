@@ -1,20 +1,32 @@
 {
   "name": "Chenango",
-  "class": "cimarron",
+  "class": "sangamon",
   "navy": "unitedStates",
-  "commissioned": "1941-06-20",
+  "commissioned": "1942-09-19",
   "joins": {
     "date": "1943-01-18",
     "base": "noumea",
     "fix": "recorded"
   },
   "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-09-19"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-09-19"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold to US Navy"
   },
   "sources": [
     "Wikipedia, \"USS Chenango (AO-31)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Chenango (AO-31)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Chenango (AO-31)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_sangamon.htm (read through the Internet Archive, 23 December 2026): her radars."
+  ],
+  "notes": "She was a fleet oiler of the Cimarron class from 1941-06-20 and never came to the Pacific as one, so the data has her only as the carrier she was made into, from the day she was commissioned again. Navypedia gives SC and SG for the class and no dates."
 }

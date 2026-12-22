@@ -1,0 +1,27 @@
+{
+  "name": "Racehorse",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1942-10-30",
+  "joins": {
+    "date": "1943-09-03",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1944-06-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Racehorse (H11)\", and the works it cites: fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Racehorse, her commissioning and her dated events (uboat.net/allies/warships/ship/4506.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 3 September 1943, the day she arrived (uboat.net). Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+}

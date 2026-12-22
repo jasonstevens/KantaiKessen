@@ -1,0 +1,19 @@
+{
+  "name": "Greiner",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-18",
+  "joins": {
+    "date": "1943-10-31",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Greiner (DE-37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "She was at Pearl Harbor on 31 October 1943 (Wikipedia, \"USS Greiner (DE-37)\")."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Tantivy",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1943-07-25",
+  "joins": {
+    "date": "1944-02-22",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-03-02",
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as target"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tantivy (P319)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Tantivy, her dated events (uboat.net/allies/warships/ship/3518.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 22 February 1944, the day she arrived (uboat.net). She leaves on 2 March 1945, the day she sailed from the theatre for good (uboat.net)."
+}

@@ -21,6 +21,20 @@
         "k-xv"
       ],
       "notes": "Left Colombo for Bombay on 8 June, arriving on the 13th (uboat.net)."
+    },
+    {
+      "base": "colombo",
+      "ships": [
+        "van-galen"
+      ],
+      "notes": "Reached Colombo on 6 June and joined Force A, sailing with it on the 12th (uboat.net)."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "k-ix"
+      ],
+      "notes": "At Garden Island, shaken by the torpedo that sank the Kuttabul beside her on 1 June (uboat.net). When she was fit again is not found, so she is shown in port rather than laid up."
     }
   ],
   "laidUp": [
@@ -47,6 +61,12 @@
       "base": "bombay",
       "until": "1942-07-15",
       "why": "Docked at Bombay from 20 May to 15 July (uboat.net)"
+    },
+    {
+      "ship": "o-23",
+      "base": "bombay",
+      "until": "1942-07-03",
+      "why": "In the dockyard at Bombay since 16 May; trials on 3 July (uboat.net)."
     }
   ],
   "elsewhere": [
@@ -68,6 +88,26 @@
       "arrives": {
         "date": "1942-07-29",
         "base": "colombo"
+      }
+    },
+    {
+      "ship": "k-viii",
+      "where": "Fremantle, where she had come on 17 March and was not used again (uboat.net)."
+    },
+    {
+      "ship": "o-21",
+      "where": "Grangemouth, refitting (uboat.net).",
+      "arrives": {
+        "date": "1943-02-21",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "tjerk-hiddes",
+      "where": "Scapa Flow, working up (uboat.net).",
+      "arrives": {
+        "date": "1942-10-25",
+        "base": "fremantle"
       }
     }
   ],

@@ -1,0 +1,21 @@
+{
+  "name": "Weber",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-30",
+  "joins": {
+    "date": "1945-05-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as a target"
+  },
+  "sources": [
+    "Wikipedia, \"USS Weber (DE-675)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Weber (DE-675)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Pearl Harbor on 8 May 1945 (Wikipedia, \"USS Weber (DE-675)\")."
+}

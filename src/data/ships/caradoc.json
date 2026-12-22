@@ -1,0 +1,27 @@
+{
+  "name": "Caradoc",
+  "class": "caledon",
+  "navy": "britain",
+  "commissioned": "1917-06-15",
+  "joins": {
+    "date": "1942-10-09",
+    "base": "bombay",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1943-02-28"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Caradoc (D60)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Caradoc, her dated events (uboat.net/allies/warships/ship/1190.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_caledon.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Bombay on 9 October 1942, the day she arrived (uboat.net). From 12 March 1944 she lay at Colombo as a base and accommodation ship. The data has no way to show that. Radar, from Navypedia: Type 271 early in 1943, for which the last day of February stands."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Selene",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1944-07-14",
+  "joins": {
+    "date": "1945-01-06",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Selene (P254)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Selene, her dated events (uboat.net/allies/warships/ship/3468.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 6 January 1945, the day she arrived (uboat.net)."
+}

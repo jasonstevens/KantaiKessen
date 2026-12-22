@@ -1,0 +1,22 @@
+{
+  "name": "Abdiel",
+  "class": "abdiel",
+  "navy": "britain",
+  "commissioned": "1941-04-15",
+  "joins": {
+    "date": "1942-01-10",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1942-03-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-09-10",
+    "how": "Mined in Taranto harbour"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Abdiel (M39)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Abdiel\", read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 10 January 1942, the day she arrived (Mason). She leaves on 1 March 1942, an estimate: Mason has her on passage to Durban that month for repairs to a shaft. She laid mines off the Andamans on 27 January and 1 February."
+}

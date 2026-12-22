@@ -1,0 +1,86 @@
+{
+  "name": "Yakumo",
+  "navy": "japan",
+  "type": "escort",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 9646,
+    "fullLoadTons": 10300
+  },
+  "dimensions": {
+    "lengthM": 132.3,
+    "beamM": 19.57,
+    "draughtM": 7.21
+  },
+  "machinery": {
+    "shaftHorsepower": 7000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 16
+  },
+  "fuel": {
+    "tons": 1516,
+    "enduranceNmi": 7000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 178,
+    "deck": 63,
+    "turretFace": 160,
+    "barbette": 152,
+    "conningTower": 356
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "Fore",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "After",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 670,
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Yakumo\" (read 23 December 2026): 9,646 tonnes; 132.3 by 19.57 m, 7.21 m; six Yarrow boilers from 1927, 7,000 ihp and 16 knots; 1,210 t of coal and 306 of oil; belt 89 to 178 mm, deck 63, turrets 160, barbettes 152, conning tower 356; two twin 8 in; 670 men."
+  ],
+  "notes": "A training ship. She is an escort in the data, not a heavy cruiser: her rating in December 1941 was coast defence ship (kaibokan), the word the later escorts took, and at 16 knots she could not have kept company with the fleet a cruiser joins (Claude's call). UNSURE: how many of her twelve 6-inch guns were left (eight taken, as in the izumo class), the full load, and the endurance, which is the design's with the old boilers. UNSURE: the machinery rooms. Gun stations are judged from her profile, not measured from plans."
+}

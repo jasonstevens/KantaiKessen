@@ -428,10 +428,13 @@
       "ships": [
         "isuzu",
         "ikazuchi",
-        "inazuma"
+        "inazuma",
+        "kasasagi",
+        "kari",
+        "kiji"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Isuzu, of the 15th Escort Squadron, left Amoy on 4 December for the invasion of Hong Kong, which opened on 8 December; her floatplane bombed a gunboat off Brothers Point on the 9th. Her tabular record gives no position: she is placed in the open sea about 20 nautical miles south of Hong Kong island, with the blockading squadron. Speed is an estimate. Its destroyers are from the order of battle as remembered."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Isuzu, of the 15th Escort Squadron, left Amoy on 4 December for the invasion of Hong Kong, which opened on 8 December; her floatplane bombed a gunboat off Brothers Point on the 9th. Her tabular record gives no position: she is placed in the open sea about 20 nautical miles south of Hong Kong island, with the blockading squadron. Speed is an estimate. Its destroyers are from the order of battle as remembered. Kasasagi left Mako on 4 December with the Hong Kong invasion force (kasasa_t.htm). Kari and Kiji were with the Hong Kong attack force from the 8th (kari_t.htm, kiji_t.htm)."
     },
     {
       "name": "Midway Neutralisation Unit (Destroyer Division 7)",
@@ -1255,10 +1258,11 @@
       "ships": [
         "okinoshima",
         "asanagi",
-        "yunagi"
+        "yunagi",
+        "tokiwa"
       ],
       "fix": "estimated",
-      "notes": "Okinoshima left Jaluit on 6 December with two auxiliaries and joined Asanagi and Yunagi, from Kwajalein, at 13:30 on the 8th, some hours after the opening; she reached Makin at 00:45 on the 10th. The three are placed together, between Jaluit and Makin. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Okinoshima_t.htm, asanag_t.htm, yunagi_t.htm)."
+      "notes": "Okinoshima left Jaluit on 6 December with two auxiliaries and joined Asanagi and Yunagi, from Kwajalein, at 13:30 on the 8th, some hours after the opening; she reached Makin at 00:45 on the 10th. The three are placed together, between Jaluit and Makin. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Okinoshima_t.htm, asanag_t.htm, yunagi_t.htm). Tokiwa left Truk with the force on 29 November (tokiwa_t.htm)."
     },
     {
       "name": "Merchant raiders Aikoku Maru and Hokoku Maru",
@@ -1601,6 +1605,37 @@
         "ro-59"
       ],
       "notes": "Submarine Division 6 (RO-57, RO-58, RO-59) moved from the Yokosuka gunnery school to the Kure Naval District on 1 November 1941 and trained crews in home waters through the war (Wikipedia, \"Japanese submarine Ro-57\", \"Ro-58\", \"Ro-59\")."
+    },
+    {
+      "base": "shanghai",
+      "ships": [
+        "izumo"
+      ],
+      "notes": "Izumo, flagship of the China Area Fleet, in the Whangpoo, where the Japanese took USS Wake and sank HMS Peterel that morning. Source: combinedfleet.com, tabular records of movement (Izumo_t.htm)."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "iwate",
+        "yakumo"
+      ],
+      "notes": "Training ships; Yakumo flagship of the Kure Guard Squadron. Source: combinedfleet.com, tabular records of movement (Iwate_t.htm, Yakumo_t.htm). UNSURE: Iwate's port on the day is not given."
+    },
+    {
+      "base": "samah",
+      "ships": [
+        "otori",
+        "hayabusa"
+      ],
+      "notes": "Otori left Samah on the 7th for patrol about Hainan; Hayabusa left on the 11th. Source: combinedfleet.com, tabular records of movement (otori_t.htm, hayabu_t.htm)."
+    },
+    {
+      "base": "ominato",
+      "ships": [
+        "hato",
+        "sagi"
+      ],
+      "notes": "Off Akkeshi, in eastern Hokkaido, where they had come from Yokosuka in November; Ominato is the nearest base. Source: combinedfleet.com, tabular records of movement (hato_t.htm, sagi_t.htm)."
     }
   ],
   "laidUp": [

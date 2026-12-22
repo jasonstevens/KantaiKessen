@@ -1,0 +1,135 @@
+{
+  "name": "New York",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1944-11-01",
+  "displacement": {
+    "standardTons": 27000,
+    "fullLoadTons": 31924
+  },
+  "dimensions": {
+    "lengthM": 174.7,
+    "beamM": 32.3,
+    "draughtM": 9.19
+  },
+  "machinery": {
+    "shaftHorsepower": 28100,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 4600,
+    "enduranceNmi": 15400,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 305,
+    "deck": 114,
+    "turretFace": 356,
+    "barbette": 305,
+    "conningTower": 305
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.6,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.57,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "5",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 10,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 44,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 1,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1290,
+  "sources": [
+    "Navypedia, \"NEW YORK battleships (1914)\", https://www.navypedia.org/ships/usa/us_bb_new_york.htm (read through the Internet Archive, 22 December 2026): as modernised in 1925-27, 27,000 tons standard and 31,924 full; 174.7 m overall, 32.3 m beam, 9.19 m at full load; two triple-expansion engines, six Bureau Express boilers, 28,100 hp, 21 knots; oil 2,810 tons, 4,600 at most; 15,400 nmi at 10 knots; belt 305-254 mm, new main deck 114 mm over magazines and turbines and 132 mm over boilers, barbettes 305-127 mm, turret faces 356 mm, conning tower 305 mm; the 14 in turrets raised to 30 degrees early in 1941; one catapult and three seaplanes; 1,290 men; the changes of 1941-44 by date.",
+    "Wikipedia, \"New York-class battleship\", and \"USS Texas (BB-35)\" (read 23 December 2026): in 1942 the 5 in/51 cut to six, the 3 in/50 raised to ten; ten quadruple 40 mm and 44 single 20 mm by 1944, New York with two twin 20 mm more; five twin turrets, the third amidships, the others superfiring in pairs.",
+    "NavWeaps (navweaps.com), \"USA 14\"/45 (35.6 cm) Marks 8, 9, 10 and 12\" (WNUS_14-45_mk10.php): the gun, and 100 rounds each."
+  ],
+  "notes": "Texas and New York as they came to the Pacific at the end of 1944. Neither served there in an earlier fit, so this is their class from the start (doc/data/sources.md, \"Ships, classes and where they were\"). The deck is the armour over the magazines, the splinter deck under it (76 mm there) not added. Navypedia gives 7.9 to 9.2 m of underwater protection without saying how it was measured; ESTIMATED: 1.6 m is the width of the bulge alone, from the growth in beam, as for the Nevada class, and the true figure is larger. ESTIMATED layout: a room to each boiler and two engine rooms abreast, as for the Nevada class; no plan was read. New York's two extra twin 20 mm are not counted. Turret stations are judged from profile drawings, not measured from plans."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Thorough",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-03-01",
+  "joins": {
+    "date": "1944-07-16",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Thorough (P324)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Thorough, her dated events (uboat.net/allies/warships/ship/3521.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 16 July 1944, the day she arrived (uboat.net)."
+}

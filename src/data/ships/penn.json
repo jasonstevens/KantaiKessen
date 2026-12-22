@@ -1,0 +1,27 @@
+{
+  "name": "Penn",
+  "class": "p-class",
+  "navy": "britain",
+  "commissioned": "1942-02-10",
+  "joins": {
+    "date": "1944-02-17",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1942-02-10"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Penn (G77)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Penn, her dated events (uboat.net/allies/warships/ship/4494.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_o_p.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She is given Trincomalee on 17 February 1944, an estimate (uboat.net). She was exercising off Trincomalee that day; the day she came is not found. She was away in the autumn of 1944 and back by April 1945. The data has one stay for a ship, so she is kept in the theatre between. Radar, from Navypedia: Type 271 as built on some of the class, \"presumably\". UNSURE: whether she was one of them."
+}

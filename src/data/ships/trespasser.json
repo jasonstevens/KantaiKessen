@@ -1,0 +1,21 @@
+{
+  "name": "Trespasser",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1942-09-25",
+  "joins": {
+    "date": "1943-10-30",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1944-04-10",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Trespasser (P312)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Trespasser, her dated events (uboat.net/allies/warships/ship/3513.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 30 October 1943, the day she arrived (uboat.net). She leaves on 10 April 1944, the day she sailed from the theatre for good (uboat.net)."
+}

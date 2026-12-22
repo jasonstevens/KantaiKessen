@@ -1,0 +1,28 @@
+{
+  "name": "Dauntless",
+  "class": "danae",
+  "navy": "britain",
+  "commissioned": "1918-11-22",
+  "joins": {
+    "date": "1943-03-09",
+    "base": "bombay",
+    "fix": "recorded"
+  },
+  "leaves": "1943-05-01",
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1942-02-28"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Dauntless (D45)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Dauntless, her dated events (uboat.net/allies/warships/ship/1202.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_danae.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Bombay on 9 March 1943, the day she arrived (uboat.net). She leaves on 1 May 1943, the day she sailed from the theatre for good (uboat.net). She had been at Colombo on 1 December 1941 and left on the 4th for the Seychelles, before the war's first day; the data has one stay, and this is the later. Radar, from Navypedia: Type 271 in February 1942."
+}

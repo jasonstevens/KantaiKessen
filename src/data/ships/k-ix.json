@@ -1,0 +1,15 @@
+{
+  "name": "K IX",
+  "class": "k-viii",
+  "navy": "netherlands",
+  "commissioned": "1923-06-21",
+  "fate": {
+    "kind": "survived",
+    "how": "Handed to the Royal Australian Navy as K9 in 1943; stranded in tow in June 1945"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K IX\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HrMs K IX, her dated events (uboat.net/allies/warships/ship/2886.html), read 23 December 2026."
+  ],
+  "notes": "She was at Surabaya under repair until March 1942 and then at Fremantle and Sydney. As K9 she trained the escorts at Sydney to 1944; the data keeps her Dutch."
+}

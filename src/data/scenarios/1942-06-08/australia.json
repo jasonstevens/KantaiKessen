@@ -151,6 +151,14 @@
         "date": "1943-09-24",
         "base": "fremantle"
       }
+    },
+    {
+      "ship": "nepal",
+      "where": "Scapa Flow, working up (uboat.net).",
+      "arrives": {
+        "date": "1943-05-30",
+        "base": "fremantle"
+      }
     }
   ],
   "sources": [

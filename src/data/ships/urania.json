@@ -1,0 +1,27 @@
+{
+  "name": "Urania",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-01-18",
+  "joins": {
+    "date": "1944-12-10",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1944-01-18"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Urania (R05)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Urania, her dated events (uboat.net/allies/warships/ship/4224.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 10 December 1944, the day she arrived (uboat.net). Radar, from Navypedia: Type 276 as built, for which the data's Type 272 stands."
+}

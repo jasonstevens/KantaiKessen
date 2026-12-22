@@ -1,0 +1,20 @@
+{
+  "name": "Totem",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1945-01-09",
+  "joins": {
+    "date": "1945-07-05",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to the Israeli Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Totem (P352)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Totem, her dated events (uboat.net/allies/warships/ship/3523.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 5 July 1945, the day she arrived (uboat.net)."
+}

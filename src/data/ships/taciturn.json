@@ -1,0 +1,20 @@
+{
+  "name": "Taciturn",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-10-08",
+  "joins": {
+    "date": "1945-04-01",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Taciturn (P334)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Taciturn, her dated events (uboat.net/allies/warships/ship/3529.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 1 April 1945, the day she arrived (uboat.net)."
+}

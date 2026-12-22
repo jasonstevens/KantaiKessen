@@ -1,0 +1,21 @@
+{
+  "name": "Rednour",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-30",
+  "joins": {
+    "date": "1945-03-11",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Mexican Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Rednour (DE-592)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Rednour (DE-592)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at San Diego on 11 March 1945 (Wikipedia, \"USS Rednour (DE-592)\")."
+}

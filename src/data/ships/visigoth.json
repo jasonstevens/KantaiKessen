@@ -1,0 +1,19 @@
+{
+  "name": "Visigoth",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-03-09",
+  "joins": {
+    "date": "1945-01-16",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Visigoth (P76)\", and the works it cites: fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Visigoth, her commissioning and her dated events (uboat.net/allies/warships/ship/3593.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 16 January 1945, the day she arrived (uboat.net)."
+}

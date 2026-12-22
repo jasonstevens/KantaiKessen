@@ -1,0 +1,21 @@
+{
+  "name": "Sirdar",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-09-20",
+  "joins": {
+    "date": "1944-05-15",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-05-03",
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Sirdar (P226)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Sirdar, her dated events (uboat.net/allies/warships/ship/3444.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 15 May 1944, the day she arrived (uboat.net). She leaves on 3 May 1945, the day she sailed from the theatre for good (uboat.net)."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Odum",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-12",
+  "joins": {
+    "date": "1945-05-10",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Chile"
+  },
+  "sources": [
+    "Wikipedia, \"USS Odum (DE-670)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Odum (DE-670)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given San Diego on 10 May 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Odum (DE-670)\")."
+}

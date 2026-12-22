@@ -1,0 +1,21 @@
+{
+  "name": "Gosselin",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-31",
+  "joins": {
+    "date": "1945-03-10",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gosselin (APD-126)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Gosselin (APD-126)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Pearl Harbor on 10 March 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Gosselin (APD-126)\")."
+}

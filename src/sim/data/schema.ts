@@ -10,7 +10,7 @@ import { z } from 'zod'
  */
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-const date = z.string().regex(/^19[0-4]\d-[01]\d-[0-3]\d$/)
+const date = z.string().regex(/^(?:189\d|19[0-4]\d)-[01]\d-[0-3]\d$/)
 const position = z.strictObject({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) })
 
 /** Where a file's figures come from, and anything a reader should know about them. */

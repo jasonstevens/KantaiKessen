@@ -1,0 +1,19 @@
+{
+  "name": "Lovering",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-17",
+  "joins": {
+    "date": "1943-12-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lovering (DE-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "She was at Pearl Harbor on 16 December 1943 (Wikipedia, \"USS Lovering (DE-39)\")."
+}

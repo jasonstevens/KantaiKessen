@@ -1,0 +1,27 @@
+{
+  "name": "Relentless",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1942-11-30",
+  "joins": {
+    "date": "1944-03-06",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1944-06-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Relentless (H85)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Relentless, her dated events (uboat.net/allies/warships/ship/4510.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Trincomalee on 6 March 1944, the day she arrived (uboat.net). Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+}

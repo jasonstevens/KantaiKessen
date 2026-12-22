@@ -1,0 +1,31 @@
+{
+  "name": "Smiter",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1944-01-20",
+  "joins": {
+    "date": "1945-08-01",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1944-01-20"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-01-20"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Returned to the US Navy; sold into merchant service"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Smiter (D55)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Smiter\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She is given Colombo on 1 August 1945, an estimate (Mason). She sailed from the Clyde on 7 July with Trumpeter and was still on passage at the beginning of August. UNSURE. Radar, from Navypedia: SK and SG as built."
+}

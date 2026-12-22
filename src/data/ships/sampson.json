@@ -1,0 +1,33 @@
+{
+  "name": "Sampson",
+  "class": "somers",
+  "navy": "unitedStates",
+  "commissioned": "1938-08-19",
+  "joins": {
+    "date": "1942-01-17",
+    "base": "balboa",
+    "fix": "recorded"
+  },
+  "leaves": "1944-08-31",
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sampson (DD-394)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sampson (DD-394)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_somers.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at Balboa on 17 January 1942 (Wikipedia, \"USS Sampson (DD-394)\"). With the Southeast Pacific Force to May 1943, then in the South and South West Pacific. The day she leaves is judged from her escort of a convoy into New York on 8 September 1944. UNSURE. Navypedia: SC and SG in 1942-43. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+}

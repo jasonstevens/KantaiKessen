@@ -1,0 +1,21 @@
+{
+  "name": "S-31",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-05-11",
+  "joins": {
+    "date": "1942-02-15",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-31 (SS-136)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS S-31 (SS-136)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Coco Solo in mid-February 1942 and patrolled the approaches to the canal from 10 March (Wikipedia, \"USS S-31 (SS-136)\"); Balboa stands for it."
+}

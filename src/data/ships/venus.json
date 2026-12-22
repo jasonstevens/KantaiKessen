@@ -1,0 +1,27 @@
+{
+  "name": "Venus",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-08-28",
+  "joins": {
+    "date": "1945-02-04",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1943-08-28"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Venus (R50)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Venus, her dated events (uboat.net/allies/warships/ship/4518.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 4 February 1945, the day she arrived (uboat.net). Radar, from Navypedia: Type 276 as built, for which the data's Type 272 stands."
+}

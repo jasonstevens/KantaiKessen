@@ -12,11 +12,14 @@
     "date": "1944-08-01"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "constructiveLoss",
+    "date": "1945-05-09",
+    "how": "Hit by a kamikaze off Okinawa; beyond repair"
   },
   "sources": [
     "Wikipedia, \"USS Oberrender (DE-344)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Oberrender (DE-344)\"); the day she passed it is from the article."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Oberrender (DE-344)\"); the day she passed it is from the article.",
+    "Wikipedia, \"USS Oberrender\" (read 23 December 2026): the damage that ended her war, from its text."
   ],
-  "notes": "She was at Pearl Harbor on 16 August 1944 (Wikipedia, \"USS Oberrender (DE-344)\")."
+  "notes": "She was at Pearl Harbor on 16 August 1944 (Wikipedia, \"USS Oberrender (DE-344)\"). She got home and was never in service again, which counts as a loss on the day she was hit."
 }

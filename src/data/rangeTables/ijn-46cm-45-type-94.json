@@ -62,7 +62,7 @@
       "angleOfFallDegrees": 3.49,
       "strikingVelocityMps": 689.9,
       "sidePenetrationMm": 668,
-      "deckPenetrationMm": 27
+      "deckPenetrationMm": 28
     },
     {
       "rangeYards": 8000,
@@ -287,7 +287,7 @@
       "angleOfFallDegrees": 28.53,
       "strikingVelocityMps": 490.4,
       "sidePenetrationMm": 380,
-      "deckPenetrationMm": 183
+      "deckPenetrationMm": 182
     },
     {
       "rangeYards": 33000,
@@ -386,7 +386,7 @@
       "angleOfFallDegrees": 45.23,
       "strikingVelocityMps": 507.8,
       "sidePenetrationMm": 304,
-      "deckPenetrationMm": 294
+      "deckPenetrationMm": 293
     },
     {
       "rangeYards": 44000,
@@ -395,7 +395,7 @@
       "angleOfFallDegrees": 47.17,
       "strikingVelocityMps": 514.4,
       "sidePenetrationMm": 296,
-      "deckPenetrationMm": 309
+      "deckPenetrationMm": 308
     },
     {
       "rangeYards": 45000,
@@ -404,7 +404,7 @@
       "angleOfFallDegrees": 49.52,
       "strikingVelocityMps": 523.3,
       "sidePenetrationMm": 286,
-      "deckPenetrationMm": 328
+      "deckPenetrationMm": 327
     },
     {
       "rangeYards": 46000,
@@ -413,7 +413,7 @@
       "angleOfFallDegrees": 53.66,
       "strikingVelocityMps": 540.8,
       "sidePenetrationMm": 267,
-      "deckPenetrationMm": 362
+      "deckPenetrationMm": 361
     }
   ]
 }

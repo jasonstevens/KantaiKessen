@@ -1,0 +1,27 @@
+{
+  "name": "Terpsichore",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-01-20",
+  "joins": {
+    "date": "1945-04-06",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1944-01-20"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Troon"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Terpsichore (R33)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Terpsichore, her dated events (uboat.net/allies/warships/ship/4215.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 6 April 1945, the day she arrived (uboat.net). Radar, from Navypedia: Type 271 as built."
+}

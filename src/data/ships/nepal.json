@@ -1,0 +1,27 @@
+{
+  "name": "Nepal",
+  "class": "n-class",
+  "navy": "australia",
+  "commissioned": "1942-05-29",
+  "joins": {
+    "date": "1943-05-30",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1944-06-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Nepal (G25)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMAS Nepal, her dated events (uboat.net/allies/warships/ship/5491.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Fremantle on 30 May 1943, the day she arrived (uboat.net). She had refitted at Melbourne on the way; before that she was off East and South Africa. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+}

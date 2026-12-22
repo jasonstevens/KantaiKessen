@@ -1,0 +1,20 @@
+{
+  "name": "Thule",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-05-13",
+  "joins": {
+    "date": "1944-10-20",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Thule (P325)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Thule, her dated events (uboat.net/allies/warships/ship/3510.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 20 October 1944, the day she arrived (uboat.net)."
+}

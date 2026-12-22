@@ -1,0 +1,27 @@
+{
+  "name": "Tumult",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-04-02",
+  "joins": {
+    "date": "1945-04-06",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1943-04-02"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tumult (R11)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Tumult, her dated events (uboat.net/allies/warships/ship/4216.html), read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 6 April 1945, the day she arrived (uboat.net). Radar, from Navypedia: Type 272 as built."
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Duke of York",
+  "class": "king-george-v-1944",
+  "navy": "britain",
+  "commissioned": "1941-08-20",
+  "joins": {
+    "date": "1945-06-08",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1941-08-20",
+      "until": "1945-03-31"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1941-08-20"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1941-08-20",
+      "until": "1945-03-31"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1945-03-31"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in 1957"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Duke of York (17)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Duke of York, her dated events (uboat.net/allies/warships/ship/4072.html), read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Duke of York\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_king_george_v.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 8 June 1945, the day she arrived (Mason). Radar, from Navypedia: Types 273, 281 and 284 as built; in March 1945 Type 277 for Type 273, Type 281B for Type 281, for which 281 stands on, and Type 274 for Type 284, which the data has not. The last day of the refit's month stands for the day."
+}

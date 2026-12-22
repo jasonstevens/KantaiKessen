@@ -1,0 +1,21 @@
+{
+  "name": "Tradewind",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1943-10-18",
+  "joins": {
+    "date": "1944-05-21",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1945-06-05",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tradewind (P329)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Tradewind, her dated events (uboat.net/allies/warships/ship/3524.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 21 May 1944, the day she arrived (uboat.net). She leaves on 5 June 1945, the day she sailed from the theatre for good (uboat.net)."
+}

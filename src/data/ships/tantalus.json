@@ -1,0 +1,21 @@
+{
+  "name": "Tantalus",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1943-06-02",
+  "joins": {
+    "date": "1944-03-25",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1945-04-17",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tantalus (P318)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Tantalus, her dated events (uboat.net/allies/warships/ship/3517.html), read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 25 March 1944, the day she arrived (uboat.net). She leaves on 17 April 1945, the day she sailed from the theatre for good (uboat.net)."
+}
