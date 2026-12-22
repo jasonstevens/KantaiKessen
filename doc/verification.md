@@ -1328,57 +1328,63 @@ Against what the design expected (`doc/theatre-staff-design.md`, 8.2):
 ### The staff mended (23 December 2026)
 
 What the staff's long wars were found to do wrong (`theatre-staff-design.md`, 3.2, "Mended again"), before and after, by
-`scripts/staffWatch.ts`. "Before" is bases and staff joined (`2ad97ac8`). Standings are Japan against history **on all
-losses** (bases, ships). Seeds 1, 2 and 3. Three seeds show faults, not balance.
+`scripts/staffWatch.ts`. "Before" is main at `46c53025`; "after" is the same with the mends. Both are from before the carrier
+battles' new weather and wind were merged. Standings are Japan against history **on all losses** (bases, ships). Seeds 1, 2 and 3.
+Three seeds show faults, not balance.
 
 | 8 December 1941, 180 days | Before | After |
 | --- | --- | --- |
-| Allied destroyers lost, day 30 | 39, 37, 33 | 30, 16, 30 |
-| Allied destroyers lost, day 180 | 71, 62, 58 | 52, 36, 41 |
-| Japanese destroyers lost, day 180 | 33, 36, 47 | 36, 36, 34 |
-| Runs sailed, and got there | 97 and 21, 35 and 17, 112 and 31 | 48 and 44, 34 and 30, 6 and 5 |
-| Bombardments | 14, 17, 18 | 7, 17, 17 |
-| Night actions off contested bases | 9, 9, 6 | 9, 1, 4 |
-| Allied reliefs | 42, 66, 32 | 71, 37, 58 |
-| Bases taken by Japan by day 90 | 40, 29, 41 | 47, 37, 31 |
-| Manila falls, day | 20, not, 18 | 25, not, not |
-| Rabaul falls, day | 48, 55, 73 | 43, 59, 102 |
-| Balikpapan falls, day | 37, not, 37 | 37, 50, 43 |
-| Standing, day 30 | 56 (16, 40), −28 (−18, −10), 35 (16, 19) | 53 (21, 32), 5 (−14, 19), 14 (−11, 25) |
-| Standing, day 90 | −13 (−57, 44), −140 (−111, −29), −61 (−57, −4) | −37 (−33, −4), −94 (−86, −8), −115 (−96, −19) |
-| Standing, day 180 | −72 (−86, 14), −137 (−159, 22), −48 (−61, 13) | −26 (−59, 33), −101 (−117, 16), −101 (−119, 18) |
-| Carriers lost on raids, Allies and Japan | 0 and 1, 0 and 0, 0 and 3 | 0 and 0, 0 and 2, 0 and 1 |
+| Allied destroyers lost, day 30 | 38, 30, 36 | 20, 30, 21 |
+| Allied destroyers lost, day 180 | 67, 46, 53 | 51, 47, 38 |
+| Japanese destroyers lost, day 180 | 43, 41, 35 | 45, 37, 25 |
+| Runs sailed, and got there | 49 and 32, 116 and 96, 35 and 11 | 140 and 87, 12 and 5, 11 and 2 |
+| Bombardments | 10, 22, 16 | 3, 10, 19 |
+| Night actions off contested bases | 17, 2, 2 | 1, 0, 2 |
+| Allied reliefs | 70, 42, 40 | 52, 38, 45 |
+| Bases taken by Japan by day 90 | 38, 27, 44 | 41, 36, 40 |
+| Manila falls, day | 21, 141, 17 | 23, 25, not |
+| Rabaul falls, day | 113, not, 44 | 45, 172, 51 |
+| Balikpapan falls, day | 39, not, 38 | 45, 37, 41 |
+| Standing, day 30 | 45 (16, 29), 36 (−8, 44), 18 (16, 2) | 39 (6, 33), 36 (9, 27), 1 (−8, 9) |
+| Standing, day 90 | −68 (−68, 0), −96 (−112, 16), −38 (−32, −6) | −38 (−54, 16), −74 (−73, −1), −80 (−72, −8) |
+| Standing, day 180 | −70 (−100, 30), −150 (−169, 19), −11 (−26, 15) | −48 (−69, 21), −67 (−94, 27), −99 (−100, 1) |
+| Carriers lost on raids, Allies and Japan | 0 and 2, 0 and 2, 0 and 2 | 0 and 4, 0 and 0, 0 and 2 |
 
 | 8 June 1942, 300 days | Before | After |
 | --- | --- | --- |
-| Allied destroyers lost, day 300 | 37, 42, 22 | 32, 27, 30 |
-| Japanese destroyers lost, day 300 | 30, 12, 44 | 24, 17, 26 |
-| Runs sailed, and got there | 36 and 12, 34 and 6, 30 and 7 | 3 and 3, 5 and 5, 10 and 9 |
-| Bombardments | 18, 22, 44 | 25, 26, 23 |
-| Night actions off contested bases | 5, 3, 8 | 0, 0, 3 |
-| Allied reliefs | 41, 33, 93 | 26, 9, 125 |
-| Guadalcanal, days 30, 60, 90 and on to 300: Allied at | 90, 120, 150; 90; 90 | none; none; 90 |
-| Standing, day 90 | 24, 27, 8 | 36, 27, 25 |
-| Standing, day 180 | 22, 36, 3 | 25, 15, 21 |
-| Standing, day 300 | 40 (4, 36), 44 (6, 38), −19 (4, −23) | 39 (6, 33), 51 (6, 45), 43 (6, 37) |
-| Carriers lost on raids, Allies and Japan | 0 and 0, 0 and 0, 0 and 1 | 0 and 0, 2 and 0, 3 and 0 |
+| Allied destroyers lost, day 300 | 20, 47, 38 | 28, 25, 28 |
+| Japanese destroyers lost, day 300 | 16, 24, 32 | 28, 31, 29 |
+| Runs sailed, and got there | 7 and 0, 65 and 12, 31 and 6 | 22 and 15, 27 and 23, 1 and 0 |
+| Bombardments | 24, 32, 29 | 13, 16, 9 |
+| Night actions off contested bases | 6, 3, 1 | 10, 1, 2 |
+| Allied reliefs | 14, 52, 42 | 65, 69, 169 |
+| Guadalcanal, each 30 days: Allied on days | none; 90 to 210; 90 and 120 | 90 to 300; 270; 120 to 210 |
+| Standing, day 90 | 32, 17, 16 | 41, −1, 46 |
+| Standing, day 180 | 21, 65, 39 | 25, 7, 11 |
+| Standing, day 300 | 34 (6, 28), 55 (8, 47), 41 (6, 35) | 34 (2, 32), 18 (4, 14), 7 (8, −1) |
+| Carriers lost on raids, Allies and Japan | 2 and 0, 0 and 2, 0 and 0 | 3 and 1, 1 and 0, 3 and 2 |
 
-- **Destroyers**: the Allies lose 129 in the three December wars where they lost 191, and 89 where they lost 101 from June 1942.
-- **A run that sails gets there**: 79 of 88 in December and 17 of 18 from June, where 69 of 244 and 25 of 100 did. Far fewer
-  sail.
-- **Is it a side that never sails?** Not at the opening. Over eight seeds of 40 days Manila falls in four, before and after;
-  Penang in five and three; at day 30 Japan's bases stand 1 above history's in both. Kavieng, taken by day 39 in all eight, now
-  is in one: a landing looks for the men to hold what it takes until history's day, which for Kavieng and Rabaul is day 46.
-- **But from June 1942 it is, in part, at night and at Guadalcanal.** Hardly a night action is fought. Seeds 1 and 3 have the place
-  Allied for some 5 and 20 days, and in seed 2 two landings of 4,200 and 6,340 men never get ashore. The landings are no longer
-  too small: 4,280 men in seed 1, where 818 went before, with 1,070 more of the 1st Marine Division on each of four days
-  after. Japan came back with 14,000 and its whole fleet of carriers. In seeds 1 and 2 the Allies then hold their landings there, since they believe
-  Japan's heavy ships are all at Truk: "seven carriers, four light carriers, 11 battleships", worth 228 to their 11 to 54. On day 90 of
-  seed 2 there were in truth two fleet and three light carriers and three heavy cruisers. All that is not seen is put at one base
-  (`placeGroups`, design 3.1). It was so before too, and is not mended: it is the first thing to look at next.
-- **Carriers are still lost on raids**: eight over the six wars, where there were five. The danger ashore as it is now weighed does not
-  mend it, since a carrier force with as many aircraft of any kind aboard as are believed ashore counts as covered. Two of Japan's three fell to bombs and
-  all five of the Allies' to torpedoes.
+- **Destroyers**: the Allies lose 136 in the three December wars where they lost 166, and 81 where they lost 105 from June
+  1942: fewer in four wars of six.
+- **Runs**: from June 1942, 38 of 50 get there where 18 of 103 did. In December 94 of 163 do where 139 of 200 did, and two of
+  the three wars have hardly any: what turned those back was not looked into.
+- **It is not a side that never sails.** Japan has 117 bases by day 90 in the three wars where it had 109; the Allied reliefs
+  are 135 where they were 152 in December, and 303 where they were 108 from June. Before main was merged in, eight seeds of 40
+  days had Manila fall in four before and after, and Penang in five and three. Kavieng, taken by day 39 in all eight, was so in
+  one: a landing looks for the men to hold what it takes until history's day, which for Kavieng and Rabaul is day 46.
+- **Night fighting off contested bases is rarer in December**: 3 actions where there were 21, 17 of them in one war.
+- **Guadalcanal** is Allied from August 1942 to the end in one war of three, and for some four months in another. The first
+  landing is of 3,900 to 4,280 men, where 818 were first sent before (at `2ad97ac8`).
+- **What still holds the Allies back** is what they believe of Japan's fleet. All that is not seen is put at the fleet
+  bases by how often ships have been seen to go to each (`placeGroups`, design 3.1), so where only one has been seen in use
+  every heavy ship is there: on day 90 of one war "seven carriers, four light carriers, 11 battleships" at Truk, where in truth
+  two fleet and three light carriers and three heavy cruisers lay. The rule was there before, and is not mended: it is the
+  first thing to look at next.
+- **Carriers are still lost on raids, and more of them**: 16 over the six wars, where there were 10. Weighing the danger ashore
+  does not mend it. A carrier force with as many aircraft of any kind aboard as are believed ashore counts as covered; and
+  larger landings take fleet carriers with them, which may be why there are more.
+- **Cost**: four days of December take 33 to 35 s of processor time where main takes 28 to 31. Most of that is a gun action
+  main's war does not have; the staff's work as a whole costs no more than it did, and weighing its passages is 0.8 s of it.
 
 ### Bases (22 December 2026)
 
