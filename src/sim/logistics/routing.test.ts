@@ -7,7 +7,7 @@ import { createWar } from '../war/scenario.ts'
 import { type Position, distanceNmi, interpolate } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfConvoys } from './convoy.ts'
-import { dangerAt, dangersOf, safestWay, shippingPracticeFor } from './routing.ts'
+import { dangerAt, dangersOf, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 
 const world = loadWorld()
 const war = (scenario = '1941-12-08'): SimState => createWar(world, scenario, 6)
@@ -137,5 +137,24 @@ describe('the staff\'s convoys', () => {
     expect([early.escortsMost, early.routesByLosses]).toEqual([1, false])
     expect(late.escortsMost).toBeGreaterThan(early.escortsMost)
     expect(late.routesByLosses).toBe(true)
+  })
+})
+
+describe('approaches shut off by the enemy\'s airfields', () => {
+  it('are told without looking for the ways, and only where every way is refused', () => {
+    const state = war()
+    dayOfEstimates(state, world)
+    let shut = 0
+    const ports = ['kobe', 'yokosuka', 'takao', 'palau']
+    const ends = ['singora', 'kota-bharu', 'saigon', 'miri', 'guam', 'kwajalein']
+    for (const from of ports) {
+      for (const to of ends) {
+        if (!isShutOff(state, world, 'japan', at(from), at(to))) continue
+        shut++
+        expect(safestWay(state, world, 'japan', at(from), at(to))?.refused ?? true, `${from} to ${to}`).toBe(true)
+      }
+    }
+    expect(shut).toBeGreaterThan(0)
+    expect(isShutOff(state, world, 'japan', at('yokosuka'), at('kwajalein'))).toBe(false)
   })
 })

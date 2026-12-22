@@ -142,7 +142,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   - Convoys, transports, oilers, forces moving from port to port, carriers on a raid and covering forces go so. Forces
     sent after a contact, or to be off a base by a set hour, go the shortest way.
   - No convoy or oiler is sent by a way where the enemy's airfields alone make the danger 0.6, but for a convoy's last
-    300 miles.
+    300 miles. Where those fields close every approach to a base, the staff sees so at once and looks for no way
+    (`isShutOff`, 23 December 2026).
   - A convoy wants an escort for each three ships, and two more where the danger on its way is 0.3 anywhere: escorts
     first, then destroyers over what is kept for a base being fought for or for carriers. With none to be had, and a
     danger of 0.2 all along, it waits up to three days, unless the base has less than a fifth of what it wants.
