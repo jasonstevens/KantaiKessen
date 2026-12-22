@@ -6,12 +6,21 @@
   "leaves": "1943-03-06",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-279",
+      "from": "1941-01-01",
+      "until": "1944-05-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-03-31"
+    },
+    {
+      "sensor": "rn-type-273",
+      "from": "1944-05-31"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1944-05-31"
     }
   ],
   "fate": {
@@ -20,7 +29,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Mauritius\".",
-    "uboat.net, Allied Warships: HMS Mauritius."
+    "uboat.net, Allied Warships: HMS Mauritius.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She leaves on 6 March 1943, the day she sailed from Bombay for Kilindini, her last time inside the chart before she went to the Mediterranean for the landings in Sicily (uboat.net; Mason). Her passage home to refit, January to July 1942, is not modelled as an absence. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 6 March 1943, the day she sailed from Bombay for Kilindini, her last time inside the chart before she went to the Mediterranean for the landings in Sicily (uboat.net; Mason). Her passage home to refit, January to July 1942, is not modelled as an absence. Radar, from Navypedia: Type 279 as built, Type 284 in March 1942, Types 273 and 281 in May 1944; the last day of each refit's month stands for the day."
 }

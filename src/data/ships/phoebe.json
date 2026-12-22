@@ -10,12 +10,16 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-281",
+      "from": "1942-04-30"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-04-30"
+    },
+    {
+      "sensor": "rn-type-272",
+      "from": "1943-07-31"
     }
   ],
   "fate": {
@@ -25,7 +29,8 @@
   "sources": [
     "Wikipedia, \"HMS Phoebe (43)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations.",
-    "uboat.net, Allied Warships: HMS Phoebe, her dated events (uboat.net/allies/warships/ship/4013.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Phoebe, her dated events (uboat.net/allies/warships/ship/4013.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_dido.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 19 May 1944, the day she arrived from Aden (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She served in the theatre with four twin 5.25-inch turrets, never having had a Q turret (completed with a 4-inch star-shell gun in its place), and is on the dido-four-turret class (Navypedia, \"Dido light cruisers\")."
+  "notes": "She joins at Colombo on 19 May 1944, the day she arrived from Aden (uboat.net). She served in the theatre with four twin 5.25-inch turrets, never having had a Q turret (completed with a 4-inch star-shell gun in its place), and is on the dido-four-turret class (Navypedia, \"Dido light cruisers\"). Radar, from Navypedia: Types 281 and 284 in April 1942, Type 272 in July 1943; the last day of each refit's month stands for the day."
 }

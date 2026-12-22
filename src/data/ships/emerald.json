@@ -7,11 +7,11 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1943-04-30"
     },
     {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-281",
+      "from": "1943-04-30"
     }
   ],
   "fate": {
@@ -20,7 +20,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Emerald\".",
-    "uboat.net, Allied Warships: HMS Emerald."
+    "uboat.net, Allied Warships: HMS Emerald.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_emerald.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She leaves on 8 March 1944, the day she sailed from Trincomalee for home (uboat.net; Mason has the 3rd). Her absence of mid 1942 to September 1943 is not modelled. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 8 March 1944, the day she sailed from Trincomalee for home (uboat.net; Mason has the 3rd). Her absence of mid 1942 to September 1943 is not modelled. Radar, from Navypedia: Types 273 and 281 in April 1943, and no Type 284; the last day of each refit's month stands for the day."
 }

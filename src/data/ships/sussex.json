@@ -11,11 +11,11 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1942-08-31"
     },
     {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-281",
+      "from": "1942-08-31"
     }
   ],
   "fate": {
@@ -24,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Sussex (96)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Sussex, her dated events (uboat.net/allies/warships/ship/1182.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Sussex, her dated events (uboat.net/allies/warships/ship/1182.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_london.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 4 June 1943, the day she arrived with the Nieuw Amsterdam (uboat.net). She sailed from Colombo for Aden and home on 8 May 1944 and came back with Nelson on 7 July 1945; that absence is not modelled. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 4 June 1943, the day she arrived with the Nieuw Amsterdam (uboat.net). She sailed from Colombo for Aden and home on 8 May 1944 and came back with Nelson on 7 July 1945; that absence is not modelled. Radar, from Navypedia: Types 273 and 281 in August 1942, and no Type 284; the last day of each refit's month stands for the day."
 }

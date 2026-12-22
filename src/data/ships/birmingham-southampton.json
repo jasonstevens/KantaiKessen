@@ -11,12 +11,16 @@
   "leaves": "1943-03-09",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-284",
+      "from": "1942-03-31"
     },
     {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-273",
+      "from": "1943-08-31"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1943-08-31"
     }
   ],
   "fate": {
@@ -26,7 +30,8 @@
   "sources": [
     "Wikipedia, \"HMS Birmingham (C19)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Birmingham, her dated events (uboat.net/allies/warships/ship/1228.html), read 12 December 2026.",
-    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Birmingham\", read 12 December 2026."
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Birmingham\", read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_southampton.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She first reached a base inside the chart at Colombo on 28 July 1942 with Force A for Operation Stab (uboat.net); she had refitted at Simonstown in the first half of 1942 (Mason). She leaves on 9 March 1943, the day she left convoy WS 26 near Aden for home and refit (Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She first reached a base inside the chart at Colombo on 28 July 1942 with Force A for Operation Stab (uboat.net); she had refitted at Simonstown in the first half of 1942 (Mason). She leaves on 9 March 1943, the day she left convoy WS 26 near Aden for home and refit (Mason). Radar, from Navypedia: Type 284 in March 1942, Types 273 and 281 in August 1943; the last day of each refit's month stands for the day."
 }

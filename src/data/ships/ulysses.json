@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
       "from": "1943-12-23"
     }
   ],
@@ -21,7 +21,8 @@
   "sources": [
     "Wikipedia, \"HMS Ulysses (R69)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Ulysses (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
-    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Ulysses\", Service Histories of Royal Navy Warships in World War 2."
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Ulysses\", Service Histories of Royal Navy Warships in World War 2.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She was at Malta on 20 March 1945 and sailed from Trincomalee with Implacable for Fremantle at 1230 on 23 April (uboat.net); the day she reached Ceylon is not traced, between about 5 and 16 April. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Malta on 20 March 1945 and sailed from Trincomalee with Implacable for Fremantle at 1230 on 23 April (uboat.net); the day she reached Ceylon is not traced, between about 5 and 16 April. UNSURE. Radar, from Navypedia: Type 272 as built."
 }

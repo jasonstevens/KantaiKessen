@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
       "from": "1945-05-25"
     }
   ],
@@ -19,7 +19,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Bataan (I91)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Wikipedia, \"HMAS Bataan\": commissioned at Sydney on 25 May 1945, completed 26 June."
+    "Wikipedia, \"HMAS Bataan\": commissioned at Sydney on 25 May 1945, completed 26 June.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_tribal.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 272 as built, \"presumably\"."
 }

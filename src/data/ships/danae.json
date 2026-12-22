@@ -5,12 +5,8 @@
   "commissioned": "1918-06-18",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
-    },
-    {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-271",
+      "from": "1943-04-30"
     }
   ],
   "fate": {
@@ -19,7 +15,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Danae\".",
-    "uboat.net, Allied Warships: HMS Danae."
+    "uboat.net, Allied Warships: HMS Danae.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_danae.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 271 in April 1943 and no Type 284; the last day of each refit's month stands for the day."
 }

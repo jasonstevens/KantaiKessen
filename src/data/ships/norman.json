@@ -5,8 +5,8 @@
   "commissioned": "1941-09-29",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1943-01-01"
+      "sensor": "rn-type-271",
+      "from": "1944-06-30"
     }
   ],
   "fate": {
@@ -14,7 +14,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Norman (G49)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMAS Norman\" (uboat.net/allies/warships/ship/5924.html): \"8 Dec 1941 ... departed Greenock for her builders yard at Southampton\"; out with convoy WS 15 by Freetown and the Cape, at Addu Atoll 26 February 1942 and Colombo 4 March; left Colombo 24 April 1942 with Force A for Kilindini and Suez, for Operation Vigorous; back at Colombo 28 July 1942 and out again 4 August (Madagascar, South Africa); Colombo again 8 October 1943; out 14 December 1943 to 27 January 1944 (Colombo); left Trincomalee 1 March 1945 for the British Pacific Fleet."
+    "uboat.net, Allied Warships, \"HMAS Norman\" (uboat.net/allies/warships/ship/5924.html): \"8 Dec 1941 ... departed Greenock for her builders yard at Southampton\"; out with convoy WS 15 by Freetown and the Cape, at Addu Atoll 26 February 1942 and Colombo 4 March; left Colombo 24 April 1942 with Force A for Kilindini and Suez, for Operation Vigorous; back at Colombo 28 July 1942 and out again 4 August (Madagascar, South Africa); Colombo again 8 October 1943; out 14 December 1943 to 27 January 1944 (Colombo); left Trincomalee 1 March 1945 for the British Pacific Fleet.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Out of the chart from 4 August 1942 to 8 October 1943 (at Addu Atoll 11-13 February 1943) and 14 December 1943 to 27 January 1944, and Addu Atoll to Durban and back 10 December 1944 to 10 January 1945, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout."
+  "notes": "Out of the chart from 4 August 1942 to 8 October 1943 (at Addu Atoll 11-13 February 1943) and 14 December 1943 to 27 January 1944, and Addu Atoll to Durban and back 10 December 1944 to 10 January 1945, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

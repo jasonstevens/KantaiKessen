@@ -11,11 +11,15 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1942-02-21"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1942-02-21"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-02-21"
     }
   ],
   "fate": {
@@ -24,7 +28,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Gambia\".",
-    "uboat.net, Allied Warships: HMS Gambia."
+    "uboat.net, Allied Warships: HMS Gambia.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She first reached a base inside the chart at Colombo on 5 June 1942 with Force A from Kilindini (uboat.net; Mason); before then she came out with convoy WS 18 to Simonstown and Kilindini. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She first reached a base inside the chart at Colombo on 5 June 1942 with Force A from Kilindini (uboat.net; Mason); before then she came out with convoy WS 18 to Simonstown and Kilindini. Radar, from Navypedia: Types 272, 273, 281 and 284 as built."
 }

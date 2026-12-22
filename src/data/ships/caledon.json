@@ -5,12 +5,12 @@
   "commissioned": "1917-03-06",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-272",
+      "from": "1943-12-31"
     },
     {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-279",
+      "from": "1943-12-31"
     }
   ],
   "fate": {
@@ -19,7 +19,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Caledon\".",
-    "uboat.net, Allied Warships: HMS Caledon."
+    "uboat.net, Allied Warships: HMS Caledon.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_caledon.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Types 272 and 279 with the rearming of September 1942 to December 1943; the last day of each refit's month stands for the day."
 }

@@ -11,12 +11,21 @@
   "leaves": "1945-07-06",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-279",
+      "from": "1940-12-31",
+      "until": "1942-06-30"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1940-12-31"
+    },
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-06-30"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1942-06-30"
     }
   ],
   "fate": {
@@ -25,7 +34,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Suffolk (55)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Suffolk, her dated events (uboat.net/allies/warships/ship/1181.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Suffolk, her dated events (uboat.net/allies/warships/ship/1181.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_kent.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Bombay on 7 August 1943, the day convoy CM 43, which she escorted from Diego Suarez, arrived; she was docked there on the 9th (uboat.net). She leaves on 6 July 1945, the day she sailed from Colombo for Aden and home (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Bombay on 7 August 1943, the day convoy CM 43, which she escorted from Diego Suarez, arrived; she was docked there on the 9th (uboat.net). She leaves on 6 July 1945, the day she sailed from Colombo for Aden and home (uboat.net). Radar, from Navypedia: Types 279 and 284 late in 1940; Types 273 and 281 in June 1942; the last day of each refit's month stands for the day."
 }

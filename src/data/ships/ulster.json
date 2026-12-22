@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
       "from": "1943-06-30"
     }
   ],
@@ -22,7 +22,8 @@
     "Wikipedia, \"HMS Ulster (R83)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Ulster (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Ulster\", Service Histories of Royal Navy Warships in World War 2.",
-    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, January."
+    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, January.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She escorted the liner Rimutaka, carrying the Duke of Gloucester, with Euryalus and Urchin from Aden, arriving at Colombo on 9 January 1945 (uboat.net; the Eastern Fleet's war diary for January 1945), and sailed for Fremantle on the 22nd. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She escorted the liner Rimutaka, carrying the Duke of Gloucester, with Euryalus and Urchin from Aden, arriving at Colombo on 9 January 1945 (uboat.net; the Eastern Fleet's war diary for January 1945), and sailed for Fremantle on the 22nd. Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
 }
