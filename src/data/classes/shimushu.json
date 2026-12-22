@@ -5,7 +5,7 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 860,
-    "fullLoadTons": 1020
+    "fullLoadTons": 1096
   },
   "dimensions": {
     "lengthM": 77.7,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 150,
+    "tons": 210,
     "enduranceNmi": 8000,
     "atKnots": 16
   },
@@ -81,10 +81,11 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 147,
+  "crew": 150,
   "sources": [
-    "Wikipedia, \"Shimushu-class escort ship\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"占守型海防艦\", and the works it cites (read 22 December 2026): 860 tons standard, 77.72 m, 9.1 m beam, draught 3.05 m, two diesels, 19.7 knots, 8,000 nmi at 16 knots; three single 12 cm, two twin 25 mm.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), pp. 49, 51-52 (fischer-tropsch.org, read 22 December 2026): Shimushu: 1,096 tons full load, 4,214 bhp, 19.93 knots on trial, 210.6 tons of oil, 7,000 nmi at 14 knots.",
+    "Wikipedia, \"Shimushu-class escort ship\", and the works it cites (read 22 December 2026): complement 150; 8,000 nmi at 16 knots."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The mission's endurance is shorter than the articles', which are followed. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms; two engines in one room is assumed (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

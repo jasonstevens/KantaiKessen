@@ -4,12 +4,12 @@
   "type": "minelayer",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 4290,
-    "fullLoadTons": 5000
+    "standardTons": 4000,
+    "fullLoadTons": 5063
   },
   "dimensions": {
     "lengthM": 124.5,
-    "beamM": 15.7,
+    "beamM": 15.6,
     "draughtM": 5.5
   },
   "machinery": {
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 20
   },
   "fuel": {
-    "tons": 800,
-    "enduranceNmi": 9500,
-    "atKnots": 10
+    "tons": 561,
+    "enduranceNmi": 6270,
+    "atKnots": 14
   },
   "armour": {
     "belt": 0,
@@ -64,6 +64,13 @@
       "barrels": 1,
       "placing": "centreline",
       "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [],
@@ -74,8 +81,8 @@
   },
   "crew": 445,
   "sources": [
-    "Wikipedia, \"Japanese minelayer Okinoshima\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"沖島 (敷設艦)\", and the works it cites (read 22 December 2026): 4,000 tons standard as completed (4,470 as designed), 5,063 full load, 124.5 m, four boilers, two turbines, 20.48 knots; 561 tons of oil for herself and 360 to supply others, and 9,500 nmi at 14 knots found for 850 tons; two twin 14 cm, two 8 cm, two twin 13 mm; one seaplane and a catapult.",
+    "Wikipedia, \"Japanese minelayer Okinoshima\", and the works it cites (read 22 December 2026): 9,000 nmi at 10 knots, complement 445."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The endurance is worked out from the Japanese article's trial figure for the 561 tons she carried. The beam is Tsugaru's, a near sister; draught and horsepower are the old entry's (UNSURE). Boiler and engine rooms are not in the sources read (UNSURE). Gun stations are judged from her profile."
 }

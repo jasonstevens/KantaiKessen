@@ -341,6 +341,7 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
   class and ship articles of Wikipedia with the books they cite (Conway's, Lacroix and Wells, Friedman, Whitley,
   Campbell) for specifications. Several sites could not be read when the files were compiled (the Navy's own DANFS
   pages, Navypedia, NavSource), so some class figures are as remembered from the books, each flagged in its notes.
+  Japan's and Germany's have since been read ("Japanese and German ships from sources", below).
 - **Which ships:** every battleship, battlecruiser, carrier and cruiser of the six navies that was on the chart on
   either start date, or came onto it between them. Ships that arrived after 8 June 1942 come with step 3b.
 - **Classes divided by me, not by their navies**, because sister ships went to war with different main guns or
@@ -373,9 +374,8 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
     names. A parser read them, and its misses that I caught are put right by hand; a fate given only as "Sunk" has
     no more said of it. Six ships of the Wakatake class had no article I could reach and are from memory, each
     flagged UNSURE in her file. HMS Tenedos has only a month for her completion.
-  - The classes' figures are as remembered from the standard references and flagged so in each file. Three were
-    held against their articles (Minekaze, Mutsuki, Fubuki) and agree; Wikipedia stopped answering before the
-    rest could be. Their gun stations and machinery rooms are judged, not measured.
+  - The classes' figures are as remembered from the standard references and flagged so in each file, Japan's
+    excepted (below). Their gun stations and machinery rooms are judged, not measured.
   - Where they were on each start date is from the orders of battle as remembered (Morison; Dull; the Japanese
     monograph orders for the southern operations and for Midway), not from each ship's record for the day: a
     force's destroyers are with it, and the rest are at their flotilla's base or last known port. This is the
@@ -427,10 +427,38 @@ figures are still judged.
 - **Not covered:** about 30 older Allied classes whose files say "as remembered" without either flag (the Clemson, Mahan
   and British A to N destroyers, Tennessee, Colorado and others).
 
+## Japanese and German ships from sources (22 December 2026)
+
+The Japanese and German classes, guns, torpedoes and radar sets that were entered from memory were read against
+sources, one file at a time. Each file names the page or address, and its notes list what is still judged.
+
+- **Read:** the US Naval Technical Mission to Japan's reports S-01-1 (submarines), S-01-2 (machinery) and S-01-3
+  (hulls and armour), all of 1946, on fischer-tropsch.org; Navypedia, from the Internet Archive's copies;
+  combinedfleet.com's records of movement; NavWeaps; the English and Japanese Wikipedia articles on each class and
+  many of the ships; kbismarck.com for Bismarck's machinery. The mission's reports come before the reference pages
+  where they give the figure. Of its reports, only the ones named were used.
+- **Still judged in most files:** the number of boiler and engine rooms in auxiliaries, the torpedo rooms' reloads in
+  submarines, gun stations, and a few crews and fuel loads. The generic merchant types stand for no one ship: only
+  their speeds are held against a source, the Japanese article on the wartime standard ships.
+- **Not found again:** nothing new was read for the German submarines, blockade runners and supply ships, which were
+  researched on 12 December 2026 and keep the gaps their notes give.
+- **Claude's calls:**
+  - Armour is the greatest thickness, so a belt or deck thicker at the magazines is entered at that figure: Taiho
+    165 and 90 mm, Unryu 140 and 56 mm, Shinano's deck 190 mm, Oyodo's belt 75 mm.
+  - Destroyers from Hatsuharu to Yugumo, and those older than Fubuki, have one engine room, as both turbine sets
+    stood in the forward room and only auxiliaries abaft it. Fubuki and Akatsuki have two, side by side.
+  - Fubuki and Akatsuki carry six reload torpedoes, and make 34 knots at their rebuilt weight.
+  - Takao, Atago and the refitted Maya have Navypedia's 4.2 m of torpedo protection; the class's barbettes are the
+    mission's 75 mm at the sides, though only 38 mm fore and aft.
+  - Taiho's endurance is the Japanese sources' 10,000 nmi and not the mission's 8,000.
+  - Hokoku Maru is as she fitted out in 1941, with four 15 cm guns, not with the eight guns of 1942.
+  - Kamoi and Notoro have no seaplanes in December 1941.
+  - Scharnhorst's 2 cm guns in the Channel dash are those of the refit Navypedia dates "early 1942".
+
 ## The rest of step 3b: later ships, auxiliaries, submarines, escorts, bases, shipping and troops
 
 Compiled in one session with no reference book open, so every file from it said UNSURE where its figures were from
-memory; the Allied ones have since been sourced (above). What was read from a source at first and what was not:
+memory; all have since been worked through against sources (the two sections above). What was read from a source at first and what was not:
 
 - **Classes** (about 200 more, `classes/`): every figure from memory at first. Several stand for more than one class or type
   and say so in their notes: Junsen, Kaidai and Kaichu submarines, the War Emergency Programme destroyers (Q to Z),
@@ -488,8 +516,11 @@ types' silhouettes (`art/silhouettes/README.md`).
   King George V class of 1944-45; Types 271, 272 and 281, the last with Wikipedia's "Type 281 radar", added
   12 December 2026 with Adelaide's, Canberra's, Hobart's and Warspite's own fits, the Australian ships' from
   Navypedia and, for 1942, R. W. Madsen in the Naval Historical Review, September 2019).
-- **From memory, to be checked against a source:** the Japanese Type 21 and Type 22 (NavWeaps' Japanese radar page
-  could not be fetched), and the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so in its file.
+- **Type 21 and Type 22** (22 December 2026): ranges from Martin Favorite's table on combinedfleet.com ("Radar"),
+  which bears out the figures entered from memory. NavWeaps gives no range for the German FuMO 22, 23 and 27; theirs
+  is the Seetakt family's, within the 14 to 25 km NavWeaps gives for the sister sets.
+- **From memory, to be checked against a source:** the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so
+  in its file.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
 - **Added 5 December 2026:** SC, SK, FC (Mark 3) and FD (Mark 4), sourced on 22 December 2026 as far
   as each file says (the first days of SC and SK were not found). The search

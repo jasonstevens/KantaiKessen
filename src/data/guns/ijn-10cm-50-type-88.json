@@ -11,13 +11,14 @@
       "muzzleVelocityMps": 885
     }
   ],
-  "roundsPerMinute": 10,
+  "roundsPerMinute": 6,
   "maxRange": {
     "yards": 17700,
     "elevationDegrees": 45
   },
   "published": [],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com), \"Japan 10 cm/50 (3.9\") Type 88\" (navweaps.com/Weapons/WNJAP_39-50_t88.php, read 22 December 2026): the deck gun of the I-65 (KD5) and I-68 (KD6A) classes; HE 13 kg with a 0.95 kg (2.1 lb) burster; 885 to 895 m/s; 6 rounds a minute, the hoist taking 10 seconds a round against a firing cycle of 5; 16,200 m (17,700 yards) at 45 degrees; elevation to +90 degrees."
+  ],
+  "notes": "The muzzle velocity is the lower end of the published 885 to 895 m/s; the page says it was unpredictable, the powder grain being too large."
 }

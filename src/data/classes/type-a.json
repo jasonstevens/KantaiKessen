@@ -9,8 +9,8 @@
   },
   "dimensions": {
     "lengthM": 113.7,
-    "beamM": 9.5,
-    "draughtM": 5.4
+    "beamM": 9.55,
+    "draughtM": 5.36
   },
   "machinery": {
     "shaftHorsepower": 12400,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 900,
+    "tons": 878,
     "enduranceNmi": 16000,
     "atKnots": 16
   },
@@ -72,13 +72,14 @@
   "crew": 114,
   "submerged": {
     "maxSpeedKnots": 8,
-    "enduranceNmi": 60,
+    "enduranceNmi": 90,
     "atKnots": 3,
     "testDepthM": 100
   },
   "sources": [
-    "Wikipedia, \"Type A submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"伊九型潜水艦\", and the works it cites (read 22 December 2026): 2,919 tons surfaced and 4,150 submerged, 113.7 m, 9.55 m beam, draught 5.36 m, 12,400 bhp, 23.5 and 8 knots, 878 tons of fuel, 16,000 nmi at 16 knots, 90 at 3 submerged, 100 m; one 14 cm, two twin 25 mm, six bow tubes and eighteen Type 95 torpedoes; one floatplane.",
+    "US Naval Technical Mission to Japan, report S-01-1, \"Characteristics of Japanese Naval Vessels, Article 1: Submarines\" (1946), p. 14 (fischer-tropsch.org, read 22 December 2026): I-9 class: 2,919 and 4,149 tons, 12,400 bhp, 15,000 nmi at 16 knots, 30 hours at 3 knots submerged, 100 m.",
+    "Navypedia (navypedia.org), \"'Ko-Gata A1' command submarines (I9) (1941 - 1942)\" (navypedia.org/ships/japan/jap_ss_a1.htm, from the Internet Archive's copy, read 22 December 2026): complement 114; the floatplane an E14Y1."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Boilers and boiler rooms here are her diesels and engine rooms; the number of rooms is assumed (UNSURE)."
 }

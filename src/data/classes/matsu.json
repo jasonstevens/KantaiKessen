@@ -5,7 +5,7 @@
   "asOf": "1944-04-28",
   "displacement": {
     "standardTons": 1262,
-    "fullLoadTons": 1530
+    "fullLoadTons": 1687
   },
   "dimensions": {
     "lengthM": 100,
@@ -20,8 +20,8 @@
   },
   "fuel": {
     "tons": 370,
-    "enduranceNmi": 4680,
-    "atKnots": 16
+    "enduranceNmi": 3500,
+    "atKnots": 18
   },
   "armour": {
     "belt": 0,
@@ -88,8 +88,9 @@
   },
   "crew": 211,
   "sources": [
-    "Wikipedia, \"Matsu-class destroyer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"松型駆逐艦\", and the works it cites (read 22 December 2026): 1,262 tons standard, 1,687 full load, 100 m, 9.35 m beam, draught 3.3 m, two boilers, 19,000 shp, 27.8 knots, 370 tons of oil, 3,500 nmi at 18 knots, planned complement 211; a single and a twin 12.7 cm, four triple and eight single 25 mm in Matsu on completion; four Type 93 torpedoes and no reloads; the machinery in two units: No. 1 boiler and the forward engine room for the port shaft, No. 2 boiler and the after engine room for the starboard.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), pp. 49, 51-52 (fischer-tropsch.org, read 22 December 2026): Matsu: 1,690 tons full load, 27.8 knots, 19,000 shp, 353 tons of oil, 3,500 nmi at 18 knots; one quadruple mount, no reloads.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), p. 7 (fischer-tropsch.org, read 22 December 2026): Matsu: 27.8 knots, 3,500 nmi at 18 knots, two boilers, two shafts, 353 tons of fuel."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As Matsu was completed, April 1944; twelve and more singles were carried later. By 1945 the establishment was 289 men. Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }
