@@ -861,6 +861,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  hatsutaka: {
+    // The Navy Technical Department's general arrangement of ship No. 102, Wakataka (1/200), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 240; public domain): turned dark on white, levelled, the shelter
+    // deck and forecastle, drawn apart on the sheet, laid over the upper deck at their stations, the plan and the
+    // profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'hatsutaka-ndl-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 364,
+    profile: { file: 'hatsutaka-ndl-1941-profile.png', waterlineLengthFt: 298.6, deck: 8, waterline: 1250 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   hiyo: {
     // ONI 222-J's "Hayataka (Junyo) class" (June 1945), a line plan cut from the Internet Archive's 300 dpi page
     // scan, levelled by 0.12 degrees and enlarged twofold, pixel for pixel.

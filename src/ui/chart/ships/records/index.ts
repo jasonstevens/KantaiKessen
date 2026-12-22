@@ -62,6 +62,7 @@ import { fuso1942 } from './fuso-1942.ts'
 import { grafZeppelin } from './graf-zeppelin.ts'
 import { gridley } from './gridley.ts'
 import { hatsuharu } from './hatsuharu.ts'
+import { hatsutaka } from './hatsutaka.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
 import { hobart } from './hobart.ts'
@@ -263,6 +264,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'graf-zeppelin': grafZeppelin,
   gridley,
   hatsuharu,
+  hatsutaka,
   hiburi,
   hiryu,
   hiyo,
