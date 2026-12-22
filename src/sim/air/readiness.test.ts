@@ -120,7 +120,8 @@ describe('the fire load', () => {
     expect(load).toBeGreaterThanOrEqual(0.9)
     const ship = state.ships.find(each => each.id === 'hiryu')!
     applyBombHit({ state, world }, ship, { bombKg: 454, along: 0.5, level: false, aircraft: load })
-    expect(Math.max(...(ship.damage?.fire ?? []))).toBeGreaterThanOrEqual(0.5)
+    // What it found there is what feeds the fire (`combat/damage/rules.test.ts` tries how that burns).
+    expect(ship.damage?.hangarLoad).toBeGreaterThanOrEqual(0.9)
     for (const flight of state.flights) flight.phase = 'outbound'
     expect(fireLoad(state, world, 'hiryu', true)).toBeLessThan(0.2)
   })
@@ -157,6 +158,51 @@ describe('the staff', () => {
     airStaff(state, world)
     expect(strikeOf(state)).toBeDefined()
     expect(state.flights.some(flight => flight.hold)).toBe(false)
+  })
+
+  it('holds one from first light with ships reported near since the day before', () => {
+    const held = (nmi: number): boolean => {
+      const state = setup('japan', HIRYU, { staff: true, enemyNmi: 900 })
+      state.bases = []
+      Object.assign(reported(state, 'japan'), { held: false, lastSeen: state.time - 8 * 3600, position: destination(state.taskForces[0]!.position, 0, nmi) })
+      airStaff(state, world)
+      return state.flights.some(flight => flight.hold)
+    }
+    expect(held(200)).toBe(true)
+    expect(held(600)).toBe(false)
+  })
+
+  it('sends it as it stands, and leaves behind what would have to be armed first', () => {
+    const state = staffed(900)
+    advanceSeconds(state, world, 3600)
+    const held = state.flights.find(flight => flight.hold) as Flight
+    const attack = held.parts.find(part => state.squadrons.find(squadron => squadron.id === part.squadronId)?.aircraft === 'b5n2')!
+    // Two more have come back from the search.
+    attack.count -= 2
+    reported(state, 'japan').position = destination(state.taskForces[0]!.position, 0, 100)
+    airStaff(state, world)
+    const strike = strikeOf(state)
+    expect(strike.phaseEnds).toBeLessThanOrEqual(state.time)
+    expect(strike.parts.find(part => part.squadronId === attack.squadronId)?.count).toBe(attack.count)
+  })
+
+  it('keeps it for carriers while the scouts are still on their way out, or making out what they see', () => {
+    const state = staffed(900)
+    const contact = reported(state, 'japan')
+    contact.position = destination(state.taskForces[0]!.position, 0, 100)
+    contact.estimate = { count: 6, types: { battleship: 2, destroyer: 4 } }
+    const scouts = state.flights.filter(flight => flight.mission === 'search')
+    for (const scout of scouts) scout.phase = 'outbound'
+    airStaff(state, world)
+    expect(strikeOf(state)).toBeUndefined()
+    for (const scout of scouts) scout.phase = 'returning'
+    const other = { ...reported(state, 'japan'), id: state.nextId++, taskForceId: 999, level: 'detected' as const, position: destination(state.taskForces[0]!.position, 30, 150), estimate: { count: 5 } }
+    state.contacts = [contact, other]
+    airStaff(state, world)
+    expect(strikeOf(state)).toBeUndefined()
+    state.contacts = [contact]
+    airStaff(state, world)
+    expect(strikeOf(state)).toBeDefined()
   })
 
   it('sends it at a field its raid has left working, and not with ships reported', () => {

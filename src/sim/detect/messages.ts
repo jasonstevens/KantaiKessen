@@ -23,6 +23,7 @@ export const MESSAGE_KINDS = [
   'contactLost',
   'contactSighted',
   'convoyArrived',
+  'damageReport',
   'decisionNeeded',
   'enemyShipSunk',
   'flightLost',

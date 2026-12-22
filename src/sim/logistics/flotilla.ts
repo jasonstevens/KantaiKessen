@@ -1,5 +1,5 @@
 import { applyTorpedoHit } from '../combat/damage.ts'
-import { reliability } from '../combat/torpedo.ts'
+import { reliability, tntKg } from '../combat/torpedo.ts'
 import { nextRandom } from '../core/random.ts'
 import { tell } from '../detect/messages.ts'
 import type { FlotillaState, ShipState, SimState, World } from '../state.ts'
@@ -119,7 +119,7 @@ export function hourOfFlotillas(state: SimState, world: World): void {
         const ship = ships[Math.floor(roll() * ships.length)]
         if (!ship) continue
         hits++
-        applyTorpedoHit({ state, world }, ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: torpedo.warheadKg })
+        applyTorpedoHit({ state, world }, ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
       }
     }
     const guns = ships.filter(ship => ship !== undefined && classOf(data, ship.id)?.type !== 'submarine').length

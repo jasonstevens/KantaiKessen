@@ -21,12 +21,13 @@ export const BOMB_LAG_SECONDS = 8
 /** How wrong he is in what she will run in that time, as a share of it (judgement). */
 const LEAD_ERROR = 0.2
 /**
- * How far his bomb falls from where he meant it, across the line of his dive and along it. Judgement, set so that a
- * 247-metre carrier turning under full helm at 30 knots takes about 25 in 100, the chance the attack had before the
- * helm was in it.
+ * How far his bomb falls from where he meant it, across the line of his dive and along it. Judgement, set by thirteen
+ * recorded attacks on carriers together, in which about 15 in 100 of those that went in hit (`action.test.ts`), and not by
+ * how any battle comes out. In peace their mean error was half this: 40 to 45 metres in HMS Glorious's trials of 1939
+ * (Smith, Dive Bomber!, as Wikipedia, "Dive bomber", quotes it).
  */
-const DIVE_SIGMA_ACROSS_M = 25
-const DIVE_SIGMA_ALONG_M = 60
+const DIVE_SIGMA_ACROSS_M = 40
+const DIVE_SIGMA_ALONG_M = 95
 /** A bomb this near her side is a near miss (judgement). */
 const NEAR_MISS_M = 15
 
@@ -75,7 +76,7 @@ export function sightOn(state: SimState, battle: ShipBattle): Position {
 }
 
 /** A section's bombs fall at a ship: each about its pilot's mark, hits and near misses where her hull is now. `steady` is 1 for a trained crew nothing has spoiled the aim of. */
-export function dropBombs(state: SimState, world: World, section: AttackSection, ship: ShipState, run: SectionRun, steady: number, bombKg: number, hit: (along: number) => void): void {
+export function dropBombs(state: SimState, world: World, section: AttackSection, ship: ShipState, run: SectionRun, steady: number, bombKg: number, hit: (along: number) => void, warned: boolean): void {
   const shipClass = world.data.classes[world.data.ships[ship.id]?.class ?? '']
   const battle = ship.battle
   if (!shipClass || !battle) return
@@ -95,7 +96,7 @@ export function dropBombs(state: SimState, world: World, section: AttackSection,
       hit(where)
       run.bombHits++
     } else if (Math.hypot(past, beside) <= NEAR_MISS_M) {
-      applyNearMiss({ state, world }, ship, bombKg, where, on.across > 0 ? 'starboard' : 'port')
+      applyNearMiss({ state, world }, ship, bombKg, where, on.across > 0 ? 'starboard' : 'port', Math.hypot(past, beside), warned)
       run.nearMisses++
     }
   }

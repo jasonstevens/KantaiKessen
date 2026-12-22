@@ -8,6 +8,7 @@
     "dutyCarrier": true,
     "carrierAircraft": 18,
     "rangeNmi": 200,
+    "reportRangeNmi": 250,
     "lineDegrees": 20,
     "sectorWithReport": 180,
     "sectorWithout": 360,
@@ -21,7 +22,8 @@
     "diveFt": 17000,
     "torpedoFt": 1500,
     "levelFt": 20000,
-    "armedIn": "deck"
+    "armedIn": "deck",
+    "contactAircraft": 0
   },
   "patrol": {
     "capFt": 10000,
@@ -37,5 +39,5 @@
     "Thomas Wildenberg, \"Midway: Sheer Luck or Better Doctrine?\": https://www.ibiblio.org/hyperwar/PTO/TideTurns/sheerluck_midway.html",
     "Wikipedia, \"Battle of the Coral Sea\": https://en.wikipedia.org/wiki/Battle_of_the_Coral_Sea"
   ],
-  "notes": "Sourced: dive bombers flying the search (all four narratives); one carrier with the duty while the other holds its group (Santa Cruz, Midway); 18 aircraft all round to 200 miles, one to a line (8 May 1942); scouts with one 500-pound bomb (Coral Sea; it carried two of 100 pounds beside); a carrier's strike launched in two parts that left together, \"deferred departure\" (Midway); dive bombers at 17,000 to 19,000 feet (Coral Sea, Midway; 14,000 to 14,500 twice, at Midway and Eastern Solomons); torpedo planes at 1,500 (Midway); level bombers at 20,000 (the Army's at Midway); aircraft armed on deck (Wildenberg); a patrol at 10,000 feet (Coral Sea, Santa Cruz) under a fighter director (Coral Sea); eight dive bombers kept as a low patrol against torpedo planes (Coral Sea, Eastern Solomons); and fuel lines not yet purged under attack (Lexington, and the lesson drawn from her). Judgement: a half circle toward a report, as the ten scouts of 7 May 1942 went toward the last one, their sector not given; that searches were in one phase; and that scouts held contact and did not attack, as those of 8 May did."
+  "notes": "Sourced: dive bombers flying the search (all four narratives); one carrier with the duty while the other holds its group (Santa Cruz, Midway); 18 aircraft all round to 200 miles, one to a line (8 May 1942); scouts with one 500-pound bomb (Coral Sea; it carried two of 100 pounds beside); 250 miles toward ships last reported, where a scout of 7 May 1942 went \"only about 165 of his designated 250 miles\" (Coral Sea); a carrier's strike launched in two parts that left together, \"deferred departure\" (Midway); dive bombers at 17,000 to 19,000 feet (Coral Sea, Midway; 14,000 to 14,500 twice, at Midway and Eastern Solomons); torpedo planes at 1,500 (Midway); level bombers at 20,000 (the Army's at Midway); aircraft armed on deck (Wildenberg); a patrol at 10,000 feet (Coral Sea, Santa Cruz) under a fighter director (Coral Sea); eight dive bombers kept as a low patrol against torpedo planes (Coral Sea, Eastern Solomons); and fuel lines not yet purged under attack (Lexington, and the lesson drawn from her). Judgement: a half circle toward a report, as the ten scouts of 7 May 1942 went toward the last one, their sector not given; that searches were in one phase; and that scouts held contact and did not attack, as those of 8 May did."
 }

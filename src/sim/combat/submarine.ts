@@ -10,7 +10,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { applyTorpedoHit, sinkShip } from './damage.ts'
-import { reliability, tubesOf } from './torpedo.ts'
+import { reliability, tntKg, tubesOf } from './torpedo.ts'
 
 /**
  * Submarines (`doc/simulation/submarines.md`). A task force of nothing but submarines is a submarine force: it
@@ -227,7 +227,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
       continue
     }
     hits++
-    applyTorpedoHit({ state, world }, best.ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: torpedo.warheadKg })
+    applyTorpedoHit({ state, world }, best.ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
   }
   const what = TYPE_NAMES[best.type] ?? best.type
   const name = shipRecord(data, best.ship.id)?.name ?? `a ${what}`

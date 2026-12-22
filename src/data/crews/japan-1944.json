@@ -1,0 +1,41 @@
+{
+  "navy": "japan",
+  "from": "1944-08-01",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 1,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "electricPumps": {
+      "capital": 0,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "fireSchooled": 0,
+    "flightDeckHours": null,
+    "fogAndFoam": true,
+    "hangarSprinklers": true,
+    "loopedFireMain": false,
+    "portablePumps": {
+      "capital": 1.8,
+      "cruiser": 1.1,
+      "destroyer": 0.55
+    },
+    "stripped": false,
+    "tanksProtected": true
+  },
+  "sources": [
+    "U.S. Naval Technical Mission to Japan, report S-84(N), \"Japanese Damage Control\" (February 1946; fischer-tropsch.org, read 22 December 2026): four to six hand pumps of 12 tons an hour in a battleship or large carrier; fire-fighting shown to those sent on courses and taught by word, with no school for whole companies.",
+    "U.S. Naval Technical Mission to Japan, report S-01-3, \"Surface Warship Hull Design\" (fischer-tropsch.org, read 22 December 2026): the fire main a single line in small ships and at the ends of all, looped only in battleships and the last carriers, with too few valves to cut a length out; no fog nozzle at any date.",
+    "U.S. Naval Technical Mission to Japan, report S-06-1, \"Reports of Damage to Japanese Warships, Article 1\" (fischer-tropsch.org, read 22 December 2026): wooden furniture in every ship in 1945.",
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): no portable submersible pumps; \"wooden furniture, wood deck boards in crews spaces, wooden sheathing… and untreated beddings were common\".",
+    "U.S. Naval Technical Mission to Japan, report S-01-8, \"Portable Gasoline-Driven Pump Unit\" (fischer-tropsch.org, read 22 December 2026): a petrol pump of about 12 tons an hour made from the autumn of 1943, 729 in all, eight to a capital ship and one or two to smaller ones; crews lacked \"skill in starting the engine\" and \"could stay in the compartment only 20 – 30 minutes\".",
+    "U.S. Naval Technical Mission to Japan, report S-84(N), \"Japanese Damage Control\" (February 1946; fischer-tropsch.org, read 22 December 2026): by 1945 \"portable foam equipment to be used from portable pumps or fire-main outlets\".",
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): after Taiho was lost, petrol tanks were to be surrounded by three feet of reinforced concrete. The carriers' large foam systems were aboard before that, and her crew were blamed for not using theirs.",
+    "\"Tabular Records of Movement\", combinedfleet.com (read 22 December 2026): Zuikaku's foam used in action on 20 June 1944; Unryu commissioned 6 August 1944.",
+    "Japanese Wikipedia, \"雲龍 (空母)\" (ja.wikipedia.org, read 22 December 2026), second hand from her action report: her emergency diesel fire pump started when her power failed.",
+    "U.S. Strategic Bombing Survey, \"Interrogations of Japanese Officials\", Nav. No. 16, Cdr Okumiya (ibiblio.org/hyperwar, read 22 December 2026): after her hits at Santa Cruz aircraft \"couldn't land on board\" Shokaku."
+  ],
+  "notes": "PROVISIONAL: the user has not yet answered on Japan's damage control (22 December 2026). From doc/japan-damage-control-design.md, section 6.3, whose reading of the sources this is. Sourced: the concrete, the portable foam gear by 1945, the petrol pumps and their faults. Judgement: the day; petrol pumps counted at half their output, for the men who could not start them or stay with them; one to a destroyer and two to a cruiser; that S-84's larger petrol pumps, of which it does not say what ships had them, count for nothing. The foam flag is generous by the fog, which no Japanese ship had. The rest is as in 1942."
+}

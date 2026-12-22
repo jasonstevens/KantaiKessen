@@ -5,7 +5,7 @@ import { classOf } from '../logistics/fuel.ts'
 import { type FlightPlan, armSeconds, planFlight } from './flights.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, LOOSE_SECONDS, loadFor, readyWith, takeHeld } from './readiness.ts'
-import { type HomeInfo, homeInfo, homeKey, squadronOf } from './squadrons.ts'
+import { type HomeInfo, flightCount, homeInfo, homeKey, squadronOf } from './squadrons.ts'
 import type { Flight, FlightPart, Load } from './types.ts'
 import { deckload } from './wind.ts'
 
@@ -42,13 +42,16 @@ export function cutDeckloads(parts: readonly Kind[], most: number, torpedoFirst 
       if (next.count <= 0) list.shift()
     }
   }
-  return Array.from({ length: loads }, (_, index) => {
+  const cut = Array.from({ length: loads }, (_, index) => {
     const load: FlightPart[] = []
     const escorts = index === loads - 1 ? total(fighters) : escort
     take(bombers, Math.max(0, most - escorts), load)
     take(fighters, escorts, load)
     return load
   }).filter(load => load.length > 0)
+  // The odd fighters over a full deck stay behind: three sent off alone at a carrier force are no strike.
+  const bombs = (load: readonly FlightPart[]): boolean => load.some(({ squadronId }) => parts.some(part => part.squadronId === squadronId && part.role !== 'fighter'))
+  return cut.some(bombs) ? cut.filter(bombs) : cut
 }
 
 /** Whether a carrier is every second one of her force, by ship id: where carriers strike as one body she sends torpedo planes first, so a wave has both kinds. */
@@ -79,6 +82,9 @@ function waveOfForce(state: SimState, info: Extract<HomeInfo, { kind: 'carrier' 
 function armFromHeld(state: SimState, world: World, flight: Flight, held: Held[], load: Load | undefined): void {
   let ready = 0
   let changes: Load | undefined
+  // Where most of a staff's strike stands armed it goes as it stands: a few more, armed from cold, would keep the rest waiting half an hour.
+  const armed = (part: FlightPart): number => Math.min(part.count, held.reduce((sum, each) => sum + (each.squadronId === part.squadronId ? each.count : 0), 0))
+  if (flight.staff && 2 * flight.parts.reduce((sum, part) => sum + armed(part), 0) > flightCount(flight)) flight.parts = flight.parts.map(part => ({ ...part, count: armed(part) })).filter(part => part.count > 0)
   for (const part of flight.parts) {
     const role = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role
     if (!role) continue

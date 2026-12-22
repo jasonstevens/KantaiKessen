@@ -600,6 +600,9 @@ this list when it is fixed.
   class is drawn through the same renderer as a likeness of her type. Taken up again on
   21 December 2026; where it stands and what comes next is "Ship drawings, the next round" under "Roadmapped for
   later".
+- **Damage:** rebuilt from the record of 98 ships that were hit (22 December 2026; `doc/simulation/damage.md`,
+  `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
+  (`crews/`), and a repair bill in the months the yards took. Open: whether scuttling may fail, and Japan's entries.
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
   ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force

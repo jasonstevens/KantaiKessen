@@ -169,7 +169,7 @@ function sight(state: SimState, side: Side, observers: Observer[], target: TaskF
     let by: 'aircraft' | 'radar' | 'visual' = 'visual'
     if (observer.flight) {
       // From the air a force is seen as far as the air is clear, and its ships told apart from nearer in; never by name.
-      const reach = airSightNmi(state, observer.position)
+      const reach = airSightNmi(state, observer.position, observer.flight.mission === 'search')
       if (rangeNmi <= reach) {
         level = rangeNmi <= reach * 0.4 ? 'classified' : 'detected'
         if (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level]) best = { level, by: 'aircraft', rangeNmi, flight: observer.flight }

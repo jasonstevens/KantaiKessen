@@ -35,7 +35,7 @@ const off = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 1
 
 describe('a carrier force\'s search', () => {
   it('is Japan\'s at Midway with no report: seven lines over 150 degrees about its course, floatplanes and attack planes', () => {
-    const { state, searches } = planned(bench('midway'), 'japan')
+    const { state, searches } = planned({ ...bench('midway'), searches: [] }, 'japan')
     const lines = linesOf(searches)
     expect(lines).toHaveLength(7)
     expect(countOf(searches)).toBe(7)
@@ -49,6 +49,13 @@ describe('a carrier force\'s search', () => {
       if ((flight.search?.rangeNmi ?? 0) >= 270) continue
       for (const line of flight.search?.bearings ?? []) expect(off(line, 135)).toBeGreaterThan(50)
     }
+  })
+
+  it('is Nagumo\'s own at the Midway bench, and his staff flies no other that morning', () => {
+    const { state, searches } = planned(bench('midway'), 'japan')
+    expect(linesOf(searches)).toEqual([31, 54, 77, 100, 123, 158, 181])
+    advanceSeconds(state, world, 3600)
+    expect(state.flights.filter(flight => flight.side === 'japan' && flight.mission === 'search')).toHaveLength(7)
   })
 
   it('is one carrier\'s, in pairs over 140 degrees toward a report, in October 1942', () => {
@@ -78,6 +85,13 @@ describe('a carrier force\'s search', () => {
     const gaps = linesOf(october)
     expect(Math.max(...gaps.map((line, index) => line - (gaps[index - 1] ?? line)))).toBeLessThan(45)
     expect((gaps.at(-1) as number) - (gaps[0] as number)).toBeGreaterThan(300)
+  })
+
+  it('goes to 250 miles after noon on 24 August 1942, and to 200 in the morning', () => {
+    const august = bench('easternSolomons')
+    const range = (time: number): (number | undefined)[] => planned({ ...august, time }, 'allies').searches.filter(flight => 'shipId' in flight.home).map(flight => flight.search?.rangeNmi)
+    expect(new Set(range(august.time))).toEqual(new Set([200]))
+    expect(new Set(range(august.time + 7 * 3600))).toEqual(new Set([250]))
   })
 
   it('comes home between its line and the next on its left', () => {
@@ -215,7 +229,9 @@ describe('a search in two phases', () => {
   /** Santa Cruz's Japanese carriers, their cruisers' floatplanes with them, from midnight on a night of the year given until an hour after dawn. */
   function night(year: number): { state: SimState; planned: { flight: Flight; time: number; light: string }[] } {
     const santaCruz = bench('santaCruz')
-    const state = airBenchState(world, 1, { ...santaCruz, known: [], opening: [], time: timeFromGmt(year, 10, 25, 13, 0) })
+    // On one course all night: its lines are laid along it, and are compared from one search to the next.
+    const forces = santaCruz.forces.map(force => ({ ...force, bound: [], heading: 150 }))
+    const state = airBenchState(world, 1, { ...santaCruz, forces, known: [], opening: [], time: timeFromGmt(year, 10, 25, 13, 0) })
     const force = state.taskForces.find(taskForce => taskForce.name === 'Carrier Group')!
     const planned: { flight: Flight; time: number; light: string }[] = []
     for (let minute = 0; minute < 8 * 60; minute++) {

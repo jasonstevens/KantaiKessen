@@ -171,6 +171,9 @@ export function reloadTubes(state: SimState, ship: ShipState, shipClass: ShipCla
   })
 }
 
+/** A torpedo's warhead, in kilograms of TNT. */
+export const tntKg = (torpedo: TorpedoData): number => torpedo.warheadKg * (torpedo.tntFactor ?? 1)
+
 /** The chance a torpedo of a type works when it hits, at a time. */
 export function reliability(torpedo: TorpedoData, time: number): number {
   let works = 1 - FAILS
@@ -236,7 +239,7 @@ export function stepTorpedoes(state: SimState, world: World, targets: ShipState[
       // One dropped from the air was tried for its faults as it went in (`air/drop.ts`).
       const works = data !== undefined && torpedo.armsInNmi === undefined && (torpedo.air !== undefined || goesOff(data, state.time, Math.abs(Math.sin(((torpedo.course - (struck.battle?.heading ?? 0)) * Math.PI) / 180)), classOf(world.data, struck.id)?.dimensions.draughtM ?? 5, () => nextRandom(state.random, state.seed, 'torpedo')))
       events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side, ...(torpedo.air && { air: torpedo.air }) })
-      if (works && data) applyTorpedoHit({ state, world }, struck, { along, from: across > 0 ? 'starboard' : 'port', warheadKg: data.warheadKg })
+      if (works && data) applyTorpedoHit({ state, world }, struck, { along, from: across > 0 ? 'starboard' : 'port', warheadKg: tntKg(data) })
       continue
     }
     torpedo.position = destination(torpedo.position, torpedo.course, stepNmi)

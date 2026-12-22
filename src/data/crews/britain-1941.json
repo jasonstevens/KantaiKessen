@@ -1,0 +1,32 @@
+{
+  "navy": "britain",
+  "from": "1941-12-07",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 0,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "electricPumps": {
+      "capital": 5.2,
+      "cruiser": 3.5,
+      "destroyer": 1.7
+    },
+    "fireSchooled": 0,
+    "flightDeckHours": 1.5,
+    "fogAndFoam": false,
+    "hangarSprinklers": true,
+    "loopedFireMain": false,
+    "portablePumps": {
+      "capital": 6.6,
+      "cruiser": 4.4,
+      "destroyer": 2.2
+    },
+    "stripped": false,
+    "tanksProtected": false
+  },
+  "sources": [
+    "None: copied from the United States Navy's entry of 1941 (unitedStates-1941.json)."
+  ],
+  "notes": "UNSURE throughout: no report of this navy's was opened. The Admiralty's \"H.M. Ships Damaged or Sunk by Enemy Action\" is the source to open for Britain and the Commonwealth."
+}

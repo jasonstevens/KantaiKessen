@@ -19,6 +19,40 @@
 `src/sim/combat/combat.test.ts` holds each to broad brackets. A bench's forces can be made to steer the tracks
 they steered on the day (`track`), firing as they can, and be set as caught unready (`surprised`).
 
+### After the damage model was rebuilt (22 December 2026)
+
+Every bench at 30 seeds: on main as the branch left it (63fa7681), as the damage design was first built, and after its second round
+of 23 December (`doc/damage-design.md`, section 13). They are a check on the model: nothing in it was set by them. Three figures are those three, in order.
+
+| Bench | Allies sunk | Japan sunk | Recorded, Allies and Japan |
+| --- | --- | --- | --- |
+| Savo Island | 3.00, 4.40, 4.13 | 0.57, 1.10, 1.07 | 4, 0 |
+| Java Sea | 2.47, 2.17, 1.90 | 0.67, 0.57, 0.73 | 5 (one mined), 0 |
+| Guadalcanal, first night | 6.77, 7.00, 7.23 | 3.23, 4.37, 4.17 | 5, 2 (and Hiei next day) |
+| Guadalcanal, second night | 1.07, 1.17, 1.13 | 2.33, 2.47, 2.57 | 3, 2 |
+| Cape Esperance | 0.23, 0.17, 0.17 | 2.67, 3.33, 3.33 | 1, 2 |
+| Surigao Strait | 1.27, 1.67, 1.40 | 6.87, 6.93, 6.87 | 0, 6 of 7 |
+
+| Air bench | Allied carriers sunk or abandoned | Japan's | Recorded, Allies and Japan |
+| --- | --- | --- | --- |
+| Midway | 0.20, 0.20, 0.17 | 3.53, 3.60, 3.20 | 0 (Yorktown crippled), 4 |
+| Santa Cruz | 1.17, 1.30, 1.27 | 0.27, 0.07, 0.03 | 1, 0 (two bombed out of action) |
+| Coral Sea, 7 May | 0.03, 0.10, 0.03 | 0.80, 0.80, 0.73 | 0, 1 |
+| Eastern Solomons | 0.00, 0.00, 0.00 | 0.60, 0.40, 0.40 | 0, 1 |
+
+- **Battleships in the air benches.** At Santa Cruz Kirishima is sunk in 17%, 47% and 17% of seeds and Hiei in 27%, 43% and 30%; at Midway Haruna in 13%,
+  33% and 7% and Kirishima in 20%, 30% and 17%. None was lost there. The first build's rise was a fault in damage: bombs that burst a deck down opened holes a
+  battleship's side doesn't have there, and water from the fires went down through her armoured deck. In 24 seeds of the two after it was mended, 28 took no torpedo and one of those
+  was lost, scuttled after 18 bombs; eight took one and one was lost, scuttled after 17 bombs; twelve took two or more and ten were. They were not hit at all in the record: here Hiei takes 6.1 bombs and 1.5 torpedoes a seed and Kirishima 8.5 and 0.4. What is left is what the air staff aims at.
+- **Chicago at Savo** is lost in 33%, 53% and 50% of seeds; she came home. She is lost by the number of hits, not by what one does. In 24 seeds she took 0.5 torpedoes and
+  22 shells on average, where the record is one torpedo in the bow, one that didn't explode and one shell. With ten shells or fewer, in eight seeds, one of them with a
+  torpedo, she was never lost; all 12 losses had 14 to 74 shells. Her recorded hit by itself never loses her.
+- **Yunagi and Patterson**, which came home from Savo, are lost in 67% and 53% of seeds.
+- **Midway** burns fewer carriers to death: 3.20 lost with 0.73 more unable to fly, from 3.60 and 0.33.
+- **The helm test** (`air/action.test.ts`) asks that holding a course cost 1.4 times the hits of dodging. At 300 trials it was 1.38 on main and 1.37 after the first
+  build; and **Eastern Solomons'** test asks for more than 10 Allied aircraft lost over five seeds. Neither was changed then; both are dealt with under
+  "Carrier battles put right" below.
+
 ### Surface battles, second round, as they stand (22 December 2026)
 
 The same 24 seeds before and after the second round, both on the classes, guns and torpedoes from sources. "Lost" and
@@ -190,12 +224,256 @@ The same seven actions, 12 seeds each, before and after the Allied class, gun, t
 
 Surigao Strait moves most, towards the record (six of seven Japanese ships lost).
 
+## Ships that were hit: the recorded cases
+
+Ninety-eight ships whose damage is on record are run one at a time through the hits they took
+(`doc/damage-design.md`, sections 3 and 8.2; `src/sim/combat/damageCases.ts`): `node scripts/damageCases.ts [seeds]
+[case]`. Every third is held out: nothing is set by it. The loss score is the mean square of the chance of loss less
+what happened (0.25 is saying "even chance" of every ship); the time score is the share of ships lost at a known time
+that go within a third to three times it; the manner score is the share lost in the recorded manner.
+
+As the model stood before the damage design was built (22 December 2026), 60 seeds:
+
+| | Cases | Loss score | Time score | Manner score |
+| --- | --- | --- | --- | --- |
+| Fitting set | 66 | 0.251 | 0.46 | 0.19 |
+| its American ships | 39 | 0.199 | 0.40 | 0.00 |
+| its Japanese ships | 27 | 0.325 | 0.50 | 0.38 |
+| Held-out set | 32 | 0.304 | 0.31 | 0.29 |
+| its American ships | 21 | 0.238 | 0.33 | 0.33 |
+| its Japanese ships | 11 | 0.430 | 0.29 | 0.22 |
+
+With the design built, 200 seeds: as first built (22 December), then after the second round (23 December).
+
+| | Cases | Loss score | Time score | Manner score | To reach |
+| --- | --- | --- | --- | --- | --- |
+| Fitting set | 66 | 0.155, 0.152 | 0.50, 0.46 | 0.63, 0.67 | 0.12, 0.6, 0.6 |
+| its American ships | 39 | 0.157, 0.139 | 0.40, 0.40 | 0.50, 0.64 | |
+| its Japanese ships | 27 | 0.153, 0.171 | 0.57, 0.50 | 0.77, 0.69 | |
+| Held-out set | 32 | 0.149, 0.160 | 0.50, 0.44 | 0.57, 0.67 | 0.17, 0.5, 0.5 |
+| its American ships | 21 | 0.164, 0.145 | 0.44, 0.33 | 0.50, 0.58 | |
+| its Japanese ships | 11 | 0.122, 0.186 | 0.57, 0.57 | 0.67, 0.78 | |
+
+- **The second round is a gain in cause, not in score.** American ships and the manner of loss come nearer; Japanese ships and the time of loss go
+  further off. The held-out set now misses its bound on time (0.44 for 0.5). The fitting set misses on loss and time, as before.
+- **Mended:** Hornet, who would not sink, is lost in 25% (was 77%); Minneapolis 31% (56%), San Francisco 41% (56%), Selfridge 9% (60%). Held out: Wasp burns in 98% (was
+  never lost), Taiho burns in 87% where she capsized, and Chicago off Rennell goes after 21.0 hours, where the record is 21.3.
+- **Still wrong more often than not.** Fitting: Atlanta lost (100%) and saved in the record; saved here and lost in the record, Kinugasa, Suzuya, Princeton, Juneau, Chitose
+  and Yorktown's torpedoes (never lost), Zuiho off Engano (15%), Noshiro and Aaron Ward (32%). Held out: Northampton (never), Preston (5%), Natori (14%), Sims (18%), Tenryu (30%),
+  Kirishima (44%), Hammann (46%).
+- **Large ships hit by several torpedoes on one side go over too fast**: Shokaku in 1944 in a quarter of an hour (record two and a half hours, burning), Shinano in 17 minutes (seven hours),
+  Musashi in under two hours (nearly nine).
+- **The bounds on single ships** hold but for one. Chicago at Savo, Portland and Benham are never lost, New Orleans and Chevalier in 9%, Akizuki 23%; North Carolina never blows up;
+  Shokaku at Santa Cruz is never lost. **Missed:** ten 1,000-pound bombs on a carrier of Shokaku's class with nothing aboard were to lose her in more than half, and never did in 24 seeds of the first build.
+
+**The ledger of both navies** (`doc/japan-damage-control-design.md`, sections 7 and 9), a further check that nothing was
+fitted to: its events by the same machinery, 30 seeds each. The script was a throwaway and is not in the repository.
+Weapons and places are the ledger's where it gives them and the builder's reading where it doesn't. As first built, then after the second round.
+
+| | Recorded lost | Model | Bound | With the two navies' crews exchanged, now |
+| --- | --- | --- | --- | --- |
+| A1. Japanese cruisers of 6,500 tons and more, one or two torpedoes | 2 of 10 (20%) | 14%, 13% | 5 to 35% | 9% |
+| A2. American cruisers, one or two | 2 of 18 (11%) | 7%, 3% | 3 to 25% | 4% |
+| A3. Japanese cruisers under 5,500 tons, one or two | 7 of 12 (58%) | 37%, **24%** | 35 to 80% | 23% |
+| B. Three torpedoes or more, Japan and the United States | 11 of 11, 2 of 2 | 98% and 98%, 98% and 92% | 85% or more | 95%, 93% |
+| C. A destroyer, one torpedo anywhere: Fubuki | 71% | 73%, 58% | 55 to 85% | 58% |
+| C. The same: Kagero | 71% | 68 to 69%, 55 to 58% | 55 to 85% | 55 to 58% |
+| C. The same: Benson | 69 to 77% | **31 to 32%**, **40 to 51%** | 55 to 85% | 40 to 51% |
+| C. The same: Fletcher | 69 to 77% | **42 to 48%**, **26 to 36%** | 55 to 85% | 26 to 36% |
+| D. Japanese carriers, one or two | 5 of 12 (42%) | **24%**, **23%** | 25 to 60% | 25% |
+| D. American carriers, one or two | 2 of 7 (29%) | **6%**, 26% | 10 to 50% | 23% |
+| E. All cruiser events, Japan | 25 of 38 (66%) | **54%**, **49%** | 55 to 75% | 45% |
+| E. All cruiser events, United States | 6 of 23 (26%) | 27%, 24% | 20 to 40% | 24% |
+
+- **In bold, outside its bound.** No factor differs by navy; exchanging the crews moves nothing by more than four points.
+- **American destroyers.** Amidships, 10 seeds at each of twelve places, one torpedo loses a Benson in 68%, a Fletcher in 48% and a Sims in 91%. The record by the Bureau's
+  summaries is about 10 of 13 for all classes; of the two Fletchers among them Strong was lost and La Vallette saved. Near an end none is lost to the hit but by her magazine.
+  About half of those hit there were in the record, but by ramming, scuttling, a magazine or weather weeks on. That, and the ships in the 69 to 77% hit by more than one
+  weapon, is why the ledger's figure isn't reached. Nothing found in the reports supports sinking more of them at the ends.
+- **Carriers** now go by petrol and stowed weapons: 51 of the Americans' 55 losses and 75 of the Japanese 84. Taiyo in August 1944, Unyo in September and Hiyo (as Junyo) are still never lost: their hits were
+  aft or in an engine room, and the one petrol group a converted carrier is given is forward. No source was found for where theirs was.
+- **Light cruisers** of Japan's are lost less than before, further from the record. Their reserve of buoyancy rose with every warship's.
+- Two torpedoes "aft" or "amidships" are put a tenth of her length apart. Put at one frame, as they first were by mistake, they
+  break nearly every such ship in two: A1 28%, A3 43%, D 33% and E 60% for Japan.
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
 at dawn, leaves each side's staff to fly it, and prints the spread; `--watch` adds who found
 whom, what was dropped and what hit (`src/sim/air/airBench.ts`;
 `src/sim/air/air.test.ts` holds it to broad brackets).
+
+### Carrier battles put right (23 December 2026)
+
+100 seeds each: before (9750daaa, the damage model rebuilt) and after. "Lost" is sunk or abandoned, in brackets those afloat
+and unable to fly at the end; aircraft are Japan's, then the Allies'. Eastern Solomons ran 20 hours before and 14 after. Both columns count ships sunk by guns: see "The benches made honest" below.
+
+| Bench | Recorded | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | Shoho lost | before | 0.84 (0.11) | 0.11 (0.07) | 24, 17 | 7.3 | 1.1 |
+| | | after | 0.77 (0.15) | 0.16 (0.08) | 26, 22 | 4.2 | 1.3 |
+| Coral Sea, 8 May | Shokaku unable to fly by 3 bombs; Lexington lost; 3 bombs on American carriers | before | 0.33 (1.46) | 0.76 (0.14) | 90, 91 | 11.7 | 7.9 |
+| | | after | 0.36 (1.41) | 0.58 (0.01) | 87, 67 | 8.2 | 4.6 |
+| Eastern Solomons | Ryujo lost; Enterprise hit by 3 bombs; 75, 20 aircraft | before | 0.36 (0.20) | 0 (0) | 23, 6 | 3.6 | 0 |
+| | | after | 0.76 (0.24) | 0.51 (0.23) | 41, 51 | 6.0 | 5.3 |
+| Midway | 4 lost to 1; about 12 bombs (8 to 24); 250, 150 aircraft | before | 3.17 (0.68) | 0.44 (0.01) | 234, 78 | 33.8 | 2.6 |
+| | | after | 3.01 (0.76) | 0.52 (0) | 228, 80 | 23.9 | 1.5 |
+| Santa Cruz | Hornet lost; Shokaku and Zuiho unable to fly; 99, 81 aircraft | before | 0.12 (0.96) | 1.21 (0.07) | 68, 120 | 3.0 | 13.1 |
+| | | after | 0.25 (1.97) | 0.68 (0.03) | 110, 87 | 8.1 | 6.0 |
+
+What was mended, in order:
+
+1. **A strike went where it was first ordered.** At Santa Cruz the Vanguard was reported ten minutes before the carriers and
+   drew every American strike, an hour before any left. Strikes at the carriers: 30% to 77%. Hiei is lost in 2% of seeds
+   (51%) and Kirishima in 2% (34%).
+2. **Dive bombers hit too often**, with 27 in 100 of thirteen recorded attacks' aircraft where about 15 did.
+   Their errors are now set by those attacks (`doc/simulation/carrier-battles-record.md`); at 100 seeds they hit with
+   about 16. Haruna and Kirishima are lost at Midway in 8% and 10% (32% and 24%).
+3. **Fighters over a full deck flew as a strike of their own**, ahead of the bombers.
+4. **The Eastern Solomons bench left out what found the enemy.** Two patrol planes' reports of Ryujo at 09:35 and 11:58 are
+   given at their hours; the big carriers start where they reach their recorded fix at 15:00; the American afternoon search
+   goes to 250 miles, as recorded. Ryujo is lost in 75% (34%). Japan sights the Americans at 8.4 hours (9.8; recorded 8.4)
+   and attacks at 10.6 (11.6; recorded 10.5), in 60% of seeds (26%).
+
+**The two tests.** Eastern Solomons' test, more than 10 Allied aircraft, passes unchanged. The helm test asked that holding a
+course cost 1.4 times the bombs of dodging. No record gives that, and it was set with the old errors. It now asks that holding
+cost more, and less than twice; over 300 trials the test's Enterprise takes 0.169 of the bombs holding on and 0.133 dodging, 1.27
+times. Its bracket on the hits themselves (0.15 to 0.33) gave way to the thirteen attacks together, within
+a quarter of the record.
+
+#### The benches made honest (23 December 2026)
+
+In the table above the forces steamed straight on from dawn, into each other, and part of what it counts was sunk by guns: a
+surface action in nearly every seed of both Coral Sea days and of Midway, and none was fought. Two causes, both mended:
+
+1. **The game.** Nothing kept a carrier force away from enemy surface ships, and within 50 miles it closed and fought. It now
+   keeps clear of them (`doc/ai.md`, "Carriers keep clear").
+2. **The benches.** Each force now goes by the fixes and turns the sources give, noted beside it in `airBench.ts`, with the
+   speeds between them judgement. That moved some openings: at Santa Cruz the Japanese carriers had steered at the
+   Americans all day, where Nagumo went north; on 7 May Shoho's force opened where two of its cruisers were seen.
+   At Santa Cruz Japan is told what Yamamoto's notice of the night before told it.
+
+Eastern Solomons is back to 20 hours. **Yorktown's scouts of 7 May** were given 250 miles, so until August 1942 a
+search toward a report goes that far. The bench prints what carriers were lost to (`causeOf` in `airBench.ts`): a shell or a ship's
+torpedo counts before anything else. The figures, 100 seeds each, with the damage model of `damage-build` merged; "without
+it" is the same code on the older damage model. Order and brackets as above, the Allies' aircraft second.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | now | 0.66 (0.32) | 0.03 (0.09) | 24, 10 | 9.2 | 0.5 |
+| | without it | 0.75 (0.22) | 0.03 (0.04) | 23, 9 | 7.9 | 0.3 |
+| Coral Sea, 8 May | now | 0.07 (1.14) | 0.94 (0.03) | 60, 73 | 4.6 | 5.7 |
+| | without it | 0.09 (1.16) | 0.93 (0.01) | 60, 80 | 4.3 | 5.6 |
+| Eastern Solomons | now | 0.78 (0.22) | 0.42 (0.13) | 42, 48 | 6.3 | 5.2 |
+| | without it | 0.90 (0.10) | 0.47 (0.09) | 42, 51 | 5.8 | 5.3 |
+| Midway | now | 1.69 (1.92) | 0.42 (0.02) | 203, 86 | 20.7 | 2.4 |
+| | without it | 1.83 (1.72) | 0.50 (0.01) | 202, 84 | 19.8 | 2.4 |
+| Santa Cruz | now | 0.03 (0.28) | 0.53 (0.02) | 34, 54 | 0.5 | 4.4 |
+| | without it | 0.01 (0.28) | 0.66 (0.00) | 35, 57 | 0.6 | 4.3 |
+
+What the carriers were lost to, a seed: aircraft torpedoes, bombs, guns, scuttled. No bench has a submarine in it. "Before" and "after" are
+the first table's, over 30 seeds but for "after" on the two Coral Sea days, over 100.
+
+| Bench | Japan's before | after | now | Allies' before | after | now |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | 0.03, 0.03, **0.70**, 0.03 | 0.03, 0.04, **0.68**, 0.02 | 0, 0.61, 0, 0.05 | 0.07, 0.03, 0, 0 | 0.12, 0.04, 0, 0 | 0.03, 0, 0, 0 |
+| Coral Sea, 8 May | 0.17, 0, 0, 0 | 0.23, 0.01, **0.11**, 0.01 | 0.03, 0, 0, 0.04 | 0.67, 0.03, **0.03**, 0 | 0.51, 0.05, **0.01**, 0.01 | 0.76, 0.09, 0, 0.09 |
+| Eastern Solomons | 0.23, 0.17, 0, 0 | 0.47, 0.30, 0, 0 | 0.48, 0.28, 0, 0.02 | 0, 0, 0, 0 | 0.60, 0, 0, 0 | 0.41, 0, 0, 0.01 |
+| Midway | 1.50, 1.20, **0.30**, 0.60 | 1.90, 0.60, **0.10**, 0.50 | 1.20, 0.30, **0.01**, 0.18 | 0.17, 0, **0.03**, 0 | 0.20, 0, 0, 0 | 0.38, 0.02, 0, 0.02 |
+| Santa Cruz | 0.03, 0.03, 0, 0 | 0.30, 0, 0, 0 | 0.02, 0.01, 0, 0 | 1.10, 0.20, 0, 0 | 0.57, 0.13, 0, 0 | 0.47, 0.06, 0, 0 |
+
+So nine in ten of the Shohos "lost" on 7 May had been lost to the Support Group's guns. Now she is lost to bombs, in 61% of seeds, and guns are fired in 4 seeds
+of Midway's 100 and in none of the others'.
+
+The two damage models differ by no more than chance in most of these. The exceptions are Ryujo, lost in 78% of seeds from 90%, and Hiei at Santa Cruz, 28% from 46%.
+
+**A test that fails, and says so.** Santa Cruz's test asked for more than 60 Japanese aircraft. It was met with the Japanese
+carriers steering at the Americans. It is kept, marked as failing (`it.fails`), and turns red when the figure is mended.
+
+What is still wrong:
+
+- **Santa Cruz: the Americans seldom find the Japanese carriers**, in 67% of seeds and at 8.8 hours, where they were found at 2.8.
+  They lie just past the end of the scouts' 200 miles. On the day one pair saw them from 35 miles off, about 210 from their own
+  ships. The Vanguard is found, and takes 81% of the strikes: Hiei is lost in 28% of seeds. It is why Japan loses 34 aircraft of 99 and
+  Shokaku and Zuiho are seldom put out. 39% of Japan's own strikes find nothing: the scout is lost and the report grows old.
+- **Midway: 1.7 Japanese carriers lost of 4**, with 1.9 more unable to fly. They are hit as often as the record has it (20.7 bombs);
+  fewer are burnt out. That is the damage model's, or how full their hangars are.
+- **8 May: 0.94 American carriers lost** of one, but Yorktown as often as Lexington, nearly all by torpedoes (4.6 hits for 2).
+  American searches find the enemy at 3.8 hours, later than the 2.3 of the day: 250 miles is the 7th's search and the 8th's was 200, all round.
+- **Eastern Solomons: the Allies lose too much**, 0.42 carriers and 48 aircraft, where none and about 20 were, all of the carriers to torpedoes.
+  Japan's first strikes carry torpedo planes; on the day both waves were dive bombers and fighters alone. They were held for a follow-up,
+  because of the losses at Midway (`doc/simulation/carrier-battles-record.md`, "Strikes"), but the first strike at Santa Cruz carried them and
+  no source opened says what had changed. A rule from the first alone would serve one battle, so none was written.
+- **The speeds and the ways between fixes** in the benches are judgement, and the results lean on them.
+
+#### Hulks, searches and the strike kept for carriers (23 December 2026)
+
+Midway and Santa Cruz were followed seed by seed for the first thing that went otherwise than on the day. "What is still wrong" above
+is what was there before this.
+
+**Midway, over the first 30 seeds.** 106 of the 120 Japanese carriers were hit by bombs.
+
+| In her at the first bomb | Carriers | Sunk | Afloat at the end without way, burnt out |
+| --- | --- | --- | --- |
+| Aircraft armed | 35 | 18 | 13 |
+| None armed, others being fuelled | 22 | 7 | 9 |
+| Her strike just gone, or all away | 45 | 22 | 6 |
+| Aircraft struck below | 4 | 2 | 1 |
+
+1. **Nobody sank a hulk.** With her hangar full a carrier burned from end to end as in the record, within twenty minutes, and lay without
+   power in an hour. Her fires were then out in two hours, a party was still aboard, and her side stood by a ship still
+   manned for a day, past the bench's end: 29 burnt-out hulks in 30 seeds. A ship whose every boiler or every engine is
+   destroyed can't be got under way by her people, so if she can't be towed she is now sunk after an hour. (The model
+   has Franklin's machinery destroyed too, in 85% of runs, where it was only smoked out. So a ship covered by her own
+   carriers, with none of the enemy's about, is now towed from under his airfields, as she was.) 1.7 carriers lost became 2.4.
+2. **Nagumo's search left a gap where the Americans were.** The staff laid it about his course; his was laid to the open flank, and its
+   seven lines are recorded, so the bench flies them. In two of the first four seeds he had found nobody by 10:40, and he sent his
+   second strike at Midway ten minutes before the bombs fell. Armed at the first bomb: 55 carriers from 35. 2.4 became 2.8.
+
+The damage model itself was not changed.
+
+**Santa Cruz.**
+
+1. **The bench ran on two clocks.** The Combat Narrative's hours there are one ahead of the islands' and of the Japanese records'. Its
+   fixes had been run back an hour too far. The fleets now open 198 miles apart at 05:00, where Wikipedia has "within 200", and Japan's
+   scouts find the Americans at 07:00, for 06:58.
+2. **Scouts saw too little:** some 15 to 20 miles, where both navies laid their lines to be looked over for 25 to 30 on each side.
+3. **Japan's strike left an hour late.** Nothing was armed until the enemy was in sight, and then two aircraft armed from cold kept 40
+   waiting. It now begins to go at about 07:38 (it was on its way by 07:40 on the day) and attacks at 4.4 hours (about 4.2).
+4. **Nothing went with a strike to find its target** once the scout was shot down, though Japan's had contact aircraft.
+5. **The Americans struck at the first thing seen.** They now wait for their scouts, as Kinkaid did.
+
+The figures, 100 seeds each, "before" being "now" of the last table. Order and brackets as there.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | before | 0.66 (0.32) | 0.03 (0.09) | 24, 10 | 9.2 | 0.5 |
+| | after | 0.78 (0.22) | 0.05 (0.29) | 28, 17 | 8.6 | 1.4 |
+| Coral Sea, 8 May | before | 0.07 (1.14) | 0.94 (0.03) | 60, 73 | 4.6 | 5.7 |
+| | after | 0.16 (1.61) | 0.73 (0.02) | 89, 73 | 8.0 | 5.8 |
+| Eastern Solomons | before | 0.78 (0.22) | 0.42 (0.13) | 42, 48 | 6.3 | 5.2 |
+| | after | 1.03 (0.26) | 0.61 (0.15) | 64, 51 | 5.6 | 6.7 |
+| Midway | before | 1.69 (1.92) | 0.42 (0.02) | 203, 86 | 20.7 | 2.4 |
+| | after | 2.82 (1.10) | 0.52 (0.02) | 233, 87 | 23.0 | 2.3 |
+| Santa Cruz | before | 0.03 (0.28) | 0.53 (0.02) | 34, 54 | 0.5 | 4.4 |
+| | after | 0.03 (0.16) | 0.84 (0.00) | 41, 80 | 0.3 | 6.9 |
+
+Lost to aircraft torpedoes, bombs, guns, scuttled: Midway, Japan 1.02, 0.19, 0, 1.61; 8 May, the Allies 0.52, 0.08, 0, 0.13;
+Eastern Solomons, the Allies 0.58, 0, 0, 0.03; Santa Cruz, the Allies 0.78, 0.03, 0, 0.03.
+
+What is still wrong:
+
+- **Santa Cruz: American strikes seldom reach the Japanese carriers**, 3% of them, so Shokaku and Zuiho are seldom put out and Japan loses 41
+  aircraft for 99: its test is still marked as failing. The carriers are now found in 81% of seeds, at 2.7 hours for 1.8. But the scout is
+  shot down within half an hour, having seen them turned south-east into the wind for a while, and the strike is aimed 60 to 100 miles
+  from where they are, with no fuel left to hunt.
+- **29% of Japan's strikes there still find nothing** (39% before), those sent after the scout is lost. Every one did on the day. It is Enterprise
+  that is lost, in 77% of seeds, and Hornet in 7%: on the day a squall hid Enterprise.
+- **7 May: Task Force 17 is now attacked in 35% of seeds**, late in the day, by scouts who see further. Nobody found it.
+- **8 May: both Japanese carriers are often put out** (1.61 more unable to fly), where only Shokaku was; Yorktown is still lost as
+  often as Lexington.
+- **Eastern Solomons: the Allies' losses are worse**, 0.61 carriers for none, all but a few to torpedoes; and Shokaku or Zuikaku is lost in 28% of seeds.
+- **Midway: Japan first strikes back in 56% of seeds**, and Nagumo's scouts find the Americans at 4.0 hours for 3.0. Here they are met
+  on the way home, between two lines; no source opened says where on its line Tone's aircraft was at 07:28.
 
 ### Carrier battles, step by step (22 December 2026)
 
@@ -311,7 +589,7 @@ Sea's two days as one and open Eastern Solomons and Santa Cruz differently, so o
 So main has itself risen from the first "before" row's 1.97 at Midway to 2.81; which of its changes did that was not
 tried apart. This work, before any of it was merged, stood at 3.40 (step 4).
 
-**Against the ranges set before the build** (Claude's, from the record):
+**Against the ranges set before the build** (Claude's, from the record), as they stood on 22 December:
 
 | Bench | In range | Outside it |
 | --- | --- | --- |
@@ -623,6 +901,19 @@ Where the runs still depart:
   spring of 1942. Seeds 2 and 3 end within 25 points of history.
 - A war takes nine to twelve minutes to play, up from five to seven: more of it is spent in action. The time is
   measured, not a target (`CLAUDE.md`).
+
+### After the damage model was rebuilt (22 December 2026)
+
+One pair of wars, 200 days from 8 June 1942, seed 1, both sides the staff's, before and after. One pair says little about
+how a war goes; it shows how ships go down.
+
+| | Before | After | History |
+| --- | --- | --- | --- |
+| Allied battleships, fleet carriers, heavy cruisers, light cruisers, destroyers lost | 4, 4, 10, 14, 53 | 3, 4, 4, 12, 47 | 0, 2, 5, 2, 17 |
+| Japanese battleships, heavy cruisers, light cruisers, destroyers lost | 4, 4, 6, 42 | 1, 3, 4, 34 | 2, 3, 2, 16 |
+| Ships of cruiser size and up blown up, both sides | 10 | 2 | |
+| Task forces at sea on the last day | 165 | 145 | |
+| Japan against history on the last day | 28 | 14 | 0 |
 
 ### With the staff's fleets (22 December 2026)
 

@@ -24,6 +24,11 @@ export interface BenchForce {
    * bound along its heading and fights as the AI would.
    */
   track?: Position[]
+  /**
+   * The way it went on the day, by where it turned, which it leaves to fight or to keep clear of the enemy as the AI
+   * would. Past the last point it goes on as it was going.
+   */
+  bound?: Position[]
   /** Whether a force on a track fires its torpedoes when they bear, as one fighting on its own always does. */
   torpedoes?: boolean
   /** It holds its gunfire for this many minutes, as a force did that meant its torpedoes to arrive first. */
@@ -55,9 +60,9 @@ export interface BenchFire {
   last: number
 }
 
-/** A force's track, carried on the way it was last going far enough that it never arrives. */
+/** A force's track, or the way it was bound, carried on the way it was last going far enough that it never arrives. */
 function onwards(force: BenchForce): Position[] {
-  const track = [force.position, ...(force.track ?? [])]
+  const track = [force.position, ...(force.track ?? force.bound ?? [])]
   const last = track.at(-1) as Position
   const before = track.at(-2)
   const heading = before ? bearingDegrees(before, last) : force.heading

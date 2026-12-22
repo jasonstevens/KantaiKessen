@@ -21,7 +21,8 @@
     "diveFt": 17000,
     "torpedoFt": 5000,
     "levelFt": 15000,
-    "armedIn": "hangar"
+    "armedIn": "hangar",
+    "contactAircraft": 2
   },
   "patrol": {
     "capFt": 13000,

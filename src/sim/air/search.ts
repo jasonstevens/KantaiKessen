@@ -79,6 +79,12 @@ function searchDay(state: SimState, group: SearchGroup): number {
   return Math.floor(local) + (afternoon ? 0.5 : 0)
 }
 
+/** Notes that a force has flown its search for now, so that its staff doesn't fly another. */
+export function markSearched(state: SimState, key: string, at: Position): void {
+  const local = localDays(state.time, at.lon)
+  state.airDays[key] = Math.floor(local) + (local - Math.floor(local) >= 0.5 ? 0.5 : 0)
+}
+
 /** Whether a group's search, at first light or a force at sea's second after noon, is still to fly with light for it and an enemy to look for. */
 export function searchDue(state: SimState, group: SearchGroup, enemy: readonly Position[]): boolean {
   const { at } = group
@@ -223,7 +229,9 @@ function linesOf(state: SimState, world: World, group: SearchGroup, contacts: re
   const practice = carrierPractice(state, world, group)
   if (!practice) return undefined
   const { search } = practice
+  const local = localDays(state.time, group.at.lon)
   const axis = searchAxis(state, group, contacts)
+  const farthest = Math.max(search.rangeNmi, (local - Math.floor(local) >= 0.5 && search.afternoonRangeNmi) || 0, (axis.report && search.reportRangeNmi) || 0)
   const sector = axis.report ? search.sectorWithReport : search.sectorWithout
   const wanted = Math.max(FEWEST_LINES, Math.round(sector / search.lineDegrees))
   const homes = group.homes.toSorted((a, b) => homeKey(a.home).localeCompare(homeKey(b.home)))
@@ -238,7 +246,7 @@ function linesOf(state: SimState, world: World, group: SearchGroup, contacts: re
   const off = (bearing: number): number => Math.abs(((bearing - axis.bearing + 540) % 360) - 180)
   const lines = bearings.toSorted((a, b) => off(a) - off(b)).map((bearing, index): Line => {
     const scout = scouts[index] as (typeof scouts)[number]
-    return { bearing, ...scout, rangeNmi: Math.min(search.rangeNmi, scout.ready.aircraft.radiusNmi) }
+    return { bearing, ...scout, rangeNmi: Math.min(farthest, scout.ready.aircraft.radiusNmi) }
   })
   return { search, from, to, apart, lines }
 }
