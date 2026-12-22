@@ -1,4 +1,5 @@
 import { condition, modelOf } from '../combat/damage.ts'
+import { gunsKnown } from '../combat/shore.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
@@ -248,7 +249,7 @@ function landingOn(state: SimState, side: Side, baseId: string): boolean {
 export function goTo(world: World, taskForce: TaskForce, to: Position, within: number, knots: number): boolean {
   if (distanceNmi(taskForce.position, to) <= within) return true
   const end = taskForce.route.at(-1)
-  if ((!end || distanceNmi(end, to) > 3) && !sailTo(world, taskForce, to)) return false
+  if ((!end || distanceNmi(end, to) > Math.max(3, within + 1)) && !sailTo(world, taskForce, to)) return false
   taskForce.speedKnots = knots
   return false
 }
@@ -287,13 +288,17 @@ export function hourOffBase(state: SimState, world: World, taskForce: TaskForce,
     return undefined
   }
   // On its line across the way in, from one end of it to the other.
-  const off = destination(at, bearing, BARRIER_NMI)
-  const middle = isLand(world.mask, off.lat, off.lon) ? at : off
+  // Out of reach of an enemy base's guns, on the side of its own port if the way in is land.
+  const guns = base.side === side ? 0 : gunsKnown(state, world, base).nmi
+  const clear = guns > 0 ? guns + 1 : 0
+  const off = destination(at, bearing, Math.max(BARRIER_NMI, clear))
+  const middle = !isLand(world.mask, off.lat, off.lon) ? off : guns > 0 ? standOff(world, mission.base, mission.home, Math.max(COVER_NMI, clear)) : at
   if (distanceNmi(taskForce.position, middle) > BARRIER_LINE_NMI) {
-    if (!goTo(world, taskForce, middle, 2, nmi > DAY_DANGER_NMI * 2 ? steady(middle) : knots) && taskForce.route.length === 0) goTo(world, taskForce, at, 8, knots)
+    if (!goTo(world, taskForce, middle, 2, nmi > DAY_DANGER_NMI * 2 ? steady(middle) : knots) && taskForce.route.length === 0) goTo(world, taskForce, at, Math.max(8, clear), knots)
     return undefined
   }
-  if (taskForce.route.length > 0 && taskForce.speedKnots > 0) return undefined
+  const bound = taskForce.route.at(-1)
+  if (bound && taskForce.speedKnots > 0 && !(guns > 0 && distanceNmi(bound, at) <= guns)) return undefined
   const ends = [90, -90].map(turn => destination(middle, (bearing + turn + 360) % 360, BARRIER_LINE_NMI / 2)).sort((a, b) => distanceNmi(taskForce.position, b) - distanceNmi(taskForce.position, a))
   taskForce.speedKnots = BARRIER_KNOTS
   const end = ends.find(each => !isLand(world.mask, each.lat, each.lon) && segmentIsClear(world.mask, taskForce.position, each))

@@ -1,7 +1,8 @@
 import { FIELD_OUT_EFFECT, orderBombardment, shareWorth } from '../combat/bombard.ts'
+import { gunsKnown } from '../combat/shore.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
-import { formTaskForce } from '../logistics/convoy.ts'
+import { formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, menOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
@@ -78,6 +79,8 @@ export function bombardTonight(state: SimState, world: World, contest: Contest):
       effect += each.worth
     }
     if (effect < WORTH_FIRING) continue
+    // Never under guns as heavy as its own.
+    if (gunsKnown(state, world, field).calibreMm >= Math.max(...chosen.map(ship => Math.max(0, ...(classOf(data, ship.id)?.main ?? []).map(mount => data.guns[mount.gun]?.calibreMm ?? 0))))) continue
     const cruiser = fit.find(each => each.type === 'lightCruiser' && (classOf(data, each.ship.id)?.machinery.maxSpeedKnots ?? 0) >= NIGHT_WORK_KNOTS)
     const { ships, loading } = outfit(world, port, fit, [...chosen, ...(cruiser ? [cruiser.ship] : [])], nmi)
     // An oiler would keep it from being in and out in a night, and it goes with a screen or not at all.
@@ -135,6 +138,7 @@ export function hourOfBombard(state: SimState, world: World, taskForce: TaskForc
   }
   if (state.time + (nmi / knots) * 3600 >= mission.arrive - 1800) {
     goTo(world, taskForce, at, OFF_BASE_NMI - 3, knots)
+    stopShort(taskForce, at, OFF_BASE_NMI - 3)
     return undefined
   }
   const wait = standOff(world, mission.base, mission.home, WAIT_NMI)

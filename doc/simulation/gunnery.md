@@ -91,7 +91,12 @@ Built 22 December 2026 from `bases-design.md`, 4.3 (`src/sim/combat/shore.ts`; t
   at a time, and the war goes on: it is no battle, and nothing is drawn on the plot. Their reach is the same share of a
   gun's longest range that ships open fire at.
 - They fire on what their side has in sight, and on a force that is bombarding or landing there whatever has been seen.
-  Never on a submarine under water.
+  Never on a submarine under water. And not on a force landing men along a coast they don't cover: the guns of an islet,
+  and of a coast with works prepared there, cover every beach; at any other base a landing goes in out of their arc, as
+  Japan's did at Hong Kong and Singapore (`coversBeaches` in `src/sim/land/ground.ts`).
+- The staff knows what guns the record gives a base (`gunsKnown`), not what has become of them. Its covering forces and
+  barriers keep out of their reach, and it sends no bombardment under guns as heavy as the ships' own. Added in step 10:
+  without the two, Hong Kong alone sank 39 Japanese ships by the end of January 1942.
 - A hit is a ship's: the same chance by range, size and light (`hitChance`), and the same damage (`applyShellHit`). Guns on
   surveyed ground have a solution of 0.7 by day and 0.3 by night, and 0.2 more on ships stopped or landing.
 - A barrel has as many rounds as a ship's gun of its calibre, as no battery's magazine is on record, and is made up each

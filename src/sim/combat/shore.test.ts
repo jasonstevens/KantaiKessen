@@ -3,11 +3,12 @@ import type { Base } from '../data/schema.ts'
 import { gunsOf, shellGuns } from '../land/guns.ts'
 import { capture } from '../land/invasion.ts'
 import { classOf } from '../logistics/fuel.ts'
-import { newTaskForce } from '../logistics/convoy.ts'
+import { newTaskForce, stopShort } from '../logistics/convoy.ts'
 import { dayOfSupply } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
+import { distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { hourOfShoreWatch, minuteOfShore } from './shore.ts'
@@ -64,6 +65,31 @@ describe('coast guns against ships', () => {
     dark.force.bombarding = { base: 'wake', what: 'airfield', began: dark.state.time, minutes: 0, rounds: 0, effect: 0, dispersed: false, left: {} }
     minutes(dark.state, 5)
     expect(dark.base.batteries).toBeDefined()
+  })
+
+  it('fire on a landing on their own islet, and not on one along a coast with nothing prepared', () => {
+    const hits = (kind: 'islet' | 'broken', prepared: boolean): number => {
+      const ground = { ...world.data.bases['wake']!.ground, kind, ...(prepared && { prepared: [{ navy: 'unitedStates' as const, from: '1941-12-01' }] }) }
+      const there: World = { ...world, data: { ...world.data, bases: { ...world.data.bases, wake: { ...world.data.bases['wake']!, ground } } } }
+      const { state, force } = off(5)
+      force.landing = { base: 'wake' }
+      hourOfShoreWatch(state, there)
+      for (let minute = 0; minute < 30; minute++) minuteOfShore(state, there)
+      return hitsOn(state)
+    }
+    expect(hits('islet', false)).toBeGreaterThan(0)
+    expect(hits('broken', true)).toBeGreaterThan(0)
+    expect(hits('broken', false)).toBe(0)
+  })
+
+  it('are not steamed under: a force ends its way where it means to lie', () => {
+    const { force } = off(40)
+    const at = world.data.bases['wake']!.position
+    force.route = [{ lat: at.lat - 20 / 60, lon: at.lon }, { ...at }]
+    stopShort(force, at, 7.5)
+    expect(force.route.length).toBe(2)
+    expect(distanceNmi(force.route[1]!, at)).toBeGreaterThan(6.9)
+    expect(distanceNmi(force.route[1]!, at)).toBeLessThanOrEqual(7.5)
   })
 
   it('run out of rounds, and have them again next day from the base\'s supplies', () => {

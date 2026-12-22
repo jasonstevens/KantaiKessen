@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { gunsKnown } from '../combat/shore.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
@@ -239,6 +240,23 @@ describe('a covering force', () => {
     state.estimates.japan.groups = [{ at: destination(GUADALCANAL, 120, 100), types: { battleship: 4 }, asOf: state.time, from: 'contact' }]
     hourOfMissions(state, world)
     expect(cover.mission!.kind).toBe('retire')
+  })
+
+  it('keeps out of reach of a fortress\'s guns, by day and by night', () => {
+    const state = quiet()
+    const fortress = state.bases.find(each => each.id === 'hong-kong')!
+    fortress.side = 'allies'
+    delete fortress.lostAt
+    const reach = gunsKnown(state, world, fortress).nmi
+    expect(reach).toBeGreaterThan(8)
+    const cover = force(state, 'japan', { heavyCruiser: 2, destroyer: 2 }, destination(at('hong-kong'), 135, 40), { kind: 'cover', base: 'hong-kong', home: 'takao', until: state.time + 16 * SECONDS_PER_DAY })
+    let nearest = Infinity
+    for (let hour = 0; hour < 36; hour++) {
+      hourOfMissions(state, world)
+      advanceSeconds(state, world, 3600)
+      nearest = Math.min(nearest, distanceNmi(cover.position, at('hong-kong')))
+    }
+    expect(nearest).toBeGreaterThan(reach)
   })
 
   it('does not lie off the base by day where the enemy has the day', () => {

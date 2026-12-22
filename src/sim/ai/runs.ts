@@ -3,7 +3,7 @@ import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
-import { ALONGSIDE_NMI, enterPort, formTaskForce } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, enterPort, formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, addTroops, capacityOf, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, Troops, World } from '../state.ts'
@@ -171,7 +171,11 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
     return
   }
   const within = mission.drums ? ALONGSIDE_NMI + 2 : OFF_BASE_NMI - 2
-  if (!goTo(world, taskForce, at, within, mission.drums && distanceNmi(taskForce.position, at) < 2 * DRUM_KNOTS ? DRUM_KNOTS : knots) && mission.there === undefined) return
+  if (!goTo(world, taskForce, at, within, mission.drums && distanceNmi(taskForce.position, at) < 2 * DRUM_KNOTS ? DRUM_KNOTS : knots) && mission.there === undefined) {
+    // Off an enemy's base it stops where it means to lie, and doesn't run on under his guns until the hour is up.
+    if (base.side !== side && !mission.drums) stopShort(taskForce, at, within - 0.5)
+    return
+  }
   // With nobody left to fight there it goes in to the port, as any force does.
   if (base.side === side && !base.ashore && world.data.bases[base.id]?.port !== 'anchorage') {
     enterPort(state, world, taskForce, base)

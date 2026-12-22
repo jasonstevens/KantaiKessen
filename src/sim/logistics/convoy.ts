@@ -6,7 +6,7 @@ import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import { fleetInPort, formedInFleet } from '../unit/fleet.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, distanceNmi, interpolate } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
@@ -240,6 +240,25 @@ export function sailTo(world: World, taskForce: TaskForce, destination: Position
   if (route[0]) taskForce.heading = bearingDegrees(taskForce.position, route[0])
   return true
 }
+
+/** Ends a force's route where it first comes within so far of a place, rather than at the place itself. */
+export function stopShort(taskForce: TaskForce, of: Position, nmi: number): void {
+  let from = taskForce.position
+  for (const [index, to] of taskForce.route.entries()) {
+    if (distanceNmi(from, of) > nmi) {
+      const leg = distanceNmi(from, to)
+      const steps = Math.ceil(leg / STOP_SHORT_STEP_NMI)
+      for (let step = 1; step <= steps; step++) {
+        const at = interpolate(from, to, step / steps)
+        if (distanceNmi(at, of) > nmi) continue
+        taskForce.route = [...taskForce.route.slice(0, index), at]
+        return
+      }
+    }
+    from = to
+  }
+}
+const STOP_SHORT_STEP_NMI = 0.5
 
 /** What a base should hold for its fleet, by the size of its port, in tons of oil and of supplies. One per line, in name order. */
 const OIL_WANTED: Record<Base['port'], number> = {

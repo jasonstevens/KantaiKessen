@@ -2,7 +2,9 @@ import { nextRandom } from '../core/random.ts'
 import type { RangeTable } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { type Battery, batteryState, gunsOf, roundsOf, shellGuns } from '../land/guns.ts'
+import { coversBeaches } from '../land/ground.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
+import { menOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
@@ -50,6 +52,15 @@ export function yardsOff(world: World, baseId: string, from: Position): number {
 /** The guns of a base that fire on ships and work. */
 const coastGuns = (state: SimState, world: World, base: BaseState): Battery[] => gunsOf(state, world, base).filter(each => each.record.role !== 'antiAircraft' && each.working > 0)
 
+/**
+ * What the enemy's staff knows of a base's coast guns, by its record and the day and whatever has become of them since:
+ * how far out the longest-ranged opens fire, in nautical miles, and the largest calibre. Nothing, if it has none.
+ */
+export function gunsKnown(state: SimState, world: World, base: BaseState): { nmi: number; calibreMm: number } {
+  const known = gunsOf(state, world, base).filter(each => each.record.role !== 'antiAircraft')
+  return { nmi: Math.max(0, ...known.map(each => (each.gun.maxRange.yards * OPEN_FIRE_SHARE) / YARDS_PER_NMI)), calibreMm: Math.max(0, ...known.map(each => each.gun.calibreMm)) }
+}
+
 /** Once an hour: which bases' guns could have a target within it. */
 export function hourOfShoreWatch(state: SimState, world: World): void {
   const watch = state.bases.filter(base => {
@@ -60,10 +71,14 @@ export function hourOfShoreWatch(state: SimState, world: World): void {
   else delete state.shoreWatch
 }
 
-/** Whether a base's guns can see to fire on a force: its side has it in sight, or it shows itself by its own guns or by landing there. */
-function seen(state: SimState, base: BaseState, taskForce: TaskForce): boolean {
+/** Whether a base's guns can see to fire on a force: its side has it in sight, or it shows itself by its own guns or by landing there; but not one with men to land on a beach they don't cover. */
+function seen(state: SimState, world: World, base: BaseState, taskForce: TaskForce): boolean {
   if (taskForce.submerged) return false
-  if (taskForce.bombarding?.base === base.id || taskForce.landing?.base === base.id) return true
+  if (taskForce.bombarding?.base === base.id) return true
+  // Men are taken in to a beach, and there is none the guns don't cover at some bases.
+  const covered = coversBeaches(world.data.bases[base.id], base.side, state.time)
+  if (taskForce.landing?.base === base.id) return covered
+  if (!covered && menOf(taskForce.cargo?.troops ?? []) > 0) return false
   return state.contacts.some(contact => contact.side === base.side && contact.taskForceId === taskForce.id && contact.held)
 }
 
@@ -160,7 +175,7 @@ export function minuteOfShore(state: SimState, world: World): void {
       const has = base.batteries?.find(each => each.entry === battery.entry)
       if (!table || (has?.rounds ?? 1) <= 0) continue
       const reach = battery.gun.maxRange.yards * OPEN_FIRE_SHARE
-      const at = near.find(each => each.yards <= reach && state.taskForces.includes(each.taskForce) && each.taskForce.shipIds.length > 0 && seen(state, base, each.taskForce))
+      const at = near.find(each => each.yards <= reach && state.taskForces.includes(each.taskForce) && each.taskForce.shipIds.length > 0 && seen(state, world, base, each.taskForce))
       if (!at) continue
       const action = fired.get(at.taskForce) ?? { batteries: [], yards: at.yards, hits: 0 }
       action.hits += fire(state, world, base, battery, table, at.taskForce, at.yards, night)

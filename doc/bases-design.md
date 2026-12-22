@@ -448,7 +448,8 @@ rounds:
 2. **Sight**: a battery fires only on a task force its side holds a contact on now (the base's own lookout is
    already an observer, `detect/contacts.ts:126-128`, so night and weather shorten its sight as they do a ship's),
    or one that is bombarding this base (`taskForce.bombarding`: the flashes of her guns), or one that is landing on
-   it.
+   it. As built, a landing is fired on only at an islet or where works are prepared: elsewhere it goes in on a beach the
+   guns don't cover (step 10, from what the war of December 1941 showed).
 3. **Target**: the nearest such force within reach; in it, one ship drawn with a chance in proportion to her
    length.
 4. **Rounds fired this minute**: working mounts × barrels × `roundsPerMinute` × `ACTION_RATE`
@@ -1402,6 +1403,8 @@ All Claude's.
     1,200 over its beach; men and oil go by the kind alone (4.9).
 18. A base has room for sixty days of what its men and aircraft use, and half as much again (4.6).
 19. A field's stores are one figure: food, bombs and petrol run out together.
+20. A landing away from an islet and from prepared works is out of the coast guns' arc, and the staff knows every gun the
+    record gives an enemy base (4.3).
 
 ## 13. Sources
 

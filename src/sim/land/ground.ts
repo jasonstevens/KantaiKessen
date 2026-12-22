@@ -33,6 +33,13 @@ export function hasWorks(record: Base | undefined, side: Side, time: SimTime): b
   return record?.ground.prepared?.some(works => sideOf(works.navy) === side && (!works.from || timeOfDate(works.from) <= time)) === true
 }
 
+/**
+ * Whether the guns a side holds a base with cover every beach men could land on: those of an islet do, and those of a
+ * coast with works prepared. Anywhere else a landing goes in along the coast, out of their arc, as at Hong Kong and
+ * Singapore.
+ */
+export const coversBeaches = (record: Base | undefined, side: Side, time: SimTime): boolean => !hasCountry(record) || hasWorks(record, side, time)
+
 /** Less land than this so near a base, in square kilometres and nautical miles, is an islet; land joined to more than the last is a continent. */
 export const ISLET_KM2 = 100
 const NEAR_NMI = 12

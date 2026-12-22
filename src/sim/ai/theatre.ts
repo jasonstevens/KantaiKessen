@@ -9,6 +9,7 @@ import { dayOfHeavies, dayOfStations, keptFor } from './stations.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan } from './plans.ts'
 import { DAY_DANGER_NMI, type Proposal, type Weighing, addTypes, bolder, riskOrderFor, typesOfShips, weigh } from './risk.ts'
+import { gunsKnown } from '../combat/shore.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
@@ -21,7 +22,7 @@ import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
-import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
@@ -1180,6 +1181,10 @@ export function hourOfMissions(state: SimState, world: World): void {
       else {
         taskForce.mission = { kind: 'retire', base: port }
         taskForce.route = []
+        // It doesn't lie the next hour under an enemy base's guns before it goes.
+        const at = data.bases[port]?.position
+        const off = 'base' in mission ? state.bases.find(base => base.id === mission.base && base.side !== side) : undefined
+        if (at && off && gunsKnown(state, world, off).nmi > distanceNmi(taskForce.position, data.bases[off.id]?.position ?? at)) make(at, ALONGSIDE_NMI, 16)
       }
     }
     if (mission.kind === 'leave') {
@@ -1348,6 +1353,6 @@ export function hourOfMissions(state: SimState, world: World): void {
     if (make(record.position, OFF_BASE_NMI - 2)) {
       taskForce.route = []
       if (!taskForce.landing && men > 0) orderLanding(state, world, taskForce, target.id)
-    }
+    } else stopShort(taskForce, record.position, OFF_BASE_NMI - 2.5)
   }
 }
