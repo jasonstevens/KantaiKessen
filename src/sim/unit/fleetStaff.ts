@@ -123,15 +123,23 @@ const FLEET_FLAGSHIPS: ReadonlySet<ShipType> = new Set([
   'lightCarrier',
 ])
 
-/** The fleet's main force: the heaviest of its forces of its own kind on operations, out of action, with a ship fit to fly its commander's flag. */
+/** A main force has this many such ships: a cruiser out alone, or with destroyers, is a detachment. */
+const HEAVY_SHIPS_IN_A_MAIN_FORCE = 2
+
+/**
+ * The fleet's main force: the heaviest of its forces of its own kind on operations, out of action, with a ship fit to
+ * fly its commander's flag. A sortie from port against a passing contact is none.
+ */
 function mainForce(state: SimState, world: World, fleet: FleetState): TaskForce | undefined {
   let best: { taskForce: TaskForce; tons: number } | undefined
   for (const taskForce of state.taskForces) {
-    if (taskForce.fleetId !== fleet.id || kindOf(world, taskForce) !== fleet.staff || inAction(state, taskForce)) continue
+    if (taskForce.fleetId !== fleet.id || kindOf(world, taskForce) !== fleet.staff || taskForce.mission?.kind === 'intercept' || inAction(state, taskForce)) continue
     const flagship = flagshipFor(state, world, taskForce)
     const type = flagship === undefined ? undefined : classOf(world.data, flagship)?.type
     if (type === undefined || !FLEET_FLAGSHIPS.has(type)) continue
-    const tons = taskForce.shipIds.reduce((sum, id) => sum + (FLEET_FLAGSHIPS.has(classOf(world.data, id)?.type ?? 'transport') ? tonsOf(world, id) : 0), 0)
+    const heavy = taskForce.shipIds.filter(id => FLEET_FLAGSHIPS.has(classOf(world.data, id)?.type ?? 'transport'))
+    if (heavy.length < HEAVY_SHIPS_IN_A_MAIN_FORCE) continue
+    const tons = heavy.reduce((sum, id) => sum + tonsOf(world, id), 0)
     if (!best || tons > best.tons) best = { taskForce, tons }
   }
   return best?.taskForce

@@ -111,7 +111,8 @@ sea at once and there is an admiral to command it.
   strained, the longest ashore and the senior. A full admiral with a command ashore can be given one, a vice
   admiral can't.
 - **At sea:** he flies his flag in the fleet's main force, the heaviest of its forces of its kind on operations, in a
-  heavy cruiser or heavier, as Kondo did in Atago, Nagumo in Shokaku and Spruance in Indianapolis. He travels out to
+  heavy cruiser or heavier, as Kondo did in Atago, Nagumo in Shokaku and Spruance in Indianapolis. One with
+  fewer than two such ships is a detachment, and a sortie against a passing contact is no main force. He travels out to
   it as any admiral does, waits ashore or in his flagship in port when none is out, and goes to sea again when one
   sails. The force's own flag officer commands it where it has one; where it has none the fleet's commander does.
   One who holds a command ashore commands from there.
