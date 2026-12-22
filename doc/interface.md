@@ -864,7 +864,8 @@ The user's call, 11 December 2026: "the notifications being top center is really
 left."
 
 - **Where:** a stack 340 pixels wide at the chart's bottom left (`src/ui/shell/Alerts.tsx`), the latest lowest, four
-  at most with "N more" and "Dismiss all" above them. It stands on whatever is open across the foot of the chart, a
+  at most with "N more" and "Dismiss all" above them. Where the chart has no room for them it scrolls, the latest in view and
+  "Dismiss all" always in reach (23 December 2026). It stands on whatever is open across the foot of the chart, a
   task force's sheet or the open message log, never over it.
 - **A card:** the mark of its weight (as in the message log), its kind, the time, then what happened. A bell, "What
   these do", opens "For these:" with the four choices; a cross is "Dismiss". Under them "Clock paused" or "Clock

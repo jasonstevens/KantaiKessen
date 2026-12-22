@@ -1,8 +1,11 @@
 import { type Page, expect, test } from '@playwright/test'
 import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
+import { createWar } from '../src/sim/war/scenario.ts'
 import type { Position } from '../src/sim/world/geometry.ts'
+import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { initialCamera, project } from '../src/ui/chart/projection.ts'
 import { PINCH_ZOOM_RATE } from '../src/ui/chart/wheel.ts'
+import { loadWar } from './support/loadWar.ts'
 
 /** Where a position is on the page while the chart shows the whole Pacific, as it does when it opens. */
 async function pagePoint(page: Page, position: Position): Promise<{ x: number; y: number }> {
@@ -21,10 +24,15 @@ async function clickChart(page: Page, position: Position, button: 'left' | 'righ
 /** The air war's alerts, which these tests are not about: left in the log, so the raids of the first days don't stop the clock under them. */
 const AIR_KINDS = ['airAttack', 'airRaidDetected', 'aircraftSighted', 'baseBombed', 'flightLost', 'strikeAttacked', 'strikeMissed', 'strikeReturned']
 
-async function startWar(page: Page, scenario = '1941-12-08', side = 'allies', quiet: readonly string[] = AIR_KINDS): Promise<void> {
+/** Leaves some kinds of alert in the log, unless the settings say otherwise already. */
+async function quieten(page: Page, quiet: readonly string[]): Promise<void> {
   await page.addInitScript(kinds => {
     if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ own: Object.fromEntries(kinds.map(kind => [kind, 'log'])) }))
   }, quiet)
+}
+
+async function startWar(page: Page, scenario = '1941-12-08', side = 'allies', quiet: readonly string[] = AIR_KINDS): Promise<void> {
+  await quieten(page, quiet)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
   // Each choice is a key; the scenario's and side's ids are their radio buttons' values.
@@ -306,10 +314,15 @@ test('a click anywhere on a fleet base\'s flag opens the base', async ({ page })
 })
 
 test('the enemy is shown only as contacts, which the message log and intelligence panel lead to', async ({ page }) => {
-  // The war is drawn from the clock: this one's lookouts at Midway make the destroyers out, as not every war's do.
-  await page.clock.setFixedTime(1)
+  // A war whose lookouts at Midway make the destroyers out, as not every war's do. Midway's guns are out of action in it:
+  // they would sink one and drive the other off long before daylight.
+  const world = loadWorld()
+  const state = createWar(world, '1941-12-08', 1)
+  state.human = 'allies'
+  state.bases.find(base => base.id === 'midway')!.batteries = world.data.bases['midway']!.guns!.map((gun, entry) => ({ entry, lost: gun.mounts, out: [] }))
   // Only contacts' own alerts: a ship sunk or one come through the canal would stop or slow the clock too.
-  await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS.filter(kind => kind !== 'contactSighted' && kind !== 'contactIdentified'))
+  await quieten(page, MESSAGE_KINDS.filter(kind => kind !== 'contactSighted' && kind !== 'contactIdentified'))
+  await loadWar(page, state, 'allies', 'Off Midway')
   const log = page.getByRole('region', { name: 'Messages' })
   const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
   const contact = page.getByRole('complementary', { name: 'Contact' })

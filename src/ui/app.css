@@ -2007,9 +2007,11 @@ button.front-go:disabled {
   gap: 6px;
   z-index: 3;
   width: 340px;
+  overflow-y: auto;
 }
 .alert {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 6px;
   padding: 8px 10px;
@@ -2063,6 +2065,10 @@ button.front-go:disabled {
   gap: 8px;
 }
 .alert-all {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
   font-size: 12.5px;
 }
 /* Answers to a question (a ship running dry): one to a line, as long as their words. */
