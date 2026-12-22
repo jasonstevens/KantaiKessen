@@ -8,6 +8,7 @@
     "dutyCarrier": true,
     "carrierAircraft": 18,
     "rangeNmi": 200,
+    "reportRangeNmi": 250,
     "lineDegrees": 20,
     "sectorWithReport": 180,
     "sectorWithout": 360,

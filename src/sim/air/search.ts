@@ -224,8 +224,8 @@ function linesOf(state: SimState, world: World, group: SearchGroup, contacts: re
   if (!practice) return undefined
   const { search } = practice
   const local = localDays(state.time, group.at.lon)
-  const farthest = local - Math.floor(local) >= 0.5 ? (search.afternoonRangeNmi ?? search.rangeNmi) : search.rangeNmi
   const axis = searchAxis(state, group, contacts)
+  const farthest = Math.max(search.rangeNmi, (local - Math.floor(local) >= 0.5 && search.afternoonRangeNmi) || 0, (axis.report && search.reportRangeNmi) || 0)
   const sector = axis.report ? search.sectorWithReport : search.sectorWithout
   const wanted = Math.max(FEWEST_LINES, Math.round(sector / search.lineDegrees))
   const homes = group.homes.toSorted((a, b) => homeKey(a.home).localeCompare(homeKey(b.home)))

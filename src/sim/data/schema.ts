@@ -554,6 +554,8 @@ export const airPracticeSchema = z.strictObject({
     /** The most carrier aircraft a group gives to one search. */
     carrierAircraft: z.number().int().min(0),
     rangeNmi: z.number().positive(),
+    /** How far a search toward ships already reported goes, where it went further than one all round. */
+    reportRangeNmi: z.number().positive().optional(),
     /** Degrees between neighbouring lines. */
     lineDegrees: z.number().positive(),
     /** The sector searched with a report to steer by, and with none; 360 is all round. */
