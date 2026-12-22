@@ -221,6 +221,8 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`crews: ${navy} has two entries from one day.`)
   }
   for (const [id, entry] of Object.entries(data.crews)) {
+    const { electricPumps, portablePumps } = entry.damageControl
+    for (const size of ['capital', 'cruiser', 'destroyer'] as const) if (electricPumps[size] > portablePumps[size]) problems.push(`crews/${id}: has more electric portable pumps than portable pumps for a ${size}.`)
     const year = entry.from.slice(0, 4)
     const second = Object.values(data.crews).some(other => other.navy === entry.navy && other.from.startsWith(year) && other.from < entry.from)
     const name = `${entry.navy}-${second ? entry.from.slice(0, 7) : year}`

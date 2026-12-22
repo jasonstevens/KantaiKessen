@@ -7,6 +7,11 @@
       "cruiser": 0,
       "destroyer": 0
     },
+    "electricPumps": {
+      "capital": 5.2,
+      "cruiser": 3.5,
+      "destroyer": 1.7
+    },
     "fireSchooled": 0,
     "flightDeckHours": 1.5,
     "fogAndFoam": false,
@@ -27,5 +32,5 @@
     "Bureau of Ships, War Damage Report 51, on destroyers hit by gunfire, bomb and suicide aircraft, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): \"inadequate fire protection in combatant ships\" in the first year; what burned taken out, fog nozzles, foam and more pumps, and the fire-fighting schools; 99% of Killen's company through them by 1944.",
     "Bureau of Ships, \"USS Enterprise (CV6) War History, 7 December 1941 to 15 August 1945\", Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): the hangar sprinklers, and the stripping of paint and furniture."
   ],
-  "notes": "Sourced: no schools to speak of, fog nozzles, foam, looped main or diesel fire pumps in the first year; the hangar sprinklers and curtain; a destroyer's five portable pumps. Judgement: a submersible pump's 150 gallons a minute, which no report read gives; a cruiser's and a capital ship's pumps, twice and three times a destroyer's; an hour and a half to patch a hole in a flight deck, the figure the simulation had."
+  "notes": "Sourced: no schools to speak of, fog nozzles, foam, looped main or diesel fire pumps in the first year; the hangar sprinklers and curtain; a destroyer's five portable pumps. Judgement: a submersible pump's 150 gallons a minute, which no report read gives; a cruiser's and a capital ship's pumps, twice and three times a destroyer's; an hour and a half to patch a hole in a flight deck, the figure the simulation had. Of the portable pumps the submersible ones are electric and need the ship's power: three of 150 gallons a minute in a destroyer (five in 1944), twelve in a heavy cruiser after Savo; elsewhere by the same share, judgement."
 }

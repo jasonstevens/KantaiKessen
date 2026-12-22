@@ -29,12 +29,12 @@ The four calls put to the user, and what the user answered on 22 December 2026.
    with their real faults, at a hull that floods by the same rules as any other. **The user has asked for a good reason
    for it and has not decided.** Until then scuttling is as it was, and 4.14 with its message and its tests is not
    built; the rest is built so that it can be added.
-4. **Japan's damage control waits for a better basis.** The design set it down from what the United States Naval
-   Technical Mission wrote in 1946, the victor's account, used for the particular things it reports and not for its
-   verdict. **Not settled: the user accepts that Japanese damage control was bad, but wants a better basis than that
-   report's particulars.** It is being looked for in `doc/japan-damage-control-design.md`. Until it is found the
-   Japanese entries of `crews/` are section 4.12's, marked provisional, and every figure that is Japan's own is in
-   that data, so that the answer goes in without touching the code.
+4. **Japan's damage control is open.** The design set it down from what the United States Naval Technical Mission wrote
+   in 1946, the victor's account, used for the particular things it reports and not for its verdict. The user accepts
+   that Japanese damage control was bad, but wants a better basis than that report's particulars. The research done for
+   that is `doc/japan-damage-control-design.md`; its values (its section 10, items 1 to 5) are in `crews/`. **The user
+   has not yet answered on it**, so the entries are marked provisional, and every figure that is Japan's own is in that
+   data, so that the answer goes in without touching the code. Its two further rules and its ledger script are not built.
 
 ## 2. Causes found in the code
 
@@ -637,6 +637,8 @@ export const crewsSchema = z.strictObject({
   damageControl: z.strictObject({
     /** Fire pumps with their own diesel engines, by size of ship. */
     dieselFirePumps: bySize(z.number().int().min(0)),
+    /** How much of portablePumps is by electric ones, which need the ship's power (added in the building). */
+    electricPumps: bySize(z.number().min(0)),
     /** The share of a ship's company taught at a fire-fighting school, 0 to 1. */
     fireSchooled: z.number().min(0).max(1),
     /** Hours to make a holed flight deck fit to fly from at sea; null where it was left for a yard. */
@@ -668,8 +670,9 @@ The entries to write, with what each figure rests on:
 | `unitedStates-1941`, from 7 December 1941 | `fireSchooled` 0; `fogAndFoam` false; `stripped` false; `loopedFireMain` false; `dieselFirePumps` 0, 0, 0; `portablePumps` destroyer 2.2, cruiser 4.4, capital 6.6; `hangarSprinklers` true; `flightDeckHours` 1.5; `tanksProtected` false | S: "inadequate fire protection" in the first year [W51]; Lexington's "nonavailability of fog nozzles" [W16]; the loop, diesel pump and pumps ordered only after Savo [W29]; a destroyer's two 60-gallon pumps and three submersibles [W50]; Lexington's water curtain and Enterprise's sprinklers [W16, EWH]. J: a submersible's 150 gallons a minute, which no report read gives; the cruiser's and capital ship's pumps (twice and three times a destroyer's); 1.5 hours, the present figure |
 | `unitedStates-1943`, from 1 June 1943 | `fireSchooled` 0.5; `fogAndFoam` true; `stripped` true; `loopedFireMain` true; `dieselFirePumps` 0, 1, 1; `portablePumps` 2.2, 8.2, 12 | S: the Savo orders, six 60-gallon pumps and twelve submersibles in a heavy cruiser, one 1,000-gallon diesel pump [W29]; Enterprise's stripping [EWH]. J: the date (when the orders were carried out was not read), 0.5, and the capital ship's pumps |
 | `unitedStates-1944`, from 1 June 1944 | `fireSchooled` 0.9; `portablePumps` 7.3, 8.2, 12; the rest as 1943 | S: Killen's 99% in 1944; a destroyer's three 60-gallon pumps, two of 500 and five submersibles [W50, W51]. J: the date |
-| `japan-1941`, from 7 December 1941 | `fireSchooled` 0; `fogAndFoam` false; `stripped` false; `loopedFireMain` false; `dieselFirePumps` 0, 0, 0; `portablePumps` 0.45, 0.9, 1.4; `hangarSprinklers` false; `flightDeckHours` null; `tanksProtected` false | S: no portable submersible pumps, and petrol-driven ones that existed [J2]; woodwork and bedding still in Musashi in 1944 [J2]; Shokaku's aircraft "couldn't land on board" after her hits at Santa Cruz [U16]. J and UNSURE: everything else, which no opened source speaks of for 1941; two, four and six 60-gallon pumps |
-| `japan-1944`, from 1 July 1944 | `fogAndFoam` true; `hangarSprinklers` true; `tanksProtected` true; the rest as 1941 | S: "all Japanese carriers were provided with large capacity fog foam systems", and the concrete, after Taiho [J2]. J: that the foam dates from then |
+| `japan-1941`, from 7 December 1941 | `fireSchooled` 0; `fogAndFoam` false; `stripped` false; `loopedFireMain` false; `dieselFirePumps` 0, 0, 0; `portablePumps` 0.45, 0.9, 1.0; `hangarSprinklers` false; `flightDeckHours` null; `tanksProtected` false | As `doc/japan-damage-control-design.md`, section 6.3, gives them, with its sources. S: a capital ship's four to six hand pumps, no submersibles, a single fire main with too few valves, no school for whole companies, wooden furniture to the end. J: the smaller ships' hand pumps; that schooling is 0 |
+| `japan-1942`, from 1 September 1942 | `hangarSprinklers` true; `dieselFirePumps` 0, 0, 1; the rest as 1941 | S, second hand: foam in carriers' hangars and added fire pumps after Midway. J: the day; that battleships had the pumps |
+| `japan-1944`, from 1 August 1944 | `fogAndFoam` true; `tanksProtected` true; `portablePumps` 0.55, 1.1, 1.8; the rest as 1942 | S: the concrete, after Taiho; petrol pumps from late 1943 and their faults; portable foam gear by 1945. J: the day; petrol pumps counted at half. The carriers' "large capacity fog foam systems" [J2] were aboard before Taiho was lost: that they were fitted because of her was a misreading here |
 | Every other navy with ships | A copy of `unitedStates-1941`, its notes saying so | Generated: no report of theirs was opened. UNSURE throughout |
 
 ### 4.13 The officer: salvage parties, abandoning, reboarding
@@ -767,7 +770,7 @@ and above the armored deck… open" [J2]. J for the sizes.
 
 | Kind | What | Who writes it |
 | --- | --- | --- |
-| `src/data/crews/` (new) | The entries of 4.12: `unitedStates-1941`, `-1943`, `-1944`; `japan-1941`, `-1944`; one for each of `australia`, `britain`, `germany`, `netherlands`, `newZealand` from 1941, copied and marked UNSURE. Each names its sources and says in `notes` which figures are sourced and which judged | The builder of this design, from section 4.12 |
+| `src/data/crews/` (new) | The entries of 4.12: `unitedStates-1941`, `-1943`, `-1944`; `japan-1941`, `-1942`, `-1944`; one for each of `australia`, `britain`, `germany`, `netherlands`, `newZealand` from 1941, copied and marked UNSURE. Each names its sources and says in `notes` which figures are sourced and which judged | The builder of this design, from section 4.12 |
 | `classes/*.json`, `layout.gmM` (optional) | Taiho 2.13 [J2]. Independence 1.7 [W52]. Shinano is not a class in the data | The builder, those two only |
 | `classes/*.json`, `layout.emergencyDiesels` (optional, a count) | 0 for the Benson and Gleaves classes ("1630-tonners have no emergency diesel" [W50]). Absent means as the model makes them now | The builder, those two only |
 | `torpedoes/*.json`, `tntFactor` (optional, default 1) | 1.5 for a torpex warhead [J2, W54]. Which entries are torpex, and from when, is for the owners of that data: the present files hold one warhead a torpedo, and the Mark 13's 183 kg and Mark 14's 303 kg are of different years. Until they say, `W = warheadKg` | Asked of the submarine and carrier battles jobs (section 6) |
@@ -1013,7 +1016,7 @@ None of these is yours yet. Each is the default the build will take.
    state, and so will save a few ships he might have lost and lose men he saved.
 4. **Japanese crews fight an ordinary fire as well as American crews of 1941.** The cases read do not show
    otherwise (Zuiho's hangar fire out in 12 minutes, Kinugasa's petrol fire in 3). What Japan lacks in the data is
-   pumps, loops, schools and, until 1944, foam.
+   pumps, loops, schools and, until 1944, portable foam.
 5. **The dates the American improvements take effect** (June 1943 and June 1944) are judgement. The orders are
    sourced; when the fleet had them is not.
 6. **Other navies copy the American entry of 1941.**

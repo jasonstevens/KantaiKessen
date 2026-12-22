@@ -150,6 +150,8 @@ export const torpedoSchema = z.strictObject({
   settings: z.array(z.strictObject({ knots: z.number().positive(), rangeYards: z.number().positive() })).min(1),
   /** How plainly its track showed. */
   wake: z.enum(['faint', 'visible']),
+  /** What the warhead's filling is worth weight for weight against TNT, about 1.5 for torpex; unset, 1. */
+  tntFactor: z.number().positive().optional(),
   /** Recorded faults and when each was put right, e.g. the Mark 14's depth keeping. */
   faults: z.array(z.strictObject({
     fault: z.string().min(1),
@@ -512,6 +514,8 @@ export const crewsSchema = z.strictObject({
   damageControl: z.strictObject({
     /** Fire pumps with their own diesel engines, by size of ship. */
     dieselFirePumps: bySize(z.number().int().min(0)),
+    /** How much of what her portable pumps move is by electric ones, which need the ship's power, in cubic metres a minute. */
+    electricPumps: bySize(z.number().min(0)),
     /** The share of a ship's company taught at a fire-fighting school, 0 to 1. */
     fireSchooled: z.number().min(0).max(1),
     /** Hours to make a holed flight deck fit to fly from at sea; null where it was left for a yard. */

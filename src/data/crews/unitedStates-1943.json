@@ -7,6 +7,11 @@
       "cruiser": 1,
       "destroyer": 0
     },
+    "electricPumps": {
+      "capital": 10.6,
+      "cruiser": 6.8,
+      "destroyer": 1.7
+    },
     "fireSchooled": 0.5,
     "flightDeckHours": 1.5,
     "fogAndFoam": true,
@@ -25,5 +30,5 @@
     "Bureau of Ships, War Damage Report 51, on destroyers hit by gunfire, bomb and suicide aircraft, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): \"inadequate fire protection in combatant ships\" in the first year; what burned taken out, fog nozzles, foam and more pumps, and the fire-fighting schools; 99% of Killen's company through them by 1944.",
     "Bureau of Ships, \"USS Enterprise (CV6) War History, 7 December 1941 to 15 August 1945\", Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): the hangar sprinklers, and the stripping of paint and furniture."
   ],
-  "notes": "Sourced: what was ordered after Savo Island (the loop, the diesel pump, the portable pumps) and the stripping of ships. Judgement: the day, for when the orders had been carried out was not read; half the company schooled; a capital ship's pumps; that the loop reached every type."
+  "notes": "Sourced: what was ordered after Savo Island (the loop, the diesel pump, the portable pumps) and the stripping of ships. Judgement: the day, for when the orders had been carried out was not read; half the company schooled; a capital ship's pumps; that the loop reached every type. Of the portable pumps the submersible ones are electric and need the ship's power: three of 150 gallons a minute in a destroyer (five in 1944), twelve in a heavy cruiser after Savo; elsewhere by the same share, judgement."
 }

@@ -612,8 +612,10 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
   damage design gives them (`doc/damage-design.md`, section 3.1): 16 on Lexington, 29 on Quincy, Astoria and
   Vincennes, 50 and 51 on destroyers, and its war history of Enterprise. The days the changes took effect are judgement: the
   orders are sourced, when the fleet had what was ordered is not.
-- **Japan** (1941, July 1944) is **provisional**: the particulars, not the verdict, of the U.S. Naval Technical
-  Mission's report S-06-2 of 1946. The user wants a better basis (`doc/damage-design.md`, section 1).
+- **Japan** (1941, September 1942, August 1944) is **provisional** until the user has answered on
+  `doc/japan-damage-control-design.md`, whose section 6.3 gives every value and whose section 3 lists the sources: the
+  U.S. Naval Technical Mission's reports S-84(N), S-01-8, S-01-3, S-06-1 and S-06-2, the movement records at
+  combinedfleet.com, and, second hand, Japanese Wikipedia's pages on the carriers. The dates are judgement.
 - **Every other navy** is a copy of the American entry of 1941, UNSURE throughout: no report of theirs was opened.
 - **The recorded cases** the damage model is set by and tried on are not data but a test's fixture
   (`src/sim/combat/damageCases.ts`), each with its source's key from `doc/damage-design.md`, section 3.1.

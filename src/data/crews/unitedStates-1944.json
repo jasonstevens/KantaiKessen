@@ -7,6 +7,11 @@
       "cruiser": 1,
       "destroyer": 0
     },
+    "electricPumps": {
+      "capital": 10.6,
+      "cruiser": 6.8,
+      "destroyer": 2.8
+    },
     "fireSchooled": 0.9,
     "flightDeckHours": 1.5,
     "fogAndFoam": true,
@@ -24,5 +29,5 @@
     "Bureau of Ships, War Damage Report 50, on destroyers hit by torpedo and mine, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): early in the war a destroyer's portable pumps were two of 60 gallons a minute and three electric submersibles, later three of 60, two of 500 and five submersibles.",
     "Bureau of Ships, War Damage Report 51, on destroyers hit by gunfire, bomb and suicide aircraft, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): \"inadequate fire protection in combatant ships\" in the first year; what burned taken out, fog nozzles, foam and more pumps, and the fire-fighting schools; 99% of Killen's company through them by 1944."
   ],
-  "notes": "Sourced: a destroyer's later pumps, and the schools' reach by 1944. Judgement: the day. The rest is as in 1943."
+  "notes": "Sourced: a destroyer's later pumps, and the schools' reach by 1944. Judgement: the day. The rest is as in 1943. Of the portable pumps the submersible ones are electric and need the ship's power: three of 150 gallons a minute in a destroyer (five in 1944), twelve in a heavy cruiser after Savo; elsewhere by the same share, judgement."
 }
