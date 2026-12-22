@@ -351,8 +351,19 @@ function raidAgain(state: SimState, world: World, info: Extract<HomeInfo, { kind
   if (typeof flights !== 'string') state.airDays[once] = day
 }
 
+/** No strike is armed to be held this near to sunset: an hour's flight, and the time to get off (judgement). */
+const HOLD_BEFORE_DUSK_SECONDS = 2 * 3600
+
+/** The staff strikes its held aircraft below: at dusk, or once they have stood armed for three hours with the enemy no longer near. */
+function standDown(state: SimState, home: Home, dark: boolean): void {
+  const key = homeKey(home)
+  state.flights = state.flights.filter(flight => !(isHeld(flight) && flight.staff && homeKey(flight.home) === key && (dark || state.time - (flight.phaseEnds ?? state.time) > STRIKE_REPORT_SECONDS)))
+}
+
 /** By day, a home the enemy threatens with nothing yet to strike holds its first deckload armed for ships. `before`: what its searches took its held strike from. */
 function keepHeld(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], before: readonly Held[]): void {
+  // Too late in the day for it to get anywhere before dark.
+  if (sunAltitude(state.time + HOLD_BEFORE_DUSK_SECONDS, info.position) <= 0) return
   const key = homeKey(home)
   if (state.flights.some(flight => flight.mission === 'strike' && flight.armed && homeKey(flight.home) === key)) return
   const parts = strikeParts(readyAt(state, world, info, squadrons), 0, escortShare(info))
@@ -382,8 +393,10 @@ export function airStaff(state: SimState, world: World): void {
     const other: Side = info.side === 'allies' ? 'japan' : 'allies'
     // By night the staff only brings its fighters down; its searches go at first light, before the sun is up.
     const light = lightAt(state.time, info.position)
+    const near = light.level === 'day' && runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
+    if (near) threatened.push({ home, info, squadrons })
+    else standDown(state, home, light.level !== 'day')
     if (light.level !== 'day') setCap(state, home, 0)
-    else if (runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])) threatened.push({ home, info, squadrons })
     if (light.level === 'night') continue
     const key = info.kind === 'base' ? `search:base:${info.base.id}` : `search:tf:${info.taskForce?.id}`
     const group = byForce.get(key) ?? { keys: [key], at: info.position, carriers: false, homes: [] }

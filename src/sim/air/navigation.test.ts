@@ -57,7 +57,8 @@ function report(state: SimState, taskForce: TaskForce, more: Partial<Contact> = 
 }
 
 const id = (state: SimState, name: string): number => (state.squadrons.find(squadron => squadron.name === name) as { id: number }).id
-const strikesOf = (state: SimState, side: Side): Flight[] => state.flights.filter(flight => flight.side === side && flight.mission === 'strike')
+/** Strikes ordered against something; one held armed for an order is not. */
+const strikesOf = (state: SimState, side: Side): Flight[] => state.flights.filter(flight => flight.side === side && flight.mission === 'strike' && !flight.hold)
 
 /** Runs on until a flight is at a phase, or so many hours have gone. */
 function until(state: SimState, done: () => boolean, hours: number): void {
