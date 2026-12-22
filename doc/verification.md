@@ -667,6 +667,16 @@ surface battles are merged. Two pairs on that code, one seed of each start, show
 In the second, 38 of Japan's 44 are bombed in October: 19 in runs to Tulagi, the rest covering and striking forces about it and
 ships disabled there. 26 were under Kondo's orders, again the standard ones, and 12 in no fleet.
 
+### The theatre staff, step by step (22 December 2026)
+
+`node scripts/staffWatch.ts [days] [scenario] [seed] [--summary]` watches what the two staffs do: each force they form,
+each ship sunk and what she was doing, each fight ashore, where the warships lie every 60 days, and at the end the
+engagements and the measures of `doc/theatre-staff-design.md`, section 8.1. It reads the truth and changes nothing.
+
+After each step of that design's build four wars are watched for 150 days: from 8 June 1942 and from 8 December 1941,
+seeds 1 and 2 of each. Two seeds show faults, not balance: a figure that moves by half between them says nothing about
+which side is favoured.
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:
