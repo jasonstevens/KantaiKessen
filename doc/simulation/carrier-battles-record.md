@@ -80,6 +80,8 @@ Shore-based search:
   still found Enterprise two hours later (its dive bombers began at 16:29) [Wk-ES]. At Coral Sea a flying boat "had
   been shadowing our ships from a distance of 20 or 25 miles" before a fighter found it [CS].
 - From 1,200 feet at Santa Cruz scouts saw carriers 35 miles off [SC].
+- The lines were laid to be looked over: 14° apart at 200 miles is 49 miles, and Japan's 23° at 300 is 120, halved by the way
+  home between them. That is 25 to 30 miles on each side. (The arithmetic is this document's.)
 - Kinkaid, on a first report: he "considered it unwise to dispatch an attack group without securing" the enemy's
   course, speed and composition [SC].
 
@@ -268,6 +270,9 @@ Opened for this document between 21 and 22 December 2026. A key in square bracke
 - [SC] Office of Naval Intelligence, Combat Narrative: The Battle of Santa Cruz Islands (1943).
   `https://www.ibiblio.org/hyperwar/USN/USN-CN-SantaCruz/` (`index.html` and pages `USN-CN-SantaCruz-2.html` to
   `-10.html`).
+  Its clock is an hour ahead of the islands' (GMT+11), and its hours are quoted here as it prints them: it has Hornet's first
+  wave leave at 08:30 and the dive on Shokaku at 10:40, where [Wk-SC] has about 07:30 to 08:00 and 09:27; and a
+  patrol plane's 04:10 report, in Kinkaid's hands at 06:12, where [Wk-SC] has 03:10 and 05:12.
 - [N] "The Japanese Story of the Battle of Midway", Office of Naval Intelligence's translation of Nagumo's report
   (1947). `https://www.ibiblio.org/hyperwar/Japan/IJN/rep/Midway/Nagumo/index.html`.
 - [W] Thomas Wildenberg, "Midway: Sheer Luck or Better Doctrine?".

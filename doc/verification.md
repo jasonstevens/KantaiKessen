@@ -405,6 +405,76 @@ What is still wrong:
   no source opened says what had changed. A rule from the first alone would serve one battle, so none was written.
 - **The speeds and the ways between fixes** in the benches are judgement, and the results lean on them.
 
+#### Hulks, searches and the strike kept for carriers (23 December 2026)
+
+Midway and Santa Cruz were followed seed by seed for the first thing that went otherwise than on the day. "What is still wrong" above
+is what was there before this.
+
+**Midway, over the first 30 seeds.** 106 of the 120 Japanese carriers were hit by bombs.
+
+| In her at the first bomb | Carriers | Sunk | Afloat at the end without way, burnt out |
+| --- | --- | --- | --- |
+| Aircraft armed | 35 | 18 | 13 |
+| None armed, others being fuelled | 22 | 7 | 9 |
+| Her strike just gone, or all away | 45 | 22 | 6 |
+| Aircraft struck below | 4 | 2 | 1 |
+
+1. **Nobody sank a hulk.** With her hangar full a carrier burned from end to end as in the record, within twenty minutes, and lay without
+   power in an hour. Her fires were then out in two hours, a party was still aboard, and her side stood by a ship still
+   manned for a day, past the bench's end: 29 burnt-out hulks in 30 seeds. A ship whose every boiler or every engine is
+   destroyed can't be got under way by her people, so if she can't be towed she is now sunk after an hour. (The model
+   has Franklin's machinery destroyed too, in 85% of runs, where it was only smoked out. So a ship covered by her own
+   carriers, with none of the enemy's about, is now towed from under his airfields, as she was.) 1.7 carriers lost became 2.4.
+2. **Nagumo's search left a gap where the Americans were.** The staff laid it about his course; his was laid to the open flank, and its
+   seven lines are recorded, so the bench flies them. In two of the first four seeds he had found nobody by 10:40, and he sent his
+   second strike at Midway ten minutes before the bombs fell. Armed at the first bomb: 55 carriers from 35. 2.4 became 2.8.
+
+The damage model itself was not changed.
+
+**Santa Cruz.**
+
+1. **The bench ran on two clocks.** The Combat Narrative's hours there are one ahead of the islands' and of the Japanese records'. Its
+   fixes had been run back an hour too far. The fleets now open 198 miles apart at 05:00, where Wikipedia has "within 200", and Japan's
+   scouts find the Americans at 07:00, for 06:58.
+2. **Scouts saw too little:** some 15 to 20 miles, where both navies laid their lines to be looked over for 25 to 30 on each side.
+3. **Japan's strike left an hour late.** Nothing was armed until the enemy was in sight, and then two aircraft armed from cold kept 40
+   waiting. It now begins to go at about 07:38 (it was on its way by 07:40 on the day) and attacks at 4.4 hours (about 4.2).
+4. **Nothing went with a strike to find its target** once the scout was shot down, though Japan's had contact aircraft.
+5. **The Americans struck at the first thing seen.** They now wait for their scouts, as Kinkaid did.
+
+The figures, 100 seeds each, "before" being "now" of the last table. Order and brackets as there.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | before | 0.66 (0.32) | 0.03 (0.09) | 24, 10 | 9.2 | 0.5 |
+| | after | 0.78 (0.22) | 0.05 (0.29) | 28, 17 | 8.6 | 1.4 |
+| Coral Sea, 8 May | before | 0.07 (1.14) | 0.94 (0.03) | 60, 73 | 4.6 | 5.7 |
+| | after | 0.16 (1.61) | 0.73 (0.02) | 89, 73 | 8.0 | 5.8 |
+| Eastern Solomons | before | 0.78 (0.22) | 0.42 (0.13) | 42, 48 | 6.3 | 5.2 |
+| | after | 1.03 (0.26) | 0.61 (0.15) | 64, 51 | 5.6 | 6.7 |
+| Midway | before | 1.69 (1.92) | 0.42 (0.02) | 203, 86 | 20.7 | 2.4 |
+| | after | 2.82 (1.10) | 0.52 (0.02) | 233, 87 | 23.0 | 2.3 |
+| Santa Cruz | before | 0.03 (0.28) | 0.53 (0.02) | 34, 54 | 0.5 | 4.4 |
+| | after | 0.03 (0.16) | 0.84 (0.00) | 41, 80 | 0.3 | 6.9 |
+
+Lost to aircraft torpedoes, bombs, guns, scuttled: Midway, Japan 1.02, 0.19, 0, 1.61; 8 May, the Allies 0.52, 0.08, 0, 0.13;
+Eastern Solomons, the Allies 0.58, 0, 0, 0.03; Santa Cruz, the Allies 0.78, 0.03, 0, 0.03.
+
+What is still wrong:
+
+- **Santa Cruz: American strikes seldom reach the Japanese carriers**, 3% of them, so Shokaku and Zuiho are seldom put out and Japan loses 41
+  aircraft for 99: its test is still marked as failing. The carriers are now found in 81% of seeds, at 2.7 hours for 1.8. But the scout is
+  shot down within half an hour, having seen them turned south-east into the wind for a while, and the strike is aimed 60 to 100 miles
+  from where they are, with no fuel left to hunt.
+- **29% of Japan's strikes there still find nothing** (39% before), those sent after the scout is lost. Every one did on the day. It is Enterprise
+  that is lost, in 77% of seeds, and Hornet in 7%: on the day a squall hid Enterprise.
+- **7 May: Task Force 17 is now attacked in 35% of seeds**, late in the day, by scouts who see further. Nobody found it.
+- **8 May: both Japanese carriers are often put out** (1.61 more unable to fly), where only Shokaku was; Yorktown is still lost as
+  often as Lexington.
+- **Eastern Solomons: the Allies' losses are worse**, 0.61 carriers for none, all but a few to torpedoes; and Shokaku or Zuikaku is lost in 28% of seeds.
+- **Midway: Japan first strikes back in 56% of seeds**, and Nagumo's scouts find the Americans at 4.0 hours for 3.0. Here they are met
+  on the way home, between two lines; no source opened says where on its line Tone's aircraft was at 07:28.
+
 ### Carrier battles, step by step (22 December 2026)
 
 What each step of the carrier battles (`doc/simulation/air.md`, "Carrier battles") did to the five benches. A seed on
