@@ -637,6 +637,10 @@ What is still wrong, besides the list above:
 - **Fogged sights.** "The fogging of bombsights and windshields handicapped our SBD planes" on 8 May. It isn't modelled: no source opened says how much
   it cost or when it was cured, and the bombs here hit about as often as theirs did.
 
+**Sixty days of the war from 8 June 1942**, on this code with bases merged: seed 1 loses no carrier (nor does it without this branch), seed 2 only
+Hosho, by two bombs on day 56. Carrier forces under way were making good ground in 14 to 18% of their hours, at 25 knots in under 1%, which put 0.1 to 0.6 knots on
+their mean speed; none ran dry.
+
 ### Carrier battles, step by step (22 December 2026)
 
 What each step of the carrier battles (`doc/simulation/air.md`, "Carrier battles") did to the five benches. A seed on
