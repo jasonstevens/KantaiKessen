@@ -52,7 +52,8 @@
       },
       {
         "name": "Henderson Field",
-        "navy": "unitedStates",
+        "navy": "japan",
+        "begun": "1942-07-06",
         "from": "1942-08-20",
         "runways": 1,
         "fix": "recorded"
@@ -154,11 +155,12 @@
     }
   ],
   "sources": [
+    "Wikipedia, \"Guadalcanal campaign\" (https://en.wikipedia.org/wiki/Guadalcanal_campaign): the airfield begun in early July 1942.",
     "Position checked against Wikipedia, \"Henderson Field (Guadalcanal)\" (https://en.wikipedia.org/wiki/Henderson_Field_(Guadalcanal)): -9.428, 160.055, 2 nautical miles away.",
     "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), chapters VI-3 to VI-5, pp. 294-298 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-VI-5.html), and J. Zimmerman, The Guadalcanal Campaign (USMC, 1949), pp. 63-150: the 3d Defense Battalion's 90 mm and 5-inch guns, the batteries joining from Tulagi in early September, the 155 mm guns of early November, and the first aircraft at Henderson Field on 20 August 1942.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 246-247 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-25.html): Henderson Field and its fighter strips.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
     "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 5: the first Japanese party over from Tulagi on 8 June 1942."
   ],
-  "notes": "Henderson Field was begun by the Japanese and finished by the marines. The numbers of guns in a battery are my estimate (four), as are the days of the later strips. The 9th Defense Battalion left for Rendova on 30 June 1943. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
+  "notes": "Henderson Field was begun by the Japanese in early July 1942 (the 6th is my reading of that) and finished by the marines. The numbers of guns in a battery are my estimate (four), as are the days of the later strips. The 9th Defense Battalion left for Rendova on 30 June 1943. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

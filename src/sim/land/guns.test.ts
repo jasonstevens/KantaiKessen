@@ -73,7 +73,7 @@ describe('a base\'s guns', () => {
     const strip = { land: true, seaplanes: false }
     const alone = scene(guns, { airfield: strip })
     const both = scene(guns, { airfield: strip, port: 'harbour' })
-    expect([defendedPoints(alone.state, alone.world, alone.base), defendedPoints(both.state, both.world, both.base)]).toEqual([1, 2])
+    expect([defendedPoints(alone.world, alone.base), defendedPoints(both.world, both.base)]).toEqual([1, 2])
     const whole = flakAt(alone.state, alone.world, alone.base)
     const shared = flakAt(both.state, both.world, both.base)
     expect(shared.heavy).toBeCloseTo(whole.heavy * (0.5 + 0.3 * 0.5))

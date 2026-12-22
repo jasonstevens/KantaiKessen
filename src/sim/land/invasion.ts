@@ -109,7 +109,6 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   delete base.ashore
   delete base.defence
   delete base.landedOn
-  delete base.building
   tell(state, { side: to, kind: 'baseCaptured', baseId: base.id, position })
   tell(state, { side: from, kind: 'baseLost', baseId: base.id, position })
 }

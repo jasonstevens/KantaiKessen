@@ -3,8 +3,9 @@ import { WAR_OPENS, navyAt, sideOf, timeOfDate } from '../data/check.ts'
 import type { Base, Gun } from '../data/schema.ts'
 import { type Flak, gunFlak, servedBy } from '../air/flak.ts'
 import type { AttackKind } from '../air/types.ts'
-import { hasStrip, menOf } from '../logistics/supply.ts'
+import { menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
+import { hasStrip } from './fields.ts'
 
 /**
  * The guns of a base's defence in the war (`doc/simulation/land.md`, "A base's guns"). What they are is the base's
@@ -73,10 +74,10 @@ export function baseFlak(state: SimState, world: World, base: BaseState): Flak {
 }
 
 /** The places a base's guns are spread over: its field, and its harbour unless it is an open anchorage. */
-export function defendedPoints(state: SimState, world: World, base: BaseState): number {
+export function defendedPoints(world: World, base: BaseState): number {
   const record = world.data.bases[base.id]
   if (!record) return 1
-  return Math.max(1, (hasStrip(state, record, base) ? 1 : 0) + (record.port === 'anchorage' ? 0 : 1))
+  return Math.max(1, (hasStrip(base) ? 1 : 0) + (record.port === 'anchorage' ? 0 : 1))
 }
 
 /** The rest of a base's heavy guns reach a raid on one place of it with this share of their fire, as a ship's neighbours do. */
@@ -92,7 +93,7 @@ export interface PointFlak {
 /** `whole`: the raid is on the guns themselves, and meets them all. */
 export function flakAt(state: SimState, world: World, base: BaseState, whole = false): PointFlak {
   const { heavy, light } = baseFlak(state, world, base)
-  const share = whole ? 1 : 1 / defendedPoints(state, world, base)
+  const share = whole ? 1 : 1 / defendedPoints(world, base)
   return { heavy: heavy * share + NEIGHBOUR_SHARE * heavy * (1 - share), light: light * share }
 }
 

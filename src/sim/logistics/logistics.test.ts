@@ -10,7 +10,8 @@ import { hourOfCanal } from './canal.ts'
 import { hourOfAtSea } from './atSea.ts'
 import { dayOfConvoys } from './convoy.ts'
 import { classOf } from './fuel.ts'
-import { SECONDS_PER_DAY, dayOfSupply, hasStrip, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
+import { hasStrip } from '../land/fields.ts'
+import { SECONDS_PER_DAY, dayOfSupply, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
 
 const world = loadWorld()
 
@@ -202,17 +203,24 @@ describe('a base\'s stocks', () => {
     expect(truk.suppliesTons).toBeLessThan(supplies)
   })
 
-  it('build a strip where there is a site, men and supplies, in the days its side takes', () => {
+  it('build a field where there is a site, men and supplies, in the days it takes and not before its day', () => {
+    // The day's work of `land/fields.ts` (`doc/bases-design.md`, 4.7), in place of a side's flat 30 or 60 days.
     const state = war('1942-06-08')
     const base = baseOf(state, 'guadalcanal')
-    const record = world.data.bases.guadalcanal!
-    expect(hasStrip(state, record, base)).toBe(false)
+    expect(hasStrip(base)).toBe(false)
     base.garrison.push({ unitId: 'kure-3rd-special-naval-landing-force', men: 1000 })
-    base.suppliesTons = 5000
-    for (let day = 0; day < 59; day++) dayOfSupply(state, world)
-    expect(hasStrip(state, record, base)).toBe(false)
-    for (let day = 0; day < 2; day++) dayOfSupply(state, world)
-    expect(hasStrip(state, record, base)).toBe(true)
+    base.suppliesTons = 50_000
+    const day = (date: string): void => {
+      while (state.time < timeOfDate(date)) {
+        state.time += SECONDS_PER_DAY
+        dayOfSupply(state, world)
+      }
+    }
+    state.time = timeOfDate('1942-06-09')
+    day('1942-08-19')
+    expect(hasStrip(base)).toBe(false)
+    day('1942-08-20')
+    expect(hasStrip(base)).toBe(true)
     expect(state.messages.some(message => message.kind === 'airfieldBuilt' && message.baseId === 'guadalcanal')).toBe(true)
   })
 })

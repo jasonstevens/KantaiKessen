@@ -34,6 +34,7 @@ import { carries } from './data/lift.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, GunRole, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
+import { type FieldView, basedThere, fieldRoom, fieldViews } from './land/fields.ts'
 import { generatedFlak, gunsOf } from './land/guns.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
@@ -636,8 +637,8 @@ export interface BaseView {
   garrison: TroopsView[]
   /** Its guns as they are now, and whether its anti-aircraft guns are its garrison's, none being on record: only for the side that holds it. */
   guns?: { batteries: BatteryView[]; generated: boolean }
-  /** How far along its airstrip is, 0 to 1, while one is being built. */
-  building?: number
+  /** Its fields for land aircraft, in use and to be built, and the aircraft there and that there is room for: only for the side that holds it. */
+  fields?: { each: FieldView[]; aircraft: number; room: number }
   /** A fight ashore: whose landing it is, and for the side whose men they are, how many are left. */
   ashore?: {
     side: Side
@@ -1221,7 +1222,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         }).sort((a, b) => a.name.localeCompare(b.name)),
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
         ...(base.side === side && { guns: gunsView(state, world, base) }),
-        ...(base.side === side && base.building !== undefined && { building: base.building }),
+        ...(base.side === side && base.fields && { fields: { each: fieldViews(world, base, state.time), aircraft: basedThere(state, world, base.id), room: fieldRoom(world, base) } }),
         ...(base.ashore && {
           ashore: {
             side: base.ashore.side,

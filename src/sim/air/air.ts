@@ -1,5 +1,5 @@
 import type { SimState, World } from '../state.ts'
-import { repairAirfields } from './attack.ts'
+import { repairAirfields } from '../land/fields.ts'
 import { stepFlights } from './flights.ts'
 import { airStaff, detectFlights, keepPatrols } from './staff.ts'
 

@@ -2,7 +2,7 @@ import { shipPosition } from '../combat/damage.ts'
 import { nextRandom } from '../core/random.ts'
 import type { Aircraft, Base, Experience, ShipClass } from '../data/schema.ts'
 import { classOf } from '../logistics/fuel.ts'
-import { hasStrip } from '../logistics/supply.ts'
+import { hasStrip } from '../land/fields.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
@@ -179,7 +179,7 @@ export function cannotOperate(state: SimState, world: World, info: HomeInfo, air
   if (info.kind === 'base') {
     if (fromWater(aircraft)) return info.record.airfield?.seaplanes || tended(state, world, info.base.id, info.side) ? undefined : 'Seaplanes can\'t work from there without a tender.'
     if (!info.record.airfield) return 'There is no airfield there.'
-    if (!hasStrip(state, info.record, info.base)) return 'There is no airfield for land aircraft there.'
+    if (!hasStrip(info.base)) return 'There is no airfield for land aircraft there.'
     return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : undefined
   }
   if (!info.taskForce) return 'She is in port.'

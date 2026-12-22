@@ -369,6 +369,15 @@ export interface BatteryState {
   rounds?: number
 }
 
+/** A field of a base as the war has it (`land/fields.ts`). */
+export interface FieldState {
+  /** Its name in the base's `airfield.fields`, or the base's own for one the record doesn't name. */
+  name: string
+  /** Days of work done on it. */
+  work: number
+  open: boolean
+}
+
 /** A base as the war has it: who holds it now, and what it has. */
 export interface BaseState {
   id: string
@@ -383,10 +392,8 @@ export interface BaseState {
   ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean }
   /** How its garrison is fighting them. */
   defence?: LandForce
-  /** How far a strip being built there has got, 0 to 1. */
-  building?: number
-  /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */
-  strip?: boolean
+  /** Its fields for land aircraft, in use or to be built (`land/fields.ts`). */
+  fields?: FieldState[]
   /** What has happened to its guns: only those hit, or that have fired on ships. */
   batteries?: BatteryState[]
   /** When each side last lost it: the guns it had there went with it. */

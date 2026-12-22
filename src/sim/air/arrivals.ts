@@ -1,6 +1,6 @@
 import { sideOf, timeOfDate } from '../data/check.ts'
 import { tell } from '../detect/messages.ts'
-import { hasStrip } from '../logistics/supply.ts'
+import { hasStrip } from '../land/fields.ts'
 import type { AirUnit } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { committed, fromWater } from './squadrons.ts'
@@ -9,7 +9,8 @@ import { committed, fromWater } from './squadrons.ts'
  * Air units that come into the theatre during the war (`doc/simulation/air.md`, "Air units that arrive"). Each
  * lands at its base on its day as a squadron there. Where its side does not hold the base that day, the enemy is
  * ashore there, or there is nowhere yet for its aircraft to work from, it waits and comes in the first day it can:
- * the bombers meant for an island come when the island is taken and its strip is built. One made from units already
+ * the bombers meant for an island come when the island is taken and its strip is built. A full field doesn't keep it
+ * out, since the record had it there; the crowding is paid for when the field is raided. One made from units already
  * in the war takes their aircraft into it (`gather`).
  */
 export function dayOfAirArrivals(state: SimState, world: World): void {
@@ -22,7 +23,7 @@ export function dayOfAirArrivals(state: SimState, world: World): void {
     const record = data.bases[unit.base]
     const base = state.bases.find(each => each.id === unit.base)
     if (!aircraft || !record || !base || base.side !== sideOf(unit.navy) || base.ashore) continue
-    if (!(fromWater(aircraft) ? record.airfield?.seaplanes : hasStrip(state, record, base))) continue
+    if (!(fromWater(aircraft) ? record.airfield?.seaplanes : hasStrip(base))) continue
     ;(state.airUnitsIn ??= []).push(id)
     const { count, taken, kept } = gather(state, world, unit)
     if (count > 0) state.squadrons.push({ id: state.nextId++, side: base.side, name: unit.name, aircraft: unit.aircraft, home: { baseId: base.id }, strength: count, establishment: count, experience: unit.experience, servicing: [] })

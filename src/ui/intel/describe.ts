@@ -43,7 +43,7 @@ export function describeMessage(message: MessageView): string {
     case 'airRaidDetected': return `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
     case 'airUnitArrived': return `${home}: ${message.detail}`
     case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${message.detail}.`
-    case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft.`
+    case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${message.detail && message.detail !== message.baseName ? `: ${message.detail}` : ''}.`
     case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${message.detail ? `: ${message.detail}` : ''}.`
     case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`

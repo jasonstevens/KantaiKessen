@@ -7,6 +7,7 @@ import { stations } from '../combat/formation.ts'
 import { fieldUsed, raidedFrom } from '../ai/estimate.ts'
 import { claimFromAir } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
+import { crowding, runwaysOf } from '../land/fields.ts'
 import { fireOn, flakAt } from '../land/guns.ts'
 import { hitLocks } from '../logistics/canal.ts'
 import { classOf, knotsMade } from '../logistics/fuel.ts'
@@ -632,13 +633,14 @@ export function runOnField(state: SimState, world: World, raid: Flight, section:
     return run
   }
   let wrecked = 0
+  const crowded = crowding(state, world, base)
   const key = homeKey({ baseId })
   for (const own of state.squadrons) {
     if (homeKey(own.home) !== key) continue
     let up = 0
     for (const flight of state.flights) if (isAirborne(flight)) for (const part of flight.parts) if (part.squadronId === own.id) up += part.count
     const grounded = own.strength - up
-    const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effective * 0.008 + (strafing ? dropping : 0) * 0.004) * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
+    const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effective * 0.008 + (strafing ? dropping : 0) * 0.004) * crowded * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
     own.strength -= gone
     wrecked += gone
     // Those wrecked come first from flights not yet off.
@@ -647,7 +649,8 @@ export function runOnField(state: SimState, world: World, raid: Flight, section:
       for (const part of flight.parts) if (part.squadronId === own.id) part.count = Math.min(part.count, Math.max(0, own.strength - up))
     }
   }
-  base.airfieldDamage = Math.min(1, (base.airfieldDamage ?? 0) + effective * 0.008)
+  // A field's craters are spread over its runways: five take five times the bombs one does.
+  base.airfieldDamage = Math.min(1, (base.airfieldDamage ?? 0) + (effective * 0.008) / Math.max(1, runwaysOf(world, base)))
   base.bombed = state.time
   run.wrecked = wrecked
   run.claimed = wrecked + chance(state, wrecked * 0.4)
@@ -683,9 +686,4 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
   }
   tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...record.position }, baseId, detail: raid.report })
   tell(state, { side: base.side, kind: 'baseBombed', baseId, position: { ...record.position }, detail: `${detail}; ${lost} shot down${met ? fought(met) : ''}.` })
-}
-
-/** A base's ground crews fill craters: half a field a day. */
-export function repairAirfields(state: SimState, hours: number): void {
-  for (const base of state.bases) if (base.airfieldDamage) base.airfieldDamage = Math.max(0, base.airfieldDamage - (hours * 0.5) / 24)
 }

@@ -31,13 +31,11 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
 - **A base taken** changes hands with half its oil and supplies. Ships in port that can sail get away as a task
   force bound for the nearest of their side's ports; those laid up are scuttled. Merchant ships, flotillas and
   aircraft there are lost.
-- **Construction.** Where a base has a site for a strip and none built, 500 men with supplies build one: 30 days
-  for the Allies, 60 for Japan.
-  The staff sends builders (7 December 2026): a base of its side with a site, on or after the day history has the
-  strip fit to fly from (`landFrom`), and fewer than 500 men there, is sent a reinforcement of at least that many
-  from the nearest base that can spare them, one such party a day (`dayOfTheatre` in `src/sim/ai/theatre.ts`).
-  Before, bases held from the start with no garrison (Espiritu Santo, Adak) never got their strips. It sends
-  whole formations as any reinforcement does, so a site may get far more men than it needs.
+- **Construction** is by date ("Airfields" below). The staff sends builders (7 December 2026; 21 days ahead of the
+  first day of work since 22 December): a base of its side with a field to build and fewer than 500 men there is sent
+  a reinforcement of at least that many from the nearest base that can spare them, one such party a day
+  (`dayOfTheatre` in `src/sim/ai/theatre.ts`). It sends whole formations as any reinforcement does, so a site may get
+  far more men than it needs.
 - **Not built:** what `bases-design.md` lists in its section 11.
 
 ## With step 9: quality
@@ -61,3 +59,25 @@ Built 22 December 2026 from `bases-design.md`, 4.1 and 4.2 (`src/sim/land/guns.t
   on one place meets that place's share and three tenths of the heavy fire of the rest. Level bombers meet half the
   heavy guns and none of the light; strafing fighters the light ones alone; everything else both.
 - The base's panel lists them under "Garrison", for the side that holds it.
+
+## Airfields
+
+Built 22 December 2026 from `bases-design.md`, 4.5 and 4.7 (`src/sim/land/fields.ts`). A base has the fields its file
+names (`airfield.fields`), or one of its own name where it names none; the war keeps each one's days of work and
+whether it is open.
+
+- **Built by date.** The player builds nothing; engineers build what history's did, by its days. Work can begin on the
+  day it began (`begun`), or 30 days before the field was in use where that isn't on record. Each day after that with
+  500 men and supplies there is a day of work, a field for each 500 men, the earliest first. A field opens when it has
+  had the days history's took and its own day has come: never sooner, and later by as long as the men came late.
+- **The work stays with the place.** Whoever takes a base has its fields as they are and goes on from there. A war
+  that opens part way through has the work done so far, where one side held the place all along.
+- **Room.** A field holds the aircraft its stands were counted for, or 60 a runway. A transfer to a full base is
+  refused; a crowded one loses more on the ground when raided, in proportion. Units the record brings to a base come
+  in whether or not there is room, since it had them there (Claude's call: the design had them wait, and the B-29s
+  would never have come to Saipan). A base with no field by name stands for all those round it, and has room for at
+  least what the record had there as a war opened (Saigon, 523).
+- **Damage** is shared by the runways in use: a base with five takes five times the bombs to shut.
+- **Repair** is half a field a day by 500 men with supplies, less with fewer, and a quarter of it without supplies.
+- The base's panel shows them under "Air operations": each in use, being built or not yet begun, the aircraft there
+  against the room, and the damage.

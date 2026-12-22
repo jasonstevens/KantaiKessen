@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { sideOf, timeOfDate } from '../data/check.ts'
 import type { SimState } from '../state.ts'
+import { openFields } from '../land/fields.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfAirArrivals } from './arrivals.ts'
@@ -21,7 +22,7 @@ function asOn(state: SimState, date: string): SimState {
     for (const each of record.owners) if (timeOfDate(each.from) <= state.time) owner = each
     if (base.side !== owner.side) state.squadrons = state.squadrons.filter(each => !('baseId' in each.home && each.home.baseId === base.id))
     base.side = owner.side
-    if (record.airfield?.land && (record.airfield.landFrom ?? '') <= date) base.strip = true
+    base.fields = openFields(record, base, state.time)
   }
   return state
 }
@@ -80,7 +81,7 @@ describe('air units that arrive', () => {
 
     const early = warOn('1942-08-25')
     const guadalcanal = early.bases.find(base => base.id === 'guadalcanal')!
-    delete guadalcanal.strip
+    for (const field of guadalcanal.fields!) field.open = false
     dayOfAirArrivals(early, world)
     expect(squadronOf(early, 'VMF-223')).toBeUndefined()
   })

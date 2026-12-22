@@ -2,6 +2,7 @@ import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
 import { carries } from '../data/lift.ts'
 import type { Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
+import { dayOfFields, openFields } from '../land/fields.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -37,19 +38,14 @@ const OIL_PER_AIRCRAFT = 0.25
 export const STARVING = 0.003
 /** Filling a ship's magazines and store rooms takes this share of her standard displacement in supplies. */
 const REARM_SHARE = 0.01
-/** A strip takes this many days to build: the Americans' construction battalions were far the quicker. One per line, in name order. */
-const BUILD_DAYS: Record<Side, number> = {
-  allies: 30,
-  japan: 60,
-}
-/** Building needs this many men ashore. */
-export const BUILDERS = 500
 
 /** A base as a war opens at a time: its tanks and dumps as recorded, or by the size of its port. */
 export function newBase(data: GameData, id: string, side: Side, time = timeOfDate(WAR_OPENS)): BaseState {
   const record = data.bases[id]
   const port = record?.port ?? 'anchorage'
   const base: BaseState = { id, side, oilTons: record?.oil?.depotTons ?? DEPOT_TONS[port], suppliesTons: record?.suppliesDepotTons ?? DUMP_TONS[port], shipping: {}, garrison: [] }
+  const fields = record && openFields(record, base, time)
+  if (fields && fields.length > 0) base.fields = fields
   // Who has lost it already, by the record: the guns they had there went with it (`land/guns.ts`).
   record?.owners.forEach((owner, index) => {
     const before = record.owners[index - 1]
@@ -290,12 +286,6 @@ function arrivals(state: SimState, data: GameData): void {
   }
 }
 
-/** Whether a base has a strip land aircraft can use: one it had when the war opened, or one built since. */
-export function hasStrip(state: SimState, record: Base, base: BaseState): boolean {
-  if (!record.airfield?.land) return false
-  return base.strip ?? (record.airfield.landFrom === undefined || timeOfDate(record.airfield.landFrom) <= state.startTime)
-}
-
 /** What happens to every base once a day: what comes in, what is used, what is built. */
 export function dayOfSupply(state: SimState, world: World): void {
   const { data } = world
@@ -322,14 +312,7 @@ export function dayOfSupply(state: SimState, world: World): void {
       if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
     }
     base.suppliesTons = Math.max(0, base.suppliesTons - need)
-    if (record.airfield?.land && !hasStrip(state, record, base) && !base.ashore && men >= BUILDERS && base.suppliesTons > 0) {
-      base.building = (base.building ?? 0) + 1 / BUILD_DAYS[base.side]
-      if (base.building >= 1) {
-        base.strip = true
-        delete base.building
-        tell(state, { side: base.side, kind: 'airfieldBuilt', baseId: base.id, position: { ...record.position } })
-      }
-    }
+    dayOfFields(state, record, base)
   }
   arrivals(state, data)
   dayOfRecalls(state, world)

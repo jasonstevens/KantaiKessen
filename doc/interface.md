@@ -714,7 +714,7 @@ palette of its own. No sound in this plan.
 
 ## Step 8 as built
 
-- **Base panel:** "Stocks" (oil and supplies against the room for them, and an airstrip being built), "Garrison",
+- **Base panel:** "Stocks" (oil and supplies against the room for them), "Garrison",
   "Merchant ships" and "Small craft", each flotilla with "Send to" another base in its reach and "Send flotilla".
   The form that forms a task force has "Merchant ships and cargo": how many of each class, "Oil (tons)",
   "Supplies (tons)", and a tick for each formation and flotilla to take.

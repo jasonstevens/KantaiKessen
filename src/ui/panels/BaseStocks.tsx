@@ -156,12 +156,6 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             <dd>{tons(base.stocks.oilTons)} of {tons(base.stocks.roomOilTons)}</dd>
             <dt>Supplies</dt>
             <dd>{tons(base.stocks.suppliesTons)} of {tons(base.stocks.roomSuppliesTons)}</dd>
-            {base.building !== undefined && (
-              <>
-                <dt>Airstrip</dt>
-                <dd>Being built, {Math.round(base.building * 100)}% done</dd>
-              </>
-            )}
           </dl>
           {base.shipping.length > 0 && (
             <>

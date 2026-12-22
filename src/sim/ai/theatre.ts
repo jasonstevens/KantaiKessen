@@ -23,7 +23,8 @@ import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/at
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
-import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, hasStrip, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
+import { BUILDERS, nextFieldWork } from '../land/fields.ts'
+import { OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { type Risk, doctrineOf, staffAppoints } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
@@ -43,6 +44,8 @@ const INVASIONS_AT_ONCE = 8
 const INVASIONS_A_DAY = 3
 /** It starts on a base this long before the day it fell. */
 const LEAD_SECONDS = 12 * SECONDS_PER_DAY
+/** Builders are sent to a base this long before the first day of work on its next field: the passage. */
+const BUILDERS_AHEAD_SECONDS = 21 * SECONDS_PER_DAY
 /**
  * It lands this many men for each it thinks is there, and never fewer than the fewest: the better odds while the
  * base is not long overdue, since a landing at long odds wins with far fewer lost, and the lesser once it is.
@@ -898,11 +901,12 @@ export function dayOfTheatre(state: SimState, world: World): void {
       launch(state, world, side, base, Math.max(500, Math.round(menOf(base.ashore.troops) * 0.5)), 'reinforce')
     }
 
-    // A base with a site for a strip, due by now and with too few men to build it, is sent builders: one such party a day.
+    // A base with a field to build soon and too few men to build it is sent builders: one such party a day.
     for (const base of state.bases) {
-      const strip = data.bases[base.id]?.airfield
-      if (base.side !== side || base.ashore || !strip?.land || strip.landFrom === undefined || timeOfDate(strip.landFrom) > state.time) continue
-      if (hasStrip(state, data.bases[base.id] as Base, base) || menOf(base.garrison) >= BUILDERS || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
+      const record = data.bases[base.id]
+      const work = record && nextFieldWork(record, base, state.time)
+      if (base.side !== side || base.ashore || work === undefined || work > state.time + BUILDERS_AHEAD_SECONDS) continue
+      if (menOf(base.garrison) >= BUILDERS || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
       if (launch(state, world, side, base, BUILDERS, 'reinforce')) break
     }
 
