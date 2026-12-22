@@ -354,6 +354,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'british-tanker': {
+    // R. & W. Hawthorn, Leslie & Co.'s general arrangement of Daronia (yard number 617, February 1938), as the
+    // Internet Archive has it (yn617ga1939): its ground flattened, levelled, and its separate decks laid on the upper
+    // deck at their frames.
+    file: 'british-tanker-archive-1938.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 272,
+    profile: { file: 'british-tanker-archive-1938-profile.png', waterlineLengthFt: 486, deck: 8, waterline: 448 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   brooklyn: {
     file: 'brooklyn-fm-30-50.jpg',
     blur: 1,

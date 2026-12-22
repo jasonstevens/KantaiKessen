@@ -13,6 +13,7 @@ import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
 import { australia } from './australia.ts'
 import { australia1941 } from './australia-1941.ts'
+import { britishTanker } from './british-tanker.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
@@ -210,6 +211,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   benson,
   bismarck,
   bogue,
+  'british-tanker': britishTanker,
   brooklyn,
   buckley,
   caledon,
