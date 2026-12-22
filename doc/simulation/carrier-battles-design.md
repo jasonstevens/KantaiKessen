@@ -149,7 +149,7 @@ In order of weight.
 
 The model carries it. `aircraftAboard` (`attack.ts`) weighs aircraft struck below (0.3 each in a Japanese carrier, 0.1
 in an Allied one), those in a flight not yet off (1 armed, 0.5 not) and those being serviced (0.3), over 30, capped at
-1. `applyBombHit` (`combat/damage.ts`) adds `0.6 × aboard` of fire to every hangar compartment near the hit and half
+one. `applyBombHit` (`combat/damage.ts`) adds `0.6 × aboard` of fire to every hangar compartment near the hit and half
 that to the rest, and a ship is abandoned when every hangar compartment burns above 0.6. One bomb in a fully loaded
 carrier is enough, as at Akagi.
 
@@ -1126,11 +1126,11 @@ arrive.
   dropYards = clamp(DROP_YARDS[experience] + DROP_YARDS_PER_FIRE × fire, 300, 2000) × (0.75 + 0.5 × roll)
   ```
 
-  with `DROP_YARDS` 300 for veterans, 500 trained, 800 green, and `DROP_YARDS_PER_FIRE` 20 for each unit of fire as
-  the model weighs it. Sourced that crews dropped from 300 to 2,000 yards and from further in heavier fire (Lexington
-  500 to 1,200; Hornet 300 to 800 and over 1,000; Enterprise 1,000 to 2,000; one at Yorktown from 2,000 "in the face
-  of the fire" [CS, SC]); the rule and its figures are judgement, and give about 1,100 yards against Lexington's fire
-  and 1,300 against Enterprise's in October.
+  with `DROP_YARDS` 300 for veterans, 500 trained, 800 green, `DROP_YARDS_PER_FIRE` 20 for each unit of fire as the
+  model weighs it, and `roll` one roll of the `air` stream for the section. Sourced that crews dropped from 300 to
+  2,000 yards and from further in heavier fire (Lexington 500 to 1,200; Hornet 300 to 800 and over 1,000; Enterprise
+  1,000 to 2,000; one at Yorktown from 2,000 "in the face of the fire" [CS, SC]); the rule and its figures are
+  judgement, and give about 1,100 yards against Lexington's fire and 1,300 against Enterprise's in October.
 - `reliability` (`combat/torpedo.ts`) is rolled at the drop, not at the hit: a torpedo that fails dives, breaks up or
   runs wild and is not put in the water. For the Type 91 that is 0.95 by the present figures and for the Mark 13 of
   1942 0.67; the record has three of nine Mark 13s "seen to make erratic runs" [CS].
