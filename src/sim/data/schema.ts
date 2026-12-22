@@ -128,6 +128,8 @@ export const aircraftSchema = z.strictObject({
   flexibleGuns: z.number().int().min(0),
   armour: z.boolean(),
   selfSealingTanks: z.boolean(),
+  /** What it climbed on the mean to 20,000 feet, where a source was found; the simulation has a figure for the rest (`air/height.ts`). */
+  climbFtPerMin: z.number().positive().optional(),
   /** A judged rating of the type as a fighter, 0 to 10; 0 for one that isn't. */
   airCombat: z.number().min(0).max(10),
   ...sourced,

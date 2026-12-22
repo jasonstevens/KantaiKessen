@@ -26,11 +26,12 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
+  "climbFtPerMin": 2200,
   "airCombat": 8.0,
   "sources": [
     "J. Baugher, \"Bell P-39D Airacobra\": joebaugher.com/usaf_fighters/p39_4.html",
     "Wikipedia, \"Bell P-39 Airacobra\", revision 1362974748, engine.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. VI, chapter 6 (tactical radius three-eighths to two-fifths of combat range): ibiblio.org/hyperwar/AAF/VI/AAF-VI-6.html"
   ],
-  "notes": "Radius: three-eighths of its range (521). \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Climb: 20,000 feet in 9.1 minutes (Baugher). Radius: three-eighths of its range (521). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

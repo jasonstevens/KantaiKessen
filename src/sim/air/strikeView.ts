@@ -134,9 +134,9 @@ export function theirAttack(world: World, flight: Flight, side: Side): AttackVie
 /** How long after a strike's attack has ended the side it fell on still has it on the plot, to see it go. */
 export const ATTACK_SHOWN_SECONDS = 600
 
-/** Whether the side a strike fell on sees it now, though no lookout or radar has reported it: over its ships or base, or just gone from them. */
+/** Whether the side a strike fell on sees it now, however long since it was reported: over its ships or base, or just gone from them. One no one has seen, high over ships at sea, it doesn't until that tips over (`strike.ts`). */
 export function seenAttacking(state: SimState, flight: Flight, side: Side): boolean {
   const attack = flight.attack
-  if (!attack || flight.side === side) return false
+  if (!attack || flight.side === side || (flight.detected === undefined && attack.baseId === undefined)) return false
   return attack.ended === undefined || state.time - attack.ended <= ATTACK_SHOWN_SECONDS
 }

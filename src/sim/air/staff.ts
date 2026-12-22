@@ -1,23 +1,21 @@
-import { timeOfDate } from '../data/check.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
-import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import { objectivesOfShip, reportedObjectiveWeight } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
-import { type Watcher, snooperCaught } from './direction.ts'
+import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns } from './squadrons.ts'
 import { holdStrike, planStrike } from './planStrike.ts'
+import { practiceFor } from './practice.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
 import { type SearchGroup, gatherSearches, localDays, planSearch, searchDue } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
-/** Lookouts make out aircraft this far off by day, and this far at night. */
-const SIGHT_AIRCRAFT_NMI = 12
+/** Lookouts make out aircraft this far off at night. */
 const SIGHT_AIRCRAFT_NIGHT_NMI = 3
 /** Radar finds a formation further off than one aircraft. */
 const FORMATION_RADAR = 1.4
@@ -55,41 +53,9 @@ const SHIP_WORTH: Record<ShipType, number> = {
   transport: 2,
 }
 
-const airRadar = new WeakMap<object, Map<string, { from: number; until: number; rangeNmi: number }[]>>()
-
-/** How far a ship's radar finds a single aircraft on a day; 0 with none that can. */
-function airRadarNmi(world: World, shipId: string, time: number): number {
-  let byShip = airRadar.get(world.data)
-  if (!byShip) {
-    byShip = new Map()
-    for (const [id, ship] of Object.entries(world.data.ships)) {
-      const sets = (ship.sensors ?? []).flatMap(fit => {
-        const range = world.data.sensors[fit.sensor]?.airRangeNmi
-        return range ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: range }] : []
-      })
-      if (sets.length > 0) byShip.set(id, sets)
-    }
-    airRadar.set(world.data, byShip)
-  }
-  let best = 0
-  for (const set of byShip.get(shipId) ?? []) if (set.from <= time && time < set.until) best = Math.max(best, set.rangeNmi)
-  return best
-}
-
 /** Each side finds the other's aircraft: by radar where it has it, else when lookouts see them. */
 export function detectFlights(state: SimState, world: World): void {
-  const watchers: Watcher[] = []
-  for (const taskForce of state.taskForces) {
-    let radarNmi = 0
-    for (const id of taskForce.shipIds) radarNmi = Math.max(radarNmi, airRadarNmi(world, id, state.time))
-    watchers.push({ side: taskForce.side, position: taskForce.position, radarNmi, taskForceId: taskForce.id, taskForceName: taskForce.name })
-  }
-  for (const base of state.bases) {
-    const record = world.data.bases[base.id]
-    if (!record) continue
-    const warning = record.airWarning && timeOfDate(record.airWarning.from) <= state.time ? record.airWarning.rangeNmi : 0
-    watchers.push({ side: base.side, position: record.position, radarNmi: warning, baseId: base.id })
-  }
+  const watchers = allWatchers(state, world)
   for (const flight of [...state.flights]) {
     if (!isAirborne(flight) || flight.phase === 'formingUp' || flight.mission === 'cap') continue
     const count = flightCount(flight)
@@ -100,14 +66,8 @@ export function detectFlights(state: SimState, world: World): void {
       if (Math.min(east, 360 - east) > 5) continue
       const nmi = distanceNmi(watcher.position, flight.position)
       const radar = watcher.radarNmi * (count >= 6 ? FORMATION_RADAR : 1)
-      if (nmi > Math.max(radar, night ? SIGHT_AIRCRAFT_NIGHT_NMI : SIGHT_AIRCRAFT_NMI)) continue
-      const first = flight.detected === undefined
-      flight.detected = state.time
-      if (first) {
-        const about = Math.max(1, Math.round(count * (0.7 + 0.6 * roll(state))))
-        const where = { position: { ...flight.position }, aircraft: about, by: nmi <= radar && nmi > SIGHT_AIRCRAFT_NMI ? 'radar' as const : 'visual' as const, detail: `${Math.round(nmi)} miles off, bearing ${String(Math.round(bearingDegrees(watcher.position, flight.position))).padStart(3, '0')}°`, ...(watcher.taskForceId !== undefined && { taskForceId: watcher.taskForceId, taskForceName: watcher.taskForceName as string }), ...(watcher.baseId !== undefined && { baseId: watcher.baseId }) }
-        tell(state, { side: watcher.side, kind: flight.armed && flight.phase !== 'returning' ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where })
-      }
+      if (nmi > Math.max(radar, night ? SIGHT_AIRCRAFT_NIGHT_NMI : SIGHT_AIRCRAFT_NMI) || (nmi > radar && !inPlainSight(state, world, watcher, flight))) continue
+      foundBy(state, watcher, flight, nmi <= radar)
       // A fighter patrol overhead goes after a snooper it can reach.
       if (flight.mission === 'search' && nmi < 30) {
         const patrol = state.flights.find(other => other.side === watcher.side && other.mission === 'cap' && other.phase === 'onStation' && distanceNmi(other.position, watcher.position) < 5)
@@ -135,31 +95,63 @@ function squadronsByHome(state: SimState): Map<string, Squadron[]> {
 export function keepPatrols(state: SimState, world: World): void {
   let byHome: Map<string, Squadron[]> | undefined
   for (const order of state.airOrders) {
-    if (order.cap <= 0) continue
+    if (order.cap <= 0 && !order.inner) continue
     const info = homeInfo(state, world, order.home)
     if (!info || lightAt(state.time, info.position).level !== 'day') continue
-    const key = homeKey(order.home)
-    let up = 0
-    for (const flight of state.flights) if (flight.mission === 'cap' && !flight.target && homeKey(flight.home) === key && flight.phase !== 'circling' && flight.phase !== 'landing') up += flightCount(flight)
-    let short = order.cap - up
-    if (short <= 0) continue
-    const parts: FlightPart[] = []
-    byHome ??= squadronsByHome(state)
-    for (const ready of readyAt(state, world, info, byHome.get(key) ?? [])) {
-      if (ready.aircraft.role !== 'fighter' || short <= 0) continue
-      const count = Math.min(short, ready.count)
-      parts.push({ squadronId: ready.squadron.id, count })
-      short -= count
-    }
-    if (parts.length > 0) planFlight(state, world, info.side, { mission: 'cap', parts, staff: true })
+    const lowCap = Math.min(order.cap, order.lowCap ?? 0)
+    // The low ones first: they are fewer, and there for one thing.
+    keepUp(state, world, info, order.home, byHome ??= squadronsByHome(state), order.inner ?? 0, 'diveBomber', { low: true })
+    keepUp(state, world, info, order.home, byHome, lowCap, 'fighter', { low: true })
+    keepUp(state, world, info, order.home, byHome, order.cap - lowCap, 'fighter', order.capFt === undefined ? {} : { altitudeFt: order.capFt })
   }
 }
 
-function setCap(state: SimState, home: Home, cap: number): void {
+/** Keeps so many aircraft of a kind up on one patrol over their home. */
+function keepUp(state: SimState, world: World, info: HomeInfo, home: Home, byHome: Map<string, Squadron[]>, wanted: number, role: 'diveBomber' | 'fighter', at: { altitudeFt?: number; low?: true }): void {
+  if (wanted <= 0) return
+  const key = homeKey(home)
+  let short = wanted - patrolUp(state, key, role, at.low === true)
+  if (short <= 0) return
+  const parts: FlightPart[] = []
+  for (const ready of readyAt(state, world, info, byHome.get(key) ?? [])) {
+    if (ready.aircraft.role !== role || short <= 0) continue
+    const count = Math.min(short, ready.count)
+    parts.push({ squadronId: ready.squadron.id, count })
+    short -= count
+  }
+  if (parts.length > 0) planFlight(state, world, info.side, { mission: 'cap', parts, staff: true, ...at })
+}
+
+/** How many of a kind a home has on its standing patrol, high or low, or on their way to it. */
+function patrolUp(state: SimState, key: string, role: 'diveBomber' | 'fighter', low: boolean): number {
+  let up = 0
+  for (const flight of state.flights) {
+    if (flight.mission !== 'cap' || flight.target || (flight.low === true) !== low || (flight.dive === true) !== (role === 'diveBomber') || homeKey(flight.home) !== key || flight.phase === 'circling' || flight.phase === 'landing') continue
+    up += flightCount(flight)
+  }
+  return up
+}
+
+/**
+ * The dive bombers a carrier's staff keeps up as a low patrol against torpedo planes, where her navy did: the force's
+ * first carrier with a squadron to spare for it has the duty.
+ */
+function innerPatrol(state: SimState, world: World, info: HomeInfo): number {
+  if (info.kind !== 'carrier' || !info.taskForce) return 0
+  const wanted = practiceFor(state, world, { shipId: info.ship.id }).patrol.inner
+  if (wanted === 0) return 0
+  const diveBombers = (shipId: string): number => state.squadrons.reduce((sum, squadron) => ('shipId' in squadron.home && squadron.home.shipId === shipId && world.data.aircraft[squadron.aircraft]?.role === 'diveBomber' ? sum + squadron.strength : sum), 0)
+  return info.taskForce.shipIds.toSorted().find(id => diveBombers(id) >= wanted * 2) === info.ship.id ? wanted : 0
+}
+
+function setCap(state: SimState, home: Home, cap: number, inner = 0): void {
   const key = homeKey(home)
   const order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
-  if (order) order.cap = cap
-  else if (cap > 0) state.airOrders.push({ home: { ...home }, cap })
+  if (order) {
+    order.cap = cap
+    if (inner > 0) order.inner = inner
+    else delete order.inner
+  } else if (cap > 0) state.airOrders.push({ home: { ...home }, cap, ...(inner > 0 && { inner }) })
 }
 
 /** What a contact is worth striking: its ships by type where they are known, by count where they aren't. */
@@ -250,8 +242,17 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
     || contacts.some(contact => contact.held && distanceNmi(contact.position, info.position) < CAP_THREAT_NMI)
     || (info.kind === 'carrier' && enemyFields.some(field => distanceNmi(field, info.position) < CAP_THREAT_NMI))
   )
+  const inner = threatened ? innerPatrol(state, world, info) : 0
   if (fighters > 0) {
-    setCap(state, home, threatened ? Math.max(2, Math.ceil(fighters * (info.kind === 'carrier' ? 0.4 : 0.5))) : 0)
+    setCap(state, home, threatened ? Math.max(2, Math.ceil(fighters * (info.kind === 'carrier' ? 0.4 : 0.5))) : 0, inner)
+  }
+  // Those of them not yet up are kept out of the strikes.
+  let kept = Math.max(0, inner - patrolUp(state, key, 'diveBomber', true))
+  for (const each of ready) {
+    if (each.aircraft.role !== 'diveBomber') continue
+    const taken = Math.min(kept, each.count)
+    each.count -= taken
+    kept -= taken
   }
   if (light.level !== 'day') return false
 

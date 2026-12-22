@@ -156,6 +156,13 @@ export interface Flight {
   /** Which deckload of its carrier's strike it is, from 0, and the wave it leaves with: flights of one wave wait for each other. */
   deckload?: number
   wave?: number
+  /** The height a patrol stands at, in feet; and whether it is a low one, against torpedo planes. */
+  altitudeFt?: number
+  low?: true
+  /** A low patrol of dive bombers. */
+  dive?: true
+  /** A patrol's fighters gone after a raid (its flight's id), at what height, and until when they are not back on station. */
+  committed?: { raid: number; count: number; altitudeFt: number; until: SimTime }[]
   /** What it claims and what it lost over the target, for its side's report when it is back. */
   report?: string
   /** Where and when it set out from over its home, formed up: the start of its track out. */
@@ -179,7 +186,20 @@ export interface StrikeMeeting {
   engaged: number
   raidLost: number
   patrolLost: number
-  /** Whether the bombers themselves were set upon, which spoils their aim. */
+  /** What happened at each of its heights. */
+  levels: MetLevel[]
+}
+
+/** One height of a raid, and what the patrol did about it. */
+export interface MetLevel {
+  altitudeFt: number
+  kind: AttackKind
+  /** Whether the patrol saw it for itself on its way in. */
+  seen: boolean
+  engaged: number
+  /** Met on the way in; over the ships; or, its bombs gone, on the way out. */
+  when: 'approach' | 'over' | 'retiring'
+  /** Whether its bombers themselves were set upon before they dropped, which spoils their aim. */
   harried: boolean
 }
 
@@ -259,6 +279,12 @@ export interface AirOrder {
   home: Home
   /** Fighters to keep overhead by day. */
   cap: number
+  /** The height its patrol stands at; its navy's practice unless given. */
+  capFt?: number
+  /** Of those fighters, how many stand low, against torpedo planes. */
+  lowCap?: number
+  /** Dive bombers its staff keeps up as a low patrol. */
+  inner?: number
   /** Whether the staff runs its air operations; unset, they run a base's and the other side's. */
   staff?: boolean
 }

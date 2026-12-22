@@ -2,7 +2,7 @@ import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
 import { reliability } from '../combat/torpedo.ts'
 import { timeOfDate } from '../data/check.ts'
-import type { Aircraft, ShipClass, ShipType, Torpedo } from '../data/schema.ts'
+import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
 import { tell } from '../detect/messages.ts'
 import { hitLocks } from '../logistics/canal.ts'
@@ -14,11 +14,33 @@ import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
 import { fireLoad } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
-import type { AttackKind, AttackSection, Flight, SectionRun, StrikeMeeting } from './types.ts'
+import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, reach, seesLevel, stationOf, weaponOf } from './height.ts'
+import { directed, heightKnown, watcherOver } from './direction.ts'
+import type { AttackKind, AttackSection, Flight, MetLevel, SectionRun, StrikeMeeting } from './types.ts'
 
 /** A fighter patrol meets a raid on what it covers within this far of it. */
 export const CAP_COVER_NMI = 25
-/** The share of a patrol that reaches a raid found by radar or sighted in time, and one that arrives unseen. */
+/** A strike begins its attack this close to the ships it has found. */
+export const ATTACK_NMI = 3
+
+/**
+ * When each kind of attack strikes, from the moment the strike reaches the force, and how far apart its sections go
+ * in, in seconds: the moment a section's bombs fall on her or its torpedoes reach her, when its run is worked out.
+ * Judgement from the recorded attacks of 1942 (from memory, UNSURE): at Midway the three dive bomber squadrons came
+ * down on Kaga, Akagi and Soryu in about five minutes, a squadron of seventeen in three or four; Hiryu's torpedo
+ * bombers split to come at Yorktown from both bows and went in over about three minutes. Dive bombers need a minute
+ * or two to reach the point where they tip over from height; torpedo bombers longer, letting down and splitting to
+ * the bows; level bombers make one run in formation.
+ */
+export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
+  dive: { first: 120, apart: 30 },
+  level: { first: 150, apart: 15 },
+  // A raid's fighters with nothing to fight go down on the field once the bombers have begun (judgement, UNSURE).
+  strafe: { first: 200, apart: 20 },
+  torpedo: { first: 180, apart: 40 },
+}
+
+/** The share of the fighters sent that reach a raid found by radar or sighted in time; and of a patrol that meet one it was not shown, or that went by it. */
 const WARNED_SHARE = 1
 export const SURPRISED_SHARE = 0.4
 /** Proximity fuzes reached the US fleet's heavy anti-aircraft guns from this day. */
@@ -42,9 +64,9 @@ interface Group {
   gunners: number
 }
 
-/** A flight's fighters, or its other aircraft, as one body. */
-function group(state: SimState, world: World, flight: Flight, fighters: boolean): Group {
-  const parts = partsOf(state, world, flight).filter(part => (part.aircraft.role === 'fighter') === fighters)
+/** Some of a flight's aircraft as one body. */
+function group(state: SimState, world: World, flight: Flight, which: (part: ReturnType<typeof partsOf>[number]) => boolean): Group {
+  const parts = partsOf(state, world, flight).filter(which)
   let count = 0
   let rating = 0
   let fragile = 0
@@ -58,6 +80,9 @@ function group(state: SimState, world: World, flight: Flight, fighters: boolean)
   return { flight, indices: parts.map(part => part.index), count, rating: count > 0 ? rating / count : 0, fragility: count > 0 ? fragile / count : 1, gunners: count > 0 ? gunners / count : 0 }
 }
 
+/** A patrol as one body: every aircraft of it fights, dive bombers too. */
+const patrolGroup = (state: SimState, world: World, patrol: Flight): Group => group(state, world, patrol, () => true)
+
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value))
 
 export interface Interception {
@@ -65,36 +90,138 @@ export interface Interception {
   engaged: number
   raidLost: number
   patrolLost: number
-  /** Whether the bombers themselves were set upon, which spoils their aim. */
-  harried: boolean
+  levels: MetLevel[]
 }
 
-/** The fighters over a place meet a raid on it: escorts hold off what they can, and the rest get among the bombers. */
-export function intercept(state: SimState, world: World, raid: Flight, patrols: Flight[]): Interception {
-  const share = raid.detected !== undefined ? WARNED_SHARE : SURPRISED_SHARE
-  const escorts = group(state, world, raid, true)
-  const bombers = group(state, world, raid, false)
-  const result: Interception = { engaged: 0, raidLost: 0, patrolLost: 0, harried: false }
+/** Fighters get into one height of a raid: its escorts hold off what they can, and the rest get among its bombers. */
+function fight(state: SimState, world: World, raid: Flight, patrol: Flight, kind: AttackKind, engaged: number, result: Interception): boolean {
+  const level = levelsOf(state, world, raid).find(each => each.kind === kind)
+  const fighters = patrolGroup(state, world, patrol)
+  if (!level || engaged <= 0 || fighters.rating <= 0) return false
+  result.engaged += engaged
+  for (const flight of [raid, patrol]) for (const part of partsOf(state, world, flight)) sawAction(state, part.squadron)
+  const escorts = group(state, world, raid, part => part.aircraft.role === 'fighter')
+  const edge = level.escorts > 0 ? clamp(fighters.rating / Math.max(0.5, escorts.rating), 0.4, 2.5) : 2.5
+  const pairs = Math.min(engaged, level.escorts)
+  const swing = (): number => 0.5 + roll(state)
+  result.raidLost += lose(state, raid, escorts.indices, chance(state, pairs * 0.15 * edge * escorts.fragility * swing()))
+  result.patrolLost += lose(state, patrol, fighters.indices, chance(state, pairs * 0.15 * (1 / edge) * fighters.fragility * swing()))
+  const free = Math.max(0, engaged - Math.round(level.escorts * clamp(1 / edge, 0.5, 1.5)))
+  const bombers = group(state, world, raid, part => level.parts.includes(part.index))
+  if (free <= 0 || bombers.count <= 0) return false
+  result.raidLost += lose(state, raid, bombers.indices, chance(state, free * 0.4 * (fighters.rating / 7) * bombers.fragility * swing()))
+  result.patrolLost += lose(state, patrol, fighters.indices, chance(state, free * 0.012 * bombers.gunners * fighters.fragility * swing()))
+  return true
+}
+
+/** The raids besides this one coming in on a place that a patrol knows of and has not met: all on the plot for one directed, those it or the ships see for one that isn't. */
+function otherRaids(state: SimState, world: World, raid: Flight, over: Position, stationFt: number, plotted: boolean): number {
+  let aircraft = 0
+  for (const flight of state.flights) {
+    if (flight === raid || flight.side !== raid.side || !flight.armed || flight.met || flight.detected === undefined || (flight.mission !== 'strike' && flight.mission !== 'baseAttack') || !isAirborne(flight) || distanceNmi(flight.position, over) > CAP_COVER_NMI) continue
+    if (plotted || levelsOf(state, world, flight).some(level => level.altitudeFt <= LOW_FT || seesLevel(stationFt, level.altitudeFt))) aircraft += flightCount(flight)
+  }
+  return aircraft
+}
+
+/**
+ * The fighters over a place meet a raid on it, height by height (`doc/simulation/air.md`, "Height"). A level a patrol
+ * sees it meets on the way in, as many as can climb to it; a low one it doesn't, over the ships that do; a high one it
+ * doesn't see goes by, to be met in retirement (`meetRetiring`).
+ *
+ * A patrol a director sends goes by the plot: it is shared among the raids on it, and only those sent are committed.
+ * One that nobody directs goes for what it is shown, the low raid the ships are firing at first, with all it has.
+ */
+export function intercept(state: SimState, world: World, raid: Flight, patrols: Flight[], over: Position = raid.position): Interception {
+  const result: Interception = { engaged: 0, raidLost: 0, patrolLost: 0, levels: levelsOf(state, world, raid).map(level => ({ altitudeFt: level.altitudeFt, kind: level.kind, seen: false, engaged: 0, when: 'retiring', harried: false })) }
+  const warned = raid.detected !== undefined
+  const watcher = watcherOver(state, world, raid.side === 'allies' ? 'japan' : 'allies', over)
+  const toGo = warned ? (Math.max(0, distanceNmi(raid.position, over) - ATTACK_NMI) / Math.max(1, raid.knots)) * 3600 : 0
+  const lastDrop = state.time + toGo + lastRelease(state, world, raid)
   for (const patrol of patrols) {
-    const fighters = group(state, world, patrol, true)
-    const engaged = chance(state, fighters.count * share)
-    if (engaged <= 0 || fighters.rating <= 0) continue
-    result.engaged += engaged
-    for (const flight of [raid, patrol]) for (const part of partsOf(state, world, flight)) sawAction(state, part.squadron)
-    const escortsLeft = group(state, world, raid, true)
-    const edge = escortsLeft.count > 0 ? clamp(fighters.rating / Math.max(0.5, escortsLeft.rating), 0.4, 2.5) : 2.5
-    const pairs = Math.min(engaged, escortsLeft.count)
-    const swing = (): number => 0.5 + roll(state)
-    result.raidLost += lose(state, raid, escorts.indices, chance(state, pairs * 0.15 * edge * escortsLeft.fragility * swing()))
-    result.patrolLost += lose(state, patrol, fighters.indices, chance(state, pairs * 0.15 * (1 / edge) * fighters.fragility * swing()))
-    const free = Math.max(0, engaged - Math.round(escortsLeft.count * clamp(1 / edge, 0.5, 1.5)))
-    const bombersLeft = group(state, world, raid, false)
-    if (free <= 0 || bombersLeft.count <= 0) continue
-    result.harried = true
-    result.raidLost += lose(state, raid, bombers.indices, chance(state, free * 0.4 * (fighters.rating / 7) * bombersLeft.fragility * swing()))
-    result.patrolLost += lose(state, patrol, fighters.indices, chance(state, free * 0.012 * bombersLeft.gunners * fighters.fragility * swing()))
+    const station = stationOf(state, world, patrol)
+    const sent = directed(state, world, watcher, patrol)
+    const levels = levelsOf(state, world, raid)
+    const known = warned && heightKnown(state, world, watcher, raid)
+    const seen = warned ? levels.filter(level => known || seesLevel(station, level.altitudeFt)) : []
+    const low = levels.filter(level => !seen.includes(level) && (level.altitudeFt <= LOW_FT || (!warned && seesLevel(station, level.altitudeFt))))
+    if (seen.length + low.length === 0) continue
+    const aircraft = flightCount(raid)
+    const share = aircraft / (aircraft + otherRaids(state, world, raid, over, station, sent))
+    const free = Math.round(freeFighters(state, patrol) * share)
+    if (free <= 0) continue
+    // Nobody directs them: all that were warned go for the lowest, which the ships show them.
+    const drawn = !sent && warned && levels.some(level => level.altitudeFt <= LOW_FT)
+    const going = drawn ? levels.filter(level => level.altitudeFt <= LOW_FT) : seen
+    const climb = climbOf(state, world, patrol)
+    let left = free
+    let deepest: { count: number; altitudeFt: number } | undefined
+    const goFor = (level: Level, count: number, engaged: number, when: 'approach' | 'over'): void => {
+      const entry = result.levels.find(each => each.kind === level.kind)
+      if (count <= 0 || !entry) return
+      left -= count
+      const before = result.engaged
+      const among = fight(state, world, raid, patrol, level.kind, engaged, result)
+      const met = result.engaged - before
+      if (met > 0) {
+        entry.engaged += met
+        entry.harried ||= among
+        if (entry.when === 'retiring' || when === 'approach') entry.when = when
+      }
+      if (sent) commit(state, world, patrol, raid, count, level.altitudeFt, lastDrop)
+      if (!deepest || count > deepest.count) deepest = { count, altitudeFt: level.altitudeFt }
+    }
+    let total = going.reduce((sum, level) => sum + level.bombers + level.escorts, 0)
+    for (const level of going) {
+      const size = level.bombers + level.escorts
+      const count = Math.min(left, chance(state, total > 0 ? (left * size) / total : 0))
+      total -= size
+      const entry = result.levels.find(each => each.kind === level.kind)
+      if (entry && seen.includes(level)) entry.seen = true
+      goFor(level, count, chance(state, count * WARNED_SHARE * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
+    }
+    for (const level of low) {
+      if (going.includes(level)) continue
+      const count = Math.min(left, chance(state, (left * SURPRISED_SHARE) / low.length))
+      goFor(level, count, count, 'over')
+    }
+    // Undirected, the rest have gone after it too, whether or not they got into the fight.
+    if (!sent && deepest) commit(state, world, patrol, raid, free, deepest.altitudeFt, lastDrop)
   }
   return result
+}
+
+/** When the last section of a raid will have dropped, in seconds from when it reaches its target. */
+function lastRelease(state: SimState, world: World, raid: Flight): number {
+  let last = 0
+  for (const part of partsOf(state, world, raid)) {
+    if (part.aircraft.role === 'fighter' || part.count <= 0) continue
+    const { first, apart } = RELEASE[weaponOf(world, part.aircraft, raid.mission === 'baseAttack').kind]
+    last = Math.max(last, first + (Math.ceil(part.count / 3) - 1) * apart)
+  }
+  return last
+}
+
+/** A raid's high bombers that no one met on the way in are met on the way out, their bombs gone, by the fighters not away after another raid. */
+export function meetRetiring(state: SimState, world: World, raid: Flight, over: Position): void {
+  const met = raid.met
+  if (!met) return
+  const passed = met.levels.filter(level => level.engaged === 0)
+  if (passed.length === 0) return
+  const result: Interception = { engaged: 0, raidLost: 0, patrolLost: 0, levels: [] }
+  for (const patrol of patrolsOver(state, raid.side, over)) {
+    for (const level of passed) {
+      const engaged = chance(state, (freeFighters(state, patrol, raid.id) * SURPRISED_SHARE) / passed.length)
+      const before = result.engaged
+      fight(state, world, raid, patrol, level.kind, engaged, result)
+      level.engaged += result.engaged - before
+    }
+  }
+  if (result.engaged === 0) return
+  if (met.engaged === 0) Object.assign(met, { time: state.time, position: { ...raid.position } })
+  met.engaged += result.engaged
+  met.raidLost += result.raidLost
+  met.patrolLost += result.patrolLost
 }
 
 /** The fighter patrols of the other side over a place. */
@@ -177,12 +304,6 @@ function wreckAboard(state: SimState, shipId: string, share: number): void {
     for (const flight of state.flights) for (const part of flight.parts) if (part.squadronId === squadron.id) out += part.count
     squadron.strength -= Math.min(squadron.strength - out, chance(state, (squadron.strength - out) * share))
   }
-}
-
-/** The bomb or torpedo a section carries, and how it attacks with it. */
-function weaponOf(world: World, aircraft: Aircraft, stationary: boolean): { kind: AttackKind; torpedo: Torpedo | undefined } {
-  const torpedo = !stationary && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
-  return { kind: torpedo ? 'torpedo' : aircraft.role === 'diveBomber' ? 'dive' : 'level', torpedo }
 }
 
 /**
@@ -401,13 +522,10 @@ export function divedAway(state: SimState, world: World, raid: Flight, taskForce
   return true
 }
 
-/**
- * A task force's or a base's fighter patrol meets a strike coming in on it: all of the patrol if the raid was seen in
- * time, a share of it if not. Escorts hold off what they can, and the rest get among the bombers.
- */
+/** A task force's or a base's fighter patrol meets a strike coming in on it. */
 export function meetRaid(state: SimState, world: World, raid: Flight, over: Position): StrikeMeeting {
   const warned = raid.detected !== undefined
-  const met = intercept(state, world, raid, patrolsOver(state, raid.side, over))
+  const met = intercept(state, world, raid, patrolsOver(state, raid.side, over), over)
   return { time: state.time, position: { ...raid.position }, from: { ...over }, warned, ...met }
 }
 

@@ -18,10 +18,11 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
+  "climbFtPerMin": 1700,
   "airCombat": 6.5,
   "sources": [
     "US Navy, Bureau of Aeronautics, F4F-3 Performance Data, 14 August 1942: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/F4F-3_Wildcat_(Land)_PD_-_14_August_1942.pdf",
     "Wikipedia, \"Grumman F4F Wildcat\", revision 1391085094, weight, wing and engine."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: 0.28 of its range with a drop tank (about 1,025 with one tank, half-way between the sheet's 144 and 260 gallons). \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Climb: judgement, three quarters of its best rate of 2,303 feet a minute, which is sourced (Wikipedia). UNSURE, still from memory: the day it entered service. Radius: 0.28 of its range with a drop tank (about 1,025 with one tank, half-way between the sheet's 144 and 260 gallons). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

@@ -18,6 +18,7 @@ import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/lig
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { type DeckRates, deckOf } from './air/flights.ts'
+import { practiceFor } from './air/practice.ts'
 import { type Readiness, isHeld, readinessOf } from './air/readiness.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
@@ -254,6 +255,10 @@ export interface RaidView {
 export interface AirOrderView {
   home: Home
   cap: number
+  /** The height the patrol stands at, and whether that is an order or its navy's practice; and how many of it stand low. */
+  capFt: number
+  capFtOrdered: boolean
+  lowCap: number
   staff: boolean
   /** What it launches with, which a strike's time to get away is reckoned from. */
   deck: DeckRates
@@ -1236,7 +1241,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     })),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].flatMap((home): AirOrderView[] => {
       const info = homeInfo(state, world, home)
-      return [{ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
+      const order = state.airOrders.find(candidate => homeKey(candidate.home) === homeKey(home))
+      return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
     }),
     war: standing(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),

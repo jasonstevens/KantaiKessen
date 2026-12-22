@@ -3,8 +3,10 @@ import type { SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
-import { type AttackResult, CAP_COVER_NMI, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
+import { type AttackResult, CAP_COVER_NMI, RELEASE, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, meetRetiring, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
 import { chance, flightCount, partsOf } from './squadrons.ts'
+import { foundBy, watcherOver } from './direction.ts'
+import { PUSH_OVER_SECONDS } from './height.ts'
 import type { AttackKind, AttackSection, Flight } from './types.ts'
 
 /**
@@ -15,25 +17,7 @@ import type { AttackKind, AttackSection, Flight } from './types.ts'
  * part is `attack.ts`'s; this file gives it its timeline and its places.
  */
 
-/** A strike begins its attack this close to the ships it has found. */
-export const ATTACK_NMI = 3
-
-/**
- * When each kind of attack strikes, from the moment the strike reaches the force, and how far apart its sections go
- * in, in seconds: the moment a section's bombs fall on her or its torpedoes reach her, when its run is worked out.
- * Judgement from the recorded attacks of 1942 (from memory, UNSURE): at Midway the three dive bomber squadrons came
- * down on Kaga, Akagi and Soryu in about five minutes, a squadron of seventeen in three or four; Hiryu's torpedo
- * bombers split to come at Yorktown from both bows and went in over about three minutes. Dive bombers need a minute
- * or two to reach the point where they tip over from height; torpedo bombers longer, letting down and splitting to
- * the bows; level bombers make one run in formation.
- */
-export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
-  dive: { first: 120, apart: 30 },
-  level: { first: 150, apart: 15 },
-  // A raid's fighters with nothing to fight go down on the field once the bombers have begun (judgement, UNSURE).
-  strafe: { first: 200, apart: 20 },
-  torpedo: { first: 180, apart: 40 },
-}
+export { ATTACK_NMI, RELEASE } from './attack.ts'
 
 /** Torpedo bombers come in on either bow this far off the force's heading, alternately, so she can't turn away from both. */
 const TORPEDO_BOW_DEGREES = 40
@@ -132,10 +116,20 @@ export function comesInFrom(kind: AttackKind, nth: number, approachBearing: numb
   return approachBearing
 }
 
+/** A raid all of it high, that no one had seen, is seen as its first bombers tip over: too late to be met. */
+function seenTippingOver(state: SimState, world: World, flight: Flight): void {
+  if (flight.detected !== undefined || !flight.attack) return
+  const first = Math.min(...flight.attack.sections.map(section => section.at))
+  if (state.time < first - PUSH_OVER_SECONDS) return
+  const over = watcherOver(state, world, flight.side === 'allies' ? 'japan' : 'allies', flight.position)
+  if (over) foundBy(state, over, flight, false)
+}
+
 /** Over the force or the base: each section whose moment has come goes in, and once the last is through the strike turns for home. */
 export function stepAttack(state: SimState, world: World, flight: Flight): void {
   const attack = flight.attack
   if (!attack || attack.ended !== undefined) return
+  seenTippingOver(state, world, flight)
   if (attack.baseId !== undefined) {
     stepBaseAttack(state, world, flight, attack.baseId, attack.what ?? 'airfield')
     return
@@ -148,7 +142,7 @@ export function stepAttack(state: SimState, world: World, flight: Flight): void 
     const targets = shipTargets(state, world, taskForce)
     const weather = weatherAt(state.seed, state.time, taskForce.position)
     for (const section of due) {
-      const run = runSection(state, world, flight, section, targets, flight.met?.harried ?? false, false, weather)
+      const run = runSection(state, world, flight, section, targets, isHarried(flight, section), false, weather)
       if (!run) continue
       run.claimed = run.bombHits + run.torpedoHits + chance(state, run.dropped * FALSE_CLAIMS)
       section.run = run
@@ -169,21 +163,20 @@ function stepBaseAttack(state: SimState, world: World, flight: Flight, baseId: s
   const held = base !== undefined && record !== undefined && base.side !== flight.side
   if (held) flight.position = { ...record.position }
   const due = attack.sections.filter(section => !section.run && section.at <= state.time).sort((a, b) => a.at - b.at)
-  const harried = flight.met?.harried ?? false
   if (held && due.length > 0) {
     if (what === 'ships') {
       // The ships as they are now, and the cloud over the harbour.
       const targets = harbourTargets(state, world, flight, baseId)
       const weather = weatherAt(state.seed, state.time, record.position)
       for (const section of due) {
-        const run = runOnHarbour(state, world, flight, section, targets, harried, weather)
+        const run = runOnHarbour(state, world, flight, section, targets, isHarried(flight, section), weather)
         if (run) section.run = run
       }
     } else {
       // A field bombed before this raid's first bombs fell has its aircraft dispersed and in pens.
       attack.dispersed ??= base.bombed !== undefined
       for (const section of due) {
-        const run = runOnField(state, world, flight, section, baseId, what, harried, attack.dispersed)
+        const run = runOnField(state, world, flight, section, baseId, what, isHarried(flight, section), attack.dispersed)
         if (run) section.run = run
       }
     }
@@ -191,10 +184,16 @@ function stepBaseAttack(state: SimState, world: World, flight: Flight, baseId: s
   const waiting = attack.sections.some(section => !section.run && section.at > state.time)
   if (held && waiting && (what !== 'ships' || harbourTargets(state, world, flight, baseId).length > 0)) return
   attack.ended = state.time
+  if (held) meetRetiring(state, world, flight, record.position)
   if (held) reportBaseAttack(state, world, flight, baseId, what, attack.sections, attack.before, flight.met)
   else flight.report = 'The base it went for had changed hands.'
   flight.armed = false
   turnHomeAfter(flight)
+}
+
+/** Whether fighters got among a section's bombers before they dropped. */
+function isHarried(flight: Flight, section: AttackSection): boolean {
+  return flight.met?.levels.some(level => level.kind === section.kind && level.harried && level.when !== 'retiring') ?? false
 }
 
 /** The last section is through: the reports go out and the strike turns for home. */
@@ -211,6 +210,7 @@ function finishAttack(state: SimState, world: World, flight: Flight, taskForce: 
     claimed.bombs += section.run.bombHits + (section.kind === 'torpedo' ? 0 : falsely)
     claimed.torpedoes += section.run.torpedoHits + (section.kind === 'torpedo' ? falsely : 0)
   }
+  if (taskForce) meetRetiring(state, world, flight, taskForce.position)
   if (taskForce) reportAttack(state, world, flight, taskForce, result, claimed, attack.before, flight.met)
   else flight.report = 'The ships it went for were gone.'
   flight.armed = false

@@ -10,6 +10,8 @@ import { weatherAt } from '../world/weather.ts'
 import { FALLBACK_NMI, HUNT_LEGS_NMI, briefLeader, huntLegs, offWayNmi } from './navigation.ts'
 import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
+import { LOW_PATROL_FT } from './height.ts'
+import { practiceFor } from './practice.ts'
 import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
@@ -176,6 +178,9 @@ export interface FlightPlan {
   /** A transfer's new home. */
   transferTo?: Home
   staff?: boolean
+  /** A patrol's height, its navy's practice unless given; or a low patrol. */
+  altitudeFt?: number
+  low?: true
   /** A strike to be armed and held, with no target yet, and what it is armed for. */
   hold?: true
   load?: Load
@@ -192,6 +197,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
   let arm = 0
   let knots = Infinity
   let radius = Infinity
+  let diving = false
   for (const part of parts) {
     const squadron = squadronOf(state, part.squadronId)
     const aircraft = squadron && world.data.aircraft[squadron.aircraft]
@@ -203,13 +209,14 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     const why = cannotOperate(state, world, info, aircraft)
     if (why) return why
     if (!Number.isInteger(part.count) || part.count > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
-    if (plan.mission === 'cap' && aircraft.role !== 'fighter') return 'Only fighters fly a combat air patrol.'
+    if (plan.mission === 'cap' && aircraft.role !== 'fighter' && !(plan.low && aircraft.role === 'diveBomber')) return 'Only fighters fly a combat air patrol.'
     if (to) {
       if (to.kind === 'catapult') return 'A ship with catapults takes only her own aircraft.'
       const there = cannotOperate(state, world, to, aircraft, true)
       if (there) return there
     }
     if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
+    diving ||= aircraft.role === 'diveBomber'
     arm = Math.max(arm, armSeconds(aircraft.role, plan.mission))
     knots = Math.min(knots, aircraft.cruiseKnots)
     radius = Math.min(radius, aircraft.radiusNmi)
@@ -239,6 +246,9 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     ...(plan.search && { search: { ...plan.search, ...(plan.search.bearings && { bearings: [...plan.search.bearings] }) } }),
     ...(to && plan.transferTo && { transferTo: { ...plan.transferTo } }),
     ...(plan.staff && { staff: true }),
+    ...(plan.mission === 'cap' && { altitudeFt: plan.low ? LOW_PATROL_FT : plan.altitudeFt ?? practiceFor(state, world, home).patrol.capFt }),
+    ...(plan.low && { low: true as const }),
+    ...(plan.low && diving && { dive: true as const }),
     ...(plan.hold && { hold: true as const }),
     ...(plan.load && { load: plan.load }),
   }

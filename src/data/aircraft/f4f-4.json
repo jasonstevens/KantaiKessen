@@ -22,9 +22,11 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
+  "climbFtPerMin": 750,
   "airCombat": 6.0,
   "sources": [
-    "US Navy, Bureau of Aeronautics, F4F-4 Airplane Characteristics and Performance, 1 July 1943, p. 1: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/F4F-4_Wildcat_ACP_-_1_July_1943_(Tommy).pdf"
+    "US Navy, Bureau of Aeronautics, F4F-4 Airplane Characteristics and Performance, 1 July 1943, p. 1: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/F4F-4_Wildcat_ACP_-_1_July_1943_(Tommy).pdf",
+    "Wikipedia, \"Grumman F4F Wildcat\", climb."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load, one drop tank (105 without). \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Climb: half-way between the 500 and 1,000 feet a minute its pilots found (Grumman claimed 1,950). UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load, one drop tank (105 without). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

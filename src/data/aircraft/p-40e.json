@@ -21,11 +21,12 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
+  "climbFtPerMin": 1740,
   "airCombat": 7.5,
   "sources": [
     "J. Baugher, \"Curtiss P-40E\": joebaugher.com/usaf_fighters/p40_8.html",
     "Wikipedia, \"Curtiss P-40 Warhawk\", revision 1392592986, engine.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. VI, chapter 6 (tactical radius three-eighths to two-fifths of combat range): ibiblio.org/hyperwar/AAF/VI/AAF-VI-6.html"
   ],
-  "notes": "UNSURE, still from memory: cruising speed, the day it entered service. Radius: three-eighths of its range (565). \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Climb: 20,000 feet in 11.5 minutes (Baugher). UNSURE, still from memory: cruising speed, the day it entered service. Radius: three-eighths of its range (565). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

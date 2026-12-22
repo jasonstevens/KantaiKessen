@@ -2,6 +2,7 @@ import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.t
 import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, strikePace } from './air/flights.ts'
+import { PATROL_FT } from './air/height.ts'
 import { holdStrike, planStrike } from './air/planStrike.ts'
 import { isHeld } from './air/readiness.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
@@ -59,7 +60,7 @@ export type Command =
   | { type: 'ReleaseConn'; shipId: string }
   | { type: 'RelieveAdmiral'; admiralId: string }
   | { type: 'RestAdmiral'; admiralId: string }
-  | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
+  | { type: 'SetAirOrders'; home: Home; cap?: number; capFt?: number | null; lowCap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetDirective'; admiralId: string; directive: Partial<Directive> }
   | { type: 'SetFlightOpsCourse'; taskForceId: number; course: 'automatic' | 'hold' }
@@ -350,6 +351,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const info = homeInfo(state, world, command.home)
       if (!info || info.side !== side) return refuse('No such ship or base.')
       if (command.cap !== undefined && (!Number.isInteger(command.cap) || command.cap < 0 || command.cap > 99)) return refuse('Fighters aloft is a whole number.')
+      if (command.lowCap !== undefined && (!Number.isInteger(command.lowCap) || command.lowCap < 0 || command.lowCap > 99)) return refuse('Fighters kept low is a whole number.')
+      if (command.capFt !== undefined && command.capFt !== null && !(command.capFt >= PATROL_FT.least && command.capFt <= PATROL_FT.most)) return refuse(`A patrol stands between ${PATROL_FT.least.toLocaleString('en-GB')} and ${PATROL_FT.most.toLocaleString('en-GB')} feet.`)
       const key = homeKey(command.home)
       let order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
       if (!order) {
@@ -357,7 +360,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         state.airOrders.push(order)
       }
       if (command.cap !== undefined) order.cap = command.cap
+      if (command.capFt === null) delete order.capFt
+      else if (command.capFt !== undefined) order.capFt = command.capFt
+      if (command.lowCap !== undefined) order.lowCap = command.lowCap
       if (command.staff !== undefined) order.staff = command.staff
+      // The low patrol of dive bombers is the staff's: it stands down with it.
+      if (command.staff === false) delete order.inner
       return { ok: true }
     }
     case 'SetBattleOrders': {
