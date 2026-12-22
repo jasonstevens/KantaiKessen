@@ -71,6 +71,19 @@ describe('the station of a base being fought for', () => {
     expect(contest).toMatchObject({ role: 'defend', station: 'rabaul' })
   })
 
+  it('is sent nothing by day through the reach of aircraft that have been seen to sink ships, without cover', () => {
+    const state = fighting()
+    dayOfStations(state, world, 'japan')
+    expect(sent(state, 'japan').length).toBeGreaterThan(0)
+    const held = fighting()
+    held.bases.find(each => each.id === 'guadalcanal')!.side = 'allies'
+    held.estimates.japan.fields = { guadalcanal: { aircraft: 40, asOf: held.time, strikers: { aircraft: 40, asOf: held.time, reachNmi: 1500 } } }
+    held.bases.find(each => each.id === 'guadalcanal')!.ashore!.side = 'japan'
+    dayOfContests(held, world)
+    dayOfStations(held, world, 'japan')
+    expect(sent(held, 'japan')).toEqual([])
+  })
+
   it('gets no more ships than its oil would fill twice', () => {
     const state = fighting()
     const rabaul = state.bases.find(each => each.id === 'rabaul')!

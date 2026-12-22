@@ -10,9 +10,9 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { BOMBARD_FROM_NMI, NIGHT_WORK_KNOTS, fieldToShell } from './bombardment.ts'
 import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
-import { DAY_DANGER_NMI } from './risk.ts'
+import { DAY_DANGER_NMI, riskOrderFor, typesOfShips } from './risk.ts'
 import { RUN_SHIPS } from './runs.ts'
-import { COVER_FROM_NMI, basesNear, fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
+import { COVER_FROM_NMI, basesNear, fitShips, nameOf, order, outfit, sail, sparing, weighPassage } from './theatre.ts'
 
 /**
  * Where the gunships lie (`doc/ai.md`, "A contested base"): each side's staff keeps cruisers and destroyers at the
@@ -118,6 +118,12 @@ export function keptFor(contests: readonly Contest[], side: Side, portId: string
   return kept
 }
 
+/** Whether ships may go from one port of the side's to another: weighed as any sortie is, for the way there. */
+function mayMove(state: SimState, world: World, side: Side, from: BaseState, to: Position, ships: readonly ShipState[], knots: number): boolean {
+  const at = world.data.bases[from.id]?.position
+  return at !== undefined && weighPassage(state, world, side, at, to, typesOfShips(world, ships), knots, riskOrderFor(state, side, 'striking')).go
+}
+
 const tanksOf = (world: World, ships: readonly ShipState[]): number => ships.reduce((sum, ship) => sum + (classOf(world.data, ship.id)?.fuel.tons ?? 0), 0)
 
 /** Once a day, after the contests are renewed: each one's station is chosen and ships are sent to it, one group a day to a port. */
@@ -197,7 +203,12 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
         continue
       }
       const { ships, loading } = outfit(world, base, fit.filter(each => chosen.includes(each.ship) || each.type === 'oiler'), chosen, nmi)
-      if (ships.length === 0) continue
+      if (ships.length === 0 || !mayMove(state, world, side, base, record.position, ships, 20)) {
+        cruisers = short.cruisers
+        destroyers = short.destroyers
+        room = roomBefore
+        continue
+      }
       const force = formTaskForce(state, world, side, base.id, ships, `${nameOf(world, portId)} striking force`, loading)
       if (typeof force === 'string') continue
       order(state, world, force, { kind: 'retire', base: portId }, `The staff has sent cruisers and destroyers from ${nameOf(world, base.id)} to ${nameOf(world, portId)}, to be near the fighting.`)
@@ -239,7 +250,7 @@ export function dayOfHeavies(state: SimState, world: World, side: Side): void {
       }).slice(0, HEAVIES_TOGETHER).map(each => each.ship)
       if (chosen.length === 0) continue
       const { ships, loading } = outfit(world, from, fit, chosen, nmi)
-      if (!ships.some(ship => chosen.includes(ship))) continue
+      if (!ships.some(ship => chosen.includes(ship)) || !mayMove(state, world, side, from, record.position, ships, 18)) continue
       const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.base.id)} battleship force`, loading)
       if (typeof force === 'string') continue
       order(state, world, force, { kind: 'retire', base: port.base.id }, `The staff has sent fast battleships from ${nameOf(world, from.id)} to ${nameOf(world, port.base.id)}, to be near the fighting.`)
@@ -282,7 +293,7 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
     }
     if (chosen.length === 0) continue
     const { ships, loading } = outfit(world, from, fit, chosen, nmi)
-    if (!ships.some(ship => chosen.includes(ship))) continue
+    if (!ships.some(ship => chosen.includes(ship)) || !mayMove(state, world, side, from, record.position, ships, 18)) continue
     const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.id)} heavy force`, loading)
     if (typeof force === 'string') continue
     order(state, world, force, { kind: 'retire', base: port.id }, `The staff has sent heavy ships from ${nameOf(world, from.id)} to ${nameOf(world, port.id)}, to cover a landing on ${nameOf(world, target.id)}.`)

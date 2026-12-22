@@ -3,7 +3,7 @@ import type { Squadron } from '../air/types.ts'
 import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { Aircraft } from '../data/schema.ts'
-import { fieldRoom, hasStrip } from '../land/fields.ts'
+import { hasStrip, roomNow } from '../land/fields.ts'
 import { foughtFor } from '../land/targets.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
@@ -24,7 +24,7 @@ import { nameOf } from './theatre.ts'
 const AIR_FRONT_NMI = 600
 /** Fighters are sent no further than this from a landing they are to cover. */
 const COVER_REACH_NMI = 500
-/** The aircraft wanted at a field of each weight, or as many as it has room for. */
+/** The aircraft wanted at a field of each weight, or as many as it has room for now. */
 const FIELD_WANTS = [0, 40, 80] as const
 /** At least this share of them fighters. */
 const FIGHTER_SHARE = 0.5
@@ -195,7 +195,7 @@ export function dayOfSquadrons(state: SimState, world: World, side: Side): void 
   const wanting = fields
     .filter(field => field.weight > 0 && field.open)
     .map(field => {
-      const wanted = Math.min(FIELD_WANTS[field.weight], fieldRoom(world, field.base))
+      const wanted = Math.min(FIELD_WANTS[field.weight], roomNow(world, field.base))
       return { field, wanted, short: wanted - there(field, false), fighters: wanted * FIGHTER_SHARE - there(field, true) }
     })
     .sort((a, b) => b.field.weight - a.field.weight || b.short - a.short)

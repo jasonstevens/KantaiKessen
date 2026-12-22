@@ -113,10 +113,13 @@ export function basedThere(state: SimState, world: World, baseId: string): numbe
   return count
 }
 
+/** The room there is on them now: what is cratered holds nothing till it is filled, so a field taken in a fight fills over the days its men mend it. */
+export const roomNow = (world: World, base: BaseState): number => Math.floor(fieldRoom(world, base) * (1 - (base.airfieldDamage ?? 0)))
+
 /** The room left on a base's fields, those on their way to it counted as there. */
 export function roomLeft(state: SimState, world: World, base: BaseState): number {
   const coming = state.flights.reduce((sum, flight) => (flight.transferTo && 'baseId' in flight.transferTo && flight.transferTo.baseId === base.id ? sum + flight.parts.reduce((count, part) => count + part.count, 0) : sum), 0)
-  return fieldRoom(world, base) - basedThere(state, world, base.id) - coming
+  return roomNow(world, base) - basedThere(state, world, base.id) - coming
 }
 
 /** How many times over the aircraft on a base's fields are what there is room for, 1 at least: crowded ones burn together. */

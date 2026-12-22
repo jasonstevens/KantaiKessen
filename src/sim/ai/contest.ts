@@ -370,6 +370,9 @@ function sendBarrier(state: SimState, world: World, side: Side, base: BaseState,
     const speed = Math.max(knots, Math.min(24, ...ships.map(ship => (classOf(data, ship.id)?.machinery.maxSpeedKnots ?? 24) - 2)))
     const arrive = state.time + (straight / speed) * 3600
     const { dawn } = nightAt(arrive, at)
+    // Where it would lie off by day within reach of his ship-killers and nobody's cover, it is out for the one night.
+    const waits = weigh(state, world, { side, at: standOff(world, base.id, port.id, WAIT_NMI), from: standOff(world, base.id, port.id, WAIT_NMI), arrive: dawn, leave: dawn + SECONDS_PER_DAY / 2, ships: typesOfShips(world, ships), speedKnots: speed, risk: 'low' })
+    const until = waits.wantsAir ? Math.min(expected.until, dawn) : expected.until
     const out = state.taskForces.filter(each => each.side === side && each.mission !== undefined && each.mission.kind !== 'retire' && 'base' in each.mission && each.mission.base === base.id).flatMap(each => each.shipIds.map(id => ({ id })))
     const weighing = weigh(state, world, { side, at, from, arrive, leave: Math.max(arrive, dawn), ships: addTypes(typesOfShips(world, ships), typesOfShips(world, out)), speedKnots: speed, risk })
     if (!allowed(state, side, 'barrier', base.id, weighing.go)) {
@@ -380,7 +383,7 @@ function sendBarrier(state: SimState, world: World, side: Side, base: BaseState,
     if (wayBySea(world, from, at) / speed > Math.max(straight / speed, expected.hours - 1) + 0.5) continue
     const force = formTaskForce(state, world, side, port.id, ships, `${nameOf(world, base.id)} night force`)
     if (typeof force === 'string') continue
-    order(state, world, force, { kind: 'barrier', base: base.id, home: port.id, until: expected.until, ...(expected.bearing !== undefined && { bearing: expected.bearing }) }, `The staff has sent a force from ${nameOf(world, port.id)} to meet ${expected.what} off ${nameOf(world, base.id)}.`)
+    order(state, world, force, { kind: 'barrier', base: base.id, home: port.id, until: until, ...(expected.bearing !== undefined && { bearing: expected.bearing }) }, `The staff has sent a force from ${nameOf(world, port.id)} to meet ${expected.what} off ${nameOf(world, base.id)}.`)
     if (!sailTo(world, force, at)) continue
     force.speedKnots = speed
     notePlan(state, world, { side, kind: 'barrier', base: base.id, standing: 'ordered', why: `A force from ${nameOf(world, port.id)} is to lie off ${nameOf(world, base.id)} by night and meet ${expected.what}. ${weighing.why}`, weighing, taskForceIds: [force.id] })

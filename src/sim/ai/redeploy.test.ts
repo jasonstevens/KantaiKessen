@@ -8,7 +8,7 @@ import { SIDES, type Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfMoves, dueToLeave, plannedFor } from './redeploy.ts'
-import { aims, dayOfTheatre, hourOfMissions } from './theatre.ts'
+import { aims, dayOfTheatre, hourOfMissions, keptForReliefs } from './theatre.ts'
 
 const world = loadWorld()
 const baseOf = (state: SimState, id: string) => state.bases.find(base => base.id === id)!
@@ -70,6 +70,49 @@ describe('a formation\'s next station', () => {
       const planned = force.cargo!.troops.map(each => world.data.groundUnits[each.unitId]!.stations.findLast(station => timeOfDate(station.from) <= state.time + 12 * SECONDS_PER_DAY)?.base)
       expect(planned).toEqual([to.id])
     }
+  })
+
+  it('sends what there are troopships for, and the rest when there are more', () => {
+    const state = war('1941-12-08')
+    for (const side of SIDES) Object.assign(state.estimates[side], { groups: [], fields: {} })
+    const kind = troopship('unitedStates')
+    // Nobody else is in need of the ships.
+    state.contests = []
+    for (const base of state.bases) {
+      base.shipping = {}
+      delete base.ashore
+      for (const field of base.fields ?? []) field.open = true
+    }
+    // The Australians' fourth division is due at Fremantle: put at Melbourne with ships for some of it.
+    const id = '4th-australian-division'
+    for (const base of state.bases) base.garrison = base.garrison.filter(each => each.unitId !== id)
+    const from = baseOf(state, 'melbourne')
+    from.garrison = [{ unitId: Object.keys(world.data.groundUnits).find(each => each !== id && world.data.groundUnits[each]!.stations.every(station => station.base === 'melbourne'))!, men: 3000 }, { unitId: id, men: 12_000 }].filter(each => each.unitId !== undefined)
+    if (from.garrison.length < 2) from.garrison.push({ unitId: Object.keys(world.data.groundUnits)[0]!, men: 3000 })
+    from.shipping[kind] = 2
+    const room = 2 * world.data.classes[kind]!.carries!.troops!
+    state.time = timeOfDate('1942-04-15')
+    dayOfMoves(state, world, 'allies')
+    const force = reinforcing(state, 'allies').find(each => each.cargo!.troops.some(troops => troops.unitId === id))!
+    expect(menOf(force.cargo!.troops)).toBe(room)
+    expect(from.garrison.find(each => each.unitId === id)!.men).toBe(12_000 - room)
+  })
+
+  it('leaves its troopships to a relief that lacks them', () => {
+    const state = war('1941-12-08')
+    for (const side of SIDES) Object.assign(state.estimates[side], { groups: [], fields: {} })
+    state.contests = []
+    for (const base of state.bases) {
+      if (base.side === 'allies') base.shipping = {}
+      delete base.ashore
+      for (const field of base.fields ?? []) field.open = true
+    }
+    const [fremantle, port] = [baseOf(state, 'fremantle'), baseOf(state, 'melbourne')]
+    port.shipping[troopship('unitedStates')] = 20
+    expect([port, fremantle].map(keptForReliefs(state, world, 'allies'))).toEqual([false, false])
+    const fought = baseOf(state, 'port-moresby')
+    fought.ashore = { side: 'japan', troops: [{ unitId: Object.keys(world.data.groundUnits)[0]!, men: 3000 }], since: state.time, suppliesTons: 500 }
+    expect(keptForReliefs(state, world, 'allies')(port)).toBe(true)
   })
 
   it('leaves it where it is when the enemy holds the place, or it is at a base being fought for', () => {

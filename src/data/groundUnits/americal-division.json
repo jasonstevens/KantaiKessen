@@ -7,10 +7,16 @@
     {
       "from": "1942-03-12",
       "base": "noumea"
+    },
+    {
+      "from": "1942-12-09",
+      "base": "guadalcanal"
     }
   ],
   "sources": [
     "US Army Center of Military History, Order of Battle of the United States Army Ground Forces in World War II: Pacific Theater of Operations (1959), Americal Division: the task force at Noumea on 12 March 1942, the 164th Infantry on 19 April (https://archive.org/details/OrderOfBattleUsArmyPtoWw2)",
-    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html): 16,000 in New Caledonia"
-  ]
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html): 16,000 in New Caledonia",
+    "Wikipedia, \"1st Marine Division (United States)\" (https://en.wikipedia.org/wiki/1st_Marine_Division_(United_States)), read December 2026: relieved on Guadalcanal by the Americal Division on 9 December 1942"
+  ],
+  "notes": "Its first regiment was on Guadalcanal before that day. Its stations after Guadalcanal are not yet entered."
 }
