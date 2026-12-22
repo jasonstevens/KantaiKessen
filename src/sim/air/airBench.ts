@@ -12,6 +12,7 @@ import { type Weather, fixWeather } from '../world/weather.ts'
 import { planFlight } from './flights.ts'
 import { planStrike } from './planStrike.ts'
 import { markSearched } from './search.ts'
+import { available } from './squadrons.ts'
 import type { FlightTarget, Home } from './types.ts'
 
 /**
@@ -148,12 +149,12 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Each had struck at or searched for the other the day before.
     known: [{ side: 'allies', force: 'Carrier Striking Force', hoursOld: 12 }, { side: 'japan', force: 'Task Force 17', hoursOld: 12 }],
     // Lexington's "360° dawn search, 200 miles in the northern semicircle and 150 miles in the southern semicircle", of which
-    // Lieutenant Smith found the carriers at 08:20, on 041° from where it left (Combat Narrative). That Scouting Squadron Two
-    // flew all of it, in sixteen lines, is judgement.
+    // Lieutenant Smith found the carriers at 08:20, on 041° from where it left (Combat Narrative); 18 aircraft
+    // (Wikipedia, "Battle of the Coral Sea"). That they flew singly, 20 degrees apart, is judgement.
     searches: [{
       force: 'Task Force 17',
-      apart: 22.5,
-      lines: Array.from({ length: 16 }, (_, line) => (41 + line * 22.5) % 360).map(bearing => ({ shipId: 'lexington', aircraft: 'sbd-3', bearing, rangeNmi: bearing > 90 && bearing < 270 ? 150 : 200 })),
+      apart: 20,
+      lines: Array.from({ length: 18 }, (_, line) => (41 + line * 20) % 360).map(bearing => ({ shipId: 'lexington', aircraft: 'sbd-3', bearing, rangeNmi: bearing > 90 && bearing < 270 ? 150 : 200 })),
     }],
     opening: [],
   },
@@ -328,7 +329,7 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     const taskForce = state.taskForces.find(candidate => candidate.name === force)
     if (!taskForce) throw new Error(`The bench searches from a force it doesn't have: "${force}".`)
     for (const { shipId, aircraft, bearing, rangeNmi } of lines) {
-      const squadron = state.squadrons.find(each => 'shipId' in each.home && each.home.shipId === shipId && each.aircraft === aircraft)
+      const squadron = state.squadrons.find(each => 'shipId' in each.home && each.home.shipId === shipId && each.aircraft === aircraft && available(state, each) > 0)
       const flight = planFlight(state, world, taskForce.side, { mission: 'search', parts: [{ squadronId: squadron?.id ?? -1, count: 1 }], search: { fromBearing: bearing, toBearing: bearing, rangeNmi, bearings: [bearing], apart, perLine: 1 }, staff: true })
       if (typeof flight === 'string') throw new Error(`The bench's search from ${shipId} can't be flown: ${flight}`)
     }
