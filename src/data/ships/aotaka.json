@@ -2,13 +2,14 @@
   "name": "Aotaka",
   "class": "hatsutaka",
   "navy": "japan",
-  "commissioned": "1940-12-20",
+  "commissioned": "1940-06-30",
   "fate": {
     "kind": "sunk",
     "date": "1944-09-26",
     "how": "Torpedoed by USS Pargo"
   },
   "sources": [
-    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
-  ]
+    "combinedfleet.com, tabular record of movement of Aotaka (Aotaka_t.htm)."
+  ],
+  "notes": "Her commissioning day is the one her record gives for when she was completed."
 }

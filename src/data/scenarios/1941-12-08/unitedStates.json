@@ -884,7 +884,7 @@
     },
     {
       "ship": "quincy",
-      "where": "Atlantic Fleet, on convoy escort and Neutrality Patrol; refitted at New York from March to May 1942 and passed the Panama Canal in June. UNSURE: from memory of her DANFS entry.",
+      "where": "Atlantic Fleet, on convoy escort and Neutrality Patrol; under overhaul at New York from March to the end of May 1942, and at San Diego on 19 June (Wikipedia, \"USS Quincy (CA-39)\").",
       "arrives": {
         "date": "1942-06-19",
         "base": "san-diego"

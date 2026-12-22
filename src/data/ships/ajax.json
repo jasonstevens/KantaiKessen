@@ -4,15 +4,14 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-30",
   "joins": {
-    "date": "1944-02-27",
+    "date": "1943-12-16",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
-  ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+    "Wikipedia, \"USS Ajax (AR-6)\": commissioned 1943-10-30; reached Pearl Harbor on 1943-12-16."
+  ]
 }

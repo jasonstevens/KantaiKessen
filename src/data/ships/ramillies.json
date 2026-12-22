@@ -6,12 +6,16 @@
   "leaves": "1942-04-09",
   "sensors": [
     {
+      "sensor": "rn-type-279",
+      "from": "1941-11-30"
+    },
+    {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1943-06-30"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1943-06-30"
     }
   ],
   "fate": {
@@ -20,7 +24,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Ramillies\".",
-    "uboat.net, Allied Warships: HMS Ramillies."
+    "uboat.net, Allied Warships: HMS Ramillies.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_royal_sovereign.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She first reached a base inside the chart at Colombo on 4 March 1942 with the Colombo section of convoy DM 3 (uboat.net), not Addu Atoll on 1 March. She leaves on 9 April 1942, the day Force B sailed from Addu Atoll for Kilindini (Mason, Revenge's history); she was torpedoed at Diego Suarez on 30 May and went home after repair at Durban (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She first reached a base inside the chart at Colombo on 4 March 1942 with the Colombo section of convoy DM 3 (uboat.net), not Addu Atoll on 1 March. She leaves on 9 April 1942, the day Force B sailed from Addu Atoll for Kilindini (Mason, Revenge's history); she was torpedoed at Diego Suarez on 30 May and went home after repair at Durban (uboat.net). Radar, from Navypedia: Type 279 in November 1941; Types 273 and 284 listed as aboard in June 1943, their day not given; the last day of each month stands for the day."
 }

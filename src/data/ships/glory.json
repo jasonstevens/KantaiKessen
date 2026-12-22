@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-281",
       "from": "1945-04-02"
     }
   ],
@@ -20,7 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Glory (R62)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Glory, her dated events (uboat.net/allies/warships/ship/3239.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Glory, her dated events (uboat.net/allies/warships/ship/3239.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_colossus.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 12 July 1945, the day she arrived from Port Tewfik (uboat.net); she reached Sydney on 16 August. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 12 July 1945, the day she arrived from Port Tewfik (uboat.net); she reached Sydney on 16 August. Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
 }

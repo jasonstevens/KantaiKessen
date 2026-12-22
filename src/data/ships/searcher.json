@@ -10,7 +10,11 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "usn-sc",
+      "from": "1943-04-07"
+    },
+    {
+      "sensor": "usn-sg",
       "from": "1943-04-07"
     }
   ],
@@ -19,7 +23,8 @@
     "how": "Returned to the United States Navy, 29 November 1945"
   },
   "sources": [
-    "Wikipedia, \"HMS Searcher (D40)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Searcher (D40)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_attacker.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. Radar, from Navypedia: the American SC and SG as built."
 }

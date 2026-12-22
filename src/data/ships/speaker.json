@@ -10,7 +10,11 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "usn-sk",
+      "from": "1943-11-20"
+    },
+    {
+      "sensor": "usn-sg",
       "from": "1943-11-20"
     }
   ],
@@ -20,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Speaker (D90)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Speaker, her dated events (uboat.net/allies/warships/ship/3280.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Speaker, her dated events (uboat.net/allies/warships/ship/3280.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 4 February 1945, the day she arrived from Aden with Slinger (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 4 February 1945, the day she arrived from Aden with Slinger (uboat.net). Radar, from Navypedia: the American SK and SG as built."
 }

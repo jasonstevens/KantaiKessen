@@ -6,12 +6,16 @@
   "leaves": "1943-02-13",
   "sensors": [
     {
+      "sensor": "rn-type-279",
+      "from": "1941-09-30"
+    },
+    {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1941-10-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1941-10-31"
     }
   ],
   "fate": {
@@ -20,7 +24,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Resolution\".",
-    "uboat.net, Allied Warships: HMS Resolution."
+    "uboat.net, Allied Warships: HMS Resolution.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_royal_sovereign.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She leaves on 13 February 1943, the day Force A sailed from Addu Atoll for Kilindini, her last time inside the chart: she stayed with the Eastern Fleet at Kilindini until she went home in the autumn of 1943 (Mason; uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 13 February 1943, the day Force A sailed from Addu Atoll for Kilindini, her last time inside the chart: she stayed with the Eastern Fleet at Kilindini until she went home in the autumn of 1943 (Mason; uboat.net). Radar, from Navypedia: Type 279 in September 1941, Types 273 and 284 in October; the last day of each month stands for the day."
 }

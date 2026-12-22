@@ -10,7 +10,11 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "usn-sk",
+      "from": "1943-07-20"
+    },
+    {
+      "sensor": "usn-sg",
       "from": "1943-07-20"
     }
   ],
@@ -21,7 +25,8 @@
   "sources": [
     "Wikipedia, \"HMS Ameer (D01)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Ameer, her dated events (uboat.net/allies/warships/ship/3275.html), read 12 December 2026.",
-    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Ameer\", read 12 December 2026."
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Ameer\", read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She came out from the Clyde in May 1944 (Mason) and is first recorded inside the chart sailing from Bombay on 2 June with the troopship General H. W. Butner, parting off Cochin on the 4th (uboat.net); she joins at Bombay that day, the day she arrived not being recorded. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out from the Clyde in May 1944 (Mason) and is first recorded inside the chart sailing from Bombay on 2 June with the troopship General H. W. Butner, parting off Cochin on the 4th (uboat.net); she joins at Bombay that day, the day she arrived not being recorded. Radar, from Navypedia: the American SK and SG as built."
 }

@@ -3,19 +3,15 @@
   "class": "minekaze",
   "navy": "japan",
   "commissioned": "1922-03-31",
-  "sensors": [
-    {
-      "sensor": "ijn-type-22",
-      "from": "1944-04-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "sunk",
     "date": "1945-02-20",
     "how": "Torpedoed and sunk"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Nokaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Nokaze\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_minekaze.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: a Type 22 for Namikaze and Sawakaze alone of the class, so the one the data gave her is gone."
 }

@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1944-11-30"
     }
   ],
   "fate": {
@@ -14,7 +14,8 @@
     "how": "Prize of war to ROC Navy"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Namikaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Namikaze\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_minekaze.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: Type 22 in the autumn of 1944, for which 30 November stands."
 }

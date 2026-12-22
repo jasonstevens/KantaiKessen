@@ -12,10 +12,6 @@
     {
       "sensor": "ijn-type-21",
       "from": "1944-03-07"
-    },
-    {
-      "sensor": "ijn-type-22",
-      "from": "1944-03-07"
     }
   ],
   "fate": {
@@ -25,7 +21,8 @@
   },
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Taihō\", and the works it cites: commissioning and fate from the article's summary box.",
-    "combinedfleet.com, \"IJN TAIHO: Tabular Record of Movement\", http://www.combinedfleet.com/Taiho.htm: her completion, where, and her fate."
+    "combinedfleet.com, \"IJN TAIHO: Tabular Record of Movement\", http://www.combinedfleet.com/Taiho.htm: her completion, where, and her fate.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cv_taiho.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed. Navypedia: two Type 21 as built, and no Type 22, so the one the data gave her is gone."
 }

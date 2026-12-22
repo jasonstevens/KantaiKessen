@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-281",
       "from": "1943-03-12"
     }
   ],
@@ -20,7 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Unicorn (I72)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Unicorn, her dated events (uboat.net/allies/warships/ship/3236.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Unicorn, her dated events (uboat.net/allies/warships/ship/3236.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_unicorn.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Cochin on 27 January 1944, the day she arrived after parting from the fleet bound for Trincomalee (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Cochin on 27 January 1944, the day she arrived after parting from the fleet bound for Trincomalee (uboat.net). Radar, from Navypedia: Type 281 as built, and no Type 273."
 }

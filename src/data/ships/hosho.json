@@ -3,16 +3,7 @@
   "class": "hosho",
   "navy": "japan",
   "commissioned": "1922-12-27",
-  "sensors": [
-    {
-      "sensor": "ijn-type-21",
-      "from": "1943-04-01"
-    },
-    {
-      "sensor": "ijn-type-22",
-      "from": "1943-10-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "survived",
     "date": "1945-10-05",
@@ -20,7 +11,8 @@
   },
   "sources": [
     "combinedfleet.com, A. Tully and others, \"IJN Hosho: Tabular Record of Movement\".",
-    "Wikipedia, \"Japanese aircraft carrier Hōshō\", and the works it cites."
+    "Wikipedia, \"Japanese aircraft carrier Hōshō\", and the works it cites.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cv_hosho.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: no set, nor does her record of movement mention one, so those the data gave her are gone."
 }

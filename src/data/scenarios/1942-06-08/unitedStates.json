@@ -760,15 +760,16 @@
     {
       "base": "dutch-harbor",
       "ships": [
-        "sands",
-        "kane",
+        "brazos",
+        "brooks",
         "dent",
-        "talbot",
+        "kane",
         "king",
-        "waters",
-        "brooks"
+        "sands",
+        "talbot",
+        "waters"
       ],
-      "notes": "Destroyers, at their flotilla's base or last known port."
+      "notes": "Destroyers, at their flotilla's base or last known port. Brazos: serving ships in Alaska and the Aleutians until 27 June; the port is assumed (Wikipedia, \"USS Brazos (AO-4)\")."
     },
     {
       "base": "san-diego",
@@ -804,11 +805,7 @@
         "kennebec",
         "ramapo",
         "tippecanoe",
-        "dixie",
-        "tangier",
-        "kanawha",
-        "cuyama",
-        "brazos"
+        "dixie"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
@@ -891,9 +888,10 @@
     {
       "base": "tongatabu",
       "ships": [
+        "kanawha",
         "whitney"
       ],
-      "notes": "At Tongatabu from 29 May until 16 August (Wikipedia, \"USS Whitney\")."
+      "notes": "At Tongatabu from 29 May until 16 August (Wikipedia, \"USS Whitney\"). Kanawha: fuelling ships at Tongatapu since 18 May (Wikipedia, \"USS Kanawha (AO-1)\")."
     },
     {
       "base": "bora-bora",
@@ -905,10 +903,11 @@
     {
       "base": "pago-pago",
       "ships": [
-        "swan",
-        "mackinac"
+        "cuyama",
+        "mackinac",
+        "swan"
       ],
-      "notes": "Swan at Pago Pago from 18 January until 25 July. Mackinac was carrying Admiral Byrd round the South Pacific bases from 22 May, reaching Auckland on 23 June; Pago Pago is taken for her. UNSURE for Mackinac (Wikipedia, \"USS Swan (AM-34)\", \"USS Mackinac (AVP-13)\")."
+      "notes": "Swan at Pago Pago from 18 January until 25 July. Mackinac was carrying Admiral Byrd round the South Pacific bases from 22 May, reaching Auckland on 23 June; Pago Pago is taken for her. UNSURE for Mackinac (Wikipedia, \"USS Swan (AM-34)\", \"USS Mackinac (AVP-13)\"). Cuyama: on the second of two voyages with fuel to Efate, Noumea, Tonga and Samoa between 15 March and 29 June; the port is assumed (Wikipedia, \"USS Cuyama (AO-3)\")."
     },
     {
       "base": "san-francisco",
@@ -939,6 +938,13 @@
         "casco"
       ],
       "notes": "In the Aleutians since 5 May, laying moorings and tending flying boats; which harbour on the day was not found. UNSURE for the harbour (Wikipedia, \"USS Casco (AVP-12)\")."
+    },
+    {
+      "base": "noumea",
+      "ships": [
+        "tangier"
+      ],
+      "notes": "Tangier: tending flying boats at Noumea since the end of February, back at Pearl Harbor on 4 July (Wikipedia, \"USS Tangier (AV-8)\")."
     }
   ],
   "laidUp": [
@@ -1029,7 +1035,7 @@
     },
     {
       "ship": "quincy",
-      "where": "On passage from the Atlantic to San Diego by the Panama Canal, to join Task Force 18. UNSURE: from memory of her DANFS entry.",
+      "where": "On passage from Norfolk, left on 5 June, by the Panama Canal, reaching San Diego on 19 June (Wikipedia, \"USS Quincy (CA-39)\").",
       "arrives": {
         "date": "1942-06-19",
         "base": "san-diego"
