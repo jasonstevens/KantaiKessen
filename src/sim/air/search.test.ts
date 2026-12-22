@@ -35,7 +35,7 @@ const off = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 1
 
 describe('a carrier force\'s search', () => {
   it('is Japan\'s at Midway with no report: seven lines over 150 degrees about its course, floatplanes and attack planes', () => {
-    const { state, searches } = planned(bench('midway'), 'japan')
+    const { state, searches } = planned({ ...bench('midway'), searches: [] }, 'japan')
     const lines = linesOf(searches)
     expect(lines).toHaveLength(7)
     expect(countOf(searches)).toBe(7)
@@ -49,6 +49,13 @@ describe('a carrier force\'s search', () => {
       if ((flight.search?.rangeNmi ?? 0) >= 270) continue
       for (const line of flight.search?.bearings ?? []) expect(off(line, 135)).toBeGreaterThan(50)
     }
+  })
+
+  it('is Nagumo\'s own at the Midway bench, and his staff flies no other that morning', () => {
+    const { state, searches } = planned(bench('midway'), 'japan')
+    expect(linesOf(searches)).toEqual([31, 54, 77, 100, 123, 158, 181])
+    advanceSeconds(state, world, 3600)
+    expect(state.flights.filter(flight => flight.side === 'japan' && flight.mission === 'search')).toHaveLength(7)
   })
 
   it('is one carrier\'s, in pairs over 140 degrees toward a report, in October 1942', () => {

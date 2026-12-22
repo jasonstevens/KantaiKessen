@@ -14,7 +14,7 @@ import { fixWeather } from '../world/weather.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
 import { runOn } from './aim.ts'
-import { planFlight } from './flights.ts'
+import { airSightNmi, planFlight } from './flights.ts'
 import { plotTrack } from './navigation.ts'
 import type { Flight } from './types.ts'
 
@@ -182,6 +182,37 @@ describe('a strike on its way out', () => {
     strike.enduranceEnds = state.time + 9600
     until(state, () => strike.attack !== undefined || !state.flights.includes(strike), 9)
     expect(strike.attack?.taskForceId).toBe(enemyForce.id)
+  })
+})
+
+describe('what is seen from the air', () => {
+  const state = { ...setup([], { bearing: 0, nmi: 500, heading: 0, knots: 0 }).state }
+
+  it('is a force some 27 miles off on a fair day, and 35 on the clearest, by a scout below the cloud', () => {
+    expect(airSightNmi(state, SEA, true)).toBeCloseTo(27, 5)
+    expect(airSightNmi(state, SEA)).toBeCloseTo(24.3, 5)
+    fixWeather({ ...FAIR, visibilityNmi: 26, cloud: 0.6 })
+    expect(airSightNmi(state, SEA, true)).toBeCloseTo(35.1, 5)
+  })
+
+  it('is as far again on either side of a strike with contact aircraft', () => {
+    // Forty miles off the way of it: past its own sight, within theirs.
+    const foundBy = (aircraft: 'd3a1' | 'sbd-3'): boolean => {
+      const { state: sea } = setup([['Ours', aircraft, 18, 'trained']], { bearing: 0, nmi: 600, heading: 0, knots: 0 })
+      const japanese = aircraft === 'd3a1'
+      const [ours, theirs] = sea.taskForces as [TaskForce, TaskForce]
+      const from = japanese ? theirs : ours
+      const to = japanese ? ours : theirs
+      const squadron = sea.squadrons[0]!
+      if (japanese) Object.assign(squadron, { side: 'japan', home: { shipId: 'hiryu' } })
+      to.position = destination(destination(from.position, 0, 100), 90, 40)
+      const strike = planFlight(sea, world, from.side, { mission: 'strike', parts: [{ squadronId: squadron.id, count: 18 }], target: { taskForceId: to.id, position: destination(from.position, 0, 100) } }) as Flight
+      Object.assign(strike, { phase: 'outbound', armed: true, position: destination(from.position, 0, 95), enduranceEnds: sea.time + 7200 })
+      advanceSeconds(sea, world, 120)
+      return strike.phase === 'attacking' || (strike.waypoints.length === 0 && Math.abs(strike.heading - 90) < 40)
+    }
+    expect(foundBy('d3a1')).toBe(true)
+    expect(foundBy('sbd-3')).toBe(false)
   })
 })
 
