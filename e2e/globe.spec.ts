@@ -187,7 +187,8 @@ test('the night darkens the side of the globe the sun has set on', async ({ page
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   const noon = { west: await west(), east: await east() }
   expect(noon.east.brightness).toBeLessThan(midnight.east.brightness * 0.8)
-  expect(Math.abs(noon.west.brightness - midnight.west.brightness)).toBeLessThan(midnight.west.brightness * 0.1)
+  // India was at its dawn at midnight GMT, so the west is if anything brighter by now, the more so for the day's searches.
+  expect(noon.west.brightness).toBeGreaterThan(midnight.west.brightness * 0.95)
 })
 
 /** The latitude and longitude in a readout such as "07°27′N 151°51′E", east positive and west past 180. */

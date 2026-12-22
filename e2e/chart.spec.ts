@@ -303,7 +303,10 @@ test('a click anywhere on a fleet base\'s flag opens the base', async ({ page })
 })
 
 test('the enemy is shown only as contacts, which the message log and intelligence panel lead to', async ({ page }) => {
-  await startWar(page)
+  // The war is drawn from the clock: this one's lookouts at Midway make the destroyers out, as not every war's do.
+  await page.clock.setFixedTime(1)
+  // Only contacts' own alerts: a ship sunk or one come through the canal would stop or slow the clock too.
+  await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS.filter(kind => kind !== 'contactSighted' && kind !== 'contactIdentified'))
   const log = page.getByRole('region', { name: 'Messages' })
   const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
   const contact = page.getByRole('complementary', { name: 'Contact' })
@@ -324,7 +327,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
   const alerts = page.getByRole('region', { name: 'Alerts' })
   const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted' })
-  await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\./, { timeout: 30_000 })
+  await expect(sighted.first()).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\./, { timeout: 30_000 })
   await expect(sighted.first()).toContainText('Clock paused')
   await expect(page.getByRole('button', { name: 'Stop', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(sighted.first().getByRole('button', { name: 'Dismiss and resume' })).toBeVisible()

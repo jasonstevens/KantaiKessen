@@ -110,6 +110,11 @@ describe('submarines the war opens at sea', () => {
     }
   })
 
+  it('are under where it is day and an enemy base is near: Japan\'s off Oahu', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    for (const boat of ['i-16', 'i-70', 'i-168']) expect(forceOf(state, boat).submerged, boat).toBe(true)
+  })
+
   it('take station where they are, and go home when their time is up: Argonaut, Trout, Tambor and Triton', () => {
     const state = createWar(world, '1941-12-08', 1)
     const patrols = [forceOf(state, 'argonaut'), forceOf(state, 'tambor')]

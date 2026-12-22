@@ -266,6 +266,19 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   }
 }
 
+/** Whether a submarine force keeps under by day where it is: on its station, or within reach of an enemy base's aircraft. */
+function staysDownByDay(state: SimState, data: GameData, boats: TaskForce): boolean {
+  return boats.patrol?.onStation === true || state.bases.some(base => {
+    const record = data.bases[base.id]
+    return base.side !== boats.side && record !== undefined && Math.abs(record.position.lat - boats.position.lat) < 6 && distanceNmi(record.position, boats.position) <= DIVE_NEAR_BASE_NMI
+  })
+}
+
+/** Has a submarine force that keeps under by day where it is go under now, where it is day: as a war opens. */
+export function openSubmerged(state: SimState, data: GameData, boats: TaskForce): void {
+  if (lightAt(state.time, boats.position).daylight >= 0.5 && staysDownByDay(state, data, boats)) boats.submerged = true
+}
+
 /** Once an hour: each submarine force dives or surfaces, charges or drains, and attacks what is in its reach. */
 export function hourOfSubmarines(state: SimState, world: World): void {
   const data = world.data
@@ -276,12 +289,7 @@ export function hourOfSubmarines(state: SimState, world: World): void {
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const boats of boatsOf) {
     const enemies = state.taskForces.filter(other => other.side !== boats.side && other.submerged === undefined && Math.abs(other.position.lat - boats.position.lat) < 1 && distanceNmi(other.position, boats.position) <= STATION_REACH_NMI)
-    const light = lightAt(state.time, boats.position)
-    const night = light.daylight < 0.5
-    const nearBase = state.bases.some(base => {
-      const record = data.bases[base.id]
-      return base.side !== boats.side && record !== undefined && Math.abs(record.position.lat - boats.position.lat) < 6 && distanceNmi(record.position, boats.position) <= DIVE_NEAR_BASE_NMI
-    })
+    const night = lightAt(state.time, boats.position).daylight < 0.5
     const held = boats.attackedAt !== undefined && state.time - boats.attackedAt < AFTER_ATTACK_SECONDS
     let flat = false
     for (const id of boats.shipIds) {
@@ -293,7 +301,7 @@ export function hourOfSubmarines(state: SimState, world: World): void {
       else ship.battery = Math.min(1, ship.battery + 1 / CHARGE_HOURS)
       if (ship.battery <= 0.05) flat = true
     }
-    const wantsDown = held || enemies.some(other => distanceNmi(other.position, boats.position) <= DIVE_NEAR_FORCE_NMI) || (!night && (nearBase || boats.patrol?.onStation === true))
+    const wantsDown = held || enemies.some(other => distanceNmi(other.position, boats.position) <= DIVE_NEAR_FORCE_NMI) || (!night && staysDownByDay(state, data, boats))
     boats.submerged = wantsDown && !flat
     if (held || enemies.length === 0) continue
     const reachNmi = boats.patrol?.onStation ? STATION_REACH_NMI : REACH_NMI

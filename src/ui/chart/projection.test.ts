@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { CHART_EAST, CHART_NORTH, CHART_SOUTH } from '../../sim/world/extent.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
-import { type ChartView, clampCamera, globeRadius, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { type ChartView, boundsInView, clampCamera, globeRadius, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
 const size = { width: 1440, height: 856 }
 const tokyo = { lat: 35.45, lon: 139.8 }
@@ -187,6 +187,33 @@ describe('the chart\'s projections', () => {
       expect(camera.lat).toBeLessThanOrEqual(CHART_NORTH)
       expect(camera.lat).toBeGreaterThanOrEqual(CHART_SOUTH)
       expect(camera.lon < 0 ? camera.lon + 360 : camera.lon).toBeLessThanOrEqual(CHART_EAST)
+    }
+  })
+})
+
+describe('what is in view', () => {
+  const steps = [0, 0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98, 1]
+
+  it('holds all the canvas shows, and little more close in, on both projections and all through the morph', () => {
+    for (const place of [...places, { lat: 60, lon: -150 }, { lat: 1.3, lon: 85 }]) for (const scale of [40, 1000, 200_000]) for (const blend of steps) {
+      const view: ChartView = { camera: { ...place, scale }, size, blend }
+      const { west, east, south, north } = boundsInView(view)
+      expect(chartLon(place.lon)).toBeGreaterThan(west)
+      expect(chartLon(place.lon)).toBeLessThan(east)
+      // Nothing along the box's edges is on the canvas, but where the chart itself ends.
+      const inside: string[] = []
+      for (let step = 0; step <= 40; step++) {
+        const lat = south + ((north - south) * step) / 40
+        const lon = west + ((east - west) * step) / 40
+        const edges = [...(west > CHART_WEST ? [[west, lat]] : []), ...(east < CHART_EAST ? [[east, lat]] : []), ...(south > CHART_SOUTH ? [[lon, south]] : []), ...(north < CHART_NORTH ? [[lon, north]] : [])] as [number, number][]
+        for (const [edgeLon, edgeLat] of edges) {
+          const at = project(view, { lat: edgeLat, lon: fromChartLon(edgeLon) })
+          if (at && at.x > 1 && at.x < size.width - 1 && at.y > 1 && at.y < size.height - 1) inside.push(`${edgeLon} ${edgeLat} at ${at.x} ${at.y}`)
+        }
+      }
+      expect(inside, `${place.lat} ${place.lon} at ${scale}, blend ${blend}`).toEqual([])
+      // Whole, it would be ruled with a close zoom's grid lines by the hundred thousand.
+      if (scale >= 1000) expect(east - west, `${place.lat} ${place.lon} at ${scale}, blend ${blend}`).toBeLessThan((10 * size.width) / scale)
     }
   })
 })

@@ -185,6 +185,38 @@ export function visibleArc(view: ChartView): number {
   return reach >= 1 ? 90 : Math.asin(reach) / RADIANS
 }
 
+/** The box of chart longitude and latitude that holds everything in view, within the chart. */
+export function boundsInView(view: ChartView): { west: number; east: number; south: number; north: number } {
+  const centreLon = chartLon(view.camera.lon)
+  let lonReach = 180
+  let latReach = 180
+  if (view.blend <= 0) {
+    const corner = unproject(view, 0, 0)
+    const opposite = unproject(view, view.size.width, view.size.height)
+    if (corner && opposite) {
+      return {
+        west: Math.max(CHART_WEST, chartLon(corner.lon)),
+        east: Math.min(CHART_EAST, chartLon(opposite.lon)),
+        south: Math.max(CHART_SOUTH, opposite.lat),
+        north: Math.min(CHART_NORTH, corner.lat),
+      }
+    }
+  } else {
+    // Between the two projections places near the centre lie no more than twice as close together as the camera's scale
+    // has them. Taking the whole chart to be in view would rule it at a close zoom's spacing: a million grid lines.
+    const reach = Math.hypot(view.size.width, view.size.height) / view.camera.scale
+    latReach = view.blend >= 1 ? visibleArc(view) : reach > 30 ? 180 : reach
+    const nearestPole = 90 - Math.min(89, Math.abs(view.camera.lat) + latReach)
+    lonReach = latReach >= 90 ? 180 : Math.min(180, latReach / Math.max(0.05, Math.sin(nearestPole * RADIANS)))
+  }
+  return {
+    west: Math.max(CHART_WEST, centreLon - lonReach),
+    east: Math.min(CHART_EAST, centreLon + lonReach),
+    south: Math.max(CHART_SOUTH, view.camera.lat - latReach),
+    north: Math.min(CHART_NORTH, view.camera.lat + latReach),
+  }
+}
+
 /** The scale, in pixels to a degree of longitude, at which the whole chart just fits the canvas in Mercator. */
 function fitScale(size: Size): number {
   return Math.min(size.width / CHART_WIDTH, size.height / CHART_HEIGHT)

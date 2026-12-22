@@ -20,7 +20,7 @@ import type { Land, LandPiece, OsmInView } from './land.ts'
 import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
 import { type SphereWeather, paintSphere } from './globeGl.ts'
 import { drawSpace } from './space.ts'
-import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
+import { boundsInView, type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
 export interface ChartScene {
   view: ChartView
@@ -366,35 +366,6 @@ function gridLabel(value: number, positive: string, negative: string, step: numb
   const text = step >= 1 ? `${Math.round(magnitude)}°` : step < 1 / 60 - 1e-9 ? `${minutes}${(seconds % 60).toString().padStart(2, '0')}″` : minutes
   if (magnitude < 1e-9 || Math.abs(magnitude - 180) < 1e-9) return text
   return `${text}${value < 0 ? negative : positive}`
-}
-
-/** The box of chart longitude and latitude that holds everything in view, within the chart. */
-export function boundsInView(view: ChartView): { west: number; east: number; south: number; north: number } {
-  const centreLon = chartLon(view.camera.lon)
-  let lonReach = 180
-  let latReach = 180
-  if (view.blend <= 0) {
-    const corner = unproject(view, 0, 0)
-    const opposite = unproject(view, view.size.width, view.size.height)
-    if (corner && opposite) {
-      return {
-        west: Math.max(CHART_WEST, chartLon(corner.lon)),
-        east: Math.min(CHART_EAST, chartLon(opposite.lon)),
-        south: Math.max(CHART_SOUTH, opposite.lat),
-        north: Math.min(CHART_NORTH, corner.lat),
-      }
-    }
-  } else if (view.blend >= 1) {
-    latReach = visibleArc(view)
-    const nearestPole = 90 - Math.min(89, Math.abs(view.camera.lat) + latReach)
-    lonReach = latReach >= 90 ? 180 : Math.min(180, latReach / Math.max(0.05, Math.sin(nearestPole * (Math.PI / 180))))
-  }
-  return {
-    west: Math.max(CHART_WEST, centreLon - lonReach),
-    east: Math.min(CHART_EAST, centreLon + lonReach),
-    south: Math.max(CHART_SOUTH, view.camera.lat - latReach),
-    north: Math.min(CHART_NORTH, view.camera.lat + latReach),
-  }
 }
 
 const GRID_FONT = '11px system-ui, sans-serif'

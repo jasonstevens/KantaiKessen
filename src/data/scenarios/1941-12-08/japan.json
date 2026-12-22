@@ -320,7 +320,8 @@
         "lat": 6.3,
         "lon": 102.35
       },
-      "speedKnots": 0,
+      "speedKnots": 8,
+      "boundFor": "cam-ranh-bay",
       "ships": [
         "sendai",
         "ayanami",

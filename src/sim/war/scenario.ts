@@ -1,4 +1,4 @@
-import { PATROL_RADIUS_NMI, markSubmarines } from '../combat/submarine.ts'
+import { PATROL_RADIUS_NMI, markSubmarines, openSubmerged } from '../combat/submarine.ts'
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -181,6 +181,7 @@ function openPatrols(state: SimState, world: World, forces: GameData['scenarios'
     const centre = typeof force.boundFor === 'object' ? force.boundFor : boats.position
     boats.staff = true
     boats.patrol = { centre: { ...centre }, radiusNmi: PATROL_RADIUS_NMI, targets: boats.side === 'japan' ? 'warships' : 'merchants', home, ...(typeof force.boundFor === 'string' && { back: true }) }
+    openSubmerged(state, world.data, boats)
     if (boats.patrol.back) continue
     // The record's speed is that of a boat keeping her station: she goes home at the speed the staff sails one.
     const cruising = Math.min(...boats.shipIds.map(id => (classOf(world.data, id)?.fuel.atKnots ?? 10) + 2))
