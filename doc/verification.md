@@ -142,8 +142,8 @@ The four benches, the same 20 seeds each, before and after the aircraft's figure
 | Santa Cruz | Japan | 0.50, 0.45, 0.90 | 0.30, 0.15, 1.10 | 114, 98 | 14.0, 13.7 | 1.40, 1.50 |
 
 The Coral Sea moved most, and towards the record: Shoho is sunk in 75% of seeds, from 30%. Midway moved away from it:
-Japan loses fewer carriers and takes fewer bombs. Twenty seeds are few, and most of the other changes are within their
-scatter.
+Japan loses fewer carriers and takes fewer bombs. Twenty seeds are too few to tell the
+smaller changes from chance.
 
 ### Strikes as they went in (12 December 2026)
 
