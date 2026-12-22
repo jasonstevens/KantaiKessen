@@ -312,13 +312,19 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
     if (!found || found.cost >= bestCost) break
     const { chain } = found
     let nmi = 0
-    let cost = 0
-    for (let index = 1; index < chain.length; index++) {
-      const [a, b] = [nodes[chain[index - 1] as number] as Node, nodes[chain[index] as number] as Node]
-      if (!known.has(priceKey(net, a, b))) price(a, b)
-      const leg = known.get(priceKey(net, a, b))
-      nmi += leg?.nmi ?? Infinity
-      cost += leg ? leg.nmi * (1 + DANGER_WEIGHT * leg.mean) : Infinity
+    // Its cost, corrected as each leg is found by sea: once it is dearer than the best the rest needn't be.
+    let { cost } = found
+    for (let index = 1; index < chain.length && cost < bestCost; index++) {
+      const [start, next] = [chain[index - 1] as number, chain[index] as number]
+      const [a, b] = [nodes[start] as Node, nodes[next] as Node]
+      const key = priceKey(net, a, b)
+      if (!known.has(key)) {
+        cost -= guess(state, side, day, a.at, b.at, net.straight[start]?.[next] as number, byLosses, DANGER_WEIGHT, isPassing(a, b) ? undefined : key)
+        price(a, b)
+        const leg = known.get(key)
+        cost += leg ? leg.nmi * (1 + DANGER_WEIGHT * leg.mean) : Infinity
+      }
+      nmi += known.get(key)?.nmi ?? Infinity
     }
     if (cost >= bestCost || nmi > direct.nmi * STRETCH) continue
     best = chain.slice(1).map((next, index) => legBetween(nodes[chain[index] as number] as Node, nodes[next] as Node) as Leg)
