@@ -79,6 +79,12 @@ function searchDay(state: SimState, group: SearchGroup): number {
   return Math.floor(local) + (afternoon ? 0.5 : 0)
 }
 
+/** Notes that a force has flown its search for now, so that its staff doesn't fly another. */
+export function markSearched(state: SimState, key: string, at: Position): void {
+  const local = localDays(state.time, at.lon)
+  state.airDays[key] = Math.floor(local) + (local - Math.floor(local) >= 0.5 ? 0.5 : 0)
+}
+
 /** Whether a group's search, at first light or a force at sea's second after noon, is still to fly with light for it and an enemy to look for. */
 export function searchDue(state: SimState, group: SearchGroup, enemy: readonly Position[]): boolean {
   const { at } = group

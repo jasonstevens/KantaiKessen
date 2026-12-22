@@ -8,7 +8,9 @@ import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { addFloatplanes } from '../war/scenario.ts'
 import { type Position, destination } from '../world/geometry.ts'
+import { planFlight } from './flights.ts'
 import { planStrike } from './planStrike.ts'
+import { markSearched } from './search.ts'
 import type { FlightTarget, Home } from './types.ts'
 
 /**
@@ -36,6 +38,8 @@ export interface AirBench {
   speeds?: { force: string; hours: number; knots: number }[]
   /** Reports a side was given in the day by aircraft that are not in the bench: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. */
   reports?: { side: Side; force: string; hours: number }[]
+  /** The dawn search a force flew where its lines are recorded, in place of its staff's: which ship's aircraft, on what bearing and how far, and the degrees to the next line. */
+  searches?: { force: string; apart: number; lines: { shipId: string; aircraft: string; bearing: number; rangeNmi: number }[] }[]
   /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
   opening: { home: Home; side: Side; squadrons: [name: string, count: number][]; target: FlightTarget }[]
 }
@@ -185,6 +189,21 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { shipId: 'yorktown' }, side: 'allies', squadrons: [['VF-3', 'f4f-4', 25, V], ['VB-3', 'sbd-3', 18, T], ['VS-5', 'sbd-3', 19, T], ['VT-3', 'tbd-1', 13, T]] },
       { home: { baseId: 'midway' }, side: 'allies', squadrons: [['VMF-221', 'f2a-3', 20, T], ['VMF-221 (F4F)', 'f4f-3', 6, T], ['VMSB-241', 'sbd-3', 16, G], ['VMSB-241 (SB2U)', 'sb2u-3', 11, G], ['VT-8 detachment', 'tbf-1', 6, G], ['69th Bombardment Squadron', 'b-26', 4, G], ['7th Air Force detachment', 'b-17e', 17, T], ['Patrol Wings 1 and 2 detachment', 'pby-5', 31, T]] },
     ],
+    // Nagumo's seven lines, by ship and bearing, "300 miles and 60 miles to the left", the seventh 150 (his record,
+    // `doc/simulation/carrier-battles-record.md`). All leave together here; Tone's second was half an hour late.
+    searches: [{
+      force: 'First Carrier Striking Force',
+      apart: 23,
+      lines: [
+        { shipId: 'akagi', aircraft: 'b5n2', bearing: 181, rangeNmi: 300 },
+        { shipId: 'kaga', aircraft: 'b5n2', bearing: 158, rangeNmi: 300 },
+        { shipId: 'tone', aircraft: 'e13a1', bearing: 123, rangeNmi: 300 },
+        { shipId: 'tone', aircraft: 'e13a1', bearing: 100, rangeNmi: 300 },
+        { shipId: 'chikuma', aircraft: 'e13a1', bearing: 77, rangeNmi: 300 },
+        { shipId: 'chikuma', aircraft: 'e13a1', bearing: 54, rangeNmi: 300 },
+        { shipId: 'haruna', aircraft: 'e8n2', bearing: 31, rangeNmi: 150 },
+      ],
+    }],
     opening: [
       { home: { shipId: 'akagi' }, side: 'japan', squadrons: [['Akagi bomber unit', 18], ['Akagi fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
       { home: { shipId: 'kaga' }, side: 'japan', squadrons: [['Kaga bomber unit', 18], ['Kaga fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
@@ -248,6 +267,16 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     if (!taskForce) throw new Error(`The bench knows of a force it doesn't have: "${report.force}".`)
     const seen = bench.time - report.hoursOld * 3600
     state.contacts.push({ id: state.nextId++, side: report.side, taskForceId: taskForce.id, level: 'detected', by: 'aircraft', firstSeen: seen, lastSeen: seen, held: false, position: { ...taskForce.position }, estimate: { count: taskForce.shipIds.length } })
+  }
+  for (const { force, apart, lines } of bench.searches ?? []) {
+    const taskForce = state.taskForces.find(candidate => candidate.name === force)
+    if (!taskForce) throw new Error(`The bench searches from a force it doesn't have: "${force}".`)
+    for (const { shipId, aircraft, bearing, rangeNmi } of lines) {
+      const squadron = state.squadrons.find(each => 'shipId' in each.home && each.home.shipId === shipId && each.aircraft === aircraft)
+      const flight = planFlight(state, world, taskForce.side, { mission: 'search', parts: [{ squadronId: squadron?.id ?? -1, count: 1 }], search: { fromBearing: bearing, toBearing: bearing, rangeNmi, bearings: [bearing], apart, perLine: 1 }, staff: true })
+      if (typeof flight === 'string') throw new Error(`The bench's search from ${shipId} can't be flown: ${flight}`)
+    }
+    markSearched(state, `search:tf:${taskForce.id}`, taskForce.position)
   }
   for (const strike of bench.opening) {
     const parts = strike.squadrons.map(([name, count]) => ({ squadronId: state.squadrons.find(squadron => squadron.name === name)?.id ?? -1, count }))
