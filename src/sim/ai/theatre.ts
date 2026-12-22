@@ -1,3 +1,4 @@
+import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { runOn } from '../air/aim.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
@@ -24,9 +25,10 @@ import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
+import { safestWay, sailSafely } from '../logistics/routing.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
-import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, hasStrip, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
+import { BUILDERS, OFF_BASE_NMI, addTroops, hasStrip, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { type Risk, doctrineOf, staffAppoints } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
@@ -122,8 +124,9 @@ const FERRY_FOR_MEN = 800
 const RESCUE_FILL = 0.9
 /** She gives it up and comes home after this long out. */
 const RESCUE_SECONDS = 21 * SECONDS_PER_DAY
-/** Further than this from every base of her side's she goes with an escort, and with so many where the port has them. */
+/** Further than this from every base of her side's, or where the danger on her way is this at its worst, she goes with an escort, and with so many where the port has them. */
 const OWN_WATERS_NMI = 300
+const ESCORTED_AT = 0.3
 const OILER_ESCORTS = 2
 /** She is not sent to a force this near an enemy port or an airfield he has aircraft on. */
 const ENEMY_WATERS_NMI = 300
@@ -338,7 +341,10 @@ export function strikingForce(fit: { ship: ShipState; type: ShipType }[], need: 
 export function sail(state: SimState, world: World, taskForce: TaskForce, to: Position, home: string, knots: number): boolean {
   const back = world.data.bases[home]?.position
   taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, to) + (back ? distanceNmi(to, back) : 0)) * 1.15, knots)
-  if (sailTo(world, taskForce, to)) return true
+  // Transports, oilers and groups moving from port to port go the safest way; forces sent to fight, which are weighed, the shortest.
+  const kind = taskForce.mission?.kind
+  const safely = kind === 'fuel' || kind === 'invade' || kind === 'reinforce' || kind === 'retire'
+  if (safely ? sailSafely(state, world, taskForce, to) : sailTo(world, taskForce, to)) return true
   const base = state.bases.find(candidate => candidate.id === home)
   if (base) enterPort(state, world, taskForce, base)
   return false
@@ -791,13 +797,17 @@ function rescue(state: SimState, world: World, side: Side): void {
     const name = oilerFor(stranded)
     if (state.messages.some(message => message.side === side && message.kind === 'shipSunk' && message.taskForceName === name && state.time - message.time < AFTER_A_LOSS_SECONDS)) continue
     const near = basesNear(state, world, side, stranded.position)
-    const far = !near[0] || near[0].nmi > OWN_WATERS_NMI
     for (const { base } of near) {
       if (base.oilTons < 3000) continue
       const fit = sparing(fitShips(state, data, base.id, side))
       const oiler = take(fit, 'oiler', 1)
       const tanker = Object.entries(base.shipping).find(([classId, count]) => count > 0 && data.classes[classId]?.type === 'oiler')
       if (oiler.length === 0 && !tanker) continue
+      // Not by a way under the enemy's airfields; and with an escort far out, or where there is much to fear.
+      const from = data.bases[base.id]?.position
+      const way = from && safestWay(state, world, side, from, stranded.position, true, 0)
+      if (!way || way.refused) continue
+      const far = (near[0]?.nmi ?? Infinity) > OWN_WATERS_NMI || way.peak >= ESCORTED_AT
       const escorts = far ? [...take(fit, 'escort', OILER_ESCORTS), ...take(fit, 'destroyer', OILER_ESCORTS)].slice(0, OILER_ESCORTS) : []
       if (far && escorts.length === 0) continue
       const force = formTaskForce(state, world, side, base.id, [...oiler, ...escorts], name, { oilTons: 1e9, ...(oiler.length === 0 && tanker && { merchants: { [tanker[0]]: 1 } }) })

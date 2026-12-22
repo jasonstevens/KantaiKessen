@@ -756,6 +756,9 @@ or protected tanks, as TAIC found.
   figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
   Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
   placeholders copied from the American one of 1941.
+- **How each navy guarded its merchant shipping** (`shippingPractice/`, 8 files, 22 December 2026): one file a navy and
+  date. Japan's change of 15 November 1943 is from the interrogation of Captain Oi (USSBS, Nav No. 11). The numbers of
+  escorts are judgement, and no source was opened for any other navy.
 - **Air units that arrive** (`airUnits/`, 134 units; 79 of them from memory on 6 December 2026, sourced and 55 added
   on 22 December 2026). 21 have their day, base and strength on record, 99 lack some of it and say what, and 14 are
   still wholly from memory: eight of the Japanese army's sentai and brigades, the R Area Air Force's two, VMSB-141,

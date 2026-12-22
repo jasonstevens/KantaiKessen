@@ -1360,6 +1360,18 @@ convoy's way off it for a navy that routes by its losses and not for one that do
 danger of 0.4 sails with four escorts where there are four; `dangerAt` is unchanged by moving enemy ships the side
 has no contact on.
 
+**As built (step 9, 22 December 2026; the changes are Claude's calls).** `logistics/routing.ts`.
+
+- A leg's length and danger are those of its real way by sea, not of the straight line: the straight line is only the
+  first guess, and a leg the cheapest chain wants is found by sea before the chain is taken.
+- The practice files are named as the air practice ones are, for the navy and the year or month (`japan-1941`,
+  `japan-1943-11`).
+- Runs, bombardments, barriers, carriers and forces sent to meet an enemy take the shortest way; convoys, landings,
+  reinforcements, oilers and forces going from port to port the safest.
+- An oiler still keeps 300 miles from an enemy port or airfield and still has an escort 300 miles from her side's bases;
+  the danger on the way is added to those two rules of step 1 and does not replace them.
+- The list of dangers and of the side's own covering fields is in the estimate (`dangers`, `covers`).
+
 ### 3.12 The opening
 
 Files: `src/sim/data/schema.ts`, `src/sim/war/scenario.ts`, `src/sim/logistics/supply.ts` (`openStocks`),

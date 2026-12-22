@@ -370,6 +370,8 @@ export interface BaseState {
   ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean }
   /** How its garrison is fighting them. */
   defence?: LandForce
+  /** Since when a convoy for it has waited for an escort (`logistics/convoy.ts`). */
+  convoyWaits?: SimTime
   /** How far a strip being built there has got, 0 to 1. */
   building?: number
   /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */

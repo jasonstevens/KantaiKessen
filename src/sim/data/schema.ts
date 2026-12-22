@@ -292,6 +292,21 @@ export const sensorSchema = z.strictObject({
   ...sourced,
 })
 
+/**
+ * How a navy guarded its merchant shipping from a day (`doc/simulation/logistics.md`, "Routed by danger"). A navy's
+ * practice on a day is its latest entry on or before it.
+ */
+export const shippingPracticeSchema = z.strictObject({
+  navy,
+  /** The day this practice came in. */
+  from: date,
+  /** The most escorts it gave one convoy. */
+  escortsMost: z.number().int().min(0),
+  /** Whether its routing staff moved convoys off waters where ships had been lost. */
+  routesByLosses: z.boolean(),
+  ...sourced,
+})
+
 export const shipSchema = z.strictObject({
   name: z.string().min(1),
   class: id,
@@ -968,6 +983,7 @@ export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
 export type RangeTable = z.infer<typeof rangeTableSchema>
+export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
 export type Navy = (typeof NAVIES)[number]
 export type ShipType = (typeof SHIP_TYPES)[number]
 
@@ -989,6 +1005,7 @@ export interface GameData {
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
+  shippingPractice: Record<string, ShippingPractice>
   torpedoes: Record<string, Torpedo>
   whatIfs: Record<string, WhatIf>
 }
@@ -1013,6 +1030,7 @@ export const DATA_KINDS = {
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,
+  shippingPractice: shippingPracticeSchema,
   torpedoes: torpedoSchema,
   whatIfs: whatIfSchema,
 } as const

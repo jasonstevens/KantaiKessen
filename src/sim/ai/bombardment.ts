@@ -20,7 +20,7 @@ import { FEWEST_MEN, LANDING_KNOTS, basesNear, cruise, escortsAt, expedition, fi
  */
 
 /** What keeps a field out through the day that follows: out, and a day's mending besides. */
-const DAY_OUT_EFFECT = FIELD_OUT_EFFECT * 2
+const dayOutEffect = (): number => FIELD_OUT_EFFECT * 2
 const WORTH_FIRING = 25
 const WORTH_SHELLING = 20
 const STUNG_SECONDS = 7 * SECONDS_PER_DAY
@@ -73,7 +73,7 @@ export function bombardTonight(state: SimState, world: World, contest: Contest):
     const chosen: ShipState[] = []
     let effect = 0
     for (const each of heavy) {
-      if (effect >= DAY_OUT_EFFECT) break
+      if (effect >= dayOutEffect()) break
       chosen.push(each.ship)
       effect += each.worth
     }
@@ -97,9 +97,9 @@ export function bombardTonight(state: SimState, world: World, contest: Contest):
     if (typeof force === 'string') continue
     order(state, world, force, { kind: 'bombard', base: field.id, home: port.id, arrive }, `The staff has sent a force from ${nameOf(world, port.id)} to shell the airfield at ${to} by night.`)
     goTo(world, force, standOff(world, field.id, port.id, WAIT_NMI), 0, PASSAGE_KNOTS)
-    notePlan(state, world, { side, kind: 'bombard', base: field.id, standing: 'ordered', weighing, taskForceIds: [force.id], why: `Shelling the airfield at ${to} by night from ${nameOf(world, port.id)}, with ${describeTypes(typesOfShips(world, ships))}${effect >= DAY_OUT_EFFECT ? ', to put it out through the day after' : ''}. ${weighing.why}` })
+    notePlan(state, world, { side, kind: 'bombard', base: field.id, standing: 'ordered', weighing, taskForceIds: [force.id], why: `Shelling the airfield at ${to} by night from ${nameOf(world, port.id)}, with ${describeTypes(typesOfShips(world, ships))}${effect >= dayOutEffect() ? ', to put it out through the day after' : ''}. ${weighing.why}` })
     // Men who wait to go in go by transport for the morning after, if the shelling is to put the field out for the day.
-    if (effect >= DAY_OUT_EFFECT && contest.runs) contest.convoyAt = nightAt(arrive, at).dawn
+    if (effect >= dayOutEffect() && contest.runs) contest.convoyAt = nightAt(arrive, at).dawn
     return true
   }
   return false

@@ -3,6 +3,7 @@ import { squadronOf } from '../air/squadrons.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
+import { type Danger, dangersOf } from '../logistics/routing.ts'
 import { FAST_TROOPS } from '../data/lift.ts'
 import { PORTS_OF, holderNavy } from '../data/ports.ts'
 import type { GameData, Navy, ShipType } from '../data/schema.ts'
@@ -21,6 +22,9 @@ import { lightAt } from '../world/sky.ts'
  * functions called at the moment of an action, and the fighting ashore (`ASHORE_LEARN`).
  */
 export interface StaffEstimate {
+  /** Its own fields with aircraft enough to keep submarines down round them, and what it has to fear at sea, made afresh each day (`logistics/routing.ts`). */
+  covers: Position[]
+  dangers: Danger[]
   /** Its claims of enemy ships sunk, in the order made. */
   claims: Claim[]
   /** Where it places the enemy's heavy ships; made afresh each day. */
@@ -101,7 +105,7 @@ export const HEAVY_TYPES: readonly ShipType[] = ['battlecruiser', 'battleship', 
 const other = (side: Side): Side => (side === 'japan' ? 'allies' : 'japan')
 
 export function newEstimate(): StaffEstimate {
-  return { claims: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [] }
+  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [] }
 }
 
 /** As the war opens: his fields the scenario has aircraft at are known to be used, not by how many. */
@@ -429,6 +433,7 @@ export function dayOfEstimates(state: SimState, world: World, fought = true): vo
     }
     strikeByCount(state, world, side)
     placeGroups(state, world, side)
+    Object.assign(estimate, dangersOf(state, world, side))
   }
 }
 

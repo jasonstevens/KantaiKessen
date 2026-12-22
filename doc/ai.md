@@ -256,8 +256,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   base has an oiler or a tanker and the oil, one goes with them loaded, and the force keeps to 14 knots. A force
   picks the fastest economical speed its fuel allows for the whole trip. One that still runs dry has an oiler
   sent out to it, by whichever staff runs the side's convoys: not to a submarine, not within 300 miles of an enemy
-  port or of an airfield he has aircraft on, not within a week of the last one sent to it being sunk, and with an
-  escort if the force lies more than 300 miles from any base of the side's.
+  port or of an airfield it believes he uses, not by a way his airfields make too dangerous for a merchant ship
+  (`simulation/logistics.md`, "Routed by danger"), not within a week of the last one sent to it being sunk, and with an
+  escort if the force lies more than 300 miles from any base of the side's or the danger on the way is 0.3 or more.
 - **Fuel at sea (13 December 2026, `hourOfStaffFuel` in `src/sim/ai/theatre.ts`).** Each hour, for every force the
   side's AI or the player's staff runs (the enemy's all; the player's staff forces, and the opening's forces at sea
   while "Fleet operations" is left to the staff), a force that can't make its way with 15% in hand meets the
@@ -354,8 +355,6 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
     it when the transports are sighted.
   - The numbers here are the builder's: the dates, the chances, the distances and the count of carriers.
 
-Not built: an estimate of the enemy's whole fleet from contacts and sinkings (the staff weighs a carrier action
-on the one contact report), moving squadrons forward to new bases, and convoy routing by
-threat. Every rate above is this project's call, not a recorded figure.
+Not built: moving squadrons forward to new bases. Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.
