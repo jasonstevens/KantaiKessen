@@ -176,6 +176,7 @@ import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
 import { unryu } from './unryu.ts'
 import { vAndWClass } from './v-and-w-class.ts'
+import { vestal } from './vestal.ts'
 import { vulcan } from './vulcan.ts'
 import { warEmergencyDestroyer } from './war-emergency-destroyer.ts'
 import { warspite } from './warspite.ts'
@@ -405,6 +406,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-xb': typeXb,
   unryu,
   'v-and-w-class': vAndWClass,
+  vestal,
   vulcan,
   'war-emergency-destroyer': warEmergencyDestroyer,
   warspite,

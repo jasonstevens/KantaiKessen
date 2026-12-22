@@ -2422,6 +2422,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
+  // USS Vestal's Booklet of General Plans of 1936: her main deck, with the upper and forecastle decks, the bridges
+  // and the top of the after deck house laid over it by the frames.
+  vestal: {
+    file: 'vestal-archive-1936.png',
+    centre: 183,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // The Historic American Engineering Record's USS Vulcan of 1941: her main deck, with the upper deck,
   // superstructure deck, bridge and top of house laid over it by her ends, the deck's joints and the side view.
   vulcan: {
