@@ -92,6 +92,23 @@ Where they depart from the nights:
   Japan's 1,600 8-inch shells made five. The forces close to 10,000 to 20,000 yards, where on the day they held
   off at 22,000 to 28,000.
 
+### After the Allied figures were sourced (22 December 2026)
+
+The same seven actions, 12 seeds each, before and after the Allied class, gun, torpedo and radar files were sourced
+(`doc/data/sources.md`). Ships sunk or abandoned a seed, and shell hits taken; with 12 seeds, small moves are noise.
+
+| Bench | Allies lost | Japan lost | Hits on Allies | Hits on Japan |
+| --- | --- | --- | --- | --- |
+| Cape Esperance | 0.08 to 0.00 | 0.91 to 1.09 | 6 to 7 | 160 to 155 |
+| Guadalcanal, the first night | 6.91 to 7.16 | 2.84 to 3.16 | 449 to 496 | 470 to 454 |
+| Guadalcanal, the second night | 2.50 to 2.75 | 2.25 to 2.42 | 464 to 534 | 144 to 163 |
+| Java Sea | 2.92 to 3.25 | 1.83 to 1.50 | 168 to 187 | 96 to 108 |
+| Savo Island | 4.08 to 4.50 | 0.08 to 0.08 | 316 to 317 | 29 to 26 |
+| Surigao Strait | 3.58 to 3.83 | 5.41 to 6.41 | 137 to 139 | 897 to 873 |
+| Tassafaronga | 0.83 to 0.67 | 1.84 to 1.83 | 4 to 8 | 44 to 52 |
+
+Surigao Strait moves most, towards the record (six of seven Japanese ships lost).
+
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
