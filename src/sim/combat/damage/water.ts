@@ -1,7 +1,7 @@
 import type { ShipDamage, ShipState } from '../../state.ts'
 import { weatherAt } from '../../world/weather.ts'
 import type { Compartment, ShipModel } from '../shipModel.ts'
-import { type Context, GRAVITY, TONS_PER_M3, WATERPLANE, fraction, shipPosition } from './state.ts'
+import { type Context, GRAVITY, TONS_PER_M3, WATERPLANE, fraction, pourInto, shipPosition } from './state.ts'
 
 /**
  * Water: in through holes below the waterline, in through holes above it once the sea reaches them, from space to space
@@ -120,8 +120,7 @@ export function pourRisers(context: Context, model: ShipModel, damage: ShipDamag
     if (riser.kind !== 'fireMain' || (damage.systems[riser.index] as number) >= 0.5) continue
     const cut = (damage.risersCut[riser.index] ??= context.state.time)
     if (!pressure || context.state.time - cut >= ISOLATE_SECONDS) continue
-    const deck = model.compartments[riser.compartment] as Compartment
-    damage.flood[deck.index] = Math.min(deck.floodableM3, (damage.flood[deck.index] as number) + RISER_M3_PER_S * seconds)
+    pourInto(model, damage, riser.compartment, RISER_M3_PER_S * seconds)
   }
 }
 

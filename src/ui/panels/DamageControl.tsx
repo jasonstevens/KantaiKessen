@@ -84,6 +84,7 @@ function describeCompartment(compartment: CompartmentView): string {
   const state = [
     compartment.flood > 0.02 ? `${Math.round(compartment.flood * 100)}% flooded` : '',
     compartment.breached ? 'open to the sea' : '',
+    compartment.riddled ? 'holed above the waterline' : '',
     compartment.deliberate ? 'flooded on purpose' : '',
     compartment.fire > 0.05 ? (compartment.fire > 0.6 ? 'burning fiercely' : 'on fire') : '',
   ].filter(Boolean)
@@ -144,6 +145,7 @@ function HullPlan({ ship, detail, rows, topside, named, label }: HullPlanProps) 
               {compartment.flood > 0.02 && <rect className="dc-water" x={x} y={y + deep * (1 - compartment.flood)} width={long} height={deep * compartment.flood} />}
               {compartment.fire > 0.05 && <rect className="dc-flame" x={x} y={y} width={long} height={deep} opacity={0.4 + 0.6 * compartment.fire} />}
               {compartment.breached && <rect className="dc-breached" x={x + 0.3} y={y + 0.3} width={long - 0.6} height={deep - 0.6} />}
+              {compartment.riddled && !compartment.breached && <rect className="dc-breached dc-riddled" x={x + 0.3} y={y + 0.3} width={long - 0.6} height={deep - 0.6} />}
               {named && long >= 5 && (deep >= 4 || halved) && <text className="dc-kind" x={x + long / 2} y={y + deep / 2}>{COMPARTMENT_SHORT[compartment.kind]}</text>}
             </g>
           )
@@ -265,8 +267,31 @@ const LEGEND = (
     <span><i className="dc-key water" />Water</span>
     <span><i className="dc-key fire" />Fire</span>
     <span><i className="dc-key open" />Open to the sea</span>
+    <span><i className="dc-key riddled" />Holed above the water</span>
   </p>
 )
+
+/** The figures whose note is a second statement, set off from the first by a comma in the panel's list. */
+const COMMA_BEFORE_NOTE = new Set(['Hits', 'Hull', 'Petrol system'])
+
+const PETROL_LABELS = { inUse: 'In use', purged: 'Purged', secured: 'Secured' }
+
+/** The state of her hull's strength in a few words. */
+function hullState({ hull }: ShipDetail): string {
+  const ends = hull.bowLost && hull.sternLost ? 'Bow and stern lost' : hull.bowLost ? 'Bow lost' : hull.sternLost ? 'Stern lost' : ''
+  if (!hull.strained) return ends || 'Sound'
+  return ends ? `${ends}, strained` : 'Strained'
+}
+
+/** What is wrong with her as a whole. Each is always there, so that none moves the rest when it changes. */
+function assessment(detail: ShipDetail): PanelTile[] {
+  return [
+    { label: 'Hull', value: hullState(detail), ...(detail.hull.strained && { note: 'she may break in a sea or at speed' }) },
+    ...(detail.hasPetrol ? [{ label: 'Petrol system', value: detail.petrol?.spent ? 'Burnt out' : detail.petrol ? PETROL_LABELS[detail.petrol.state] : 'Sound', ...(detail.petrol?.vapour && { note: 'petrol vapour in the ship' }) }] : []),
+    { label: 'Fire-fighting water', value: `${Math.round(detail.fireWaterTons).toLocaleString('en-GB')} tons`, note: 'put into her' },
+    { label: 'Aboard', value: detail.abandoned ? 'No one' : detail.salvageParty ? 'Salvage party' : 'Her company' },
+  ]
+}
 
 /** Her state in figures: the first three for the panel, all of them for the larger view. */
 function figures(detail: ShipDetail): PanelTile[] {
@@ -310,6 +335,7 @@ export function DamageControl({ ship, detail, time, conned, onDecide, large, onL
     : [{ label: 'Below the waterline', pick: compartment => compartment.level === 'hold' }]
   const deck: PlanRow[] = [{ label: 'Above the waterline', pick: compartment => compartment.level === 'deck' }]
   const all = figures(detail)
+  const whole = assessment(detail)
   const below = detail.wide ? 'Below the waterline: port above, starboard below' : 'Below the waterline'
   const plans = (
     <>
@@ -327,6 +353,7 @@ export function DamageControl({ ship, detail, time, conned, onDecide, large, onL
           <button type="button" onClick={() => onLarge(false)}>Close</button>
         </header>
         <Tiles tiles={all} />
+        <Tiles tiles={whole} />
         {detail.abandoned && <p className="warning">Abandoned: no one is fighting the damage.</p>}
         <div className="dc-columns">
           <div className="dc-main">
@@ -358,10 +385,10 @@ export function DamageControl({ ship, detail, time, conned, onDecide, large, onL
         <button type="button" onClick={() => onLarge(true)}>Larger view</button>
       </div>
       <dl>
-        {all.slice(3).map(tile => (
+        {[...all.slice(3), ...whole].map(tile => (
           <Fragment key={tile.label}>
             <dt>{tile.label}</dt>
-            <dd>{tile.value}{tile.note !== undefined && <>{tile.label === 'Hits' ? ', ' : ' '}{tile.note}</>}</dd>
+            <dd>{tile.value}{tile.note !== undefined && <>{COMMA_BEFORE_NOTE.has(tile.label) ? ', ' : ' '}{tile.note}</>}</dd>
           </Fragment>
         ))}
       </dl>

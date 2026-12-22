@@ -64,6 +64,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     trimM: 0,
     floodTons: 0,
     readings: [],
+    fireWaterTons: 0,
     decisions: [],
     declined: [],
     jettisoned: false,
@@ -75,6 +76,20 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
 export function note(state: SimState, damage: ShipDamage, text: string): void {
   damage.log.push({ time: state.time, text })
   if (damage.log.length > LOG_LENGTH) damage.log.shift()
+}
+
+/** Tells her side of something that changes what she is: a lost end, an explosion, her men taken off. */
+export function report(state: SimState, ship: ShipState, detail: string): void {
+  const position = shipPosition(state, ship)
+  tell(state, { side: ship.side, kind: 'damageReport', shipId: ship.id, detail, ...(position && { position: { ...position } }) })
+}
+
+/** Water used on a fire, or let go by a cut main, stays in the space it is put into. */
+export function pourInto(model: ShipModel, damage: ShipDamage, index: number, m3: number): void {
+  const taken = Math.min(m3, (model.compartments[index] as Compartment).floodableM3 - (damage.flood[index] as number))
+  if (taken <= 0) return
+  damage.flood[index] = (damage.flood[index] as number) + taken
+  damage.fireWaterTons += taken * TONS_PER_M3
 }
 
 /** How full of water a space is, 0 to 1. */

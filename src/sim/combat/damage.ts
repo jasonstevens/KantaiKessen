@@ -15,8 +15,9 @@ import { flow, pourRisers, shore } from './damage/water.ts'
  */
 
 export { type BombHit, type HitResult, type ShellHit, type TorpedoHit, applyBombHit, applyNearMiss, applyShellHit, applyStormDamage, applyTorpedoHit, bombPenetrationMm } from './damage/hits.ts'
+export { GIRDER_CUT, girderGone } from './damage/girder.ts'
 export { DECISION_LABELS, decide } from './damage/officer.ts'
-export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability } from './damage/state.ts'
+export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability, working } from './damage/state.ts'
 
 /** Carries a ship's flooding, fires and damage control forward by a number of seconds. */
 export function damageStep(context: Context, ship: ShipState, seconds: number): void {
@@ -35,7 +36,7 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
   pourRisers(context, model, damage, now.fireMain, seconds)
   if (!work(context, ship, model, damage, seconds)) return
   if (!burn(context, ship, shipClass, model, damage, own, control, seconds)) return
-  petrolAndOrdnance(context, shipClass, model, damage, seconds)
+  petrolAndOrdnance(context, ship, shipClass, model, damage, seconds)
   for (const party of damage.parties) {
     if (party.task === 'flood' && party.strength > 0) shore(model, damage, party.compartment, party.strength * seconds)
     // Men are found from the rest of the crew to bring a party back to strength.

@@ -2266,6 +2266,10 @@ button.link {
   stroke-width: 0.6;
   pointer-events: none;
 }
+.dc-breached.dc-riddled {
+  stroke: #f0c14a;
+  stroke-dasharray: 1.2 0.8;
+}
 .dc-topside {
   fill: none;
   stroke: rgba(233, 236, 238, 0.7);
@@ -2304,6 +2308,9 @@ button.link {
 }
 .dc-key.open {
   border: 2px solid #ff5c4a;
+}
+.dc-key.riddled {
+  border: 2px dashed #f0c14a;
 }
 .damage-control {
   display: flex;

@@ -168,6 +168,8 @@ export interface ShipDamage {
   hangarLoad?: number
   /** The sprinklers in her hangar have been got on. */
   sprinklers?: true
+  /** The water put into her fighting fires, by hoses, sprinklers and cut mains, in tons: what the pumps have since lifted is not taken off. */
+  fireWaterTons: number
   /** How fiercely each compartment burns, 0 to 1. */
   fire: number[]
   /** How much of what could burn in each compartment has, 0 to 1. */

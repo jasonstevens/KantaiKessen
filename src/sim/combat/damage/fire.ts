@@ -3,7 +3,7 @@ import type { ShipDamage, ShipState } from '../../state.ts'
 import { type DamageControl, portablePumpsOf, sizeOf } from '../crews.ts'
 import type { Compartment, CompartmentKind, ShipModel, ShipSystem } from '../shipModel.ts'
 import { KEEPS_OUT_MM, petrolExplosion } from './petrol.ts'
-import { type Condition, type Context, fraction, note, roll, SALVAGE_SHARE, sinkShip, working } from './state.ts'
+import { type Condition, type Context, fraction, note, pourInto, roll, SALVAGE_SHARE, sinkShip, working } from './state.ts'
 
 /** Fire, what explodes in it, and what a burst inside a ship does (`doc/simulation/damage.md`). */
 
@@ -184,14 +184,14 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
     const oil = c.kind === 'hangar' ? (damage.hangarLoad ?? 0) : c.kind === 'fuel' || model.systems.some(system => system.kind === 'aviationFuel' && system.compartment === c.index) ? 1 : 0
     const skill = (0.6 + 0.4 * control.fireSchooled) * (control.fogAndFoam ? 1 : 1 - 0.5 * oil)
     damage.fire[c.index] = Math.max(0, (damage.fire[c.index] as number) - PARTY_FIRE * party.strength * rate * skill * seconds)
-    if (hoses) damage.flood[c.index] = Math.min(c.floodableM3, (damage.flood[c.index] as number) + HOSE_M3_PER_S * party.strength * seconds)
+    if (hoses) pourInto(model, damage, c.index, HOSE_M3_PER_S * party.strength * seconds)
   }
   // Her hangar's sprinklers are as good as two parties wherever it burns, for as long as there is pressure on that third of the main.
   if (damage.sprinklers) {
     for (const c of model.compartments) {
       if (c.kind !== 'hangar' || (damage.fire[c.index] as number) <= 0 || (water[thirdOf(model, c.section)] as { rate: number }).rate < 1) continue
       damage.fire[c.index] = Math.max(0, (damage.fire[c.index] as number) - 2 * PARTY_FIRE * seconds)
-      damage.flood[c.index] = Math.min(c.floodableM3, (damage.flood[c.index] as number) + SPRINKLER_M3_PER_S * seconds)
+      pourInto(model, damage, c.index, SPRINKLER_M3_PER_S * seconds)
     }
   }
   // Heat and smoke drive the watch from the machinery under a fire.
@@ -212,7 +212,7 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
     damage.heat[c.index] = fire > 0.05 ? (damage.heat[c.index] as number) + (fire * seconds) / MAGAZINE_HEAT_SECONDS : Math.max(0, (damage.heat[c.index] as number) - seconds / MAGAZINE_HEAT_SECONDS)
     if ((damage.heat[c.index] as number) >= 1 && c.kind !== 'magazine') {
       damage.heat[c.index] = 0
-      petrolExplosion(context, shipClass, model, damage)
+      petrolExplosion(context, ship, shipClass, model, damage)
     } else if ((damage.heat[c.index] as number) >= 1) {
       magazineExplosion(context, ship)
       return false

@@ -5,7 +5,7 @@ import type { ShipDamage, ShipState } from '../../state.ts'
 import type { DamageControl } from '../crews.ts'
 import { type Compartment, type ShipModel, deckOf } from '../shipModel.ts'
 import { burst, shock } from './fire.ts'
-import { type Context, note, roll } from './state.ts'
+import { type Context, note, report, roll } from './state.ts'
 
 /** Petrol for aircraft, and the weapons among them (`doc/simulation/damage.md`): what lost Lexington and Taiho hours after hits they had mastered, and gutted Princeton and Franklin. */
 
@@ -71,13 +71,14 @@ export function openTanks(context: Context, shipClass: ShipClass, model: ShipMod
 }
 
 /** Petrol vapour, or her tanks from the heat of a fire, explode. */
-export function petrolExplosion(context: Context, shipClass: ShipClass, model: ShipModel, damage: ShipDamage): void {
+export function petrolExplosion(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage): void {
   const tanks = tanksOf(model)
   if (!tanks || !damage.fuel) return
   delete damage.fuel.leakingSince
   damage.fuel.vapour = 0
   damage.fuel.spent = true
   note(context.state, damage, 'Petrol vapour exploded.')
+  report(context.state, ship, 'Petrol vapour exploded')
   if (!shipClass.aircraft.flightDeck) {
     for (const c of [tanks, deckOf(model, tanks.section)]) burst(context, model, damage, c.index, FLOATPLANES_BURST_KG)
     return
@@ -92,11 +93,11 @@ export function petrolExplosion(context: Context, shipClass: ShipClass, model: S
 }
 
 /** Carries petrol vapour and the weapons in a burning hangar forward. */
-export function petrolAndOrdnance(context: Context, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, seconds: number): void {
+export function petrolAndOrdnance(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, seconds: number): void {
   const { fuel } = damage
   if (fuel?.leakingSince !== undefined) {
     fuel.vapour = Math.min(1, fuel.vapour + seconds / VAPOUR_SECONDS)
-    if (fuel.vapour >= VAPOUR_LEAST && roll(context) < VAPOUR_FLAME * fuel.vapour * (seconds / 60)) petrolExplosion(context, shipClass, model, damage)
+    if (fuel.vapour >= VAPOUR_LEAST && roll(context) < VAPOUR_FLAME * fuel.vapour * (seconds / 60)) petrolExplosion(context, ship, shipClass, model, damage)
   }
   if (!damage.ordnance) return
   const alight = model.compartments.filter(c => c.kind === 'hangar' && (damage.fire[c.index] as number) > 0.5)

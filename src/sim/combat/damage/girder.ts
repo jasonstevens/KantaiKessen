@@ -1,7 +1,6 @@
 import type { ShipDamage, ShipState } from '../../state.ts'
 import type { ShipModel } from '../shipModel.ts'
-import { tell } from '../../detect/messages.ts'
-import { type Context, fraction, note, roll, shipPosition, sinkShip } from './state.ts'
+import { type Context, fraction, note, report, roll, sinkShip } from './state.ts'
 import { seaAt } from './water.ts'
 
 /**
@@ -55,10 +54,7 @@ export function wreckEnd(context: Context, ship: ShipState, model: ShipModel, da
   }
   const lost = end === 'bow' ? 'Bow lost' : 'Stern lost'
   note(context.state, damage, `${lost}.`)
-  if (had === undefined) {
-    const position = shipPosition(context.state, ship)
-    tell(context.state, { side: ship.side, kind: 'shipHit', shipId: ship.id, detail: `and has lost her ${end}`, ...(position && { position: { ...position } }) })
-  }
+  if (had === undefined) report(context.state, ship, `${lost}: she goes on without it`)
 }
 
 /** An explosion against or under the hull cuts into its girder. Returns false if it broke her in two. */

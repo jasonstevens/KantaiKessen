@@ -5,7 +5,7 @@ import { type Position, distanceNmi } from '../../world/geometry.ts'
 import type { DamageControl } from '../crews.ts'
 import type { Compartment, ShipModel } from '../shipModel.ts'
 import { BUCKETS, waterIn } from './fire.ts'
-import { type Condition, type Context, TONS_PER_M3, fraction, gutted, modelOf, note, shipPosition, stability } from './state.ts'
+import { type Condition, type Context, TONS_PER_M3, fraction, gutted, modelOf, note, report, shipPosition, stability } from './state.ts'
 import { immersionAt, needsShoring } from './water.ts'
 
 /** The damage control officer: where the repair parties go, and what he puts to the captain (`doc/simulation/damage.md`). */
@@ -115,6 +115,7 @@ export function decide(context: Context, ship: ShipState, decisionId: number, ac
       break
     case 'salvageParty':
       damage.salvageParty = state.time
+      report(state, ship, 'Salvage party left aboard')
       damage.parties = damage.parties.slice(0, Math.max(2, Math.ceil(damage.parties.length / 2)))
       break
   }
