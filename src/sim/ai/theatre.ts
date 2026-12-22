@@ -377,8 +377,10 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
   let strength = 0
   const left = [...base.garrison].sort((a, b) => a.men - b.men || a.unitId.localeCompare(b.unitId))
   const worth = (each: Troops): number => each.men * (world.data.groundUnits[each.unitId]?.quality ?? 1)
-  // Those the side's own plan has for the place go first and whole, whoever else holds the base they leave.
+  // Those the side's own plan has for the place go first and whole, whoever else holds the base they leave, unless a
+  // beaten garrison inland would have it back.
   for (const each of left.filter(troops => planned.has(troops.unitId))) {
+    if (base.ashore && all - men - each.men < keep) continue
     left.splice(left.indexOf(each), 1)
     units.push(each)
     men += each.men

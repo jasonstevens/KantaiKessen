@@ -246,6 +246,10 @@ describe('the men who took a base', () => {
     expect(expedition(state, world, base, 'aparri', 5000, 'invade')?.strength).toBeGreaterThanOrEqual(5000)
     const spare = spareMen(state, world, base)
     expect(spare).toBeGreaterThan(5000)
+    // Nor do formations the plan has for the place go if too few would be left to hunt them.
+    const going = expedition(state, world, base, 'aparri', 5000, 'invade', false, new Set(regulars))
+    expect(menOf(going?.units ?? [])).toBeGreaterThanOrEqual(5000)
+    expect(menOf(going?.units ?? [])).toBeLessThanOrEqual(spare)
     // Fewer than can be spared with nobody in the hills.
     delete base.ashore
     expect(spareMen(state, world, base)).toBeGreaterThan(spare)
