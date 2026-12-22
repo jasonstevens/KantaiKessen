@@ -802,7 +802,11 @@
       "ship": "rigel",
       "base": "pearl-harbor",
       "until": "1942-04-07",
-      "why": "Under conversion in the Pearl Harbor yard since July 1941, finished on 7 April 1942 (Wikipedia, \"USS Rigel (AD-13)\")."
+      "why": "Under conversion in the Pearl Harbor yard since July 1941, finished on 7 April 1942 (Wikipedia, \"USS Rigel (AD-13)\"); she lay in berth 13 there on 7 December (her commanding officer's report, ibiblio.org/hyperwar/USN/ships/logs/AR/ar11-Pearl.html).",
+      "berth": {
+        "berth": "B-13",
+        "fix": "recorded"
+      }
     }
   ],
   "elsewhere": [
