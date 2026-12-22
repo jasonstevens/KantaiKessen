@@ -16,7 +16,7 @@ import type { Weather } from '../world/weather.ts'
 import { dropBombs, dropTorpedoes } from './drop.ts'
 import { readinessOf } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
-import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, reach, seesLevel, stationOf, weaponOf } from './height.ts'
+import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, lowFighters, moveOn, reach, seesLevel, stationOf, weaponOf } from './height.ts'
 import { directed, heightKnown, watcherOver } from './direction.ts'
 import type { AttackKind, AttackSection, Flight, MetLevel, SectionRun, StrikeMeeting } from './types.ts'
 
@@ -95,8 +95,11 @@ export interface Interception {
   levels: MetLevel[]
 }
 
+/** A raid's escorts not yet taken up at each height, in one meeting: two of them hold off two or three fighters, and not as many again from every patrol. */
+type Screen = Map<AttackKind, number>
+
 /** Fighters get into one height of a raid: its escorts hold off what they can, and the rest get among its bombers. */
-function fight(state: SimState, world: World, raid: Flight, patrol: Flight, kind: AttackKind, engaged: number, result: Interception): boolean {
+function fight(state: SimState, world: World, raid: Flight, patrol: Flight, kind: AttackKind, engaged: number, result: Interception, screen: Screen): boolean {
   const level = levelsOf(state, world, raid).find(each => each.kind === kind)
   const fighters = patrolGroup(state, world, patrol)
   if (!level || engaged <= 0 || fighters.rating <= 0) return false
@@ -104,11 +107,15 @@ function fight(state: SimState, world: World, raid: Flight, patrol: Flight, kind
   for (const flight of [raid, patrol]) for (const part of partsOf(state, world, flight)) sawAction(state, part.squadron)
   const escorts = group(state, world, raid, part => part.aircraft.role === 'fighter')
   const edge = level.escorts > 0 ? clamp(fighters.rating / Math.max(0.5, escorts.rating), 0.4, 2.5) : 2.5
-  const pairs = Math.min(engaged, level.escorts)
+  const screening = Math.min(level.escorts, screen.get(kind) ?? level.escorts)
+  const pairs = Math.min(engaged, screening)
   const swing = (): number => 0.5 + roll(state)
   result.raidLost += lose(state, raid, escorts.indices, chance(state, pairs * 0.15 * edge * escorts.fragility * swing()))
   result.patrolLost += lose(state, patrol, fighters.indices, chance(state, pairs * 0.15 * (1 / edge) * fighters.fragility * swing()))
-  const free = Math.max(0, engaged - Math.round(level.escorts * clamp(1 / edge, 0.5, 1.5)))
+  // How many one of them holds off.
+  const each = clamp(1 / edge, 0.5, 1.5)
+  const free = Math.max(0, engaged - Math.round(screening * each))
+  screen.set(kind, Math.max(0, screening - (engaged - free) / each))
   const bombers = group(state, world, raid, part => level.parts.includes(part.index))
   if (free <= 0 || bombers.count <= 0) return false
   result.raidLost += lose(state, raid, bombers.indices, chance(state, free * 0.4 * (fighters.rating / 7) * bombers.fragility * swing()))
@@ -140,6 +147,7 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
   const watcher = watcherOver(state, world, raid.side === 'allies' ? 'japan' : 'allies', over)
   const toGo = warned ? (Math.max(0, distanceNmi(raid.position, over) - ATTACK_NMI) / Math.max(1, raid.knots)) * 3600 : 0
   const lastDrop = state.time + toGo + lastRelease(state, world, raid)
+  const screen: Screen = new Map()
   for (const patrol of patrols) {
     const station = stationOf(state, world, patrol)
     const sent = directed(state, world, watcher, patrol)
@@ -151,19 +159,22 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
     const aircraft = flightCount(raid)
     const share = aircraft / (aircraft + otherRaids(state, world, raid, over, station, sent))
     const free = Math.round(freeFighters(state, patrol) * share)
-    if (free <= 0) continue
+    // Those down among an earlier low raid when this one comes in as low go on to it.
+    let again = levels.some(level => level.altitudeFt <= LOW_FT) ? Math.round(lowFighters(state, world, patrol, state.time + toGo) * share) : 0
+    if (free + again <= 0) continue
     // Nobody directs them: all that were warned go for the lowest, which the ships show them.
     const drawn = !sent && warned && levels.some(level => level.altitudeFt <= LOW_FT)
     const going = drawn ? levels.filter(level => level.altitudeFt <= LOW_FT) : seen
     const climb = climbOf(state, world, patrol)
     let left = free
+    let moved = 0
     let deepest: { count: number; altitudeFt: number } | undefined
     const goFor = (level: Level, count: number, engaged: number, when: 'approach' | 'over'): void => {
       const entry = result.levels.find(each => each.kind === level.kind)
       if (count <= 0 || !entry) return
       left -= count
       const before = result.engaged
-      const among = fight(state, world, raid, patrol, level.kind, engaged, result)
+      const among = fight(state, world, raid, patrol, level.kind, engaged, result, screen)
       const met = result.engaged - before
       if (met > 0) {
         entry.engaged += met
@@ -173,6 +184,16 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
       if (sent) commit(state, world, patrol, raid, count, level.altitudeFt, lastDrop)
       if (!deepest || count > deepest.count) deepest = { count, altitudeFt: level.altitudeFt }
     }
+    /** Of the low ones, those that go for a level: all of them for a low one. */
+    const stayLow = (level: Level): number => {
+      if (level.altitudeFt > LOW_FT || again <= 0) return 0
+      const count = again
+      again = 0
+      left += count
+      moved += count
+      moveOn(state, world, patrol, state.time + toGo, count)
+      return count
+    }
     let total = going.reduce((sum, level) => sum + level.bombers + level.escorts, 0)
     for (const level of going) {
       const size = level.bombers + level.escorts
@@ -180,15 +201,17 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
       total -= size
       const entry = result.levels.find(each => each.kind === level.kind)
       if (entry && seen.includes(level)) entry.seen = true
-      goFor(level, count, chance(state, count * WARNED_SHARE * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
+      const already = stayLow(level)
+      goFor(level, count + already, already + chance(state, count * WARNED_SHARE * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
     }
     for (const level of low) {
       if (going.includes(level)) continue
       const count = Math.min(left, chance(state, (left * SURPRISED_SHARE) / low.length))
-      goFor(level, count, count, 'over')
+      const already = stayLow(level)
+      goFor(level, count + already, count + already, 'over')
     }
     // Undirected, the rest have gone after it too, whether or not they got into the fight.
-    if (!sent && deepest) commit(state, world, patrol, raid, free, deepest.altitudeFt, lastDrop)
+    if (!sent && deepest) commit(state, world, patrol, raid, free + moved, deepest.altitudeFt, lastDrop)
   }
   return result
 }
@@ -211,11 +234,12 @@ export function meetRetiring(state: SimState, world: World, raid: Flight, over: 
   const passed = met.levels.filter(level => level.engaged === 0)
   if (passed.length === 0) return
   const result: Interception = { engaged: 0, raidLost: 0, patrolLost: 0, levels: [] }
+  const screen: Screen = new Map()
   for (const patrol of patrolsOver(state, raid.side, over)) {
     for (const level of passed) {
       const engaged = chance(state, (freeFighters(state, patrol, raid.id) * SURPRISED_SHARE) / passed.length)
       const before = result.engaged
-      fight(state, world, raid, patrol, level.kind, engaged, result)
+      fight(state, world, raid, patrol, level.kind, engaged, result, screen)
       level.engaged += result.engaged - before
     }
   }
