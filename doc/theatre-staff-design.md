@@ -738,7 +738,7 @@ Rennell Island", read 23 December 2026; the last three measured from the data's 
   men enough to hold against what he could bring back in a week: three quarters of what is believed at the strongest of his bases
   within 1,440 miles, or within 600 where the side's own bombers would sink a convoy, and never more than 5,000, the most that got ashore on
   Guadalcanal in a week ("almost 5,000", 29 August to 4 September 1942, "Guadalcanal campaign"); at the odds of 1.5 his staff
-  would want. After a week's wait the men to take it will do.
+  would want. It is looked for in the 12 days before the landing's day; from that day the men to take it will do.
 
 ### 3.3 First repairs
 

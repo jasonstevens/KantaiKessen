@@ -9,7 +9,7 @@ import { OFF_BASE_NMI, menOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
-import { type Contest, dayAir, goTo, nightAt, pullsOut, tellPullingOut } from './contest.ts'
+import { type Contest, dayAir, goTo, nightAt, passesGuns, pullsOut, tellPullingOut } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { DAY_DANGER_NMI, addTypes, describeTypes, typesOfShips, weigh } from './risk.ts'
@@ -86,6 +86,7 @@ export function bombardTonight(state: SimState, world: World, contest: Contest):
     const { ships, loading } = outfit(world, port, fit, [...chosen, ...(cruiser ? [cruiser.ship] : [])], nmi)
     // An oiler would keep it from being in and out in a night, and it goes with a screen or not at all.
     if (loading.oilTons !== undefined || !chosen.every(ship => ships.includes(ship))) continue
+    if (passesGuns(state, world, side, data.bases[port.id]?.position ?? at, field, chosen)) continue
     const knots = Math.min(IN_KNOTS, ...ships.map(ship => (classOf(data, ship.id)?.machinery.maxSpeedKnots ?? IN_KNOTS) - 2))
     const soonest = state.time + (Math.max(0, nmi - WAIT_NMI) / PASSAGE_KNOTS + Math.min(nmi, WAIT_NMI) / knots) * 3600
     let arrive = nightAt(soonest, at).dusk + ARRIVE_AFTER_DUSK_SECONDS

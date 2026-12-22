@@ -146,8 +146,6 @@ const BACK_REACH_NMI = 5 * 24 * LANDING_KNOTS
 const BACK_BY_NIGHT_NMI = 600
 /** And no more than this: the most that got ashore in a week on Guadalcanal, "almost 5,000" by night from 29 August to 4 September 1942 ("Guadalcanal campaign"). */
 const BACK_MOST_MEN = 5000
-/** A landing waits this long past its day for men enough to hold what it takes. */
-const HOLD_WAIT_SECONDS = 7 * SECONDS_PER_DAY
 /** An oiler goes out to a force that has stopped for want of fuel, and fuels its ships up to this share of their tanks. */
 const RESCUE_FILL = 0.9
 /** She gives it up and comes home after this long out. */
@@ -1168,9 +1166,9 @@ export function dayOfTheatre(state: SimState, world: World): void {
       // One going in by night counts among those on at once from its first run: until then it takes no ships from the rest,
       // and goes by day if it can.
       if (there === 0 && contestFor(state, side, base.id)?.lastRun !== undefined && landsByRun(state, world, side, base, need)) continue
-      // Enough to hold it too; but fewer, if they can take it, rather than wait more than a week for them.
+      // Enough to hold it too, if they can be found before its day; from then on, enough to take it.
       const hold = there > 0 ? 0 : menToHold(state, world, side, base)
-      if ((hold > need && launch(state, world, side, base, hold, 'invade')) || ((hold <= need || state.time > due + HOLD_WAIT_SECONDS) && launch(state, world, side, base, need, 'invade'))) {
+      if ((hold > need && launch(state, world, side, base, hold, 'invade')) || ((hold <= need || state.time >= due) && launch(state, world, side, base, need, 'invade'))) {
         delete contestFor(state, side, base.id)?.first
         landings++
         begun++

@@ -9,7 +9,7 @@ import { foughtFor } from '../land/targets.ts'
 import { formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { menOf } from '../logistics/supply.ts'
-import type { BaseState, SimState, World } from '../state.ts'
+import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Risk } from '../unit/admiral.ts'
 import { SIDES, type Mission, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
@@ -341,6 +341,41 @@ export function wayBySea(world: World, from: Position, to: Position): number {
   return nmi
 }
 
+/** How finely a way is looked along for guns, in nautical miles. */
+const GUNS_LOOK_NMI = 2
+/** Guns no further than this from where a force is bound lie across its way in; those further off it can stand clear of. */
+const GUNS_ACROSS_NMI = 30
+
+/**
+ * Whether ships going from one place to another by sea would pass under coast guns as heavy as their own at an enemy
+ * base other than the one they are bound for, as Corregidor's lie across the way in to Manila.
+ */
+export function passesGuns(state: SimState, world: World, side: Side, from: Position, target: BaseState, ships: readonly ShipState[]): boolean {
+  const { data } = world
+  const to = data.bases[target.id]?.position
+  if (!to) return false
+  const own = Math.max(0, ...ships.flatMap(ship => (classOf(data, ship.id)?.main ?? []).map(mount => data.guns[mount.gun]?.calibreMm ?? 0)))
+  const batteries = state.bases.flatMap(base => {
+    const at = base.side !== side && base !== target ? (data.bases[base.id]?.marker ?? data.bases[base.id]?.position) : undefined
+    const known = at && gunsKnown(state, world, base)
+    return at && known && known.nmi > 0 && distanceNmi(at, to) <= GUNS_ACROSS_NMI && known.calibreMm >= own ? [{ at, nmi: known.nmi }] : []
+  })
+  if (batteries.length === 0) return false
+  let last = from
+  for (const point of findRoute(world.mask, from, to) ?? []) {
+    const nmi = distanceNmi(last, point)
+    for (const { at, nmi: reach } of batteries) {
+      // Only a leg that could come within their reach is looked along.
+      if (distanceNmi(last, at) - nmi > reach) continue
+      for (let along = 0; along < nmi + GUNS_LOOK_NMI; along += GUNS_LOOK_NMI) {
+        if (distanceNmi(destination(last, bearingDegrees(last, point), Math.min(along, nmi)), at) <= reach) return true
+      }
+    }
+    last = point
+  }
+  return false
+}
+
 /**
  * Forms and sails a barrier force for a base, of the lightest ships that are enough for what is expected, from the
  * base's station or another port near it, if it can be there in so many hours and the weighing lets it go.
@@ -367,6 +402,7 @@ function sendBarrier(state: SimState, world: World, side: Side, base: BaseState,
     let ships = strikingForce(fit, expected.worth * BARRIER_ODDS, expected.heavies)
     if (ships.length === 0) ships = strikingForce(fit, least, expected.heavies)
     if (ships.length === 0) continue
+    if (passesGuns(state, world, side, from, base, ships)) continue
     const speed = Math.max(knots, Math.min(24, ...ships.map(ship => (classOf(data, ship.id)?.machinery.maxSpeedKnots ?? 24) - 2)))
     const arrive = state.time + (straight / speed) * 3600
     const { dawn } = nightAt(arrive, at)

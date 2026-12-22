@@ -256,7 +256,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     run) and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
     odds a landing wins with few lost; at less it loses a third or more of its men), or one and a half times
-    once the base is 30 days overdue, never fewer than 800 men, and in the first week after its day enough to hold the place too
+    once the base is 30 days overdue, never fewer than 800 men, and before its day enough to hold the place too
     (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most); the fewest formations that will do, and
     keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party; with
     too few ships for it, as many of it go as they carry, if that is enough).
