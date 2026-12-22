@@ -893,6 +893,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  junsen: {
+    // ONI 222-J's sheet of the I-1 class, in its war loss section (June 1945), a small line plan cut from the Internet
+    // Archive's 300 dpi page scan (leaf 150), its paper stretched to white and enlarged threefold, everything outside
+    // her painted out.
+    file: 'junsen-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 189,
+    profile: { file: 'junsen-oni-222-j-1945-profile.png', waterlineLengthFt: 319.9, deck: 8, waterline: 251 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kaichu: {
     // ONI 222-J's "RO-35 class" page (printed page 90) (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan, its paper's tone
     // stretched to white, enlarged twofold and turned 0.05 degrees so her centre line lies level. Bow to the right.
@@ -1017,6 +1034,22 @@ const SOURCES: Record<string, Source> = {
     spars: 6,
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  kiraisen: {
+    // ONI 222-J's sheet of the I-121 class (June 1945), a small line plan cut from the Internet Archive's 300 dpi page
+    // scan (leaf 118), its paper stretched to white and enlarged twofold, everything outside her painted out.
+    file: 'kiraisen-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 189,
+    profile: { file: 'kiraisen-oni-222-j-1945-profile.png', waterlineLengthFt: 279.5, deck: 8, waterline: 289 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
@@ -1669,6 +1702,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  'ro-100': {
+    // ONI 222-J's sheet of the RO-100 class (June 1945), a small line plan cut from the Internet Archive's 300 dpi
+    // page scan (leaf 114), its paper stretched to white and enlarged twofold, everything outside her painted out.
+    file: 'ro-100-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'ro-100-oni-222-j-1945-profile.png', waterlineLengthFt: 199.8, deck: 8, waterline: 405 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   ryuho: {
     // Plate VII of the Naval Technical Mission to Japan's report S-06-1 (December 1945): a line drawing of her
     // flight deck's outline, her lifts and two sponsons, its two scanned halves joined on the drawing's own lines and
@@ -2080,6 +2129,22 @@ const SOURCES: Record<string, Source> = {
     paper: 200,
     tolerance: 0.6,
     spars: 2,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'type-l': {
+    // ONI 222-J's sheet of the RO-60 class (June 1945), a small line plan cut from the Internet Archive's 300 dpi page
+    // scan (leaf 110), its paper stretched to white and enlarged twofold, everything outside her painted out.
+    file: 'type-l-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'type-l-oni-222-j-1945-profile.png', waterlineLengthFt: 257.2, deck: 8, waterline: 315 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },

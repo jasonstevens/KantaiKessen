@@ -69,16 +69,23 @@ export const LINOLEUM: OffPlan = {
 /** A round outline through a few points read off a plan (Catmull-Rom), so that it runs without corners. */
 export function curve(points: readonly Point[], per = 5): Point[] {
   const out: Point[] = []
+  // The spline is centripetal, so a short span beside a long one doesn't overshoot into a nick.
+  const mirrored = (a: Point, b: Point): Point => [2 * a[0] - b[0], 2 * a[1] - b[1]]
+  const knot = (a: Point, b: Point): number => Math.max(1e-6, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])))
   for (let i = 0; i + 1 < points.length; i++) {
     const b = points[i]!
     const c = points[i + 1]!
-    const a = points[i - 1] ?? b
-    const d = points[i + 2] ?? c
-    for (let k = 0; k < per; k++) {
-      const t = k / per
-      const at = (j: 0 | 1): number => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3)
-      out.push([at(0), at(1)])
+    const a = points[i - 1] ?? mirrored(b, c)
+    const d = points[i + 2] ?? mirrored(c, b)
+    const before = knot(a, b)
+    const span = knot(b, c)
+    const after = knot(c, d)
+    const at = (j: 0 | 1, t: number): number => {
+      const from = span * ((b[j] - a[j]) / before - (c[j] - a[j]) / (before + span)) + c[j] - b[j]
+      const to = span * ((d[j] - c[j]) / after - (d[j] - b[j]) / (span + after)) + c[j] - b[j]
+      return b[j] + from * t + (3 * (c[j] - b[j]) - 2 * from - to) * t ** 2 + (2 * (b[j] - c[j]) + from + to) * t ** 3
     }
+    for (let k = 0; k < per; k++) out.push([at(0, k / per), at(1, k / per)])
   }
   return [...out, points[points.length - 1]!]
 }

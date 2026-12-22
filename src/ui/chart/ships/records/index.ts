@@ -69,6 +69,7 @@ import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
 import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { java } from './java.ts'
+import { junsen } from './junsen.ts'
 import { kaga } from './kaga.ts'
 import { kagero, kagero1943, kagero1944 } from './kagero.ts'
 import { kaichu } from './kaichu.ts'
@@ -78,6 +79,7 @@ import { katori, katori1942, katoriEscort } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
 import { kingGeorgeV1944 } from './king-george-v-1944.ts'
+import { kiraisen } from './kiraisen.ts'
 import { kitakami, kitakamiKaiten, kitakamiTransport } from './kitakami.ts'
 import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
@@ -121,6 +123,7 @@ import { prinzEugen } from './prinz-eugen.ts'
 import { ranger } from './ranger.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
+import { ro100 } from './ro-100.ts'
 import { rodney } from './rodney.ts'
 import { rudderow } from './rudderow.ts'
 import { ryuho } from './ryuho.ts'
@@ -151,6 +154,7 @@ import { typeCEscort } from './type-c-escort.ts'
 import { typeDEscort } from './type-d-escort.ts'
 import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
+import { typeL } from './type-l.ts'
 import { typeXb } from './type-xb.ts'
 import { hiburi, ukuru } from './ukuru.ts'
 import { unryu } from './unryu.ts'
@@ -253,6 +257,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   java,
   jintsu: sendai,
   'john-c-butler': rudderow,
+  junsen,
   kaga,
   kagero,
   'kagero-1943': kagero1943,
@@ -269,6 +274,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kent,
   'king-george-v': kingGeorgeV,
   'king-george-v-1944': kingGeorgeV1944,
+  kiraisen,
   kitakami,
   'kitakami-kaiten': kitakamiKaiten,
   'kitakami-transport': kitakamiTransport,
@@ -320,6 +326,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   renown,
   repulse: renown,
   revenge,
+  'ro-100': ro100,
   rodney,
   'rodney-1943': rodney,
   'rodney-1944': rodney,
@@ -363,6 +370,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-ixc-40': typeIxc40,
   'type-ixd1-transport': typeIxd1Transport,
   'type-ixd2': typeIxd2,
+  'type-l': typeL,
   'type-xb': typeXb,
   ukuru,
   unryu,
