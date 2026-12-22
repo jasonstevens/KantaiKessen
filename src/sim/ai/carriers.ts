@@ -75,8 +75,8 @@ const CARRIERS_TOGETHER: Record<Side, number> = { allies: 3, japan: 4 }
 const FRONT_NMI = 1600
 const FRONT_SECONDS = 60 * SECONDS_PER_DAY
 /** Carriers are not kept at a port nearer an enemy airfield than this, nor one with less oil than this. */
-const SAFE_NMI = 800
-const STATION_OIL_TONS = 10_000
+export const SAFE_NMI = 800
+export const STATION_OIL_TONS = 10_000
 /** Nor at one this near one of the enemy's fleet bases. */
 const FLEET_BASE_NMI = 1000
 /** Nor at one this near a base the enemy has lately taken: the front is coming that way. */
@@ -111,9 +111,16 @@ const PASSAGE_NMI = 4500
  * The enemy's airfields that have aircraft on them. The staff knows where his air groups are based, as it knows
  * his order of battle; an empty strip is no danger to a carrier.
  */
-function airfields(state: SimState, world: World, side: Side): Position[] {
+export function airfields(state: SimState, world: World, side: Side): Position[] {
   const manned = new Set(state.squadrons.flatMap(squadron => (squadron.side !== side && 'baseId' in squadron.home && squadron.strength > 0 ? [squadron.home.baseId] : [])))
   return state.bases.flatMap(base => (base.side !== side && manned.has(base.id) && world.data.bases[base.id] ? [world.data.bases[base.id]!.position] : []))
+}
+
+/** Tells whether a place is out of the enemy's reach: far from every airfield he has aircraft on and from his fleet bases, where his own fleet lies, whatever aircraft are known to be on them. */
+export function outOfReach(state: SimState, world: World, side: Side): (at: Position) => boolean {
+  const fields = airfields(state, world, side)
+  const fleets = state.bases.flatMap(base => (base.side !== side && world.data.bases[base.id]?.port === 'fleetBase' ? [world.data.bases[base.id]!.position] : []))
+  return at => fields.every(field => distanceNmi(field, at) >= SAFE_NMI) && fleets.every(each => distanceNmi(each, at) >= FLEET_BASE_NMI)
 }
 
 /** The carriers of a side with aircraft to fly. */
@@ -140,9 +147,9 @@ function carriersAt(state: SimState, world: World, side: Side, baseId: string, f
   return { fit, carriers: fit.filter(each => FLEET_CARRIERS.has(each.type) && flies.has(each.ship.id)).slice(0, CARRIERS_TOGETHER[side]).map(each => each.ship) }
 }
 
-/** A carrier force from a base, with what escort it has, fuelled to go so far and back. */
-function form(state: SimState, world: World, side: Side, base: BaseState, found: ReturnType<typeof carriersAt>, nmi: number, name: string): TaskForce | undefined {
-  const able = outfit(world, base, found.fit, [...found.carriers, ...take(found.fit, 'heavyCruiser', 2), ...take(found.fit, 'lightCruiser', 1), ...take(found.fit, 'destroyer', 6)], nmi)
+/** A carrier force from a base, with its screen, fuelled to go so far and back; with none if need be where it is to get away (`alone`). */
+function form(state: SimState, world: World, side: Side, base: BaseState, found: ReturnType<typeof carriersAt>, nmi: number, name: string, alone = false): TaskForce | undefined {
+  const able = outfit(world, base, found.fit, [...found.carriers, ...take(found.fit, 'heavyCruiser', 2), ...take(found.fit, 'lightCruiser', 1), ...take(found.fit, 'destroyer', 6)], nmi, alone)
   if (!able.ships.some(ship => found.carriers.includes(ship))) return undefined
   const force = formTaskForce(state, world, side, base.id, able.ships, name, able.loading)
   return typeof force === 'string' ? undefined : force
@@ -254,7 +261,7 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
       // Not against carriers it would not seek battle with, nor under his airfields.
       const fights = weightOf(world, found.carriers.map(ship => ship.id), flies) >= covering * SEEK_ODDS && !fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)
       if (!fights && base.id !== id) continue
-      const force = form(state, world, side, base, found, Math.max(nmi, distanceNmi(at, data.bases[home]?.position ?? at) / 2), `${nameOf(world, fights ? id : home)} carrier force`)
+      const force = form(state, world, side, base, found, Math.max(nmi, distanceNmi(at, data.bases[home]?.position ?? at) / 2), `${nameOf(world, fights ? id : home)} carrier force`, !fights)
       if (!force) continue
       if (!fights) {
         order(state, world, force, { kind: 'retire', base: home }, `The staff has sent the carriers at ${nameOf(world, id)} away to ${nameOf(world, home)}: the enemy is landing there.`)
@@ -273,7 +280,6 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
  */
 function station(state: SimState, world: World, side: Side, flies: Set<string>): void {
   const data = world.data
-  const fields = airfields(state, world, side)
   const lost: Position[] = []
   const events: { at: Position; weight: number }[] = []
   for (const base of state.bases) {
@@ -298,9 +304,8 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     }
     return sum
   }
-  // His fleet bases, where his own fleet lies, whatever aircraft are known to be on them.
-  const fleets = state.bases.flatMap(base => (base.side !== side && data.bases[base.id]?.port === 'fleetBase' ? [data.bases[base.id]!.position] : []))
-  const safe = (at: Position): boolean => fields.every(field => distanceNmi(field, at) >= SAFE_NMI) && lost.every(each => distanceNmi(each, at) >= BEHIND_NMI) && fleets.every(each => distanceNmi(each, at) >= FLEET_BASE_NMI)
+  const clear = outOfReach(state, world, side)
+  const safe = (at: Position): boolean => clear(at) && lost.every(each => distanceNmi(each, at) >= BEHIND_NMI)
   // The ports by a front: enough has happened near them, and they are out of the enemy's reach.
   const ports: { base: BaseState; at: Position; fleetBase: boolean; safe: boolean; heat: number; navy: Navy | undefined }[] = []
   for (const base of state.bases) {

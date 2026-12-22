@@ -108,10 +108,22 @@ function theatre(state: SimState, world: World): void {
   updateEngagements(state, world)
 }
 
+/**
+ * The staff's day as the war opens, so that what is due on the opening day is ordered on it and not a day later. Its
+ * orders only: supplies, arrivals, repairs and the fighting ashore count a day once it has passed.
+ */
+function openingDay(state: SimState, world: World): void {
+  dayOfConvoys(state, world)
+  dayOfPatrols(state, world)
+  dayOfAdmirals(state, world)
+  dayOfTheatre(state, world)
+}
+
 /** Advances the war by one tick: a second while ships are close enough to fight, a theatre tick otherwise. */
 export function tick(state: SimState, world: World): void {
   // The war is over: nothing moves.
   if (state.ended) return
+  if (state.scenario !== undefined && state.time === state.startTime) openingDay(state, world)
   syncRebuilds(state, world)
   airActionStep(state, world)
   if (state.hot) {

@@ -120,8 +120,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   order of battle, not what has happened to a garrison since. An estimate of the enemy's fleet from contacts and
   claimed sinkings is not built: it goes after a contact on what the contact report says.
 - **Each day** (`dayOfTheatre`), in this order:
-  - A force lying stopped at sea with nothing to do is brought into the nearest port (for the player's side, only one they
-    have handed over).
+  - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
+    over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his
+    fleet bases, or that the side's own aircraft hold (more of them within 200 miles of it than he has within 800), else
+    the nearest with the oil. Kiska, five miles off, is no place for a fleet; Saigon is.
   - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
     aim that have men to spare) and too few ships to carry them, from the nearest base with ships that is not
     one of them; two forces a day.
@@ -141,8 +143,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     with the fight still on: transports don't lie off a beach under the enemy's aircraft. A covering force of battleships and cruisers comes from within
     1,000 nautical miles of the staging base and stays 16 days. Where the landing wants 3,000 men or more,
     carriers from within 2,500 nautical miles raid the base first.
-  - A fresh contact (seen within six hours, classified) within 600 nautical miles of a base is gone after by the
-    gunships there, if they are worth half as much again as it is reported to be; two such in a day.
+  - A fresh contact (seen within six hours, classified) within 600 nautical miles of a base is gone after by
+    gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
+    are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
+    a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.
   - Every 14 days, carriers in port raid the enemy base nearest them that has ships or an airfield, standing
     170 nautical miles off for two days. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
@@ -151,10 +155,17 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   once a day by daylight, chases), and comes home when it is done, when the base it was bound for has changed
   hands, or when a ship of it has only the fuel to get back. A force in action is fought by the battle AI and
   given no orders, but a landing force that has reached its beach lands under fire.
+- **The screen.** No force sails with a carrier, battleship or heavy cruiser and no destroyer: two destroyers go for
+  each heavy ship where the port has them, up to twelve, and with none the heavy ships stay in. Landings and
+  covering forces leave the carriers in a port the destroyers they will want. Only carriers getting away from a base that is
+  being landed on may go alone.
+- **The first day.** The staff's day runs once as the war opens, so what is due on the opening day is ordered on it.
 - **Fuel.** A ship goes on an operation only if she can steam out and back; where some of a force can't and the
   base has an oiler or a tanker and the oil, one goes with them loaded, and the force keeps to 14 knots. A force
   picks the fastest economical speed its fuel allows for the whole trip. One that still runs dry has an oiler
-  sent out to it, by whichever staff runs the side's convoys.
+  sent out to it, by whichever staff runs the side's convoys: not to a submarine, not within 300 miles of an enemy
+  port or of an airfield he has aircraft on, not within a week of the last one sent to it being sunk, and with an
+  escort if the force lies more than 300 miles from any base of the side's.
 - **Fuel at sea (13 December 2026, `hourOfStaffFuel` in `src/sim/ai/theatre.ts`).** Each hour, for every force the
   side's AI or the player's staff runs (the enemy's all; the player's staff forces, and the opening's forces at sea
   while "Fleet operations" is left to the staff), a force that can't make its way with 15% in hand meets the
@@ -174,6 +185,9 @@ mounted from it. Before, the staff lifted the garrison of Guadalcanal back off i
 Japan's first counter-landing already made, to take Tulagi, and Japan walked back in (`doc/verification.md`,
 "Headless wars as run"). Holding every newly taken base, in whole or by half, was tried first and stalled Japan's
 opening, which goes down the Indies with the same detachments.
+
+22 December 2026: a base newly taken holds its men for the 120 days too, as `doc/theatre-staff-design.md` (R5) has it.
+What that did to the opening is in `doc/verification.md` ("The theatre staff, step by step").
 
 ### Typhoons
 
