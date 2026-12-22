@@ -120,6 +120,16 @@ function HullPlan({ ship, detail, rows, topside, named, label }: HullPlanProps) 
   const side = hull.map(([along, wide]) => [along, (wide / widest) * HALF] as const)
   const path = `M${side.map(([along, wide]) => `${along.toFixed(2)} ${(-wide).toFixed(2)}`).join('L')}L${side.toReversed().map(([along, wide]) => `${along.toFixed(2)} ${wide.toFixed(2)}`).join('L')}Z`
   const long = 100 / detail.sections
+  const nameSize = Math.min(1.9, long * 0.26)
+  /** Whether her side at a space is far enough out for its name to be read there. */
+  const hasRoom = (x: number, y: number, name: string): boolean => {
+    const reach = (name.length * nameSize * 0.6) / 2
+    return [x - reach, x + reach].every(at => {
+      const next = side.findIndex(([along], index) => index > 0 && Math.min(along, side[index - 1]![0]) <= at && at <= Math.max(along, side[index - 1]![0]))
+      const [a, b] = [side[next - 1], side[next]]
+      return a !== undefined && b !== undefined && a[1] + ((b[1] - a[1]) * (at - a[0])) / (b[0] - a[0] || 1) >= Math.abs(y) + nameSize / 2
+    })
+  }
   const clip = `hull-${ship.id}-${rows.length}-${topside ? 'deck' : 'hold'}`
   return (
     <svg className={named ? 'dc-plan named' : 'dc-plan'} viewBox={`-1 ${-HALF - 3.4} 102 ${2 * HALF + 4.4}`} role="group" aria-label={label}>
@@ -146,7 +156,7 @@ function HullPlan({ ship, detail, rows, topside, named, label }: HullPlanProps) 
               {compartment.fire > 0.05 && <rect className="dc-flame" x={x} y={y} width={long} height={deep} opacity={0.4 + 0.6 * compartment.fire} />}
               {compartment.breached && <rect className="dc-breached" x={x + 0.3} y={y + 0.3} width={long - 0.6} height={deep - 0.6} />}
               {compartment.riddled && !compartment.breached && <rect className="dc-breached dc-riddled" x={x + 0.3} y={y + 0.3} width={long - 0.6} height={deep - 0.6} />}
-              {named && long >= 5 && (deep >= 4 || halved) && <text className="dc-kind" x={x + long / 2} y={y + deep / 2}>{COMPARTMENT_SHORT[compartment.kind]}</text>}
+              {named && long >= 5 && (deep >= 4 || halved) && hasRoom(x + long / 2, y + deep / 2, COMPARTMENT_SHORT[compartment.kind]) && <text className="dc-kind" fontSize={nameSize} x={x + long / 2} y={y + deep / 2}>{COMPARTMENT_SHORT[compartment.kind]}</text>}
             </g>
           )
         }))}
@@ -309,7 +319,7 @@ function figures(detail: ShipDetail): PanelTile[] {
 
 function Tiles({ tiles }: { tiles: PanelTile[] }) {
   return (
-    <dl className="panel-tiles" style={{ gridTemplateColumns: `repeat(${tiles.length}, minmax(0, 1fr))` }}>
+    <dl className={`panel-tiles dc-tiles-${tiles.length}`}>
       {tiles.map(tile => (
         <div key={tile.label} className="panel-tile">
           <dt>{tile.label}</dt>
@@ -356,21 +366,23 @@ export function DamageControl({ ship, detail, time, conned, onDecide, large, onL
         <Tiles tiles={whole} />
         {detail.abandoned && <p className="warning">Abandoned: no one is fighting the damage.</p>}
         <div className="dc-columns">
-          <div className="dc-main">
+          <div className="dc-spaces">
             <h4>Compartments <span className="hint">Sections are numbered from the bow, at the right.</span></h4>
             {plans}
             {LEGEND}
+          </div>
+          <div className="dc-told">
             <h4>As it happened</h4>
             <Log detail={detail} />
           </div>
           <div className="dc-side">
-            <Decisions detail={detail} time={time} conned={conned} onDecide={onDecide} />
             <h4>Steam, power and systems</h4>
             <Systems detail={detail} />
             <h4>Repair parties</h4>
             <Parties detail={detail} />
           </div>
         </div>
+        <Decisions detail={detail} time={time} conned={conned} onDecide={onDecide} />
       </section>
     )
   }

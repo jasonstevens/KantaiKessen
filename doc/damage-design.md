@@ -1082,6 +1082,35 @@ The rest:
 - **What the player sees** (step 9): no "Hull broken", since a ship whose hull breaks has sunk; the messages are one new
   kind, "Ship badly damaged".
 
+**The second round (23 December 2026).** The first build lost American destroyers too seldom to one torpedo, carriers too seldom to
+their own petrol, and cruisers and battleships too often to shells and bombs. The causes, and what was changed, all of it the
+builder's (Claude's) calls:
+
+- **Sections are 10 m long in destroyers and escorts**, one machinery space each, as W50's bulkheads have them (29 to 36 ft). At 13 m a
+  Benson had three such spaces for four, and a blast reached too few bulkheads. Her draught is what floats her weight at a block of 0.50
+  (Hambleton), where the data's is "at most", to the foot of the screws. The same rule serves both navies.
+- **A shaft thrown out of line** tears the next bulkhead it runs through one time in two: a further space flooded so in five ships of ten
+  (Beatty, Wadleigh, Chevalier when she was rammed, Canberra, Houston; not Hambleton, La Vallette, Denver, Independence or Reno).
+- **More machinery spaces flooded than she bears** now multiplies the girder's hazard by 20, not 10. Beatty and Fechteler broke in some six
+  hours of it between them, which is about 0.3 an hour; this gives a third of that.
+- **Trim** goes by the waterplane's own inertia. The rule before, a hundredth of the displacement to the centimetre, trimmed every ship two
+  or three times too far. Killen, some 700 tons forward, trimmed about nine feet [W51]: 75 tonne-metres a centimetre, where the old
+  rule gave 29 and this gives 68.
+- **A hole above the water is on one side.** A list puts the holes of one side under and lifts the other's clear; before, all were taken as on the low side.
+- **A warship's reserve of buoyancy** is 0.48 of her hull between waterline and main deck, in place of a share of displacement by type (M1).
+  That is Aaron Ward's; Houston floated at 0.36. It keeps destroyers where they were (0.65 to 0.8 of displacement), and raises cruisers (0.52 to about 0.6) and fleet
+  carriers (0.40, a guess, to about 0.55). Merchant hulls and escort carriers keep the old guesses.
+- **A bomb blows out the side** only of a ship with less than two decks above the water, since it bursts one deck down; and what bursts
+  in a hangar opens no way for water, nor does what bursts over an armoured deck open that deck.
+- **A torpedo hit notes what is in a carrier's hangar**, as a bomb hit did; before, the aircraft and weapons aboard a torpedoed ship counted for nothing.
+- **Petrol opened in use goes on leaking as it burns**, and explodes in minutes (Soryu); before, it burned once and was spent. Fleet carriers
+  have tanks before and abaft the machinery (Franklin's "forward" and "after" systems [W56]); others keep one group, forward.
+- **A vapour explosion** reaches as far along the hangar as the vapour has filled the ship, and the petrol it throws there burns as aircraft do.
+
+W50 counts 24 of 31 destroyers lost, but that includes ships hit by more than one torpedo or by other weapons. By the Bureau's three summaries,
+October 1941 to December 1944, a single torpedo amidships lost about 10 of 13 and one near an end about half, most of those later or by another hand
+(rammed, scuttled, a magazine, broken weeks after).
+
 **Corrections to the text above.** Shinano is in the data after all, with her class, so her case runs. A shell's hole
 does not take over half an hour to fill a cruiser's wing tank, as 8.1 has it: the tank is too small. The rule's test
 fills a fireroom.

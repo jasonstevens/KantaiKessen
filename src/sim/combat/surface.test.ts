@@ -155,10 +155,10 @@ describe('torpedo tubes along the sides', () => {
 })
 
 describe('a large torpedo', () => {
-  /** How many of 24 ships are lost within four hours of so many hits. */
-  const lost = (id: string, hits: number): number => {
+  /** The share of so many ships lost within four hours of so many hits. */
+  const lost = (id: string, hits: number, ships: number): number => {
     let count = 0
-    for (let seed = 1; seed <= 24; seed++) {
+    for (let seed = 1; seed <= ships; seed++) {
       const state = meeting(DAY, { ships: ['aoba'] }, { ships: [id] }, 200, seed)
       const ship = shipOf(state, id)
       for (let hit = 0; hit < hits; hit++) applyTorpedoHit({ state, world }, ship, { warheadKg: 490, along: ((seed * 7919 + hit * 5051) % 1000) / 1000, from: 'port' })
@@ -168,15 +168,16 @@ describe('a large torpedo', () => {
       }
       if (ship.sunk) count++
     }
-    return count
+    return count / ships
   }
 
-  it('sinks a cruiser now and then, and two of them mostly do', () => {
-    const one = lost('java', 1)
+  it('sinks a cruiser now and then, and two of them far oftener', () => {
+    // One is a few in a hundred, by her magazines alone, so it takes a hundred to see any.
+    const one = lost('java', 1, 96)
     expect(one).toBeGreaterThan(0)
-    expect(one).toBeLessThan(12)
-    expect(lost('java', 2)).toBeGreaterThan(one + 5)
-  })
+    expect(one).toBeLessThan(0.5)
+    expect(lost('java', 2, 24)).toBeGreaterThan(one + 5 / 24)
+  }, 60_000)
 })
 
 describe('a carrier with her hangar alight', () => {

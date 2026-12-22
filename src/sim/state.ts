@@ -151,6 +151,8 @@ export interface ShipDamage {
   leak: number[]
   /** The area of the holes in the side of each compartment above the waterline, in square metres: they pass the sea only when it reaches them. */
   riddled: number[]
+  /** How much of that is in her port side; the rest is in her starboard. A list puts one under and lifts the other clear. */
+  riddledPort: number[]
   /** Set at her first hit: whether her doors, hatches and scuttles stand open, as they do in a ship caught unready, and until when. */
   doors?: { open: boolean; until: SimTime }
   /** What is torn between two compartments, in square metres, by their numbers as "3/7", the lower first. */
@@ -161,8 +163,8 @@ export interface ShipDamage {
   girder: { atM: number; loss: number; holeM: number }[]
   /** The end she has lost, and the section it is gone from. */
   ends?: { bow?: number; stern?: number }
-  /** How her petrol for aircraft stood when she was first hit; since when it has leaked from her tanks, and how full of its vapour she is, 0 to 1; and whether it has burnt or exploded. */
-  fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true }
+  /** How her petrol for aircraft stood when she was first hit; since when it has leaked from her tanks, and how full of its vapour she is, 0 to 1; whether it has burnt or exploded; and the compartment of the tanks that leak. */
+  fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true; tanks?: number }
   /** Armed aircraft, and weapons lying loose, where a hangar fire can reach them. */
   ordnance?: number
   /** When one last went off. */

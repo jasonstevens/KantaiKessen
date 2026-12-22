@@ -45,17 +45,31 @@ function caughtUnready({ state }: Context, ship: ShipState): boolean {
   return taskForce.readyAt === undefined ? state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) : taskForce.readyAt > state.time
 }
 
+/** Holes her side above the waterline: on one side, or half on each. */
+export function holeSide(damage: ShipDamage, index: number, m2: number, side?: 'port' | 'starboard'): void {
+  damage.riddled[index] = (damage.riddled[index] as number) + m2
+  damage.riddledPort[index] = (damage.riddledPort[index] as number) + (side === 'port' ? m2 : side === undefined ? m2 / 2 : 0)
+}
+
+/** Stops up so much of what is open there, on both sides alike. */
+function stop(damage: ShipDamage, index: number, m2: number): void {
+  const was = damage.riddled[index] as number
+  if (was <= 0) return
+  damage.riddled[index] = Math.max(0, was - m2)
+  damage.riddledPort[index] = (damage.riddledPort[index] as number) * ((damage.riddled[index] as number) / was)
+}
+
 /** At her first hit, the doors and scuttles of a ship caught unready are open. */
 export function findDoors(context: Context, ship: ShipState, model: ShipModel, damage: ShipDamage): void {
   if (damage.doors) return
   damage.doors = { open: caughtUnready(context, ship), until: context.state.time + CLOSE_UP_SECONDS }
-  if (damage.doors.open) for (const c of model.compartments) if (c.level === 'deck') damage.riddled[c.index] = (damage.riddled[c.index] as number) + SCUTTLES_M2
+  if (damage.doors.open) for (const c of model.compartments) if (c.level === 'deck') holeSide(damage, c.index, SCUTTLES_M2)
 }
 
 /** Once her crew is closed up they are shut. */
 function shutDoors(model: ShipModel, damage: ShipDamage): void {
   if (damage.doors) damage.doors.open = false
-  for (const c of model.compartments) if (c.level === 'deck') damage.riddled[c.index] = Math.max(0, (damage.riddled[c.index] as number) - SCUTTLES_M2)
+  for (const c of model.compartments) if (c.level === 'deck') stop(damage, c.index, SCUTTLES_M2)
 }
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180
@@ -68,14 +82,14 @@ export function seaAt(context: Context, ship: ShipState): number {
   return Math.min(1, Math.max(0.2, 0.2 * (seaState - 2)))
 }
 
-/** How deep the sea stands against a space above the waterline: in metres at her low side, and the share of the space that lies below it. */
-export function immersionAt(model: ShipModel, damage: ShipDamage, compartment: Compartment): { edgeM: number; share: number } {
+/** How deep the sea stands against a space above the waterline: in metres at her low side and her high, and the share of the space that lies below it. */
+export function immersionAt(model: ShipModel, damage: ShipDamage, compartment: Compartment): { edgeM: number; highEdgeM: number; share: number } {
   const sinkageM = damage.floodTons / (TONS_PER_M3 * WATERPLANE * model.lengthM * model.beamM)
   const middle = sinkageM + (damage.trimM * compartment.xM) / model.lengthM
   const heeled = (model.beamM / 2) * Math.tan(radians(Math.min(80, Math.abs(damage.list))))
   let share = 0
   for (const across of [-0.8, -0.4, 0, 0.4, 0.8]) share += Math.min(1, Math.max(0, (middle + across * heeled) / model.freeboardM)) / 5
-  return { edgeM: middle + heeled, share }
+  return { edgeM: middle + heeled, highEdgeM: middle - heeled, share }
 }
 
 const pair = (a: number, b: number): string => (a < b ? `${a}/${b}` : `${b}/${a}`)
@@ -84,6 +98,11 @@ const pair = (a: number, b: number): string => (a < b ? `${a}/${b}` : `${b}/${a}
 export function tear(damage: ShipDamage, a: number, b: number, m2: number): void {
   const key = pair(a, b)
   damage.torn[key] = (damage.torn[key] ?? 0) + m2
+}
+
+/** How much of the bulkhead or deck between two spaces is torn open. */
+export function tornBetween(damage: ShipDamage, a: number, b: number): number {
+  return damage.torn[pair(a, b)] ?? 0
 }
 
 /** A space's neighbours below the waterline, in the order the parties see to its boundaries with them. */
@@ -113,10 +132,14 @@ const SHORE_M2 = 0.00002
 /** A party works at a flooding space: its holes to the sea if they are small enough, then its boundaries, then what is torn. */
 export function shore(model: ShipModel, damage: ShipDamage, index: number, work: number): void {
   const c = model.compartments[index] as Compartment
-  for (const holes of [damage.breach, damage.riddled]) {
-    const hole = holes[index] as number
-    if (hole <= 0 || hole >= 1.5) continue
-    holes[index] = Math.max(0, hole - PATCH_M2 * work)
+  const breach = damage.breach[index] as number
+  if (breach > 0 && breach < 1.5) {
+    damage.breach[index] = Math.max(0, breach - PATCH_M2 * work)
+    return
+  }
+  const riddled = damage.riddled[index] as number
+  if (riddled > 0 && riddled < 1.5) {
+    stop(damage, index, PATCH_M2 * work)
     return
   }
   if (c.level === 'hold' && (damage.boundary[index] as number) < holdsBeside(model, c).length * BOUNDARY_SECONDS) {
@@ -171,7 +194,7 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
       continue
     }
     const riddled = damage.riddled[index] as number
-    const { edgeM, share } = immersionAt(model, damage, c)
+    const { edgeM, highEdgeM, share } = immersionAt(model, damage, c)
     deckShare.set(index, share)
     if (riddled > 0) {
       sea ??= seaAt(context, ship)
@@ -179,7 +202,12 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
     }
     // Water stands inside no higher than the sea does outside: it runs in through what is under, or back out.
     const inside = fraction(model, damage, index)
-    if (inside < share && riddled > 0 && edgeM > 0) add(index, Math.min((share - inside) * c.floodableM3, ORIFICE * riddled * Math.min(1, edgeM / model.freeboardM) * Math.sqrt(GRAVITY * edgeM) * seconds))
+    if (inside < share && riddled > 0 && edgeM > 0) {
+      const port = damage.riddledPort[index] as number
+      const [low, high] = damage.list < 0 ? [port, riddled - port] : [riddled - port, port]
+      const through = (m2: number, deepM: number): number => (deepM > 0 ? ORIFICE * m2 * Math.min(1, deepM / model.freeboardM) * Math.sqrt(GRAVITY * deepM) : 0)
+      add(index, Math.min((share - inside) * c.floodableM3, (through(low, edgeM) + through(high, highEdgeM)) * seconds))
+    }
     else if (inside > share) add(index, -Math.min((inside - share) * c.floodableM3, ORIFICE * (riddled * inside + SCUPPER_M2) * Math.sqrt(2 * GRAVITY * (inside - share) * c.heightM) * seconds))
   }
   for (const c of model.compartments) {
@@ -207,7 +235,10 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
 function pass(model: ShipModel, damage: ShipDamage, a: Compartment, b: Compartment, deckShare: Map<number, number>, seconds: number): void {
   const [fullA, fullB] = [fraction(model, damage, a.index), fraction(model, damage, b.index)]
   if (fullA === 0 && fullB === 0) return
-  let area = (damage.doors?.open ? DOORS_M2 : 0) + (damage.leak[a.index] as number) + (damage.leak[b.index] as number) + (damage.torn[pair(a.index, b.index)] ?? 0)
+  // What splinters have made of the decks and bulkheads over an armoured deck, they haven't made of it.
+  const kept = a.level !== b.level && model.armouredDeck && a.section >= model.citadel[0] && a.section <= model.citadel[1]
+  const leaks = (c: Compartment): number => (kept && c.level === 'deck' ? 0 : (damage.leak[c.index] as number))
+  let area = (damage.doors?.open ? DOORS_M2 : 0) + leaks(a) + leaks(b) + (damage.torn[pair(a.index, b.index)] ?? 0)
   if (a.level === b.level) {
     const [from, to, fullFrom, fullTo] = fullA > fullB ? [a, b, fullA, fullB] : [b, a, fullB, fullA]
     if (a.level === 'hold' && fullFrom > 0.5 && !damage.deliberate.includes(from.index) && !bounded(model, damage, from, to.index)) area += SEEP_M2

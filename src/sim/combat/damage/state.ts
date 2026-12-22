@@ -22,6 +22,12 @@ const LIST_STEP = 0.02
 /** A hull's waterplane as a share of her length times her beam, and its moment of inertia as a share of a rectangle's (judgement: usual for fine hulls). */
 export const WATERPLANE = 0.7
 const WATERPLANE_INERTIA = 0.55
+/**
+ * The same waterplane's inertia along her, against beam times the cube of the length: what holds her against trimming (the usual line for a
+ * waterplane this full, 0.1216 of its fullness less 0.041). Killen, flooded solid over a quarter of her length forward, some 700 tons, trimmed
+ * about 9 ft: some 75 tonne-metres a centimetre, where this gives 68. A hundredth of her displacement, the rule here before, gave 29.
+ */
+const WATERPLANE_LENGTHWISE = 0.044
 const LOG_LENGTH = 40
 /** The share of a ship's company left in her as a salvage party. */
 export const SALVAGE_SHARE = 0.2
@@ -44,6 +50,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     breach: zeros(model.compartments.length),
     leak: zeros(model.compartments.length),
     riddled: zeros(model.compartments.length),
+    riddledPort: zeros(model.compartments.length),
     torn: {},
     boundary: zeros(model.compartments.length),
     girder: [],
@@ -176,8 +183,7 @@ export function stability(model: ShipModel, damage: ShipDamage): { list: number;
     }
     list = (side * Math.atan(capsizes ? CAPSIZE_TANGENT : high) * 180) / Math.PI
   }
-  // The moment to change trim a centimetre is about a hundredth of the displacement.
-  const trimM = pitch / (displacement / 100) / 100
+  const trimM = pitch / (WATERPLANE_LENGTHWISE * TONS_PER_M3 * model.beamM * model.lengthM ** 2)
   // What is left of her stability for the first degree or two.
   const gmM = (model.displacementTons * model.gmM + steadying) / displacement - loose.reduce((sum, { tonsPerM2, widthM }) => sum + (tonsPerM2 * widthM ** 3) / 12, 0) / displacement
   return { list, trimM, floodTons: tons, gmM, capsizes }

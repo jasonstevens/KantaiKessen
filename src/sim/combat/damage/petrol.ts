@@ -3,7 +3,7 @@ import { readinessOf } from '../../air/readiness.ts'
 import type { ShipClass } from '../../data/schema.ts'
 import type { ShipDamage, ShipState } from '../../state.ts'
 import type { DamageControl } from '../crews.ts'
-import { type Compartment, type ShipModel, deckOf } from '../shipModel.ts'
+import { type Compartment, KEEPS_OUT_MM, type ShipModel, deckOf } from '../shipModel.ts'
 import { burst, shock } from './fire.ts'
 import { type Context, note, report, roll } from './state.ts'
 
@@ -20,6 +20,10 @@ const IN_USE_FIRE = 0.8
 const VAPOUR_SECONDS = 3600
 const VAPOUR_LEAST = 0.3
 const VAPOUR_FLAME = 0.004
+/** In use, with petrol burning at the tanks, the chance in a minute that vapour goes up too: "within minutes" in Soryu. */
+const IN_USE_FLAME = 0.1
+/** It goes up through the hangar for two sections either way, and through all of it where vapour fills the ship; what petrol it throws there burns as aircraft do. */
+const VAPOUR_REACH = 2
 /** Its explosion, in the kilograms `burst` counts in, and the hole it blows in her bottom one time in two (judgement). */
 const VAPOUR_BURST_KG = 60
 const VAPOUR_HOLE_M2 = 2
@@ -30,25 +34,20 @@ const FLOATPLANES_BURST_KG = 15
 /** The chance in a minute that a weapon in a burning hangar goes off, and its burst: Princeton's first 9 minutes after the hangar was alight, Franklin's for five hours. */
 const WEAPON_GOES = 0.02
 const WEAPON_BURST_KG = 30
-/** Deck armour this thick keeps fire and explosions from what is below, as the armoured hangar deck of an Essex did: Franklin's vitals were whole under hers after hours of both. */
-export const KEEPS_OUT_MM = 60
-
-const tanksOf = (model: ShipModel): Compartment | undefined => {
-  const system = model.systems.find(candidate => candidate.kind === 'aviationFuel')
-  return system && model.compartments[system.compartment]
-}
+/** Where her petrol tanks are: a fleet carrier's before and abaft her machinery, any other's in one place. */
+export const tanksOf = (model: ShipModel): Compartment[] => model.systems.filter(system => system.kind === 'aviationFuel').map(system => model.compartments[system.compartment] as Compartment)
 
 /** Fixes how a ship's petrol stood when she was first hit. `warned`: the attack was seen coming. */
 export function fixPetrol({ state, world }: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, warned: boolean): void {
-  if (damage.fuel || !tanksOf(model)) return
+  if (damage.fuel || tanksOf(model).length === 0) return
   const inUse = shipClass.aircraft.flightDeck !== undefined && readinessOf(state, world, ship.id, warned).fuelling
   damage.fuel = { state: inUse ? 'inUse' : warned && practiceFor(state, world, { shipId: ship.id }).fuelPurged ? 'purged' : 'secured', vapour: 0 }
 }
 
 /** Something has struck at a section: it may open her petrol tanks. */
 export function openTanks(context: Context, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, control: DamageControl, section: number, reach: number, chance: number): void {
-  const tanks = tanksOf(model)
-  if (!tanks || !damage.fuel || damage.fuel.leakingSince !== undefined || damage.fuel.spent || Math.abs(tanks.section - section) > reach) return
+  const tanks = tanksOf(model).find(each => Math.abs(each.section - section) <= reach)
+  if (!tanks || !damage.fuel || damage.fuel.leakingSince !== undefined || damage.fuel.spent) return
   if (roll(context) >= chance * (control.tanksProtected ? 0.5 : 1)) return
   if (!shipClass.aircraft.flightDeck) {
     const { index } = deckOf(model, tanks.section)
@@ -61,19 +60,21 @@ export function openTanks(context: Context, shipClass: ShipClass, model: ShipMod
     for (const c of model.compartments) {
       if (c.level === 'deck' && (c.section === tanks.section || (c.kind === 'hangar' && Math.abs(c.section - tanks.section) <= 1))) damage.fire[c.index] = Math.max(damage.fire[c.index] as number, IN_USE_FIRE)
     }
-    damage.fuel.spent = true
+    damage.fuel.leakingSince = context.state.time
+    damage.fuel.tanks = tanks.index
     note(context.state, damage, 'Petrol on fire.')
     return
   }
   if (damage.fuel.state === 'purged' && roll(context) >= PURGED_LEAKS) return
   damage.fuel.leakingSince = context.state.time
+  damage.fuel.tanks = tanks.index
   note(context.state, damage, 'Petrol tanks opened; vapour in the ship.')
 }
 
 /** Petrol vapour, or her tanks from the heat of a fire, explode. */
-export function petrolExplosion(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage): void {
-  const tanks = tanksOf(model)
-  if (!tanks || !damage.fuel) return
+export function petrolExplosion(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, tanks: Compartment): void {
+  if (!damage.fuel) return
+  const { vapour } = damage.fuel
   delete damage.fuel.leakingSince
   damage.fuel.vapour = 0
   damage.fuel.spent = true
@@ -83,7 +84,9 @@ export function petrolExplosion(context: Context, ship: ShipState, shipClass: Sh
     for (const c of [tanks, deckOf(model, tanks.section)]) burst(context, model, damage, c.index, FLOATPLANES_BURST_KG)
     return
   }
-  const reached = model.compartments.filter(c => c === tanks || c === deckOf(model, tanks.section) || (c.kind === 'hangar' && Math.abs(c.section - tanks.section) <= 2))
+  damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, vapour)
+  const reach = Math.max(VAPOUR_REACH, vapour * model.sections)
+  const reached = model.compartments.filter(c => c === tanks || c === deckOf(model, tanks.section) || (c.kind === 'hangar' && Math.abs(c.section - tanks.section) <= reach))
   for (const c of reached) {
     burst(context, model, damage, c.index, VAPOUR_BURST_KG)
     damage.fire[c.index] = 1
@@ -97,7 +100,11 @@ export function petrolAndOrdnance(context: Context, ship: ShipState, shipClass: 
   const { fuel } = damage
   if (fuel?.leakingSince !== undefined) {
     fuel.vapour = Math.min(1, fuel.vapour + seconds / VAPOUR_SECONDS)
-    if (fuel.vapour >= VAPOUR_LEAST && roll(context) < VAPOUR_FLAME * fuel.vapour * (seconds / 60)) petrolExplosion(context, ship, shipClass, model, damage)
+    const tanks = tanksOf(model).find(each => each.index === fuel.tanks) ?? (tanksOf(model)[0] as Compartment)
+    // Fed from open lines, a fire at the tanks is the flame it needs.
+    const alight = fuel.state === 'inUse' ? Math.max(damage.fire[tanks.index] as number, ...tanks.neighbours.map(n => damage.fire[n] as number)) : 0
+    const chance = Math.max(fuel.vapour >= VAPOUR_LEAST ? VAPOUR_FLAME * fuel.vapour : 0, IN_USE_FLAME * alight)
+    if (roll(context) < chance * (seconds / 60)) petrolExplosion(context, ship, shipClass, model, damage, tanks)
   }
   if (!damage.ordnance) return
   const alight = model.compartments.filter(c => c.kind === 'hangar' && (damage.fire[c.index] as number) > 0.5)

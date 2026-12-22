@@ -1,8 +1,8 @@
 import type { ShipClass } from '../../data/schema.ts'
 import type { ShipDamage, ShipState } from '../../state.ts'
 import { type DamageControl, portablePumpsOf, sizeOf } from '../crews.ts'
-import type { Compartment, CompartmentKind, ShipModel, ShipSystem } from '../shipModel.ts'
-import { KEEPS_OUT_MM, petrolExplosion } from './petrol.ts'
+import { type Compartment, type CompartmentKind, KEEPS_OUT_MM, type ShipModel, type ShipSystem } from '../shipModel.ts'
+import { petrolExplosion, tanksOf } from './petrol.ts'
 import { type Condition, type Context, fraction, note, pourInto, roll, SALVAGE_SHARE, sinkShip, working } from './state.ts'
 
 /** Fire, what explodes in it, and what a burst inside a ship does (`doc/simulation/damage.md`). */
@@ -50,8 +50,9 @@ export function burst(context: Context, model: ShipModel, damage: ShipDamage, in
   }
   damage.fire[index] = Math.min(1, (damage.fire[index] as number) + (0.08 + chargeKg / 30) * Math.min(1.5, flammability(compartment.kind, damage)) * (1 - (damage.burnt[index] as number)))
   // Above the waterline splinters riddle the light bulkheads and the deck: how the second decks of the cruisers lost at Savo came to flood from end to end (the figure is judgement).
-  if (compartment.level === 'deck') damage.leak[index] = Math.min(1, (damage.leak[index] as number) + 0.1 * Math.sqrt(chargeKg))
-  else if (roll(context) < chargeKg / 25) damage.leak[index] = (damage.leak[index] as number) + 0.05 + chargeKg / 200
+  // Not a hangar's: it lies over the hull, and the explosions in Princeton's and Franklin's for hours let no sea in.
+  if (compartment.level === 'deck' && compartment.kind !== 'hangar') damage.leak[index] = Math.min(1, (damage.leak[index] as number) + 0.1 * Math.sqrt(chargeKg))
+  else if (compartment.level === 'hold' && roll(context) < chargeKg / 25) damage.leak[index] = (damage.leak[index] as number) + 0.05 + chargeKg / 200
   // With all but a salvage party off her there are fewer to kill.
   damage.crewLost += Math.round(chargeKg * (1 + 3 * roll(context)) * (damage.salvageParty === undefined ? 1 : SALVAGE_SHARE))
   for (const party of damage.parties) if (party.compartment === index && roll(context) < 0.5) party.strength = Math.max(0, party.strength - 0.5)
@@ -203,16 +204,16 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
     else if (!left && above > 0.6 && roll(context) < SMOKED_OUT * above * (seconds / 60)) damage.smokedOut.push(c.index)
   }
   // Heat reaches magazines, petrol tanks and the torpedoes on deck.
-  const tanks = damage.fuel && !damage.fuel.spent ? model.systems.find(system => system.kind === 'aviationFuel')?.compartment : undefined
+  const tanks = damage.fuel && !damage.fuel.spent ? tanksOf(model) : []
   for (const c of model.compartments) {
     // One the sea has got into can't go up.
-    if ((c.kind !== 'magazine' && c.index !== tanks) || damage.deliberate.includes(c.index) || fraction(model, damage, c.index) > 0.6) continue
+    if ((c.kind !== 'magazine' && !tanks.includes(c)) || damage.deliberate.includes(c.index) || fraction(model, damage, c.index) > 0.6) continue
     // Deck armour keeps the heat of a fire over it out.
     const fire = Math.max(damage.fire[c.index] as number, ...c.neighbours.map(n => (armoured && (model.compartments[n] as Compartment).level === 'deck' ? 0 : (damage.fire[n] as number))))
     damage.heat[c.index] = fire > 0.05 ? (damage.heat[c.index] as number) + (fire * seconds) / MAGAZINE_HEAT_SECONDS : Math.max(0, (damage.heat[c.index] as number) - seconds / MAGAZINE_HEAT_SECONDS)
     if ((damage.heat[c.index] as number) >= 1 && c.kind !== 'magazine') {
       damage.heat[c.index] = 0
-      petrolExplosion(context, ship, shipClass, model, damage)
+      petrolExplosion(context, ship, shipClass, model, damage, c)
     } else if ((damage.heat[c.index] as number) >= 1) {
       magazineExplosion(context, ship)
       return false

@@ -8,7 +8,7 @@ import { repairDays } from '../../logistics/supply.ts'
 import { type Compartment, type ShipModel, type SystemKind, deckOf } from '../shipModel.ts'
 import { damageControlOf } from '../crews.ts'
 import { openTanks } from './petrol.ts'
-import { flow } from './water.ts'
+import { flow, holeSide } from './water.ts'
 import { work } from './girder.ts'
 import { officer } from './officer.ts'
 
@@ -249,6 +249,39 @@ describe('a carrier', () => {
     expect(secured.atOnce).toBe(0)
     expect(secured.exploded).toBeGreaterThan(20)
     expect(purged.exploded).toBeLessThan(16)
+    // In use, the fire at the tanks finds the vapour in minutes, as Soryu's and Wasp's did.
+    expect(inUse.exploded).toBeGreaterThan(30)
+  })
+
+  it('torpedoed with armed aircraft aboard has them to feed a fire from below', () => {
+    const each = hull('wasp')
+    applyTorpedoHit({ state: each.state, world }, each.ship, { along: 0.5, from: 'starboard', warheadKg: 405, readiness: FULL })
+    expect(each.damage.hangarLoad).toBe(1)
+    expect(each.damage.ordnance).toBe(30)
+  })
+})
+
+describe('trim and holes', () => {
+  it('a destroyer flooded solid over a quarter of her length forward trims by about nine feet, as Killen did', () => {
+    const each = hull('fletcher')
+    const forward = each.model.compartments.filter(c => c.level === 'hold' && c.section >= 1 && c.section <= 3)
+    for (const c of forward) each.damage.flood[c.index] = c.floodableM3
+    const { floodTons, trimM } = stability(each.model, each.damage)
+    // Hers was some 700 tons.
+    expect((trimM * 700) / floodTons).toBeGreaterThan(2)
+    expect((trimM * 700) / floodTons).toBeLessThan(4.5)
+  })
+
+  it('a hole on the side a list lifts clear passes nothing', () => {
+    const [low, high] = ['starboard', 'port'].map(side => {
+      const each = hull('san-francisco')
+      const c = deckOf(each.model, 6)
+      holeSide(each.damage, c.index, 2, side as 'port' | 'starboard')
+      each.damage.list = 15
+      flow({ state: each.state, world }, each.ship, each.model, each.damage, NO_PUMPS, 60)
+      return water(each, c)
+    }) as [number, number]
+    expect(low).toBeGreaterThan(high * 5)
   })
 })
 

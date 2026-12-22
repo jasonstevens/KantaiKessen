@@ -1,14 +1,14 @@
-import type { Readiness } from '../../air/readiness.ts'
+import { type Readiness, readinessOf } from '../../air/readiness.ts'
 import type { ShipClass } from '../../data/schema.ts'
 import { shipRecord } from '../../data/ships.ts'
 import type { ShipDamage, ShipState } from '../../state.ts'
 import { type DamageControl, damageControlOf } from '../crews.ts'
-import { type Compartment, type ShipModel, deckOf, inboard, outboard } from '../shipModel.ts'
+import { type Compartment, KEEPS_OUT_MM, type ShipModel, deckOf, inboard, outboard } from '../shipModel.ts'
 import { burst, magazineExplosion, powderFire, shock, strikesTubes } from './fire.ts'
 import { cutGirder, wreckEnd } from './girder.ts'
-import { KEEPS_OUT_MM, OPENED_BY_BOMB, OPENED_BY_TORPEDO, fixPetrol, openTanks } from './petrol.ts'
+import { OPENED_BY_BOMB, OPENED_BY_TORPEDO, fixPetrol, openTanks } from './petrol.ts'
 import { type Context, condition, ensureDamage, modelOf, note, openToSea, refresh, roll, sinkShip } from './state.ts'
-import { findDoors, tear } from './water.ts'
+import { findDoors, holeSide, tear, tornBetween } from './water.ts'
 
 /** What strikes a ship, where it gets to, and what it does there (`doc/simulation/damage.md`). */
 
@@ -32,6 +32,8 @@ const RISER_CUT = 0.5
 const SIDE_BLOWN = 1 / 3
 const SIDE_BLOWN_M2_PER_KG = 0.02
 const SIDE_BLOWN_MOST_M2 = 6
+/** It bursts one deck down, this deep: with two decks or more above the waterline the hole is over the lower of them, where no sea comes until she is going. */
+const DECK_M = 2.5
 /** The chance her hangar's sprinklers are got on at a hit: they were in Enterprise in 1942 and 1945, not in Princeton. */
 const SPRINKLERS_ON = 0.5
 /** Where a navy left a holed flight deck to a yard it is out of action for this long, which is to say until she is repaired. */
@@ -141,7 +143,7 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
       const index = !model.wide || effective >= belt * 1.25 + 25 ? centreIndex : wingIndex
       burst(context, model, damage, index, charge)
       // The hole is in her side above the water, and passes none until the sea reaches it.
-      damage.riddled[deckIndex] = (damage.riddled[deckIndex] as number) + Math.min(SHELL_HOLE_MOST_M2, (gun.calibreMm / 1000) ** 2 * (pierces ? PIERCED : BLOWN_IN))
+      holeSide(damage, deckIndex, Math.min(SHELL_HOLE_MOST_M2, (gun.calibreMm / 1000) ** 2 * (pierces ? PIERCED : BLOWN_IN)), hit.from)
       if (index === centreIndex && (model.compartments[index] as Compartment).kind === 'magazine' && roll(context) < FINDS_POWDER && powderFire(context, ship, model, damage, index, charge)) return result
     } else {
       result = 'bounced'
@@ -157,6 +159,14 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
   }
   refresh(context, ship, model, damage)
   return result
+}
+
+/** What stands in a carrier's hangar for a fire to feed on, and the weapons in it, which are returned. */
+function loadHangar(damage: ShipDamage, { armed, fireLoad, loose }: Readiness): number {
+  if (fireLoad > 0) damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, fireLoad)
+  const ordnance = armed + loose
+  if (ordnance > 0) damage.ordnance = Math.max(damage.ordnance ?? 0, ordnance)
+  return ordnance
 }
 
 export interface BombHit {
@@ -209,9 +219,7 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
   }
   damage.bombsInside++
   // What is in her hangar feeds the fire there.
-  if (hit.aircraft > 0) damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, hit.aircraft)
-  const ordnance = hit.readiness ? hit.readiness.armed + hit.readiness.loose : 0
-  if (ordnance > 0) damage.ordnance = Math.max(damage.ordnance ?? 0, ordnance)
+  const ordnance = loadHangar(damage, { ...(hit.readiness ?? { armed: 0, loose: 0, fuelling: false }), fireLoad: hit.aircraft })
   if (inCitadel && penetration >= shipClass.armour.deck + (shipClass.aircraft.flightDeck ? 25 : 0) && roll(context) < 0.6) {
     result = 'hold'
     // What gets through an armoured deck is the bomb's case more than its filling: less than half the burst of one on deck.
@@ -226,7 +234,7 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
     // What bursts under a flight deck does it above the hull's freeboard, where the sea doesn't reach.
     // Nor behind a belt: there it bursts over the armour, and bombs "can not do sinking damage unless they are capable of penetrating below the waterline".
     const belted = inCitadel && shipClass.armour.belt >= KEEPS_OUT_MM
-    if (!shipClass.aircraft.flightDeck && !belted && roll(context) < SIDE_BLOWN) damage.riddled[deckIndex] = (damage.riddled[deckIndex] as number) + Math.min(SIDE_BLOWN_MOST_M2, SIDE_BLOWN_M2_PER_KG * hit.bombKg)
+    if (!shipClass.aircraft.flightDeck && !belted && model.freeboardM < 2 * DECK_M && roll(context) < SIDE_BLOWN) holeSide(damage, deckIndex, Math.min(SIDE_BLOWN_MOST_M2, SIDE_BLOWN_M2_PER_KG * hit.bombKg), roll(context) < 0.5 ? 'port' : 'starboard')
     if (ordnance > 0 && (model.compartments[deckIndex] as Compartment).kind === 'hangar') {
       damage.fire[deckIndex] = Math.max(damage.fire[deckIndex] as number, AIRCRAFT_FIRE + AIRCRAFT_FIRE_FULL * hit.aircraft)
       note(state, damage, 'Aircraft on fire in the hangar.')
@@ -345,6 +353,8 @@ export interface TorpedoHit {
   mine?: true
   /** Whether a raid it came from was seen coming. */
   warned?: boolean
+  /** What a carrier had aboard; left out, it is looked up. */
+  readiness?: Readiness
 }
 
 /** The Type 93's warhead: the size of a hole goes with the two-thirds power of the charge. */
@@ -357,6 +367,12 @@ const HELD_KG_PER_M = 70
 const BULKHEAD_REACH = 1.35
 const SPLIT_M2 = 0.5
 const SPRUNG_M2 = 0.2
+/**
+ * A hit from her foremost engine room aft may throw a shaft out of line, which tears its gland out of the next bulkhead no
+ * blast has split. It flooded a further space at once in Beatty (a bulkhead 37 ft off), Wadleigh, Chevalier (when she was rammed), Canberra and
+ * Houston, and not in Hambleton, La Vallette, Denver, Independence or Reno: five of ten.
+ */
+const SHAFT_TEARS = 0.5
 /** One hit in two opens the deck above it as well (judgement; Denver flooded at once on two decks). */
 const OPENS_UPWARDS = 0.5
 /** The chance oil from her opened bunkers takes fire: "unusual" in destroyers. */
@@ -381,6 +397,18 @@ function springBulkheads(model: ShipModel, damage: ShipDamage, section: number, 
   }
 }
 
+/** A shaft thrown out of line tears the nearest bulkhead it runs through that the blast has not split. */
+function throwShaft(context: Context, model: ShipModel, damage: ShipDamage, section: number, along: number, from: 'port' | 'starboard'): void {
+  const foremost = model.compartments.find(c => c.kind === 'engineRoom')?.section
+  if (foremost === undefined || section < foremost || roll(context) >= SHAFT_TEARS) return
+  const at = along * model.sections
+  const holds = (a: number): number => inboard(model, a, from).index
+  // Each bulkhead stands between a section and the next: from her foremost engine room's forward one to the last before the steering gear.
+  const bulkheads = Array.from({ length: model.sections - 1 - foremost }, (_, index) => foremost + index).filter(before => before >= 1 && before < model.sections - 2)
+  const whole = bulkheads.filter(before => tornBetween(damage, holds(before - 1), holds(before)) < SPLIT_M2).sort((a, b) => Math.abs(a - at) - Math.abs(b - at))[0]
+  if (whole !== undefined) tear(damage, holds(whole - 1), holds(whole), SPLIT_M2)
+}
+
 /** A torpedo explodes against a ship's side, or a mine under her. */
 export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoHit): void {
   const { state, world } = context
@@ -389,6 +417,8 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
   const { shipClass, model } = found
   const damage = struck(context, ship, shipClass, model, hit.warned)
   damage.torpedoHits++
+  // Nothing is struck in her hangar, but what stands there is there for a fire from below to reach: Wasp's aircraft and their depth bombs burned.
+  if (shipClass.aircraft.flightDeck) loadHangar(damage, hit.readiness ?? readinessOf(state, world, ship.id, hit.warned ?? false))
   const along = Math.min(0.999, Math.max(0, hit.along))
   const section = Math.floor(along * model.sections)
   const size = (hit.warheadKg / FULL_WARHEAD_KG) ** (2 / 3)
@@ -408,6 +438,8 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
     open(inner, INNER_HOLE_M2 * size)
     springBulkheads(model, damage, section, along, hit.warheadKg, at => inboard(model, at, hit.from))
   } else if (!opened && load > 0.8) tear(damage, outer.index, inner.index, (0.3 * (load - 0.8)) / 0.5)
+
+  if (opened) throwShaft(context, model, damage, section, along, hit.from)
 
   if (!cutGirder(context, ship, model, damage, along, hit.warheadKg)) return
   if (opened && inner.kind === 'magazine' && !damage.deliberate.includes(inner.index)) {
@@ -430,7 +462,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
   openTanks(context, shipClass, model, damage, controlOf(context, ship, shipClass), section, 1, OPENED_BY_TORPEDO)
   const deck = deckOf(model, section)
   if (roll(context) < OPENS_UPWARDS) {
-    damage.riddled[deck.index] = (damage.riddled[deck.index] as number) + 2 * size
+    holeSide(damage, deck.index, 2 * size, hit.mine ? undefined : hit.from)
     damage.leak[deck.index] = (damage.leak[deck.index] as number) + 0.1
   }
   // Oil from her opened bunkers burns, and the fire goes up through the hole with it.
