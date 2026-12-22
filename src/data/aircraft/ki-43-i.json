@@ -9,9 +9,9 @@
   ],
   "crew": 1,
   "cruiseKnots": 173,
-  "maxKnots": 268,
+  "maxKnots": 267,
   "rangeNmi": 650,
-  "radiusNmi": 300,
+  "radiusNmi": 245,
   "fixedGuns": [
     {
       "calibreMm": 7.7,
@@ -21,9 +21,9 @@
   "flexibleGuns": 0,
   "armour": false,
   "selfSealingTanks": false,
-  "airCombat": 6,
+  "airCombat": 5.5,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "Wikipedia, \"Nakajima Ki-43\", revision 1386485546, maximum speed, guns, service."
   ],
-  "notes": "UNSURE: every figure is from memory. An army aircraft, entered under Japan's navy as the data has no army of its own. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE, still from memory: cruising speed, range, the day it entered service, armour and tank protection. Radius: three-eighths of its range (650, itself unsourced). \"airCombat\" is judged: no weights found for the formula in doc/data/sources.md. Set between the Ki-27 and the Ki-43-II."
 }

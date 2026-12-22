@@ -11,7 +11,10 @@ import { createWar } from '../sim/war/scenario.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
 import { type AlertSettings, alertAction, defaultAlertSettings } from './alerts.ts'
-import { COMPRESSIONS, type FromWorker, type ToWorker, type WhatIfChoice } from './protocol.ts'
+import { autosaveDue } from './autosave.ts'
+import { type Answer, COMPRESSIONS, type FromWorker, type ToWorker, type WhatIfChoice } from './protocol.ts'
+import { OTHER_VERSION, SaveFileError, checkWar, readSaveFile, saveFileName, writeSaveFile } from './saveFile.ts'
+import { type SavedWar, addSave, fileTitle, openDatabase, readSave, storageReason, writeAutosave, writeSave } from './saves.ts'
 
 /** The what-ifs a war can be started with, in name order, each with its ships in the order they arrive. */
 export function whatIfChoices(data: GameData): WhatIfChoice[] {
@@ -44,6 +47,15 @@ let lastFrame = performance.now()
 let alertSettings: AlertSettings = defaultAlertSettings()
 /** The ship the player has open, which the view carries in full. */
 let watch: string | undefined
+let autosaveOn = true
+/** The war has moved on, or been given an order, since it was last saved, loaded or begun. */
+let changed = false
+/** When that was, by the war's clock and the real one; a save that failed counts, so the next is tried in its turn. */
+let since = { warTime: 0, at: 0 }
+/** The name the war was last saved or loaded under. */
+let warName: string | undefined
+/** The player has been told that autosaves are failing, and none has been stored since. */
+let toldFailed = false
 
 /**
  * Advances the war, stopping on the tick something happens that the player's settings pause or slow the clock for,
@@ -77,6 +89,108 @@ function post(message: FromWorker): void {
   self.postMessage(message)
 }
 
+/** The war is as a save has it, or has just begun: there is nothing to save until it changes. */
+function settled(): void {
+  changed = false
+  since = { warTime: state?.time ?? 0, at: performance.now() }
+}
+
+/** Saves the war on its own account. A failure is told once, stops nothing, and leaves the earlier saves as they were. */
+async function autosave(): Promise<void> {
+  if (!state || !changed || !autosaveOn) return
+  const war: SavedWar = { state, side, of: warName }
+  // Now, not once it is written, so what happens meanwhile still counts as a change.
+  settled()
+  try {
+    await writeAutosave(war)
+    toldFailed = false
+  } catch (error) {
+    if (state === war.state) changed = true
+    if (!toldFailed) post({ type: 'autosaveFailed', reason: storageReason(error) })
+    toldFailed = true
+  }
+}
+
+/** The war in progress, for what can't be done without one. */
+function warNow(): SavedWar {
+  if (!state) throw new Error('There is no war in progress.')
+  return { state, side }
+}
+
+/** Carries out a request and answers it. */
+async function answer(requestId: number, work: () => Promise<Answer | undefined>): Promise<void> {
+  try {
+    const answered = await work()
+    post({ type: 'done', requestId, ...(answered && { answer: answered }) })
+  } catch (error) {
+    post({ type: 'failed', requestId, reason: error instanceof Error ? error.message : 'That could not be done.' })
+  }
+}
+
+/** Has the browser store something, its refusal put in the player's words. */
+async function stored<T>(work: Promise<T>): Promise<T> {
+  try {
+    return await work
+  } catch (error) {
+    throw new Error(storageReason(error), { cause: error })
+  }
+}
+
+async function saveAs(name: string): Promise<undefined> {
+  const war = warNow()
+  settled()
+  try {
+    await stored(writeSave(name, war))
+  } catch (error) {
+    if (state === war.state) changed = true
+    throw error
+  }
+  if (state === war.state) warName = name
+}
+
+async function savedGame(name: string): Promise<NonNullable<Awaited<ReturnType<typeof readSave>>>> {
+  const save = await readSave(name)
+  if (!save) throw new Error('That saved game is no longer there.')
+  return save
+}
+
+async function load(name: string): Promise<undefined> {
+  const save = await savedGame(name)
+  if (save.state.format !== STATE_FORMAT) throw new Error(OTHER_VERSION)
+  state = save.state
+  side = save.summary.side
+  warName = save.summary.autosave ? save.summary.autosave.of : name
+  paused = true
+  owedSeconds = 0
+  settled()
+  postView()
+}
+
+async function fileOf(name: string): Promise<Answer> {
+  const { summary, state: saved } = await savedGame(name)
+  if (saved.format !== STATE_FORMAT) throw new Error(OTHER_VERSION)
+  const title = fileTitle(summary)
+  return { name: saveFileName(title, saved.time), file: await writeSaveFile({ name: title, side: summary.side, state: saved }) }
+}
+
+async function warFile(name: string): Promise<Answer> {
+  const war = warNow()
+  const fileName = saveFileName(name, war.state.time)
+  return { name: fileName, file: await writeSaveFile({ name, ...war }) }
+}
+
+async function loadFile(file: Blob): Promise<Answer> {
+  if (!world) throw new Error('The game is still loading.')
+  let war: Awaited<ReturnType<typeof readSaveFile>>
+  try {
+    war = await readSaveFile(file)
+    checkWar(war, world)
+  } catch (error) {
+    throw error instanceof SaveFileError ? error : new Error('The file could not be read.', { cause: error })
+  }
+  return { name: await stored(addSave(war.name, war)) }
+}
+
 function postView(): void {
   if (state && world) post({ type: 'view', view: buildView(state, world, side, watch), paused, compression })
 }
@@ -87,11 +201,19 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
     case 'alertSettings':
       alertSettings = message.settings
       return
+    case 'autosave':
+      void autosave()
+      return
+    case 'autosaveSetting':
+      autosaveOn = message.on
+      toldFailed = false
+      return
     case 'command': {
       if (!state || !world) return
       const result = applyCommand(state, world, side, message.command)
       if (!result.ok) post({ type: 'refused', reason: result.reason })
       else if (result.warning !== undefined) post({ type: 'warned', reason: result.warning })
+      if (result.ok) changed = true
       break
     }
     case 'init':
@@ -103,27 +225,33 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       })
       // Worked out now, not in the middle of the first order to sail somewhere.
       isOpenSea(world.mask, { lat: 0, lon: -160 })
+      // Open already when a save is wanted in a hurry, as the page closes. One that won't open is told of then.
+      openDatabase().catch(() => undefined)
       return
     case 'load':
-      if (message.state.format !== STATE_FORMAT) {
-        post({ type: 'refused', reason: "This save is from another version of the game and can't be loaded." })
-        return
-      }
-      state = message.state
-      side = message.side
-      paused = true
-      owedSeconds = 0
-      break
+      void answer(message.requestId, () => load(message.name))
+      return
+    case 'loadFile':
+      void answer(message.requestId, () => loadFile(message.file))
+      return
     case 'new':
       if (!world) return
       state = createWar(world, message.scenario, message.seed, message.whatIfs)
       side = message.side
       state.human = side
+      warName = undefined
       paused = true
       owedSeconds = 0
+      settled()
       break
     case 'save':
-      if (state) post({ type: 'saved', requestId: message.requestId, state, side })
+      void answer(message.requestId, () => saveAs(message.name))
+      return
+    case 'saveFile':
+      void answer(message.requestId, () => fileOf(message.save))
+      return
+    case 'saveWarFile':
+      void answer(message.requestId, () => warFile(message.name))
       return
     case 'time':
       if (message.paused !== undefined) paused = message.paused
@@ -137,6 +265,12 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
 }
 
 setInterval(() => {
+  frame()
+  // Last, so the view is on its way to the page before the war is copied to be stored.
+  if (state && autosaveDue({ since, now: { warTime: state.time, at: performance.now() }, changed })) void autosave()
+}, FRAME_MS)
+
+function frame(): void {
   const now = performance.now()
   const elapsed = (now - lastFrame) / 1000
   lastFrame = now
@@ -150,5 +284,6 @@ setInterval(() => {
   owedSeconds += elapsed * compression
   if (owedSeconds < tickSeconds(state)) return
   run()
+  changed = true
   postView()
-}, FRAME_MS)
+}

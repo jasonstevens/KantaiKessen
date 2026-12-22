@@ -25,8 +25,9 @@ import type { LandMask } from './world/landMask.ts'
  * base, its runs on a field and its fighters strafing; 28: admirals travel to a new post and fly their flags ashore,
  * and a run or covering force has its arrival timed by night or day; 29: an admiral's time ashore since he was last at
  * sea, which the staff's choice of admiral weighs; 30: surface battles: what each ship sees for herself, secondary
- * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them; 31: the side a ship last fired her side tubes on, and when she last fired torpedoes); a save from another format is refused, not
- * converted.
+ * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them;
+ * 31: the side a ship last fired her side tubes on, when she last fired torpedoes, and since when a carrier's hangar
+ * has been alight); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 31
 

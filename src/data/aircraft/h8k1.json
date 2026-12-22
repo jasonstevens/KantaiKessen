@@ -3,27 +3,29 @@
   "navy": "japan",
   "role": "flyingBoat",
   "carrier": false,
-  "from": "1942-02-01",
+  "from": "1942-02-05",
   "replaces": [
     "h6k4"
   ],
   "crew": 10,
   "cruiseKnots": 160,
-  "maxKnots": 233,
-  "rangeNmi": 3880,
-  "radiusNmi": 1500,
+  "maxKnots": 234,
+  "rangeNmi": 3888,
+  "radiusNmi": 1050,
   "bombs": {
     "kg": 800,
     "count": 2
   },
   "torpedo": "ijn-45cm-type-91",
   "fixedGuns": [],
-  "flexibleGuns": 5,
+  "flexibleGuns": 7,
   "armour": false,
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "J. P. J. Matsuura, \"H8K\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/h8k.htm",
+    "Wikipedia, \"Kawanishi H8K\", revision 1391895778, service.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 603A (Emily 12): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "Radius: three-eighths of its range with its load (2,805 with torpedoes, TAIC)."
 }

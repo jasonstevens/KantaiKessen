@@ -3,24 +3,24 @@
   "navy": "japan",
   "role": "levelBomber",
   "carrier": false,
-  "from": "1940-12-01",
+  "from": "1940-07-01",
   "crew": 5,
   "cruiseKnots": 205,
   "maxKnots": 262,
-  "rangeNmi": 1460,
-  "radiusNmi": 500,
+  "rangeNmi": 1458,
+  "radiusNmi": 440,
   "bombs": {
     "kg": 250,
-    "count": 3
+    "count": 4
   },
   "fixedGuns": [],
-  "flexibleGuns": 5,
+  "flexibleGuns": 6,
   "armour": false,
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Mitsubishi Ki-21\", specifications (Ki-21-IIb), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "Wikipedia, \"Mitsubishi Ki-21\", revision 1373970418.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 551A (Sally 2): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. An army aircraft, entered under Japan's navy as the data has no army of its own. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "Radius: three-eighths of its range with its load (1,172 with 1,000 kg, TAIC). Service from mid-1940: the day is set at 1 July."
 }

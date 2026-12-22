@@ -85,7 +85,7 @@ export const gunSchema = z.strictObject({
   /** The published greatest range and the elevation it was reached at, which the generated trajectory is fitted to. */
   maxRange: z.strictObject({ yards: z.number().positive(), elevationDegrees: z.number().positive() }),
   /** Lines of the published range table, where one is on record. */
-  published: z.array(publishedRange).default([]),
+  published: z.array(publishedRange),
   ...sourced,
 })
 
@@ -154,7 +154,7 @@ export const torpedoSchema = z.strictObject({
     /** What it did, where the simulation works that out from the hit (`combat/torpedo.ts`); unset, it takes a share of all hits. */
     effect: z.enum(TORPEDO_FAULTS).optional(),
     until: date.optional(),
-  })).default([]),
+  })),
   ...sourced,
 })
 

@@ -10,9 +10,9 @@
   ],
   "crew": 1,
   "cruiseKnots": 190,
-  "maxKnots": 310,
-  "rangeNmi": 410,
-  "radiusNmi": 175,
+  "maxKnots": 325,
+  "rangeNmi": 416,
+  "radiusNmi": 155,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -26,9 +26,10 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 8,
+  "airCombat": 9.0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Trial of Spitfire Vc AA.873 (374 mph at 19,000 feet): web.archive.org/web/2016id_/http://www.spitfireperformance.com/spitfire-V.html",
+    "Wikipedia, \"Supermarine Spitfire\", revision 1387788829, range, weight and guns."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: cruising speed, the day it entered service, armour and tank protection. Radius: three-eighths of its range (416). The trial aircraft had no tropical filter, which cost the type speed. \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

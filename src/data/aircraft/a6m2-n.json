@@ -8,7 +8,7 @@
   "cruiseKnots": 160,
   "maxKnots": 235,
   "rangeNmi": 620,
-  "radiusNmi": 250,
+  "radiusNmi": 270,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -22,11 +22,11 @@
   "flexibleGuns": 0,
   "armour": false,
   "selfSealingTanks": false,
-  "airCombat": 6,
+  "airCombat": 4.5,
   "sources": [
-    "Entered from memory (R. J. Francillon, Japanese Aircraft of the Pacific War, as recalled), with no source open: UNSURE. The Zero on floats: her guns and build are the A6M2's.",
-    "Wikipedia, \"Nakajima A6M2-N\", specifications (A6M2-N), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "Wikipedia, \"Nakajima A6M2-N\", revision 1388271698.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 103A (Rufe 11): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory.",
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: 0.28 of its range with a drop tank (963). \"airCombat\" is worked out by the formula in doc/data/sources.md.",
   "floats": true
 }

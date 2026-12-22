@@ -5,10 +5,10 @@
   "carrier": false,
   "from": "1938-01-01",
   "crew": 2,
-  "cruiseKnots": 95,
+  "cruiseKnots": 130,
   "maxKnots": 151,
   "rangeNmi": 362,
-  "radiusNmi": 170,
+  "radiusNmi": 150,
   "fixedGuns": [
     {
       "calibreMm": 7.9,
@@ -20,8 +20,7 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from P. C. Boer, The Loss of Java (2011), and the type histories it draws on; not held against the book in this session.",
-    "Wikipedia, \"Fokker C.XI\", specifications (C.XI-W), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "Wikipedia, \"Fokker C.XI-W\", revision 1321127632."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table, which corrected the range 394 to 362; its cruising speed there (130 knots) is not used. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: the day it entered service, armour and tank protection. Radius: three-tenths of its range (362), but not under the 150 the sim asks of a scout. The table's 130 knots replaces 95."
 }

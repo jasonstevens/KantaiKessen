@@ -19,7 +19,8 @@ import { TaskForceMission } from './panels/TaskForceMission.tsx'
 import { FUNCTION_HELP, type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
-import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
+import type { SavesActions } from './save/SavesList.tsx'
+import { keepFile } from './save/keepFile.ts'
 import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
 import type { WarChosen } from './setup/WarChoice.tsx'
@@ -89,6 +90,7 @@ export function App() {
   const [dismissed, setDismissed] = useState(0)
   /** The warning on an order the player has dismissed, by its count. */
   const [dismissedWarning, setDismissedWarning] = useState(0)
+  const [dismissedAutosave, setDismissedAutosave] = useState(0)
   const [gallery, setGallery] = useState(false)
   /** The forces list: kept open by the player, or open until the next thing is chosen on the chart. */
   const [forcesPinned, setForcesPinned] = useState(() => localStorage.getItem(FORCES_KEY) === 'pinned')
@@ -298,11 +300,14 @@ export function App() {
     setWatching(undefined)
   }
 
-  async function loadSave(save: SaveSummary): Promise<void> {
-    const state = await readSave(save.name)
-    if (!state) throw new Error('That saved game is no longer there.')
-    select(undefined, undefined)
-    sim.load({ state, side: save.side })
+  /** What the saved games can do, on the front page and in "Load game". */
+  const saves: SavesActions = {
+    onLoad: save => {
+      select(undefined, undefined)
+      return sim.load(save)
+    },
+    onToFile: async save => keepFile(await sim.saveFile({ save })),
+    onFromFile: sim.loadFile,
   }
 
   function startWar(chosen: WarChosen): void {
@@ -318,7 +323,7 @@ export function App() {
       </Suspense>
     )
   }
-  if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
+  if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} {...saves} onGallery={() => setGallery(true)} />
 
   const current = view
   /** The chart goes to a message's place, and what it speaks of is selected. */
@@ -345,6 +350,7 @@ export function App() {
   const foldForces = forcesHidden || (!forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined))
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   const warning = sim.warning && sim.warning.count > dismissedWarning ? sim.warning : undefined
+  const autosaveFailure = sim.autosaveFailure && sim.autosaveFailure.count > dismissedAutosave ? sim.autosaveFailure : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
@@ -634,6 +640,7 @@ export function App() {
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
             warning={warning && { reason: warning.reason, onDismiss: () => setDismissedWarning(warning.count) }}
+            autosaveFailure={autosaveFailure && { reason: autosaveFailure.reason, onDismiss: () => setDismissedAutosave(autosaveFailure.count) }}
             choicesFor={message => {
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
               if (!taskForce) return []
@@ -666,10 +673,8 @@ export function App() {
       {dialog === 'save' && (
         <SaveDialog
           onClose={() => setDialog(undefined)}
-          onSave={async name => {
-            const saved = await sim.snapshot()
-            await writeSave(name, saved.state, saved.side)
-          }}
+          onSave={sim.save}
+          onToFile={async name => keepFile(await sim.saveFile({ name }))}
         />
       )}
       {view.ended && endSeen !== view.ended.time && !dialog && (
@@ -713,7 +718,7 @@ export function App() {
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
-      {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
+      {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} {...saves} />}
     </div>
     </HelpProvider>
   )

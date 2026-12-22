@@ -22,7 +22,8 @@ src/sim/                 pure TypeScript, no DOM, deterministic
   view.ts                what one side may see, built from the truth
   step.ts                the tick scheduler
 src/data/                JSON, one entry per file, in name order (`doc/data/README.md`)
-src/worker/              runs the simulation in a Web Worker; takes commands, posts views and events
+src/worker/              runs the simulation in a Web Worker; takes commands, posts views and events; writes and reads
+                         the saves and their files
 src/ui/
   chart/                 canvas renderer: layers, symbols, ship outlines, camera, picking
   panels/                task force, ship, damage control, flight deck, air operations, base, intelligence, war
@@ -47,7 +48,18 @@ doc/                     design notes per area (this plan, split up), data sourc
 - **Headless.** `src/sim/` never imports from `src/ui/`, so `scripts/headless.ts` plays whole wars AI against AI
   from Node for tuning and tests.
 - **Saves.** The simulation state and seed, written to IndexedDB with a format version. A save from an older format
-  is refused, not converted.
+  is refused, not converted. The worker writes and reads them all (`src/worker/saves.ts`, `autosave.ts`), so a war is
+  never copied to the page to be saved; the page only lists them. Autosaves lie in the same two stores as the
+  player's saves, under keys no given name can be (they begin with a space), and each save is one transaction, so one
+  that fails leaves the rest as they were.
+- **Saves as files** (`src/worker/saveFile.ts`). One JSON object, its header (what it is, `STATE_FORMAT`, name, side)
+  before the state, compressed with gzip by the browser's `CompressionStream`. What JSON would lose (a value set to
+  nothing, a zero below nought) is written as marked text, so the state read back is the very one written. Objects
+  the state holds in two places come back as two, which is safe while the simulation replaces such values and never
+  changes them in place.
+  A file is untrusted: it is unpacked no further than 256 MB; every number in it must be finite and every key safe;
+  the state must have every part an empty war's has, its ships, bases, aircraft and places must be ones the game has,
+  and an hour of a copy of it must play without failing. There is no schema of the whole state to keep in step.
 
 ## Time, space and scale
 
