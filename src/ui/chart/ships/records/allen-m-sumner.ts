@@ -9,10 +9,12 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * the plan over a grid of hundredths of her length, as simple shapes, and their heights off the side view by hand.
  * The sheet draws the class as she served in 1944-45: three twin 5-inch/38 gun houses (two forward, one aft), two
  * quintuple torpedo tube mounts on the centre line, two quadruple 40 mm mounts staggered abreast the after
- * deckhouse (the starboard one aft of the port one), two twin 40 mm in their tubs abreast the forward funnel with
+ * deckhouse (the port one aft of the starboard one), two twin 40 mm in their tubs abreast the forward funnel with
  * their directors, the bridge with the Mark 37 director on it, the tripod foremast, and the 20 mm platform on the
  * fantail. The 20 mm guns along her sides, the boats, the depth charge throwers, rails and ladders are not drawn on the
- * plan and are left out. The Gearing class, the same design lengthened 14 feet amidships, is drawn from this record
+ * plan and are left out. The sheet draws the plan the other way over from the ship (its staggered mounts fall on the
+ * wrong sides if it is turned about), as the Navy Yard, Boston's, plan of 1945 for the class's minelayers shows, which
+ * names each: the port quadruple mount aft, the starboard one forward; so it is flipped here and not turned. The Gearing class, the same design lengthened 14 feet amidships, is drawn from this record
  * (`gearing.ts`).
  */
 
@@ -83,16 +85,16 @@ export const allenMSumner: ShipRecord = {
     // The after quintuple torpedo tube mount, its tubes trained aft, and its trainer's cupola.
     { kind: 'block', rect: [20.0, 26.0, -1.4, 1.4], z0: AFTER_HOUSE, z: AFTER_HOUSE + 2.5, colour: 'steel', id: 'tubes2' },
     { kind: 'tub', x: 21.8, y: 0, r: 0.85, z0: AFTER_HOUSE + 2.5, z: AFTER_HOUSE + 5 },
-    // The platform drawn out over the port side abreast the after tubes.
-    { kind: 'block', poly: [[28.3, -2.65], [30.2, -3.9], [31.2, -4.15], [32.3, -3.9], [33.2, -2.65]], z0: MID, z: AFTER_HOUSE, colour: 'upper' },
-    // The two quadruple 40 mm mounts in their tubs, staggered: the starboard one aft, the port one forward.
-    ...quad40(31.5, 2.9, 2.4, 19, 180),
-    ...quad40(38.9, -3.0, 2.4, 19, 0),
-    // The 40 mm director's tub between them, and the house drawn out to starboard abreast it.
-    { kind: 'tub', x: 34.9, y: 1.7, r: 0.7, z0: AFTER_HOUSE, z: 24 },
-    { kind: 'block', rect: [35.3, 37.8, 2.65, 3.6], z0: MID, z: AFTER_HOUSE, colour: 'upper' },
-    // The after funnel, and the platform abreast it to starboard.
-    { kind: 'block', poly: [[42.7, 0.3], [42.7, 2.6], [43.5, 3.4], [48.3, 3.45], [48.5, 2.9], [48.8, 2.9], [48.8, 1.05], [46, 1.05], [46, 0.3]], z0: AFTER_HOUSE, z: 24, colour: 'steel' },
+    // The platform drawn out over the starboard side abreast the after tubes.
+    { kind: 'block', poly: [[28.3, 2.65], [30.2, 3.9], [31.2, 4.15], [32.3, 3.9], [33.2, 2.65]], z0: MID, z: AFTER_HOUSE, colour: 'upper' },
+    // The two quadruple 40 mm mounts in their tubs, staggered: the port one aft, the starboard one forward.
+    ...quad40(31.5, -2.9, 2.4, 19, 180),
+    ...quad40(38.9, 3.0, 2.4, 19, 0),
+    // The 40 mm director's tub between them, and the house drawn out to port abreast it.
+    { kind: 'tub', x: 34.9, y: -1.7, r: 0.7, z0: AFTER_HOUSE, z: 24 },
+    { kind: 'block', rect: [35.3, 37.8, -3.6, -2.65], z0: MID, z: AFTER_HOUSE, colour: 'upper' },
+    // The after funnel, and the platform abreast it to port.
+    { kind: 'block', poly: [[42.7, -0.3], [42.7, -2.6], [43.5, -3.4], [48.3, -3.45], [48.5, -2.9], [48.8, -2.9], [48.8, -1.05], [46, -1.05], [46, -0.3]], z0: AFTER_HOUSE, z: 24, colour: 'steel' },
     { kind: 'funnel', oval: [43.0, 46.2, -1.25, 1.25], z: 43.5, grating: true, blackTop: true },
     // The forward quintuple torpedo tube mount between the funnels, trained aft.
     { kind: 'block', rect: [47.3, 54.5, -1.3, 1.3], z0: FORE_HOUSE, z: FORE_HOUSE + 2.5, colour: 'steel', id: 'tubes1' },

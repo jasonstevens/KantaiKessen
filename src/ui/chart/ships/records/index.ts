@@ -118,6 +118,7 @@ import { prinzEugen } from './prinz-eugen.ts'
 import { ranger } from './ranger.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
+import { robertHSmith } from './robert-h-smith.ts'
 import { rodney } from './rodney.ts'
 import { rudderow } from './rudderow.ts'
 import { ryuho } from './ryuho.ts'
@@ -309,6 +310,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   renown,
   repulse: renown,
   revenge,
+  'robert-h-smith': robertHSmith,
   rodney,
   'rodney-1943': rodney,
   'rodney-1944': rodney,
