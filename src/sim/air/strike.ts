@@ -3,7 +3,7 @@ import type { SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
-import { type AttackResult, CAP_COVER_NMI, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets } from './attack.ts'
+import { type AttackResult, CAP_COVER_NMI, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
 import { chance, flightCount, partsOf } from './squadrons.ts'
 import type { AttackKind, AttackSection, Flight } from './types.ts'
 
@@ -70,7 +70,9 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
   const began = state.time
   const from = bearingDegrees(taskForce.position, flight.position)
   const way = Number.isFinite(from) ? from : 0
-  const sections = shipTargets(state, world, taskForce).length === 0 ? [] : planSections(state, world, flight, false, (kind, nth) => ({ at: releaseTime(began, kind, nth), from: comesInFrom(kind, nth, way, taskForce.heading) }))
+  const targets = shipTargets(state, world, taskForce)
+  const sections = targets.length === 0 ? [] : planSections(state, world, flight, false, (kind, nth) => ({ at: releaseTime(began, kind, nth), from: comesInFrom(kind, nth, way, taskForce.heading) }))
+  tellOff(state, world, flight, sections, targets, taskForce.id)
   flight.attack = { taskForceId: taskForce.id, began, approach: way, before, sections }
   flight.phase = 'attacking'
   stepAttack(state, world, flight)

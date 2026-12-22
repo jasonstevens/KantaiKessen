@@ -2,6 +2,7 @@ import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.t
 import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, strikePace } from './air/flights.ts'
+import { planStrike } from './air/planStrike.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
@@ -264,8 +265,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const record = world.data.bases[command.baseId]
       if (!base || !record || base.side === side) return refuse('That is not an enemy base.')
       if (command.what === 'locks' && !record.canal) return refuse('There are no locks there.')
-      const flight = planFlight(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
-      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+      const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
+      return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderSearch': {
       const valid = [command.fromBearing, command.toBearing].every(bearing => Number.isFinite(bearing) && bearing >= 0 && bearing <= 360) && Number.isFinite(command.rangeNmi)
@@ -285,8 +286,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (parts.length === 0) return refuse('No aircraft were chosen.')
       const pace = strikePace(deckOf(from), parts)
       const position = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds)
-      const flight = planFlight(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
-      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
+      return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderTransfer': {
       if ('shipId' in command.home && command.squadrons.reduce((sum, part) => sum + part.count, 0) > roomAboard(state, world, command.home.shipId)) return refuse('She has no room for them.')

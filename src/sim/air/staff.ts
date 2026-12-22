@@ -11,6 +11,7 @@ import { strikeAim } from './aim.ts'
 import { type Watcher, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, staffRuns } from './squadrons.ts'
+import { planStrike } from './planStrike.ts'
 import { type SearchGroup, gatherSearches, localDays, planSearch } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
@@ -278,7 +279,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
     if (best) {
       const strike = aimedStrike(state, world, info, ready, best.contact)
       if (strike) {
-        planFlight(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.contact.taskForceId, position: strike.at, ...(hasCarriers(best.contact.estimate) && { carriers: true }) }, staff: true })
+        planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.contact.taskForceId, position: strike.at, ...(hasCarriers(best.contact.estimate) && { carriers: true }) }, staff: true })
         return
       }
     }
@@ -296,7 +297,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
         const parts = strikeParts(ready.map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
         const arrives = parts.length === 0 ? 0 : state.time + deckSeconds(deckOf(info), rolesOf(state, world, parts), 'baseAttack') + (nearest.nmi / slowest(state, world, parts)) * 3600
         if (parts.length > 0 && sunAltitude(arrives, nearest.position) > 0) {
-          const flight = planFlight(state, world, info.side, { mission: 'baseAttack', parts, target: { baseId: nearest.id, what: nearest.land ? 'airfield' : 'ships', position: { ...nearest.position } }, staff: true })
+          const flight = planStrike(state, world, info.side, { mission: 'baseAttack', parts, target: { baseId: nearest.id, what: nearest.land ? 'airfield' : 'ships', position: { ...nearest.position } }, staff: true })
           if (typeof flight !== 'string') state.airDays[`raid:${key}`] = day
           return
         }

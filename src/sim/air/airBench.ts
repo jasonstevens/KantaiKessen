@@ -8,7 +8,7 @@ import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { addFloatplanes } from '../war/scenario.ts'
 import { type Position, destination } from '../world/geometry.ts'
-import { planFlight } from './flights.ts'
+import { planStrike } from './planStrike.ts'
 import type { FlightTarget, Home } from './types.ts'
 
 /**
@@ -210,7 +210,7 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
   }
   for (const strike of bench.opening) {
     const parts = strike.squadrons.map(([name, count]) => ({ squadronId: state.squadrons.find(squadron => squadron.name === name)?.id ?? -1, count }))
-    const flight = planFlight(state, world, strike.side, { mission: strike.target.baseId === undefined ? 'strike' : 'baseAttack', parts, target: strike.target })
+    const flight = planStrike(state, world, strike.side, { mission: strike.target.baseId === undefined ? 'strike' : 'baseAttack', parts, target: strike.target })
     if (typeof flight === 'string') throw new Error(`The bench's opening strike can't be flown: ${flight}`)
   }
   return state

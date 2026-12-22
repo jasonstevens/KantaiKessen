@@ -8,7 +8,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
 import { FALLBACK_NMI, HUNT_LEGS_NMI, briefLeader, huntLegs, offWayNmi } from './navigation.ts'
-import { deckPace } from './wind.ts'
+import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
@@ -45,6 +45,11 @@ const NIGHT_LANDING_LOSS: Record<Experience, number> = { green: 0.15, trained: 0
 export const HUNT_LEG_NMI = HUNT_LEGS_NMI[0]
 /** The share of its sight at which an aircraft makes out what ships are in a force: `detect/contacts.ts` has the same. */
 export const TELL_SHARE = 0.4
+/**
+ * The first flight of a wave waits this long over its carrier for the rest, and then goes: long enough for a second
+ * deckload of 36 to be spotted, warmed and sent (judgement).
+ */
+export const WAVE_WAIT_SECONDS = 2700
 /** Flying left over once a strike has gone back for a force it passed and come home from it. */
 const LAST_LOOK_RESERVE_SECONDS = 600
 /**
@@ -97,11 +102,13 @@ export interface DeckRates {
   side: Side
   lifts: number
   catapults: number
+  /** The most aircraft it sends in one launch; none for a field, which has no such limit. */
+  deckload?: number
 }
 
 export function deckOf(info: HomeInfo): DeckRates {
   const fit = info.kind === 'base' ? undefined : info.shipClass.aircraft
-  return { kind: info.kind, side: info.side, lifts: fit?.flightDeck?.lifts ?? 1, catapults: fit?.catapults ?? 0 }
+  return { kind: info.kind, side: info.side, lifts: fit?.flightDeck?.lifts ?? 1, catapults: fit?.catapults ?? 0, ...(info.kind === 'carrier' && { deckload: deckload(info.shipClass) }) }
 }
 
 /** How long a home takes to launch each aircraft of a flight, with the wind it wants. */
@@ -113,12 +120,12 @@ function launchEach(deck: DeckRates): number {
 
 /**
  * How long a home takes to get a flight away from the order: armed (unless it is held armed), spotted and warmed up on
- * a carrier, launched and formed up. The same steps and times `stepFlight` takes it through.
+ * a carrier, a deckload at a time, launched and formed up. The same steps and times `stepFlight` takes it through.
  */
 export function deckSeconds(deck: DeckRates, parts: readonly { role: AircraftRole; count: number }[], mission: AirMission, held = false): number {
   const count = parts.reduce((sum, part) => sum + part.count, 0)
   const arming = held ? 0 : Math.max(0, ...parts.map(part => armSeconds(part.role, mission)))
-  const spotting = deck.kind === 'carrier' ? (count / deck.lifts) * LIFT_SECONDS + (mission === 'cap' ? WARM_UP_CAP_SECONDS : WARM_UP_SECONDS) : 0
+  const spotting = deck.kind === 'carrier' ? (count / deck.lifts) * LIFT_SECONDS + (mission === 'cap' ? WARM_UP_CAP_SECONDS : WARM_UP_SECONDS) * Math.ceil(count / (deck.deckload ?? Infinity) || 1) : 0
   return arming + spotting + count * launchEach(deck) + FORM_UP_SECONDS
 }
 
@@ -377,6 +384,28 @@ function ditch(state: SimState, flight: Flight, why: string): void {
   if (count > 0) tell(state, { side: flight.side, kind: 'flightLost', position: { ...flight.position }, detail: `${count} aircraft ${why}`, ...homeFields(flight.home) })
 }
 
+/**
+ * Whether a flight formed up over its carrier waits for the rest of its wave; if not it goes at the speed of the
+ * wave's slowest. Its fuel runs from its own launch, so one that waits burns it waiting.
+ */
+function waitsForWave(state: SimState, flight: Flight): boolean {
+  let first = flight.phaseEnds ?? state.time
+  let short = false
+  let knots = flight.knots
+  for (const other of state.flights) {
+    if (other === flight || other.wave !== flight.wave) continue
+    if (other.phase === 'formingUp') {
+      first = Math.min(first, other.phaseEnds ?? state.time)
+      if (state.time < (other.phaseEnds ?? 0)) short = true
+    } else if (other.phase === 'arming' || other.phase === 'spotting' || other.phase === 'ready' || other.phase === 'launching') short = true
+    else if (other.phase !== 'outbound') continue
+    knots = Math.min(knots, other.knots)
+  }
+  if (short && state.time < first + WAVE_WAIT_SECONDS) return true
+  flight.knots = knots
+  return false
+}
+
 /** Whether a force has a ship with a flight deck in it. */
 function withDeck(world: World, taskForce: TaskForce): boolean {
   return taskForce.shipIds.some(id => classOf(world.data, id)?.aircraft.flightDeck !== undefined)
@@ -556,6 +585,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     case 'formingUp': {
       if (info) flight.position = { ...info.position }
       if (state.time < (flight.phaseEnds ?? 0)) return
+      if (flight.wave !== undefined && waitsForWave(state, flight)) return
       flight.departed = { position: { ...flight.position }, time: state.time }
       if (flight.search) fanOut(state, flight, flight.position)
       else if (flight.transferTo) {

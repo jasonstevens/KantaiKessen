@@ -71,12 +71,14 @@ function flightLines(flights: readonly FlightView[]): { key: string; text: strin
   const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
   for (const flight of flights) {
     const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}`}` : flight.mission === 'strike' ? ' on a reported position' : ''
-    const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${target}`
+    // A carrier's strike goes a deckload at a time, each a flight of its own.
+    const load = flight.deckload !== undefined && flights.some(other => other !== flight && other.deckload !== undefined && other.deckload !== flight.deckload && other.mission === flight.mission && keyOf(other.home) === keyOf(flight.home)) ? `, deckload ${flight.deckload + 1}` : ''
+    const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${target}${load}`
     const verb = flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' ? 'Cancel' as const : flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation' ? 'Recall' as const : undefined
     const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
     line.ids.push(flight.id)
     line.aircraft += flight.aircraft
-    line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}, ${line.aircraft} aircraft, ${PHASE_LABELS[flight.phase]}${flight.staff ? ' (staff)' : ''}`
+    line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}${load}, ${line.aircraft} aircraft, ${PHASE_LABELS[flight.phase]}${flight.staff ? ' (staff)' : ''}`
     lines.set(key, line)
   }
   return [...lines.values()].map(({ key, text, ids, verb, flight }) => ({ key, text, ids, verb, watchable: watchable(flight) }))

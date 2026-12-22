@@ -1,0 +1,104 @@
+import type { AircraftRole } from '../data/schema.ts'
+import type { SimState, World } from '../state.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
+import { classOf } from '../logistics/fuel.ts'
+import { type FlightPlan, planFlight } from './flights.ts'
+import { practiceFor } from './practice.ts'
+import { type HomeInfo, homeInfo, homeKey, squadronOf } from './squadrons.ts'
+import type { Flight, FlightPart } from './types.ts'
+import { deckload } from './wind.ts'
+
+/**
+ * How a strike is made up (`doc/simulation/air.md`, "Deckloads and waves"): a carrier sends it a deckload at a time,
+ * and by her navy's practice its deckloads go off each alone, together, or with the other carriers' of her force.
+ */
+
+type StrikePlan = FlightPlan & { mission: 'baseAttack' | 'strike' }
+
+/** A squadron's aircraft and what they do. */
+type Kind = FlightPart & { role: AircraftRole }
+
+/**
+ * A strike's aircraft cut into deckloads: its fighters shared evenly, the odd ones to the last, and each load filled
+ * with bombers a squadron at a time, dive bombers first ("The order of launching was... dive bombers; torpedo
+ * planes...", Midway) or, with `torpedoFirst`, torpedo planes.
+ */
+export function cutDeckloads(parts: readonly Kind[], most: number, torpedoFirst = false): FlightPart[][] {
+  const total = (list: readonly Kind[]): number => list.reduce((sum, part) => sum + part.count, 0)
+  const fighters = parts.filter(part => part.role === 'fighter').map(part => ({ ...part }))
+  const first = (part: Kind): number => ((part.role === 'diveBomber') === torpedoFirst ? 1 : 0)
+  const bombers = parts.filter(part => part.role !== 'fighter').map(part => ({ ...part })).toSorted((a, b) => first(a) - first(b))
+  const loads = Math.max(1, Math.ceil((total(fighters) + total(bombers)) / Math.max(1, most)))
+  const escort = Math.floor(total(fighters) / loads)
+  /** Takes so many off the front of a list, squadron by squadron. */
+  const take = (list: Kind[], count: number, into: FlightPart[]): void => {
+    for (let left = count; left > 0 && list.length > 0; ) {
+      const next = list[0] as Kind
+      const taken = Math.min(left, next.count)
+      if (taken > 0) into.push({ squadronId: next.squadronId, count: taken })
+      next.count -= taken
+      left -= taken
+      if (next.count <= 0) list.shift()
+    }
+  }
+  return Array.from({ length: loads }, (_, index) => {
+    const load: FlightPart[] = []
+    const escorts = index === loads - 1 ? total(fighters) : escort
+    take(bombers, Math.max(0, most - escorts), load)
+    take(fighters, escorts, load)
+    return load
+  }).filter(load => load.length > 0)
+}
+
+/** Whether a carrier is every second one of her force, by ship id: where carriers strike as one body she sends torpedo planes first, so a wave has both kinds. */
+function sendsTorpedoesFirst(world: World, taskForce: TaskForce | undefined, shipId: string): boolean {
+  const carriers = (taskForce?.shipIds ?? []).filter(id => classOf(world.data, id)?.aircraft.flightDeck).toSorted()
+  return carriers.indexOf(shipId) % 2 === 1
+}
+
+/** Whether a flight has not yet set out from over its home. */
+export function yetToGo(flight: Flight): boolean {
+  return flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' || flight.phase === 'launching' || flight.phase === 'formingUp'
+}
+
+/** The wave that this deckload of a carrier's joins: that of the same deckload of another carrier of her force ordered at the same target and not yet gone, or its own. */
+function waveOfForce(state: SimState, info: Extract<HomeInfo, { kind: 'carrier' | 'catapult' }>, plan: StrikePlan, nth: number): number {
+  for (const flight of state.flights) {
+    if (flight.side !== info.side || flight.mission !== plan.mission || flight.wave === undefined || flight.deckload !== nth || !yetToGo(flight)) continue
+    if (!('shipId' in flight.home) || flight.home.shipId === info.ship.id || !info.taskForce?.shipIds.includes(flight.home.shipId)) continue
+    if (flight.target?.taskForceId !== plan.target?.taskForceId || flight.target?.baseId !== plan.target?.baseId) continue
+    // Not a wave her own aircraft are in already: that is an earlier strike of hers.
+    const wave = flight.wave
+    if (!state.flights.some(other => other.wave === wave && homeKey(other.home) === `ship:${info.ship.id}`)) return wave
+  }
+  return state.nextId++
+}
+
+/** Orders a strike, or a raid on a base: a carrier's in deckloads, a base's or a catapult ship's as one flight. Returns its flights, or why it can't be flown. */
+export function planStrike(state: SimState, world: World, side: Side, plan: StrikePlan): Flight[] | string {
+  // As one flight first, which finds anything wrong with it.
+  const whole = planFlight(state, world, side, plan)
+  if (typeof whole === 'string') return whole
+  const info = homeInfo(state, world, whole.home)
+  const most = info?.kind === 'carrier' ? deckload(info.shipClass) : Infinity
+  if (!info || info.kind !== 'carrier') return [whole]
+  state.flights = state.flights.filter(flight => flight !== whole)
+  const { together } = practiceFor(state, world, whole.home).strike
+  const kinds = whole.parts.flatMap((part): Kind[] => {
+    const role = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role
+    return role ? [{ ...part, role }] : []
+  })
+  const loads = cutDeckloads(kinds, most, together === 'force' && sendsTorpedoesFirst(world, info.taskForce, info.ship.id))
+  const own = together === 'carrier' && loads.length > 1 ? state.nextId++ : undefined
+  const flights: Flight[] = []
+  for (const [nth, parts] of loads.entries()) {
+    const wave = together === 'force' ? waveOfForce(state, info, plan, nth) : own
+    const flight = planFlight(state, world, side, { ...plan, parts })
+    // What the whole could do its parts can.
+    if (typeof flight === 'string') return flight
+    flight.deckload = nth
+    if (wave !== undefined) flight.wave = wave
+    flights.push(flight)
+  }
+  return flights
+}

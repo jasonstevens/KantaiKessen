@@ -60,6 +60,21 @@ export function deckPace(state: SimState, info: Extract<HomeInfo, { kind: 'carri
   return { pace: deckPaceFor(knots, wanted), knots, wanted }
 }
 
+/**
+ * A deck spots for one launch no more aircraft than leave the foremost its run: the run, in metres, and the deck each
+ * aircraft behind it takes, in square metres. Judgement, fitted to Lexington's launch of 50 on 7 May 1942 and checked
+ * on four others (Yorktown 35 and Enterprise 33 at Midway, Hornet 29 at Santa Cruz, Japan's four carriers 108 between
+ * them at Midway).
+ */
+const DECK_RUN_M = 100
+const DECK_SPOT_M2 = 105
+
+/** The most aircraft a carrier's deck launches at one time. */
+export function deckload(shipClass: Pick<ShipClass, 'aircraft'>): number {
+  const deck = shipClass.aircraft.flightDeck
+  return deck ? Math.max(1, Math.floor(((deck.lengthM - DECK_RUN_M) * deck.widthM) / DECK_SPOT_M2)) : Infinity
+}
+
 const LAUNCHING: readonly FlightPhase[] = ['ready', 'launching']
 const LANDING: readonly FlightPhase[] = ['circling', 'landing']
 

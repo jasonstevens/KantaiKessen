@@ -212,6 +212,9 @@ export interface FlightView {
   heard?: SimTime
   target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
   staff: boolean
+  /** Which deckload of its carrier's strike it is, from 0, and the wave it leaves with, where it waits for others. */
+  deckload?: number
+  wave?: number
   /** Taking off: how many are off so far. */
   launched?: number
   /** When the step it is at ends, for those that run by the clock: arming, warming up, forming up. */
@@ -1193,6 +1196,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
         ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
         staff: flight.staff === true,
+        ...(flight.deckload !== undefined && { deckload: flight.deckload }),
+        ...(flight.wave !== undefined && { wave: flight.wave }),
         ...(flight.heard !== undefined && { heard: flight.heard }),
         ...(flight.phase === 'launching' && { launched: Math.min(flightCount(flight), Math.floor(flight.moved)) }),
         ...(flight.phaseEnds !== undefined && (flight.phase === 'arming' || flight.phase === 'ready' || flight.phase === 'formingUp') && { phaseEnds: flight.phaseEnds }),

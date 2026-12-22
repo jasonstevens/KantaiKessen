@@ -230,8 +230,64 @@ export function planSections(state: SimState, world: World, raid: Flight, statio
   return sections
 }
 
+/** A squadron's ship is one worth at least this share of the most any there is worth (judgement: with carriers there, the carriers). */
+const COUNTS_SHARE = 0.6
 /**
- * One section goes in: it picks its ship among those afloat by her worth, flies through her fire and her
+ * The chance a section goes for its squadron's ship; else it takes what it finds. That some went at escorts is
+ * recorded (one bomb each on South Dakota and San Juan at Santa Cruz, ten dive bombers on North Carolina at Eastern
+ * Solomons); the figure is judgement.
+ */
+const FOLLOW_SHARE = 0.85
+
+/**
+ * What a raid's crews think a ship worth: one of the objectives of the admiral whose carrier flew it counts the more,
+ * as she counts the nearer to his guns (`doc/admirals.md`).
+ */
+function worthTo(state: SimState, world: World, raid: Flight): (target: Target) => number {
+  const objectives = 'shipId' in raid.home ? objectivesOfShip(state, world, raid.home.shipId) : []
+  return target => (objectives.length === 0 ? target.value : target.value / objectiveWeight(objectives, target.shipClass.type))
+}
+
+/**
+ * Tells each squadron of a strike off for a ship: the largest first, each to the ship with the fewest aircraft already
+ * told off for her for her worth, those of other strikes on the same force counted, and the nearest where two are alike.
+ */
+export function tellOff(state: SimState, world: World, raid: Flight, sections: AttackSection[], targets: readonly Target[], taskForceId: number): void {
+  const worth = worthTo(state, world, raid)
+  const live = targets.filter(target => !target.ship.sunk).map(target => ({ target, worth: worth(target), nmi: distanceNmi(raid.position, target.position), aircraft: 0 }))
+  const most = Math.max(0, ...live.map(each => each.worth))
+  const count = live.filter(each => each.worth >= most * COUNTS_SHARE)
+  if (count.length === 0) return
+  for (const flight of state.flights) {
+    if (flight === raid || flight.phase !== 'attacking' || flight.attack?.taskForceId !== taskForceId) continue
+    for (const section of flight.attack.sections) for (const each of count) if (each.target.ship.id === section.aim) each.aircraft += section.count
+  }
+  const squadrons = new Map<number, AttackSection[]>()
+  for (const section of sections) squadrons.set(section.part, [...(squadrons.get(section.part) ?? []), section])
+  const sizeOf = (list: AttackSection[]): number => list.reduce((sum, section) => sum + section.count, 0)
+  for (const list of [...squadrons.values()].toSorted((a, b) => sizeOf(b) - sizeOf(a))) {
+    const ship = count.reduce((best, each) => {
+      const less = each.aircraft / each.worth - best.aircraft / best.worth
+      return less < 0 || (less === 0 && each.nmi < best.nmi) ? each : best
+    })
+    ship.aircraft += sizeOf(list)
+    for (const section of list) section.aim = ship.target.ship.id
+  }
+}
+
+/** The ship a section goes for: its squadron's, most of the time, while she is afloat and manned; else one by lot, by worth. */
+function chooseShip(state: SimState, world: World, raid: Flight, section: AttackSection, live: readonly Target[]): Target {
+  const told = section.aim === undefined ? undefined : live.find(target => target.ship.id === section.aim && target.ship.damage?.abandoned === undefined)
+  if (told && roll(state) < FOLLOW_SHARE) return told
+  const worth = worthTo(state, world, raid)
+  let total = 0
+  for (const target of live) total += worth(target)
+  let pick = roll(state) * total
+  return live.find(candidate => (pick -= worth(candidate)) < 0) ?? (live[0] as Target)
+}
+
+/**
+ * One section goes in: it goes for its squadron's ship or picks one among those afloat by her worth, flies through her fire and her
  * neighbours', and each aircraft left drops by its chance. Undefined when there is nothing left afloat to attack.
  */
 export function runSection(state: SimState, world: World, raid: Flight, section: AttackSection, targets: Target[], harried: boolean, stationary: boolean, weather: Weather): SectionRun | undefined {
@@ -246,14 +302,7 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   const { torpedo } = weaponOf(world, aircraft, stationary)
   const dive = aircraft.role === 'diveBomber'
   const level = !torpedo && !dive
-  // A ship of the objectives of the admiral whose carrier flew the raid is worth the more, as she counts the nearer
-  // to his guns (`doc/admirals.md`).
-  const objectives = 'shipId' in raid.home ? objectivesOfShip(state, world, raid.home.shipId) : []
-  const worth = (candidate: Target): number => (objectives.length === 0 ? candidate.value : candidate.value / objectiveWeight(objectives, candidate.shipClass.type))
-  let total = 0
-  for (const target of live) total += worth(target)
-  let pick = roll(state) * total
-  const target = live.find(candidate => (pick -= worth(candidate)) < 0) ?? (live[0] as Target)
+  const target = chooseShip(state, world, raid, section, live)
   // Her own guns, and a share of her neighbours' heavy ones; level bombers fly above the light guns.
   const fire = (level ? 0.5 * target.flak.heavy : target.flak.heavy + target.flak.light) + 0.3 * (heavyAll - target.flak.heavy) * (level ? 0.5 : 1)
   const exposure = torpedo ? 1.5 : 1

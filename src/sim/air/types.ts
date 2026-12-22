@@ -142,6 +142,9 @@ export interface Flight {
   detected?: SimTime
   /** Ordered by the staff, not the player. */
   staff?: boolean
+  /** Which deckload of its carrier's strike it is, from 0, and the wave it leaves with: flights of one wave wait for each other. */
+  deckload?: number
+  wave?: number
   /** What it claims and what it lost over the target, for its side's report when it is back. */
   report?: string
   /** Where and when it set out from over its home, formed up: the start of its track out. */
@@ -194,6 +197,8 @@ export interface AttackSection {
   at: SimTime
   /** The bearing, from the target, it comes in on. */
   from: number
+  /** The ship its squadron was told off for, at sea. */
+  aim?: string
   /** Once it has gone in: what it went for, where she was, and what came of it. */
   run?: SectionRun
 }
