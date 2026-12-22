@@ -13,11 +13,12 @@
   "faults": [
     {
       "fault": "Broke up, dived or ran erratically unless dropped below 110 knots and 50 feet, until the drogue and shroud ring of 1944",
+      "share": 0.67,
       "until": "1944-08-01"
     }
   ],
   "sources": [
-    "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 22.4\" Mark 13, Mod 0 404 lb (183 kg) of TNT, 5,700 yards at 30 knots; the Mod 10 of 1944 600 lb (272 kg) of Torpex, 4,000 yards at 33.5 knots; early drops held to 50 feet and 110 knots; the improved torpedo \"in general use by the fall of 1944\"."
+    "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 22.4\" Mark 13, Mod 0 404 lb (183 kg) of TNT, 5,700 yards at 30 knots; the Mod 10 of 1944 600 lb (272 kg) of Torpex, 4,000 yards at 33.5 knots; early drops held to 50 feet and 110 knots; the improved torpedo \"in general use by the fall of 1944\". Of 105 dropped at over 150 knots and analysed in mid-1943, \"only 31 percent gave a satisfactory run\" (read again 23 December 2026)."
   ],
-  "notes": "An aircraft torpedo. The figures are those of the torpedo the carriers went to war with; the later one is not told apart, so the drops of 1944-45 carry too light a warhead. 1 August 1944 stands for \"the fall of 1944\" (UNSURE of the day)."
+  "notes": "An aircraft torpedo. The figures are those of the torpedo the carriers went to war with; the later one is not told apart, so the drops of 1944-45 carry too light a warhead. 1 August 1944 stands for \"the fall of 1944\" (UNSURE of the day). The share spoiled leaves the 31 in 100 of the 1943 analysis. Saratoga's Avengers glided in on Ryujo at 200 knots; Devastators dropped lower and slower, and may have done better, but at Shoho lying almost still, two of ten or so hit."
 }

@@ -305,6 +305,15 @@ function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: r
   }
 }
 
+/** Whether a home's torpedo planes stay behind from a strike on ships: its navy holds them back until its dive bombers have been at the force. `contact`: the force, where one is chosen. */
+function holdsTorpedoes(state: SimState, world: World, home: Home, info: HomeInfo, contact?: Contact): boolean {
+  if (info.kind !== 'carrier' || !practiceFor(state, world, home).strike.torpedoesHeldBack) return false
+  return contact === undefined || !state.messages.some(message => message.kind === 'strikeAttacked' && message.side === info.side && message.contactId === contact.id)
+}
+
+/** Those of a home's aircraft that go in for ships before its torpedo planes do. */
+const withoutTorpedoes = (ready: readonly Ready[]): Ready[] => ready.filter(each => each.aircraft.role === 'fighter' || each.aircraft.role === 'diveBomber')
+
 /** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
 function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): boolean {
   const key = homeKey(home)
@@ -317,6 +326,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   const threatened = light.level === 'day' && (
     state.flights.some(flight => flight.side !== info.side && flight.detected !== undefined && isAirborne(flight) && distanceNmi(flight.position, info.position) < CAP_THREAT_NMI)
     || contacts.some(contact => contact.held && distanceNmi(contact.position, info.position) < CAP_THREAT_NMI)
+    || expectsShips(state, info, contacts)
     || (info.kind === 'carrier' && enemyFields.some(field => distanceNmi(field, info.position) < CAP_THREAT_NMI))
   )
   const inner = threatened ? innerPatrol(state, world, info) : 0
@@ -366,7 +376,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   if (striking && best) takeBetterTarget(state, world, info, ours, best)
   if (!striking) {
     if (best) {
-      const strike = aimedStrike(state, world, info, withHeld(state, world, ready, ours, true), best, ours.some(isHeld))
+      const free = withHeld(state, world, ready, ours, true)
+      const strike = aimedStrike(state, world, info, holdsTorpedoes(state, world, home, info, best) ? withoutTorpedoes(free) : free, best, ours.some(isHeld))
       if (strike) {
         planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.taskForceId, position: strike.at, ...(hasCarriers(best.estimate) && { carriers: true }) }, staff: true })
         return threatened
@@ -441,7 +452,16 @@ function keepHeld(state: SimState, world: World, home: Home, info: HomeInfo, squ
   if (sunAltitude(state.time + HOLD_BEFORE_DUSK_SECONDS, info.position) <= 0) return
   const key = homeKey(home)
   if (state.flights.some(flight => flight.mission === 'strike' && flight.armed && homeKey(flight.home) === key)) return
-  const parts = strikeParts(readyAt(state, world, info, squadrons), 0, escortShare(info))
+  const free = readyAt(state, world, info, squadrons)
+  // The low patrol's dive bombers are not armed for a strike before it is up.
+  let kept = innerPatrol(state, world, info) - patrolUp(state, key, 'diveBomber', true)
+  for (const each of free) {
+    if (each.aircraft.role !== 'diveBomber' || kept <= 0) continue
+    const taken = Math.min(kept, each.count)
+    each.count -= taken
+    kept -= taken
+  }
+  const parts = strikeParts(holdsTorpedoes(state, world, home, info) ? withoutTorpedoes(free) : free, 0, escortShare(info))
   if (parts.length > 0) holdStrike(state, world, info.side, parts, 'ships', true, before)
 }
 
@@ -469,7 +489,7 @@ export function airStaff(state: SimState, world: World): void {
     const other: Side = info.side === 'allies' ? 'japan' : 'allies'
     // By night the staff only brings its fighters down; its searches go at first light, before the sun is up.
     const light = lightAt(state.time, info.position)
-    const near = light.level === 'day' && (runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other]) || expectsShips(state, info, contacts[info.side]))
+    const near = light.level === 'day' && runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
     if (near) threatened.push({ home, info, squadrons })
     else standDown(state, home, light.level !== 'day')
     if (light.level !== 'day') setCap(state, home, 0)

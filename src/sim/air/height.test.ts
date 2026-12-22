@@ -127,18 +127,51 @@ describe('fighters gone after a raid', () => {
     expect(left('allies')).toBeGreaterThan(5)
   })
 
-  it('are back for the next once the first has gone and they have climbed again', () => {
-    const state = setup('japan', [['Zeros', 'a6m2', 12, 'veteran']], [['VT', 'tbd-1', 30, 'trained']])
+  it('are back at height for the next once the first has gone and they have climbed again', () => {
+    const state = setup('japan', [['Zeros', 'a6m2', 12, 'veteran']], [['VT', 'tbd-1', 15, 'trained'], ['VB', 'sbd-3', 18, 'trained']])
     const patrol = up(state, 'Zeros', 12)
     const first = up(state, 'VT', 15, { nmi: 11, detected: true })
     first.met = meetRaid(state, world, first, AT)
     state.time += 600
-    const second = up(state, 'VT', 15, { nmi: 11, detected: true })
+    const second = up(state, 'VB', 18, { nmi: 11, detected: true })
     expect(meetRaid(state, world, second, AT).engaged).toBe(0)
     // Eight miles in, the last section's drop, the time to form up, and 11,500 feet to climb.
     state.time += REFORM_SECONDS + 600
     expect(freeFighters(state, patrol)).toBe(patrol.parts[0]!.count)
     expect(meetRaid(state, world, second, AT).engaged).toBe(patrol.parts[0]!.count)
+  })
+
+  it('go on to the next low raid as soon as they are through with the first, as at Midway', () => {
+    const state = setup('japan', [['Zeros', 'a6m2', 12, 'veteran']], [['VT', 'tbd-1', 30, 'trained']])
+    const patrol = up(state, 'Zeros', 12)
+    const first = up(state, 'VT', 15, { nmi: 11, detected: true })
+    first.met = meetRaid(state, world, first, AT)
+    // On its heels: they are still among the first.
+    const close = structuredClone(state)
+    const heels = up(close, 'VT', 15, { nmi: 11, detected: true })
+    expect(meetRaid(close, world, heels, AT).engaged).toBe(0)
+    state.time += 600
+    expect(freeFighters(state, patrol)).toBe(0)
+    const second = up(state, 'VT', 15, { nmi: 11, detected: true })
+    expect(meetRaid(state, world, second, AT).engaged).toBe(patrol.parts[0]!.count)
+    expect(patrol.committed!.reduce((sum, each) => sum + each.count, 0)).toBe(patrol.parts[0]!.count)
+  })
+})
+
+describe('a raid\'s escort', () => {
+  it('holds off its own number of the fighters over a force, however many patrols they are in', () => {
+    const brought = (patrols: number): number => {
+      let lost = 0
+      for (let seed = 1; seed <= 40; seed++) {
+        const state = setup('allies', [['Fighters', 'f4f-4', 12, 'trained']], [['Torpedo', 'b5n2', 12, 'trained'], ['Escort', 'a6m2', 3, 'trained']], seed)
+        for (let each = 0; each < patrols; each++) up(state, 'Fighters', 12 / patrols, { capFt: 7000 })
+        const raid = up(state, 'Torpedo', 12, { nmi: 24, detected: true })
+        raid.parts.push({ squadronId: state.squadrons.find(squadron => squadron.name === 'Escort')!.id, count: 3 })
+        lost += meetRaid(state, world, raid, AT).raidLost
+      }
+      return lost
+    }
+    expect(brought(4)).toBeGreaterThan(0.8 * brought(1))
   })
 })
 

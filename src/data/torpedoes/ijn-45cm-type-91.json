@@ -10,9 +10,16 @@
     }
   ],
   "wake": "visible",
-  "faults": [],
-  "sources": [
-    "NavWeaps (navweaps.com), \"Torpedoes of Japan, World War II\" (navweaps.com/Weapons/WTJAP_WWII.php, read 22 December 2026): Type 91 Mod 2, in service 1941, 205 kg of Type 97 explosive; 2,000 m (2,200 yards) at 41 to 43 knots; kerosene-air wet-heater. Mod 1, still in service, carried 150 kg; Mod 3 (1942) 240 kg."
+  "faults": [
+    {
+      "fault": "Many went wide, dived or did not explode after entering the water",
+      "share": 0.47
+    }
   ],
-  "notes": "An aircraft torpedo. The middle of the published 41 to 43 knots. An air-breathing torpedo, so its track showed."
+  "sources": [
+    "NavWeaps (navweaps.com), \"Torpedoes of Japan, World War II\" (navweaps.com/Weapons/WTJAP_WWII.php, read 22 December 2026): Type 91 Mod 2, in service 1941, 205 kg of Type 97 explosive; 2,000 m (2,200 yards) at 41 to 43 knots; kerosene-air wet-heater. Mod 1, still in service, carried 150 kg; Mod 3 (1942) 240 kg.",
+    "Wikipedia, \"Attack on Pearl Harbor\" (read 23 December 2026): \"Thirteen of the forty torpedoes hit battleships, while four hit other ships\"; its list of damage, ship by ship, adds up to 19 hits.",
+    "Wikipedia, \"Battle of the Santa Cruz Islands\" (read 23 December 2026): of seven torpedo planes that attacked Hornet lying almost still, one hit; the Office of Naval Intelligence's narrative of the battle: \"Although it seemed that all torpedoes should have hit, only two explosions were noted\"."
+  ],
+  "notes": "An aircraft torpedo. The middle of the published 41 to 43 knots. An air-breathing torpedo, so its track showed. The share spoiled is this project's count: at ships lying still, where aim can hardly miss, 18 to 21 of 47 torpedoes hit. That is 38 to 45 in 100; half is taken to run true, for some at Pearl Harbor stuck in the bottom of a shallow harbour and a few of the 40 aircraft may not have dropped."
 }

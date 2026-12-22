@@ -859,7 +859,7 @@ or protected tanks, as TAIC found.
 
 - **Rate of climb** (`climbFtPerMin`, 22 December 2026): the mean to about 20,000 feet, on the five fighters of the 1942
   carrier battles and Guadalcanal, each file naming its source. A type without one climbs at 1,500 (judgement).
-- **How each navy worked its aircraft** (`airPractice/`, 7 files, 22 December 2026): one file a navy and date, each
+- **How each navy worked its aircraft** (`airPractice/`, 9 files, 22 and 23 December 2026): one file a navy and date, each
   figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
   Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
   placeholders copied from the American one of 1941.
@@ -879,7 +879,9 @@ or protected tanks, as TAIC found.
     its aircraft are not counted twice ("Units made from others" in `doc/simulation/air.md`). Ground units have the
     same field.
 - **Aircraft** (`aircraft/`, 95 types; the Japanese army's entered under Japan's navy): as above.
-- **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
+- **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII. The
+  share of each that ran true (23 December 2026) is a mid-1943 analysis of 105 Mark 13s and, for the Type 91, a count of
+  47 dropped at ships lying still; the British one has no figure.
 - **Air groups** (`scenarios/*/air.json`), sourced on 22 December 2026 as far as each file's `sources` and `notes`
   say. For 8 December 1941: Niehorster's charts for Japan's 11th Air Fleet, 24th Air Flotilla and base forces
   (aircraft on hand, spares among them) and for the army (operational aircraft only), the Dutch, the Australians and
