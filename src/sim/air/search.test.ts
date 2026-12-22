@@ -222,7 +222,9 @@ describe('a search in two phases', () => {
   /** Santa Cruz's Japanese carriers, their cruisers' floatplanes with them, from midnight on a night of the year given until an hour after dawn. */
   function night(year: number): { state: SimState; planned: { flight: Flight; time: number; light: string }[] } {
     const santaCruz = bench('santaCruz')
-    const state = airBenchState(world, 1, { ...santaCruz, known: [], opening: [], time: timeFromGmt(year, 10, 25, 13, 0) })
+    // On one course all night: its lines are laid along it, and are compared from one search to the next.
+    const forces = santaCruz.forces.map(force => ({ ...force, bound: [], heading: 150 }))
+    const state = airBenchState(world, 1, { ...santaCruz, forces, known: [], opening: [], time: timeFromGmt(year, 10, 25, 13, 0) })
     const force = state.taskForces.find(taskForce => taskForce.name === 'Carrier Group')!
     const planned: { flight: Flight; time: number; light: string }[] = []
     for (let minute = 0; minute < 8 * 60; minute++) {

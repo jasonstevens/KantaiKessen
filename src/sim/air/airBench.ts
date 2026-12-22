@@ -3,7 +3,7 @@ import { shipRecord } from '../data/ships.ts'
 import { type BenchForce, benchState } from '../combat/bench.ts'
 import { timeFromGmt } from '../core/clock.ts'
 import type { Experience, ShipType } from '../data/schema.ts'
-import type { SimState, World } from '../state.ts'
+import type { ShipState, SimState, Torpedo, World } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { addFloatplanes } from '../war/scenario.ts'
@@ -32,6 +32,8 @@ export interface AirBench {
    * strike on, and what a staff points its search at.
    */
   known?: { side: Side; force: string; hoursOld: number }[]
+  /** Changes of speed a force made on the day, by name, so many hours after the opening. */
+  speeds?: { force: string; hours: number; knots: number }[]
   /** Reports a side was given in the day by aircraft that are not in the bench: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. */
   reports?: { side: Side; force: string; hours: number }[]
   /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
@@ -39,6 +41,8 @@ export interface AirBench {
 }
 
 const MIDWAY: Position = { lat: 28.2, lon: -177.37 }
+/** Where Nagumo's force turned north-east on 4 June: 4.8 hours at 24 knots from where the bench opens. */
+const NAGUMO_TURNS: Position = destination(destination(MIDWAY, 320, 240), 135, 115)
 const V: Experience = 'veteran'
 const T: Experience = 'trained'
 const G: Experience = 'green'
@@ -51,13 +55,21 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Dawn on the 7th in the Coral Sea (GMT+11).
     time: timeFromGmt(1942, 5, 6, 19, 30),
     hours: 14,
+    // Each force goes as it did on the day, from the fixes and turns of the Combat Narrative and of Wikipedia's "Battle of
+    // the Coral Sea"; the speeds between them, and what lies between fixes, are judgement. The Japanese
+    // carriers were at 13°12' S, 158°05' E at 06:00, turned north-west after 08:30, west at 13:30 and north at nightfall.
+    // Two of the Main Force's cruisers were at 10°40' S, 153°15' E about 07:35, on course 310° at low speed; Shoho sank at
+    // 10°29' S, 152°55' E at 11:35, and the rest went north at high speed (combinedfleet.com and Wikipedia, on Shoho). Task Force 17 was at 13°20' S, 154°21' E at 06:25, went north in the morning and south-west in the
+    // afternoon, and was at 13°10' S, 154°13' E on course 115° at 20:00. The Support Group left it at 06:25 for the
+    // Jomard Passage (its place there is judgement), turned back after 15:26 and ended 220 miles south-east of Port Moresby.
     forces: [
-      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -13.3, lon: 158 }, heading: 180, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
-      { side: 'japan', name: 'Main Force', position: { lat: -10.5, lon: 152.7 }, heading: 150, speedKnots: 16, ships: ['shoho', 'aoba', 'kako', 'kinugasa', 'furutaka', 'sazanami'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -13.3, lon: 154.6 }, heading: 0, speedKnots: 16, ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
-      { side: 'allies', name: 'Support Group', position: { lat: -12.6, lon: 153.3 }, heading: 315, speedKnots: 20, ships: ['australia', 'chicago', 'hobart', 'perkins', 'walke', 'farragut'] },
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -13.2, lon: 158.08 }, heading: 180, speedKnots: 15, bound: [{ lat: -13.7, lon: 158.08 }, { lat: -12.82, lon: 157.17 }, { lat: -12.82, lon: 155.75 }, { lat: -10.8, lon: 155.75 }], ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
+      { side: 'japan', name: 'Main Force', position: { lat: -10.76, lon: 153.36 }, heading: 300, speedKnots: 8, bound: [{ lat: -10.48, lon: 152.92 }, { lat: -8.5, lon: 152.92 }], ships: ['shoho', 'aoba', 'kako', 'kinugasa', 'furutaka', 'sazanami'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -13.33, lon: 154.35 }, heading: 0, speedKnots: 10, bound: [{ lat: -12.4, lon: 154.5 }, { lat: -13.17, lon: 154.22 }, destination({ lat: -13.17, lon: 154.22 }, 115, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
+      { side: 'allies', name: 'Support Group', position: { lat: -13.3, lon: 154.3 }, heading: 305, speedKnots: 20, bound: [{ lat: -11.7, lon: 152 }, { lat: -12.05, lon: 149.85 }, { lat: -12.05, lon: 147 }], ships: ['australia', 'chicago', 'hobart', 'perkins', 'walke', 'farragut'] },
       { side: 'allies', name: 'Fuelling Group', position: { lat: -16, lon: 158 }, heading: 180, speedKnots: 12, ships: ['neosho', 'sims'] },
     ],
+    speeds: [{ force: 'Main Force', hours: 5.1, knots: 20 }],
     bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 18, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 19, V]] },
@@ -82,10 +94,12 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     hours: 14,
     // Run back to 06:00 from the Combat Narrative's fixes: Task Force 17 at 08:00 at 14°25' S, 154°31' E on course
     // 125°; the Japanese carriers at 08:20 at 11°51' S, 156°04' E, "standing south at high speed". The speeds are
-    // judgement.
+    // judgement. Shokaku retired north-east at 12:10 and Zuikaku turned for Rabaul at 15:00; Task Force 17 held about 125°
+    // through the action, turned south after 15:10 and retired south-west (the Narrative; Wikipedia, "Battle of the Coral
+    // Sea"). Here the Japanese carriers turn at noon.
     forces: [
-      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -10.9, lon: 156.07 }, heading: 180, speedKnots: 25, ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -14.15, lon: 154.05 }, heading: 125, speedKnots: 15, ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -10.9, lon: 156.07 }, heading: 180, speedKnots: 25, bound: [{ lat: -13.4, lon: 156.07 }, { lat: -11.9, lon: 156.07 }, { lat: -8, lon: 154.5 }], ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -14.15, lon: 154.05 }, heading: 125, speedKnots: 15, bound: [destination({ lat: -14.15, lon: 154.05 }, 125, 137), destination(destination({ lat: -14.15, lon: 154.05 }, 125, 137), 215, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
     ],
     bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
     // The 7th's groups less its losses. No source opened gives each squadron's strength at dawn: these are judgement,
@@ -110,9 +124,7 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     recorded: 'Ryujo sunk; Enterprise hit by three bombs and sent home; Japan lost about 75 aircraft and the United States about 20',
     // Dawn east of the Solomons (GMT+11).
     time: timeFromGmt(1942, 8, 23, 19, 0),
-    // Until two hours after sunset. A bench's forces hold their courses, and by midnight these would run into each other
-    // and fight with guns, which nobody did that day.
-    hours: 14,
+    hours: 20,
     // Worked back to 06:00 from the Combat Narrative's fixes: Ryujo's force at 09:35 at 04°40' S, 161°15' E on course
     // 180°, 281 miles from the American carriers; their course made good of 347°; and two large carriers at 15:00
     // bearing 340°, 198 miles off. The speeds made good are judgement. Enterprise's force is run back from the
@@ -120,19 +132,23 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // wind for its searches: it was at 08°56' S, 163°03' E at 13:15. The big carriers open where 15 knots brings them to
     // their fix at 15:00. (Until 23 December 2026 they were 40 miles short of it; until the 22nd they opened 250 miles off
     // and closing at 35 knots, and the fleets were at point-blank by noon.)
+    // Ryujo turned north about 16:00, near 06°10' S, on Yamamoto's order (combinedfleet.com, her record); the big carriers
+    // retired north once their second strike was back, at 18:15, and the Americans drew off south through the night
+    // (Wikipedia, "Battle of the Eastern Solomons"; the Narrative).
     forces: [
-      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -3.6, lon: 161.5 }, heading: 170, speedKnots: 15, ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
-      { side: 'japan', name: 'Detached Force', position: { lat: -3.83, lon: 161.25 }, heading: 180, speedKnots: 14, ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
-      { side: 'allies', name: 'Task Force 11', position: { lat: -9.73, lon: 162.77 }, heading: 347, speedKnots: 10, ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -3.6, lon: 161.5 }, heading: 170, speedKnots: 15, bound: [destination({ lat: -3.6, lon: 161.5 }, 170, 184), { lat: 0, lon: 162.1 }], ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
+      { side: 'japan', name: 'Detached Force', position: { lat: -3.83, lon: 161.25 }, heading: 180, speedKnots: 14, bound: [{ lat: -6.17, lon: 161.25 }, { lat: -1, lon: 161.25 }], ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
+      { side: 'allies', name: 'Task Force 11', position: { lat: -9.73, lon: 162.77 }, heading: 347, speedKnots: 10, bound: [destination({ lat: -9.73, lon: 162.77 }, 347, 122), destination(destination({ lat: -9.73, lon: 162.77 }, 347, 122), 180, 100)], ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, bound: [destination({ lat: -9.42, lon: 162.93 }, 347, 122), destination(destination({ lat: -9.42, lon: 162.93 }, 347, 122), 180, 100)], ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
     ],
     bases: [{ id: 'guadalcanal', side: 'allies' }, { id: 'rabaul', side: 'japan' }],
     // The transports of the day before, last seen north of Guadalcanal by a flying boat at 13:00 (the report reached
     // Saratoga at 01:00), toward which the dawn search went, 290° to 070°. They are not in the bench: Ryujo's force,
     // on the same bearing, stands for them.
     known: [{ side: 'allies', force: 'Detached Force', hoursOld: 17 }],
-    // Two patrol planes of Air Forces, South Pacific, which are not in the bench, reported Ryujo's force: one at 09:35, and
-    // another whose report Saratoga had at 11:58 (Combat Narrative).
+    // These stand for a base the data lacks. The patrol planes of Air Forces, South Pacific, that watched these waters flew
+    // from seaplane anchorages it doesn't have, so they can't be flown here, and what two of them told is given instead:
+    // Ryujo's force, at 09:35, and again in a report Saratoga had at 11:58 (Combat Narrative).
     reports: [{ side: 'allies', force: 'Detached Force', hours: 3.58 }, { side: 'allies', force: 'Detached Force', hours: 5.97 }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 27, V], ['Shokaku bomber unit', 'd3a1', 27, V], ['Shokaku attack unit', 'b5n2', 18, V]] },
@@ -150,10 +166,13 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     recorded: 'Akagi, Kaga, Soryu and Hiryu sunk for Yorktown crippled (and sunk by a submarine three days on); Japan lost every aircraft it had there, the United States about 150',
     time: timeFromGmt(1942, 6, 4, 16, 30),
     hours: 20,
+    // Nagumo turned north-east at 09:18; the Americans went on closing until their aircraft were back at nightfall, then
+    // stood east until midnight, clear of a night action (Wikipedia, "Battle of Midway"; the Combat Narrative). When
+    // Nagumo's force would have turned west is judgement.
     forces: [
-      { side: 'japan', name: 'First Carrier Striking Force', position: destination(MIDWAY, 320, 240), heading: 135, speedKnots: 24, ships: ['akagi', 'kaga', 'soryu', 'hiryu', 'haruna', 'kirishima', 'tone', 'chikuma', 'nagara', 'kazagumo', 'yugumo', 'makigumo', 'akigumo', 'isokaze', 'urakaze', 'hamakaze', 'tanikaze', 'arashi', 'nowaki', 'hagikaze', 'maikaze'] },
-      { side: 'allies', name: 'Task Force 16', position: destination(MIDWAY, 15, 210), heading: 230, speedKnots: 15, ships: ['enterprise', 'hornet', 'minneapolis', 'new-orleans', 'vincennes', 'northampton', 'pensacola', 'atlanta', 'phelps', 'worden', 'monaghan', 'aylwin', 'balch', 'conyngham', 'benham', 'ellet', 'maury'] },
-      { side: 'allies', name: 'Task Force 17', position: destination(MIDWAY, 18, 215), heading: 230, speedKnots: 15, ships: ['yorktown', 'astoria', 'portland', 'hammann', 'hughes', 'morris', 'anderson', 'russell'] },
+      { side: 'japan', name: 'First Carrier Striking Force', position: destination(MIDWAY, 320, 240), heading: 135, speedKnots: 24, bound: [NAGUMO_TURNS, destination(NAGUMO_TURNS, 45, 190), destination(destination(NAGUMO_TURNS, 45, 190), 270, 100)], ships: ['akagi', 'kaga', 'soryu', 'hiryu', 'haruna', 'kirishima', 'tone', 'chikuma', 'nagara', 'kazagumo', 'yugumo', 'makigumo', 'akigumo', 'isokaze', 'urakaze', 'hamakaze', 'tanikaze', 'arashi', 'nowaki', 'hagikaze', 'maikaze'] },
+      { side: 'allies', name: 'Task Force 16', position: destination(MIDWAY, 15, 210), heading: 230, speedKnots: 15, bound: [destination(destination(MIDWAY, 15, 210), 230, 217), destination(destination(destination(MIDWAY, 15, 210), 230, 217), 90, 100)], ships: ['enterprise', 'hornet', 'minneapolis', 'new-orleans', 'vincennes', 'northampton', 'pensacola', 'atlanta', 'phelps', 'worden', 'monaghan', 'aylwin', 'balch', 'conyngham', 'benham', 'ellet', 'maury'] },
+      { side: 'allies', name: 'Task Force 17', position: destination(MIDWAY, 18, 215), heading: 230, speedKnots: 15, bound: [destination(destination(MIDWAY, 18, 215), 230, 217), destination(destination(destination(MIDWAY, 18, 215), 230, 217), 90, 100)], ships: ['yorktown', 'astoria', 'portland', 'hammann', 'hughes', 'morris', 'anderson', 'russell'] },
     ],
     bases: [{ id: 'midway', side: 'allies' }],
     groups: [
@@ -179,12 +198,23 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Dawn north of the Santa Cruz Islands (GMT+11).
     time: timeFromGmt(1942, 10, 25, 18, 0),
     hours: 20,
+    // The Japanese had turned north in the night, and are run back to 05:00 from the Combat Narrative's fixes: the carriers
+    // from 07°05' S, 163°38' E at 07:50 toward where a patrol plane had them at 04:10 (07°55' S, 164°15' E); the Vanguard from
+    // 08°10' S, 163°55' E at 07:17 on course north at 20 knots. The carriers went on north to open the range; the Vanguard
+    // turned west at 08:00 and in the forenoon went for where the Americans were last reported. Junyo was 280 miles from them
+    // at 09:05, and her force had turned east about 07:10 (Wikipedia, "Battle of the Santa Cruz Islands"; combinedfleet.com,
+    // Shokaku's record, two hours behind). (Until 23 December 2026 all three steered 150° from dawn, straight at the
+    // Americans.) The Americans were 125°, 210 miles from the carriers at 06:58 (Shokaku's record) and on the reciprocal of
+    // 304° at 210 as they launched (the Narrative), which has them near 09°02' S, 166°34' E at 07:50 on 330°. As in the
+    // Eastern Solomons they are run back from there at the 10 knots they make good here, turning into the wind for their
+    // searches. (Until then they opened 40 miles north of that.) Hornet lay at 08°38' S, 166°43' E after 09:20,
+    // and they retired south-east.
     forces: [
-      { side: 'japan', name: 'Carrier Group', position: { lat: -7.1, lon: 163.5 }, heading: 150, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
-      { side: 'japan', name: 'Vanguard Group', position: { lat: -7.8, lon: 164.1 }, heading: 150, speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
-      { side: 'japan', name: 'Advance Force', position: { lat: -7.3, lon: 162.2 }, heading: 150, speedKnots: 20, ships: ['junyo', 'kongo', 'haruna', 'atago', 'takao', 'myoko', 'maya', 'kuroshio', 'oyashio', 'hayashio'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -8.75, lon: 166.6 }, heading: 330, speedKnots: 20, ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -8.85, lon: 166.75 }, heading: 330, speedKnots: 20, ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
+      { side: 'japan', name: 'Carrier Group', position: { lat: -7.85, lon: 164.2 }, heading: 324, bound: [{ lat: -7.08, lon: 163.63 }, { lat: -2, lon: 163.63 }], speedKnots: 20, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
+      { side: 'japan', name: 'Vanguard Group', position: { lat: -8.93, lon: 163.92 }, heading: 0, bound: [{ lat: -7.93, lon: 163.92 }, { lat: -7.93, lon: 163.25 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
+      { side: 'japan', name: 'Advance Force', position: { lat: -7.97, lon: 161.53 }, heading: 0, bound: [{ lat: -7.25, lon: 161.53 }, { lat: -7.3, lon: 162.2 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['junyo', 'kongo', 'haruna', 'atago', 'takao', 'myoko', 'maya', 'kuroshio', 'oyashio', 'hayashio'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.45, lon: 166.79 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.04, lon: 166.57 }, { lat: -8.63, lon: 166.72 }, { lat: -10, lon: 168.1 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -9.55, lon: 166.94 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.14, lon: 166.72 }, { lat: -8.73, lon: 166.87 }, { lat: -10.1, lon: 168.25 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
     ],
     bases: [{ id: 'espiritu-santo', side: 'allies' }],
     groups: [
@@ -197,8 +227,11 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { baseId: 'espiritu-santo' }, side: 'allies', squadrons: [['VP-11', 'pby-5', 12, T], ['11th Bombardment Group', 'b-17e', 12, T]] },
     ],
     // At 01:11 a patrol plane reported "the enemy" by its position alone, with no course, speed or make-up, toward
-    // which Enterprise's dawn search went (Combat Narrative: The Battle of Santa Cruz Islands).
-    known: [{ side: 'allies', force: 'Carrier Group', hoursOld: 5 }],
+    // which Enterprise's dawn search went (Combat Narrative: The Battle of Santa Cruz Islands). At 21:18 the night before
+    // Yamamoto had told his forces that the American carriers would come north-east of the Solomons (combinedfleet.com,
+    // Shokaku's record), and Nagumo, on course north, found them to the south-east: the notice stands here as a report of
+    // that age, of ships and nothing more. Without it his search would go north, along his course.
+    known: [{ side: 'allies', force: 'Carrier Group', hoursOld: 5 }, { side: 'japan', force: 'Task Force 17', hoursOld: 7.7 }],
     opening: [],
   },
 }
@@ -224,8 +257,20 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
   return state
 }
 
+/** What a carrier was lost to. One per line, in name order. */
+export const LOSS_CAUSES = [
+  'aircraft torpedoes',
+  'bombs',
+  'guns',
+  'scuttled',
+  'submarines',
+] as const
+export type LossCause = (typeof LOSS_CAUSES)[number]
+
 export interface AirOutcome {
   sunk: string[]
+  /** Carriers sunk or abandoned, by what they were lost to (`causeOf`). */
+  lostTo: Record<LossCause, number>
   carriersSunk: number
   /** Carriers afloat and abandoned: lost, though nothing here scuttles them. */
   carriersAbandoned: number
@@ -240,12 +285,48 @@ export interface AirOutcome {
 }
 
 function noOutcome(aircraft: number): AirOutcome {
-  return { sunk: [], carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, carrierBombHits: 0, carrierTorpedoHits: 0, aircraftLost: aircraft }
+  return { sunk: [], lostTo: { 'aircraft torpedoes': 0, bombs: 0, guns: 0, scuttled: 0, submarines: 0 }, carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, carrierBombHits: 0, carrierTorpedoHits: 0, aircraftLost: aircraft }
 }
 
 /** Whether a ship is a carrier: one with a flight deck. */
 export function isCarrier(world: World, shipId: string): boolean {
   return world.data.classes[shipRecord(world.data, shipId)?.class ?? '']?.aircraft.flightDeck !== undefined
+}
+
+/** The torpedo hits a carrier took, by who fired them, as an observer counts them. */
+export interface TorpedoTally {
+  hits: number
+  air: number
+  ships: number
+  submarines: number
+}
+
+/**
+ * Counts the torpedoes that have hit a carrier since it last looked, by what was running near her then: an aircraft's
+ * if any was or she was under attack from the air, else a submarine's or a ship's by who fired it.
+ */
+export function tallyTorpedoes(state: SimState, world: World, ship: ShipState, tally: TorpedoTally, running: readonly Torpedo[]): void {
+  const hits = ship.damage?.torpedoHits ?? 0
+  const more = hits - tally.hits
+  if (more <= 0) return
+  tally.hits = hits
+  const at = running.filter(torpedo => torpedo.side !== ship.side)
+  if (at.some(torpedo => torpedo.air) || (at.length === 0 && state.airActions.some(action => action.taskForceId === ship.taskForceId))) tally.air += more
+  else if (at.some(torpedo => world.data.classes[shipRecord(world.data, torpedo.firerId)?.class ?? '']?.type === 'submarine')) tally.submarines += more
+  else tally.ships += more
+}
+
+/**
+ * What a carrier was lost to. A shell or a ship's torpedo counts before anything, so that no loss in a gun action passes
+ * for one from the air; then a submarine; then her own side's finishing her. Of the rest, one hit by an aircraft's
+ * torpedo and lost to the sea went to the torpedoes, and one that burnt, blew up or was never torpedoed to the bombs.
+ */
+export function causeOf(ship: ShipState, tally: TorpedoTally): LossCause {
+  if ((ship.damage?.shellHits ?? 0) > 0 || tally.ships > 0) return 'guns'
+  if (tally.submarines > 0) return 'submarines'
+  if (ship.sunk?.how.startsWith('Scuttled')) return 'scuttled'
+  if (tally.air === 0) return 'bombs'
+  return ship.sunk ? (ship.sunk.how.startsWith('Blown up') ? 'bombs' : 'aircraft torpedoes') : ship.damage?.ablazeSince !== undefined ? 'bombs' : 'aircraft torpedoes'
 }
 
 /** A side is given a report of a force: its ships by type, where it is, its course and its speed. */
@@ -271,13 +352,19 @@ export function runAirBench(world: World, state: SimState, bench: AirBench, watc
   const opened = state.time
   const due = (bench.reports ?? []).toSorted((a, b) => a.hours - b.hours)
   const ends = opened + bench.hours * 3600
+  const tallies = new Map(state.ships.filter(ship => isCarrier(world, ship.id)).map(ship => [ship, { hits: 0, air: 0, ships: 0, submarines: 0 }]))
   while (state.time < ends) {
     for (let next = due[0]; next && opened + next.hours * 3600 <= state.time; next = due[0]) {
       report(world, state, next.side, next.force)
       due.shift()
     }
-    const next = due[0] ? Math.min(ends, Math.ceil((opened + due[0].hours * 3600) / 60) * 60) : ends
-    advanceSeconds(state, world, watch ? 60 : next - state.time)
+    for (const change of bench.speeds ?? []) {
+      const taskForce = state.taskForces.find(candidate => candidate.name === change.force)
+      if (taskForce && Math.abs(state.time - opened - change.hours * 3600) < 30) taskForce.speedKnots = change.knots
+    }
+    const running = [...state.torpedoes]
+    advanceSeconds(state, world, 60)
+    for (const [ship, tally] of tallies) tallyTorpedoes(state, world, ship, tally, [...running, ...state.torpedoes])
     watch?.()
   }
   const outcome: Record<Side, AirOutcome> = { allies: noOutcome(before.allies), japan: noOutcome(before.japan) }
@@ -291,6 +378,8 @@ export function runAirBench(world: World, state: SimState, bench: AirBench, watc
       side.carrierBombHits += ship.damage?.bombHits ?? 0
       side.carrierTorpedoHits += ship.damage?.torpedoHits ?? 0
     }
+    const tally = tallies.get(ship)
+    if (tally && (ship.sunk || ship.damage?.abandoned !== undefined)) side.lostTo[causeOf(ship, tally)]++
     if (ship.sunk) {
       side.sunk.push(ship.id)
       if (carrier) side.carriersSunk++
