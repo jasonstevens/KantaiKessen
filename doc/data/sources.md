@@ -372,8 +372,8 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
   between them, as far as the orders of battle I worked from go):
   - Each ship's commissioning and fate are read from the summary box of her Wikipedia article, which her file
     names. A parser read them, and its misses that I caught are put right by hand; a fate given only as "Sunk" has
-    no more said of it. Six ships of the Wakatake class had no article I could reach and are from memory, each
-    flagged UNSURE in her file. HMS Tenedos has only a month for her completion.
+    no more said of it. Six ships of the Wakatake class had no article I could reach and are from their records of
+    movement. HMS Tenedos has only a month for her completion.
   - The classes' figures are as remembered from the standard references and flagged so in each file, Japan's
     excepted (below). Their gun stations and machinery rooms are judged, not measured.
   - Where they were on each start date is from the orders of battle as remembered (Morison; Dull; the Japanese
@@ -382,8 +382,8 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
     least sure part of the data.
   - Not in: destroyers that reached the theatre after 8 June 1942 (Wilson among them), destroyer escorts, and the
     old destroyers already converted to minelayers, minesweepers, seaplane tenders and fast transports.
-- **USS Quincy (CA-39)** was added for the Savo Island bench: her class, and her arrival at San Diego from the
-  Atlantic on 19 June 1942, are from memory and flagged in her file.
+- **USS Quincy (CA-39)** was added for the Savo Island bench. Her arrival at San Diego from the Atlantic on 19 June 1942
+  is her Wikipedia article's.
 - **What-ifs' plans, Ark Royal (12 December 2026):** where her refit and posting were planned, A. J. C. Boyd's DPhil
   thesis "Worthy of Better Memory" (University of Buckingham, open at bear.buckingham.ac.uk), which quotes and
   cites the Admiralty's papers at The National Archives (ADM 1/11043, ADM 116/4877, PREM 3/171/4); a new kind of
@@ -469,20 +469,11 @@ memory; all have since been worked through against sources (the two sections abo
   abaft the conning tower from Sealion's booklet of general plans, the Tambor class's from Johnston's visual guide to
   the fleet boats), and `fleetOiler` on the oilers a navy built or took over to fuel its fleet at sea (Kanawha,
   Patoka, Cimarron, Suamico, Kennebec, Kazahaya, Shiretoko, Uckermark), as their own records and histories have them.
-- **Ships' commissioning and fate** (about 1,900 more, `ships/`): read from Wikipedia's API, from each ship's own
-  article's summary box, or, for Japanese escorts and older submarines with no article of their own, from the
-  table of ships in their class's article. A ship lost after 2 September 1945 counts as having survived. A few
-  auxiliaries with no article are from memory and say so.
-- **When a ship reached the theatre** (`joins` in her file): for American and British ships, the first dated
-  sentence of her article that names a place in the theatre after she commissioned ("recorded"), which is a
-  heuristic and wrong for some; where the article gives none, 120 days after commissioning ("estimated"). The
-  larger British ships' dates are from memory instead. A Japanese ship joins at Kure the day she commissioned, and
-  an Australian one at Sydney. A ship whose article never places her in the theatre is left out, so the count of
-  destroyer escorts and frigates is those that came to the Pacific.
-- **Where the new ships lie on the two start dates**: by rule, not by record (each says "Placed by rule"): Japanese
-  submarines at Kwajalein and Truk, American submarines at Manila and Pearl Harbor (Fremantle and Pearl Harbor in
-  June 1942), auxiliaries at their fleets' main bases, with a short table of exceptions for the Asiatic Fleet and
-  the Japanese seaplane carriers, minelayers and tenders.
+- **Ships' commissioning and fate** (`ships/`): read from Wikipedia's API, from each ship's own article's summary box,
+  or, for Japanese ships, from her record of movement. A ship lost after 2 September 1945 counts as having survived.
+  A Japanese merchant ship taken into the Navy is commissioned on the day it registered her or finished converting her.
+- **When a ship reached the theatre, and where she lay on the two start dates:** "Ships against their own records",
+  below.
 - **Bases** (183 more, `bases/`): positions, the dates they changed hands, and `airfield.landFrom` (the day a strip
   built during the war was first fit to fly from) from memory. A position that fell on land in the land mask was
   moved to the nearest open water, and its file says how far. Thailand's ports are Japan's from 8 December 1941,
@@ -494,17 +485,54 @@ memory; all have since been worked through against sources (the two sections abo
   British torpedo and a Dutch 8.8 cm gun standing for weapons the data has not. The American fast transports
   converted from destroyers are left out: a destroyer already lifts 150 men, which is what one did, and the staff
   mounts its landings from stocks of shipping, so named transports would give it nothing it uses.
-- **Added 5 December 2026, from memory and marked UNSURE:** the destroyers Lang, Stack, Sterett and Wilson (they
-  came through the canal with Wasp in June 1942 and are placed outside the theatre until 19 June) and Edwards,
-  which the benches found missing; the rule above leaves out a ship whose article's first dated sentence names
-  no place in the theatre, and there will be others. Duncan (DD-485) was entered as having survived and is now
-  sunk at Cape Esperance, 12 October 1942. Warrington and Sampson, in the Pacific in 1943 and 1944 and then
-  sent back, are still out.
+- **Still out:** Warrington and Sampson, in the Pacific in 1943 and 1944 and then sent back.
 - **Ground units** (`groundUnits/`, 218): formations, their strength and where they were on dates up to June 1942,
   and for later arrivals the base they first came to, all from memory.
 
 Not found: public-domain profile drawings of auxiliaries and submarines, so the eleven new ship types borrow other
 types' silhouettes (`art/silhouettes/README.md`).
+
+## Ships against their own records (22 December 2026)
+
+The ship files that said "from memory" or "UNSURE" (954 of 2,237) were read against sources that were opened. 300 of
+2,170 still carry the word, nearly all for one day inside a known span. Each says in its notes what was not found.
+
+**Read for this**
+
+- combinedfleet.com's tabular records of movement (598 pages): where Japan's ships were on 8 December 1941 and 8 June
+  1942, their losses, refits, conversions and radar.
+- Wikipedia's ship articles (many of them the Navy's own Dictionary of American Naval Fighting Ships, DANFS): when and
+  where American ships arrived, and their losses and transfers.
+- naval-history.net, G. B. Mason's service histories, for British ships.
+- Navypedia's class pages, read through the Internet Archive (the site itself could not be read): radar. Each file
+  names its page.
+- uboat.net's robots.txt shuts out readers such as Claude, so it was not used here. Older notes still cite it from
+  before.
+
+**What was done**
+
+- **Arrivals** (`joins`): "recorded" where the record gives the day and the port, "estimated" where it gives a sailing, a
+  passage or a first action and the day was worked out from it. The old rule, the first dated sentence naming a place
+  in the theatre, had put some ships up to two years late.
+- **The two start dates:** submarines at sea are placed on patrol by an estimate from where each patrol was, one force to
+  a boat (`patrolFrom`, `doc/data/README.md`). Ships whose note says "Placed by rule" had no day on record.
+- **Taken out because they never came to the theatre**, or were one hull entered under two names: 74 files, among
+  them Block Island (CVE-21), Croatan, Guadalcanal, Mission Bay, Harlan R. Dickson and William T. Powell; the American
+  building names of thirteen carriers that went to the Royal Navy; and Japanese submarines struck off before the war.
+- **Put in:** Altamaha, Barnes, Hoggatt Bay, Thetis Bay, Solomons and Salerno Bay.
+
+**Claude's calls**
+
+- Where a source gives only a month, its last day stands for a fit or a loss, and its middle for an arrival. "Early"
+  is 1 March, "mid" 1 June (30 June for British ships), "late" 1 November or 31 December, as each file says.
+- Pompano is lost on 20 September 1943 and Runner on 26 June 1943: both vanished, and no day is on record.
+- Twenty-seven Tacoma-class frigates leave the war on the day each was handed to the Soviet Navy.
+- Hayatomo counts as lost on 9 October 1943, when Kingfish left her a hulk, though she floated until 1946.
+- Where two sources differ on a Japanese refit, her record of movement is followed before Navypedia, which has the
+  Myoko class with radar a year earlier.
+
+**Not found:** the files of RO-45, I-351, I-201 to I-203, I-501 to I-506 and RO-501, which are still to be made; the day
+several Allied destroyers left the Indian Ocean in 1942; and the light guns fitted in some American cruisers' refits.
 
 ## Radar
 
@@ -519,8 +547,9 @@ types' silhouettes (`art/silhouettes/README.md`).
 - **Type 21 and Type 22** (22 December 2026): ranges from Martin Favorite's table on combinedfleet.com ("Radar"),
   which bears out the figures entered from memory. NavWeaps gives no range for the German FuMO 22, 23 and 27; theirs
   is the Seetakt family's, within the 14 to 25 km NavWeaps gives for the sister sets.
-- **From memory, to be checked against a source:** the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so
-  in its file.
+- **Still from memory:** Repulse's Type 284, and the sets of sixteen old American destroyers (Allen, Barker, Bulmer, Chew,
+  Crane, Fox, Hatfield, John D. Edwards, John D. Ford, Kennison, King, Lawrence, Litchfield, Parrott, Paul Jones and
+  Whipple), fitted by the rule below. Navypedia lists none for them.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
 - **Added 5 December 2026:** SC, SK, FC (Mark 3) and FD (Mark 4), sourced on 22 December 2026 as far
   as each file says (the first days of SC and SK were not found). The search
@@ -529,21 +558,25 @@ types' silhouettes (`art/silhouettes/README.md`).
   the Atlantas, SK and SG to the Essex, Independence, Iowa, Cleveland, Baltimore and Alaska classes. FC and FD
   are in the data but on no ship: detection counts any set a ship has as one she searches with, which a
   fire-control set was not.
-- **Fitted by rule to the older ships, 5 December 2026, all from memory and marked UNSURE in each ship's notes**
-  (the benches of late 1942 had the Allies fighting without it, `doc/verification.md`): 833 ships.
-  - United States: battleships and cruisers SC and FC from 1 June 1942 and SG from 1 January 1943; carriers
-    SG from 1 January 1943; escort carriers SC and SG from completion; destroyers SC from 1 June 1942 and SG
-    from 1 April 1943, with FD on the Sims, Benham, Benson and Gleaves classes and those built with radar. SG
-    earlier, as remembered, on Washington (August 1942), Helena and Boise (September), Juneau, Portland and
-    Enterprise (October), Minneapolis and Honolulu (November).
-  - Britain, Australia and New Zealand: Type 273 and Type 284 on battleships, battlecruisers and cruisers,
-    and Type 273 on carriers, from 1 March 1942; Type 273 on destroyers from 1 January 1943.
-  - Japan: Type 21 from 1 April 1943 and Type 22 from 1 October 1943 on battleships, carriers and heavy
-    cruisers; Type 22 on light cruisers from 1 October 1943 and on destroyers from 1 April 1944.
+- **From each ship's or class's record, 22 December 2026**, in place of the rule of 5 December ("Ships against their own
+  records", above). What changed most:
+  - Japan: battleships and cruisers have the Type 21 and Type 22 from the refits their records of movement name, Kongo
+    and Shokaku from the summer of 1942, most Type 22 only from June 1944. No carrier has the Type 22, nor do the
+    Mutsuki, Wakatake and Momi classes, Akizuki, Hatsuzuki, Wakatsuki, Ikazuchi, Inazuma, Sendai, Natori or Naka.
+  - United States: the Casablanca class has SK, not SC. The later Bristol ships of the Gleaves class have SG from
+    completion, not April 1943. Portland and Indianapolis get SG in May 1943 and New Orleans in November 1943;
+    Washington's is dated November 1942.
+  - Britain, Australia and New Zealand: cruisers and battleships by the month of each refit. Cornwall, Dorsetshire,
+    Hermes and Dragon have none, Achilles none before May 1944, and Arunta and Warramunga none that finds ships.
+- **What is left of the rule:** where Navypedia gives only a span (SC and SG on the older American destroyers "1942-44"),
+  the day is SC from 1 June 1942 and SG from 1 April 1943 (1 January 1943 for the big ships), Type 22 on Japanese
+  destroyers from 1 April 1944, and Type 271 or 272 on British ones from 1 January 1943 or 30 June 1944. Each file says
+  which.
+- **Sets standing for others:** SC for SR and SA, SG for SE, Mark 4 for Mark 12, and Type 272 for Type 276.
   - A ship lost before a set's day never has it. A set dated before a ship commissioned is hers from that day.
   - A fire-control set (FC, FD, Type 284) lays the guns and no longer counts as one a ship searches with.
 - Not in yet: the Japanese Type 13 (it found aircraft only, and a set's file must give a range against ships),
-  each older ship's own refit dates in place of the rule, and radar on destroyer escorts and frigates.
+  and radar on destroyer escorts and frigates.
 
 ## Night fighting (12 December 2026)
 

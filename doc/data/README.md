@@ -8,7 +8,7 @@ from GNB II's files. Rough counts:
 | --- | --- | --- | --- |
 | `admirals/` | flag officer | 23 | navy, grades by date, joining day, times away, commands and flagships, aviator, death, traits |
 | `classes/` | ship class | 250 | type, navy, size, speed, endurance, fuel, armour, mounts and arcs, torpedoes, aircraft, sensors, crew, turning, layout (machinery arrangement, magazines, bulkheads, torpedo defence), refits by date |
-| `ships/` | named ship | 1,900 | class, navy, commissioned, own refits, historical fate |
+| `ships/` | named ship | 2,170 | class, navy, commissioned, own refits, historical fate |
 | `guns/` | gun | 60 | calibre, shell, muzzle velocity, rate of fire, generated range table |
 | `torpedoes/` | torpedo | 15 | settings, warhead, wake, reliability by date |
 | `sensors/` | radar or sonar | 30 | range by target size, reliability, limits |
@@ -22,7 +22,7 @@ from GNB II's files. Rough counts:
 | `crews/` | navy and date | 20 | gunnery, night fighting, radar, pilots, damage control training and equipment |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
-As compiled so far: 267 classes, 2,228 ships, 236 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
+As compiled so far: 267 classes, 2,170 ships, 236 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
 merchant ships; `crews/` is not begun. There is no `weather/`: the weather is each war's own, generated
 (`doc/simulation/weather.md`).
 
