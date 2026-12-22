@@ -10,6 +10,7 @@ import { fixWeather } from '../world/weather.ts'
 import { shipsOnLand } from '../war/onLand.ts'
 import { tick } from '../step.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import { speedMade } from './advance.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
 import { planFlight } from './flights.ts'
 import { homeInfo } from './squadrons.ts'
@@ -222,8 +223,13 @@ describe('turning into the wind', () => {
     const fighting = force()
     const two = strike(fighting.state)
     until(fighting.state, () => two.phase === 'ready', 3 * 3600)
-    fighting.state.engagements.push({ id: 999, taskForceIds: [fighting.taskForce.id], opened: fighting.state.time, at: { ...fighting.taskForce.position } })
-    advanceSeconds(fighting.state, world, 540)
+    // To past where it would have turned, the fight kept going.
+    for (let minute = 0; minute < 9; minute++) {
+      fighting.state.engagements = [{ id: 999, taskForceIds: [fighting.taskForce.id], opened: fighting.state.time, at: { ...fighting.taskForce.position } }]
+      advanceSeconds(fighting.state, world, 60)
+    }
+    expect(two.phase).toBe('ready')
+    expect(two.phaseEnds! - fighting.state.time).toBeLessThan(TURN_BEFORE_SECONDS)
     expect(fighting.taskForce.intoWind).toBeUndefined()
   })
 
@@ -310,3 +316,57 @@ describe('turning into the wind', () => {
   })
 })
 
+
+describe('the advance of a force whose carriers turn into the wind', () => {
+  /** How far along a route due east a force gets in five hours with a patrol kept up, its order to turn as given. */
+  const advance = (windFrom: number, patrol: boolean): number => {
+    fixWeather({ windKnots: 12, windFrom, typhoon: undefined })
+    const { state, taskForce } = force()
+    if (patrol) state.airOrders = state.airOrders.map(order => ({ ...order, cap: 8 }))
+    advanceSeconds(state, world, 5 * 3600)
+    return distanceNmi(SEA, taskForce.position)
+  }
+
+  it('is about what was ordered, 75 miles in five hours, with the wind astern of it', () => {
+    const bare = advance(270, false)
+    expect(bare).toBeCloseTo(75, 0)
+    expect(advance(270, true)).toBeGreaterThan(bare * 0.9)
+    expect(advance(270, true)).toBeLessThan(bare * 1.1)
+  })
+
+  it('is made at more than the speed ordered only with its own aircraft up, never while turned or holding its course, and no faster than its slowest ship', () => {
+    fixWeather({ windKnots: 12, windFrom: 270, typhoon: undefined })
+    const { state, taskForce } = force()
+    expect(speedMade(state, world.data, taskForce)).toBe(15)
+    const flight = strike(state)
+    until(state, () => flight.phase === 'outbound', 3 * 3600)
+    until(state, () => taskForce.intoWind === undefined, 3600)
+    const made = speedMade(state, world.data, taskForce)
+    expect(made).toBeGreaterThan(17)
+    expect(made).toBeLessThanOrEqual(25)
+    taskForce.shipIds.push('neosho')
+    expect(speedMade(state, world.data, taskForce)).toBeLessThanOrEqual(18)
+    taskForce.holdCourse = true
+    expect(speedMade(state, world.data, taskForce)).toBe(15)
+  })
+})
+
+describe('a dawn search of two squadrons', () => {
+  it('goes off as one deckload', () => {
+    fixWeather({ windKnots: 12, windFrom: 0, typhoon: undefined })
+    const { state } = force()
+    const search = (name: string, count: number, bearing: number): Flight => {
+      const flight = planFlight(state, world, 'allies', { mission: 'search', parts: [{ squadronId: state.squadrons.find(squadron => squadron.name === name)!.id, count }], search: { fromBearing: bearing, toBearing: bearing + 60, rangeNmi: 150 } })
+      if (typeof flight === 'string') throw new Error(flight)
+      return flight
+    }
+    const one = search('VB-6', 8, 180)
+    const two = search('VB-6', 8, 240)
+    until(state, () => one.phase === 'ready' && two.phase === 'ready', 3600)
+    expect([one.phase, two.phase]).toEqual(['ready', 'ready'])
+    // One deck: they take off one after the other.
+    until(state, () => one.phase === 'launching', 1800)
+    advanceSeconds(state, world, 60)
+    expect(two.phase).toBe('ready')
+  })
+})

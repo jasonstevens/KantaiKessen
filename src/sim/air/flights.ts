@@ -566,6 +566,15 @@ function holdContact(state: SimState, world: World, flight: Flight, shadowing: N
   else if (nmi < sight * SHADOW_STAND_OFF * 0.9) fly(flight, destination(shadowed.position, nmi > 0 ? bearingDegrees(shadowed.position, flight.position) : 0, sight * SHADOW_STAND_OFF), seconds)
 }
 
+/**
+ * Whether a search is spotted with what is on deck: another squadron's part of the same search, as far as one deckload
+ * goes. Enterprise's went off together, 20 on 24 August 1942 and 16 of two squadrons at 06:00 on 26 October.
+ */
+function goesWith(info: Extract<HomeInfo, { kind: 'carrier' | 'catapult' }>, flight: Flight, onDeck: readonly Flight[]): boolean {
+  if (flight.mission !== 'search' || onDeck.some(other => other.mission !== 'search' || (other.phase !== 'spotting' && other.phase !== 'ready'))) return false
+  return onDeck.reduce((sum, other) => sum + flightCount(other), flightCount(flight)) <= deckload(info.shipClass)
+}
+
 /** Carries one flight forward. */
 function stepFlight(state: SimState, world: World, flight: Flight, seconds: number): void {
   const info = homeInfo(state, world, flight.home)
@@ -592,7 +601,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       // A deck launches by day; a field or a catapult at any hour.
       if (info.kind === 'carrier') {
         if (lightAt(state.time, info.position).level === 'night') return
-        if (deckFlights(state, flight.home, ['spotting', 'ready', 'launching', 'circling', 'landing']).length > 0) return
+        const onDeck = deckFlights(state, flight.home, ['spotting', 'ready', 'launching', 'circling', 'landing'])
+        if (onDeck.length > 0 && !goesWith(info, flight, onDeck)) return
         if (flight.mission !== 'cap') {
           // Fighters waiting to go up are sent off first: they are quick, and the ship is bare without them.
           if (deckFlights(state, flight.home, ['arming']).some(other => other.mission === 'cap' && (other.phaseEnds ?? 0) <= state.time + 300)) return
@@ -623,7 +633,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     }
     if (flight.phase === 'ready') {
       // Warmed up, a deck's flight waits for the wind over it (`wind.ts`).
-      if (state.time >= (flight.phaseEnds ?? 0) && (info.kind !== 'carrier' || deckPace(state, info, 'launch').pace > 0)) {
+      if (state.time >= (flight.phaseEnds ?? 0) && (info.kind !== 'carrier' || (deckFlights(state, flight.home, ['launching']).length === 0 && deckPace(state, info, 'launch').pace > 0))) {
         flight.phase = 'launching'
         flight.moved = 0
       }
