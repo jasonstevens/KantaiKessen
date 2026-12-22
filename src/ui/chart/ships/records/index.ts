@@ -76,6 +76,7 @@ import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
 import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { java } from './java.ts'
+import { johnCButler } from './john-c-butler.ts'
 import { kViii } from './k-viii.ts'
 import { kXi } from './k-xi.ts'
 import { kXiv } from './k-xiv.ts'
@@ -283,7 +284,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'jacob-van-heemskerck': jacobVanHeemskerck,
   java,
   jintsu: sendai,
-  'john-c-butler': rudderow,
+  'john-c-butler': johnCButler,
   'k-viii': kViii,
   'k-xi': kXi,
   'k-xiv': kXiv,

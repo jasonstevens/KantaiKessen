@@ -995,6 +995,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The class's Booklet of General Plans of 1944: the main deck, with the superstructure deck and bridges laid over
+  // it by the frames.
+  'john-c-butler': {
+    file: 'john-c-butler-archive-1944.png',
+    centre: 173,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // K X's builder's plan from above, joined from the archive's three photographs by the lines they share, in
   // register by points along its centre line. Heights are read by hand off the outside view.
   'k-viii': {
