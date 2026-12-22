@@ -4,7 +4,7 @@ import { sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy, ShippingPractice } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { CHART_NORTH, CHART_WEST, chartLon, fromChartLon } from '../world/extent.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../world/extent.ts'
 import { type Position, distanceNmi, interpolate } from '../world/geometry.ts'
 import { BLOCKS_PER_DEGREE, BLOCK_COLS, BLOCK_ROWS, LAND_BLOCK, type LandMask, anySea } from '../world/landMask.ts'
 import { findRoute } from '../world/pathfinding.ts'
@@ -344,10 +344,11 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
   return route ? { route, nmi: lengthOf(from, route), ...along(state, side, from, route, to, byLosses, ownEnd) } : straightOn
 }
 
-/** The approaches to a place are followed over squares of the chart this many blocks across: a quarter of a degree. */
-const WATER_BLOCKS = BLOCKS_PER_DEGREE / 4
-const WATER_COLS = BLOCK_COLS / WATER_BLOCKS
-const WATER_ROWS = BLOCK_ROWS / WATER_BLOCKS
+/** The approaches to a place are followed over squares of the chart this many a degree across, which is so many blocks. */
+const WATERS_PER_DEGREE = 4
+const WATER_BLOCKS = 3
+const WATER_COLS = (CHART_EAST - CHART_WEST) * WATERS_PER_DEGREE
+const WATER_ROWS = (CHART_NORTH - CHART_SOUTH) * WATERS_PER_DEGREE
 const WATER_NMI = 15
 /** From the middle of such a square no place in it is further off than this. */
 const WATER_HALF_NMI = 11
@@ -371,13 +372,13 @@ export function isShutOff(state: SimState, world: World, side: Side, from: Posit
 }
 
 const waterAt = (at: Position): number => {
-  const col = Math.floor(((chartLon(at.lon) - CHART_WEST) * BLOCKS_PER_DEGREE) / WATER_BLOCKS)
-  return Math.floor(((CHART_NORTH - at.lat) * BLOCKS_PER_DEGREE) / WATER_BLOCKS) * WATER_COLS + col
+  const col = Math.floor((chartLon(at.lon) - CHART_WEST) * WATERS_PER_DEGREE)
+  return Math.floor((CHART_NORTH - at.lat) * WATERS_PER_DEGREE) * WATER_COLS + col
 }
 
 const middleOf = (water: number): Position => ({
-  lat: CHART_NORTH - ((Math.floor(water / WATER_COLS) + 0.5) * WATER_BLOCKS) / BLOCKS_PER_DEGREE,
-  lon: fromChartLon(CHART_WEST + (((water % WATER_COLS) + 0.5) * WATER_BLOCKS) / BLOCKS_PER_DEGREE),
+  lat: CHART_NORTH - (Math.floor(water / WATER_COLS) + 0.5) / WATERS_PER_DEGREE,
+  lon: fromChartLon(CHART_WEST + ((water % WATER_COLS) + 0.5) / WATERS_PER_DEGREE),
 })
 
 /**
