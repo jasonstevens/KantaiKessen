@@ -902,9 +902,15 @@
       "base": "yokosuka",
       "squadrons": [
         {
-          "name": "5th and 144th Sentai",
+          "name": "5th Sentai",
           "aircraft": "ki-27b",
-          "count": 44,
+          "count": 25,
+          "experience": "trained"
+        },
+        {
+          "name": "144th Sentai",
+          "aircraft": "ki-27b",
+          "count": 19,
           "experience": "trained"
         }
       ]

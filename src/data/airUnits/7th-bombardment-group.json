@@ -6,6 +6,10 @@
   "experience": "trained",
   "base": "calcutta",
   "from": "1942-12-12",
+  "formedFrom": [
+    "7th Bombardment Group (Java)",
+    "7th Bombardment Group, India"
+  ],
   "sources": [
     "M. Maurer, ed., Air Force Combat Units of World War II (1961), 7th Bombardment Group: Karachi 12 March 1942, Pandaveswar 12 December 1942 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
   ],

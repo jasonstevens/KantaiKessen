@@ -6,6 +6,10 @@
   "experience": "trained",
   "base": "milne-bay",
   "from": "1942-07-25",
+  "formedFrom": [
+    "No. 75 Squadron RAAF, Port Moresby",
+    "Nos. 75 and 76 Squadrons RAAF, Queensland"
+  ],
   "sources": [
     "Wikipedia, \"No. 75 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._75_Squadron_RAAF), read December 2026",
     "Wikipedia, \"No. 76 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._76_Squadron_RAAF), read December 2026"

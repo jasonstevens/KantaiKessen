@@ -6,6 +6,10 @@
   "experience": "trained",
   "base": "saipan",
   "from": "1944-07-09",
+  "formedFrom": [
+    "Hawaiian Air Force pursuit squadrons",
+    "7th Fighter Command"
+  ],
   "sources": [
     "M. Maurer, ed., Air Force Combat Units of World War II (1961), 318th Fighter Group: Saipan, June 1944 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
     "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"

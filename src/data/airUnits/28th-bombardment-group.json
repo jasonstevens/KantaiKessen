@@ -6,6 +6,10 @@
   "experience": "trained",
   "base": "adak",
   "from": "1943-03-14",
+  "formedFrom": [
+    "11th Air Force bombers",
+    "11th Air Force heavy bombers"
+  ],
   "sources": [
     "M. Maurer, ed., Air Force Combat Units of World War II (1961), 28th Bombardment Group: Elmendorf, then Adak on 14 March 1943; P-38s, P-39s, P-40s, B-26s and LB-30s in 1941-43 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
   ],

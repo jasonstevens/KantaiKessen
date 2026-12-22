@@ -276,6 +276,17 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (unitNames.has(unit.name)) problems.push(`${at}: another air unit has its name.`)
     if (Object.values(data.scenarios).some(scenario => scenario.airGroups.some(group => group.squadrons.some(squadron => squadron.name === unit.name)))) problems.push(`${at}: a scenario opens with it, so it does not arrive.`)
     unitNames.add(unit.name)
+    for (const name of unit.formedFrom ?? []) {
+      const sides = Object.values(data.airUnits).flatMap(each => (each.name === name && each !== unit && each.from <= unit.from ? [sideOf(each.navy)] : []))
+      for (const scenario of Object.values(data.scenarios)) {
+        for (const group of scenario.airGroups) for (const squadron of group.squadrons) {
+          const type = data.aircraft[squadron.aircraft]
+          if (squadron.name === name && type) sides.push(sideOf(type.navy))
+        }
+      }
+      if (sides.length === 0) problems.push(`${at}: it was formed from "${name}", which is neither a scenario's squadron nor an air unit that came before it.`)
+      else if (sides.some(side => side !== sideOf(unit.navy))) problems.push(`${at}: it was formed from "${name}", which is the enemy's.`)
+    }
     const aircraft = data.aircraft[unit.aircraft]
     if (!aircraft) {
       problems.push(`${at}: it flies "${unit.aircraft}", which is not in aircraft/.`)
@@ -306,6 +317,12 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (ownerAt(base, timeOfDate(station.from))?.side !== sideOf(unit.navy)) problems.push(`${at}: its side does not hold "${station.base}" on ${station.from}.`)
       if (index > 0 && station.from <= (unit.stations[index - 1] as (typeof unit.stations)[number]).from) problems.push(`${at}: its stations are not in date order.`)
     })
+    for (const earlier of unit.formedFrom ?? []) {
+      const other = data.groundUnits[earlier]
+      if (!other) problems.push(`${at}: it was formed from "${earlier}", which is not in groundUnits/.`)
+      else if (sideOf(other.navy) !== sideOf(unit.navy)) problems.push(`${at}: it was formed from "${earlier}", which is the enemy's.`)
+      else if (other === unit || (other.stations[0]?.from ?? '') > (unit.stations[0]?.from ?? '')) problems.push(`${at}: it was formed from "${earlier}", which did not come before it.`)
+    }
   }
 
   for (const [id, scenario] of Object.entries(data.scenarios)) {

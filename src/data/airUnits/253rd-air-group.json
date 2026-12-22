@@ -6,8 +6,11 @@
   "experience": "trained",
   "base": "kavieng",
   "from": "1942-11-01",
+  "formedFrom": [
+    "Kanoya Air Group fighters"
+  ],
   "sources": [
     "Japanese Wikipedia, \"第二五三海軍航空隊\" (https://ja.wikipedia.org/wiki/第二五三海軍航空隊), read December 2026, which cites the Senshi Sosho volumes"
   ],
-  "notes": "Formed at Kavieng on 1 November 1942 from the Kanoya group's fighters. For wars in which that group's fighters are already in the data they are counted twice. Still unsourced: the strength. Experience is judged."
+  "notes": "Formed at Kavieng on 1 November 1942 from the Kanoya group's fighters. Still unsourced: the strength. Experience is judged."
 }

@@ -6,6 +6,9 @@
   "experience": "trained",
   "base": "umnak",
   "from": "1942-09-30",
+  "formedFrom": [
+    "11th Air Force fighters"
+  ],
   "sources": [
     "M. Maurer, ed., Air Force Combat Units of World War II (1961), 343d Fighter Group: Elmendorf 11 September 1942, Fort Glenn (Umnak) the same month, Adak 7 March 1943 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
     "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"

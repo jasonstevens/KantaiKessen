@@ -6,6 +6,9 @@
   "experience": "trained",
   "base": "kwajalein",
   "from": "1943-11-25",
+  "formedFrom": [
+    "1st Air Group"
+  ],
   "sources": [
     "Japanese Wikipedia, \"第七五二海軍航空隊\" (https://ja.wikipedia.org/wiki/第七五二海軍航空隊), read December 2026, which cites the Senshi Sosho volumes"
   ],

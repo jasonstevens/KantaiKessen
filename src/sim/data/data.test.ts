@@ -24,4 +24,13 @@ describe('the historical data', () => {
     const { mask } = loadWorld()
     expect(checkData(assembleData(files, true), mask)).toEqual([])
   })
+
+  it('refuses a unit formed from one that is not there, is the enemy\'s or came later', () => {
+    const { mask } = loadWorld()
+    const data = assembleData(files, true)
+    data.airUnits['253rd-air-group']!.formedFrom = ['Nobody', 'No. 6 Squadron RAAF']
+    data.groundUnits['1st-provisional-marine-brigade']!.formedFrom = ['nobody', 'ija-2nd-division', '6th-marine-division']
+    const problems = checkData(data, mask).filter(each => each.includes('it was formed from'))
+    expect(problems).toHaveLength(5)
+  })
 })

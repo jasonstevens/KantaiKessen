@@ -691,6 +691,11 @@ export const airUnitSchema = z.strictObject({
   experience: z.enum(EXPERIENCE),
   base: id,
   from: date,
+  /**
+   * The names of units already in the war that it was made from, or was under another name: a scenario's squadrons,
+   * or other air units. Their aircraft are not counted twice (`air/arrivals.ts`).
+   */
+  formedFrom: z.array(z.string().min(1)).min(1).optional(),
   ...sourced,
 })
 
@@ -735,6 +740,8 @@ export const groundUnitSchema = z.strictObject({
    * its opening, and lost if the enemy holds that base by then; one that comes later arrives at its first.
    */
   stations: z.array(z.strictObject({ from: date, base: id })).min(1),
+  /** The formations, by id, that it was made from: their men are not counted twice (`logistics/supply.ts`). */
+  formedFrom: z.array(id).min(1).optional(),
   ...sourced,
 })
 

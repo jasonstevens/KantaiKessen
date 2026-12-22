@@ -708,8 +708,9 @@ or protected tanks, as TAIC found.
   - A unit that could not have been at its base before the data's date for the base is given that date.
   - Units that came between the two openings (the 49th Pursuit Group, No. 75 Squadron at Port Moresby) arrive only in
     wars begun in December 1941. The June 1942 scenario opens with them, under the names they had by then.
-  - A few Japanese groups were made from others already in the data (253rd, 381st, 851st), so a long war counts those
-    aircraft twice. Each file says so.
+  - A unit made from others already in the data, or the same unit under a later name, names them in `formedFrom`, so
+    its aircraft are not counted twice ("Units made from others" in `doc/simulation/air.md`). Ground units have the
+    same field.
 - **Aircraft** (`aircraft/`, 95 types; the Japanese army's entered under Japan's navy): as above.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
 - **Air groups** (`scenarios/*/air.json`), sourced on 22 December 2026 as far as each file's `sources` and `notes`
@@ -720,7 +721,10 @@ or protected tanks, as TAIC found.
   at Penang, Kota Bharu and Kuantan as well as Singapore, and the Dutch from Pontianak to Ambon. The carriers'
   squadrons and Hawaii's are still mostly from memory.
   For 8 June 1942 less was found: the Japanese navy's groups in the Marshalls, Celebes, Timor, Sumatra and the
-  Andamans, missing before, are in at the strength authorised on 14 July, which is more than could fly. Most other
+  Andamans, missing before, are in at the strength authorised on 14 July, which is more than could fly. The American
+  groups in Australia and India, the RAAF's and RNZAF's patrol squadrons, the RAF's at Calcutta, the marines at Efate
+  and Palmyra, and Japan's home fighters and seaplane groups were added later the same day: their places are sourced
+  (the seaplane groups' and the Mihoro group's strength too), but the Allied strengths are round figures. Most other
   counts of that day are still from memory.
 - **Floatplanes:** each cruiser and battleship class names one type (`aircraft.floatplane`), whatever mix she
   carried.

@@ -6,6 +6,9 @@
   "experience": "trained",
   "base": "townsville",
   "from": "1942-09-01",
+  "formedFrom": [
+    "3rd Bombardment Group (Dive)"
+  ],
   "sources": [
     "M. Maurer, ed., Air Force Combat Units of World War II (1961), 3d Bombardment Group: Charters Towers 10 March 1942, Port Moresby 28 January 1943 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
   ],

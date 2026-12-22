@@ -6,6 +6,10 @@
   "experience": "trained",
   "base": "espiritu-santo",
   "from": "1942-07-30",
+  "formedFrom": [
+    "Hawaiian Air Force bombers",
+    "7th Air Force bombers"
+  ],
   "sources": [
     "M. Maurer, ed., Air Force Combat Units of World War II (1961), 11th Bombardment Group: to the New Hebrides in July 1942 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
   ],

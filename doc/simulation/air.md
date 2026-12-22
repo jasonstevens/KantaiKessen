@@ -352,5 +352,21 @@ first installed).
   with no file (the Beaufighter, the A-20, the PB4Y, the Ki-45); and many more of both sides, the Japanese army's
   most of all. Every unit is from memory: UNSURE.
 
+### Units made from others (22 December 2026)
+
+Some units were made from others already in the war, or are the same unit under a later name: the 253rd Air Group from
+the Kanoya group's fighters, the 851st from the Toko group. The optional field `formedFrom` names them, and no
+aircraft are counted twice. The builder's calls:
+
+- An earlier unit still at the base it opened or arrived at gives its aircraft up to the new one, up to the new
+  one's strength. It keeps any left over, and any out on a flight.
+- One the player or the staff has moved, one aboard ship, or one with the enemy ashore stays as it is, under its own
+  name. The new unit comes with that many fewer, and not at all if none are left to bring.
+- The message for the arrival says which units it took in, or why it does not come.
+- Aircraft are counted by establishment, so the new unit comes at full strength whatever the earlier one had lost.
+
+Formations of troops do the same with their men (`gather` in `src/sim/logistics/supply.ts`), counted by the men they
+have left. One whose men are all in the war already, shipped elsewhere, does not come, and there is no message.
+
 The rates, the days and every later type's figures are from memory: UNSURE, and listed in
 `doc/data/sources.md`.

@@ -6,6 +6,9 @@
   "experience": "trained",
   "base": "yokosuka",
   "from": "1943-12-01",
+  "formedFrom": [
+    "144th Sentai"
+  ],
   "sources": [
     "Japanese Wikipedia, \"飛行第244戦隊\" (https://ja.wikipedia.org/wiki/飛行第244戦隊), read December 2026, which cites the Senshi Sosho volumes"
   ],

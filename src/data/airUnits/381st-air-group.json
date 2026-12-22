@@ -6,8 +6,11 @@
   "experience": "trained",
   "base": "balikpapan",
   "from": "1944-02-20",
+  "formedFrom": [
+    "3rd Air Group"
+  ],
   "sources": [
     "Japanese Wikipedia, \"第三八一海軍航空隊\" (https://ja.wikipedia.org/wiki/第三八一海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: an advance party at Balikpapan in January 1944; took over 36 Zeros of the 202nd on 20 February"
   ],
-  "notes": "Its few J2Ms are left out. For wars with the 3rd (202nd) Air Group already in the data those Zeros are counted twice. Experience is judged."
+  "notes": "Its few J2Ms are left out. The 202nd was the 3rd Air Group renamed. Experience is judged."
 }

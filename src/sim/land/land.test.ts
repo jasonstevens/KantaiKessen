@@ -62,7 +62,7 @@ describe('a landing', () => {
     expect(state.messages.some(message => message.kind === 'baseLost' && message.side === 'allies' && message.baseId === empty.id)).toBe(true)
     // The rest walk ashore.
     for (let hour = 0; hour < 12; hour++) hourOfLandings(state, world)
-    expect(menOf(empty.garrison)).toBe(5500)
+    expect(menOf(empty.garrison)).toBe(world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men)
     expect(taskForce.landing).toBeUndefined()
   })
 
@@ -82,7 +82,7 @@ describe('a landing', () => {
     expect(rabaul.side).toBe('allies')
     const ashore = menOf(rabaul.ashore!.troops)
     expect(ashore).toBeGreaterThan(4500)
-    expect(ashore).toBeLessThan(5500)
+    expect(ashore).toBeLessThan(world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men)
     expect(rabaul.ashore!.suppliesTons).toBeGreaterThan(1000)
     dayOfLand(state, world)
     expect(menOf(rabaul.garrison)).toBeLessThan(defenders)

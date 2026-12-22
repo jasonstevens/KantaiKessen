@@ -8,7 +8,7 @@ import { dayOfAirArrivals } from './arrivals.ts'
 const world = loadWorld()
 const { data } = world
 
-/** A war with the day set, and every base held as it was on that day, its strips built. */
+/** A war with the day set, and every base held as it was on that day, its strips built; what flew from a base goes with it. */
 function warOn(date: string, scenario = '1941-12-08'): SimState {
   return asOn(createWar(world, scenario, 4), date)
 }
@@ -19,6 +19,7 @@ function asOn(state: SimState, date: string): SimState {
     const record = data.bases[base.id]!
     let owner = record.owners[0]!
     for (const each of record.owners) if (timeOfDate(each.from) <= state.time) owner = each
+    if (base.side !== owner.side) state.squadrons = state.squadrons.filter(each => !('baseId' in each.home && each.home.baseId === base.id))
     base.side = owner.side
     if (record.airfield?.land && (record.airfield.landFrom ?? '') <= date) base.strip = true
   }
@@ -29,11 +30,21 @@ const squadronOf = (state: SimState, name: string): SimState['squadrons'][number
 
 describe('air units that arrive', () => {
   it('each come in once, at their base, on their day where it is as it was in history', () => {
+    // The aircraft in the war of a side, by establishment: a unit made from others adds only what they had not.
+    const inWar = (state: SimState, side: string, names: readonly string[]): number =>
+      state.squadrons.reduce((sum, each) => (each.side === side && names.includes(each.name) ? sum + (each.establishment ?? each.strength) : sum), 0)
     const state = warOn('1941-12-08')
+    // VMSB-231 left the Lexington that December, long before it came to Guadalcanal.
+    state.squadrons = state.squadrons.filter(each => each.name !== 'VMSB-231')
     const units = Object.entries(data.airUnits).sort((a, b) => a[1].from.localeCompare(b[1].from))
     for (const [id, unit] of units) {
       asOn(state, unit.from)
+      const family = [unit.name, ...(unit.formedFrom ?? [])]
+      const before = state.airUnitsIn?.includes(id) ? undefined : inWar(state, sideOf(unit.navy), family)
       dayOfAirArrivals(state, world)
+      if (before !== undefined && !units.some(([other, each]) => other !== id && each.from === unit.from)) {
+        expect(inWar(state, sideOf(unit.navy), family), id).toBe(Math.max(before, unit.count))
+      }
       const squadron = squadronOf(state, unit.name)
       expect(squadron, id).toBeDefined()
       expect(squadron!.side, id).toBe(sideOf(unit.navy))
@@ -72,6 +83,52 @@ describe('air units that arrive', () => {
     delete guadalcanal.strip
     dayOfAirArrivals(early, world)
     expect(squadronOf(early, 'VMF-223')).toBeUndefined()
+  })
+
+  it('take in the units they were made from, and say so', () => {
+    const state = warOn('1942-11-01', '1942-06-08')
+    const older = squadronOf(state, 'Kanoya Air Group fighters')!
+    const full = older.strength
+    dayOfAirArrivals(state, world)
+    expect(squadronOf(state, '253rd Air Group')?.strength).toBe(data.airUnits['253rd-air-group']!.count)
+    expect(squadronOf(state, 'Kanoya Air Group fighters')?.strength ?? 0).toBe(Math.max(0, full - data.airUnits['253rd-air-group']!.count))
+    expect(state.messages.some(message => message.kind === 'airUnitArrived' && message.detail?.includes('taking in aircraft of Kanoya Air Group fighters'))).toBe(true)
+  })
+
+  it('leave an earlier unit where the player has moved it, and come in only with what it has not', () => {
+    const state = warOn('1942-11-01', '1942-06-08')
+    const older = squadronOf(state, 'Kanoya Air Group fighters')!
+    older.home = { baseId: 'singapore' }
+    older.strength = older.establishment = 30
+    dayOfAirArrivals(state, world)
+    expect(squadronOf(state, 'Kanoya Air Group fighters')).toMatchObject({ home: { baseId: 'singapore' }, strength: 30 })
+    expect(squadronOf(state, '253rd Air Group')?.strength).toBe(data.airUnits['253rd-air-group']!.count - 30)
+
+    const whole = warOn('1942-11-01', '1942-06-08')
+    squadronOf(whole, 'Kanoya Air Group fighters')!.home = { baseId: 'singapore' }
+    dayOfAirArrivals(whole, world)
+    expect(squadronOf(whole, '253rd Air Group')).toBeUndefined()
+    expect(whole.messages.some(message => message.detail === '253rd Air Group does not come: it is already in the war as Kanoya Air Group fighters.')).toBe(true)
+  })
+
+  it('do not come while the same squadron is still aboard ship', () => {
+    const state = warOn('1942-08-30')
+    const aboard = squadronOf(state, 'VMSB-231')!
+    dayOfAirArrivals(state, world)
+    expect('shipId' in aboard.home && state.squadrons.includes(aboard)).toBe(true)
+    expect(squadronOf(state, 'VMSB-231, Guadalcanal')).toBeUndefined()
+  })
+
+  it('leave with an earlier unit the aircraft it has out on a flight', () => {
+    const state = warOn('1942-11-01', '1942-06-08')
+    const older = squadronOf(state, 'Kanoya Air Group fighters')!
+    const full = older.strength
+    const flight = { side: 'japan', home: older.home, parts: [{ squadronId: older.id, count: 6 }] } as unknown as SimState['flights'][number]
+    state.flights.push(flight)
+    dayOfAirArrivals(state, world)
+    const total = (squadronOf(state, '253rd Air Group')?.strength ?? 0) + older.strength
+    expect(older.strength).toBeGreaterThanOrEqual(6)
+    expect(total).toBe(Math.max(full, data.airUnits['253rd-air-group']!.count))
   })
 
   it('are left out of a war that opens after their day: they are among its opening groups', () => {

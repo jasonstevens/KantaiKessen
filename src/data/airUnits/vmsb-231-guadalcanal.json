@@ -6,6 +6,9 @@
   "experience": "trained",
   "base": "guadalcanal",
   "from": "1942-08-30",
+  "formedFrom": [
+    "VMSB-231"
+  ],
   "sources": [
     "History of US Marine Corps Operations in World War II, vol. I (1958), part VI, chapter 1: with VMF-224, 30 August 1942 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-VI-1.html)"
   ],

@@ -151,6 +151,18 @@
           "aircraft": "a6m2",
           "count": 18,
           "experience": "trained"
+        },
+        {
+          "name": "19th Air Group",
+          "aircraft": "e13a1",
+          "count": 8,
+          "experience": "trained"
+        },
+        {
+          "name": "19th Air Group observation seaplanes",
+          "aircraft": "f1m2",
+          "count": 6,
+          "experience": "trained"
         }
       ]
     },
@@ -172,6 +184,24 @@
           "name": "Misawa Air Group",
           "aircraft": "g4m1",
           "count": 18,
+          "experience": "trained"
+        },
+        {
+          "name": "Mihoro Air Group",
+          "aircraft": "g3m2",
+          "count": 36,
+          "experience": "veteran"
+        },
+        {
+          "name": "5th Sentai",
+          "aircraft": "ki-27b",
+          "count": 25,
+          "experience": "trained"
+        },
+        {
+          "name": "144th Sentai",
+          "aircraft": "ki-27b",
+          "count": 19,
           "experience": "trained"
         }
       ]
@@ -714,6 +744,174 @@
       ]
     },
     {
+      "base": "townsville",
+      "squadrons": [
+        {
+          "name": "19th Bombardment Group",
+          "aircraft": "b-17e",
+          "count": 35,
+          "experience": "veteran"
+        },
+        {
+          "name": "22nd Bombardment Group",
+          "aircraft": "b-26",
+          "count": 48,
+          "experience": "trained"
+        },
+        {
+          "name": "3rd Bombardment Group (Dive)",
+          "aircraft": "sbd-3",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "Nos. 11 and 20 Squadrons RAAF",
+          "aircraft": "pby-5",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "brisbane",
+      "squadrons": [
+        {
+          "name": "Nos. 75 and 76 Squadrons RAAF, Queensland",
+          "aircraft": "p-40e",
+          "count": 40,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "sydney",
+      "squadrons": [
+        {
+          "name": "No. 6 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 10,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "fremantle",
+      "squadrons": [
+        {
+          "name": "No. 14 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "Patrol Wing 10",
+          "aircraft": "pby-5",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "auckland",
+      "squadrons": [
+        {
+          "name": "No. 1 Squadron RNZAF",
+          "aircraft": "hudson",
+          "count": 8,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "wellington",
+      "squadrons": [
+        {
+          "name": "No. 2 Squadron RNZAF",
+          "aircraft": "hudson",
+          "count": 8,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "efate",
+      "squadrons": [
+        {
+          "name": "VMF-212",
+          "aircraft": "f4f-3",
+          "count": 18,
+          "experience": "green"
+        }
+      ]
+    },
+    {
+      "base": "palmyra",
+      "squadrons": [
+        {
+          "name": "VMF-211",
+          "aircraft": "f4f-3",
+          "count": 14,
+          "experience": "green"
+        }
+      ]
+    },
+    {
+      "base": "karachi",
+      "squadrons": [
+        {
+          "name": "51st Fighter Group",
+          "aircraft": "p-40e",
+          "count": 75,
+          "experience": "green"
+        }
+      ]
+    },
+    {
+      "base": "calcutta",
+      "squadrons": [
+        {
+          "name": "7th Bombardment Group, India",
+          "aircraft": "b-17e",
+          "count": 10,
+          "experience": "trained"
+        },
+        {
+          "name": "Nos. 17, 67 and 136 Squadrons",
+          "aircraft": "hurricane-iib",
+          "count": 40,
+          "experience": "trained"
+        },
+        {
+          "name": "No. 34 Squadron",
+          "aircraft": "blenheim-iv",
+          "count": 16,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "truk",
+      "squadrons": [
+        {
+          "name": "21st Air Group",
+          "aircraft": "e13a1",
+          "count": 11,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "saipan",
+      "squadrons": [
+        {
+          "name": "21st Air Group detachment",
+          "aircraft": "e13a1",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
       "base": "balboa",
       "squadrons": [
         {
@@ -732,12 +930,15 @@
     }
   ],
   "sources": [
-    "Japan's navy groups in the Marshalls, the Indies and the Indian Ocean: L. Niehorster, World War II Armed Forces: Orders of Battle, the 11th Air Fleet and the South West Area Fleet on 14 July 1942, authorised strength (http://www.niehorster.org/014_japan/42-07-14_navy/fleet_11/_fleet_11.html), five weeks after the instant.",
+    "Japan's navy groups in the Marshalls, the Indies and the Indian Ocean, the Mihoro group and the seaplane groups at Kwajalein, Truk and Saipan: L. Niehorster, World War II Armed Forces: Orders of Battle, the 4th Fleet's base forces, the 11th Air Fleet and the South West Area Fleet on 14 July 1942, authorised strength (http://www.niehorster.org/014_japan/42-07-14_navy/fleet_11/_fleet_11.html), five weeks after the instant.",
     "The Genzan Air Group, at Rabaul from 20 April to the end of June with 19 or 20 aircraft in its raids: Japanese Wikipedia, \"元山海軍航空隊\" (https://ja.wikipedia.org/wiki/元山海軍航空隊), read December 2026, which cites the Senshi Sosho volumes. The Kisarazu group, on the Hokkaido airfields from 26 May: Japanese Wikipedia, \"木更津海軍航空隊\" (https://ja.wikipedia.org/wiki/木更津海軍航空隊), read December 2026, which cites the Senshi Sosho volumes. The Misawa group, 27 authorised, nine to Wake on 6 June: Japanese Wikipedia, \"三沢海軍航空隊\" (https://ja.wikipedia.org/wiki/三沢海軍航空隊), read December 2026, which cites the Senshi Sosho volumes. The 14th Air Group, 16 flying boats at Jaluit: Japanese Wikipedia, \"第一四海軍航空隊\" (https://ja.wikipedia.org/wiki/第一四海軍航空隊), read December 2026, which cites the Senshi Sosho volumes.",
     "Midway and the carriers there, before the battle: Wikipedia, \"Battle of Midway order of battle\" (https://en.wikipedia.org/wiki/Battle_of_Midway_order_of_battle), read December 2026.",
     "Port Moresby, Darwin and New Caledonia, the groups and their stations: M. Maurer, ed., Air Force Combat Units of World War II (1961), the 8th, 35th and 49th Fighter Groups (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi).",
     "The Japanese army in Burma and Malaya: War History Office, The Invasion of the South: Army Air Force Operations (Senshi Sosho vol. 34, trans. W. Remmelink, Leiden 2021), p. 315, table 25, strengths of 1 May 1942 (https://library.oapen.org/handle/20.500.12657/48379).",
+    "Australia: M. Maurer, ed., Air Force Combat Units of World War II (1961), the 3rd Bombardment Group at Charters Towers from 10 March 1942, the 19th at Longreach from 18 May, the 22nd at Townsville from 7 April (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi); Wikipedia, \"3rd Operations Group\" (https://en.wikipedia.org/wiki/3rd_Operations_Group), read December 2026, for its 8th Squadron's A-24s, the army's SBD (Wikipedia, \"Douglas SBD Dauntless\" (https://en.wikipedia.org/wiki/Douglas_SBD_Dauntless), read December 2026). Wikipedia, \"No. 75 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._75_Squadron_RAAF), read December 2026: back from Port Moresby on 7 May, re-equipping in Queensland. Wikipedia, \"No. 76 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._76_Squadron_RAAF), read December 2026. Wikipedia, \"No. 20 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._20_Squadron_RAAF), read December 2026: with No. 11 at Bowen from 7 May. Wikipedia, \"No. 6 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._6_Squadron_RAAF), read December 2026. Wikipedia, \"No. 14 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._14_Squadron_RAAF), read December 2026, which also has Patrol Wing 10 at Perth since 1942. New Zealand: Wikipedia, \"No. 1 Squadron RNZAF\" (https://en.wikipedia.org/wiki/No._1_Squadron_RNZAF), read December 2026; Wikipedia, \"No. 2 Squadron RNZAF\" (https://en.wikipedia.org/wiki/No._2_Squadron_RNZAF), read December 2026.",
+    "India: M. Maurer, ed., Air Force Combat Units of World War II (1961), the 51st Fighter Group at Karachi from 14 March 1942 to October, the 7th Bombardment Group at Dum-Dum from 30 May (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi). Wikipedia, \"No. 17 Squadron RAF\" (https://en.wikipedia.org/wiki/No._17_Squadron_RAF), read December 2026: at Calcutta, with aircraft again in June. Wikipedia, \"No. 67 Squadron RAF\" (https://en.wikipedia.org/wiki/No._67_Squadron_RAF), read December 2026 and Wikipedia, \"No. 136 Squadron RAF\" (https://en.wikipedia.org/wiki/No._136_Squadron_RAF), read December 2026, at Alipore. Wikipedia, \"No. 34 Squadron RAF\" (https://en.wikipedia.org/wiki/No._34_Squadron_RAF), read December 2026: to Andal, Bengal, in June.",
+    "The marines: C. A. Tyson, A Chronology of the United States Marine Corps 1935-1946, vol. II (1965), VMF-212 landed at Efate on 29 March 1942, VMF-211 flew onto Palmyra on 18 April (https://www.ibiblio.org/hyperwar/USMC/USMC-Chron1935-1946/index.html).",
     "Balboa's fighters: the 16th Pursuit Group's Albrook elements in service in February 1942, 15 P-40Cs (entered as P-40Bs) and 6 P-40Es, the nearest count to June on record, as given by the same sources as for 8 December 1941; its 7 P-36As are left out, there being no such type in the data, and so is the 53rd Pursuit Group at Howard Field, whose strength is not on record in what was read: UNSURE."
   ],
-  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. The strengths of Japan's navy groups at Jaluit, Maloelap, Port Blair, Kendari, Koepang and Sabang are those authorised, or nearly so, in July 1942: what was fit to fly in June was fewer and isn't on record in what was read. UNSURE, from memory: what each carrier and Midway had left after the battle; the Tainan and 4th Air Groups' and the Chitose group's counts, and the Yokohama group's; Hawaii's, Alaska's, Fiji's, Ceylon's, New Caledonia's and Australia's counts; the Japanese army's, which are groups of regiments in round numbers (the table read gives only a few: the 59th Sentai 16 Ki-43s fit of 33, the 75th 17 Ki-48s of 37). The patrol detachment at Johnston Island is from memory too. Experience is judged. A group is at the base in the data nearest where it was: Hokkaido's at Ominato, Kisarazu's at Yokosuka, Roi's at Kwajalein, Taroa's at Maloelap. Types the data has no file for (P-36, Wirraway, A-20, A-24, B-18) are left out. Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here."
+  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. The strengths of Japan's navy groups at Jaluit, Maloelap, Port Blair, Kendari, Koepang and Sabang are those authorised, or nearly so, in July 1942: what was fit to fly in June was fewer and isn't on record in what was read. UNSURE, from memory: what each carrier and Midway had left after the battle; the Tainan and 4th Air Groups' and the Chitose group's counts, and the Yokohama group's; Hawaii's, Alaska's, Fiji's, Ceylon's, New Caledonia's and Australia's counts; the Japanese army's, which are groups of regiments in round numbers (the table read gives only a few: the 59th Sentai 16 Ki-43s fit of 33, the 75th 17 Ki-48s of 37). The patrol detachment at Johnston Island is from memory too. Experience is judged. A group is at the base in the data nearest where it was: Hokkaido's at Ominato, Kisarazu's at Yokosuka, Roi's at Kwajalein, Taroa's at Maloelap. Types the data has no file for (P-36, Wirraway, A-20, B-18, Mohawk) are left out. Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here. Added on 22 December 2026, at places on record but with strengths that are unsourced (squadron and group norms, or the count of December 1941): every group at Townsville, Brisbane, Sydney, Fremantle, Auckland, Wellington, Efate, Palmyra, Karachi and Calcutta. The Mihoro group at Tateyama and the seaplane groups of the Mandates are at July's authorised strength; the 5th and 144th Sentai are as in December 1941. Townsville stands for Charters Towers, Longreach (a long way inland) and Bowen; Brisbane for Lowood and Kingaroy; Calcutta for Dum-Dum, Alipore and Andal. The 3rd Bombardment Group's A-24s are entered as the navy's SBD-3, the same aeroplane. Its B-25s and A-20s are left out: the data's B-25C enters service only in September, when the group comes in as it then was. Left out too: the 38th and 43rd Bombardment Groups, in Australia without their aircraft; the 6th Air Group, which lost its fighters with the carriers at Midway; Marine Aircraft Group 13 in Samoa, where the data has no field for land aircraft at Tutuila; No. 5 Squadron's Mohawks in Assam; and the American Volunteer Group in China, which has no bases in the data."
 }

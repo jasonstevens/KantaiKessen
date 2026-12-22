@@ -6,6 +6,11 @@
   "experience": "trained",
   "base": "chittagong",
   "from": "1942-07-01",
+  "formedFrom": [
+    "No. 67 Squadron",
+    "Nos. 17 and 135 Squadrons",
+    "Nos. 17, 67 and 136 Squadrons"
+  ],
   "sources": [
     "Wikipedia, \"No. 136 Squadron RAF\" (https://en.wikipedia.org/wiki/No._136_Squadron_RAF), read December 2026: at Alipore from 31 March 1942",
     "Wikipedia, \"No. 607 Squadron RAuxAF\" (https://en.wikipedia.org/wiki/No._607_Squadron_RAuxAF), read December 2026",

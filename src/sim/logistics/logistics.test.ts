@@ -54,6 +54,36 @@ describe('what a war opens with', () => {
   })
 })
 
+describe('a formation made from others', () => {
+  const division = world.data.groundUnits['6th-marine-division']!
+  const brigade = world.data.groundUnits['1st-provisional-marine-brigade']!
+  const menIn = (state: SimState, unitId: string): number =>
+    state.bases.flatMap(base => base.garrison).reduce((sum, each) => (each.unitId === unitId ? sum + each.men : sum), 0)
+
+  /** The day the division comes, with the brigade at a base, both held by the Allies. */
+  function dayOfDivision(at: string): SimState {
+    const state = war('1942-06-08', 'allies')
+    for (const id of [division.stations[0]!.base, at]) baseOf(state, id).side = 'allies'
+    baseOf(state, at).garrison.push({ unitId: '1st-provisional-marine-brigade', men: brigade.men })
+    state.time = timeOfDate(division.stations[0]!.from)
+    dayOfSupply(state, world)
+    return state
+  }
+
+  it('takes in their men where the war had them, and says so', () => {
+    const state = dayOfDivision(brigade.stations[0]!.base)
+    expect(menIn(state, '6th-marine-division')).toBe(division.men)
+    expect(menIn(state, '1st-provisional-marine-brigade')).toBe(0)
+    expect(state.messages.some(message => message.kind === 'reinforcementArrived' && message.detail === `${division.name}, with men of ${brigade.name},`)).toBe(true)
+  })
+
+  it('leaves those the player has shipped elsewhere, and comes without their men', () => {
+    const state = dayOfDivision('pearl-harbor')
+    expect(menIn(state, '1st-provisional-marine-brigade')).toBe(brigade.men)
+    expect(menIn(state, '6th-marine-division')).toBe(division.men - brigade.men)
+  })
+})
+
 describe('convoys and cargo', () => {
   it('take merchant ships out of those lying at a base, load them from its stocks, and put both ashore where they enter port', () => {
     const state = war()
@@ -100,7 +130,7 @@ describe('convoys and cargo', () => {
     const state = war()
     expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'tokuyama', shipIds: [], name: 'Too many', loading: { merchants: { 'japanese-tanker': 999 } } })).toEqual({ ok: false, reason: 'There are not that many merchant ships of that class there.' })
     const order = applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'palau', shipIds: [], name: 'No room', loading: { merchants: { 'japanese-transport': 1 }, units: ['ija-sakaguchi-detachment-56th-infantry-group'] } })
-    expect(order).toEqual({ ok: false, reason: 'There is room for 2500 men, and those troops are 5500.' })
+    expect(order).toEqual({ ok: false, reason: `There is room for 2500 men, and those troops are ${world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men}.` })
     expect(baseOf(state, 'palau').garrison.some(each => each.unitId === 'ija-sakaguchi-detachment-56th-infantry-group')).toBe(true)
   })
 
