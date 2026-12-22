@@ -9,7 +9,8 @@ import { tell } from '../detect/messages.ts'
 import { lookoutHeightM, sightingRanges } from '../detect/sighting.ts'
 import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
-import { classOf, shipsById } from '../logistics/fuel.ts'
+import { classOf, rangeNmi, shipsById } from '../logistics/fuel.ts'
+import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi, interpolate } from '../world/geometry.ts'
@@ -75,9 +76,16 @@ const LEAST_TRUE = 0.4
 const PASSES_ABOVE_KNOTS = 10
 /** For six hours after a boat has fired on it a force is alert, and another boat's chance of getting in is this share of what it was. */
 const ALERT_SHARE = 0.25
-/** The staff keeps a boat on her station this long, and brings her home sooner below this share of her fuel. */
+/** The staff keeps a boat on her station this long. */
 const ON_STATION_SECONDS = 30 * 24 * 3600
-const HOME_BELOW_FUEL = 0.4
+/**
+ * She starts home sooner once the fuel she has left would, at her economical speed, no more than cover the way: the
+ * straight line and this much again for going round the land, with this share of her endurance in hand. Judgement.
+ */
+const WAY_ROUND = 1.3
+const IN_HAND = 0.1
+/** Her speed home is one that leaves her this much over the length of the way. */
+const HOME_MARGIN = 1.1
 /** The staff sails no more boats than this for a side in a day. */
 const PATROLS_A_DAY = 4
 /** A boat is not sent to a station further off than this share of her endurance. */
@@ -483,7 +491,14 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
     .sort((a, b) => a.nmi - b.nmi)
   boats.route = []
   const port = ports.find(({ at }) => distanceNmi(boats.position, at) <= ALONGSIDE_NMI || sailTo(world, boats, at))
-  if (port) patrol.home = port.id
+  if (!port) return
+  patrol.home = port.id
+  // At the speed she was sent out at if her fuel will do it, and otherwise at the fastest it will.
+  const nmi = (toGo(boats)?.nmi ?? 0) * HOME_MARGIN
+  if (!canMake(state, world.data, boats, nmi, boats.speedKnots)) {
+    const economical = Math.min(...boats.shipIds.map(id => classOf(world.data, id)?.fuel.atKnots ?? boats.speedKnots))
+    boats.speedKnots = Math.min(boats.speedKnots, fastestToMake(state, world.data, boats, nmi) ?? economical)
+  }
 }
 
 /** Once an hour: patrols reach their stations, keep them, and come home when their time, fuel or torpedoes are spent. */
@@ -513,10 +528,12 @@ export function hourOfPatrols(state: SimState, world: World): void {
       tell(state, { side: boats.side, kind: 'submarineOnStation', taskForceId: boats.id, taskForceName: boats.name, position: { ...boats.position }, ...(first !== undefined && { shipId: first }) })
     }
     if (!boats.staff || patrol.home === undefined) continue
+    const homeAt = data.bases[patrol.home]?.position
+    const wayHome = homeAt ? distanceNmi(boats.position, homeAt) * WAY_ROUND : 0
     const spent = boats.shipIds.every(id => {
       const ship = index.get(id)
       const shipClass = classOf(data, id)
-      return !ship || !shipClass || torpedoesLeft(ship, shipClass) === 0 || ship.fuelTons < shipClass.fuel.tons * HOME_BELOW_FUEL
+      return !ship || !shipClass || torpedoesLeft(ship, shipClass) === 0 || rangeNmi(shipClass, ship.fuelTons, shipClass.fuel.atKnots) < wayHome + shipClass.fuel.enduranceNmi * IN_HAND
     })
     if (!spent && (patrol.until === undefined || state.time < patrol.until)) continue
     // Sent on to another station, by the record, or home.

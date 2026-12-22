@@ -3,7 +3,7 @@ import { applyCommand } from '../command.ts'
 import { timeOfDate } from '../data/check.ts'
 import { detect } from '../detect/contacts.ts'
 import { capture } from '../land/invasion.ts'
-import { classOf } from '../logistics/fuel.ts'
+import { classOf, rangeNmi } from '../logistics/fuel.ts'
 import { SECONDS_PER_DAY } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
@@ -12,6 +12,7 @@ import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { lightAt } from '../world/sky.ts'
 import { destination } from '../world/geometry.ts'
+import { routeLengthNmi } from '../world/pathfinding.ts'
 import { updateEngagements } from './engagement.ts'
 import { type SubmarineEvent, dayOfPatrols, hourOfPatrols, hourOfSubmarines, submarineLog } from './submarine.ts'
 import { PASSING, passingBench } from './submarineBench.ts'
@@ -472,5 +473,30 @@ describe('boats at sea when the war opens', () => {
       } else expect(boats.patrol!.back).toBe(true)
       state.time = state.startTime
     }
+  })
+})
+
+describe('a boat far from home', () => {
+  it('starts back while she has the fuel for the way, and gets there on it', () => {
+    const state = war()
+    const boat = lying(state, 'pearl-harbor', 'submarine', 1)
+    const ship = state.ships.find(each => each.id === boat[0])
+    const shipClass = classOf(world.data, ship!.id)!
+    const home = world.data.bases['pearl-harbor']!.position
+    const at = destination(home, 270, 2500)
+    const boats = force(state, 'allies', 'pearl-harbor', boat, at)
+    boats.staff = true
+    boats.speedKnots = shipClass.fuel.atKnots + 2
+    boats.patrol = { centre: { ...at }, radiusNmi: 60, targets: 'merchants', home: 'pearl-harbor', onStation: true, until: state.time + 30 * SECONDS_PER_DAY }
+    const range = () => rangeNmi(shipClass, ship!.fuelTons, shipClass.fuel.atKnots)
+    // With twice the way in her tanks she stays; with a little over the way she goes, no faster than it lasts.
+    ship!.fuelTons = shipClass.fuel.tons * (5000 / shipClass.fuel.enduranceNmi)
+    hourOfPatrols(state, world)
+    expect(boats.patrol.back).toBeUndefined()
+    ship!.fuelTons = shipClass.fuel.tons * (3300 / shipClass.fuel.enduranceNmi)
+    hourOfPatrols(state, world)
+    expect(boats.patrol.back).toBe(true)
+    expect(range()).toBeGreaterThan(2500)
+    expect(rangeNmi(shipClass, ship!.fuelTons, boats.speedKnots)).toBeGreaterThan(routeLengthNmi(boats.position, boats.route))
   })
 })
