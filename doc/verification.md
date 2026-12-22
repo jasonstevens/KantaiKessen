@@ -713,6 +713,24 @@ The day a base falls to Japan, each war from 8 December 1941:
 | Rabaul | 8 June | 28 January | 18 February | 2 February | 23 January |
 | Singapore, Java | not taken | not in 210 days | not taken | not taken | 15 February, March |
 
+"After" above is as first built. The opening was gone over again on 23 December 2026, 150 days a seed:
+
+| Base | Seed 1 | Seed 2 | Seed 3 | History |
+| --- | --- | --- | --- | --- |
+| Hong Kong | 16 December | 15 December | 15 December | 25 December |
+| Kota Bharu | 20 December | 22 December | not taken | 9 December |
+| Lingayen | 14 December | 22 December | 19 December | 22 December |
+| Manila | 24 December | 26 December | 1 January | 2 January |
+| Penang | 8 January | 20 February | not taken | 19 December |
+| Rabaul | 13 February | not by 7 May | 21 January | 23 January |
+| Wake | 30 December | 30 December | 29 December | 23 December |
+
+| Japan's bases against history's, each 30 days | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| The staff alone, seed 1 | -37 | -56 | -129 | -170 | -212 |
+| As first built, seeds 1 and 2 | -19, -17 | -41, -47 | -104, -111 | -140, -155 | -182, -146 |
+| Now, seeds 1, 2 and 3 | -2, -2, -11 | -14, -41, -37 | -68, -102, -101 | -76, -139, -135 | -102, -158, -154 |
+
 What was found and put right on the way:
 
 - **Guadalcanal's squadrons were grounded 87% of their days** when stores first counted. An anchorage's dump held one size
@@ -723,18 +741,29 @@ What was found and put right on the way:
   at two miles. The staff gave no thought to guns, and its forces ran on under them between two hourly looks. In 100 days
   the guns fired in 82 actions before and 25 after (`simulation/gunnery.md`, "Coast guns").
 
+- **Half of every landing on Manila was sunk by Corregidor** (23 December 2026). Of the men sent, 41 to 47% got ashore in
+  three seeds, against 68 to 81% with the staff alone; coast guns sank 23 transports in one December and none before. Played
+  on its own, the fight is won in 3 days by 56,000 men and never by 31,000 or 19,000, on open or broken ground, with works
+  or none, breaking off or not. The guns now let a landing on a neighbour's open coast by (`simulation/gunnery.md`), and 90
+  to 99% got ashore in the two seeds counted.
+- **Lingayen's army stood still for a month**, hunting beaten men inland, because any enemy ashore made a base a battlefield
+  to the staff (`foughtFor`, `simulation/land.md`). Most of Kota Bharu's 182 days were such men too: it had fallen on day 12.
+
 What still departs from the record:
 
-- **Fights at the war's opening go on for months.** Kota Bharu, which fell in a day, is fought over for 182 days, and
-  Penang for 202; Manila is attacked and holds. The slower ground is part of it, for the wars before had Manila fall. Both
-  sides also go on sending men there. Garrisons that gave up or marched away aren't modelled, nor are armies that come
-  overland.
+- **Kota Bharu takes eleven days or more, and in one seed of three it and Penang never fall.** Alone, Kota Bharu's fight is
+  won in 9 days on its broken ground (5 on open); the 11,700 men the Allied staff ships in on the second day make it one
+  Japan loses unless it sends as many. In seeds 1 and 2 the garrison ran out of stores and lost the base; in seed 3 all
+  11,700 arrived, and Allied convoys, which now go to a base being fought for, fed them, while Japan sent its men and stores
+  only by night in destroyers, since it believes the enemy's aircraft hold the day there. At Penang in seed 3 the 19,516 men
+  of the main landing never got ashore, and the thousand who did were destroyed. Garrisons that gave up or marched away aren't modelled, nor are armies that
+  come overland.
 - **Japan's advance stops in March 1942**, as it does with the staff alone: the staff holds the landings for fear of the
   battleships it believes to be at Singapore and Surabaya.
 - **Allied relief forces stop**: none sails after September 1942 in the long war, nor after June with the staff alone, so 20 of
   35 fields wait for builders. The cause is not traced.
-- **The recorded fights** that come out wrong are Biak and Okinawa (never end), Noemfoor and Tarakan (too short) and Betio
-  (too long): `bases-design.md`, 4.11.
+- **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
+  (too short): `bases-design.md`, 4.11.
 - **The Eastern Solomons bench** now loses the Allies 9.4 aircraft over its 5 seeds, where its test asks for more than 10. Over
   60 seeds they lose 6 a battle, as they did before; Japan loses 19 where it lost 22 (the record is about 20 and 75). The
   test sat on chance, and is left failing for whoever next tunes that battle.
