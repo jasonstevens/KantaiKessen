@@ -741,6 +741,11 @@ What was found and put right on the way:
   at two miles. The staff gave no thought to guns, and its forces ran on under them between two hourly looks. In 100 days
   the guns fired in 82 actions before and 25 after (`simulation/gunnery.md`, "Coast guns").
 
+- **Guadalcanal's squadrons were still grounded 405 days of 528** in the long war: no convoy sailed for it after it fell, as
+  its beaten garrison was inland (23 December 2026). None was sunk, and unloading was not the brake. Set up by hand, 12,000
+  Americans with 6,000 beaten men inland and 3,200 tons, over three seeds: stores ran down to about 1,260 tons by the 45th
+  day and rose again to 2,300 to 3,700 with the rule mended. In play it is not proved: in 300 days from June 1942 no
+  squadron was grounded in any of three seeds, but in none did the Allies keep Guadalcanal.
 - **Half of every landing on Manila was sunk by Corregidor** (23 December 2026). Of the men sent, 41 to 47% got ashore in
   three seeds, against 68 to 81% with the staff alone; coast guns sank 23 transports in one December and none before. Played
   on its own, the fight is won in 3 days by 56,000 men and never by 31,000 or 19,000, on open or broken ground, with works
