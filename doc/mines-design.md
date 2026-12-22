@@ -408,7 +408,7 @@ Worked out when wanted, not stored: `passage(state, side, place)` gives `'open' 
 - **What the staff does.** Its convoys and forces do not sail to, from or through a place that is not open. They wait,
   or go by a way that is open if it is no more than `STRETCH` (1.6, the theatre-staff design's) times as long. A
   convoy for a base below a fifth of what it should hold (its `URGENT_SHARE`) waits one day and then goes: Japan
-  "stopped shipping one day" and then forced it [I5].
+  stopped shipping for a day and then forced it [I5].
 - **What the player does.** Every order to a shut place is allowed, with the warning. His own forces are never held.
 - A port shut to one side is no more shut to the other than its knowledge makes it. A side that does not know of a
   field sails into it: that is the first night's loss at every port.
