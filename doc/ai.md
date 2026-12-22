@@ -126,24 +126,28 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
     last seen before that; where signals intelligence puts them; and the rest shared among his fleet bases, each
-    navy's among those its ships use (`src/sim/data/ports.ts`), by the ports he has been seen to use in the last 60 days.
+    navy's among those its ships use (`src/sim/data/ports.ts`), by the ports he has been seen to use in the last 60 days;
+    none at one a dozen of the side's own bombers that can sink ships reach, while he has another.
   - *What holds a base*: the formations the data has there on the day the war opened, men of a formation made from
     another counted once; 1,000 men a transport seen going in; and once the side's men are fighting there, a quarter
     of the way to the truth each day. What comes unseen is not counted. The enemy ashore on a base of the side's own
     is judged the same way.
   - *His fields in use*: those the scenario has aircraft at, by no known number, then those his raids are put down
-    to (the nearest he could have flown from), each forgotten after 14 days without one.
+    to (the nearest he could have flown from of those believed in use, else of any), each forgotten after 14 days without one.
   - The player sees it all in "Intelligence" and on a base's panel (`interface.md`).
 - **Weighing** (`src/sim/ai/risk.ts`; the constants and where they come from in `theatre-staff-design.md`, 3.2). A
   landing, a carrier raid and a carrier attack are weighed before anything sails, and the figures kept with the plan.
   What the force would meet is every group of the enemy's the staff places near enough to reach it, at 22 knots and
-  with six hours to sail if in port, between its first being seen (a daylight hour within 350 miles of a field he uses)
-  and its leaving; his carriers count by the daylight there is. It goes if it is worth one and a half times that on a
+  with six hours to sail if in port, between its first being seen (a daylight hour within 350 miles of a field he uses,
+  but no sooner than a day before it arrives: until then he can't tell where it is bound) and its leaving; his carriers
+  count by the daylight there is, and so do the side's own aircraft ashore that can sink ships and reach the place. It goes if it is worth one and a half times that on a
   low risk order, as much on medium, two thirds on high; the order is its fleet's, and a step bolder where the side's
   men on the base starve or are losing. Warships spend two, five or eight hours of daylight within 170 miles of a
   field in use; transports none, but where a dozen of the side's own fighters reach the place, or carriers go with as
-  many aircraft as he is believed to have. A landing held for want of cover from the air takes the carriers along, if
-  that is enough.
+  many aircraft as he is believed to have; fewer than a dozen of his stop nobody. A landing held for want of cover from
+  the air takes the carriers along, if that is enough, and fighters are moved up for it. One held for want of ships takes
+  up to three covering forces, from as far as 2,000 miles if they can be there within 12 hours of it; if that is not
+  enough, battleships and heavy cruisers are brought to the port nearest it.
 - **The staff's plans** (`src/sim/ai/plans.ts`, `state.plans`). Each operation the staff holds or orders is a plan, with
   its reasons. The player reads them in "The staff's plans" and can rule on each (`RulePlan`): Hold stops it and turns
   what has sailed for home, unless its men are landing; Go has it done whatever the weighing says.
@@ -210,6 +214,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   it is further. Three start a day a side.
   - None goes to a strip out of use, with no supplies or men, or where the enemy ashore is believed the stronger:
     squadrons there fly out to the nearest field.
+  - The nearest open field within 500 miles of a landing held for want of cover from the air is sent fighters that reach
+    the place from there, up to 40.
   - A harbour behind the front keeps 12 fighters. Squadrons with aircraft out, seaplanes, those aboard ships and those at
     a base whose aircraft the player has taken stay where they are.
   - An American naval fighter can't ferry the 557 miles from Espiritu Santo to Guadalcanal by this rule, though 24
@@ -225,10 +231,12 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     fleet bases, or that the side's own aircraft hold (more of them within 200 miles of it than he has within 800), else
     the nearest with the oil. Kiska, five miles off, is no place for a fleet; Saigon is.
   - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
-    aim that have men to spare) and too few ships to carry them, from the nearest base with ships that is not
-    one of them; two forces a day.
-  - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force").
-  - Landings are launched on what is due: no more than eight on at once and three begun in a day. The staging
+    aim that have men to spare), and to those a relief, builders or a planned move would come from, where there are too
+    few to carry the men, from the nearest base with more than its own men want; two forces a day.
+  - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force"), and one with a
+    strip to build and fewer than 500 men a party of builders, out of a division if there is nothing smaller.
+  - Landings are launched on what is due: no more than eight on at once (one going in by night counts from its first
+    run) and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
     odds a landing wins with few lost; at less it loses a third or more of its men), or one and a half times
     once the base is 30 days overdue, and never fewer than 800 men, the fewest formations that will do, and

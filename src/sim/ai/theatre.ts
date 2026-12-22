@@ -928,19 +928,16 @@ function ferryLift(state: SimState, world: World, side: Side): void {
   const liftAt = (base: BaseState): number => troopships(base).reduce((sum, each) => sum + each.count * each.troops, 0)
   const spareAt = (base: BaseState): number => spareMen(world, base)
   const bound = new Set(state.taskForces.flatMap(taskForce => (taskForce.side === side && taskForce.mission?.kind === 'retire' && taskForce.name.startsWith('Transports for') ? [taskForce.mission.base] : [])))
-  // The staging bases, and which of them are short of ships.
-  const staging = new Set<BaseState>()
-  const short = new Map<BaseState, number>()
+  // The staging bases, and the most men each has to send.
+  const staging = new Map<BaseState, number>()
   // First where men are wanted for a base supplied by night, from the nearest that has them; last where a formation is due to leave.
-  const wants = (base: BaseState, men: number, lift = men): void => {
-    if (staging.has(base)) return
-    staging.add(base)
-    if (liftAt(base) < men && !bound.has(base.id)) short.set(base, lift)
+  const wants = (base: BaseState, men: number): void => {
+    staging.set(base, Math.max(staging.get(base) ?? 0, men))
   }
   for (const contest of state.contests) {
     const at = contest.side === side && contest.runs && contest.staging !== undefined ? data.bases[contest.staging]?.position : undefined
     const from = at && basesNear(state, world, side, at).find(({ base, nmi }) => nmi <= STAGING_REACH_NMI && base.id !== contest.staging && !base.ashore && spareAt(base) >= FERRY_FOR_MEN)
-    if (from) wants(from.base, FERRY_FOR_MEN, spareAt(from.base))
+    if (from) wants(from.base, spareAt(from.base))
   }
   // Then where a relief or a party of builders would come from.
   for (const target of state.bases) {
@@ -956,8 +953,7 @@ function ferryLift(state: SimState, world: World, side: Side): void {
     for (const { base, nmi } of basesNear(state, world, side, at)) {
       if (nmi > TOGETHER_REACH_NMI) break
       const spare = spareAt(base)
-      if (spare < FERRY_FOR_MEN || staging.has(base)) continue
-      wants(base, spare)
+      if (spare >= FERRY_FOR_MEN) wants(base, spare)
     }
   }
   for (const base of state.bases) {
@@ -965,7 +961,8 @@ function ferryLift(state: SimState, world: World, side: Side): void {
     if (men > 0) wants(base, men)
   }
   let sent = 0
-  for (const [base, men] of short) {
+  for (const [base, men] of staging) {
+    if (liftAt(base) >= men || bound.has(base.id)) continue
     if (sent >= FERRIES_A_DAY) break
     const record = data.bases[base.id]
     if (!record) continue
@@ -973,9 +970,12 @@ function ferryLift(state: SimState, world: World, side: Side): void {
       const best = from === base ? undefined : troopships(from)[0]
       if (!best) continue
       const lacking = Math.min(men - liftAt(base), 15_000)
-      // One that is a staging base too gives up ships only if they are too few for its own men, and would make up all that is lacking.
-      if (staging.has(from) && (!short.has(from) || best.count * best.troops < lacking)) continue
-      const ships = Math.max(1, Math.min(best.count, Math.ceil(lacking / best.troops)))
+      // One that is a staging base too gives up what its own men don't want; or, if it has too few for them, all that is lacking or nothing.
+      const own = staging.get(from) ?? 0
+      const over = Math.floor((liftAt(from) - own) / best.troops)
+      const able = over > 0 ? Math.min(best.count, over) : liftAt(from) < own && best.count * best.troops >= lacking ? best.count : 0
+      if (able === 0) continue
+      const ships = Math.min(able, Math.ceil(lacking / best.troops))
       const force = formTaskForce(state, world, side, from.id, [], `Transports for ${nameOf(world, base.id)}`, { merchants: { [best.classId]: ships } })
       if (typeof force === 'string') continue
       force.mission = { kind: 'retire', base: base.id }

@@ -667,6 +667,36 @@ one war (seed 1) Japan held 16 bases it had taken with R5 as built and 24 withou
 fight, because every landing party sat still for 120 days where it landed. Such a base now keeps its men from being
 moved to the rear, which was the fault R5 was for, and may still send them to land further on.
 
+**Mended (23 December 2026; the rules and their constants are Claude's calls).** In three wars from 8 December 1941
+Japan's advance stood still: landing after landing was held for battleships believed at Singapore or days away. In
+history Japan went ahead against the same fear, with its bombers over those waters and heavy ships of its own at hand.
+What was wrong, and what is so now, the same for both sides:
+
+- *An enemy too far off to come counted in full*, because a slow landing force is in sight of his fields for days. He
+  cannot tell where it is bound sooner than a day before it is there (`BOUND_KNOWN_HOURS`, 24), so only what can sail
+  and arrive after that counts.
+- *The side's own aircraft ashore counted for nothing.* Each torpedo bomber, dive bomber or level bomber that carries
+  torpedoes within its radius of the place now adds 10/45 to what the force is worth, by the daylight there is, as an
+  enemy carrier's day counts against it (`STRIKE_WORTH`). The 85 that sank Prince of Wales and Repulse come to 19
+  against the two ships' 12.
+- *The staff only waited.* A landing held for want of ships now takes up to three covering forces, from as far as
+  2,000 miles, if they can be there within 12 hours of it (`COVERS_MOST`, `COVER_GATHER_NMI`, `COVER_LATE_HOURS`); if
+  that is not enough, up to two battleships and four heavy cruisers are brought to the port nearest it (`gatherHeavies`).
+- *Heavy ships nobody had seen were put at a fleet base under the side's own bombers*: Singapore, with a dozen torpedo
+  bombers in reach of it. They are now shared among his other fleet bases (3.1), as the side's own staff would not lie there.
+- *One aircraft believed at a field stopped every transport.* Fewer than a dozen between his fields near the place do
+  not hold the day (`HOLDS_THE_DAY`, the same dozen that counts as cover for the side's own). And a raid was put down to
+  the nearest strip it could have come from, in use or not, so that the staff believed in fields with nothing on them: it
+  is now put down first to one already believed in use.
+- *Carriers were sent past his airfields by the shortest way*: from Kure to Kuching 90 miles off Manila, where bombers
+  took three of four in a day of one war. Carriers on a raid and covering forces now go the safest way (3.11), and so does every
+  force under way whose route is made again at sea; until now only the first order did.
+- *Fighters stayed where they were not wanted.* The nearest open field to a landing held for want of cover, within 500
+  miles, is now sent fighters whose radius reaches it (3.10).
+- *Landings waiting for a night run filled the eight places* there are for landings at once. They count from their first run.
+
+Claims of ships sunk do come off what is believed (3.1), and did before.
+
 ### 3.3 First repairs
 
 Small changes to `ai/theatre.ts` and `ai/carriers.ts` that need no new state. They come first in the build (step 1)
@@ -1077,6 +1107,13 @@ torpedo reloads until she is back in port; `off` brings men away.
 - `ferryLift` brings troopships also to where men wait to be gathered or a formation is due to leave.
 - The later stations in the data are nearly all before June 1942, so a war from 8 June 1942 has few planned moves.
 
+**Mended (23 December 2026; Claude's calls).** Reliefs and parties of builders stopped for want of ships. Troopships lay
+where the last convoy had left them; the daily ferry (`ferryLift`) sent them only to bases a landing would be staged
+from, asked for no more than the first of several wants of a base, and took none from another such base however many lay
+idle there. Now it also serves the base a relief or builders would come from, asks for the largest want of each, and takes
+what a base has over from its own men's need. A base that may not send its men is not sent ships for them. And builders
+go as a party out of a division (`expedition`, `detach`), where the whole formation, or none, went before.
+
 ### 3.8 Bombardment
 
 Files: `src/sim/combat/bombard.ts` with tests; `ai/contest.ts`; `command.ts`; `unit/taskForce.ts`;
@@ -1277,6 +1314,8 @@ nothing of his moves.
 - Squadrons flown out of a field being lost are not counted in the three moves a day.
 - By the ferry range of `planFlight` no single-engined American fighter of 1942 can fly from Espiritu Santo to
   Guadalcanal, as 24 of Saratoga's did on 4 September 1942 (2.3). The range is the air job's and is left alone.
+- Since 23 December 2026 the nearest open field to a landing held for want of cover from the air is wanted 40 fighters,
+  if it is within 500 miles, and only those with the radius to reach the place are sent (`Field.covers`; Claude's call).
 
 ### 3.11 Convoys routed by danger
 
@@ -1377,8 +1416,9 @@ has no contact on.
 - No leg is shorter than 200 miles (`LEG_LEAST_NMI`): Kobe by way of Kure is the same way as Kobe direct.
 - The practice files are named as the air practice ones are, for the navy and the year or month (`japan-1941`,
   `japan-1943-11`).
-- Runs, bombardments, barriers, carriers and forces sent to meet an enemy take the shortest way; convoys, landings,
-  reinforcements, oilers and forces going from port to port the safest.
+- Runs, bombardments, barriers, carriers after a contact and forces sent to meet an enemy take the shortest way;
+  convoys, landings, reinforcements, oilers, forces going from port to port and, since 23 December 2026, carriers on a
+  raid and covering forces the safest.
 - An oiler still keeps 300 miles from an enemy port or airfield and still has an escort 300 miles from her side's bases;
   the danger on the way is added to those two rules of step 1 and does not replace them.
 - The list of dangers and of the side's own covering fields is in the estimate (`dangers`, `covers`).
