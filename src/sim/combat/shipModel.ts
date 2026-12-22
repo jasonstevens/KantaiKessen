@@ -101,22 +101,26 @@ export interface ShipModel {
 }
 
 /**
- * Typical figures by type where the class's data has none. One per line, in name order. A destroyer's reserve is Aaron
- * Ward's, 1,680 tons aboard and some 90 left on 2,380; a cruiser's and a light carrier's is a little past Houston's, who
- * floated with 6,400 tons aboard on 13,900 (`doc/damage-design.md`, section 4.1). The rest is judgement.
+ * How much of her hull between the waterline and the main deck, end to end, a warship can fill before she goes: a mean, since the water never
+ * comes in level. Aaron Ward had 1,680 tons aboard and some 90 left on 2,380, which is this share of hers; Houston floated with 6,400 tons
+ * aboard on 13,900, which is 0.36, and three feet to spare at her low point (`doc/damage-design.md`, section 13).
  */
-const BY_TYPE: Record<ShipType, { gmM: number; reserve: number }> = {
+const RESERVE_SHARE = 0.48
+/** A waterplane's share of length by beam, as `damage/state.ts` has it. */
+const WATERPLANE_SHARE = 0.7
+/** Typical figures by type where the class's data has none, and the reserve, against displacement, of hulls built as merchantmen (judgement). One per line, in name order. */
+const BY_TYPE: Record<ShipType, { gmM: number; reserve?: number }> = {
   armedMerchantCruiser: { gmM: 1, reserve: 0.3 },
-  battlecruiser: { gmM: 2.2, reserve: 0.42 },
-  battleship: { gmM: 2.5, reserve: 0.45 },
+  battlecruiser: { gmM: 2.2 },
+  battleship: { gmM: 2.5 },
   cargoShip: { gmM: 1, reserve: 0.28 },
-  destroyer: { gmM: 0.75, reserve: 0.74 },
-  escort: { gmM: 0.8, reserve: 0.74 },
+  destroyer: { gmM: 0.75 },
+  escort: { gmM: 0.8 },
   escortCarrier: { gmM: 1.5, reserve: 0.38 },
-  fleetCarrier: { gmM: 2, reserve: 0.4 },
-  heavyCruiser: { gmM: 1.4, reserve: 0.52 },
-  lightCarrier: { gmM: 1.5, reserve: 0.52 },
-  lightCruiser: { gmM: 1.1, reserve: 0.52 },
+  fleetCarrier: { gmM: 2 },
+  heavyCruiser: { gmM: 1.4 },
+  lightCarrier: { gmM: 1.5 },
+  lightCruiser: { gmM: 1.1 },
   minelayer: { gmM: 0.9, reserve: 0.32 },
   oiler: { gmM: 1.2, reserve: 0.25 },
   repairShip: { gmM: 1, reserve: 0.3 },
@@ -179,6 +183,7 @@ function build(shipClass: ShipClass, calibreOf: (gun: string) => number): ShipMo
   // A destroyer's machinery spaces run the full beam, however broad she is.
   const wide = beamM >= 12 && !small
   const freeboardM = 0.6 * draughtM + 2
+  const { reserve } = BY_TYPE[shipClass.type]
   const sectionOf = (station: number): number => clamp(Math.floor(station * sections), 0, sections - 1)
 
   // What each section's hold is: magazines under the turrets, machinery amidships, steering right aft.
@@ -339,7 +344,7 @@ function build(shipClass: ShipClass, calibreOf: (gun: string) => number): ShipMo
     beamM,
     draughtM,
     gmM: shipClass.layout.gmM ?? BY_TYPE[shipClass.type].gmM,
-    reserveTons: displacementTons * BY_TYPE[shipClass.type].reserve,
+    reserveTons: reserve === undefined ? RESERVE_SHARE * SEA_TONNES_PER_M3 * WATERPLANE_SHARE * lengthM * beamM * freeboardM : displacementTons * reserve,
     freeboardM,
     citadel,
     armouredDeck: shipClass.armour.deck >= KEEPS_OUT_MM,

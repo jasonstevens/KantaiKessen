@@ -22,6 +22,8 @@ const VAPOUR_LEAST = 0.3
 const VAPOUR_FLAME = 0.004
 /** In use, with petrol burning at the tanks, the chance in a minute that vapour goes up too: "within minutes" in Soryu. */
 const IN_USE_FLAME = 0.1
+/** It goes up through the hangar for two sections either way, and through all of it where vapour fills the ship; what petrol it throws there burns as aircraft do. */
+const VAPOUR_REACH = 2
 /** Its explosion, in the kilograms `burst` counts in, and the hole it blows in her bottom one time in two (judgement). */
 const VAPOUR_BURST_KG = 60
 const VAPOUR_HOLE_M2 = 2
@@ -72,6 +74,7 @@ export function openTanks(context: Context, shipClass: ShipClass, model: ShipMod
 /** Petrol vapour, or her tanks from the heat of a fire, explode. */
 export function petrolExplosion(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, tanks: Compartment): void {
   if (!damage.fuel) return
+  const { vapour } = damage.fuel
   delete damage.fuel.leakingSince
   damage.fuel.vapour = 0
   damage.fuel.spent = true
@@ -81,7 +84,9 @@ export function petrolExplosion(context: Context, ship: ShipState, shipClass: Sh
     for (const c of [tanks, deckOf(model, tanks.section)]) burst(context, model, damage, c.index, FLOATPLANES_BURST_KG)
     return
   }
-  const reached = model.compartments.filter(c => c === tanks || c === deckOf(model, tanks.section) || (c.kind === 'hangar' && Math.abs(c.section - tanks.section) <= 2))
+  damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, vapour)
+  const reach = Math.max(VAPOUR_REACH, vapour * model.sections)
+  const reached = model.compartments.filter(c => c === tanks || c === deckOf(model, tanks.section) || (c.kind === 'hangar' && Math.abs(c.section - tanks.section) <= reach))
   for (const c of reached) {
     burst(context, model, damage, c.index, VAPOUR_BURST_KG)
     damage.fire[c.index] = 1

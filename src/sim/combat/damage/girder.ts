@@ -1,7 +1,7 @@
 import type { ShipDamage, ShipState } from '../../state.ts'
 import type { ShipModel } from '../shipModel.ts'
 import { type Context, fraction, note, report, roll, sinkShip } from './state.ts'
-import { seaAt } from './water.ts'
+import { holeSide, seaAt } from './water.ts'
 
 /**
  * The hull's girder: what a torpedo, a mine or a magazine takes of the strength that holds a ship together, how she
@@ -18,8 +18,12 @@ export const GIRDER_CUT = 0.6
 /** She breaks at once never with this much gone, always with this much more: Hambleton held at 0.71 and Bristol didn't, La Vallette held at 0.63 and Akizuki at 0.70, Hamakaze broke at 0.82. */
 const BREAKS_FROM = 0.67
 const BREAKS_OVER = 0.2
-/** The chance in an hour that a ship with 0.8 gone breaks as she works, less with less and none at 0.6 (Beatty, after 4 hours 20 minutes; not Hambleton, La Vallette, Naka or Yubari). */
-const GIRDER_HAZARD = 0.01
+/**
+ * The chance in an hour that a ship with 0.8 gone breaks as she works, less with less and none at 0.6. Small ships with more than two spaces
+ * flooded broke twice in some six hours of it (Beatty and Fechteler), larger ones with three once in twenty-five (Strong, Meredith, Wadleigh);
+ * with fewer, Hambleton, La Vallette, Naka and Yubari never did.
+ */
+const GIRDER_HAZARD = 0.02
 const OVERLOADED = 10
 const HEAVY_WEATHER = 3
 const DRIVEN = 2
@@ -44,7 +48,7 @@ export function wreckEnd(context: Context, ship: ShipState, model: ShipModel, da
     if (c.level === 'hold') {
       damage.breach[c.index] = Math.max(damage.breach[c.index] as number, 4)
       damage.flood[c.index] = c.floodableM3
-    } else damage.riddled[c.index] = Math.max(damage.riddled[c.index] as number, 4)
+    } else holeSide(damage, c.index, Math.max(0, 4 - (damage.riddled[c.index] as number)))
     damage.fire[c.index] = 0
   }
   for (const system of model.systems) if (beyond((model.compartments[system.compartment] as (typeof model.compartments)[number]).section)) damage.systems[system.index] = 0
