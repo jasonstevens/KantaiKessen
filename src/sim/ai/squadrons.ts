@@ -19,6 +19,8 @@ import { nameOf } from './theatre.ts'
 
 /** A field this near an enemy harbour, or an airfield of his believed in use, is at the front. */
 const AIR_FRONT_NMI = 600
+/** Fighters are sent no further than this from a landing they are to cover. */
+const COVER_REACH_NMI = 500
 /** The aircraft wanted at a field of each weight. */
 const FIELD_WANTS = [0, 40, 80] as const
 /** At least this share of them fighters. */
@@ -40,6 +42,8 @@ interface Field {
   base: BaseState
   at: Position
   weight: 0 | 1 | 2
+  /** It is wanted for fighters to cover a landing held for the want of them, this far off, and for nothing nearer. */
+  covers?: number
   /** Whether aircraft can be sent there: a strip in use, with supplies and men to hold it. */
   open: boolean
   /** The enemy ashore there is believed the stronger. */
@@ -59,7 +63,11 @@ function fieldsOf(state: SimState, world: World, side: Side): Field[] {
     const at = world.data.bases[contest.base]?.position
     return contest.side === side && at ? [at] : []
   })
-  return state.bases.flatMap((base): Field[] => {
+  const held = state.plans.flatMap(plan => {
+    const at = world.data.bases[plan.base]?.position
+    return plan.side === side && plan.kind === 'landing' && plan.standing === 'held' && plan.weighing?.wantsAir && at ? [at] : []
+  })
+  const fields = state.bases.flatMap((base): Field[] => {
     const record = world.data.bases[base.id]
     if (!record || base.side !== side || !hasStrip(state, record, base)) return []
     const at = record.position
@@ -67,6 +75,14 @@ function fieldsOf(state: SimState, world: World, side: Side): Field[] {
     const weight = fought.some(each => distanceNmi(each, at) <= DAY_DANGER_NMI) ? 2 : front.some(each => distanceNmi(each, at) <= AIR_FRONT_NMI) ? 1 : 0
     return [{ base, at, weight, losing, open: !losing && (base.airfieldDamage ?? 0) < 0.5 && base.suppliesTons > 0 && base.garrison.length > 0, harbour: record.port !== 'anchorage' }]
   })
+  // The nearest open field to each landing held for want of cover from the air, if the longest-ranged fighters reach it from there.
+  for (const at of held) {
+    const [near] = fields.filter(field => field.open).map(field => ({ field, nmi: distanceNmi(field.at, at) })).sort((a, b) => a.nmi - b.nmi)
+    if (!near || near.nmi > COVER_REACH_NMI || near.field.weight === 2) continue
+    near.field.weight = 2
+    if (near.nmi > DAY_DANGER_NMI) near.field.covers = near.nmi
+  }
+  return fields
 }
 
 /** For aircraft of one reach: from each field, the next field on the way to one place, and how far it is in all. */
@@ -171,7 +187,7 @@ export function dayOfSquadrons(state: SimState, world: World, side: Side): void 
   for (const want of wanting) {
     const { field } = want
     const { weight } = field
-    let short = Math.max(want.short, want.fighters)
+    let short = field.covers !== undefined ? want.fighters : Math.max(want.short, want.fighters)
     let fighters = want.fighters
     const ways = new Map<number, Map<string, { next: Field; nmi: number }>>()
     const candidates = short <= 0 ? [] : units
@@ -179,6 +195,7 @@ export function dayOfSquadrons(state: SimState, world: World, side: Side): void 
         if (unit.field.losing || spoken.has(unit.squadron.id) || committed(state, unit.squadron) > 0) return []
         const own = bound.get(unit.squadron.name)
         if (own !== undefined ? own !== field.base.id : unit.field.weight >= weight) return []
+        if (field.covers !== undefined && (!isFighter(unit) || unit.aircraft.radiusNmi < field.covers)) return []
         const reach = unit.aircraft.radiusNmi * FERRY_RADII
         let way = ways.get(reach)
         if (!way) ways.set(reach, (way = waysTo(fields, field, reach)))
@@ -204,7 +221,7 @@ export function dayOfSquadrons(state: SimState, world: World, side: Side): void 
     if (plan) plan.squadrons = [...new Set([...chosen.filter(each => each.own).map(each => each.unit.squadron.name), ...state.flights.flatMap(flight => (flight.side === side && flight.transferTo ? flight.parts.map(part => state.squadrons.find(each => each.id === part.squadronId)?.name ?? '') : [])).filter(name => bound.get(name) === field.base.id)])]
     if (chosen.length === 0) continue
     const names = [...new Set(chosen.map(({ unit }) => unit.squadron.name))]
-    const why = `${nameOf(world, field.base.id)} ${weight === 2 ? 'is by a base being fought for' : 'is near the enemy'}, and has ${FIELD_WANTS[weight] - want.short} aircraft, ${FIELD_WANTS[weight] * FIGHTER_SHARE - want.fighters} of them fighters. ${FIELD_WANTS[weight]} are wanted there, half of them fighters.`
+    const why = `${nameOf(world, field.base.id)} ${field.covers !== undefined ? 'is where fighters could cover a landing held for the want of them' : weight === 2 ? 'is by a base being fought for' : 'is near the enemy'}, and has ${FIELD_WANTS[weight] - want.short} aircraft, ${FIELD_WANTS[weight] * FIGHTER_SHARE - want.fighters} of them fighters. ${FIELD_WANTS[weight]} are wanted there, half of them fighters.`
     if (!allowed(state, side, 'airMove', field.base.id, true)) {
       notePlan(state, world, { side, kind: 'airMove', base: field.base.id, standing: 'held', why: `Held on your order: moving ${names.join(', ')} up to ${nameOf(world, field.base.id)}. ${why}` })
       continue

@@ -11,7 +11,7 @@ import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
 import { DAY_DANGER_NMI } from './risk.ts'
 import { RUN_SHIPS } from './runs.ts'
-import { basesNear, fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
+import { COVER_FROM_NMI, basesNear, fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
 
 /**
  * Where the gunships lie (`doc/ai.md`, "A contested base"): each side's staff keeps cruisers and destroyers at the
@@ -24,6 +24,7 @@ const RUN_OIL_TONS = 2000
 const STATION_ODDS = 1
 const HEAVY_OIL_TONS = 30_000
 const HEAVIES_TOGETHER = 2
+const GATHER_CRUISERS = 4
 const LEAST_CRUISERS = 2
 const LEAST_DESTROYERS = 4
 const MOST_CRUISERS = 8
@@ -244,6 +245,48 @@ export function dayOfHeavies(state: SimState, world: World, side: Side): void {
       sail(state, world, force, record.position, from.id, 18)
       return
     }
+  }
+}
+
+/**
+ * A landing held for want of ships to cover it: battleships and heavy cruisers are brought up to the port nearest its
+ * target that covering forces for it would come from, out of the enemy's aircraft's reach, one force at a time to each
+ * port. No more go than leaves each navy its share at its fleet bases.
+ */
+export function gatherHeavies(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState): void {
+  const data = world.data
+  const at = data.bases[target.id]?.position
+  const stagingAt = data.bases[staging.id]?.position
+  if (!at || !stagingAt) return
+  const inReach = (base: BaseState): boolean => distanceNmi(data.bases[base.id]?.position ?? at, stagingAt) <= COVER_FROM_NMI
+  const port = basesNear(state, world, side, at).find(({ base }) => {
+    const record = data.bases[base.id]
+    return base !== target && inReach(base) && record !== undefined && record.port !== 'anchorage' && !base.ashore && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
+  })?.base
+  const record = port && data.bases[port.id]
+  if (!port || !record) return
+  const isHeavy = (type: ShipType | undefined): boolean => type === 'battlecruiser' || type === 'battleship' || type === 'heavyCruiser'
+  if (state.taskForces.some(each => each.side === side && each.mission?.kind === 'retire' && each.mission.base === port.id && each.shipIds.some(id => isHeavy(classOf(data, id)?.type)))) return
+  const navy = holderNavy(record, state.time)
+  for (const { base: from, nmi } of basesNear(state, world, side, record.position)) {
+    if (from === port || inReach(from)) continue
+    const fit = sparing(fitShips(state, data, from.id, side))
+    const chosen: ShipState[] = []
+    for (const { ship, type } of [...fit].sort((a, b) => WARSHIP_VALUE[b.type] - WARSHIP_VALUE[a.type])) {
+      const own = data.ships[ship.id]?.navy
+      const most = type === 'heavyCruiser' ? GATHER_CRUISERS : HEAVIES_TOGETHER
+      if (!isHeavy(type) || own === undefined || (navy !== undefined && !PORTS_OF[own].includes(navy))) continue
+      if (chosen.filter(each => (classOf(data, each.id)?.type === 'heavyCruiser') === (type === 'heavyCruiser')).length >= most || !maySpare(state, world, side, ship, type, chosen)) continue
+      chosen.push(ship)
+    }
+    if (chosen.length === 0) continue
+    const { ships, loading } = outfit(world, from, fit, chosen, nmi)
+    if (!ships.some(ship => chosen.includes(ship))) continue
+    const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.id)} heavy force`, loading)
+    if (typeof force === 'string') continue
+    order(state, world, force, { kind: 'retire', base: port.id }, `The staff has sent heavy ships from ${nameOf(world, from.id)} to ${nameOf(world, port.id)}, to cover a landing on ${nameOf(world, target.id)}.`)
+    sail(state, world, force, record.position, from.id, 18)
+    return
   }
 }
 

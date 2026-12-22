@@ -56,7 +56,8 @@ function theatre(state: SimState, world: World): void {
   // Those under air attack are moved ship by ship too (`air/action.ts`).
   const engaged = new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...underAirAttack(state)])
   for (const taskForce of state.taskForces) {
-    if (engaged.has(taskForce.id) || taskForce.outOfFuel) continue
+    // One whose action is just over is still off its route until it has found its way back to it (`updateEngagements`).
+    if (engaged.has(taskForce.id) || taskForce.battle || taskForce.outOfFuel) continue
     // Into the wind for its carriers: its route waits (`air/wind.ts`).
     if (taskForce.intoWind) {
       sailIntoWind(taskForce, THEATRE_TICK_SECONDS)

@@ -53,6 +53,36 @@ describe('weighing an operation', () => {
     expect(weigh(state, world, proposal(8)).theirs).toBe(0)
   })
 
+  it('leaves out an enemy too far off to come once he can tell where the force is bound, however long it is in his sight', () => {
+    const state = quiet()
+    // His field at Tulagi has the whole of a slow landing's way under search, for days.
+    state.estimates.allies.fields = { tulagi: { aircraft: 1, asOf: state.time } }
+    const landing = (): Proposal => ({ ...proposal(48), from: destination(GUADALCANAL, 180, 1000), arrive: START + 100 * HOUR, leave: START + 148 * HOUR, speedKnots: 10 })
+    state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 1300), { battleship: 4 }, 'truk')]
+    expect(weigh(state, world, landing()).theirs).toBe(24)
+    state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 1600), { battleship: 4 }, 'truk')]
+    expect(weigh(state, world, landing())).toMatchObject({ theirs: 0 })
+  })
+
+  it('counts its own aircraft ashore that can sink ships, by day and where they reach, for either side', () => {
+    const state = quiet()
+    const dawn = first(START + 48 * HOUR, GUADALCANAL, false)
+    const dusk = first(START + 48 * HOUR, GUADALCANAL, true)
+    for (const [side, aircraft] of [['allies', 'sbd-3'], ['japan', 'g4m1']] as const) {
+      state.estimates[side].groups = [group(GUADALCANAL, { battleship: 2 })]
+      state.estimates[side].fields = {}
+      const squadron = { ...createWar(world, '1942-06-08', 3).squadrons[0]!, side, aircraft, strength: 45, home: { baseId: 'tulagi' } }
+      state.squadrons = [squadron]
+      expect(weigh(state, world, proposal(24, { side, arrive: dawn }))).toMatchObject({ ourAir: 10, ours: 18, go: true })
+      expect(weigh(state, world, proposal(8, { side, arrive: dusk }))).toMatchObject({ ours: 8, go: false, wantsShips: true })
+      // Bombers that only drop bombs from a height, and those that don't reach, count for nothing.
+      state.squadrons = [{ ...squadron, aircraft: 'b-17e' }]
+      expect(weigh(state, world, proposal(24, { side, arrive: dawn })).ours).toBe(8)
+      state.squadrons = [{ ...squadron, home: { baseId: 'pearl-harbor' } }]
+      expect(weigh(state, world, proposal(24, { side, arrive: dawn })).ours).toBe(8)
+    }
+  })
+
   it('counts carriers for nothing against a force there only in the dark', () => {
     const state = quiet()
     state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 60), { fleetCarrier: 2 })]
@@ -75,6 +105,12 @@ describe('weighing an operation', () => {
     state.squadrons = [{ ...fighter, home: { baseId: 'tulagi' }, strength: 12 }]
     expect(weigh(state, world, landing).go).toBe(true)
     state.squadrons[0]!.strength = 11
+    expect(weigh(state, world, landing).go).toBe(false)
+    // Fewer than a dozen aircraft do not hold the day, and stop nobody.
+    state.squadrons = []
+    state.estimates.allies.fields.guadalcanal!.aircraft = 11
+    expect(weigh(state, world, landing).go).toBe(true)
+    state.estimates.allies.fields.guadalcanal!.aircraft = 12
     expect(weigh(state, world, landing).go).toBe(false)
   })
 

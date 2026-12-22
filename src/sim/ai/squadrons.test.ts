@@ -5,6 +5,7 @@ import type { SimState } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import type { Weighing } from './risk.ts'
 import { dayOfSquadrons } from './squadrons.ts'
 import { dayOfTheatre } from './theatre.ts'
 
@@ -110,6 +111,27 @@ describe('squadrons sent forward', () => {
     lost.estimates.allies.ashore.guadalcanal = { ...lost.estimates.allies.garrisons[Object.keys(lost.estimates.allies.garrisons)[0]!]!, men: 20_000 }
     dayOfSquadrons(lost, world, 'allies')
     expect(transfers(lost)).toEqual([{ from: 'guadalcanal', to: expect.not.stringMatching('guadalcanal') }])
+  })
+
+  it('are fighters with the reach for it, where a landing is held for the want of them', () => {
+    const moved = (landing: string | undefined): unknown => {
+      const state = war()
+      state.contests = []
+      strip(state, 'espiritu-santo')
+      put(state, 'espiritu-santo', 24)
+      put(state, 'espiritu-santo', 12, 'Bombers', 'b-17e')
+      if (landing) state.plans = [{ id: 1, side: 'allies', kind: 'landing', base: landing, standing: 'held', why: '', weighing: { wantsAir: true } as Weighing, taskForceIds: [], since: state.time, renewed: state.time }]
+      dayOfSquadrons(state, world, 'allies')
+      return state.flights.filter(flight => flight.mission === 'transfer' && (flight.transferTo as { baseId: string }).baseId === 'guadalcanal').map(flight => flight.parts.map(part => state.squadrons.find(each => each.id === part.squadronId)!.aircraft))
+    }
+    // Buin is further from Guadalcanal than fighters are thought to hold the day at, and within these ones' reach of it.
+    const nmi = distanceNmi(at('buin'), at('guadalcanal'))
+    expect(nmi).toBeGreaterThan(170)
+    expect(nmi).toBeLessThan(world.data.aircraft[FIGHTER]!.radiusNmi)
+    expect(moved('buin')).toEqual([[FIGHTER]])
+    expect(moved(undefined)).toEqual([])
+    // Truk is out of their reach from anywhere.
+    expect(moved('truk')).toEqual([])
   })
 
   it('go three a day at the most', () => {

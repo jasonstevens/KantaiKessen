@@ -43,6 +43,10 @@ export interface Weighing {
   go: boolean
   /** A sentence for the player: what it fears, what it has, what it needs. */
   why: string
+  /** The worth, in `ours`, of its side's own strike aircraft ashore that reach the place. */
+  ourAir?: number
+  /** It is held for want of ships: what it may meet is worth more. */
+  wantsShips?: true
   /** It is held for want of cover against aircraft, which carriers could give. */
   wantsAir?: true
 }
@@ -55,11 +59,20 @@ const SEARCH_NMI = 350
 export const DAY_DANGER_NMI = 170
 /** Carriers count in full against a force they have this many hours of daylight to find and strike. */
 const CARRIER_DAY_HOURS = 6
+/** The enemy can't tell where a force he has seen is bound sooner than this before it gets there. */
+const BOUND_KNOWN_HOURS = 24
+/**
+ * What an aircraft ashore that can sink ships is worth against ships, in daylight: as one of a fleet carrier's, which
+ * is worth 10 with about 45 that can. The 85 that sank the Prince of Wales and the Repulse (12) come to 19.
+ */
+const STRIKE_WORTH = 10 / 45
 /** What a force is to be worth for each one it may meet, and the daylight hours warships will spend under a field. */
 export const NEED: Record<Risk, number> = { high: 0.67, low: 1.5, medium: 1 }
 export const HOURS_UNDER_AIR: Record<Risk, number> = { high: 8, low: 2, medium: 5 }
 /** A field with this many fighters that reach a place holds the air there as far as the staff is concerned. */
 export const OWN_COVER_FIGHTERS = 12
+/** And fields with fewer aircraft than this between them, by what he has been seen to have, don't hold the day over a place. */
+export const HOLDS_THE_DAY = 12
 const TRANSPORTS: ReadonlySet<ShipType> = new Set(['cargoShip', 'oiler', 'transport'])
 
 /** The next step up: a staff with an army starving ashore takes chances it would not take otherwise. */
@@ -99,6 +112,21 @@ export function coveredByFighters(state: SimState, world: World, side: Side, at:
     if (aircraft?.role === 'fighter' && field && distanceNmi(field, at) <= Math.min(within, Math.max(DAY_DANGER_NMI, aircraft.radiusNmi))) fighters += squadron.strength
   }
   return fighters >= OWN_COVER_FIGHTERS
+}
+
+/** Whether an aircraft can sink ships under way: a dive bomber, or one that drops torpedoes. */
+const strikesShips = (aircraft: { role: string; torpedo?: string | undefined }): boolean => aircraft.role === 'diveBomber' || aircraft.role === 'torpedoBomber' || (aircraft.role === 'levelBomber' && aircraft.torpedo !== undefined)
+
+/** How many of a side's own aircraft ashore that can sink ships reach a place. */
+export function strikeAircraftNear(state: SimState, world: World, side: Side, at: Position): number {
+  let count = 0
+  for (const squadron of state.squadrons) {
+    if (squadron.side !== side || !('baseId' in squadron.home) || squadron.strength <= 0) continue
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    const field = world.data.bases[squadron.home.baseId]?.position
+    if (aircraft && field && strikesShips(aircraft) && distanceNmi(field, at) <= aircraft.radiusNmi) count += squadron.strength
+  }
+  return count
 }
 
 const between = (a: Position, b: Position, share: number): Position => {
@@ -161,6 +189,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
     firstSeen = Math.min(firstSeen, time)
     if (close.length > 0) daylightHours++
   }
+  firstSeen = Math.max(firstSeen, arrive - BOUND_KNOWN_HOURS * 3600)
   const hours = (leave - firstSeen) / 3600
   let daylight = 0
   for (let time = firstSeen; time < leave && daylight < CARRIER_DAY_HOURS; time += 3600) if (lightAt(time, at).daylight >= 0.5) daylight++
@@ -173,11 +202,15 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
     const worth = worthOf(types)
     if (worth > 0) meeting.push({ group, worth, hours: distanceNmi(group.at, at) / MEET_KNOTS })
   }
-  const ours = worthOf(proposal.ships)
+  // His ships would be under the side's own aircraft too, by the same measure as his carriers' are counted.
+  const strikers = meeting.length > 0 && daylight > 0 ? strikeAircraftNear(state, world, side, at) : 0
+  const ourAir = (strikers * STRIKE_WORTH * daylight) / CARRIER_DAY_HOURS
+  const ships = worthOf(proposal.ships)
+  const ours = ships + ourAir
   const theirs = meeting.reduce((sum, each) => sum + each.worth, 0)
   const aircraft = fields.reduce((sum, field) => sum + (near.has(field.base.id) ? field.aircraft : 0), 0)
   const enough = ours >= theirs * NEED[risk]
-  const covered = aircraft === 0 || (proposal.carrierAircraft ?? 0) >= aircraft || coveredByFighters(state, world, side, at)
+  const covered = aircraft < HOLDS_THE_DAY || (proposal.carrierAircraft ?? 0) >= aircraft || coveredByFighters(state, world, side, at)
   const lift = (Object.keys(proposal.ships) as ShipType[]).some(type => TRANSPORTS.has(type) && (proposal.ships[type] as number) > 0)
   const underAir = covered || daylightHours <= (lift ? 0 : HOURS_UNDER_AIR[risk])
   const go = enough && underAir
@@ -192,9 +225,9 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
     parts.push(`the enemy is believed to have ${join(places)}${meeting.length > 2 ? ', and more beyond' : ''} (worth ${round(theirs)} in all)`)
   }
   const force = describeTypes(proposal.ships)
-  parts.push(`the force has ${force || 'no fighting ship'} (worth ${round(ours)})${enough ? '' : `, and needs to be worth ${round(theirs * NEED[risk])}`}`)
-  if (aircraft > 0) parts.push(`it would spend ${daylightHours} ${daylightHours === 1 ? 'hour' : 'hours'} of daylight in reach of ${aircraft} aircraft or more${covered ? ', with cover of its own' : underAir ? '' : lift ? ', and transports go nowhere without cover by day' : `, and ${HOURS_UNDER_AIR[risk]} is the most it should`}`)
+  parts.push(`the force has ${force || 'no fighting ship'} (worth ${round(ships)})${strikers > 0 ? `, and ${strikers} of its side's aircraft ashore can strike ships there (worth ${round(ourAir)})` : ''}${enough ? '' : `${strikers > 0 ? '; it' : ', and'} needs to be worth ${round(theirs * NEED[risk])}`}`)
+  if (aircraft > 0) parts.push(`it would spend ${daylightHours} ${daylightHours === 1 ? 'hour' : 'hours'} of daylight in reach of ${aircraft} aircraft or more${aircraft < HOLDS_THE_DAY ? ', too few to stop it' : covered ? ', with cover of its own' : underAir ? '' : lift ? ', and transports go nowhere without cover by day' : `, and ${HOURS_UNDER_AIR[risk]} is the most it should`}`)
   const all = parts.join('; ')
   const why = `${all.charAt(0).toUpperCase()}${all.slice(1)}.`
-  return { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!underAir && { wantsAir: true as const }) }
+  return { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(ourAir > 0 && { ourAir: round(ourAir) }), ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!enough && { wantsShips: true as const }), ...(!underAir && { wantsAir: true as const }) }
 }
