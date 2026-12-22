@@ -197,7 +197,7 @@ export const AIR_BENCHES: Record<string, AirBench> = {
 
 export function airBenchState(world: World, seed: number, bench: AirBench): SimState {
   const state = benchState(world, seed, bench.time, bench.forces)
-  for (const base of bench.bases) state.bases.push(newBase(world.data, base.id, base.side))
+  for (const base of bench.bases) state.bases.push(newBase(world.data, base.id, base.side, bench.time))
   for (const group of bench.groups) {
     for (const [name, aircraft, count, experience] of group.squadrons) state.squadrons.push({ id: state.nextId++, side: group.side, name, aircraft, home: { ...group.home }, strength: count, experience, servicing: [] })
   }

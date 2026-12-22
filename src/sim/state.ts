@@ -34,9 +34,10 @@ import type { LandMask } from './world/landMask.ts'
  * has been alight; 32: fleets, and the one each task force is in; 33: the hits a ship had already taken when she went
  * into action; 34: carrier battles as `doc/simulation/air.md` has them: the track a contact has made good, a strike's
  * navigation, deckloads and waves, strikes held armed and their loads, patrols' heights, air actions, scouts' lines and
- * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans); a save from another format is refused, not converted.
+ * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans; 37: bases as `doc/bases-design.md` has them: their
+ * guns, fields, ground and unloading); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 35
+export const STATE_FORMAT = 37
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -356,6 +357,18 @@ export interface LandForce {
   ordered?: boolean
 }
 
+/** What has happened to one entry of a base's guns (`land/guns.ts`). */
+export interface BatteryState {
+  /** Which entry of the base's `guns`. */
+  entry: number
+  /** Mounts destroyed. */
+  lost: number
+  /** Mounts knocked out, each by when it is back in action. */
+  out: SimTime[]
+  /** Rounds left a barrel, for a gun that fires on ships; unset, it has them all. */
+  rounds?: number
+}
+
 /** A base as the war has it: who holds it now, and what it has. */
 export interface BaseState {
   id: string
@@ -374,6 +387,10 @@ export interface BaseState {
   building?: number
   /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */
   strip?: boolean
+  /** What has happened to its guns: only those hit, or that have fired on ships. */
+  batteries?: BatteryState[]
+  /** When each side last lost it: the guns it had there went with it. */
+  lostAt?: Partial<Record<Side, SimTime>>
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
   /** When its airfield was last bombed; unset until it first is. */

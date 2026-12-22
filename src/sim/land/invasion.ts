@@ -97,6 +97,9 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   state.flights = state.flights.filter(flight => !('baseId' in flight.home && flight.home.baseId === base.id && flight.side === from))
   base.side = to
   base.taken = state.time
+  // The loser's guns are gone with the place; the winner has those the record gives his side there (`guns.ts`).
+  delete base.batteries
+  base.lostAt = { ...base.lostAt, [from]: state.time }
   base.garrison = troops.filter(each => each.men > 0)
   base.shipping = {}
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.

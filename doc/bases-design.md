@@ -23,9 +23,18 @@ not go into data or docs as fact. Every call in this document is Claude's unless
 **The staff's design** is `doc/theatre-staff-design.md` on branch `theatre-staff` at `5513e0d8`, finished while this
 was being written; its section numbers are given as "staff 3.4".
 
-## 1. The calls that need the user
+## 1. The calls that needed the user
 
-Three. Each has a recommendation and what happens if there is no answer.
+Three, each with the recommendation made. **Answered by the user, 22 December 2026:**
+
+1. Yes, fix the fighting ashore, and "it probably needs to be per base". So the one `atoll` flag this document
+   proposed is not built: each base's file describes its ground, and the pace of the fight, and whether and when a
+   beaten garrison can lose the base and fight on, follow from that. 4.11 and 5.5 are rewritten as built.
+2. Yes: a field with no supplies flies nothing (4.6).
+3. Yes: unloading takes hours, and that too probably per base. So each base's file says how it unloads and how fast,
+   in place of one rate for every anchorage. 4.9 is rewritten as built, and 5.8 has the data.
+
+What follows is each question as it was put.
 
 **1. Should the fight ashore go slower off the atolls, and a base fall before its last defender does?**
 Today each side loses 5 per cent of the other's strength a day, everywhere, and a base changes hands only when its
@@ -59,7 +68,7 @@ they are. For the player, "Enter port" at an anchorage with cargo aboard then ta
 *Recommendation: yes. With no answer it is built.*
 
 The staff's design has a call of its own that this one leans on: whether men ashore may attack or hold (its 9.1,
-call 1). 4.0 says what here falls if the user's answer to that is no. Little does.
+call 1). The user's answer to that was yes.
 
 ## 2. What was found
 

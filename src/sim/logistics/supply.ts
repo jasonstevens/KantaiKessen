@@ -1,4 +1,4 @@
-import { sideOf, timeOfDate } from '../data/check.ts'
+import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
 import { carries } from '../data/lift.ts'
 import type { Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -45,11 +45,17 @@ const BUILD_DAYS: Record<Side, number> = {
 /** Building needs this many men ashore. */
 export const BUILDERS = 500
 
-/** A base as a war opens: its tanks and dumps as recorded, or by the size of its port. */
-export function newBase(data: GameData, id: string, side: Side): BaseState {
+/** A base as a war opens at a time: its tanks and dumps as recorded, or by the size of its port. */
+export function newBase(data: GameData, id: string, side: Side, time = timeOfDate(WAR_OPENS)): BaseState {
   const record = data.bases[id]
   const port = record?.port ?? 'anchorage'
-  return { id, side, oilTons: record?.oil?.depotTons ?? DEPOT_TONS[port], suppliesTons: DUMP_TONS[port], shipping: {}, garrison: [] }
+  const base: BaseState = { id, side, oilTons: record?.oil?.depotTons ?? DEPOT_TONS[port], suppliesTons: record?.suppliesDepotTons ?? DUMP_TONS[port], shipping: {}, garrison: [] }
+  // Who has lost it already, by the record: the guns they had there went with it (`land/guns.ts`).
+  record?.owners.forEach((owner, index) => {
+    const before = record.owners[index - 1]
+    if (before && before.side !== owner.side && timeOfDate(owner.from) <= time) base.lostAt = { ...base.lostAt, [before.side]: timeOfDate(owner.from) }
+  })
+  return base
 }
 
 /** How much oil and how many tons of supplies a base can hold. */

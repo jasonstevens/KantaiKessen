@@ -38,8 +38,7 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   from the nearest base that can spare them, one such party a day (`dayOfTheatre` in `src/sim/ai/theatre.ts`).
   Before, bases held from the start with no garrison (Espiritu Santo, Adak) never got their strips. It sends
   whole formations as any reinforcement does, so a site may get far more men than it needs.
-- **Not built:** coastal and anti-aircraft guns, air support in the fight ashore, shore bombardment of a
-  garrison, and the enemy's own invasions, which wait for the theatre AI (step 9).
+- **Not built:** what `bases-design.md` lists in its section 11.
 
 ## With step 9: quality
 
@@ -47,3 +46,18 @@ A formation may carry a `quality` (`src/data/groundUnits/`): what a man of it is
 a trained and equipped regular, who is 1. The daily fight uses each side's men by their quality
 (`strengthOf` in `src/sim/logistics/supply.ts`); losses are still counted in men. The formations that have one, and why, are in
 `doc/data/sources.md`: all are judgements.
+
+## A base's guns
+
+Built 22 December 2026 from `bases-design.md`, 4.1 and 4.2 (`src/sim/land/guns.ts`; the figures are Claude's calls).
+
+- Each entry of a base's `guns` is there for the side that manned it, from its day (`from`) to its last (`until`),
+  while that side holds the base. Guns are lost with the place (`base.lostAt`), and a side that takes it has at once
+  those the record gives it there by that day.
+- **Anti-aircraft fire** is worked out as a ship's is (`src/sim/air/flak.ts`), from the mounts that work. Where the
+  record has no such gun for the holder, his garrison is given four heavy and twelve light barrels a thousand men, for
+  10,000 men at most; a base with nobody in it has no fire. Coast guns are never made up.
+- The guns are spread over what they defend: the fields in use, and the harbour unless it is an open anchorage. A raid
+  on one place meets that place's share and three tenths of the heavy fire of the rest. Level bombers meet half the
+  heavy guns and none of the light; strafing fighters the light ones alone; everything else both.
+- The base's panel lists them under "Garrison", for the side that holds it.

@@ -41,7 +41,7 @@ export function navyAt(base: Base, side: Side, time: number): Navy | undefined {
 }
 
 /** The first day of the war on the chart; every base has an owner by then. */
-const WAR_OPENS = '1941-12-08'
+export const WAR_OPENS = '1941-12-08'
 
 /** The kinds of fate that take a ship out of the war on their date. */
 const LOSSES: readonly string[] = ['constructiveLoss', 'expended', 'scuttled', 'sunk']

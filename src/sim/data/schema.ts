@@ -961,6 +961,7 @@ export type Base = z.infer<typeof baseSchema>
 export type Craft = z.infer<typeof craftSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
+export type GunRole = (typeof GUN_ROLES)[number]
 export type Merchant = z.infer<typeof merchantSchema>
 export type NightFighting = z.infer<typeof nightFightingSchema>
 export type NightLights = (typeof NIGHT_LIGHTS)[number]

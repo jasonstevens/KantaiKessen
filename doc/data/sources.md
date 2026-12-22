@@ -1139,7 +1139,8 @@ general rule.
   Abemama from 15 January 1944; Eniwetok under Japan from December 1942; Coron falls on 4 May 1942, not 10 January;
   Kieta on 30 March 1942, not 15 July; Buin on 7 April; Puerto Princesa on 8 May.
 - **Guns** (`guns`, 485 entries on 92 bases, 283 of them recorded and the rest estimated): the coast, dual-purpose and
-  anti-aircraft guns by battery and day. Nothing in the war reads them yet. Where the source gives only a total, it is
+  anti-aircraft guns by battery and day, read by the war since 22 December 2026 (`doc/simulation/land.md`, "A base's
+  guns"). Where the source gives only a total, it is
   split by the kinds known there and marked `estimated`, with the source's words in `notes`. A source that gives years
   only is entered from the first day of the first and until the last day of the last. A defence battalion with no
   count of its own has the usual armament (Melson, *Condition Red*). Left out: machine guns under 12.7 mm, field guns,

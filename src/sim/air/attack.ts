@@ -2,12 +2,12 @@ import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
 import { rangeYards } from '../combat/kinematics.ts'
 import { reliability } from '../combat/torpedo.ts'
-import { timeOfDate } from '../data/check.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
 import { fieldUsed, raidedFrom } from '../ai/estimate.ts'
 import { claimFromAir } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
+import { fireOn, flakAt } from '../land/guns.ts'
 import { hitLocks } from '../logistics/canal.ts'
 import { classOf, knotsMade } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
@@ -16,6 +16,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
 import { dropBombs, dropTorpedoes } from './drop.ts'
+import { type Flak, HEAVY_CALIBRE_MM, gunFlak, heavyFlak, servedBy } from './flak.ts'
 import { readinessOf } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, reach, seesLevel, stationOf, weaponOf } from './height.ts'
@@ -47,10 +48,6 @@ export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
 /** The share of the fighters sent that reach a raid found by radar or sighted in time; and of a patrol that meet one it was not shown, or that went by it. */
 const WARNED_SHARE = 1
 export const SURPRISED_SHARE = 0.4
-/** Proximity fuzes reached the US fleet's heavy anti-aircraft guns from this day. */
-const PROXIMITY_FUZE_FROM = timeOfDate('1943-01-05')
-/** A base's own anti-aircraft fire, until bases have their guns in the data. */
-export const BASE_FLAK = 12
 /** A gate or a lock's wall is a small target: the share of the bombers bombing well that hit one. */
 const LOCK_HITS_PER_BOMBER = 0.15
 
@@ -234,24 +231,22 @@ function patrolsOver(state: SimState, side: Side, at: { lat: number; lon: number
 }
 
 /** A ship's anti-aircraft fire: its heavy guns, which reach aircraft at a height and cover her neighbours, and its light ones. */
-export function flakOf(world: World, shipClass: ShipClass, side: Side, time: number): { heavy: number; light: number } {
+export function flakOf(world: World, shipClass: ShipClass, side: Side, time: number): Flak {
   let heavy = 0
   let light = 0
   for (const battery of shipClass.batteries) {
     const gun = world.data.guns[battery.gun]
     if (!gun || !battery.antiAircraft) continue
-    const barrels = battery.mounts * battery.barrels
-    if (gun.calibreMm >= 75) heavy += barrels * Math.min(1.5, gun.roundsPerMinute / 12)
-    else light += barrels * (gun.calibreMm >= 27 ? 0.5 : gun.calibreMm >= 19 ? 0.25 : 0.1)
+    const flak = gunFlak(gun, battery.mounts * battery.barrels)
+    heavy += flak.heavy
+    light += flak.light
   }
   // A main battery that elevates high enough is a heavy anti-aircraft battery too.
   for (const turret of shipClass.main) {
     const gun = world.data.guns[turret.gun]
-    if (gun && turret.maxElevationDegrees >= 70 && gun.calibreMm <= 135) heavy += turret.barrels * Math.min(1.5, gun.roundsPerMinute / 12)
+    if (gun && turret.maxElevationDegrees >= 70 && gun.calibreMm <= 135 && gun.calibreMm >= HEAVY_CALIBRE_MM) heavy += heavyFlak(gun, turret.barrels)
   }
-  // Japanese directors and fuze-setting served their guns worse; proximity fuzes later served the American ones far better.
-  if (side === 'japan') return { heavy: heavy * 0.6, light: light * 0.8 }
-  return { heavy: heavy * (shipClass.navy === 'unitedStates' && time >= PROXIMITY_FUZE_FROM ? 1.6 : 1), light }
+  return servedBy(side === 'japan' ? 'japan' : shipClass.navy, { heavy, light }, time)
 }
 
 /** How much a type of ship is worth a bomb, beside the others in sight. */
@@ -581,7 +576,14 @@ export function harbourTargets(state: SimState, world: World, raid: Flight, base
   if (!record) return []
   const ships = state.ships.filter(ship => ship.base === baseId && !ship.sunk && ship.side !== raid.side)
   const targets = targetsOf(state, world, ships, () => 0, () => ({ ...record.position }))
-  for (const target of targets) target.flak.heavy += BASE_FLAK / Math.max(1, targets.length)
+  const base = state.bases.find(each => each.id === baseId)
+  if (!base) return targets
+  // The harbour's share of the base's guns, spread over the ships there.
+  const flak = flakAt(state, world, base)
+  for (const target of targets) {
+    target.flak.heavy += flak.heavy / targets.length
+    target.flak.light += flak.light / targets.length
+  }
   return targets
 }
 
@@ -619,10 +621,10 @@ export function runOnField(state: SimState, world: World, raid: Flight, section:
   const aircraft = squadron && world.data.aircraft[squadron.aircraft]
   if (!base || !record || !squadron || !aircraft) return undefined
   const strafing = section.kind === 'strafe'
-  // Fighters strafing fly through the fire unharmed, as they did when a raid was one step.
-  const downed = strafing ? 0 : lose(state, raid, [section.part], chance(state, section.count * (1 - Math.exp(-BASE_FLAK / 400)) * fragility(aircraft)))
+  const fire = fireOn(flakAt(state, world, base), section.kind)
+  const downed = lose(state, raid, [section.part], chance(state, section.count * Math.min(0.5, 1 - Math.exp(-fire / 400)) * fragility(aircraft) * (0.5 + roll(state))))
   const dropping = section.count - downed
-  const run: SectionRun = { position: { ...record.position }, fire: BASE_FLAK, downed, dropped: dropping, bombHits: 0, torpedoHits: 0, nearMisses: 0, claimed: 0 }
+  const run: SectionRun = { position: { ...record.position }, fire, downed, dropped: dropping, bombHits: 0, torpedoHits: 0, nearMisses: 0, claimed: 0 }
   const effective = strafing ? 0 : dropping * 0.5 * EXPERIENCE_FACTOR[squadron.experience] * (harried ? 0.8 : 1) * Math.min(1.5, ((aircraft.bombs?.kg ?? 0) * (aircraft.bombs?.count ?? 0)) / 500)
   if (what === 'locks') {
     run.bombHits = chance(state, effective * LOCK_HITS_PER_BOMBER)

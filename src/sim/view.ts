@@ -31,15 +31,16 @@ import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
 import { carries } from './data/lift.ts'
-import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
+import type { AircraftRole, Base, CraftKind, Experience, GameData, GunRole, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
+import { generatedFlak, gunsOf } from './land/guns.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
 import { OFF_BASE_NMI, menOf, roomOf } from './logistics/supply.ts'
-import type { BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
+import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
@@ -633,6 +634,8 @@ export interface BaseView {
   stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number }
   shipping: ShippingView[]
   garrison: TroopsView[]
+  /** Its guns as they are now, and whether its anti-aircraft guns are its garrison's, none being on record: only for the side that holds it. */
+  guns?: { batteries: BatteryView[]; generated: boolean }
   /** How far along its airstrip is, 0 to 1, while one is being built. */
   building?: number
   /** A fight ashore: whose landing it is, and for the side whose men they are, how many are left. */
@@ -653,6 +656,16 @@ export interface BaseView {
   harbour?: HarbourView
   /** What the side's staff believes of an enemy's base, or of the enemy ashore here. */
   believed: BelievedBase
+}
+
+/** One battery of a base's guns. */
+export interface BatteryView {
+  entry: number
+  battery: string
+  gun: string
+  mounts: number
+  working: number
+  role: GunRole
 }
 
 /** What the record has of a base's harbour: the same for both sides. */
@@ -737,6 +750,11 @@ const FLOTILLA_SEEN_NMI = 12
 
 function troopsView(world: World, troops: readonly Troops[]): TroopsView[] {
   return troops.map(each => ({ unitId: each.unitId, name: world.data.groundUnits[each.unitId]?.name ?? each.unitId, men: each.men }))
+}
+
+function gunsView(state: SimState, world: World, base: BaseState): NonNullable<BaseView['guns']> {
+  const guns = gunsOf(state, world, base)
+  return { batteries: guns.map(({ entry, record, gun, working }) => ({ entry, battery: record.battery, gun: gun.name, mounts: record.mounts, working, role: record.role })), generated: generatedFlak(guns) && base.garrison.length > 0 }
 }
 
 function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[] {
@@ -1202,6 +1220,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           return shipClass && count > 0 ? [{ classId, name: shipClass.name, type: shipClass.type, count, ...carries(shipClass) }] : []
         }).sort((a, b) => a.name.localeCompare(b.name)),
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
+        ...(base.side === side && { guns: gunsView(state, world, base) }),
         ...(base.side === side && base.building !== undefined && { building: base.building }),
         ...(base.ashore && {
           ashore: {

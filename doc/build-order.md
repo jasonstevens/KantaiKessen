@@ -303,11 +303,6 @@ the benches run again after each; the surface and carrier tuning is settled once
   and its cap) was not asked about.
 - **Fighter direction** (from "Carrier battles", 22 December 2026): what a director knew of a raid's height, his
   mistakes, and how many raids a plot could handle, by navy and date. It is one yes or no now (`src/sim/air/direction.ts`).
-- **Bases' own anti-aircraft guns** (the user's call, 15 December 2026, on raids on bases going in section by section:
-  "Keep the constant figure and add it to the backlog to get the real data."). A base's anti-aircraft fire is one
-  figure for every base (`doc/simulation/air.md`, "Not built, or simpler than the plan"); raids on bases and harbours
-  keep it. To do: each base's real guns, by date, from the record, in `src/data/bases/`, sourced like the rest of
-  the data.
 - **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
   Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
   (`doc/help.md`, "As built"). To do, in this order:

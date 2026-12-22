@@ -68,7 +68,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   syncRebuilds(state, world)
   for (const [id, base] of Object.entries(data.bases)) {
     const owner = ownerAt(base, start)
-    if (owner) state.bases.push(newBase(data, id, owner.side))
+    if (owner) state.bases.push(newBase(data, id, owner.side, start))
   }
   const ship = (id: string, where: Omit<ShipState, 'id' | 'side' | 'fuelTons'>): void => {
     const record = data.ships[id]

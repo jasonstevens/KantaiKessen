@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { GunRole } from '../../sim/data/schema.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
@@ -96,6 +97,34 @@ function LandFight({ base, side, onLandOrders }: { base: BaseView; side: Side; o
   )
 }
 
+const ROLE_WORDS: Record<GunRole, string> = { antiAircraft: 'Anti-aircraft', coast: 'Coast', dualPurpose: 'Both' }
+
+/** The guns of its defence: each battery, what its guns are, how many work and what they fire on. */
+function Guns({ guns }: { guns: NonNullable<BaseView['guns']> }) {
+  return (
+    <>
+      <h3>Guns</h3>
+      {guns.batteries.length === 0 && !guns.generated ? <p className="hint">No guns here.</p> : (
+        <table className="air-squadrons base-guns">
+          <thead>
+            <tr><th scope="col">Battery</th><th scope="col">Fires on</th><th scope="col" className="number">Working</th></tr>
+          </thead>
+          <tbody>
+            {guns.batteries.map(each => (
+              <tr key={each.entry}>
+                <td><span className="air-roster-name">{each.battery}</span><span className="air-roster-sub">{each.gun}</span></td>
+                <td {...tip(ROLE_WORDS[each.role], { line: each.role === 'coast' ? 'Ships and landing craft.' : each.role === 'antiAircraft' ? 'Aircraft.' : 'Aircraft, and ships off the shore.' })}>{ROLE_WORDS[each.role]}</td>
+                <td className="number">{each.working} of {each.mounts}</td>
+              </tr>
+            ))}
+            {guns.generated && <tr><td>Anti-aircraft guns of the garrison (no record)</td><td>Anti-aircraft</td><td className="number">–</td></tr>}
+          </tbody>
+        </table>
+      )}
+    </>
+  )
+}
+
 /** What a base holds: oil and supplies, its garrison, the merchant ships and small craft lying there, and any fight ashore. */
 export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrders, onMoveFlotilla }: BaseStocksProps) {
   const own = base.side === side
@@ -115,6 +144,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             {base.garrison.map(troops => <li key={troops.unitId}>{troops.name}: {men(troops.men)}</li>)}
           </ul>
         )}
+        {own && base.guns && <Guns guns={base.guns} />}
       </section>
     ) : (
     <section aria-label="Stocks">
