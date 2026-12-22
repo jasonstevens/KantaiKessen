@@ -60,6 +60,9 @@ const NIGHT_ACTION_SECONDS = 2700
 const LOST_HIM_SECONDS = 480
 /** A ship that can't make this share of her force's speed, or has lost this share of what she fights with, falls out. */
 const FALLS_OUT_SPEED = 0.6
+/** Until the enemy has once been this near, a force's grip on a night action loosens at only this rate: it spars from good order. */
+const SPARRING_YARDS = 9000
+const SPARRING_RATE = 0.35
 /** Enemies nearer than this at night are in among the force, in yards. */
 const MELEE_YARDS = 4000
 
@@ -180,12 +183,12 @@ function mustFallOut(world: World, ship: ShipState, topSpeed: number): boolean {
  * goes by the time in action, and faster with ships out of touch of their guide, ships lost or hurt, and the enemy in
  * among them; slower for a force with a radar plot, which knows where everyone is.
  */
-function confuse(force: ForceShips, guide: ShipState, yards: number, lostShare: number, plot: boolean, seconds: number): number {
+function confuse(force: ForceShips, guide: ShipState, yards: number, closed: boolean, lostShare: number, plot: boolean, seconds: number): number {
   const at = (guide.battle as NonNullable<ShipState['battle']>).position
   const reach = 2000 + 700 * force.ships.length
   const astray = force.ships.filter(ship => ship.battle && rangeYards(at, ship.battle.position) > reach).length / Math.max(1, force.ships.length)
   const guideHurt = guide.damage === undefined ? 0 : Math.min(1, guide.damage.shellHits / 15 + guide.damage.torpedoHits / 2)
-  const rate = 1 + 1.5 * astray + (yards < MELEE_YARDS ? 0.75 : 0) + 2 * lostShare + 0.75 * guideHurt
+  const rate = (closed ? 1 : SPARRING_RATE) + 1.5 * astray + (yards < MELEE_YARDS ? 0.75 : 0) + 2 * lostShare + 0.75 * guideHurt
   return ((seconds / NIGHT_ACTION_SECONDS) * rate) / (plot ? 2.5 : 1)
 }
 
@@ -268,7 +271,8 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   // By day the force knows where it is; by night the action goes to pieces, and a bolder commander bears more of that.
   const fighting = ships.some(ship => ship.damage !== undefined || (ship.battle?.firedAt !== undefined && state.time - ship.battle.firedAt < 300))
   const seconds = previous?.at === undefined ? 0 : Math.min(60, state.time - previous.at)
-  const confusion = (previous?.confusion ?? 0) + (night && fighting ? confuse(force, guide, yards, lostShare, plot, seconds) : 0)
+  const closed = previous?.closed === true || yards < SPARRING_YARDS
+  const confusion = (previous?.confusion ?? 0) + (night && fighting ? confuse(force, guide, yards, closed, lostShare, plot, seconds) : 0)
   const holds = Math.max(0.6, Math.min(1.6, STANDARD_DOCTRINE.retireRatio / ratio))
   const lastSaw = seen.length > 0 ? state.time : (previous?.lastSaw ?? state.time)
   const lostHim = night && fighting && state.time - lastSaw > LOST_HIM_SECONDS
@@ -277,7 +281,7 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     if (ship !== guide && mustFallOut(world, ship, topSpeed)) ship.battle.fallenOut = true
     else if (!mustFallOut(world, ship, topSpeed)) delete ship.battle.fallenOut
   }
-  const kept = { opening, enemyBearing: bearing, confusion, at: state.time, lastSaw, ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }) }
+  const kept = { opening, ...(closed && { closed: true as const }), enemyBearing: bearing, confusion, at: state.time, lastSaw, ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }) }
   const away = clearOfLand(world, guide.battle.position, awayFrom(leader.position, seen, bearing))
   const coverFire = !night || (nearest !== undefined && yards < DRAWING_OFF_FIRE_YARDS)
 

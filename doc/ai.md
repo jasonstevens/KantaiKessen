@@ -54,7 +54,8 @@ Claude's calls. Where they differ from the list above, these hold.
 - **What a commander knows** is what his own ships can make out, a ship known only by her gun flashes counting for no
   more than 4,000 tons, and a contact out of sight by the types reported.
 - **A night action goes to pieces.** A force's grip on it wears out in about 45 minutes with nothing going wrong,
-  sooner with ships out of touch of their guide, ships lost, the guide hit, or the enemy within 4,000 yards, and two
+  a third as fast until the enemy has once been within 9,000 yards,
+  and sooner with ships out of touch of their guide, ships lost, the guide hit, or the enemy within 4,000 yards, and two
   and a half times as slowly with a radar plot. Then it breaks off. A bolder commander (one who retires at longer
   odds) bears up to 1.6 times as much, a cautious one 0.6. It also lets the enemy go after eight minutes of seeing
   nothing of him. By day none of this applies.

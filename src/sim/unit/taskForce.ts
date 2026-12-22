@@ -64,6 +64,8 @@ export interface ForceBattle {
    */
   confusion?: number
   at?: SimTime
+  /** The enemy has once been near enough for a night action to go to pieces. */
+  closed?: true
   /** When it last had an enemy in sight. */
   lastSaw?: SimTime
 }
