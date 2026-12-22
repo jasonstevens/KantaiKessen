@@ -11,6 +11,7 @@ on 3 December 2026, split by area. `build-order.md` says how far the build has g
 | `build-order.md` | The steps of the build and which are done |
 | `data/README.md` | The historical data: folders, counts, navies, start dates, checks |
 | `data/sources.md` | Where each kind of data comes from and how it was made |
+| `data/archive.md` | Where the original drawings and research pages are kept: a private S3 bucket |
 | `help.md` | How the game teaches itself: tooltips, the Field Manual, hints |
 | `interface.md` | Every screen, panel, alert and order, and the chart's art |
 | `simulation/` | One file per model: weather, detection, engagements, gunnery, torpedoes, damage, air, submarines, logistics, the Panama Canal, land, the war |
