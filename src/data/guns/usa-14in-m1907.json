@@ -1,0 +1,23 @@
+{
+  "name": "14-inch M1907",
+  "navy": "unitedStates",
+  "calibreMm": 355.6,
+  "barrelLengthCalibres": 34,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 753,
+      "muzzleVelocityMps": 655
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 18400,
+    "elevationDegrees": 15
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"14-inch gun M1907\" (https://en.wikipedia.org/wiki/14-inch_gun_M1907): 1,660 lb shell, 34 calibres, 2,150 ft/s, disappearing carriage to 15 degrees."
+  ],
+  "notes": "The Army's first 14-inch gun (Fort DeRussy, Fort Frank). The greatest range is UNSURE, worked out for 15 degrees with the drag fitted to the Army's 12-inch gun. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

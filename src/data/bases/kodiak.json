@@ -16,8 +16,73 @@
     "land": true,
     "seaplanes": true
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "airWarning": {
+    "from": "1942-02-01",
+    "rangeNmi": 115
+  },
+  "guns": [
+    {
+      "battery": "Fort Abercrombie, Battery 404",
+      "navy": "unitedStates",
+      "gun": "usn-8in-45-mark-6",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort J. H. Smith, Battery 403",
+      "navy": "unitedStates",
+      "gun": "usn-8in-45-mark-6",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Tidball, Battery 296",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "155 mm batteries, Artillery Hill, Chiniak and Deer Point",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Motor torpedo boat batteries",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Coast Guard Base Kodiak\" (https://en.wikipedia.org/wiki/Coast_Guard_Base_Kodiak): 57.739, -152.505, less than a mile away.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the Harbor Defenses of Kodiak. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), p. 256 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-10.html): an SCR-271 radar at Cape Chiniak early in 1942.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 170 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-23.html): four fuel tanks of 27,000 barrels and one of 55,000.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. No count of its anti-aircraft guns was found. The 155 mm batteries' years are not given, and the radar's day and range (its set's usual one) are my estimates."
 }

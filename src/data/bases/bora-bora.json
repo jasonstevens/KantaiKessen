@@ -18,7 +18,9 @@
     "landFrom": "1943-04-01"
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Bora Bora\" (https://en.wikipedia.org/wiki/Bora_Bora): -16.501, -151.740, 1 nautical mile away.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 191 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the fuel base of early 1942, 200,000 barrels.",
+    "Still from memory, with no source found: its airfield, the day it was usable and its seaplane station: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 1.0 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 1.0 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). No source opened counts its guns, so none are entered."
 }

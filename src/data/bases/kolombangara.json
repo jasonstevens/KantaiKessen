@@ -27,7 +27,36 @@
     "seaplanes": false,
     "landFrom": "1943-01-15"
   },
+  "guns": [
+    {
+      "battery": "58th Field Anti-Aircraft Battalion, less a battery",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-03-01",
+      "until": "1943-10-04",
+      "fix": "estimated"
+    },
+    {
+      "battery": "22d and 23d Field Machine Cannon Companies",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-03-01",
+      "until": "1943-10-04",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Kolombangara\" (https://en.wikipedia.org/wiki/Kolombangara): -7.967, 157.067, 11 nautical miles away.",
+    "H. I. Shaw and D. T. Kane, Isolation of Rabaul (History of U.S. Marine Corps Operations in World War II, vol. 2, https://www.ibiblio.org/hyperwar/USMC/II/index.html), p. 48: Vila's strip guarded by the 58th Field Antiaircraft Battalion, less a battery, and two machine cannon companies.",
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands, its airfield and the day it was usable: UNSURE."
+  ],
+  "notes": "The units are on record, their numbers of guns and the day are my estimate."
 }

@@ -22,8 +22,61 @@
     "seaplanes": false,
     "landFrom": "1943-09-24"
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "4th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1943-08-15",
+      "until": "1944-02-29",
+      "fix": "estimated"
+    },
+    {
+      "battery": "4th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-08-15",
+      "until": "1944-02-29",
+      "fix": "estimated"
+    },
+    {
+      "battery": "4th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-08-15",
+      "until": "1944-02-29",
+      "fix": "estimated"
+    },
+    {
+      "battery": "4th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-08-15",
+      "until": "1944-02-29",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Barakoma Airfield\" (https://en.wikipedia.org/wiki/Barakoma_Airfield): -7.913, 156.706, 1 nautical mile away.",
+    "J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/index.html): the landing of 15 August 1943 and the strip at Barakoma.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

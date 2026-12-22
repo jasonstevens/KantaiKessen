@@ -1,0 +1,23 @@
+{
+  "name": "14-inch M1909",
+  "navy": "unitedStates",
+  "calibreMm": 355.6,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 753,
+      "muzzleVelocityMps": 677
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 19300,
+    "elevationDegrees": 15
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"14-inch gun M1907\" (https://en.wikipedia.org/wiki/14-inch_gun_M1907): 1,660 lb shell, M1909 and M1910 40 calibres, 2,220 ft/s, turret and disappearing carriages to 15 degrees."
+  ],
+  "notes": "The 14-inch guns of Fort Drum's turrets (M1909) and, sharing the file, the M1910 on disappearing carriages. The greatest range is UNSURE: Wikipedia's 25,000 yards cannot be reached at 15 degrees with that velocity, so the range entered is worked out for 15 degrees with the drag fitted to the Army's 12-inch gun. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

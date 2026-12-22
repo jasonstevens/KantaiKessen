@@ -22,7 +22,9 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Klang (city)\" (https://en.wikipedia.org/wiki/Klang_(city)): 3.033, 101.450, 6 nautical miles away.",
+    "Air Chief Marshal Sir Robert Brooke-Popham and Air Vice-Marshal Sir Paul Maltby's despatch (Supplement to the London Gazette, 38216, 26 February 1948): given up on 10 January 1942.",
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 330 metres off, at the nearest open water."
 }

@@ -14,18 +14,67 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": true
-  },
-  "airWarning": {
-    "from": "1942-03-22",
-    "rangeNmi": 70
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Civil aerodrome (Parap)",
+        "navy": "australia",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "RAAF Station Darwin",
+        "navy": "australia",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 40000
   },
+  "airWarning": {
+    "from": "1942-03-22",
+    "rangeNmi": 73
+  },
+  "guns": [
+    {
+      "battery": "3.7-inch anti-aircraft guns",
+      "navy": "australia",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 16,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft guns",
+      "navy": "australia",
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "East Point Battery",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"Bombing of Darwin\" (https://en.wikipedia.org/wiki/Bombing_of_Darwin): -12.475, 130.850, 1 nautical mile away.",
+    "D. McCarthy, South-West Pacific Area: First Year, chapter 2 (https://www.awm.gov.au/collection/C1417310): sixteen 3.7-inch and two 3-inch anti-aircraft guns on 19 February 1942.",
+    "E. Simmonds and N. Smith, Echoes over the Pacific (1995), pp. 44-45 (https://www.pastmasters.org.au/uploads/2/6/7/5/26751978/echoesrrws_-_radar_stn_paper.pdf): No. 31 Radar Station at Dripstone Caves, whose first plot of a raid was at 84 miles on 22 March 1942; it saw 130 miles and more by July.",
+    "Wikipedia, \"RAAF Base Darwin\" (https://en.wikipedia.org/wiki/RAAF_Base_Darwin) and \"East Point Military Museum\": the two fields, and two 6-inch guns at East Point.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "East Point's 9.2-inch guns are left out, the day they were ready not being found, and so is any other battery."
 }

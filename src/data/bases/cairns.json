@@ -16,8 +16,25 @@
     "land": true,
     "seaplanes": true
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "False Cape Battery",
+      "navy": "australia",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1943-06-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Cairns Airport\" (https://en.wikipedia.org/wiki/Cairns_Airport): -16.886, 145.755, 3 nautical miles away.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"False Cape Battery\" (https://en.wikipedia.org/wiki/False_Cape_Battery): its two 155 mm guns.",
+    "Wikipedia, \"Cairns Airport\" (https://en.wikipedia.org/wiki/Cairns_Airport): the Royal Australian Air Force's refuelling field from 1942, its runway surfaced and lengthened in 1943.",
+    "Still from memory, with no source found: its airfield and its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found."
 }

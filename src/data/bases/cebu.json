@@ -27,8 +27,11 @@
     "seaplanes": true
   },
   "sources": [
+    "Position checked against Wikipedia, \"Cebu City\" (https://en.wikipedia.org/wiki/Cebu_City): 10.293, 123.902, 3 nautical miles away.",
     "Position: the southern approach to Cebu harbour in Cebu Strait, from the charted position of the port (about 10-18 N, 123-54 E); the harbour itself lies in the narrow channel behind Mactan.",
     "Wikipedia, \"USS Boise (CL-47)\", and the Dictionary of American Naval Fighting Ships: Boise off Cebu on 8 December 1941.",
-    "S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 13: the Japanese landing on Cebu on 10 April 1942 and the American landing on 26 March 1945."
+    "S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 13: the Japanese landing on Cebu on 10 April 1942 and the American landing on 26 March 1945.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-PI/index.html), p. 404: the landing of 10 April 1942.",
+    "R. R. Smith, Triumph in the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/index.html), pp. 608-614: the landing of 26 March 1945 and Lahug airfield."
   ]
 }

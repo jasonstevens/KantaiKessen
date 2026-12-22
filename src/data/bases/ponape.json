@@ -16,7 +16,67 @@
     "land": true,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "15 cm naval guns",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8 cm naval guns",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8 cm anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "12.7 cm anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "20 mm machine cannon company",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-01-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Pohnpei\" (https://en.wikipedia.org/wiki/Pohnpei): 6.900, 158.225, 6 nautical miles away.",
+    "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate): its guns by unit.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
+  ],
+  "notes": "The days its guns were in place were not found: the start of 1943 is my estimate. The source names no authority for the counts."
 }

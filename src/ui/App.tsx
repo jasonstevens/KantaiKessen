@@ -7,7 +7,7 @@ import { Chart } from './chart/Chart.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
-import { AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
+import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
@@ -67,6 +67,9 @@ export function App() {
   const [admirals, setAdmirals] = useState(false)
   /** The admiral open in the Admirals panel, if one is. */
   const [admiralId, setAdmiralId] = useState<string>()
+  /** The fleet open there, if one is, and which of the panel's lists is behind them. */
+  const [openFleetId, setOpenFleetId] = useState<number>()
+  const [admiralsList, setAdmiralsList] = useState<AdmiralsList>('officers')
   const [intelligence, setIntelligence] = useState(false)
   const [war, setWar] = useState(false)
   /** The sheet open on a task force's card. It outlasts the selection, so it is still open on the next task force. */
@@ -257,6 +260,17 @@ export function App() {
               lone={lone}
             />
     )
+  }
+
+  /** Opens a fleet in the Admirals panel, or, with none given, the list of them. */
+  function openFleet(id: number | undefined): void {
+    select(undefined, undefined)
+    setAdmiralId(undefined)
+    setOpenFleetId(id)
+    setAdmiralsList('fleets')
+    setAdmirals(true)
+    setIntelligence(false)
+    setWar(false)
   }
 
   /** The Field Manual page about the panel open now. */
@@ -547,8 +561,10 @@ export function App() {
               onAdmiral={id => {
                 select(undefined, undefined)
                 setAdmiralId(id)
+                setOpenFleetId(undefined)
                 setAdmirals(true)
               }}
+              onFleet={openFleet}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
               onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
@@ -598,7 +614,16 @@ export function App() {
               taskForces={view.taskForces}
               bases={view.bases.filter(base => base.side === view.side && base.port !== 'anchorage' && !base.ashore).map(base => ({ id: base.id, name: base.name.replace(/ \(.*/, '') })).sort((a, b) => a.name.localeCompare(b.name))}
               openId={admiralId}
-              onOpen={setAdmiralId}
+              onOpen={id => {
+                setAdmiralId(id)
+                setOpenFleetId(undefined)
+              }}
+              fleets={view.fleets}
+              openFleetId={openFleetId}
+              onOpenFleet={openFleet}
+              list={admiralsList}
+              onList={setAdmiralsList}
+              time={view.time}
               onTaskForce={id => {
                 select(id, undefined)
                 const taskForce = view.taskForces.find(candidate => candidate.id === id)
@@ -656,6 +681,8 @@ export function App() {
             stopped={sim.stopped ? { onLoad: () => setDialog('load') } : undefined}
             newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}
             choicesFor={message => {
+              const due = message.kind === 'rotationDue' ? view.fleets.find(fleet => fleet.id === message.fleetId) : undefined
+              if (due) return [{ label: `Open ${due.name}`, onChoose: () => openFleet(due.id) }]
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
               if (!taskForce) return []
               const decision = taskForce.dryShip

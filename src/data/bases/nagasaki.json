@@ -17,7 +17,8 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Nagasaki\" (https://en.wikipedia.org/wiki/Nagasaki): 32.745, 129.874, 3 nautical miles away.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

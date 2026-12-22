@@ -11,7 +11,7 @@
       "navy": "australia"
     },
     {
-      "from": "1942-02-09",
+      "from": "1942-02-08",
       "side": "japan",
       "navy": "japan"
     }
@@ -22,6 +22,9 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Gasmata\" (https://en.wikipedia.org/wiki/Gasmata): -6.283, 150.333, 1 nautical mile away.",
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 386 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-A-B.html): the landing of 8 February 1942.",
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+  ],
+  "notes": "It is entered as Japan's to the end of the war; when her garrison left, in 1944, was not followed up."
 }

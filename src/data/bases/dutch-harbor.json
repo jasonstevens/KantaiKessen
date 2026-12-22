@@ -14,15 +14,74 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Dutch Harbor",
+        "navy": "unitedStates",
+        "runways": 1,
+        "lengthM": 1337,
+        "surface": "earth",
+        "fix": "recorded"
+      }
+    ]
   },
   "oil": {
     "depotTons": 50000
   },
-  "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+  "guns": [
+    {
+      "battery": "Fort Schwatka, Battery 402",
+      "navy": "unitedStates",
+      "gun": "usn-8in-45-mark-6",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Learnard, Battery 298",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "155 mm batteries, Hill 400, Mount Ballyhoo and Summer Bay",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Motor torpedo boat batteries",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 300 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Dutch Harbor\" (https://en.wikipedia.org/wiki/Dutch_Harbor): 53.895, -166.540, less than a mile away.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the Harbor Defenses of Dutch Harbor. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 174 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-23.html): its runway, 4,385 feet of gravel, and seaplane ramp.",
+    "Wikipedia, \"Dutch Harbor\" (https://en.wikipedia.org/wiki/Dutch_Harbor): the Navy's air base there finished in September 1941.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 178 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-23.html): timber oil vats, 32,000 barrels.",
+    "Still from memory, with no source found: the kind of port it was and its oil (a round figure): UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 300 metres off, at the nearest open water. No count of its anti-aircraft guns was found. The 155 mm batteries' years are not given: 1942 is my estimate. Its runway was meant for emergencies."
 }

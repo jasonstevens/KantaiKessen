@@ -19,14 +19,85 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Aslito",
+        "navy": "japan",
+        "runways": 2,
+        "lengthM": 1097,
+        "fix": "recorded"
+      }
+    ]
   },
   "oil": {
     "depotTons": 20000
   },
+  "reef": true,
+  "guns": [
+    {
+      "battery": "Nafutan Point, 15 cm battery",
+      "navy": "japan",
+      "gun": "ijn-15cm-50-41st-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Magicienne Bay, two 20 cm batteries",
+      "navy": "japan",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Tanapag, 15 cm guns",
+      "navy": "japan",
+      "gun": "ijn-15cm-50-41st-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "West coast, 12 cm battery",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Marpi Point, 40 mm battery",
+      "navy": "japan",
+      "gun": "rn-2pdr-39-mark-ii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"Tanapag, Saipan\" (https://en.wikipedia.org/wiki/Tanapag,_Saipan): 15.239, 145.756, 3 nautical miles away.",
+    "C. W. Hoffman, Saipan: The Beginning of the End (USMC, 1950), pp. 3-5 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Saipan/USMC-M-Saipan-1.html): Aslito's runways, the longer 3,600 feet, a seaplane base, Marpi Point unfinished; the island declared secured on 9 July 1944.",
+    "H. I. Shaw, B. C. Nalty and E. T. Turnbladh, Central Pacific Drive (History of U.S. Marine Corps Operations in World War II, vol. 3), p. 258 (https://www.ibiblio.org/hyperwar/USMC/III/USMC-III-IV-2.html): its six coast batteries.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 337 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Aslito in American hands.",
+    "C. W. Hoffman, The Seizure of Tinian (USMC, 1951), p. 148 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Tinian/index.html): Aslito working for fighters on 21 June 1944.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "Where a battery's calibre is given but not its number of guns, the number is my estimate. No count of its anti-aircraft guns was found. Marpi Point's field, unfinished when the island fell, is left out."
 }

@@ -16,8 +16,57 @@
     "land": true,
     "seaplanes": true
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Fort Babcock, 6-inch naval guns",
+      "navy": "unitedStates",
+      "gun": "usn-6in-50-mark-8",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rousseau, Battery 292",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rousseau, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Motor torpedo boat batteries 1 and 2",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1320 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Sitka Naval Operating Base and U.S. Army Coastal Defenses\" (https://en.wikipedia.org/wiki/Sitka_Naval_Operating_Base_and_U.S._Army_Coastal_Defenses): 57.049, -135.360, less than a mile away.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the Harbor Defenses of Sitka. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 165 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-23.html): its fuel tanks, one of 27,000 and one of 55,000 barrels.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1320 metres off, at the nearest open water. No count of its anti-aircraft guns was found. The 155 mm battery's years are not given: 1942 is my estimate."
 }

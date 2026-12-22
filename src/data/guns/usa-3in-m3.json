@@ -1,0 +1,24 @@
+{
+  "name": "3-inch M3",
+  "navy": "unitedStates",
+  "calibreMm": 76.2,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 5.84,
+      "muzzleVelocityMps": 792
+    }
+  ],
+  "roundsPerMinute": 25,
+  "maxRange": {
+    "yards": 14780,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Charles D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), sidebar on anti-aircraft guns: a 12.87 lb high-explosive round, 14,780 yards horizontally, a ceiling near 10,000 yards, 25 rounds a minute.",
+    "Wikipedia, \"3-inch gun M1918\" (https://en.wikipedia.org/wiki/3-inch_gun_M1918): the M1917 and M1918 relined and renamed M1 to M3."
+  ],
+  "notes": "The heavy anti-aircraft gun of the Army and the marine defence battalions when the war opened, fixed and mobile alike. The muzzle velocity (2,600 ft/s) and barrel length (50 calibres) were in none of the sources opened: UNSURE, Wikipedia gives the unrelined M1918 2,400 ft/s. The horizontal range is entered at 45 degrees, the elevation not being given."
+}

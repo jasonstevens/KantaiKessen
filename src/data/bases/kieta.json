@@ -11,7 +11,7 @@
       "navy": "australia"
     },
     {
-      "from": "1942-07-15",
+      "from": "1942-03-30",
       "side": "japan",
       "navy": "japan"
     }
@@ -22,7 +22,10 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Aropa Airport\" (https://en.wikipedia.org/wiki/Aropa_Airport): -6.305, 155.728, 8 nautical miles away.",
+    "D. Gillison, Royal Australian Air Force 1939-1942 (Australia in the War of 1939-1945, Air, vol. 1, https://www.awm.gov.au/collection/C1417315), chapter 26: taken on 30 March 1942.",
+    "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 5: a second landing on 3 July 1942.",
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 730 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 730 metres off, at the nearest open water. It was entered as Japan's from 15 July 1942 before 22 December 2026."
 }

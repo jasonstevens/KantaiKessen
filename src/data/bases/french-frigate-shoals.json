@@ -13,10 +13,25 @@
   ],
   "port": "anchorage",
   "airfield": {
-    "land": false,
-    "seaplanes": true
+    "land": true,
+    "seaplanes": true,
+    "landFrom": "1943-03-01",
+    "fields": [
+      {
+        "name": "Tern Island",
+        "navy": "unitedStates",
+        "begun": "1942-07-01",
+        "from": "1943-03-01",
+        "runways": 1,
+        "lengthM": 945,
+        "surface": "coral",
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 161 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): the seaplane runway and Tern Island's coral landing field, 3,100 feet, built between July 1942 and March 1943.",
+    "Still from memory, with no source found: its position and the kind of port it was: UNSURE."
+  ],
+  "notes": "Its landing field was left out before 22 December 2026. It was a small staging field with room for twenty-four small aircraft; the days are to the month."
 }

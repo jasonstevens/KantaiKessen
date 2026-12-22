@@ -17,8 +17,57 @@
     "seaplanes": true,
     "landFrom": "1942-10-01"
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "8th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-05-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-05-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-05-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-05-28",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Moved 1.2 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
+  "sources": [
+    "Position checked against Wikipedia, \"Wallis (island)\" (https://en.wikipedia.org/wiki/Wallis_(island)): -13.300, -176.200, 1 nautical mile away.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 215 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the 6,000-foot field of crushed rock, complete by October 1942.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Moved 1.2 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). Its garrison came in May 1942; the day is to the week. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

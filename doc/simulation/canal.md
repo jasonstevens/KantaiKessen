@@ -40,7 +40,7 @@ The canal is a door at the chart's edge, not a passage: the water east of it is 
   3 March 1943") and of its opening ("Canal open"). Balboa's panel carries a "Panama Canal" tile: "Open", or "Shut"
   with "until about <day>". The enemy knows only what his raid claimed.
 - Balboa's defences are its own: its fighters (the 16th Pursuit Group at Albrook Field, in the scenarios' air
-  groups) meet a raid as any base's do. Its coast guns are on record (`coastGuns`) but do nothing yet: no ship
+  groups) meet a raid as any base's do. Its coast guns are on record (`guns`) but do nothing yet: no ship
   bombards a base.
 
 ## While the canal is shut

@@ -14,9 +14,45 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Garbutt",
+        "navy": "australia",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "Kissing Point Battery, 4.7-inch",
+      "navy": "australia",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Magazine and Magnetic Batteries",
+      "navy": "australia",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-12-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Townsville\" (https://en.wikipedia.org/wiki/Townsville): -19.250, 146.817, 2 nautical miles away.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"Kissing Point Fortification\" (https://en.wikipedia.org/wiki/Kissing_Point_Fortification): two 4.7-inch guns from 1936, moved to Cape Pallarenda during 1943.",
+    "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 1 (https://www.ibiblio.org/hyperwar/AAF/I/index.html), pp. 181 and 192: its field on the ferry route, due to take heavy bombers by January 1942.",
+    "Still from memory, with no source found: its seaplane station: UNSURE."
+  ],
+  "notes": "Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found. Two 6-inch guns are also listed at Kissing Point, with no day, and are left out."
 }

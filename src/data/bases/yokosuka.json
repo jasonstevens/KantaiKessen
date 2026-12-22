@@ -20,9 +20,34 @@
     "depotTons": 1000000
   },
   "suppliesPerDay": 4000,
+  "guns": [
+    {
+      "battery": "Heavy anti-aircraft guns round the harbour",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 154,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1945-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Anti-aircraft machine guns round the harbour",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 225,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1945-01-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"United States Fleet Activities Yokosuka\" (https://en.wikipedia.org/wiki/United_States_Fleet_Activities_Yokosuka): 35.293, 139.671, less than a mile away.",
+    "S. J. Cox, H-Gram 053, H-053-1, as reprinted by Naval Intelligence Professionals (https://www.navintpro.org/professional-articles/2020/09/22/h053.1-end-of-the-imperial-japanese-navy-july-september-1945/): 154 heavy anti-aircraft guns and 225 machine guns round the harbour on 18 July 1945.",
+    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "The calibres of its guns are not given, and the start of 1945 is my estimate of their day: what it had earlier in the war was not found."
 }

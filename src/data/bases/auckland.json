@@ -21,10 +21,78 @@
     "depotTons": 40000
   },
   "suppliesPerDay": 800,
-  "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+  "guns": [
+    {
+      "battery": "Motutapu",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "North Head and Fort Takapuna",
+      "navy": "newZealand",
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Motuihe",
+      "navy": "newZealand",
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Castor Bay",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "until": "1944-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Whangaparaoa, 6-inch",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Stony Batter and Whangaparaoa",
+      "navy": "newZealand",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-01-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 820 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Devonport Naval Base\" (https://en.wikipedia.org/wiki/Devonport_Naval_Base): -36.830, 174.786, 1 nautical mile away.",
+    "Wikipedia, \"Coastal fortifications of New Zealand\" (https://en.wikipedia.org/wiki/Coastal_fortifications_of_New_Zealand): the batteries of the Second World War, with their guns and years. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 239 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the Calliope Dock.",
+    "Still from memory, with no source found: its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 820 metres off, at the nearest open water. The 9.2-inch batteries are dated from 1942, when they were begun; 1944 is my estimate of when they could fire. The Mark XXI and Mark XXIV 6-inch guns are entered as Mark VII and the 4-inch Mark VII as Mark V, the nearest on file. No count of its anti-aircraft guns was found."
 }

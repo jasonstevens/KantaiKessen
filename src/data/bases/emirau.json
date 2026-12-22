@@ -22,8 +22,62 @@
     "seaplanes": false,
     "landFrom": "1944-05-01"
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "14th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1944-04-01",
+      "until": "1944-07-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "14th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-04-01",
+      "until": "1944-07-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "14th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-04-01",
+      "until": "1944-07-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "14th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-04-01",
+      "until": "1944-07-15",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Emirau Island\" (https://en.wikipedia.org/wiki/Emirau_Island): -1.642, 149.975, less than a mile away.",
+    "Wikipedia, \"Landing on Emirau\" (https://en.wikipedia.org/wiki/Landing_on_Emirau): 20 March 1944.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 303 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html): the landing of 20 March 1944 and the base meant for bombers.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: the kind of port it was, its airfield and the day it was usable: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

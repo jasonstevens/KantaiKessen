@@ -1,0 +1,23 @@
+{
+  "name": "16-inch M1895",
+  "navy": "unitedStates",
+  "calibreMm": 406.4,
+  "barrelLengthCalibres": 35,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 1089,
+      "muzzleVelocityMps": 686
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 19300,
+    "elevationDegrees": 20
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"16-inch gun M1895\" (https://en.wikipedia.org/wiki/16-inch_gun_M1895): 2,400 lb shell, 35 calibres, 2,250 ft/s, 19,300 yards, carriage to 20 degrees."
+  ],
+  "notes": "The only gun of its kind, at Fort Grant in the Canal Zone (Battery Newton). Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

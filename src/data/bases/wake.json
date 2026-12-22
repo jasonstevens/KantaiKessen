@@ -19,10 +19,122 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Wake",
+        "navy": "unitedStates",
+        "runways": 1,
+        "lengthM": 1524,
+        "surface": "coral",
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "3-inch anti-aircraft batteries D and E",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "5-inch coast batteries A (Peacock Point), B (Peale) and L (Wilkes)",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": ".50-calibre machine guns",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 18,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "20 cm coast guns",
+      "navy": "japan",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "15 cm coast guns",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "12.7 cm twin dual-purpose mounts",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 8,
+      "barrels": 2,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "8 cm dual-purpose guns",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 1,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "75 mm anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 9,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "25 mm twin mounts",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 24,
+      "barrels": 2,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-06-01",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
-  ]
+    "Position checked against Wikipedia, \"Wake Island Airfield\" (https://en.wikipedia.org/wiki/Wake_Island_Airfield): 19.282, 166.637, 1 nautical mile away.",
+    "R. D. Heinl, The Defense of Wake (USMC, 1947), pp. 6-12 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Wake/index.html): one narrow runway fit for fighters, no radar, and the guns.",
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941. It lists twelve 3-inch guns; only six had men to fight them and only those are entered.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 158 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): tanks for 150,000 barrels of petrol, 20,000 of fuel oil and 6,000 of diesel oil.",
+    "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): the Japanese garrison's guns by kind."
+  ],
+  "notes": "The runway's length and surface are my estimate. The day the Japanese garrison's guns were in place was not found: the middle of 1943 is my estimate; its 20 mm and 13.2 mm guns are not counted in the table."
 }

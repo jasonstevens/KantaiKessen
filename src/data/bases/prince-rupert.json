@@ -16,8 +16,45 @@
     "land": false,
     "seaplanes": true
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Barrett Point, 6-inch naval guns",
+      "navy": "britain",
+      "gun": "rn-6in-45-mark-xii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Frederick Point, 12-pounders",
+      "navy": "britain",
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Fairview Point (American railway guns)",
+      "navy": "britain",
+      "gun": "usa-8in-m1888",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-04-01",
+      "until": "1944-12-31",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 4 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Prince Rupert/Seal Cove Water Aerodrome\" (https://en.wikipedia.org/wiki/Prince_Rupert/Seal_Cove_Water_Aerodrome): 54.333, -130.283, 5 nautical miles away.",
+    "Canadian Army Headquarters, Fixed Coast Artillery Defences on the Pacific Coast (Report of the Historical Section, https://www.vancouvergunners.ca/uploads/2/5/3/2/25322670/fixed_coast_artillery_defences_on_the_pacific_coast.pdf), paragraphs 46-54: the batteries of Prince Rupert.",
+    "Wikipedia, \"List of World War II-era fortifications on the British Columbia Coast\" (https://en.wikipedia.org/wiki/List_of_World_War_II-era_fortifications_on_the_British_Columbia_Coast): the twin 12-pounders of Frederick Point and the 8-inch railway guns of Fairview Point.",
+    "Still from memory, with no source found: its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 4 nautical miles off, at the nearest open water. The 12-pounders are entered as 3-inch guns, their nearest pattern on file. No count of its anti-aircraft guns was found."
 }

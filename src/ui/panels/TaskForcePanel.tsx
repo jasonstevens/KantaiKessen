@@ -66,6 +66,8 @@ interface TaskForcePanelProps {
   onShip: (shipId: string) => void
   /** Opens an admiral in the Admirals panel. */
   onAdmiral: (admiralId: string) => void
+  /** Opens a fleet in the Admirals panel, or the list of fleets with none given. */
+  onFleet: (fleetId: number | undefined) => void
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
@@ -221,6 +223,11 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             : taskForce.incoming
               ? <span className="hint">No flag officer until <button type="button" className="link" onClick={() => taskForce.incoming && props.onAdmiral(taskForce.incoming.id)}>{taskForce.incoming.title}</button> arrives, {formatTime(taskForce.incoming.arrives)} GMT: until then, the staff's standard doctrine.</span>
               : <span className="hint">No flag officer: it fights by the staff's standard doctrine.</span>}
+        </p>
+        <p className="flag-line">
+          {taskForce.fleet
+            ? <>In <button type="button" className="link" onClick={() => props.onFleet(taskForce.fleet?.id)}>{taskForce.fleet.name}</button>{taskForce.fleet.ordersStand ? ', under its commander\'s orders' : ', which has no commander'}</>
+            : <span className="hint">In no <button type="button" className="link" onClick={() => props.onFleet(undefined)}>fleet</button>.</span>}
         </p>
         {actions}
         {functions(TASK_FORCE_FUNCTIONS)}

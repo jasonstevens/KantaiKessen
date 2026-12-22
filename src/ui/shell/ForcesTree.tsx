@@ -85,8 +85,8 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
     return matched.length > 0 ? matched : undefined
   }
   const foundNote = (ships: readonly ShipView[]) => ships.length > 0 && <span className="forces-note found">{ships.slice(0, 4).map(shipTitle).join(', ')}{ships.length > 4 ? ` and ${ships.length - 4} more` : ''}</span>
-  /** What a search matches a force by: its title in the list, and its own name where that is not it. */
-  const forceText = (taskForce: TaskForceView): string => `${forceTitle(taskForce)} ${taskForce.name}`
+  /** What a search matches a force by: its title in the list, its own name where that is not it, and its fleet's. */
+  const forceText = (taskForce: TaskForceView): string => `${forceTitle(taskForce)} ${taskForce.name} ${taskForce.fleet?.name ?? ''}`
   const all = [...view.taskForces].filter(taskForce => found(forceText(taskForce), taskForce.ships) !== undefined).sort((a, b) => forceTitle(a).localeCompare(forceTitle(b), 'en', { numeric: true }))
   // The player's forces and the staff's share the groups, the staff's marked.
   const groups = FORCE_GROUP_ORDER.map(group => ({ group, forces: all.filter(taskForce => forceGroup(taskForce) === group) })).filter(({ forces }) => forces.length > 0)

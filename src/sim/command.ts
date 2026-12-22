@@ -19,6 +19,8 @@ import { condition, decide, modelOf } from './combat/damage.ts'
 import { decideDisabled, heldByDisabled } from './combat/disabled.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
 import { type Directive, assignAdmiral, flyFlagAshore, promoteAdmiral, relieveAdmiral, restAdmiral, setDirective } from './unit/admiral.ts'
+import type { FleetOrders } from './unit/fleet.ts'
+import { type FleetFlag, appointFleetCommander, disbandFleet, formFleet, renameFleet, setFleetOrders, setNextInTurn, setTaskForceFleet, settleFleets } from './unit/fleetCommand.ts'
 import { DISABLED_CHOICES, DRY_SHIP_CHOICES, type DisabledChoice, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
@@ -29,6 +31,7 @@ import { findRoute } from './world/pathfinding.ts'
  * (see CLAUDE.md, "Lists that grow").
  */
 export type Command =
+  | { type: 'AppointFleetCommander'; fleetId: number; admiralId: string; flag?: FleetFlag }
   | { type: 'AssignAdmiral'; admiralId: string; taskForceId: number }
   | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
@@ -37,9 +40,11 @@ export type Command =
   | { type: 'DecideDryShip'; taskForceId: number; decisionId: number; choice: DryShipChoice; staff?: boolean }
   | { type: 'DeferRefit'; shipId: string; defer: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
+  | { type: 'DisbandFleet'; fleetId: number }
   | { type: 'EnterPort'; taskForceId: number; base: string }
   | { type: 'FireTorpedoes'; shipId: string }
   | { type: 'FlyFlagAshore'; admiralId: string; baseId: string }
+  | { type: 'FormFleet'; name: string }
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
   | { type: 'KeepShip'; shipId: string; keep: boolean }
@@ -55,18 +60,22 @@ export type Command =
   | { type: 'Rendezvous'; taskForceId: number; withId?: number; fromBase?: string; at?: Position; cancel?: boolean; staff?: boolean }
   | { type: 'ReleaseConn'; shipId: string }
   | { type: 'RelieveAdmiral'; admiralId: string }
+  | { type: 'RenameFleet'; fleetId: number; name: string }
   | { type: 'RestAdmiral'; admiralId: string }
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetDirective'; admiralId: string; directive: Partial<Directive> }
+  | { type: 'SetFleetOrders'; fleetId: number; orders: Partial<FleetOrders> }
   | { type: 'SetFlightOpsCourse'; taskForceId: number; course: 'automatic' | 'hold' }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
   | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
+  | { type: 'SetNextInTurn'; fleetId: number; next: { admiralId: string; name: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
   | { type: 'SetStaff'; what: 'convoys' | 'operations' | 'submarines'; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
+  | { type: 'SetTaskForceFleet'; taskForceId: number; fleetId: number | null }
   | { type: 'TakeConn'; shipId: string }
 
 /** A change to a task force's battle orders: each field given is set, and `null` clears it. */
@@ -108,6 +117,8 @@ export function applyCommand(state: SimState, world: World, side: Side, command:
   const result = apply(state, world, side, command)
   if (result.ok) {
     if (by !== 'staff') state.log.push({ time: state.time, command })
+    // A fleet whose commander this order took is held by the next man at once.
+    settleFleets(state, world)
     // A force the player has given an order to is no longer one the war opened with and left alone (`doc/ai.md`).
     if ('taskForceId' in command && side === state.human && !('staff' in command && command.staff)) {
       const taskForce = findTaskForce(state, side, command.taskForceId)
@@ -149,6 +160,8 @@ function done(reason: string | undefined): CommandResult {
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
   if ('squadrons' in command && new Set(command.squadrons.map(part => part.squadronId)).size !== command.squadrons.length) return refuse('The same squadron was named twice.')
   switch (command.type) {
+    case 'AppointFleetCommander':
+      return done(appointFleetCommander(state, world, side, command.fleetId, command.admiralId, command.flag))
     case 'AssignAdmiral':
       return done(assignAdmiral(state, world, side, command.admiralId, command.taskForceId))
     case 'CancelFlight': {
@@ -205,6 +218,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       divideWork(state, world, taskForce, detached)
       return { ok: true }
     }
+    case 'DisbandFleet':
+      return done(disbandFleet(state, world, side, command.fleetId))
     case 'EnterPort': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
@@ -231,6 +246,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     }
     case 'FlyFlagAshore':
       return done(flyFlagAshore(state, world, side, command.admiralId, command.baseId))
+    case 'FormFleet':
+      return done(formFleet(state, side, command.name))
     case 'FormTaskForce': {
       const ships = command.shipIds.length === 0 ? [] : namedShips(state, side, command.shipIds)
       if (!ships) return refuse('Those ships are not all at that base.')
@@ -338,6 +355,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     }
     case 'RelieveAdmiral':
       return done(relieveAdmiral(state, world, side, command.admiralId))
+    case 'RenameFleet':
+      return done(renameFleet(state, side, command.fleetId, command.name))
     case 'RestAdmiral':
       return done(restAdmiral(state, side, command.admiralId))
     case 'SetAirOrders': {
@@ -394,6 +413,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     }
     case 'SetDirective':
       return done(setDirective(state, side, command.admiralId, command.directive))
+    case 'SetFleetOrders':
+      return done(setFleetOrders(state, side, command.fleetId, command.orders))
     case 'SetFlightOpsCourse': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
@@ -442,6 +463,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete taskForce.patrol
       return { ok: true }
     }
+    case 'SetNextInTurn':
+      return done(setNextInTurn(state, side, command.fleetId, command.next))
     case 'SetPatrol': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
@@ -505,6 +528,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       ship.orderedTargetId = target.id
       return { ok: true }
     }
+    case 'SetTaskForceFleet':
+      return done(setTaskForceFleet(state, world, side, command.taskForceId, command.fleetId))
     case 'TakeConn': {
       const ship = findShip(state, side, command.shipId)
       if (!ship) return refuse('No such ship at sea.')
