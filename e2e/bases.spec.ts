@@ -99,3 +99,22 @@ test('a strike is sent at a base\'s guns, stores or troops from the same list as
   await plot.getByRole('button', { name: /^Wake Island.* guns$/ }).click()
   await expect(air.getByRole('group', { name: 'Target' })).toContainText('guns')
 })
+
+test('a beaten garrison inland is told of, and its base works on', async ({ page }) => {
+  const world = loadWorld()
+  const state = createWar(world, '1942-06-08', 1)
+  state.human = 'allies'
+  const base = state.bases.find(each => each.id === 'pago-pago')!
+  base.ashore = { side: 'japan', troops: [{ unitId: Object.keys(world.data.groundUnits).find(id => id.startsWith('ija-'))!, men: 600 }], since: state.time, suppliesTons: 5, fellBack: true }
+  // Two boats off the harbour: they go in at once, and their base opens.
+  const boats = state.ships.filter(ship => ship.side === 'allies' && ship.base === 'pearl-harbor' && !ship.laidUp && !ship.elsewhere && !ship.damage && !ship.withdraw && world.data.classes[world.data.ships[ship.id]?.class ?? '']?.type === 'submarine').slice(0, 2)
+  expect(applyCommand(state, world, 'allies', { type: 'FormTaskForce', base: 'pearl-harbor', shipIds: boats.map(ship => ship.id), name: 'Harbour Boats' })).toEqual({ ok: true })
+  state.taskForces.at(-1)!.position = { ...world.data.bases['pago-pago']!.position }
+  await loadWar(page, state, 'allies', 'Beaten garrison inland')
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Harbour Boats/ }).click()
+  await page.getByRole('complementary', { name: 'Task force' }).getByRole('button', { name: /^Enter port/ }).click()
+  const panel = page.getByRole('complementary', { name: 'Base' })
+  await panel.getByRole('tab', { name: 'Garrison' }).click()
+  await expect(panel).toContainText('The enemy\'s old garrison holds out inland. The port and the field are in use.')
+  await shoot(page, 'inland')
+})

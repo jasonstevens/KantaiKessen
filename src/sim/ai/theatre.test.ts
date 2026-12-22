@@ -12,10 +12,11 @@ import type { SimState } from '../state.ts'
 import { advanceSeconds, tick } from '../step.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
-import { distanceNmi, samplePath } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi, samplePath } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength, dayOfEstimates } from './estimate.ts'
-import { aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
+import { weigh } from './risk.ts'
+import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -346,6 +347,38 @@ describe('troopships', () => {
     state.estimates.allies.groups = [{ at: { ...world.data.bases.efate!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
     hourOfMissions(state, world)
     expect(party!.mission).toEqual({ kind: 'retire', base: 'noumea' })
+  })
+
+  it('are not turned back by the hour alone, with nothing new believed of the enemy', () => {
+    const from = world.data.bases.townsville!.position
+    const to = world.data.bases.guadalcanal!.position
+    const start = building()
+    Object.assign(baseOf(start, 'guadalcanal'), { side: 'allies', garrison: [{ unitId: 'us-1st-marine-division', men: 9000 }] })
+    Object.assign(start.estimates.allies, { fields: { shortland: { aircraft: 10, asOf: start.time } } })
+    const nmi = distanceNmi(from, to)
+    let [kept, clock] = [0, 0]
+    for (let hour = 0; hour < 24; hour += 6) for (let off = 1000; off < 1600; off += 100) {
+      const state = structuredClone(start)
+      state.time += hour * 3600
+      state.estimates.allies.groups = [{ at: destination(to, 340, off), types: { battleship: 4 }, asOf: state.time, from: 'contact' }]
+      state.estimates.allies.fields.shortland!.asOf = state.time
+      const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
+      const asOf = (at: Position, when: number) => weigh(state, world, { side: 'allies', at: to, from: at, arrive: when, leave: when + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS, ships: { transport: 1 }, risk: 'medium' }).go
+      if (!asOf(from, arrive)) continue
+      const way = { id: state.nextId++, side: 'allies' as const, name: 'Relief', position: from, heading: 0, speedKnots: 14, route: [], formation: 'column' as const, shipIds: [], staff: true, outOfFuel: false, cargo: { troops: [{ unitId: '5th-australian-division', men: 1000 }], oilTons: 0, suppliesTons: 0, merchants: { 'attack-transport': 1 } }, mission: { kind: 'reinforce' as const, base: 'guadalcanal', home: 'townsville', arrive } } as unknown as TaskForce
+      state.taskForces = [way]
+      // At 14 knots, two better than it was weighed at.
+      for (let gone = 84; gone < nmi - 100; gone += 84) {
+        state.time += 6 * 3600
+        way.position = destination(from, bearingDegrees(from, to), gone)
+        if (!asOf(way.position, state.time + (distanceNmi(way.position, to) / LANDING_KNOTS) * 3600)) clock++
+        hourOfMissions(state, world)
+        expect(way.mission?.kind).toBe('reinforce')
+        kept++
+      }
+    }
+    // Some would have been turned back by the hour they were then due.
+    expect([kept > 0, clock > 0]).toEqual([true, true])
   })
 
   it('take as many of a division as there are ships for, if they are enough', () => {

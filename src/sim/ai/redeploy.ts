@@ -9,7 +9,7 @@ import { contestFor } from './contest.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { type Weighing, addTypes, typesOfShips, weigh } from './risk.ts'
 import { wantsAt } from './runs.ts'
-import { LANDING_KNOTS, LANDING_STAY_SECONDS, STAGING_REACH_NMI, basesNear, escortsAt, expedition, nameOf, send, spareMen } from './theatre.ts'
+import { HOLD_LANDED_ON_SECONDS, LANDING_KNOTS, LANDING_STAY_SECONDS, STAGING_REACH_NMI, basesNear, escortsAt, expedition, nameOf, send, spareMen } from './theatre.ts'
 
 /**
  * Men moved between a side's bases (`doc/ai.md`, "Troop moves"): each formation to where the side's own plan has it
@@ -42,11 +42,21 @@ export function plannedFor(state: SimState, world: World, side: Side, baseId: st
   return planned
 }
 
+/**
+ * Whether a formation stays to hold the base it is at, whatever the plan has for it: one sent there though the plan never
+ * had it there, while the base is newly taken or the enemy has lately landed on it. The plan has others come to hold it,
+ * and knows nothing of these.
+ */
+function staysToHold(state: SimState, world: World, base: BaseState, unitId: string): boolean {
+  if (![base.landedOn, base.taken].some(since => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS)) return false
+  return !(world.data.groundUnits[unitId]?.stations ?? []).some(station => station.base === base.id && timeOfDate(station.from) <= state.time + PLAN_LEAD_SECONDS)
+}
+
 /** The most men of one formation due to leave a base for another of the side's: what it wants troopships for. */
 export function dueToLeave(state: SimState, world: World, base: BaseState): number {
   let most = 0
   for (const troops of base.garrison) {
-    const to = menOf(base.garrison) > troops.men ? plannedBase(state, world, troops.unitId) : undefined
+    const to = menOf(base.garrison) > troops.men && !staysToHold(state, world, base, troops.unitId) ? plannedBase(state, world, troops.unitId) : undefined
     if (to !== undefined && to !== base.id && state.bases.some(each => each.id === to && each.side === base.side && !foughtFor(each))) most = Math.max(most, troops.men)
   }
   return most
@@ -118,7 +128,7 @@ export function dayOfMoves(state: SimState, world: World, side: Side): void {
       if (sent >= TROOP_MOVES_A_DAY) return
       const to = state.bases.find(base => base.id === plannedBase(state, world, troops.unitId))
       // No base is left with nobody in it for the sake of the plan.
-      if (menOf(from.garrison) <= troops.men) continue
+      if (menOf(from.garrison) <= troops.men || staysToHold(state, world, from, troops.unitId)) continue
       if (!to || to === from || to.side !== side || foughtFor(to)) continue
       if (move(state, world, side, from, to, troops.unitId)) sent++
     }

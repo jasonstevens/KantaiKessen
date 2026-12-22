@@ -7,7 +7,7 @@ import type { SimState } from '../state.ts'
 import { SIDES, type Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { dayOfMoves, plannedFor } from './redeploy.ts'
+import { dayOfMoves, dueToLeave, plannedFor } from './redeploy.ts'
 import { aims, dayOfTheatre, hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
@@ -81,6 +81,21 @@ describe('a formation\'s next station', () => {
       state.time += SECONDS_PER_DAY
     }
     expect(reinforcing(state, 'allies')).toHaveLength(0)
+  })
+
+  it('leaves one that took a base in another\'s place to hold it, for four months', () => {
+    const state = war()
+    for (const side of SIDES) Object.assign(state.estimates[side], { groups: [], fields: {} })
+    for (const base of state.bases) if (base.side === 'allies') base.garrison = []
+    const taken = baseOf(state, 'guadalcanal')
+    const lent = '5th-australian-division'
+    Object.assign(taken, { side: 'allies', taken: state.time, garrison: [{ unitId: 'us-1st-marine-division', men: 9000 }, { unitId: lent, men: 5000 }], shipping: { 'attack-transport': 20 } })
+    expect(dueToLeave(state, world, taken)).toBe(0)
+    dayOfMoves(state, world, 'allies')
+    expect(reinforcing(state, 'allies')).toHaveLength(0)
+    taken.taken = state.time - 121 * SECONDS_PER_DAY
+    dayOfMoves(state, world, 'allies')
+    expect(reinforcing(state, 'allies').flatMap(each => each.cargo!.troops.map(troops => troops.unitId))).toEqual([lent])
   })
 })
 

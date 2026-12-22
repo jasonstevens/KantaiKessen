@@ -204,7 +204,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     first light after. Three hours before, if the staff does not believe the field out until dusk, it turns back.
 - **Troop moves** (`src/sim/ai/redeploy.ts`; design 3.9). Men are brought to the staging base from the nearest base that
   can spare them, a convoy a day, until there are as many as are wanted ashore. Then formations the side's own plan has
-  at another of its bases twelve days from now (`stations` in the data) are taken there, each whole. Two moves a day a
+  at another of its bases twelve days from now (`stations` in the data) are taken there, each whole. One that
+  took a base the plan never had it at stays to hold that base for 120 days from its being taken, or from the enemy's last
+  landing on it (23 December 2026): the men who took Guadalcanal were being sent home a fortnight later. Two moves a day a
   side. The formations planned for an enemy base go first in the landing on it, from wherever they lie. None leaves a
   base with nobody in it, or one being fought for, and none goes to a base with the enemy ashore by its plan.
 - **Squadrons forward** (`src/sim/ai/squadrons.ts`; design 3.10). Each day at 18:00 Greenwich time, before dawn from
@@ -239,7 +241,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     troop movement with no escort could.
   - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force"), and one with a
     field to begin within three weeks and fewer than 500 men a party of builders, out of a division if there is nothing smaller. Both are
-    weighed before they sail, and again every six hours until they are near; they turn back if it is no longer a go.
+    weighed before they sail, and again every six hours until they are near; they turn back if it is no longer a go,
+    for the hour they are now due and for the hour they sailed for: the hour alone, with nothing new believed of the enemy,
+    turns none back (23 December 2026; a relief sailed for Guadalcanal every other day and turned back within 18 hours
+    each time).
   - Landings are launched on what is due: no more than eight on at once (one going in by night counts from its first
     run) and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those

@@ -68,7 +68,7 @@ const KEEP_MEN = 800
  * A base the enemy has landed on, or one just taken, keeps all its men for this long after: no landing is mounted
  * from a garrison he is trying to throw out, or from one that has only just come.
  */
-const HOLD_LANDED_ON_SECONDS = 120 * SECONDS_PER_DAY
+export const HOLD_LANDED_ON_SECONDS = 120 * SECONDS_PER_DAY
 /** Men wanted only to hold and build are a party out of a formation, where the smallest there is worth more than this many times what is wanted. */
 const DETACH_ABOVE = 2
 /** Where no one base has the men, those within this of the target each send what they can spare, if together it is enough. */
@@ -514,7 +514,7 @@ export function send(state: SimState, world: World, side: Side, target: BaseStat
   addTroops(staging.garrison, found.stay)
   if (typeof force === 'string') return false
   const men = menOf(found.units).toLocaleString('en-GB')
-  order(state, world, force, { kind, base: target.id, home: staging.id }, kind === 'invade' ? `The staff has sent ${men} men from ${nameOf(world, staging.id)} to take ${to}.` : `The staff has sent ${men} men from ${nameOf(world, staging.id)} to hold ${to}.`)
+  order(state, world, force, { kind, base: target.id, home: staging.id, ...(kind === 'reinforce' && { arrive: state.time + (nmi / LANDING_KNOTS) * 3600 }) }, kind === 'invade' ? `The staff has sent ${men} men from ${nameOf(world, staging.id)} to take ${to}.` : `The staff has sent ${men} men from ${nameOf(world, staging.id)} to hold ${to}.`)
   const sailed = sail(state, world, force, record.position, staging.id, 14)
   if (sailed && !escorts.ships.some(ship => ESCORT.has(classOf(data, ship.id)?.type as ShipType))) escort(state, world, side, force, staging, nmi)
   return sailed
@@ -658,10 +658,12 @@ function reliefStopped(state: SimState, world: World, taskForce: TaskForce, miss
   if (!target || mission.dawn !== undefined || distanceNmi(taskForce.position, at) <= (LANDING_KNOTS * RELIEF_WEIGHED_SECONDS) / 3600 || (['convoy', 'troopMove'] as const).some(kind => planFor(state, side, kind, target.id)?.ruling === 'go')) return undefined
   const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
   const there = [taskForce, ...outAt(state, side, target.id).filter(each => each !== taskForce)].flatMap(each => each.shipIds.map(id => ({ id })))
-  const weighing = weigh(state, world, {
-    side, at, from: taskForce.position, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS,
-    ships: typesOfShips(world, there), risk: foughtFor(target) ? riskAt(state, world, side, target, 'landing') : 'medium', carrierAircraft: aircraftAboard(state, there),
-  })
+  const what = { side, at, speedKnots: LANDING_KNOTS, ships: typesOfShips(world, there), risk: foughtFor(target) ? riskAt(state, world, side, target, 'landing') : 'medium' as const, carrierAircraft: aircraftAboard(state, there) }
+  let weighing = weigh(state, world, { ...what, from: taskForce.position, arrive, leave: arrive + LANDING_STAY_SECONDS })
+  // An hour sooner or later can bring another evening within his search: only what is now believed of him turns it back,
+  // so it is weighed for the hour it sailed for too.
+  const home = world.data.bases[mission.home]?.position
+  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, arrive: mission.arrive, leave: mission.arrive + LANDING_STAY_SECONDS })
   return weighing.go ? undefined : `${weighing.why.charAt(0).toLowerCase()}${weighing.why.slice(1, -1)}`
 }
 

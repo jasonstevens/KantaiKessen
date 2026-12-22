@@ -94,7 +94,8 @@ export type Mission =
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
   | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
-  | { kind: 'reinforce'; base: string; home: string; timed?: 'day' | 'night'; dawn?: number }
+  /** Men or stores for a base of the side's; `arrive`: when it was to be there as it sailed, which it was weighed for. */
+  | { kind: 'reinforce'; base: string; home: string; arrive?: number; timed?: 'day' | 'night'; dawn?: number }
   | { kind: 'retire'; base: string }
   /**
    * Warships taking men and stores to a base by night and gone by day (`ai/runs.ts`): `drums` throws the stores over the
