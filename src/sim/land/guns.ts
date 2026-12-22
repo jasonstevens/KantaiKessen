@@ -1,10 +1,12 @@
-import type { SimTime } from '../core/clock.ts'
 import { WAR_OPENS, navyAt, sideOf, timeOfDate } from '../data/check.ts'
-import type { Base, Gun } from '../data/schema.ts'
+import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
+import { nextRandom } from '../core/random.ts'
+import type { Base, Emplacement, Gun } from '../data/schema.ts'
 import { type Flak, gunFlak, servedBy } from '../air/flak.ts'
+import { defaultRounds } from '../combat/shipModel.ts'
 import type { AttackKind } from '../air/types.ts'
 import { menOf } from '../logistics/supply.ts'
-import type { BaseState, SimState, World } from '../state.ts'
+import type { BaseState, BatteryState, SimState, World } from '../state.ts'
 import { hasStrip } from './fields.ts'
 
 /**
@@ -101,4 +103,66 @@ export function flakAt(state: SimState, world: World, base: BaseState, whole = f
 export function fireOn(flak: PointFlak, kind: AttackKind): number {
   if (kind === 'strafe') return flak.light
   return kind === 'level' ? 0.5 * flak.heavy : flak.heavy + flak.light
+}
+
+/** A mount shared a unit of effect is put out with a chance of 1 − exp(−this ÷ its hardness): fitted to the battery sixty 16-inch shells destroyed on Tinian. */
+const GUN_OUT = 1
+const HARDNESS: Readonly<Record<Emplacement, number>> = { casemate: 3, field: 1, open: 1.5, turret: 6 }
+/** This share of the mounts put out are destroyed; the rest are back in so many days, if the base has supplies. */
+const GUN_LOST_SHARE = 0.25
+const GUN_MEND_DAYS = 3
+
+/** What has happened to one entry of a base's guns, begun if nothing has yet. */
+export function batteryState(base: BaseState, entry: number): BatteryState {
+  const there = base.batteries?.find(each => each.entry === entry)
+  if (there) return there
+  const fresh: BatteryState = { entry, lost: 0, out: [] }
+  base.batteries = [...(base.batteries ?? []), fresh].sort((a, b) => a.entry - b.entry)
+  return fresh
+}
+
+/**
+ * Shells or bombs fall on a base's guns: on the entries named, or on every one that works. `effect` is in bombers that
+ * bomb well, `aim` the share of it that falls where it was meant. Returns the mounts put out.
+ */
+export function shellGuns(state: SimState, world: World, base: BaseState, effect: number, aim: number, entries?: readonly number[]): number {
+  const under = gunsOf(state, world, base).filter(each => each.working > 0 && (!entries || entries.includes(each.entry)))
+  const mounts = under.reduce((sum, each) => sum + each.working, 0)
+  if (mounts === 0 || effect <= 0) return 0
+  const roll = (): number => nextRandom(state.random, state.seed, 'shore')
+  let put = 0
+  for (const { entry, record, working } of under) {
+    const chance = 1 - Math.exp((-(effect / mounts) * aim * GUN_OUT) / HARDNESS[record.emplacement])
+    for (let mount = 0; mount < working; mount++) {
+      if (roll() >= chance) continue
+      put++
+      const battery = batteryState(base, entry)
+      if (roll() < GUN_LOST_SHARE) battery.lost++
+      else battery.out.push(state.time + GUN_MEND_DAYS * SECONDS_PER_DAY)
+    }
+  }
+  return put
+}
+
+/** Rounds a barrel has beside it: no battery's magazine is on record, so what a ship's gun of its calibre carries. */
+export const roundsOf = (gun: Gun): number => defaultRounds(gun.calibreMm)
+
+/** Once a day: a base with supplies makes up its guns' rounds and mends its mounts; without, both wait. */
+export function dayOfGuns(world: World, base: BaseState, time: SimTime): void {
+  if (!base.batteries) return
+  const fed = base.suppliesTons > 0
+  for (const battery of base.batteries) {
+    battery.out = battery.out.filter(until => until > time).map(until => (fed ? until : until + SECONDS_PER_DAY))
+    const record = world.data.bases[base.id]?.guns?.[battery.entry]
+    const gun = record && world.data.guns[record.gun]
+    if (!gun || battery.rounds === undefined) continue
+    const short = roundsOf(gun) - battery.rounds
+    const tons = (short * record.mounts * record.barrels * (gun.shells[0]?.weightKg ?? 0)) / 1000
+    const share = tons > 0 ? Math.min(1, base.suppliesTons / tons) : 1
+    base.suppliesTons -= tons * share
+    if (share >= 1) delete battery.rounds
+    else battery.rounds += short * share
+  }
+  base.batteries = base.batteries.filter(each => each.lost > 0 || each.out.length > 0 || each.rounds !== undefined)
+  if (base.batteries.length === 0) delete base.batteries
 }

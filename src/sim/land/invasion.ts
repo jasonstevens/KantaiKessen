@@ -125,6 +125,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   base.taken = state.time
   // The loser's guns are gone with the place; the winner has those the record gives his side there (`guns.ts`).
   delete base.batteries
+  delete base.firedOn
   base.lostAt = { ...base.lostAt, [from]: state.time }
   base.garrison = troops.filter(each => each.men > 0)
   const carried = Math.min(base.suppliesTons, menOf(survivors) * TONS_PER_MAN * FELL_BACK_DAYS)

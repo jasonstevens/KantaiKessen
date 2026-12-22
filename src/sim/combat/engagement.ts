@@ -43,7 +43,7 @@ const CAUGHT_SHIP_SECONDS = 300
  * Guns in action fired at this share of the rate their mounts could sustain: each salvo waited on the fall of the
  * last. Chokai's column fired about a round a gun a minute at Savo Island from guns rated at three or four.
  */
-const ACTION_RATE = 0.4
+export const ACTION_RATE = 0.4
 /**
  * Laid and spotted by radar as a drill, they fired on without waiting on it: rapid continuous fire. Washington fired 42
  * rounds of 16-inch in three minutes on 14 November 1942, 1.6 a gun a minute from guns rated at two.

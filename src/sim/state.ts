@@ -396,6 +396,8 @@ export interface BaseState {
   fields?: FieldState[]
   /** What has happened to its guns: only those hit, or that have fired on ships. */
   batteries?: BatteryState[]
+  /** When its guns last fired on each task force, by id: the two are told once an action (`combat/shore.ts`). */
+  firedOn?: Record<number, SimTime>
   /** When each side last lost it: the guns it had there went with it. */
   lostAt?: Partial<Record<Side, SimTime>>
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
@@ -480,6 +482,8 @@ export interface SimState {
   /** The local day on which each home last flew its morning search or its raid, by its key. */
   airDays: Record<string, number>
   log: LoggedCommand[]
+  /** The bases with guns that fire on ships and an enemy force near enough to come within reach in the hour (`combat/shore.ts`). */
+  shoreWatch?: string[]
   /** The tropical storms each side has been told of, by id (`combat/heavyWeather.ts`), while they last. */
   typhoonsTold?: Record<Side, string[]>
 }

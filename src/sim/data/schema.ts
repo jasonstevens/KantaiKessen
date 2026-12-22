@@ -558,6 +558,8 @@ export const EMPLACEMENTS = [
   'turret',
 ] as const
 
+export type Emplacement = (typeof EMPLACEMENTS)[number]
+
 /** What a base's gun could fire on. One per line, in name order. */
 export const GUN_ROLES = [
   /** Aircraft only. */

@@ -16,6 +16,7 @@ import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from '.
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
+import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
 import { dayOfLand, hourOfLandings } from './land/invasion.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
@@ -71,6 +72,7 @@ function theatre(state: SimState, world: World): void {
   moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
+  minuteOfShore(state, world)
   if (state.time % DISABLED_EVERY_SECONDS === 0) disabledShips(state, world)
   if (state.time % HEAVY_WEATHER_SECONDS === 0) heavyWeatherStep(state, world)
   if (state.time % 3600 === 0) {
@@ -82,6 +84,7 @@ function theatre(state: SimState, world: World): void {
     hourOfAtSea(state, world)
     hourOfPort(state, world.data)
     hourOfConvoys(state, world)
+    hourOfShoreWatch(state, world)
     hourOfSubmarines(state, world)
     hourOfPatrols(state, world)
     hourOfEstimates(state, world)

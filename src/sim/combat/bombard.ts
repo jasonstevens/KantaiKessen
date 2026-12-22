@@ -8,6 +8,7 @@ import type { ShipState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { condition, modelOf } from './damage.ts'
+import type { ShipModel } from './shipModel.ts'
 
 /**
  * Ships' guns on an airfield (`doc/simulation/gunnery.md`, "Bombardment"): the shells count as so many bombs, and the
@@ -18,10 +19,10 @@ import { condition, modelOf } from './damage.ts'
 /** Guns of this calibre or more are worth firing at a field. */
 const BOMBARD_CALIBRE_MM = 120
 /** The share of its rated rounds a minute a gun fires. */
-const BOMBARD_RATE = 0.37
+export const BOMBARD_RATE = 0.37
 /** The rounds a gun fires, 973 between their sixteen, and never more than this share of what she has: the rest is for a fight on the way home. */
 const BOMBARD_ROUNDS = 61
-const BOMBARD_SHARE = 0.77
+export const BOMBARD_SHARE = 0.77
 const toFire = (rounds: number): number => Math.min(BOMBARD_ROUNDS, Math.floor(rounds * BOMBARD_SHARE))
 /** A shell's weight counts for this share of the same weight of bombs. */
 const SHELL_AS_BOMBS = 0.14
@@ -48,7 +49,7 @@ export interface Bombardment {
 }
 
 /** The effect of one round of a gun on a field: nothing for a gun too small. */
-function effectOf(data: GameData, gunId: string): number {
+export function effectOf(data: GameData, gunId: string): number {
   const gun = data.guns[gunId]
   if (!gun || gun.calibreMm < BOMBARD_CALIBRE_MM) return 0
   const shell = gun.shells.find(each => each.kind === 'highExplosive') ?? gun.shells[0]
@@ -63,13 +64,13 @@ export function shareWorth(data: GameData, shipId: string, rounds?: readonly num
 }
 
 /** A ship's turrets that work and have a gun worth firing at a field. */
-function working(world: World, ship: ShipState): { shipClass: ShipClass; rounds: readonly number[]; turrets: number[] } | undefined {
+export function working(world: World, ship: ShipState): { shipClass: ShipClass; model: ShipModel; full: readonly number[]; rounds: readonly number[]; turrets: number[] } | undefined {
   const found = modelOf(world.data, ship.id)
   if (!found || ship.sunk) return undefined
   const now = ship.damage && condition(found.shipClass, found.model, ship.damage)
   const rounds = ship.rounds ?? found.model.roundsPerGun
   const turrets = found.shipClass.main.flatMap((turret, index) => ((!now || now.turrets[index]) && (rounds[index] ?? 0) >= 1 && effectOf(world.data, turret.gun) > 0 ? [index] : []))
-  return { shipClass: found.shipClass, rounds, turrets }
+  return { shipClass: found.shipClass, model: found.model, full: found.model.roundsPerGun, rounds, turrets }
 }
 
 /** Orders a task force to bombard the field at the enemy base it lies off. Returns why not, if it can't. */

@@ -3,6 +3,7 @@ import { liftOf } from '../data/lift.ts'
 import type { Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { dayOfFields, openFields } from '../land/fields.ts'
+import { dayOfGuns } from '../land/guns.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -307,6 +308,7 @@ export function dayOfSupply(state: SimState, world: World): void {
     }
     base.suppliesTons = Math.max(0, base.suppliesTons - need)
     dayOfFields(state, record, base)
+    dayOfGuns(world, base, state.time)
   }
   arrivals(state, data)
   dayOfRecalls(state, world)
