@@ -63,6 +63,11 @@ export function isDisabled(world: World, ship: ShipState): boolean {
   return condition(found.shipClass, found.model, ship.damage).maxSpeedKnots < Math.min(DISABLED_KNOTS, found.shipClass.machinery.maxSpeedKnots * 0.4)
 }
 
+/** Whether a force is lying by a disabled ship that isn't in tow, and so can't be sent anywhere with her. */
+export function heldByDisabled(taskForce: TaskForce): boolean {
+  return taskForce.disabled !== undefined && !inTow(taskForce, taskForce.disabled.shipId)
+}
+
 /** Whether men could be put back aboard a ship that was abandoned: upright, well afloat, and her fires burnt down. */
 export function salvageable(world: World, ship: ShipState): boolean {
   const found = modelOf(world.data, ship.id)
