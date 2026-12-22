@@ -11,7 +11,10 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
-    "Quality: these divisions were mobilised weeks before the war, half trained and short of equipment. The figure is a judgement, from memory: UNSURE."
-  ]
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 2, the authorised strength of a Philippine Army division, 7,500 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-2.html)",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 4, the Visayan-Mindanao Force on 3 December 1941 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-4.html)",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 28, the garrisons of April 1942: Cebu, about 6,500 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-28.html)",
+    "Quality 0.4, on the basis set out in doc/data/sources.md (\"Troop quality\"): mobilised from September 1941, infantry regiments at two-thirds strength, artillery and transport missing on 8 December. UNSURE: a judgement."
+  ],
+  "notes": "The division was spread over its islands; its base here is the chief one. Still unsourced: the days of its moves."
 }

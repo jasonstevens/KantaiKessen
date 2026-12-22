@@ -109,7 +109,7 @@
         {
           "name": "Genzan Air Group",
           "aircraft": "g3m2",
-          "count": 24,
+          "count": 20,
           "experience": "veteran"
         },
         {
@@ -151,12 +151,6 @@
           "aircraft": "a6m2",
           "count": 18,
           "experience": "trained"
-        },
-        {
-          "name": "14th Air Group",
-          "aircraft": "h6k4",
-          "count": 12,
-          "experience": "trained"
         }
       ]
     },
@@ -164,9 +158,9 @@
       "base": "wake",
       "squadrons": [
         {
-          "name": "14th Air Group detachment",
-          "aircraft": "h6k4",
-          "count": 6,
+          "name": "Misawa Air Group detachment",
+          "aircraft": "g4m1",
+          "count": 9,
           "experience": "trained"
         }
       ]
@@ -175,15 +169,9 @@
       "base": "yokosuka",
       "squadrons": [
         {
-          "name": "Kisarazu Air Group",
-          "aircraft": "g3m2",
-          "count": 27,
-          "experience": "trained"
-        },
-        {
           "name": "Misawa Air Group",
           "aircraft": "g4m1",
-          "count": 27,
+          "count": 18,
           "experience": "trained"
         }
       ]
@@ -637,6 +625,95 @@
       ]
     },
     {
+      "base": "jaluit",
+      "squadrons": [
+        {
+          "name": "14th Air Group",
+          "aircraft": "h6k4",
+          "count": 16,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "maloelap",
+      "squadrons": [
+        {
+          "name": "1st Air Group",
+          "aircraft": "g3m2",
+          "count": 36,
+          "experience": "veteran"
+        },
+        {
+          "name": "1st Air Group fighters",
+          "aircraft": "a6m2",
+          "count": 36,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "ominato",
+      "squadrons": [
+        {
+          "name": "Kisarazu Air Group",
+          "aircraft": "g3m2",
+          "count": 27,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "port-blair",
+      "squadrons": [
+        {
+          "name": "Toko Air Group",
+          "aircraft": "h6k4",
+          "count": 10,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "kendari",
+      "squadrons": [
+        {
+          "name": "Takao Air Group",
+          "aircraft": "g4m1",
+          "count": 60,
+          "experience": "veteran"
+        }
+      ]
+    },
+    {
+      "base": "koepang",
+      "squadrons": [
+        {
+          "name": "3rd Air Group",
+          "aircraft": "a6m2",
+          "count": 60,
+          "experience": "veteran"
+        }
+      ]
+    },
+    {
+      "base": "sabang",
+      "squadrons": [
+        {
+          "name": "Kanoya Air Group",
+          "aircraft": "g4m1",
+          "count": 48,
+          "experience": "veteran"
+        },
+        {
+          "name": "Kanoya Air Group fighters",
+          "aircraft": "a6m2",
+          "count": 36,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
       "base": "balboa",
       "squadrons": [
         {
@@ -655,8 +732,12 @@
     }
   ],
   "sources": [
-    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session.",
+    "Japan's navy groups in the Marshalls, the Indies and the Indian Ocean: L. Niehorster, World War II Armed Forces: Orders of Battle, the 11th Air Fleet and the South West Area Fleet on 14 July 1942, authorised strength (http://www.niehorster.org/014_japan/42-07-14_navy/fleet_11/_fleet_11.html), five weeks after the instant.",
+    "The Genzan Air Group, at Rabaul from 20 April to the end of June with 19 or 20 aircraft in its raids: Japanese Wikipedia, \"元山海軍航空隊\" (https://ja.wikipedia.org/wiki/元山海軍航空隊), read December 2026, which cites the Senshi Sosho volumes. The Kisarazu group, on the Hokkaido airfields from 26 May: Japanese Wikipedia, \"木更津海軍航空隊\" (https://ja.wikipedia.org/wiki/木更津海軍航空隊), read December 2026, which cites the Senshi Sosho volumes. The Misawa group, 27 authorised, nine to Wake on 6 June: Japanese Wikipedia, \"三沢海軍航空隊\" (https://ja.wikipedia.org/wiki/三沢海軍航空隊), read December 2026, which cites the Senshi Sosho volumes. The 14th Air Group, 16 flying boats at Jaluit: Japanese Wikipedia, \"第一四海軍航空隊\" (https://ja.wikipedia.org/wiki/第一四海軍航空隊), read December 2026, which cites the Senshi Sosho volumes.",
+    "Midway and the carriers there, before the battle: Wikipedia, \"Battle of Midway order of battle\" (https://en.wikipedia.org/wiki/Battle_of_Midway_order_of_battle), read December 2026.",
+    "Port Moresby, Darwin and New Caledonia, the groups and their stations: M. Maurer, ed., Air Force Combat Units of World War II (1961), the 8th, 35th and 49th Fighter Groups (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi).",
+    "The Japanese army in Burma and Malaya: War History Office, The Invasion of the South: Army Air Force Operations (Senshi Sosho vol. 34, trans. W. Remmelink, Leiden 2021), p. 315, table 25, strengths of 1 May 1942 (https://library.oapen.org/handle/20.500.12657/48379).",
     "Balboa's fighters: the 16th Pursuit Group's Albrook elements in service in February 1942, 15 P-40Cs (entered as P-40Bs) and 6 P-40Es, the nearest count to June on record, as given by the same sources as for 8 December 1941; its 7 P-36As are left out, there being no such type in the data, and so is the 53rd Pursuit Group at Howard Field, whose strength is not on record in what was read: UNSURE."
   ],
-  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here. Added 5 December 2026, from memory and UNSURE: a patrol detachment at Johnston Island, and the Japanese army's 5th Air Division in Burma and 3rd in Malaya and Sumatra, as groups of regiments in round numbers."
+  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. The strengths of Japan's navy groups at Jaluit, Maloelap, Port Blair, Kendari, Koepang and Sabang are those authorised, or nearly so, in July 1942: what was fit to fly in June was fewer and isn't on record in what was read. UNSURE, from memory: what each carrier and Midway had left after the battle; the Tainan and 4th Air Groups' and the Chitose group's counts, and the Yokohama group's; Hawaii's, Alaska's, Fiji's, Ceylon's, New Caledonia's and Australia's counts; the Japanese army's, which are groups of regiments in round numbers (the table read gives only a few: the 59th Sentai 16 Ki-43s fit of 33, the 75th 17 Ki-48s of 37). The patrol detachment at Johnston Island is from memory too. Experience is judged. A group is at the base in the data nearest where it was: Hokkaido's at Ominato, Kisarazu's at Yokosuka, Roi's at Kwajalein, Taroa's at Maloelap. Types the data has no file for (P-36, Wirraway, A-20, A-24, B-18) are left out. Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here."
 }

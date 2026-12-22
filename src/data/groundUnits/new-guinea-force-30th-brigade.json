@@ -3,6 +3,7 @@
   "navy": "australia",
   "service": "army",
   "men": 3000,
+  "quality": 0.6,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +11,9 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"30th Brigade (Australia)\" (https://en.wikipedia.org/wiki/30th_Brigade_(Australia)), read December 2026",
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, a brigade group of about 3,000 men at Port Moresby (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)",
+    "Quality 0.6, on the basis set out in doc/data/sources.md (\"Troop quality\"): militia raised in December 1941 and sent abroad within weeks, half trained. UNSURE: a judgement."
+  ],
+  "notes": "Only the 49th Battalion was there in December 1941; the headquarters and the rest came on 3 January 1942."
 }

@@ -2,7 +2,8 @@
   "name": "5th Australian Division",
   "navy": "australia",
   "service": "army",
-  "men": 12000,
+  "men": 8000,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +11,11 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, Northern Command, December 1941: the 7th, 11th and 29th Brigades (http://www.niehorster.org/017_britain/41-12-08/australia/_army.html)",
+    "Wikipedia, \"5th Division (Australia)\" (https://en.wikipedia.org/wiki/5th_Division_(Australia)), read December 2026",
+    "Wikipedia, \"11th Brigade (Australia)\" (https://en.wikipedia.org/wiki/11th_Brigade_(Australia)), read December 2026",
+    "Wikipedia, \"29th Brigade (Australia)\" (https://en.wikipedia.org/wiki/29th_Brigade_(Australia)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): militia, trained part time until it was called up for full-time service in December 1941. UNSURE: a judgement."
+  ],
+  "notes": "The 11th and 29th Brigades. In December 1941 their battalions stood from Cairns to Brisbane under Northern Command; the division was raised again in April 1942 to hold Townsville. The 7th Brigade is left out, as it is entered at Milne Bay from July 1942: from December 1941 until then it is missing from Queensland. Still unsourced: the strength, two thirds of a round figure."
 }

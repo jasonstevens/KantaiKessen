@@ -19,7 +19,9 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
-    "Quality: a colonial or territorial formation, thinly trained and equipped, that broke up in the first months of 1942. The figure is a judgement, from memory: UNSURE."
-  ]
+    "Wikipedia, \"39th Mountain Division (India)\" (https://en.wikipedia.org/wiki/39th_Mountain_Division_(India)), read December 2026: formed at Toungoo 14 July 1941",
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, Burma Command (http://www.niehorster.org/017_britain/41-12-08/_burma-command.htm)",
+    "Quality 0.5, on the basis set out in doc/data/sources.md (\"Troop quality\"): formed five months before the war. UNSURE: a judgement."
+  ],
+  "notes": "Still unsourced: the strength and the days of its retreat, for which the bases are the nearest behind it."
 }

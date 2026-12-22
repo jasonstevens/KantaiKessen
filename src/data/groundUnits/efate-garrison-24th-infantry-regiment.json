@@ -2,7 +2,7 @@
   "name": "Efate garrison (24th Infantry Regiment)",
   "navy": "unitedStates",
   "service": "army",
-  "men": 4500,
+  "men": 4900,
   "stations": [
     {
       "from": "1942-05-04",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, a reinforced regiment of about 5,000, early in May 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)",
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html): 4,900 projected"
   ]
 }

@@ -2,7 +2,7 @@
   "name": "Guam garrison",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 550,
+  "men": 547,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Battle of Guam (1941)\" (https://en.wikipedia.org/wiki/Battle_of_Guam_(1941)), read December 2026"
+  ],
+  "notes": "547 marines and sailors. The 80 men of the island's police are not counted."
 }

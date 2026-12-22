@@ -2,7 +2,7 @@
   "name": "2/2nd Independent Company",
   "navy": "australia",
   "service": "army",
-  "men": 270,
+  "men": 273,
   "stations": [
     {
       "from": "1941-12-17",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"2/2nd Commando Squadron (Australia)\" (https://en.wikipedia.org/wiki/2/2nd_Commando_Squadron_(Australia)), read December 2026"
+  ],
+  "notes": "17 officers and 256 other ranks."
 }

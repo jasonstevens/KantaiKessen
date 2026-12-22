@@ -3,6 +3,7 @@
   "navy": "australia",
   "service": "army",
   "men": 3500,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1942-05-21",
@@ -10,6 +11,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"14th Brigade (Australia)\" (https://en.wikipedia.org/wiki/14th_Brigade_(Australia)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): militia, trained part time until it was called up for full-time service in December 1941. UNSURE: a judgement."
+  ],
+  "notes": "The article gives a brigade as 3,500 to 4,000 men and says May 1942; the day in the month is still unsourced."
 }

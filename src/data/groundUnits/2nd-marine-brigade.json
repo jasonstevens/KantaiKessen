@@ -2,7 +2,7 @@
   "name": "2nd Marine Brigade",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 5000,
+  "men": 4798,
   "stations": [
     {
       "from": "1942-01-23",
@@ -10,6 +10,6 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 3: 4,798 officers and men sailed for Samoa in January 1942; landed from 23 January (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-3.html)"
   ]
 }

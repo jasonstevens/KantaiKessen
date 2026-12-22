@@ -1,0 +1,17 @@
+{
+  "name": "Canton Island garrison",
+  "navy": "unitedStates",
+  "service": "army",
+  "men": 1300,
+  "stations": [
+    {
+      "from": "1942-02-12",
+      "base": "canton-island"
+    }
+  ],
+  "sources": [
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)",
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, sailed 31 January 1942, at their stations before the middle of February (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)"
+  ],
+  "notes": "The day is the end of the sourced span. It was entered with its sister at Canton Island before."
+}

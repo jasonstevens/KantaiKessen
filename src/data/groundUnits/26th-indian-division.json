@@ -3,13 +3,16 @@
   "navy": "britain",
   "service": "army",
   "men": 14000,
+  "quality": 0.8,
   "stations": [
     {
-      "from": "1942-04-01",
+      "from": "1942-03-20",
       "base": "calcutta"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"26th Indian Infantry Division\" (https://en.wikipedia.org/wiki/26th_Indian_Infantry_Division), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): put together in haste from units in training. UNSURE: a judgement."
+  ],
+  "notes": "Formed on 20 March 1942 near Calcutta as the \"Calcutta Division\", from whatever units were there. Still unsourced: the strength, a round figure for a division of its kind."
 }

@@ -2,7 +2,7 @@
   "name": "1st Independent Company",
   "navy": "australia",
   "service": "army",
-  "men": 250,
+  "men": 270,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"1st Independent Company (Australia)\" (https://en.wikipedia.org/wiki/1st_Independent_Company_(Australia)), read December 2026"
+  ],
+  "notes": "Still unsourced: the strength, a round figure from the 273 of its sister, the 2nd."
 }

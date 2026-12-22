@@ -3,6 +3,7 @@
   "navy": "britain",
   "service": "army",
   "men": 14000,
+  "quality": 0.6,
   "stations": [
     {
       "from": "1942-01-16",
@@ -14,6 +15,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"17 Mountain Division (India)\" (https://en.wikipedia.org/wiki/17_Mountain_Division_(India)), read December 2026",
+    "Quality 0.6, on the basis set out in doc/data/sources.md (\"Troop quality\"): \"inadequately trained for the terrain and conditions\", and put together in Burma from brigades landed one by one (the same article). UNSURE: a judgement."
+  ],
+  "notes": "Still unsourced: the strength and the day it landed."
 }

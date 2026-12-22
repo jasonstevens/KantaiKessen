@@ -1,0 +1,19 @@
+{
+  "name": "Davao garrison (2nd Battalion, 101st Infantry)",
+  "navy": "unitedStates",
+  "service": "army",
+  "men": 2000,
+  "quality": 0.4,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "davao"
+    }
+  ],
+  "sources": [
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 6, pp. 112-113: about 2,000 Philippine Army troops defended Davao (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-6.html)",
+    "Wikipedia, \"Japanese invasion of Davao\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Davao), read December 2026",
+    "Quality 0.4, on the basis set out in doc/data/sources.md (\"Troop quality\"): mobilised from September 1941, infantry regiments at two-thirds strength, artillery and transport missing on 8 December. UNSURE: a judgement."
+  ],
+  "notes": "With a battalion of the 82nd Infantry and constabulary, under R. B. Hilsman."
+}

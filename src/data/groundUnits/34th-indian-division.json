@@ -3,13 +3,16 @@
   "navy": "britain",
   "service": "army",
   "men": 10000,
+  "quality": 0.8,
   "stations": [
     {
-      "from": "1941-12-08",
+      "from": "1942-03-15",
       "base": "colombo"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"34th Infantry Division (India)\" (https://en.wikipedia.org/wiki/34th_Infantry_Division_(India)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): a garrison division put together on the spot. UNSURE: a judgement."
+  ],
+  "notes": "Formed in March 1942 as Ceylon's garrison; it was entered before as there in December 1941. Ceylon's earlier garrison is in the coast defences' file. Still unsourced: the day in March, and the strength."
 }

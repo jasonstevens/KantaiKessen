@@ -7,7 +7,7 @@
   "stations": [
     {
       "from": "1941-12-08",
-      "base": "legaspi"
+      "base": "manila"
     },
     {
       "from": "1941-12-27",
@@ -15,7 +15,9 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
-    "Quality: these divisions were mobilised weeks before the war, half trained and short of equipment. The figure is a judgement, from memory: UNSURE."
-  ]
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 2, the authorised strength of a Philippine Army division, 7,500 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-2.html)",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 6, pp. 108-110: the 51st Division held the east coast down to Atimonan; at Legaspi \"the nearest American and Filipino troops were 150 miles away\" (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-6.html)",
+    "Quality 0.4, on the basis set out in doc/data/sources.md (\"Troop quality\"): one of its infantry regiments had thirteen weeks' training, another five, the last none (Morton, ch. 6). UNSURE: a judgement."
+  ],
+  "notes": "It was entered at Legaspi before, where the landing was not opposed. Still unsourced: the day it reached Bataan, entered under Corregidor."
 }
