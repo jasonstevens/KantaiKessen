@@ -34,6 +34,7 @@ import { clemson } from './clemson.ts'
 import { cleveland } from './cleveland.ts'
 import { cleveland1942 } from './cleveland-1942.ts'
 import { colorado } from './colorado.ts'
+import { colossus } from './colossus.ts'
 import { commencementBay } from './commencement-bay.ts'
 import { danae } from './danae.ts'
 import { deRuyter } from './de-ruyter.ts'
@@ -221,6 +222,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   cleveland,
   'cleveland-1942': cleveland1942,
   colorado,
+  colossus,
   'commencement-bay': commencementBay,
   danae,
   'de-ruyter': deRuyter,

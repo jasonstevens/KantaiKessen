@@ -499,6 +499,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HMAS Sydney's flight deck, November 1948, of the Majestic class, the same ship by design; her hangar deck sheet,
+  // laid over it by the two lifts, gave the sponsons. No side view is with them: heights are judged from
+  // photographs.
+  colossus: {
+    file: 'colossus-archive-1948.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // USS Kula Gulf's booklet of general plans: the hangar deck (plate 8), with the flight deck (plate 6) laid over
   // it, by the frame numbers both print. Heights are read by hand off the outboard profile (plate 3) and from those
   // the plates write.
