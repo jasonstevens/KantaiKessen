@@ -2,13 +2,13 @@
   "name": "Renown",
   "navy": "britain",
   "type": "battlecruiser",
-  "asOf": "1941-12-08",
+  "asOf": "1944-01-27",
   "displacement": {
     "standardTons": 30750,
     "fullLoadTons": 36080
   },
   "dimensions": {
-    "lengthM": 242,
+    "lengthM": 242.0,
     "beamM": 27.4,
     "draughtM": 9.7
   },
@@ -16,7 +16,7 @@
     "shaftHorsepower": 120000,
     "shafts": 4,
     "boilers": 8,
-    "maxSpeedKnots": 30.75
+    "maxSpeedKnots": 31
   },
   "fuel": {
     "tons": 4613,
@@ -42,7 +42,7 @@
       "name": "A",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.2,
+      "station": 0.254,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30
@@ -51,7 +51,7 @@
       "name": "B",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.29,
+      "station": 0.32,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30
@@ -60,7 +60,7 @@
       "name": "Y",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.78,
+      "station": 0.824,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30
@@ -82,8 +82,22 @@
       "antiAircraft": true
     },
     {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centre",
+      "antiAircraft": true
+    },
+    {
       "gun": "rn-20mm-70-oerlikon",
-      "mounts": 60,
+      "mounts": 23,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 26,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -96,8 +110,7 @@
   },
   "crew": 1200,
   "sources": [
-    "Wikipedia, \"HMS Renown (1916)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"HMS Renown (1916)\", \"Renown-class battlecruiser\" (read 22 December 2026): after the rebuilding 36,080 tons deep, 794 ft 1 in by 90 ft, 31 ft 9 in; 120,000 shp on four shafts, eight boilers, 31 knots, 6,580 miles at 18 knots; belt 9 in, decks to 5 in, turrets 9 in, barbettes 7 in; ten twin 4.5 in, three octuple 2-pounders; 72 20 mm in 23 twin and 26 single mounts by August 1943 and a quadruple 2-pounder on B turret in January 1944; two of six boiler rooms given over to magazines; 1,200 men."
   ],
-  "notes": "Entered from memory, with no source open: UNSURE. As rebuilt, 1936 to 1939. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As rebuilt, 1936 to 1939, with the light guns she brought east in January 1944: 23 twin and 26 single 20 mm fitted from July 1942 to August 1943, and a quadruple 2-pounder on B turret in January 1944; her catapult and aircraft were gone from 1943. UNSURE, not found: the standard displacement, 4,613 tons of oil, three engine rooms and the 3 m of bulge. The conning tower stays at 76 mm as remembered: the article repeats 10 in, that of the ship before her rebuilding took the old tower away. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }
