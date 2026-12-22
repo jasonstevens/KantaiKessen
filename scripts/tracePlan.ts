@@ -691,6 +691,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // USS Orion's general plans, corrected into the 1980s: her upper deck, with the main deck, the superstructure
+  // deck, the bridge deck and the pilot house top laid over it. Heights are read by hand off her outboard profile.
+  // The fit of the war is put back from photographs.
+  fulton: {
+    file: 'fulton-archive-1988.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   furutaka: {
     file: 'furutaka-oni-41-42.jpg',
     blur: 2,

@@ -50,6 +50,7 @@ import { fijiNineGun } from './fiji-nine-gun.ts'
 import { fletcher } from './fletcher.ts'
 import { fletcher1942 } from './fletcher-1942.ts'
 import { fubuki } from './fubuki.ts'
+import { fulton } from './fulton.ts'
 import { furutaka } from './furutaka.ts'
 import { gearing } from './gearing.ts'
 import { fuso } from './fuso.ts'
@@ -237,6 +238,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   fletcher,
   'fletcher-1942': fletcher1942,
   fubuki,
+  fulton,
   furutaka,
   fuso,
   gato,
