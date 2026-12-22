@@ -1,0 +1,92 @@
+import type { Part, Point } from '../record.ts'
+
+/**
+ * The fittings every Allied ship's plan draws alike (boats, floats, light guns, open gun shields, torpedo tubes,
+ * depth charge gear), as parts of a record. Each is placed where her plan draws it, in the ship's own hundredths of
+ * her length, and is as big as the thing itself was, in feet: a 27-foot whaler is 27 feet on a ship of any length.
+ * Directions are in degrees from ahead, to starboard; `mirror` draws a fitting again on the port side.
+ */
+export interface Fittings {
+  /** A boat stowed fore and aft, her stem forward (aft if `aft`): her middle, length and beam. */
+  boat: (x: number, y: number, z: number, lengthFt: number, beamFt: number, options?: { aft?: boolean; mirror?: boolean; square?: boolean }) => Part[]
+  /** A Carley float lying flat, fore and aft (or across her): its middle, length and breadth. */
+  float: (x: number, y: number, z: number, lengthFt: number, widthFt: number, options?: { across?: boolean; mirror?: boolean }) => Part[]
+  /** Several barrels on an open mount turned to `dir`, as a pom-pom or a multiple Bofors: how many barrels, their spread and length, and the mount's size. */
+  multiple: (x: number, y: number, z: number, dir: 0 | 180, barrels: number, options?: { lengthFt?: number; widthFt?: number; depthFt?: number; mirror?: boolean }) => Part[]
+  /** A single light gun on its pedestal. */
+  light: (x: number, y: number, z: number, dir: number, options?: { barrelFt?: number; mirror?: boolean }) => Part[]
+  /** A gun in an open-backed shield on the centre line: its pivot, the shield's depth ahead of and behind it and half its breadth, and its muzzle's distance from the pivot, in feet. */
+  shielded: (x: number, z: number, dir: 0 | 180, shape: { front: number; back: number; half: number; muzzle: number; heightFt?: number; barrels?: number[] }) => Part
+  /** A bank of torpedo tubes on the centre line, `count` abreast, from x to x, their mouths at the end `dir` points to. */
+  tubes: (x0: number, x1: number, z: number, count: number, dir: 0 | 180, options?: { y?: number; pivot?: number; mirror?: boolean }) => Part[]
+}
+
+export function fittings(planLengthFt: number): Fittings {
+  const u = 100 / planLengthFt
+  /** A boat's outline: a fine stem, a fuller stern. */
+  const hullOf = (x: number, y: number, length: number, beam: number, way: 1 | -1, square: boolean): Point[] => {
+    const half: [number, number][] = square
+      ? [[-0.5, 0.36], [-0.44, 0.42], [-0.3, 0.47], [-0.1, 0.5], [0.1, 0.49], [0.25, 0.43], [0.36, 0.33], [0.44, 0.19], [0.48, 0.09], [0.5, 0]]
+      : [[-0.5, 0], [-0.48, 0.1], [-0.43, 0.23], [-0.34, 0.37], [-0.22, 0.46], [-0.05, 0.5], [0.12, 0.48], [0.26, 0.41], [0.37, 0.29], [0.45, 0.14], [0.5, 0]]
+    const side = half.map(([along, across]): Point => [x + way * along * length, y + across * beam])
+    return [...side, ...half.filter(([, across]) => across > 0).map(([along, across]): Point => [x + way * along * length, y - across * beam]).reverse()]
+  }
+  return {
+    boat(x, y, z, lengthFt, beamFt, { aft = false, mirror = false, square = false } = {}) {
+      const way = aft ? -1 : 1
+      return [
+        { kind: 'block', poly: hullOf(x, y, lengthFt * u, beamFt * u, way, square), z0: z, z: z + 3.2, colour: 'boat', mirror },
+        { kind: 'block', poly: hullOf(x - way * 0.01 * lengthFt * u, y, lengthFt * u * 0.84, beamFt * u * 0.66, way, square), z0: z + 3.1, z: z + 3.3, colour: 'deck', mirror },
+      ]
+    },
+    float(x, y, z, lengthFt, widthFt, { across = false, mirror = false } = {}) {
+      const a = ((across ? widthFt : lengthFt) * u) / 2
+      const b = ((across ? lengthFt : widthFt) * u) / 2
+      const rounded = (p: number, q: number): Point[] => {
+        const r = Math.min(p, q)
+        return Array.from({ length: 24 }, (_, i): Point => {
+          const t = ((i + 0.5) * Math.PI) / 12
+          return [x + Math.sign(Math.cos(t)) * (p - r) + r * Math.cos(t), y + Math.sign(Math.sin(t)) * (q - r) + r * Math.sin(t)]
+        })
+      }
+      const ring = 1.1 * u
+      return [
+        { kind: 'block', poly: rounded(a, b), z0: z, z: z + 1.4, colour: 'upperLight', mirror },
+        { kind: 'block', poly: rounded(a - ring, b - ring), z0: z + 1.3, z: z + 1.5, colour: 'deck', mirror },
+      ]
+    },
+    multiple(x, y, z, dir, barrels, { lengthFt = 7, widthFt = 7, depthFt = 7, mirror = false } = {}) {
+      const w = (widthFt * u) / 2
+      const d = (depthFt * u) / 2
+      const face = dir === 0 ? x + d : x - d
+      const spread = w * 1.3
+      return [{
+        kind: 'mount', rect: [x - d, x + d, y - w, y + w], dir, length: lengthFt * u, z: z + 7, mirror,
+        barrels: Array.from({ length: barrels }, (_, i): Point => [face, y + (barrels === 1 ? 0 : (i / (barrels - 1) - 0.5) * spread)]),
+      }]
+    },
+    light(x, y, z, dir, { barrelFt = 6.5, mirror = false } = {}) {
+      return [{ kind: 'gun', x, y, r: 1.05 * u, dir, length: barrelFt * u, z: z + 5, mirror }]
+    },
+    shielded(x, z, dir, { front, back, half, muzzle, heightFt = 8, barrels = [0] }) {
+      const way = dir === 0 ? 1 : -1
+      const shape: Point[] = [[x - way * back * u, 0], [x - way * back * u, half * 0.86 * u], [x + way * front * 0.2 * u, half * u], [x + way * front * 0.72 * u, half * 0.9 * u], [x + way * front * u, half * 0.55 * u], [x + way * front * u, 0]]
+      return { kind: 'turret', dir, half: way === 1 ? shape : shape.reverse(), barbette: [x, half * 1.02 * u], barrels: barrels.map(each => each * u), muzzle: x + way * muzzle * u, z0: z, barbetteZ: z + 1, z: z + heightFt, barrelZ: z + heightFt * 0.62, barrelWidth: 0.95 * u, hoods: [] }
+    },
+    tubes(x0, x1, z, count, dir, { y = 0, pivot = (x0 + x1) / 2, mirror = false } = {}) {
+      const pitch = 2.35 * u
+      const r = 1.02 * u
+      const middle = (count - 1) / 2
+      const parts: Part[] = [{ kind: 'block', circle: [pivot, y, (count * 1.18 + 1.2) * u], z0: z, z: z + 1.2, colour: 'steel', receives: true, mirror }]
+      for (let i = 0; i < count; i++) {
+        const at = y + (i - middle) * pitch
+        // The tubes are cut short at the breech and end in the mouths' spoons.
+        parts.push({ kind: 'block', capsule: [x0, x1, at - r, at + r], z0: z + 1.5, z: z + 4.6, colour: 'upperLight', mirror })
+      }
+      const seat = dir === 0 ? pivot - 1.5 * u : pivot + 1.5 * u
+      parts.push({ kind: 'block', rect: [seat - 1.6 * u, seat + 1.6 * u, y - (middle * pitch + r), y + middle * pitch + r], z0: z + 4.6, z: z + 5.6, colour: 'upper', mirror })
+      parts.push({ kind: 'block', circle: [seat, y, 1.7 * u], z0: z + 5.6, z: z + 8, colour: 'upperLight', mirror })
+      return parts
+    },
+  }
+}

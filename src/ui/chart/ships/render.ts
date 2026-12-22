@@ -149,9 +149,11 @@ export function halfBreadth(points: readonly Point[], x: number): number {
 
 /** A hull's outline between two stations, drawn in from its side by `by`. */
 function hullOutline(points: readonly Point[], from = 0, to = 100, by = 0): Point[] {
-  const side: Point[] = []
-  for (let x = from; x < to; x += 0.5) side.push([x, Math.max(0, halfBreadth(points, x) - by)])
-  side.push([to, Math.max(0, halfBreadth(points, to) - by)])
+  // Every half unit, and at the record's own stations between, so a square stern or a round stem isn't cut across.
+  const stations = new Set<number>([to])
+  for (let x = from; x < to; x += 0.5) stations.add(x)
+  for (const [x] of points) if (x > from && x < to) stations.add(x)
+  const side = [...stations].sort((a, b) => a - b).map((x): Point => [x, Math.max(0, halfBreadth(points, x) - by)])
   return [...side.map(([x, y]): Point => [x, -y]), ...side.reverse()]
 }
 

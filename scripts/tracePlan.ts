@@ -2053,6 +2053,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HMS Quality's general arrangement as fitted (NAA MP611/1, 199/D2): the upper deck plan's hull, with the
+  // forecastle deck, signal deck, bridge and gun platforms, drawn apart on the same sheet, laid over it by their
+  // guns' centres; everything outside her side painted out, her side drawn over. Heights are read by hand off the
+  // profile (199/D1).
+  'war-emergency-destroyer': {
+    file: 'war-emergency-destroyer-naa-1944.png',
+    centre: 146,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   warspite: {
     file: 'warspite-fm-30-50.jpg',
     profile: { file: 'warspite-fm-30-50-profile.jpg', waterlineLengthFt: 634.5, deck: 22 },

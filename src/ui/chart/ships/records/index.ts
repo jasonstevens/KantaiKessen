@@ -150,6 +150,7 @@ import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
 import { unryu } from './unryu.ts'
+import { warEmergencyDestroyer } from './war-emergency-destroyer.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
 import { westVirginiaRebuilt } from './west-virginia-rebuilt.ts'
@@ -350,6 +351,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-ixd2': typeIxd2,
   'type-xb': typeXb,
   unryu,
+  'war-emergency-destroyer': warEmergencyDestroyer,
   warspite,
   wasp,
   'west-virginia-rebuilt': westVirginiaRebuilt,
