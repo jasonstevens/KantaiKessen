@@ -4,6 +4,10 @@
 (`theatre-staff`, from main at `8b77fa63`). It is written for a builder who knows only the repository and this
 document.
 
+**Built on 22 and 23 December 2026**, in the order of section 7. The sections below are the design as it was written; where
+the build differs it says so under **As built** or **Mended**. What the wars show is in `doc/verification.md`, "The
+theatre staff, step by step".
+
 The aim (the work order of 22 December 2026): the theatre staff, each side's AI, which also runs what the player
 leaves to it, fights the war closer to history. Six things had to be covered, all listed as not built in `doc/ai.md`
 or shown wanting by the headless wars of `doc/verification.md`: an estimate of the enemy's fleet, wrong as history's
@@ -572,6 +576,13 @@ claims is not the answer (8.3).
 - A raid of 27 bombers sets the nearest field within their radius to 27; 14 days later it is gone.
 - Change every enemy ship's place in the state without a contact changing: `groups` is unchanged.
 
+**As built (22 December 2026).** As above, with these differences. The type is `StaffEstimate`, since `Estimate` is a
+contact's. A garrison keeps its `quality` beside its men, so the odds are worked in men of the first quality as
+`garrisonEstimate` had them. A base with no figure of its own is read from the lists when asked, not copied into the
+save. Raids on ships in harbour claim as those at sea do. A contact whose types were never made out gives the ship's own
+type, the men in action being near enough to tell. Merchant ships and auxiliaries, which no list counts, make no claim.
+A raid on an enemy field counts the fighters that met it. `dangers` waits for 3.11.
+
 ### 3.2 Weighing an operation
 
 File: `src/sim/ai/risk.ts`, with tests.
@@ -649,6 +660,50 @@ answer; a group in port 500 miles off counts against a landing that stays two da
 seen for eight hours; carriers count for nothing against a force seen only in the dark; a transport is refused a
 daylight hour under a believed field and allowed it with 12 fighters of its own at the place; the three risk orders
 give three answers on the same figures; `why` names the base, the ships believed and both worths.
+
+**As built (step 3, 22 December 2026; the changes are Claude's calls).** `risk.ts` and `plans.ts` weigh landings with
+their cover, carrier raids and the carriers' attacks. What differs from the above: own fighters cover a place their
+radius reaches, not only one within 170 miles, or Formosa's Zeros would not cover Luzon; a force whose carriers have as
+many aircraft as the enemy is believed to have near is not bound by the hours of daylight; plans have a ninth kind,
+`carriers`; "Hold" also turns home what has sailed; and the enemy's ships that nobody has seen are shared among fleet
+bases navy by navy, so the American battleships are not looked for at Singapore. R5 (3.3) is narrowed: over 70 days of
+one war (seed 1) Japan held 16 bases it had taken with R5 as built and 24 without the part about bases taken without a
+fight, because every landing party sat still for 120 days where it landed. Such a base now keeps its men from being
+moved to the rear, which was the fault R5 was for, and may still send them to land further on.
+
+**Mended (23 December 2026; the rules and their constants are Claude's calls).** In three wars from 8 December 1941
+Japan's advance stood still: landing after landing was held for battleships believed at Singapore or days away. In
+history Japan went ahead against the same fear, with its bombers over those waters and heavy ships of its own at hand.
+What was wrong, and what is so now, the same for both sides:
+
+- *An enemy too far off to come counted in full*, because a slow landing force is in sight of his fields for days. He
+  cannot tell where it is bound sooner than a day before it is there (`BOUND_KNOWN_HOURS`, 24), so only what can sail
+  and arrive after that counts.
+- *The side's own aircraft ashore counted for nothing.* Each torpedo bomber, dive bomber or level bomber that carries
+  torpedoes within its radius of the place now adds 10/45 to what the force is worth, by the daylight there is, as an
+  enemy carrier's day counts against it (`STRIKE_WORTH`). The 85 that sank Prince of Wales and Repulse come to 19
+  against the two ships' 12.
+- *The staff only waited.* A landing held for want of ships now takes up to three covering forces, from as far as
+  2,000 miles, if they can be there within 12 hours of it (`COVERS_MOST`, `COVER_GATHER_NMI`, `COVER_LATE_HOURS`); if
+  that is not enough, up to two battleships and four heavy cruisers are brought to the port nearest it (`gatherHeavies`).
+- *Heavy ships nobody had seen were put at a fleet base under the side's own bombers*: Singapore, with a dozen torpedo
+  bombers in reach of it. They are now shared among his other fleet bases (3.1), as the side's own staff would not lie there.
+- *One aircraft believed at a field stopped every transport.* Fewer than a dozen between his fields near the place do
+  not hold the day (`HOLDS_THE_DAY`, the same dozen that counts as cover for the side's own). And a raid was put down to
+  the nearest strip it could have come from, in use or not, so that the staff believed in fields with nothing on them: it
+  is now put down first to one already believed in use.
+- *Carriers were sent past his airfields by the shortest way*: from Kure to Kuching 90 miles off Manila, where bombers
+  took three of four in a day of one war. Carriers on a raid and covering forces now go the safest way (3.11), and so does every
+  force under way whose route is made again at sea; until now only the first order did.
+- *Fighters stayed where they were not wanted.* The nearest open field to a landing held for want of cover, within 500
+  miles, is now sent fighters whose radius reaches it (3.10).
+- *Small landings waited up to a fortnight for a night run* and filled the eight places there are for landings at once.
+  They now go by day if the weighing lets them, and count from their first run where they go by night.
+- *Four fleet carriers went with 800 men.* A landing sized under 3,000 men takes light carriers or none.
+- *A division stood still for want of ships for the whole of it*, with ships for 5,000 beside it and 800 men wanted. As
+  many now go as there are ships for, if they are enough. A move by a formation's own plan (3.9) is still whole or not at all.
+
+Claims of ships sunk do come off what is believed (3.1), and did before.
 
 ### 3.3 First repairs
 
@@ -957,6 +1012,23 @@ a submarine draws nothing; a barrier force lying off a base holds a contact on a
 `ai/contest.test.ts`); where the day is the enemy's the force is 170 miles off five hours after dawn; a covering
 force is at the beach at midnight, gone two days after the last man lands, and never stopped for 16 days.
 
+**As built (steps 4 and 5, 22 December 2026; the changes are Claude's calls).** `contest.ts`, `stations.ts` and
+`ashore.ts`. What differs from 3.4 to 3.6:
+
+- *Pulling out*, which the user was promised and the design had only as the end of cover (call 16): a covering or
+  barrier force goes home for its losses, or when what is believed near it is too strong (`pullsOut`; the shares are in
+  `doc/ai.md`).
+- A force in the enemy's day splits the daylight its risk order allows between going in and coming out, so the sum is
+  what the weighing counted; one that cannot then have an hour of the night does not go in.
+- An attack ashore, once begun, goes on until it has lost its quarter. With the odds asked again each day it would end
+  the day the staff learnt the truth, which is not the battle of October 1942 worked through in 3.4. Broken off, it is
+  taken up again after a day if the odds are there: a landing at one and a half to one loses more than a quarter in
+  winning.
+- Men out of supplies lose 0.003 of their number a day, garrison and landing alike, as `bases-design.md` 4.0 has it.
+- A contest has a station only once it is fought ashore, or is the side's own: a landing yet to be made has its cover.
+- A relief (`reinforce`) into a base with the enemy ashore is weighed, and has a covering force.
+- The staging base and fast battleships' station are built with the runs and the bombardment (steps 6 and 8).
+
 ### 3.7 Fast runs
 
 Files: `src/sim/ai/contest.ts`; `ai/theatre.ts` (`hourOfMissions`); `land/invasion.ts`; `unit/taskForce.ts`;
@@ -1027,6 +1099,42 @@ loaded with 900 men, arrive between two and four hours after dusk, land them and
 noon, having never been in port at Guadalcanal; where the day is the side's own, no run is formed and transports go;
 a run met twice goes with drums the third time and a fifth of its stores are landed; a loaded destroyer has no
 torpedo reloads until she is back in port; `off` brings men away.
+
+**As built (step 6, 22 December 2026; the changes are Claude's calls).** `runs.ts` and `redeploy.ts`, for 3.7 and 3.9.
+
+- The day is `ours` only by a field of the side's within `DAY_DANGER_NMI`, as 3.4 says; the weighing (3.2) counts fighters
+  that reach a base from further off as cover. By their radius Rabaul's fighters would have held the day at
+  Guadalcanal, and no run would have been made.
+- Where runs go in, no transports do, until a bombardment (3.8). A relief is otherwise weighed as a landing is.
+- Ships at a port that serves more than one contest are kept for all of them together, not for one against another.
+- A staging base may hold the ships its oil fills once, not half that: 2,000 tons would have let two destroyers lie there.
+- The first run of a landing carries `FEWEST_MEN` or waits. As sized by the ships that lay there, two destroyers put 300
+  men on Guadalcanal.
+- Warships carry stores for the player too, and leave their reloads ashore for it: `liftOf` in `data/lift.ts`.
+- Men are gathered by what the nearest base can spare a day, not by one base with all that is wanted.
+- `ferryLift` brings troopships also to where men wait to be gathered or a formation is due to leave.
+- The later stations in the data are nearly all before June 1942, so a war from 8 June 1942 has few planned moves.
+
+**Mended (23 December 2026; Claude's calls).** Reliefs and parties of builders stopped for want of ships. Troopships lay
+where the last convoy had left them; the daily ferry (`ferryLift`) sent them only to bases a landing would be staged
+from, asked for no more than the first of several wants of a base, and took none from another such base however many lay
+idle there. Now it also serves the base a relief or builders would come from, asks for the largest want of each, and takes
+what a base has over from its own men's need. A base that may not send its men is not sent ships for them. And builders
+go as a party out of a division (`expedition`, `detach`), where the whole formation, or none, went before.
+
+The ships themselves were lost in the first weeks: in one war 97 of the Allies' 134 by day 60, 39 of them in one relief of
+Kota Bharu ordered on the opening day and 18 sent empty to Subic Bay under Japan's torpedo bombers. So, for both sides
+(Claude's calls):
+
+- Empty troopships are weighed as a troop movement without escort is, and stay where they are if it is not a go.
+- Builders for a base nobody fights for, and men gathered at the staging base of a run, are weighed too, as a troop
+  movement with their escort alone; they went unweighed before.
+- Men on their way to a base of the side's are weighed again every six hours until they are six hours from it, by what is
+  then believed and with the force as it is, and turn back if it is no longer a go (`reliefStopped`). One the player has
+  ordered goes on. Landings are not weighed again: they sail with their covering forces for a place the enemy holds.
+- Merchantmen count as one in a force's worth, however many go: 39 steamers had stood for 23.
+- A dozen fighters were cover against any number of aircraft. Now there must also be one for each four the enemy is
+  believed to have in reach (`COVER_FOR_EACH`; judgement).
 
 ### 3.8 Bombardment
 
@@ -1130,6 +1238,18 @@ aircraft the field truly held; the staff sends two such battleships where one's 
 through the day, never unscreened, never where the weighing says hold; a convoy turns back where the field is not
 believed out.
 
+**As built (step 8, 22 December 2026; the changes are Claude's calls).** `combat/bombard.ts` and `ai/bombardment.ts`.
+
+- The command is `OrderBombardment { taskForceId, baseId, stop? }`, as `bases-design.md` 4.0 has it, with only the airfield
+  as its target.
+- A ship of the Kongō class has 80 rounds a gun in the data, not the 100 this section reckoned with, so 0.6 of them would
+  be 768 rounds and not the 973 fired. The guns fire 61 rounds each instead, which is what those ships fired, and never
+  more than 77% of what a ship has.
+- The fast battleships go to their harbour on the staff's day (`dayOfHeavies`), and no slower ones.
+- "A convoy gathered and waiting" is men wanted ashore, `FEWEST_MEN` of them at the staging base.
+- The convoy timed on a bombardment is not held by its weighing, which counts his aircraft as they are when it sails;
+  the check before dawn is what stops it.
+
 ### 3.9 Troops: each formation's plan, and moves between bases
 
 File: `src/sim/ai/redeploy.ts`, with tests; `ai/theatre.ts` (`launch`, `expedition`, `hourOfMissions`).
@@ -1206,6 +1326,21 @@ Tests: a strip finished at a contested base has fighters ordered to it next day 
 weight within reach; a squadron 2,000 miles back comes up in hops; no squadron is moved to a field out of use or
 with the enemy winning ashore; the rear fleet base keeps 12 fighters; with the switch off on the player's side
 nothing of his moves.
+
+**As built (step 10, 22 December 2026; the changes are Claude's calls).** `ai/squadrons.ts`, a file of its own beside
+`redeploy.ts`.
+
+- A plan of the kind `airMove` names the squadrons on their way (`squadrons`), so that one stopping at a harbour on the
+  way is not kept there or sent elsewhere.
+- No squadron goes to a base with nobody to hold it.
+- Squadrons flown out of a field being lost are not counted in the three moves a day.
+- By the ferry range of `planFlight` no single-engined American fighter of 1942 can fly from Espiritu Santo to
+  Guadalcanal, as 24 of Saratoga's did on 4 September 1942 (2.3). The range is the air job's and is left alone.
+- Since 23 December 2026 the nearest open field to a landing held for want of cover from the air is wanted 40 fighters,
+  if it is within 500 miles, and only those with the radius to reach the place are sent (`Field.covers`; Claude's call).
+- Since the same day the moves are ordered at 18:00 Greenwich time, not at midnight (`hourOfSquadrons`). Midnight is nine
+  in the morning in Tokyo, when most squadrons have aircraft up, and only a whole squadron moves: at the hour looked at in
+  one war neither side could start one, and at 18:00 both started the most a day allows.
 
 ### 3.11 Convoys routed by danger
 
@@ -1299,6 +1434,20 @@ convoy's way off it for a navy that routes by its losses and not for one that do
 danger of 0.4 sails with four escorts where there are four; `dangerAt` is unchanged by moving enemy ships the side
 has no contact on.
 
+**As built (step 9, 22 December 2026; the changes are Claude's calls).** `logistics/routing.ts`.
+
+- A leg's length and danger are those of its real way by sea, not of the straight line: the straight line is only the
+  first guess, and a leg the cheapest chain wants is found by sea before the chain is taken, four chains at the most.
+- No leg is shorter than 200 miles (`LEG_LEAST_NMI`): Kobe by way of Kure is the same way as Kobe direct.
+- The practice files are named as the air practice ones are, for the navy and the year or month (`japan-1941`,
+  `japan-1943-11`).
+- Runs, bombardments, barriers, carriers after a contact and forces sent to meet an enemy take the shortest way;
+  convoys, landings, reinforcements, oilers, forces going from port to port and, since 23 December 2026, carriers on a
+  raid and covering forces the safest.
+- An oiler still keeps 300 miles from an enemy port or airfield and still has an escort 300 miles from her side's bases;
+  the danger on the way is added to those two rules of step 1 and does not replace them.
+- The list of dangers and of the side's own covering fields is in the estimate (`dangers`, `covers`).
+
 ### 3.12 The opening
 
 Files: `src/sim/data/schema.ts`, `src/sim/war/scenario.ts`, `src/sim/logistics/supply.ts` (`openStocks`),
@@ -1351,6 +1500,11 @@ things would be needed and neither is here: the unit data job to say what part o
 Tests: in a war from 8 December 1941, men are going ashore at Kota Bharu in the first hour and the base has the
 enemy ashore that day; Aparri and Guam are landed on by the 10th in at least two seeds of three; the Takumi
 Detachment is in no garrison while it is aboard; the data check refuses a force with more men than lift.
+
+**As built (22 December 2026).** The record settles Kota Bharu another way: the ships had left at 06:00 local time, an
+hour and a half before the war's instant, with the men ashore (`doc/data/sources.md`). So in place of `landing` a force
+has `ashore`: the men it had landed on an enemy base, fighting there as the war opens. Vigan, Legaspi and Makin are in
+too, their sources opened since. The garrison is now the 8th Indian Brigade, 6,000 men, not the whole division.
 
 ### 3.13 What the player sees, and can overrule
 
@@ -1683,9 +1837,14 @@ air staff's strikes.
 
 ## 9. The calls
 
-All of these are Claude's calls, made while designing. None is the user's yet.
+All of these were Claude's calls, made while designing. The four of 9.1 are the user's now; the rest are Claude's still.
 
 ### 9.1 The four that need the user's answer
+
+**Answered by the user, 22 December 2026: yes to all four, as the design took them.** (1) The men ashore attack or
+hold. (2) Japan's convoys are guarded as poorly as they were until 15 November 1943. (3) Each staff knows the enemy's
+fleet list as the war opens, not where the ships are. (4) The two switches, for air units' and troops' moves, are
+there and start as "Fleet operations" starts.
 
 Each has the answer this document took, so the build can start; a different answer changes the step named.
 

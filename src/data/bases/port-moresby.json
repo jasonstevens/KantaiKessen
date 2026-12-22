@@ -12,6 +12,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 500,
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -58,7 +67,8 @@
     "Position checked against Wikipedia, \"Port Moresby\" (https://en.wikipedia.org/wiki/Port_Moresby): -9.479, 147.149, 2 nautical miles away.",
     "D. McCarthy, South-West Pacific Area: First Year (Australia in the War of 1939-1945, Army, vol. 5), chapter 2 (https://www.awm.gov.au/collection/C1417310): four 3.7-inch guns on Tuaguba Hill and three mobile 3-inch stations in March 1942.",
     "E. Simmonds and N. Smith, Echoes over the Pacific (1995), pp. 79-81 (https://www.pastmasters.org.au/uploads/2/6/7/5/26751978/echoesrrws_-_radar_stn_paper.pdf): No. 29 Radar Station on the air from 18 March 1942, poor for its first year and seeing 140 miles only from January 1943.",
-    "indicatorloops.com, \"Port Moresby\" (http://indicatorloops.com/pm_guns.htm): Paga Battery's two 6-inch guns."
+    "indicatorloops.com, \"Port Moresby\" (http://indicatorloops.com/pm_guns.htm): Paga Battery's two 6-inch guns.",
+    "Unloading: S. Milner, Victory in Papua (U.S. Army in World War II, 1957), ch. 7 (https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/USA-P-Papua-7.html), opened 22 December 2026: about 500 tons a day at first, and nine times that later."
   ],
   "notes": "Its radar's range is the shorter figure of the Air Force's sets (50 to 75 miles), as the station worked badly until January 1943."
 }

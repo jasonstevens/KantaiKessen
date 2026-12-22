@@ -17,6 +17,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -134,7 +143,8 @@
     "R. D. Heinl, The Defense of Wake (USMC, 1947), pp. 6-12 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Wake/index.html): one narrow runway fit for fighters, no radar, and the guns.",
     "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941. It lists twelve 3-inch guns; only six had men to fight them and only those are entered.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 158 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): tanks for 150,000 barrels of petrol, 20,000 of fuel oil and 6,000 of diesel oil.",
-    "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): the Japanese garrison's guns by kind."
+    "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): the Japanese garrison's guns by kind.",
+    "Ground: Wikipedia, \"Wake Island\" (https://en.wikipedia.org/wiki/Wake_Island), opened 22 December 2026: a coral atoll of three islets."
   ],
   "notes": "The runway's length and surface are my estimate. The day the Japanese garrison's guns were in place was not found: the middle of 1943 is my estimate; its 20 mm and 13.2 mm guns are not counted in the table."
 }

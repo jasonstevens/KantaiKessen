@@ -20,5 +20,5 @@
   "sources": [
     "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 6, 575 men of it with the Kimura Detachment at Legaspi (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-6.html)"
   ],
-  "notes": "With the convoy that left Palau on 8 December. At sea on 8 December 1941: an opening force has no field for the troops it carries, so it is entered ashore at the port it left. Still unsourced: its whole strength."
+  "notes": "With the convoy that left Palau on 8 December. The 575 at sea for Legaspi open the war aboard (`scenarios/1941-12-08/japan.json`), the rest at Palau. Still unsourced: its whole strength."
 }

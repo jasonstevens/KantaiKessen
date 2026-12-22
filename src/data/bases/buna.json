@@ -22,6 +22,21 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1942-11-01"
+      }
+    ],
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -31,7 +46,8 @@
     "Position checked against Wikipedia, \"Buna Airfield\" (https://en.wikipedia.org/wiki/Buna_Airfield): -8.667, 148.400, 2 nautical miles away.",
     "Wikipedia, \"Invasion of Buna–Gona\" (https://en.wikipedia.org/wiki/Invasion_of_Buna–Gona): the landing of 21 July 1942.",
     "S. Milner, Victory in Papua (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/index.html): the airfield taken by 27 December 1942, the last of Buna on 2 January 1943.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Buna–Gona\" (https://en.wikipedia.org/wiki/Battle_of_Buna%E2%80%93Gona), opened 22 December 2026: swamp and jungle, with hundreds of bunkers in depth (counted from November 1942: mine)."
   ],
   "notes": "Japan used its strip from August 1942, which is not entered: a base has one opening day."
 }

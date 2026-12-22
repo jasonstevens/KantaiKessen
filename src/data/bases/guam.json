@@ -22,6 +22,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 5000,
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -185,7 +194,9 @@
     "H. I. Shaw, B. C. Nalty and E. T. Turnbladh, Central Pacific Drive (History of U.S. Marine Corps Operations in World War II, vol. 3), pp. 436-447 (https://www.ibiblio.org/hyperwar/USMC/III/USMC-III-VI-1.html): the six old 7-inch guns taken away before the war, leaving no American guns; Agana's field working by the summer of 1944.",
     "Wikipedia, \"Battle of Guam (1944)\" (https://en.wikipedia.org/wiki/Battle_of_Guam_(1944)): Orote 4,500 feet, Agana 5,000.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 345-352 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Orote in use on 29 July 1944, North Field's first strip on 3 February 1945.",
-    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)"
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Ground: Wikipedia, \"Battle of Guam (1944)\" (https://en.wikipedia.org/wiki/Battle_of_Guam_(1944)), opened 22 December 2026: thick jungle and hills.",
+    "Unloading: P. A. Crowl, Campaign in the Marianas (U.S. Army in World War II, 1960), ch. 17 (https://www.ibiblio.org/hyperwar/USA/USA-P-Marianas/USA-P-Marianas-17.html), opened 22 December 2026: about 5,000 tons a day over the beaches in the first eight days."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 270 metres off, at the nearest open water. Its field for land aircraft was left out before 22 December 2026. The day Orote first flew aircraft under Japan was not found: 1 June 1944 is my estimate, from the record that the fields were being rushed to completion that spring. Of the two counts of guns, the lower is entered for each kind except the 25 mm (sixty by Colonel Takeda; four were taken). The 15 cm guns are entered as the 40-calibre pattern, their mark not being given. Only one defence battalion's guns are entered for the 9th and 14th together. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

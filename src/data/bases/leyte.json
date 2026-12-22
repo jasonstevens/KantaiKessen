@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -30,6 +39,7 @@
     "Position checked against Wikipedia, \"Daniel Z. Romualdez Airport\" (https://en.wikipedia.org/wiki/Daniel_Z._Romualdez_Airport): 11.228, 125.028, 2 nautical miles away.",
     "Wikipedia, \"Tacloban\" (https://en.wikipedia.org/wiki/Tacloban): the landing of 25 May 1942.",
     "Wikipedia, \"Leyte–Samar Naval Base\" (https://en.wikipedia.org/wiki/Leyte–Samar_Naval_Base) and https://www.ibiblio.org/hyperwar/USA/USA-P-Return/index.html, M. H. Cannon, Leyte: The Return to the Philippines: the landing of 20 October 1944.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Leyte\" (https://en.wikipedia.org/wiki/Battle_of_Leyte), opened 22 December 2026: a heavily forested mountain range between two plains."
   ]
 }

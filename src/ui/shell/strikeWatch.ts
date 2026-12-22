@@ -52,7 +52,8 @@ function attackStatus(attack: AttackView, own: boolean, time: number): string {
   if (gone.length === 0) return `${plural(sections, 'section')} going in`
   const run = `${gone.length} of ${plural(sections, 'section')} in`
   const field = attack.base?.what === 'airfield'
-  const struck = field ? `${plural(wrecked, 'aircraft', 'aircraft')} ${own ? 'claimed' : 'wrecked'} on the ground` : own ? `${plural(hits, 'hit')} claimed` : plural(hits, 'hit')
+  // What a raid on guns, stores or men did is in its report.
+  const struck = attack.base && ['guns', 'stores', 'troops'].includes(attack.base.what) ? 'bombs away' : field ? `${plural(wrecked, 'aircraft', 'aircraft')} ${own ? 'claimed' : 'wrecked'} on the ground` : own ? `${plural(hits, 'hit')} claimed` : plural(hits, 'hit')
   const lost = own ? `${downed} lost to flak` : `${downed} shot down`
   return `${attack.ended !== undefined && attack.ended <= time ? 'attack over' : run}: ${struck}, ${lost}`
 }
@@ -122,7 +123,7 @@ export function watchedStrike(view: SideView, watched: Watched): WatchedStrike |
   const base = raid.attack?.base
   const baseName = base && view.bases.find(each => each.id === base.id)?.name
   const nearest = nearestForce(view, raid.position)
-  const what = force?.name ?? (base ? `${base.what === 'airfield' ? 'the airfield at ' : base.what === 'locks' ? 'the locks at ' : 'the ships at '}${baseName ?? 'the base'}` : 'our ships')
+  const what = force?.name ?? (base ? `${base.what === 'airfield' ? 'the airfield at ' : `the ${base.what} at `}${baseName ?? 'the base'}` : 'our ships')
   const status = raid.attack ? `attacking ${what}, ${attackStatus(raid.attack, false, view.time)}` : raid.met && raid.met.engaged > 0 ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
   return { position: force?.position ?? base?.position ?? raid.position, title: `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, heights: raidHeights(raid), close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
 }

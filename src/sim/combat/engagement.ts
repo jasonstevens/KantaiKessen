@@ -1,5 +1,6 @@
 import { type ForceShips, chooseTarget, forceAi, guideOf, steer, torpedoTarget } from '../ai/battleAi.ts'
 import { radarFit } from '../detect/contacts.ts'
+import { claimAfterAction, struckInAction, watchStruck } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sighting.ts'
 import type { ShipClass, ShipType } from '../data/schema.ts'
@@ -9,7 +10,7 @@ import type { Engagement, ShipBattle, ShipState, SightKind, SimState, World } fr
 import { actionEnds, actionGoesOn, doctrineOf } from '../unit/admiral.ts'
 import { type TaskForce, rejoinRoute } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
-import { isLand, segmentIsClear } from '../world/landMask.ts'
+import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type Weather, weatherAt } from '../world/weather.ts'
 import { condition, damageActive, damageStep, modelOf } from './damage.ts'
@@ -42,7 +43,7 @@ const CAUGHT_SHIP_SECONDS = 300
  * Guns in action fired at this share of the rate their mounts could sustain: each salvo waited on the fall of the
  * last. Chokai's column fired about a round a gun a minute at Savo Island from guns rated at three or four.
  */
-const ACTION_RATE = 0.4
+export const ACTION_RATE = 0.4
 /**
  * Laid and spotted by radar as a drill, they fired on without waiting on it: rapid continuous fire. Washington fired 42
  * rounds of 16-inch in three minutes on 14 November 1942, 1.6 a gun a minute from guns rated at two.
@@ -232,11 +233,14 @@ export function updateEngagements(state: SimState, world: World): void {
     }
   }
   for (const engagement of state.engagements) {
-    if (!kept.includes(engagement) && engagement.lastFire !== undefined) endBattle(state, engagement)
+    if (!kept.includes(engagement) && engagement.lastFire !== undefined) endBattle(state, world, engagement, ships)
   }
   // A force under air attack keeps its ships' places (`air/action.ts`).
   for (const action of state.airActions) engaged.add(action.taskForceId)
-  for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) leaveBattle(world, taskForce, shipsIn(taskForce))
+  for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) {
+    claimAfterAction(state, world, shipsIn(taskForce))
+    leaveBattle(world, taskForce, shipsIn(taskForce))
+  }
   state.engagements = kept
   // The war steps by the second while anything is fired or in flight, or any ship has an enemy she could fire on.
   for (const engagement of kept) {
@@ -250,7 +254,8 @@ export function updateEngagements(state: SimState, world: World): void {
   else delete state.hot
 }
 
-function endBattle(state: SimState, engagement: Engagement): void {
+function endBattle(state: SimState, world: World, engagement: Engagement, ships: ReadonlyMap<string, ShipState>): void {
+  claimAfterAction(state, world, state.taskForces.flatMap(taskForce => (engagement.taskForceIds.includes(taskForce.id) ? taskForce.shipIds.flatMap(id => ships.get(id) ?? []) : [])))
   actionEnds(state, engagement)
   for (const taskForce of state.taskForces) {
     if (engagement.taskForceIds.includes(taskForce.id)) tell(state, { side: taskForce.side, kind: 'battleEnds', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
@@ -331,15 +336,15 @@ export function lookOut(state: SimState, world: World, engagement: Engagement, f
         if (!shipClass) continue
         const nmi = rangeYards(battle.position, watcher.battle.position) / YARDS_PER_NMI
         let how: SightKind | undefined
-        if (!screen.blocks(watcher.battle.position, battle.position)) {
-          let reach = reaches.get(shipClass.type)
-          if (reach === undefined) reaches.set(shipClass.type, (reach = fireRange(sightingRanges(height, watcher.side, shipClass.type, sky.light, sky.weather))))
-          if (nmi <= reach) how = 'eye'
-          else if (night && lit.has(ship.id) && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'eye'
-          // Behind a searchlight only the light can be seen: something to fire at, and nothing to range on.
-          else if (night && battle.searchlight !== undefined && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) how = 'flash'
-          else if (night && battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'flash'
-        }
+        let reach = reaches.get(shipClass.type)
+        if (reach === undefined) reaches.set(shipClass.type, (reach = fireRange(sightingRanges(height, watcher.side, shipClass.type, sky.light, sky.weather))))
+        if (nmi <= reach) how = 'eye'
+        else if (night && lit.has(ship.id) && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'eye'
+        // Behind a searchlight only the light can be seen: something to fire at, and nothing to range on.
+        else if (night && battle.searchlight !== undefined && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) how = 'flash'
+        else if (night && battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'flash'
+        // Smoke hides her: asked last, of the few near enough to be seen at all.
+        if (how && screen.blocks(watcher.battle.position, battle.position)) how = undefined
         if (how !== 'eye' && radarWorks) {
           const reach = Math.min(15, radarRangeNmi(radar.rangeNmi, shipClass.type))
           if (nmi <= reach && (nmi <= reach * LAND_BLINDS || !landBehind(world, watcher.battle.position, battle.position))) how = 'radar'
@@ -530,7 +535,7 @@ function moveUnderAirAttack(state: SimState, world: World, seconds: number, ship
       const now = condition(found.shipClass, found.model, ship.damage)
       const before = battle.position
       moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
-      if (battle.position !== before && !segmentIsClear(world.mask, before, battle.position)) {
+      if (battle.position !== before && distanceNmi(before, battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, battle.position)) {
         battle.position = before
         battle.speedKnots = 0
       }
@@ -570,6 +575,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     if (seconds > 1 || state.time % 5 === 0) {
       for (const force of illuminate(state, world, forces, lighting)) fired(state, engagement, forces, force.taskForce)
       lookOut(state, world, engagement, forces, sky)
+      for (const force of forces) watchStruck(force.ships, ships)
     }
     for (const force of forces) closeUp(state, force, forces.filter(other => other.taskForce.side !== force.taskForce.side))
     laySmoke(state, world, forces, sky.weather, seconds)
@@ -596,7 +602,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         const before = battle.position
         moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
         // She would run aground: she is stopped short of the land, where she was.
-        if (battle.position !== before && !segmentIsClear(world.mask, before, battle.position)) {
+        if (battle.position !== before && distanceNmi(before, battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, battle.position)) {
           battle.position = before
           battle.speedKnots = 0
         }
@@ -640,7 +646,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         force.taskForce.heading = guide.battle.heading
       }
     }
-    if (engagement.lastFire !== undefined && state.time - engagement.lastFire > QUIET_SECONDS) endBattle(state, engagement)
+    if (engagement.lastFire !== undefined && state.time - engagement.lastFire > QUIET_SECONDS) endBattle(state, world, engagement, ships)
   }
   moveUnderAirAttack(state, world, seconds, ships, inBattle)
 
@@ -664,6 +670,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       const calibreMm = world.data.guns[salvo.gun]?.calibreMm ?? 127
       const side = firer?.side ?? (target.side === 'japan' ? 'allies' : 'japan')
       if (result.hits > 0) {
+        struckInAction(state, firer, target)
         // Hits shake a ship's own shooting: smoke, shock and men down at the directors and guns.
         // A searchlight is shot out, or put out under fire.
         if (target.battle) {
@@ -685,6 +692,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     for (const event of stepTorpedoes(state, world, inBattle, seconds)) {
       const struck = ships.get(event.shipId)
       if (event.kind === 'hit') {
+        if (struck && event.firerId !== undefined) struckInAction(state, ships.get(event.firerId), struck)
         if (event.air) countAirHit(state, event.air, event.position)
         state.effects.push({ time: state.time, kind: 'torpedoHit', position: event.position, side: event.side })
         if (struck) report(state, world, struck, 'by a torpedo')

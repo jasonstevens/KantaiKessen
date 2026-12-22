@@ -300,6 +300,21 @@ export const sensorSchema = z.strictObject({
   ...sourced,
 })
 
+/**
+ * How a navy guarded its merchant shipping from a day (`doc/simulation/logistics.md`, "Routed by danger"). A navy's
+ * practice on a day is its latest entry on or before it.
+ */
+export const shippingPracticeSchema = z.strictObject({
+  navy,
+  /** The day this practice came in. */
+  from: date,
+  /** The most escorts it gave one convoy. */
+  escortsMost: z.number().int().min(0),
+  /** Whether its routing staff moved convoys off waters where ships had been lost. */
+  routesByLosses: z.boolean(),
+  ...sourced,
+})
+
 export const shipSchema = z.strictObject({
   name: z.string().min(1),
   class: id,
@@ -611,6 +626,16 @@ export const EMPLACEMENTS = [
   'turret',
 ] as const
 
+/** What a port's cargo goes ashore over. One per line, in name order. */
+export const UNLOADING_OVER = [
+  'beach',
+  'lighters',
+  'wharves',
+] as const
+export type UnloadingOver = (typeof UNLOADING_OVER)[number]
+
+export type Emplacement = (typeof EMPLACEMENTS)[number]
+
 /** What a base's gun could fire on. One per line, in name order. */
 export const GUN_ROLES = [
   /** Aircraft only. */
@@ -622,6 +647,17 @@ export const GUN_ROLES = [
 ] as const
 
 /** What a field's runways were made of. One per line, in name order. */
+/** What the ground a base stands on is like to fight over (`land/ground.ts`). */
+export const GROUND_KINDS = [
+  /** Hills, jungle, swamp or caves, with country to fall back to. */
+  'broken',
+  /** Too small to have anywhere to fall back to. */
+  'islet',
+  /** Easily crossed, with country to fall back to. */
+  'open',
+] as const
+export type GroundKind = (typeof GROUND_KINDS)[number]
+
 export const FIELD_SURFACES = [
   /** Crushed and rolled coral. */
   'coral',
@@ -646,6 +682,26 @@ export const baseSchema = z.strictObject({
     'fleetBase',
     'harbour',
   ]),
+  /**
+   * The ground a fight for it is on: its kind, and the fortified defences prepared there, by whose men they were and
+   * the day they are counted from (left out, before the war opened). It describes the place and never how a fight went.
+   */
+  ground: z.strictObject({
+    kind: z.enum(GROUND_KINDS),
+    prepared: z.array(z.strictObject({ navy, from: date.optional() })).min(1).optional(),
+    /** "recorded" where an opened source describes it; "generated" where worked out from the land mask (`scripts/buildGround.ts`). */
+    fix: z.enum(['generated', 'recorded']),
+  }),
+  /**
+   * How cargo goes ashore there, and the tons of it in a day the port could work: at its wharves, by lighter from an
+   * anchorage, or over a beach. The earliest rate the record gives, as what its holders built there later is not modelled.
+   */
+  unloading: z.strictObject({
+    over: z.enum(UNLOADING_OVER),
+    tonsPerDay: z.number().positive(),
+    /** "recorded" where an opened source gives the rate; "generated" from the port's kind (`scripts/buildGround.ts`). */
+    fix: z.enum(['generated', 'recorded']),
+  }),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
   dockTons: z.number().positive().optional(),
   /**
@@ -760,6 +816,9 @@ export const baseSchema = z.strictObject({
   ...sourced,
 })
 
+/** A formation, or so many of its men, with a force at sea when the war opens. */
+const aboard = z.strictObject({ unit: id, men: z.number().int().positive().optional() })
+
 /** A group of ships at sea when the war opens. */
 const scenarioForce = z.strictObject({
   name: z.string().min(1),
@@ -782,6 +841,16 @@ const scenarioForce = z.strictObject({
    */
   fuel: z.record(id, z.strictObject({ share: z.number().min(0).max(1), extraTons: z.number().positive().optional() })).optional(),
   fuelNotes: z.string().optional(),
+  /** The transports and cargo ships in company, by class. */
+  merchants: z.record(id, z.number().int().positive()).optional(),
+  /** The formations aboard: a whole formation, or so many of its men where the rest were elsewhere. */
+  troops: z.array(aboard).min(1).optional(),
+  /** Supplies aboard, where on record; otherwise what the staff would load for the men aboard. */
+  suppliesTons: z.number().positive().optional(),
+  /** What it had been ordered to do, where that is on record. */
+  mission: z.strictObject({ kind: z.enum(['cover', 'invade', 'reinforce']), base: id }).optional(),
+  /** The men it had put ashore on a base of the enemy's before the war opens, still fighting for it then. */
+  ashore: z.strictObject({ base: id, troops: z.array(aboard).min(1) }).optional(),
   notes: z.string().optional(),
 })
 
@@ -861,6 +930,8 @@ export const craftSchema = z.strictObject({
   sonar: z.boolean().optional(),
   /** What one craft lands or carries. */
   carries: z.strictObject({ troops: z.number().int().positive().optional(), cargoTons: z.number().positive().optional() }).optional(),
+  /** Tracked: it crosses a reef and climbs the beach (`doc/simulation/land.md`, "Reefs and the beach"). */
+  amphibious: z.literal(true).optional(),
   crew: z.number().int().positive(),
   ...sourced,
 })
@@ -1002,6 +1073,7 @@ export type Craft = z.infer<typeof craftSchema>
 export type Crews = z.infer<typeof crewsSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
+export type GunRole = (typeof GUN_ROLES)[number]
 export type Merchant = z.infer<typeof merchantSchema>
 export type NightFighting = z.infer<typeof nightFightingSchema>
 export type NightLights = (typeof NIGHT_LIGHTS)[number]
@@ -1009,6 +1081,7 @@ export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
 export type RangeTable = z.infer<typeof rangeTableSchema>
+export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
 export type Navy = (typeof NAVIES)[number]
 export type ShipType = (typeof SHIP_TYPES)[number]
 
@@ -1031,6 +1104,7 @@ export interface GameData {
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
+  shippingPractice: Record<string, ShippingPractice>
   torpedoes: Record<string, Torpedo>
   whatIfs: Record<string, WhatIf>
 }
@@ -1056,6 +1130,7 @@ export const DATA_KINDS = {
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,
+  shippingPractice: shippingPracticeSchema,
   torpedoes: torpedoSchema,
   whatIfs: whatIfSchema,
 } as const

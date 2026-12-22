@@ -141,7 +141,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
-            {base && <button type="button" className="primary" onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
+            {base && <button type="button" className="primary" disabled={taskForce.unloading?.base === base.id} {...whyTip(`Enter port at ${base.name}`, taskForce.unloading?.base === base.id && 'Its cargo is going ashore: it goes in when it is empty.')} onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
             {alongside.map(other => (
               <button key={other.id} type="button" onClick={() => props.onJoin(other.id)}>Join {other.name}</button>
             ))}

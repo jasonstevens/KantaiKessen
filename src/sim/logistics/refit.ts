@@ -5,6 +5,7 @@ import type { ShipState, SimState, World } from '../state.ts'
 import { addAirGroup, addFloatplanesTo } from '../war/scenario.ts'
 import { syncRebuilds } from './rebuild.ts'
 import { fillMagazines } from './supply.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * Minor refits (`doc/simulation/logistics.md`, "Minor refits"). A ship's record lists the fits she took in history,
@@ -53,7 +54,7 @@ export function refitDue(state: SimState, data: GameData, ship: ShipState): Refi
 export function atYard(state: SimState, data: GameData, ship: ShipState): boolean {
   if (ship.taskForceId !== undefined || ship.base === undefined) return false
   const base = state.bases.find(each => each.id === ship.base)
-  return data.bases[ship.base]?.port === 'fleetBase' && base !== undefined && base.side === ship.side && !base.ashore
+  return data.bases[ship.base]?.port === 'fleetBase' && base !== undefined && base.side === ship.side && !pressed(data, base)
 }
 
 /** Takes a ship in hand for her refit. Time she was already to spend under repair runs alongside it. */

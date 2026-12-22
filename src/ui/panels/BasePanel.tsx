@@ -5,6 +5,7 @@ import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import { formatPosition } from '../format.ts'
 import { SIDE_LABELS } from '../labels.ts'
+import { BaseFields } from './BaseFields.tsx'
 import { BaseLoading } from './BaseLoading.tsx'
 import { BaseStocks } from './BaseStocks.tsx'
 import { PanelFrame, type PanelTab, type PanelTile } from './PanelFrame.tsx'
@@ -20,8 +21,10 @@ interface BasePanelProps {
   /** The side's flotillas lying here, and all the bases, to send one on. */
   flotillas: readonly FlotillaView[]
   bases: readonly BaseView[]
+  time: number
   onForm: (shipIds: string[], name: string, loading: Loading) => void
-  onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
+  onLandOrders: (attack: boolean | null) => void
+  onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number, men: number) => void
   onRebuild: (shipId: string, classId: string) => void
   onDeferRefit: (shipId: string, defer: boolean) => void
   onKeepShip: (shipId: string, keep: boolean) => void
@@ -54,11 +57,13 @@ export function BasePanel(props: BasePanelProps) {
   const sailing = picked.length + merchants
   const hasCargo = base.shipping.length > 0 || base.garrison.length > 0 || flotillas.length > 0
   const own = base.side === side
-  const [tab, setTab] = useState<BaseTab>(props.openOn === 'air' && props.aircraftReady === undefined ? 'ships' : (props.openOn ?? 'ships'))
+  // A field still being built shows there before it has any aircraft.
+  const hasAir = props.aircraftReady !== undefined || (base.fields?.each.length ?? 0) > 0
+  const [tab, setTab] = useState<BaseTab>(props.openOn === 'air' && !hasAir ? 'ships' : (props.openOn ?? 'ships'))
   const tabs: PanelTab<BaseTab>[] = own
     ? [
         { id: 'ships', label: 'Ships' },
-        ...(props.aircraftReady !== undefined ? [{ id: 'air' as const, label: 'Air operations' }] : []),
+        ...(hasAir ? [{ id: 'air' as const, label: 'Air operations' }] : []),
         { id: 'stocks', label: 'Stocks' },
         { id: 'garrison', label: 'Garrison' },
       ]
@@ -109,7 +114,7 @@ export function BasePanel(props: BasePanelProps) {
         </form>
       )}
     >
-      {!own && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />}
+      {!own && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} />}
       {own && tab === 'ships' && (
         <>
           {base.ships.length === 0 && <p className="hint">No ships in port.</p>}
@@ -139,9 +144,10 @@ export function BasePanel(props: BasePanelProps) {
           {canForm && hasCargo && <BaseLoading base={base} flotillas={flotillas} loading={loading} onChange={setLoading} />}
         </>
       )}
+      {own && tab === 'air' && base.fields && <BaseFields fields={base.fields} damage={damage} time={props.time} />}
       {own && tab === 'air' && air}
-      {own && tab === 'stocks' && <BaseStocks part="stocks" base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />}
-      {own && tab === 'garrison' && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />}
+      {own && tab === 'stocks' && <BaseStocks part="stocks" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} />}
+      {own && tab === 'garrison' && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} />}
     </PanelFrame>
   )
 }

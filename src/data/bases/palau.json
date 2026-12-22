@@ -12,6 +12,21 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1944-08-01"
+      }
+    ],
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -52,7 +67,8 @@
     "Position checked against Wikipedia, \"Koror\" (https://en.wikipedia.org/wiki/Koror): 7.342, 134.477, 2 nautical miles away.",
     "F. O. Hough, The Assault on Peleliu (USMC, 1950), pp. 11-64 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Peleliu/USMC-M-Peleliu-2.html): Peleliu's field \"long in operation\", the strip building on Ngesebus, the reef, and four 5-inch guns with lighter dual-purpose guns.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 328 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): Peleliu's two runways in an X, a new strip on Ngesebus, and American flying day and night from Peleliu by the end of September 1944.",
-    "Still from memory, with no source found: its airfield, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its airfield, its seaplane station and its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Battle of Peleliu\" (https://en.wikipedia.org/wiki/Battle_of_Peleliu), opened 22 December 2026: a \"honeycomb\" of some 500 limestone caves, bunkers and tunnels (counted from August 1944: mine)."
   ],
   "notes": "The guns are those of Peleliu only; what defended the harbour at Koror was not found."
 }

@@ -7,7 +7,8 @@ import { buildView } from '../view.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
-import { BASE_FLAK, CAP_COVER_NMI } from './attack.ts'
+import { fireOn, flakAt } from '../land/guns.ts'
+import { CAP_COVER_NMI } from './attack.ts'
 import { planFlight } from './flights.ts'
 import { flightCount } from './squadrons.ts'
 import { ATTACK_NMI, comesInFrom, releaseTime } from './strike.ts'
@@ -153,7 +154,8 @@ describe('a raid on an airfield as it goes in', () => {
       damage = after
     }
     for (const section of attack.sections) {
-      expect(section.run!.fire).toBe(BASE_FLAK)
+      // Its share of the base's guns, by the way it came in (`doc/bases-design.md`, 4.2).
+      expect(section.run!.fire).toBe(fireOn(flakAt(state, world, state.bases[0]!), section.kind))
       expect(section.run!.downed + section.run!.dropped).toBe(section.count)
       expect(section.run!.shipId).toBeUndefined()
     }
@@ -223,7 +225,7 @@ describe('a raid on ships in harbour as it goes in', () => {
       if (!section.run) continue
       expect(IN_PORT).toContain(section.run.shipId)
       // Each ship's own guns, a share of her neighbours' and of the base's, never less than the base's share alone.
-      expect(section.run.fire).toBeGreaterThan(BASE_FLAK / IN_PORT.length)
+      expect(section.run.fire).toBeGreaterThan(0.5 * flakAt(state, world, state.bases[0]!).heavy / IN_PORT.length)
       expect(section.run.claimed).toBeGreaterThanOrEqual(section.run.bombHits + section.run.torpedoHits)
       expect(section.run.claimedTorpedoes!).toBeLessThanOrEqual(section.run.claimed)
     }

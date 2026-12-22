@@ -777,23 +777,38 @@ divisions by the regiments each had. Still whole at one base though they stood i
 (Penang), the 1st Burma Division (Rangoon), the 5th Australian (Townsville), the Philippine 61st and 81st, and Japan's
 109th (Chichi Jima, for Iwo Jima too).
 
-**Forces at sea with troops aboard** on 8 December 1941. The scenario's forces have no field for troops, transports or
-orders, so these men are ashore at the port they left, and the landings start late. This is what is on record, set out
-in the shape the theatre staff's design asks for (`merchants`, `troops`, `mission`, `landing`), for when the schema has it:
+**Forces at sea with troops aboard** on 8 December 1941. `scenarios/1941-12-08/japan.json` has them with their
+transports, their men and what they were ordered to do (`merchants`, `troops`, `mission`), and the men already landed
+(`ashore`). A formation with some of its men at sea has only the rest in garrison (`openStocks`,
+`src/sim/logistics/supply.ts`). Supplies aboard or ashore are not on record: they are what the staff loads for so many
+men. The transports are taken off the counts of the ports they left (Mako, Palau, Samah), themselves from memory.
+
+- **Kota Bharu: the men ashore, the ships gone.** The design of the theatre staff had the landing still going on as the
+  war's clock opens. The record puts the first wave ashore at 00:45 local time, three full battalions there by morning,
+  and two transports and the escorts withdrawing north at 06:00, which is 22:30 GMT, an hour and a half before the instant
+  ("The Japanese landing at Kota Bharu, on December 7th 1941", oocities.org/dutcheastindies). So the Takumi Detachment
+  is ashore and fighting, and Sendai's force is under way for Cam Ranh Bay with the two transports still afloat.
+- **Aparri, Vigan, Guam and Makin**: the convoys' speeds are now what the recorded sailing and landing give, 4 to 6 knots,
+  not a judged 8 to 10, so they arrive when they did. The day Tsugaru left Haha Jima with the Guam escort, and Okinoshima's 178
+  men, are from combinedfleet.com's tabular records.
+- **Left out**: the Kra Isthmus and Batan Island, whose beaches are no bases; the first attempt on Wake, whose ships are
+  still at Kwajalein; Singora, already Japan's in the data.
+
+What is on record:
 
 | Force | Merchants | Troops | Mission | Where, and source |
 | --- | --- | --- | --- | --- |
-| Malaya Invasion Force, Kota Bharu | 3 transports (Awazisan, Ayatosan and Sakura Maru) | `ija-takumi-detachment-56th-regiment`, 5,300 (also given as 5,200) | invade `kota-bharu`, `landing` | anchored off the beach ("Battle of Kota Bharu") |
+| Malaya Invasion Force, Kota Bharu | 3 transports (Awazisan, Ayatosan and Sakura Maru) | `ija-takumi-detachment-56th-regiment`, 5,300 (also given as 5,200) | ashore at `kota-bharu` | ashore since 00:45 local time ("Battle of Kota Bharu") |
 | Singora and Patani | 10 and 5 transports | `ija-5th-division` | invade `singora`, landing | ashore that morning; the data has them there already ("Japanese invasion of Thailand") |
 | Kra Isthmus | 7 transports from Saigon, with Kashii | the 143rd Infantry of `ija-55th-division`; its men are not on record | none of the beaches is a base | the same |
 | First Surprise Attack Force | 6 transports | 2,000 of `ija-48th-division` (Tanaka Detachment) | invade `aparri` | left Mako on the evening of 7 December, ashore on the 10th (Morton, ch. 6) |
 | Second Surprise Attack Force | 6 transports | 2,000 of `ija-48th-division` (Kanno Detachment) | invade `vigan` | the same |
 | Batan Island | 2 transports, a destroyer and 4 torpedo boats | 490 men of a naval combat unit, for which there is no file, and air corps troops | the island is no base in the data | left Takao and Hozan on the evening of the 7th (Morton, ch. 6) |
 | Legaspi | 7 transports | 2,500 of `ija-16th-division` (Kimura Detachment), 575 of `kure-1st-special-naval-landing-force` | invade `legaspi` | left Palau at 09:00 on 8 December, ashore on the 12th (Morton, ch. 6; "Japanese invasion of Legazpi") |
-| Guam | 9 transports, a minelayer and 4 destroyers | `ija-south-seas-detachment-144th-regiment`, 4,886 | invade `guam` | gathered at Chichi Jima, ashore on the 10th; the day it left was not found ("Battle of Guam (1941)") |
+| Guam | 9 transports, a minelayer and 4 destroyers | `ija-south-seas-detachment-144th-regiment`, 4,886 | invade `guam` | gathered at Chichi Jima, ashore on the 10th; the escort left Haha Jima on the 4th ("Battle of Guam (1941)"; tsugaru_t.htm) |
 | Guam, naval landing force | with the above, from Saipan | 370 of `maizuru-2nd-special-naval-landing-force` (its 5th Company) | invade `guam` | the same |
 | Wake, first attempt | 2 transports and 2 patrol boats | 450 of `maizuru-2nd-special-naval-landing-force` | invade `wake` | from Roi, off Wake on the evening of 10 December, driven off on the 11th (Marine Corps history, vol. I, part III, ch. 2) |
-| Gilbert Islands | none: aboard the minelayer Okinoshima, with Asanagi and Yunagi | a party of `51st-guard-unit` | invade `makin` | left Jaluit on 6 December, ashore on the 10th ("Japanese occupation of the Gilbert Islands") |
+| Gilbert Islands | none: aboard the minelayer Okinoshima, with Asanagi and Yunagi | 178 of `51st-guard-unit` | invade `makin` | left Jaluit on 6 December, ashore on the 10th ("Japanese occupation of the Gilbert Islands") |
 
 Still in port on the day: the rest of the 48th Division (Mako, Takao, Keelung; sailed on 17 and 18 December for
 Lingayen), the 16th (Amami Oshima, 24 transports, 17 December for Lamon Bay), and the Miura and Sakaguchi Detachments
@@ -863,6 +878,9 @@ or protected tanks, as TAIC found.
   figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
   Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
   placeholders copied from the American one of 1941.
+- **How each navy guarded its merchant shipping** (`shippingPractice/`, 8 files, 22 December 2026): one file a navy and
+  date. Japan's change of 15 November 1943 is from the interrogation of Captain Oi (USSBS, Nav No. 11). The numbers of
+  escorts are judgement, and no source was opened for any other navy.
 - **Air units that arrive** (`airUnits/`, 134 units; 79 of them from memory on 6 December 2026, sourced and 55 added
   on 22 December 2026). 21 have their day, base and strength on record, 99 lack some of it and say what, and 14 are
   still wholly from memory: eight of the Japanese army's sentai and brigades, the R Area Air Force's two, VMSB-141,
@@ -1250,7 +1268,8 @@ general rule.
   Abemama from 15 January 1944; Eniwetok under Japan from December 1942; Coron falls on 4 May 1942, not 10 January;
   Kieta on 30 March 1942, not 15 July; Buin on 7 April; Puerto Princesa on 8 May.
 - **Guns** (`guns`, 485 entries on 92 bases, 283 of them recorded and the rest estimated): the coast, dual-purpose and
-  anti-aircraft guns by battery and day. Nothing in the war reads them yet. Where the source gives only a total, it is
+  anti-aircraft guns by battery and day, read by the war since 22 December 2026 (`doc/simulation/land.md`, "A base's
+  guns"). Where the source gives only a total, it is
   split by the kinds known there and marked `estimated`, with the source's words in `notes`. A source that gives years
   only is entered from the first day of the first and until the last day of the last. A defence battalion with no
   count of its own has the usual armament (Melson, *Condition Red*). Left out: machine guns under 12.7 mm, field guns,
@@ -1278,3 +1297,24 @@ general rule.
   on record and left out for that reason. Iba's set, lost on the war's first day, stays in Manila's.
 - **Claude's calls:** the estimated entries, the split of totals, the days taken from years or months, and which older
   marks share a gun file.
+
+### The ground of a base (22 December 2026)
+
+Every base has a `ground` (`doc/bases-design.md`, 5.5). For 86 it is from the Wikipedia article of the battle fought
+there or of the island, opened 22 or 23 December 2026 and named in the file with what it says. The other 150 are generated
+from the land mask by `scripts/buildGround.ts`. Works prepared there are only ever from a source; most pages don't give
+the day they were ready, so that day is an estimate and each file says so.
+
+### Unloading (22 December 2026)
+
+Every base has an `unloading` (`doc/simulation/logistics.md`, "Unloading"). Six rates are from official histories on
+HyperWar, opened that day and named in the files: Nouméa, Guam, Wakde (Maffin Bay's, across the water), Lingayen Gulf,
+Emirau and Port Moresby. The other 230 are generated from the kind of port by `scripts/buildGround.ts`. Two more figures were
+found and not used, being of ports built or worked up later: Okinawa's 22,200 measurement tons a day in the spring of
+1945, and Biak's 4,073 on its best day, from a few hundred in its first weeks.
+
+### Landing vehicles (22 December 2026)
+
+`craft/lvt.json` and `craft/daihatsu.json` are from Wikipedia's articles on each. The six flotillas of tractors are the
+battalions whose numbers a volume of *U.S. Army in World War II* gives (Betio's 125, Makin's 48, Kwajalein's 360,
+Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, are estimates, said in each file.

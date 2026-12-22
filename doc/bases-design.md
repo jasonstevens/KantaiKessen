@@ -23,9 +23,18 @@ not go into data or docs as fact. Every call in this document is Claude's unless
 **The staff's design** is `doc/theatre-staff-design.md` on branch `theatre-staff` at `5513e0d8`, finished while this
 was being written; its section numbers are given as "staff 3.4".
 
-## 1. The calls that need the user
+## 1. The calls that needed the user
 
-Three. Each has a recommendation and what happens if there is no answer.
+Three, each with the recommendation made. **Answered by the user, 22 December 2026:**
+
+1. Yes, fix the fighting ashore, and "it probably needs to be per base". So the one `atoll` flag this document
+   proposed is not built: each base's file describes its ground, and the pace of the fight, and whether and when a
+   beaten garrison can lose the base and fight on, follow from that. 4.11 and 5.5 are rewritten as built.
+2. Yes: a field with no supplies flies nothing (4.6).
+3. Yes: unloading takes hours, and that too probably per base. So each base's file says how it unloads and how fast,
+   in place of one rate for every anchorage. 4.9 is rewritten as built, and 5.8 has the data.
+
+What follows is each question as it was put.
 
 **1. Should the fight ashore go slower off the atolls, and a base fall before its last defender does?**
 Today each side loses 5 per cent of the other's strength a day, everywhere, and a base changes hands only when its
@@ -59,7 +68,7 @@ they are. For the player, "Enter port" at an anchorage with cargo aboard then ta
 *Recommendation: yes. With no answer it is built.*
 
 The staff's design has a call of its own that this one leans on: whether men ashore may attack or hold (its 9.1,
-call 1). 4.0 says what here falls if the user's answer to that is no. Little does.
+call 1). The user's answer to that was yes.
 
 ## 2. What was found
 
@@ -439,7 +448,9 @@ rounds:
 2. **Sight**: a battery fires only on a task force its side holds a contact on now (the base's own lookout is
    already an observer, `detect/contacts.ts:126-128`, so night and weather shorten its sight as they do a ship's),
    or one that is bombarding this base (`taskForce.bombarding`: the flashes of her guns), or one that is landing on
-   it.
+   it. As built, a landing is fired on only at an islet or where works are prepared: elsewhere it goes in on a beach the
+   guns don't cover (step 10, from what the war of December 1941 showed). Nor is a force taking men to such a beach at a
+   neighbouring base, or coming from it (23 December 2026: Corregidor's guns had been sinking half of each landing on Manila).
 3. **Target**: the nearest such force within reach; in it, one ship drawn with a chance in proportion to her
    length.
 4. **Rounds fired this minute**: working mounts × barrels × `roundsPerMinute` × `ACTION_RATE`
@@ -618,6 +629,14 @@ Tests: a base with supplies flies and its supplies fall by the flight's draw; a 
 with the reason and accepts a landing; a carrier's flight draws nothing from any base; fuel oil no longer falls
 with aircraft on the field.
 
+**As measured** (8 June 1942, seed 1, 300 days). With stores as they were, squadrons at bases had nothing to fly on for
+7.8% of their days (Allies) and 2.7% (Japan), but at Guadalcanal for 87% and at Midway for 20%. The cause was not the
+number of convoys. An anchorage's dump held 2,250 tons whatever flew from it, what a convoy brought above that was
+lost, and the staff reckoned a base's wants by its men alone. So a base now has room for sixty days of what its men and
+aircraft use, and half as much again, and the staff asks for that (`keptFor`, `suppliesRoom`). An anchorage with aircraft
+and no garrison, which the staff never supplied at all, is now supplied too. The same war then has 1.6% (Allies)
+and none (Japan), nearly all of it at Guadalcanal, where a fight goes on; that is inside the one in ten asked for, so the step stays.
+
 ### 4.7 Fields built by date
 
 Files: `land/fields.ts` (`dayOfFields`, called from `dayOfSupply` in place of the building block at
@@ -713,26 +732,17 @@ amphibious craft loses about four times the men of one whose whole wave rides in
 shrinks over a day against a strong garrison and the waves after it wade; two forces at one beach land 150 tons an
 hour between them; a `reef` base with no garrison is walked ashore on.
 
-### 4.9 Unloading at an anchorage (call 3)
+### 4.9 Unloading (call 3, as built)
 
-Files: `logistics/convoy.ts` (`enterPort`); `land/invasion.ts` (`orderLanding`, `hourOfLandings`); `command.ts`.
+Files: `logistics/unloading.ts`; `logistics/convoy.ts` (`enterPort`, `hourOfUnloading`); `land/invasion.ts`; `command.ts`.
+Described in `doc/simulation/logistics.md`, "Unloading"; the data is 5.8.
 
-- `orderLanding` accepts a base of the force's own side where its port is an `anchorage` or the enemy is ashore.
-  (Staff 3.7 asks for this for a force on a run; this makes it the rule.) The men go into the garrison and the cargo
-  into the dumps, at the rates of 4.8, with no fire on the way in. If the base is pressed (4.10) the fire of 4.8
-  applies, with the enemy's men ashore in the garrison's place.
-- `enterPort` at an `anchorage`, for a force with men or cargo aboard, does not unload: it orders the landing and
-  sets `taskForce.entering = base`; the force enters port in the first hour it is empty. The `EnterPort` command
-  answers "Unloading over the beach: about N hours" in its result, so the player sees why she has not gone in.
-- Loading at an anchorage is unchanged.
-
-So a convoy for Guadalcanal lies off the beach for as long as its cargo takes: a 5,000-ton ship alone, 33 hours.
-It is a task force all that time: a contact, a target for the field's aircraft, for ships and for coast guns. This
-is what the staff's "timed to arrive at dawn and leave by dusk" (staff 3.4) needs to mean anything.
-
-Tests: a force with 3,000 men and 600 tons entering an anchorage of its side's is still at sea an hour later with
-2,400 men aboard and is in port when empty; the same force at a harbour is in port at once, as now; a force with no
-cargo enters an anchorage at once.
+The user's answer made this every port's and each its own, so what stood here (an anchorage alone, at the landing's
+rate) was not built. A force with cargo lies off any port of its side's until it is empty, at the rate on the base's
+file, shared by the forces there, and then goes in; one with none goes in at once. `EnterPort` answers with the way and
+the hours. A convoy lies off in the same way and then turns back. A quiet beach of one's own is worked at the port's rate;
+a beach under fire keeps the assault's 150 tons an hour (4.8). By the generated rates a 5,000-ton ship takes four days at
+an anchorage, two at a harbour and half a day at a fleet base.
 
 ### 4.10 Help from ships and aircraft, and a base that is pressed
 
@@ -774,14 +784,15 @@ It is reached three ways:
   ordered to bombard.
 
 **Pressed.** A base is pressed when the enemy's men ashore are at least as strong as its garrison (`strengthOf` of
-each). `pressed(state, world, base)` in `land/invasion.ts`. Every place outside `src/sim/ai/` that today asks only
+each), and are not a beaten garrison that only holds out inland (`foughtFor`, 23 December 2026). `pressed(data, base)` in `land/targets.ts`. Every place outside `src/sim/ai/` that today asks only
 `base.ashore` to stop the base working asks `pressed` in its place: `air/arrivals.ts:22`,
 `air/replacements.ts:85`, `logistics/atSea.ts:103`, `logistics/refit.ts:55`, `logistics/rebuild.ts:66`,
 `logistics/rendezvous.ts:52`, `logistics/supply.ts:276` (now 4.7), and `convoy.ts:85`. And a pressed base's field
-is under fire: no take-off (`cannotOperate`: "The enemy is on the field"). So a base with a battalion of the
+is under fire: no take-off (`cannotOperate`: "The enemy is on the field"), but for squadrons flying out to another base,
+as the staff sends those at a field being lost (`src/sim/ai/squadrons.ts`). So a base with a battalion of the
 enemy's in the hills is still a base, and a base whose garrison is outmatched is a battlefield. The staff's own
-tests of `base.ashore` in `ai/theatre.ts` and `ai/carriers.ts` are the staff's builder's to settle; `pressed` is
-there for them.
+tests of `base.ashore` in `src/sim/ai/` ask `foughtFor`, since Lingayen's army sat out January 1942 hunting beaten men
+while Manila waited for it.
 
 | Constant | Value | From |
 | --- | --- | --- |
@@ -800,59 +811,67 @@ she raises nothing; by night she fires nothing unordered; a raid on `troops` tak
 and not the next; 900 men ashore against 11,000 leave the field flying and receiving aircraft; 12,000 against
 11,000 stop it.
 
-### 4.11 The pace of the fight, and when a base falls (call 1)
+### 4.11 The ground: the pace of the fight, and when a base falls (call 1, rewritten as built)
 
-Files: `land/invasion.ts`; `data/schema.ts` and `data/check.ts` (`atoll`, section 5.5).
-
-Built only on the user's yes. Both parts are the same for either side.
-
-**Ground.** The share of the other's strength a side loses on a day of fighting is `DAILY_LOSS × ground(base)`:
-1 at a base with `atoll`, `OPEN_GROUND` anywhere else. With the staff's attack-or-hold built, this is the rate of a
-day on which either side attacks; a quiet day's `QUIET_LOSS` is not touched.
-
-**The base falls.** Off an atoll, after the day's losses on a day the men ashore attack: if the garrison's strength
-in the fight (men by quality, by supply, dug in, with help) is less than `FALLS` of the attackers', the base is
-theirs. `capture` runs as now for everything it does (ships, squadrons, dumps, guns by 4.1, fields kept by 4.7),
-with one difference: the garrison's survivors are not lost. They become the men ashore on the base they held:
-
-```ts
-base.ashore = { side: loser, troops: survivors, since: state.time, suppliesTons: carried }
-```
-
-They hold (`attacks: false` in the staff's terms; the new garrison goes on attacking them if it was attacking).
-They carry `FELL_BACK_DAYS` of their own need out of the dumps before the dumps are halved. From there they are a
-beaten force on an island, and everything the staff's design does for one applies to them: fed by runs, taken off,
-or worn down. On an atoll there is nowhere to go, and the fight runs to the last man as now.
-
-A landing is never made to "fall": a beaten landing holds or is destroyed, as the staff's design has it.
+Built 22 December 2026 in `land/ground.ts` and `land/invasion.ts`; `doc/simulation/land.md`, "The ground", says how it
+plays. This replaces the design's `atoll` flag, since the user's call was that it "probably needs to be per base". The
+data's shape is 5.5.
 
 | Constant | Value | From |
 | --- | --- | --- |
-| `DAILY_LOSS` | 0.05 | as now; right for an atoll (Betio 12 to 16 per cent; Kwajalein about 5, from memory) |
-| `OPEN_GROUND` | 0.25 | fitted to the table of 3.6: Iwo Jima 0.8, Attu 0.8, Saipan 1.9, Okinawa 0.7 per cent a day, against 1.25 |
-| `FALLS` | 0.5 | judgement. Guadalcanal's field was taken on the second day by 11,000 against 2,800 (3.5); Manila fell eleven days after the main landing and Iwo Jima's first airfield on the second day (both from memory, not opened) |
+| `DAILY_LOSS` | 0.05 | as before, now an islet's |
+| `PACE` | islet 1, open 0.5, broken 0.25 | fitted to the six fights marked below |
+| `PREPARED` | 3, in place of `DUG_IN`'s 1.5 | fitted with it: a man in prepared works did two to eight times what one attacking him did (3.6) |
+| `SHELTERED` | 0.5 | fitted with it: the losses of men in works with country round them |
+| `FALLS` | 0.5 | judgement, as the design had it: by raw strength, so works don't keep the airfield at Iwo Jima but do keep the fight going |
 | `FELL_BACK_DAYS` | 14 | judgement |
+| `BREAK_OFF` | 0.12 | 4.0 |
 
-By arithmetic, with the game's own garrisons (men by quality, dug in at 1.5):
+Predicted against recorded days, the war's own orders and day of fighting played alone on each base's ground, a mean of
+10 seeds (`node scripts/fightBench.ts`), with all the fire from the sea that is any use (4.10). The end is taken as the garrison down to 3 per cent. The strengths and dates
+are Wikipedia's for each battle, opened 22 December 2026. Six were used for the fitting; the rest are the check.
 
-- Guadalcanal, 7 August 1942: 2,800 men, most of them labourers, against 11,000. Under a half at once: the base
-  falls in the first day's fight (it takes about five days today), and some 2,700 Japanese are on the island for
-  Japan's staff to feed or take off.
-- Guam in 1941, 825 against 5,500, and Rabaul in 1942, 2,100 against 5,000: the first day. (Three and nine days
-  today; a day each in history.)
-- Manila, 28,500 against 43,000: the ratio is 0.66 and falls to a half in about 24 days (16 today, to the last
-  man); some 19,000 then hold out. (Eleven days, and Bataan three months more.)
-- Iwo Jima, 31,500 against 70,000: the base falls on the first day; the 21,000 hold out and lose 875 a day, 24
-  days. (Six days today; 36 in history.) The attackers lose about 400 a day, some 6,000 in all, against 26,000
-  casualties in history: that is `DUG_IN` (3.6), which is not changed here.
-- Betio, an atoll: as today, about five days against 76 hours.
+| Fight | Ground | Predicted | Recorded | Base falls on day | Attackers lost | Use |
+| --- | --- | --- | --- | --- | --- | --- |
+| Attu | broken | 11.2 | 19 | 1.0 | 281 | check |
+| Betio | islet, prepared | 8.3 | 3.2 | 6.7 | 1,797 | fitted |
+| Biak | broken, prepared | 127.0 | 56 | never | 8,065 | check |
+| Buna | broken, prepared | 40.4 | 67 | 1.0 | 4,137 | fitted |
+| Eniwetok | islet | 7.0 | 6 | 5.7 | 896 | check |
+| Guam, 1944 | broken | 21.4 | 20 | 1.0 | 3,694 | check |
+| Iwo Jima | broken, prepared | 40.5 | 36 | 1.0 | 14,406 | fitted |
+| Kwajalein | islet | 4.1 | 4 | 2.5 | 566 | fitted |
+| Makin | islet | 2.4 | 3.5 | 1.8 | 56 | check |
+| Noemfoor | broken | 12.9 | 60 | 1.0 | 250 | check |
+| Okinawa | broken, prepared | not in 200 | 82 | 3.7 | 162,639 | check |
+| Peleliu | broken, prepared | 58.2 | 73 | 1.0 | 10,252 | check |
+| Saipan | broken | 29.0 | 24 | 1.0 | 7,856 | fitted |
+| Tarakan, 1945 | broken, prepared | 17.2 | 52 | 1.0 | 657 | check |
+| Tinian | open | 7.8 | 8.5 | 1.0 | 1,280 | fitted |
+| Tulagi | islet, prepared | 3.8 | 2.5 | 3.2 | 347 | check |
 
-Tests: the same fight at an `atoll` base runs as today to the day (this is the staff's test, "takes the base in the
-same number of days as today", which with this built holds at an atoll and not elsewhere); elsewhere a day's losses
-are a quarter; a garrison under half the attackers' strength loses the base that day and its survivors are
-`base.ashore` of their side, holding, with fourteen days' supplies; the taker has the port and the field next day;
-those survivors starve, are attacked and can be taken off like any men ashore; at an atoll nobody survives a lost
-base.
+What the check shows. Six of the ten checks come within a factor of two (Attu, Eniwetok, Guam, Makin, Peleliu and
+Tulagi). Four don't, and nothing was bent to hide it; the first of the fitted ones is off as well:
+
+- **Okinawa never ends** and Biak takes twice as long. Works at three times their number and half the losses are too much
+  for a garrison nearly as large as the force attacking it: the attackers wear themselves out (163,000 at Okinawa against
+  some 50,000 in history). In the game every man of a garrison is in the line at once; at Okinawa most were in reserve or
+  in the south. Both landings were reinforced in history and here are not.
+- **Noemfoor and Tarakan are far too quick** (13 days for 60, 17 for 52). The recorded days are mostly hunting down a
+  few hundred men in the jungle after the airfield was won, which the game has as one pace for the whole fight.
+- **No one thing explains the four** (looked into 23 December 2026). Counting a base as won when its port and field are
+  doesn't: Biak's strips took 26 days, and Okinawa's defence of the south was the fight. A law of losses that grows with
+  the square root of both sides' numbers was fitted to the same six and made them worse (a summed log error of 3.05 against
+  1.22), left Okinawa and Biak without an end, and gave Noemfoor 19 days and Tarakan 16. It was not kept.
+- **Two entries were mended from opened sources, not fitted** (23 December 2026). Biak's garrison had all 11,400 as
+  fighting men, where Wikipedia has 4,000 of them so; and it ends on day 56, the fall of the Ibdi Pocket, with some 4,000
+  still at large (Smith, *The Approach to the Philippines*, ch. XVI). As it stood it never ended, for 83. Tarakan's
+  garrison had works, by its Wikipedia article; without them it took 9.3 days.
+- **Betio takes nearly three times as long** as 76 hours: one pace serves every islet, and Kwajalein's four days pull
+  the other way.
+
+**What was not modelled: surrender** (Singapore, Corregidor, Hong Kong and Wake in 1941), so those four aren't in the
+table.
 
 ### 4.12 Starved garrisons, barges, and what the player sees
 
@@ -1131,23 +1150,22 @@ reef: z.literal(true).optional(),
 Sources go in the file's own `sources` and in `doc/data/sources.md` under a section of the job's own, as for every
 kind of data. A figure is sourced only if the source was opened and the figure seen in it.
 
-### 5.5 Atolls: `atoll` (only on the user's yes to call 1)
+### 5.5 The ground: `ground` (on every base, as built)
 
 ```ts
-// in baseSchema, before `canal`:
-/**
- * A low coral island or islet, with no ground to fall back to: a fight for it is fought out where it stands
- * (`doc/bases-design.md`, 4.11).
- */
-atoll: z.literal(true).optional(),
+ground: z.strictObject({
+  kind: z.enum(['broken', 'islet', 'open']),
+  prepared: z.array(z.strictObject({ navy, from: date.optional() })).min(1).optional(),
+  fix: z.enum(['generated', 'recorded']),
+}),
 ```
 
-- `true` where the base stands on a low coral island: an islet of an atoll or a low reef island (the Gilberts and
-  the Marshalls, Wake, Midway, Johnston, Palmyra, Canton, Funafuti, Marcus), by a source opened for it. Not a raised
-  or volcanic island however small (Iwo Jima, Peleliu, Nauru, Ocean Island): there was ground there to hold.
-- Check 7, in `check.ts`: a base with `atoll` has less than 40 square kilometres of land in the land mask within 3
-  nautical miles of its marker (the mask's cells are a quarter of a mile and count a thin islet generously, so this
-  only stops the flag being put on a large island or the mainland).
+- `recorded` where a page opened for it describes the place: 82 bases, each with the page and what it says in the
+  file's `sources`. The day works are counted `from` is mine wherever the page gives none, and the file says so.
+- `generated` for the other 154, by one rule from the land mask (`generatedGround`, stamped by
+  `node scripts/buildGround.ts`, and a test holds every file to it): less than 100 square kilometres of land within 12
+  nautical miles of its marker, an islet; on a continent, open; any other island, broken. No works are generated.
+- It describes the place and never the result: nothing in it says how long a fight took.
 
 ### 5.6 Craft: `amphibious`, and a tracked landing vehicle
 
@@ -1170,6 +1188,11 @@ amphibious: z.literal(true).optional(),
 ### 5.7 Nothing else
 
 Ground units need nothing new. No base gets a figure for its fortifications (section 11).
+
+### 5.8 Unloading (as built)
+
+`unloading: { over, tonsPerDay, fix }` on every base's file: `over` is `beach`, `lighters` or `wharves`. Six are recorded and
+230 generated from `port` (`doc/data/sources.md`, "Unloading").
 
 ## 6. Seams and files
 
@@ -1250,6 +1273,10 @@ in them is one member a line in name order.
 Each step ends with `npm run typecheck`, `npm run lint` and `npm test` passing and the game playable, carries its
 own part of the interface (4.12) so the player sees what the war now models, and brings its docs up to date. A step
 that changes the state's shape raises `STATE_FORMAT`.
+
+Built 22 December 2026 on the branch `bases-build`, steps 4 and 5 together. The last column is whether the step changed the
+state's shape; one raise of `STATE_FORMAT`, to 37, covers them all. Step 10's measures are in `verification.md`, "Bases":
+one seed of the first war and of the third, and 150 days of the second.
 
 | Step | What | Sections | Needs | State |
 | --- | --- | --- | --- | --- |
@@ -1356,7 +1383,7 @@ One thing to try and not to keep without the user: `DUG_IN` at 3 for a garrison 
 - **Which field an aircraft is on.** Damage and room are the base's, not the field's.
 - **The staff's use of what is new**: shelling guns and men before a landing, raids on guns, stores and men, and
   barges (6.1).
-- **Fields history never built**, mending ports, wharves and how fast a harbour unloads.
+- **Fields history never built**, and ports mended, or worked up to unload faster than their data says.
 - **Engineers as a kind of troops.** Any 500 men build and mend.
 - **Guns that arrive late because the base was taken late** (4.1), and guns captured where the record has none for
   the captor.
@@ -1387,11 +1414,21 @@ All Claude's.
 14. Barges carry men at the player's order; no staff rule sends them yet.
 15. Nothing of an enemy base's guns or fields is shown beyond what messages and the staff's estimate say.
 16. Raids gain three targets (guns, stores, troops) that the air staff does not yet choose.
+17. A harbour with no rate on record unloads 2,500 tons a day by lighter, a fleet base 10,000 at wharves and an anchorage
+    1,200 over its beach; men and oil go by the kind alone (4.9).
+18. A base has room for sixty days of what its men and aircraft use, and half as much again (4.6).
+19. A field's stores are one figure: food, bombs and petrol run out together.
+20. A landing away from an islet and from prepared works is out of the coast guns' arc, and the staff knows every gun the
+    record gives an enemy base (4.3). That holds for a neighbour's guns too, and for the ships as they leave.
+21. A beaten garrison that only holds out inland, however strong, leaves the base working and its captors free to go on,
+    all but half as many again as it is believed to be worth (4.10).
+22. A base being fought for is sent supply convoys, unless its beaches are under fire or the enemy holds the day there.
 
 ## 13. Sources
 
 Wikipedia's articles in English, read on 22 December 2026 as plain-text extracts through the site's own interface;
-no figure was taken from a search result or from memory without saying so. The titles:
+no figure was taken from a search result or from memory without saying so ("Metro Manila", "Lingayen", "Penang Island",
+"Subic Bay" and "Battle of Tarakan (1945)", for the ground, on 23 December). The titles:
 
 "Battle for Henderson Field"; "Battle of Attu"; "Battle of Corregidor"; "Battle of Iwo Jima"; "Battle of Okinawa";
 "Battle of Saipan"; "Battle of Tarawa"; "Battle of Tinian"; "Battle of Wake Island"; "Guadalcanal campaign";

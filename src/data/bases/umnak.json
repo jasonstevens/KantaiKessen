@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -55,7 +64,8 @@
   "sources": [
     "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the 6-inch and 155 mm guns on Umnak, with no years given.",
     "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), p. 258 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-10.html): begun in mid-January 1942; and W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 1 (https://www.ibiblio.org/hyperwar/AAF/I/index.html), p. 464: a strip of 3,000 feet usable at the end of March 1942 and 5,000 by June, and never firm.",
-    "Still from memory, with no source found: its position and the kind of port it was: UNSURE."
+    "Still from memory, with no source found: its position and the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Umnak\" (https://en.wikipedia.org/wiki/Umnak), opened 22 December 2026: volcanic, with the caldera of Mount Okmok."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 730 metres off, at the nearest open water. Its field had no opening day before 22 December 2026, so aircraft could use it from the war's first day. The guns' year is my estimate. No count of its anti-aircraft guns was found."
 }

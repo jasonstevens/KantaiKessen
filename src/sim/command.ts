@@ -9,14 +9,19 @@ import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
 import type { FlightPart, Home, Load } from './air/types.ts'
+import type { BaseTarget, ShoreTarget } from './land/targets.ts'
 import { orderLanding } from './land/invasion.ts'
-import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce, spell } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById, towingKnots } from './logistics/fuel.ts'
 import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
-import { splitCargo } from './logistics/supply.ts'
+import { settleCargo, splitCargo } from './logistics/supply.ts'
+import { UNLOADING_LABELS, hoursToUnload } from './logistics/unloading.ts'
+import { endBombardment, orderBombardment } from './combat/bombard.ts'
+import { setLandOrders } from './ai/ashore.ts'
+import { rulePlan } from './ai/plans.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { decideDisabled, heldByDisabled } from './combat/disabled.ts'
@@ -51,11 +56,13 @@ export type Command =
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
   | { type: 'HoldStrike'; squadrons: FlightPart[]; load: Load }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
+  | { type: 'JudgeClaim'; claimId: number; believed: boolean }
   | { type: 'KeepShip'; shipId: string; keep: boolean }
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
-  | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number }
-  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'locks' | 'ships' }
+  | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number; men?: number }
+  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
+  | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
@@ -66,18 +73,20 @@ export type Command =
   | { type: 'RelieveAdmiral'; admiralId: string }
   | { type: 'RenameFleet'; fleetId: number; name: string }
   | { type: 'RestAdmiral'; admiralId: string }
+  | { type: 'RulePlan'; planId: number; ruling: 'go' | 'hold' | null }
   | { type: 'SetAirOrders'; home: Home; cap?: number; capFt?: number | null; lowCap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetDirective'; admiralId: string; directive: Partial<Directive> }
   | { type: 'SetFleetOrders'; fleetId: number; orders: Partial<FleetOrders> }
   | { type: 'SetFlightOpsCourse'; taskForceId: number; course: 'automatic' | 'hold' }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
+  | { type: 'SetLandOrders'; base: string; attack: boolean | null }
   | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
   | { type: 'SetNextInTurn'; fleetId: number; next: { admiralId: string; name: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
-  | { type: 'SetStaff'; what: 'convoys' | 'operations' | 'submarines'; on: boolean }
+  | { type: 'SetStaff'; what: keyof SimState['staff']; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
   | { type: 'SetTaskForceFleet'; taskForceId: number; fleetId: number | null }
   | { type: 'TakeConn'; shipId: string }
@@ -99,8 +108,8 @@ export interface BattleOrdersChange {
 
 export { ALONGSIDE_NMI }
 
-/** An order is applied or refused; an applied one may carry a warning (one that leaves a force short of fuel). */
-export type CommandResult = { ok: true; warning?: string } | { ok: false; reason: string }
+/** An order is applied or refused; an applied one may carry a warning: one that leaves a force short of fuel, or, `about` unloading, one that takes hours. */
+export type CommandResult = { ok: true; warning?: string; about?: 'unloading' } | { ok: false; reason: string }
 
 const HELD_BY_DISABLED = 'It is lying by a disabled ship: tow her, sink her, or detach the ships with her.'
 
@@ -180,6 +189,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       taskForce.route = []
+      delete taskForce.unloading
       return { ok: true }
     }
     case 'Decide': {
@@ -232,8 +242,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!record || !base) return refuse('That is not one of your bases.')
       if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
       if (inBattle(state, taskForce.id)) return refuse('The task force is in battle: it can enter port once the firing has died away.')
+      settleCargo(state, world.data, taskForce)
+      const hours = hoursToUnload(state, world, taskForce, record)
+      delete taskForce.landing
+      const { name } = taskForce
       enterPort(state, world, taskForce, base)
-      return { ok: true }
+      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[record.unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
     }
     case 'FireTorpedoes': {
       const ship = findShip(state, side, command.shipId)
@@ -272,6 +286,18 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       joinTaskForces(state, world, taskForce, into)
       return { ok: true }
     }
+    case 'JudgeClaim': {
+      const claim = state.estimates[side].claims.find(each => each.id === command.claimId)
+      if (!claim) return refuse('No such claim.')
+      if (command.believed) {
+        delete claim.struck
+        claim.held = true
+      } else {
+        claim.struck = 'player'
+        delete claim.held
+      }
+      return { ok: true }
+    }
     case 'KeepShip': {
       const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
       if (!ship) return refuse('No such ship.')
@@ -295,16 +321,25 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'MoveFlotilla': {
       const flotilla = state.flotillas.find(candidate => candidate.id === command.flotillaId && candidate.side === side)
       if (!flotilla) return refuse('No such flotilla.')
-      const why = moveFlotilla(state, world, flotilla, command.base, command.suppliesTons)
+      const why = moveFlotilla(state, world, flotilla, command.base, command.suppliesTons, command.men)
       return why === undefined ? { ok: true } : refuse(why)
     }
     case 'OrderBaseAttack': {
       const base = state.bases.find(candidate => candidate.id === command.baseId)
       const record = world.data.bases[command.baseId]
-      if (!base || !record || base.side === side) return refuse('That is not an enemy base.')
+      if (!base || !record) return refuse('No such base.')
+      // At a base of the side's own, only the enemy's men ashore on it.
+      if (base.side === side && (command.what !== 'troops' || !base.ashore)) return refuse('That is not an enemy base.')
       if (command.what === 'locks' && !record.canal) return refuse('There are no locks there.')
       const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
+    }
+    case 'OrderBombardment': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      if (!command.stop) return done(orderBombardment(state, world, taskForce, command.baseId, command.what))
+      endBombardment(state, world, taskForce)
+      return { ok: true }
     }
     case 'OrderSearch': {
       const valid = [command.fromBearing, command.toBearing].every(bearing => Number.isFinite(bearing) && bearing >= 0 && bearing <= 360) && Number.isFinite(command.rangeNmi)
@@ -371,6 +406,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       return done(renameFleet(state, side, command.fleetId, command.name))
     case 'RestAdmiral':
       return done(restAdmiral(state, side, command.admiralId))
+    case 'RulePlan':
+      return done(rulePlan(state, side, command.planId, command.ruling))
     case 'SetAirOrders': {
       const info = homeInfo(state, world, command.home)
       if (!info || info.side !== side) return refuse('No such ship or base.')
@@ -452,12 +489,15 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       ship.helm = { heading: command.heading, speedKnots: command.speedKnots }
       return { ok: true }
     }
+    case 'SetLandOrders':
+      return done(setLandOrders(state, side, command.base, command.attack))
     case 'SetMission': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       const mission = command.mission
       if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
+      delete taskForce.unloading
       if (mission === null) {
         delete taskForce.mission
         delete taskForce.staff
@@ -479,6 +519,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.route = []
       delete taskForce.convoy
       delete taskForce.landing
+      delete taskForce.unloading
+      endBombardment(state, world, taskForce)
       delete taskForce.patrol
       return { ok: true }
     }
@@ -514,6 +556,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.route = route
       delete taskForce.convoy
       delete taskForce.landing
+      delete taskForce.unloading
+      endBombardment(state, world, taskForce)
       delete taskForce.mission
       delete taskForce.patrol
       delete taskForce.staff

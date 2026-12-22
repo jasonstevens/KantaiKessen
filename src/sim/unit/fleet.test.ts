@@ -257,6 +257,8 @@ describe('the staff\'s fleets', () => {
     const force = carriers[0] as TaskForce
     const half = force.shipIds.filter(id => world.data.classes[world.data.ships[id]?.class ?? '']?.type === 'fleetCarrier').slice(0, 2)
     expect(applyCommand(state, world, 'japan', { type: 'DetachShips', taskForceId: force.id, shipIds: half, name: 'Second carrier force' })).toMatchObject({ ok: true })
+    // Nothing else is out: the landings the war opens with would take one of the two admirals.
+    for (const taskForce of state.taskForces) if (taskForce.opening) delete taskForce.mission
     for (const taskForce of [force, forceWith(state, half[0] as string)]) taskForce.mission = { kind: 'raid', base: 'wake', home: 'kure' }
     for (const id of ['kondo', 'ozawa']) {
       const each = admiral(state, id)

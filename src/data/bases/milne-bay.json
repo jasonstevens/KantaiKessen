@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -45,7 +54,8 @@
     "D. McCarthy, South-West Pacific Area: First Year (Australia in the War of 1939-1945, Army, vol. 5), chapter 5 (https://www.awm.gov.au/collection/C1417310): eight Bofors guns, and the strips.",
     "Wikipedia, \"Gurney Airport\" (https://en.wikipedia.org/wiki/Gurney_Airport) and \"Battle of Milne Bay\".",
     "Wikipedia, \"Naval Base Milne Bay\" (https://en.wikipedia.org/wiki/Naval_Base_Milne_Bay): the seaplane base of July 1943 and floating dock of February 1944.",
-    "Still from memory, with no source found: its seaplane station: UNSURE."
+    "Still from memory, with no source found: its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Milne Bay\" (https://en.wikipedia.org/wiki/Battle_of_Milne_Bay), opened 22 December 2026: jungle along a coastal track."
   ],
   "notes": "The guns' day is my estimate."
 }

@@ -43,19 +43,24 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   or for whoever holds it where the oil comes out of the ground there. Those figures are from memory
   (`doc/data/sources.md`).
 - **What stocks are used for.** Ships in port fuel from the base's oil, and fill their magazines (main and
-  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft use supplies and petrol; a
-  garrison with nothing loses 1.5% of its men a day, and the side is told ("Stores low").
+  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft draw
+  on supplies ("A field's stores" below); a
+  garrison with nothing loses 0.3% of its men a day, and the side is told ("Stores low").
 - **Merchant ships** lie at a base as a count by class (`merchants/`: a war's opening stock, or ships that arrive on
   a day). A task force formed there takes so many of a class, which become ships of their own (unnamed, hit and
   sunk one by one) until they enter a port, where they are counted in again.
 - **Cargo.** A task force loads oil (in tankers and oilers), supplies (in cargo ships and transports, and a little
   in warships) and whole formations of the garrison (in transports), up to what its ships carry and the base has.
-  A ship sunk takes her share with her. Entering one of the side's ports puts all of it ashore.
+  A ship sunk takes her share with her. Entering one of the side's ports puts it ashore, at the port's rate
+  ("Unloading" below).
 - **Staff convoys.** Once a day each side's staff sends up to two oil and two supply convoys: to the bases furthest
-  below half of what a port their size should hold, from the nearest base with more than four fifths of its own,
-  in up to six of the largest suitable ships lying there, with up to two escorts if any are in port. A convoy
+  below half of what a port their size should hold, from the base with more than four fifths of its own whose way
+  there is cheapest ("Routed by danger"), in up to six of the largest suitable ships lying there. A convoy
   unloads, comes home and is counted back in. The player's staff does this unless "Convoys" is unticked under "Left
-  to the staff"; the enemy's always does. A route from the player takes a convoy out of the staff's hands.
+  to the staff"; the enemy's always does. A route from the player takes a convoy out of the staff's hands. A base being
+  fought for is sent them too (23 December 2026), though none loads there: not while the enemy ashore is as strong as its
+  garrison, nor while his aircraft hold the day and its stores go in by night. Until then one man of the enemy's in the
+  hills was enough to stop every convoy to it.
 - **Fuelling at sea.** Ships in company with an oiler that has oil in her cargo tanks fuel from her at 150 tons an
   hour each, below 14 knots and out of action, once below 70% of their tanks. Japan and the United States could
   from the start; the other navies are given it from 1945 (from memory: UNSURE).
@@ -127,8 +132,25 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   their tanks and goes home (`rescue` in `src/sim/ai/theatre.ts`); she gives up when her cargo is gone, after 21
   days, or once the force is under way with the fuel to reach a base with oil. A force with a rendezvous or an
   oiler of its own is not sent one.
-- **Convoys and fuel (13 December 2026).** A convoy's escorts are taken only if they can steam the leg (by sea,
-  1.2 times the great circle) with a fifth over, or there and back where the destination has less than 2,000
+- **Routed by danger (22 December 2026, `src/sim/logistics/routing.ts`; design 3.11).** Each day each side's staff
+  lists what it has to fear at sea, from what it knows only: the enemy's airfields it believes in use (1, falling to
+  nothing at 600 miles), his harbours (0.5, 300 miles), its own ships sunk in the last 60 days other than by gunfire
+  (0.3 each and 1.5 together at the most, 150 miles) and submarines seen in the last 14 days (0.2, 100 miles). The last
+  two count half within 300 miles of an airfield of its own with 12 aircraft.
+  - The way it sends its shipping is the chain of its own bases that comes cheapest, each mile dearer by twice the
+    danger on it, passing each base 30 miles off, and never more than 1.6 times the shortest way.
+  - Convoys, transports, oilers, forces moving from port to port, carriers on a raid and covering forces go so. Forces
+    sent after a contact, or to be off a base by a set hour, go the shortest way.
+  - No convoy or oiler is sent by a way where the enemy's airfields alone make the danger 0.6, but for a convoy's last
+    300 miles. Where those fields close every approach to a base, the staff sees so at once and looks for no way
+    (`isShutOff`, 23 December 2026).
+  - A convoy wants an escort for each three ships, and two more where the danger on its way is 0.3 anywhere: escorts
+    first, then destroyers over what is kept for a base being fought for or for carriers. With none to be had, and a
+    danger of 0.2 all along, it waits up to three days, unless the base has less than a fifth of what it wants.
+  - The most escorts a convoy has, and whether its navy keeps off waters where ships were lost, is the navy's practice
+    of the day (`src/data/shippingPractice/`): one, and no, for Japan until 15 November 1943. The user agreed to that on
+    22 December 2026. Every other number here is judgement (Claude's calls).
+- **Convoys and fuel (13 December 2026).** A convoy's escorts are taken only if they can steam the way with a fifth over, or there and back where the destination has less than 2,000
   tons of oil. A convoy that has unloaded at a base with oil fuels there (300 tons an hour a ship) before it turns
   back. An oil convoy slows to 14 knots to fuel an escort below 70% from its cargo, and takes up its speed again
   once none is.
@@ -239,3 +261,37 @@ important to us'", and "for the not-return I don't think we need to do anything 
   chart there, or round Cape Horn while the canal is shut long (`doc/simulation/canal.md`).
 - Either side's player may keep its own ships; the staff of a side the computer plays never does, so its ships
   leave as they did.
+
+## Unloading (22 December 2026)
+
+The user's call: unloading takes hours, at a rate that is each base's own. Code in `src/sim/logistics/unloading.ts` and
+`hourOfUnloading` in `convoy.ts`; the figures are Claude's calls unless a base's file names a source.
+
+- A base's `unloading` says how cargo goes ashore there (over a beach, by lighter from an anchorage, at wharves) and how
+  many tons in a day. Six are from opened pages: Nouméa 5,000, Guam 5,000, Wakde 2,500, Lingayen Gulf 2,000, Emirau 800 and
+  Port Moresby 500. The other 230 are generated from the kind of port: an anchorage 1,200 over its beach, a harbour 2,500 by
+  lighter, a fleet base 10,000 at its wharves.
+- Men and oil have no rate on record for any port, so they follow from what they go in over: 600, 1,200 or 5,000 men an hour,
+  and 100, 200 or 1,000 tons of oil. Landing craft in company add what they carry, except at wharves.
+- A force with cargo that is told to enter port, and a convoy that has arrived, lies off until it is empty; the order's
+  answer says about how long. With nothing aboard it goes in at once. All this time it is at sea: it can be found and
+  attacked. It stops if it is given a route or falls into a battle, and what is still aboard stays aboard.
+- Forces at the same port share its rate, the first formed being worked first.
+- A landing on an enemy's beach, or where the enemy is ashore, keeps the rate of an assault (150 tons an hour), by the
+  boats that carried the men in. On a quiet beach of its own side's the port's rate is used.
+- **Men in small craft.** `MoveFlotilla` takes men as well as supplies, off the garrison's largest formations first. Sent to
+  an enemy base within half its endurance, a flotilla lands them in one wave and goes back. The staff doesn't use this.
+- **What it gets wrong.** A port's rate never changes: what the Seabees or the Japanese built is not modelled, so Naha stays
+  at a generated rate though 22,200 tons a day went ashore on Okinawa in 1945 once ports had been built.
+
+## A field's stores (22 December 2026)
+
+The user's call: a field with no supplies flies nothing (`sortieTons` and `drawSortie` in `src/sim/logistics/supply.ts`).
+
+- An aircraft at a base takes 0.15 tons of supplies a day, flying or not. When it takes off it draws its fuel (0.5 tons with
+  a crew of one, 1 with two or three, 3 with four to seven, 7 with more: a judgement) and the weight of its bombs or
+  torpedo if it goes out armed. The quarter of a ton of ships' fuel oil that each drew every day is gone.
+- With less there than one sortie takes, "There is no fuel or ammunition at the field." Aircraft can always land.
+- Carriers fly on what they have aboard, as before, and seaplanes with a tender in port on what she has.
+- "Supplies last" on a base's Stocks tab is what is there against a day's use by its men and aircraft at the last week's
+  flying.

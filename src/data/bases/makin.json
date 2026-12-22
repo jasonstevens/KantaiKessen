@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -30,7 +39,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Battle of Makin\" (https://en.wikipedia.org/wiki/Battle_of_Makin): 3.070, 172.789, less than a mile away.",
     "Wikipedia, \"Battle of Makin\" (https://en.wikipedia.org/wiki/Battle_of_Makin): occupied on 10 December 1941; the seaplane base complete by July 1943.",
-    "Still from memory, with no source found: the kind of port it was, its airfield and the day it was usable: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield and the day it was usable: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Makin\" (https://en.wikipedia.org/wiki/Battle_of_Makin), opened 22 December 2026: fought on one islet of the atoll."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 400 metres off, at the nearest open water. Its seaplanes may fly from the war's first day here, since a base has one day only, for land aircraft."
 }

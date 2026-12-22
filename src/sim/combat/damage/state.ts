@@ -1,6 +1,6 @@
 import { nextRandom } from '../../core/random.ts'
 import type { GameData, ShipClass } from '../../data/schema.ts'
-import { shipRecord } from '../../data/ships.ts'
+import { claim } from '../../detect/claims.ts'
 import { tell } from '../../detect/messages.ts'
 import { classOf } from '../../logistics/fuel.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../../state.ts'
@@ -298,12 +298,11 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   const crew = classOf(world.data, ship.id)?.crew ?? 0
   if (ship.damage && ship.damage.abandoned === undefined) ship.damage.crewLost += Math.round(Math.max(0, crew - ship.damage.crewLost) * (ship.damage.salvageParty === undefined ? 1 : SALVAGE_SHARE))
   const taskForce = state.taskForces.find(candidate => candidate.id === ship.taskForceId)
-  const record = shipRecord(world.data, ship.id)
   tell(state, { side: ship.side, kind: 'shipSunk', shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })
   // The enemy is told if it has her task force in sight, and by name only if it had made her out.
   const contact = taskForce && state.contacts.find(candidate => candidate.taskForceId === taskForce.id && candidate.side !== ship.side && candidate.held)
   if (contact) ship.sunk.seen = true
-  if (contact) tell(state, { side: contact.side, kind: 'enemyShipSunk', contactId: contact.id, position, detail: contact.level === 'identified' && record ? record.name : `A ship of contact ${contact.id}` })
+  if (contact) claim(state, world, contact.side, ship, { by: state.airActions.some(action => action.taskForceId === taskForce.id) || (contact.by === 'aircraft' && !state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) ? 'aircraft' : 'ships', grounds: 'seen', position }, contact)
   shipLost(state, world, ship, taskForce, contact?.level === 'identified')
   if (taskForce) {
     taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)

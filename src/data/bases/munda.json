@@ -22,6 +22,21 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1943-06-01"
+      }
+    ],
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -126,7 +141,8 @@
     "L. Morton, Strategy and Command (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/index.html), p. 368: the strip usable on 15 December 1942.",
     "Wikipedia, \"Munda Airport\" (https://en.wikipedia.org/wiki/Munda_Airport): taken on 5 August 1943.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Munda Point\" (https://en.wikipedia.org/wiki/Battle_of_Munda_Point), opened 22 December 2026: thick jungle, with strong pillboxes of coral and coconut logs (counted from June 1943: mine)."
   ],
   "notes": "The number of guns in each Japanese battery is my estimate, as is their day. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

@@ -21,5 +21,5 @@
     "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 8, the Lamon Bay force, 7,000 men in 24 transports from Amami Oshima on 17 December (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-8.html)",
     "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 6, the Kimura Detachment, about 2,500 men, for Legaspi; the Miura Detachment for Davao (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-6.html)"
   ],
-  "notes": "The Kimura Detachment (the 33rd Infantry less a battalion) left Palau at 0900 on 8 December; its men are counted with the division at Amami Oshima. At sea on 8 December 1941: an opening force has no field for the troops it carries, so it is entered ashore at the port it left. Still unsourced: the strength, a round figure."
+  "notes": "The Kimura Detachment (the 33rd Infantry less a battalion) left Palau at 0900 on 8 December; they open the war aboard its transports (`scenarios/1941-12-08/japan.json`), and the rest of the division at Amami Oshima. Still unsourced: the strength, a round figure."
 }

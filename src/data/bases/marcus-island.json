@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -19,6 +28,7 @@
   "sources": [
     "Position checked against Wikipedia, \"Minami Torishima Airport\" (https://en.wikipedia.org/wiki/Minami_Torishima_Airport): 24.290, 153.979, 2 nautical miles away.",
     "Wikipedia, \"Minamitorishima\" (https://en.wikipedia.org/wiki/Minamitorishima): raided in 1942 and 1943, never landed on, surrendered on 31 August 1945.",
-    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE.",
+    "Ground: Wikipedia, \"Minami-Tori-shima\" (https://en.wikipedia.org/wiki/Minami-Tori-shima), opened 22 December 2026: an isolated coral atoll with under two square kilometres of land."
   ]
 }

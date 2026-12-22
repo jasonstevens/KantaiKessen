@@ -94,8 +94,6 @@ Not built, or simpler than the plan:
 - Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
 - A raid on a base goes in section by section, but each section's run is one step at its moment ("Raids on bases as
   they went in" below).
-- A base's anti-aircraft guns are one figure for every base; `bases/` has none yet. Airfields have no capacity
-  or stores.
 - Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`): no director knows a raid's
   height, errs, or runs short of plot.
 - Kamikazes.
@@ -357,16 +355,17 @@ a base's airfield, its canal's locks or the ships in its harbour goes in as a st
   are bombed, not torpedoed, as they were when a raid was one step. A section's run is worked out when its moment
   comes, at what is there then, with the arithmetic of "Attacks" and "Raids on bases" above unchanged, split by
   section:
-  - *On the field:* each section flies through the base's fire (the one constant figure, until bases have their guns
-    in the data: `doc/build-order.md`, "Bases' own anti-aircraft guns"), then wrecks aircraft on the ground, from those
+  - *On the field:* each section flies through the base's fire ("A base's guns" in `land.md`), then wrecks aircraft on the ground, from those
     still on it, and craters the field by the bombers left to it. The cap of 0.6 of a squadron is on each section.
     Whether the field's aircraft are dispersed (0.4) is settled as the raid's first bombs fall: by bombs before them,
     not by its own.
   - *Strafing:* the raid's fighters go down on the field in sections of three when none of the base's came up to meet
-    them, from 200 seconds after the raid arrives, 20 seconds apart (judgement, UNSURE), and take no losses to the
-    base's fire, as when a raid was one step.
+    them, from 200 seconds after the raid arrives, 20 seconds apart (judgement, UNSURE), and meet the base's light
+    guns.
   - *The locks:* each section of bombers through the base's fire has its chance of hits on a gate or a lock wall; the
     hits shut the canal as the raid leaves.
+  - *Guns, stores and troops* (22 December 2026): each section's bombs fall on what the raid was sent at (`land.md`, "Fire on
+    a base"). A raid on the guns meets the whole base's fire; one on the enemy ashore at a base of its own meets none.
   - *Ships in harbour:* each section goes for a ship lying there by her worth, through her guns, a share of her
     neighbours' and a share of the base's, through the damage model; between runs their fires burn and their damage
     control works, as at sea.

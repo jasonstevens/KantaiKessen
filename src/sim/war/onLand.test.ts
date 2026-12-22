@@ -84,6 +84,28 @@ describe('no ship is ever on land', () => {
     expect(previous).toEqual({ lat: 35.2, lon: 139.5 })
   })
 
+  it('a force whose action has just ended does not go on by its old route before it has found its way back to it', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const taskForce = state.taskForces.find(each => each.side === 'japan' && !each.patrol)!
+    // The action left it close in to the east side of the Miura peninsula, its route's next waypoint beyond it, and the war was stepped by the second.
+    const beyond = { lat: 35.2, lon: 139.5 }
+    const way = samplePath({ lat: 35.3, lon: 139.75 }, beyond, 0.1)
+    const position = way[way.findIndex(point => isLand(mask, point.lat, point.lon)) - 1]!
+    Object.assign(taskForce, { position: { ...position }, route: [beyond], speedKnots: 24, battle: { heading: 90, speedKnots: 24, mode: 'orders', gunsFree: true } })
+    taskForce.outOfFuel = false
+    delete taskForce.mission
+    state.hot = true
+    state.time += 59
+    tick(state, world)
+    expect(Math.abs(state.time % 60)).toBe(0)
+    expect(taskForce.position).toEqual(position)
+    for (let minute = 0; minute < 60; minute++) {
+      tick(state, world)
+      expect(isLand(mask, taskForce.position.lat, taskForce.position.lon)).toBe(false)
+    }
+    expect(taskForce.battle).toBeUndefined()
+  })
+
   it('an American task force ordered into Tokyo Bay to Yokosuka: no ship of it on land on the way, there, or in action there', () => {
     // In fair weather, so the two forces see each other and fight there.
     fixWeather({ cloud: 0.2, kind: 'cumulus', visibilityNmi: 20, rain: false, fog: false, windKnots: 10, seaState: 3 })

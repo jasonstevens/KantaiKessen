@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { CHART_NORTH, CHART_SOUTH, chartLon } from './extent.ts'
-import { type Position, distanceNmi, samplePath } from './geometry.ts'
-import { BLOCKS_PER_DEGREE, CELLS_PER_BLOCK, CELL_COLS, CELL_ROWS, FINE_PER_CELL, FINE_PER_DEGREE, type LandMask, cellCentre, cellCol, cellIsCut, cellIsLand, cellRow, createLandMask, isLand, packFineLevel, packLandMask, segmentIsClear } from './landMask.ts'
+import { type Position, destination, distanceNmi, samplePath } from './geometry.ts'
+import { BLOCKS_PER_DEGREE, CELLS_PER_BLOCK, CELL_COLS, CELL_ROWS, FINE_PER_CELL, FINE_PER_DEGREE, type LandMask, cellCentre, cellCol, cellIsCut, cellIsLand, cellRow, createLandMask, isLand, packFineLevel, packLandMask, seaRoundNmi, segmentIsClear } from './landMask.ts'
 import { findRoute, isOpenSea, routeLengthNmi } from './pathfinding.ts'
 import { loadWorld } from './testWorld.ts'
 
@@ -28,6 +28,21 @@ function expectAtSea(from: Position, route: Position[]): void {
 }
 
 describe('the land mask', () => {
+  it('tells how far round a place is all water, never too far', () => {
+    let near = 0
+    for (const { position } of Object.values(data.bases)) {
+      for (const [north, east] of [[0.1, 0], [-0.1, 0.05], [0.03, -0.12], [0, 0.2]] as const) {
+        const from = { lat: position.lat + north, lon: position.lon + east }
+        const nmi = seaRoundNmi(mask, from)
+        if (nmi === 0) continue
+        near++
+        for (let bearing = 0; bearing < 360; bearing += 30) expect(segmentIsClear(mask, from, destination(from, bearing, nmi)), `${position.lat} ${position.lon}`).toBe(true)
+      }
+    }
+    expect(near).toBeGreaterThan(100)
+    expect(seaRoundNmi(mask, offTokyoBay)).toBeLessThanOrEqual(4)
+  })
+
   it('knows land from sea', () => {
     expect(isLand(mask, -25, 135)).toBe(true) // central Australia
     expect(isLand(mask, 36, 138)).toBe(true) // Honshu
@@ -112,6 +127,15 @@ describe('routes by sea', () => {
   it('finds the same route each time', () => {
     expect(findRoute(mask, southChinaSea, bayOfBengal)).toEqual(findRoute(mask, southChinaSea, bayOfBengal))
   })
+
+  it('finds the same routes whatever it has looked for before', () => {
+    // A copy of the mask knows nothing yet: what is kept from one search to the next is kept by mask.
+    const cold: LandMask = { ...mask }
+    const ways = [[offTokyoBay, southChinaSea], [offSanDiego, truk], [bayOfBengal, coralSea]] as const
+    const warm = ways.map(([from, to]) => findRoute(mask, from, to))
+    expect(ways.toReversed().map(([from, to]) => findRoute(cold, from, to)).toReversed()).toEqual(warm)
+    expect(ways.map(([from, to]) => findRoute(mask, from, to))).toEqual(warm)
+  }, 60_000)
 
   it('refuses at once a water with no way in', () => {
     // A lagoon of its own making, so no harbour's entrance channel can open it: a ring of land round a patch of sea.

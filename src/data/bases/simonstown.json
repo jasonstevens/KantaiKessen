@@ -12,6 +12,15 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "open",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "wharves",
+    "tonsPerDay": 10000,
+    "fix": "generated"
+  },
   "sources": [
     "Position checked against Wikipedia, \"Naval Base Simon's Town\" (https://en.wikipedia.org/wiki/Naval_Base_Simon's_Town): -34.183, 18.433, 2 nautical miles away.",
     "Wikipedia, \"Naval Base Simon's Town\" (https://en.wikipedia.org/wiki/Naval_Base_Simon%27s_Town) and \"Simon's Town\" (https://en.wikipedia.org/wiki/Simon%27s_Town): a Royal Navy base until it was handed to South Africa in 1957.",

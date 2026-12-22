@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -55,7 +64,8 @@
     "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): its guns, with no years given.",
     "Wikipedia, \"Alexai Point Army Airfield\" (https://en.wikipedia.org/wiki/Alexai_Point_Army_Airfield): begun on 30 May 1943, the first landing on 8 June.",
     "Wikipedia, \"Japanese occupation of Attu\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Attu): taken on 7 June 1942, held until 30 May 1943.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Attu\" (https://en.wikipedia.org/wiki/Battle_of_Attu), opened 22 December 2026: ridges over the landing places, in Arctic weather."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The guns' day is my estimate. What the Japanese had there was not counted in any source opened."
 }

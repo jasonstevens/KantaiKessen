@@ -33,4 +33,18 @@ describe('the historical data', () => {
     const problems = checkData(data, mask).filter(each => each.includes('it was formed from'))
     expect(problems).toHaveLength(5)
   })
+
+  it('refuses a force at sea with more men than it can carry, orders to no base, or men it has not got', () => {
+    const { mask } = loadWorld()
+    const data = assembleData(files, true)
+    const force = data.scenarios['1941-12-08']!.forces.find(each => each.mission?.kind === 'invade')!
+    expect(force.troops).toBeDefined()
+    force.merchants = {}
+    force.mission!.base = 'nowhere'
+    force.ashore = { base: 'kota-bharu', troops: [{ unit: force.troops![0]!.unit, men: 1_000_000 }] }
+    const problems = checkData(data, mask)
+    expect(problems.some(each => each.includes('men aboard and room for'))).toBe(true)
+    expect(problems.some(each => each.includes('"nowhere", which is not in bases/'))).toBe(true)
+    expect(problems.some(each => each.includes('more than it has'))).toBe(true)
+  })
 })

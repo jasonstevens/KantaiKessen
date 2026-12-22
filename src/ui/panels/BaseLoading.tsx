@@ -59,7 +59,7 @@ export function BaseLoading({ base, flotillas, loading, onChange }: BaseLoadingP
           <span>{flotilla.name} ({flotilla.count} {flotilla.craftName})</span>
         </label>
       ))}
-      <p className="hint">Cargo is loaded up to what the ships can carry and the base has. Oil goes in tankers and oilers, supplies in cargo ships and transports, troops in transports.</p>
+      <p className="hint">Cargo is loaded up to what the ships can carry and the base has. Oil goes in tankers and oilers, supplies in cargo ships and transports, troops in transports. Destroyers and light cruisers sailing with none of these take 30 or 60 tons of supplies and 150 or 300 men each, and leave their torpedo reloads ashore when they carry supplies.</p>
     </fieldset>
   )
 }

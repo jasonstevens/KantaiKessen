@@ -62,7 +62,8 @@ function quadsFor(mask: LandMask): void {
   }
   quads = known
   quadBase = CELL_BASE + mask.coastBlocks.length * CELLS_IN_BLOCK
-  fineBase = quadBase + mask.coastBlocks.length * QUADS_IN_BLOCK
+  // On a whole page, so that a cut cell's fine cells are one (`NodeStore`).
+  fineBase = Math.ceil((quadBase + mask.coastBlocks.length * QUADS_IN_BLOCK) / PAGE) * PAGE
   quadsMask = mask
 }
 
@@ -88,7 +89,17 @@ function openSquaresOf(mask: LandMask): Uint8Array {
   return open
 }
 
-/** The node holding a fine cell, by its column and row, or -1 where it is land or off the chart. */
+/** The square of the node `nodeAt` last gave: worked out as it is found, where taking its number apart again costs more. */
+const found: NodeSquare = { col: 0, row: 0, size: 0 }
+
+function finding(node: number, col: number, row: number, size: number): number {
+  found.col = col
+  found.row = row
+  found.size = size
+  return node
+}
+
+/** The node holding a fine cell, by its column and row, or -1 where it is land or off the chart. Its square is then in `found`. */
 function nodeAt(mask: LandMask, open: Uint8Array, fcol: number, frow: number): number {
   const col = Math.floor(fcol / F)
   const row = Math.floor(frow / F)
@@ -99,8 +110,11 @@ function nodeAt(mask: LandMask, open: Uint8Array, fcol: number, frow: number): n
   const state = mask.blocks[block] as number
   if (state === LAND_BLOCK) return -1
   if (state === SEA_BLOCK) {
-    const square = Math.floor(blockRow / SQUARE_BLOCKS) * SQUARE_COLS + Math.floor(blockCol / SQUARE_BLOCKS)
-    return open[square] ? square : BLOCK_BASE + block
+    const squareCol = Math.floor(blockCol / SQUARE_BLOCKS)
+    const squareRow = Math.floor(blockRow / SQUARE_BLOCKS)
+    const square = squareRow * SQUARE_COLS + squareCol
+    if (open[square]) return finding(square, squareCol * SQUARE_CELLS * F, squareRow * SQUARE_CELLS * F, SQUARE_CELLS * F)
+    return finding(BLOCK_BASE + block, blockCol * BLOCK_FINE, blockRow * BLOCK_FINE, BLOCK_FINE)
   }
   const x = col - blockCol * CELLS_PER_BLOCK
   const y = row - blockRow * CELLS_PER_BLOCK
@@ -111,11 +125,15 @@ function nodeAt(mask: LandMask, open: Uint8Array, fcol: number, frow: number): n
     const fx = fcol - col * F
     const fy = frow - row * F
     if (fineIsLand(mask, cut, fx, fy)) return -1
-    return fineBase + cut * FINE_IN_CELL + fy * F + fx
+    return finding(fineBase + cut * FINE_IN_CELL + fy * F + fx, fcol, frow, 1)
   }
-  const quad = Math.floor(y / QUAD_CELLS) * QUADS_ACROSS + Math.floor(x / QUAD_CELLS)
-  if ((((quads[state] as number) >> quad) & 1) === 1) return quadBase + state * QUADS_IN_BLOCK + quad
-  return CELL_BASE + state * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x
+  const quadCol = Math.floor(x / QUAD_CELLS)
+  const quadRow = Math.floor(y / QUAD_CELLS)
+  const quad = quadRow * QUADS_ACROSS + quadCol
+  if ((((quads[state] as number) >> quad) & 1) === 1) {
+    return finding(quadBase + state * QUADS_IN_BLOCK + quad, (blockCol * CELLS_PER_BLOCK + quadCol * QUAD_CELLS) * F, (blockRow * CELLS_PER_BLOCK + quadRow * QUAD_CELLS) * F, QUAD_CELLS * F)
+  }
+  return finding(CELL_BASE + state * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x, col * F, row * F, F)
 }
 
 /** Where to look next along a node's ring after a fine cell of land: past its cell, unless its cell is cut. */
@@ -170,11 +188,14 @@ function squareOf(mask: LandMask, node: number, into: NodeSquare): NodeSquare {
 }
 
 function centreOf(square: NodeSquare): Position {
-  return {
-    lat: CHART_NORTH - (square.row + square.size / 2) / FINE_PER_DEGREE,
-    lon: fromChartLon(CHART_WEST + (square.col + square.size / 2) / FINE_PER_DEGREE),
-  }
+  return { lat: latOf(square.row + square.size / 2), lon: lonOf(square.col + square.size / 2) }
 }
+
+/** The latitude so many fine cells down the chart. */
+const latOf = (fineRows: number): number => CHART_NORTH - fineRows / FINE_PER_DEGREE
+
+/** The longitude so many fine cells across it. */
+const lonOf = (fineCols: number): number => fromChartLon(CHART_WEST + fineCols / FINE_PER_DEGREE)
 
 const scratch: NodeSquare = { col: 0, row: 0, size: 0 }
 
@@ -186,24 +207,23 @@ function nodePosition(mask: LandMask, node: number): Position {
 function neighboursOf(mask: LandMask, open: Uint8Array, square: NodeSquare, into: number[]): void {
   into.length = 0
   const { col, row, size } = square
-  const other: NodeSquare = { col: 0, row: 0, size: 0 }
-  function along(fixed: number, from: number, to: number, horizontal: boolean): void {
-    for (let at = from; at <= to;) {
-      const node = horizontal ? nodeAt(mask, open, at, fixed) : nodeAt(mask, open, fixed, at)
-      if (node === -1) {
-        at = Math.max(at + 1, horizontal ? pastLand(mask, at, fixed, true) : pastLand(mask, fixed, at, false))
-        continue
-      }
-      if (!into.includes(node)) into.push(node)
-      // On past this neighbour: it covers the ring as far as its own far edge.
-      squareOf(mask, node, other)
-      at = (horizontal ? other.col : other.row) + other.size
+  neighboursAlong(mask, open, row - 1, col - 1, col + size, true, into)
+  neighboursAlong(mask, open, row + size, col - 1, col + size, true, into)
+  neighboursAlong(mask, open, col - 1, row, row + size - 1, false, into)
+  neighboursAlong(mask, open, col + size, row, row + size - 1, false, into)
+}
+
+function neighboursAlong(mask: LandMask, open: Uint8Array, fixed: number, from: number, to: number, horizontal: boolean, into: number[]): void {
+  for (let at = from; at <= to;) {
+    const node = horizontal ? nodeAt(mask, open, at, fixed) : nodeAt(mask, open, fixed, at)
+    if (node === -1) {
+      at = Math.max(at + 1, horizontal ? pastLand(mask, at, fixed, true) : pastLand(mask, fixed, at, false))
+      continue
     }
+    if (!into.includes(node)) into.push(node)
+    // On past this neighbour: it covers the ring as far as its own far edge.
+    at = (horizontal ? found.col : found.row) + found.size
   }
-  along(row - 1, col - 1, col + size, true)
-  along(row + size, col - 1, col + size, true)
-  along(col - 1, row, row + size - 1, false)
-  along(col + size, row, row + size - 1, false)
 }
 
 /** Whether a ship can go from one node's centre to a touching node's. */
@@ -223,25 +243,28 @@ function canStep(mask: LandMask, from: NodeSquare, fromAt: Position, to: NodeSqu
   return segmentIsClear(mask, fromAt, toAt)
 }
 
-/** A binary min-heap of nodes, each pushed with the score it had then, so a later better score is a new entry. */
+/**
+ * A binary min-heap of nodes, each pushed with the score it had then, so a later better score is a new entry. One
+ * search runs at a time, so all share one heap's memory.
+ */
 class NodeHeap {
-  private readonly nodes: number[] = []
-  private readonly keys: number[] = []
-
-  get size(): number {
-    return this.nodes.length
-  }
+  private static nodes = new Int32Array(1 << 14)
+  private static keys = new Float64Array(1 << 14)
+  size = 0
 
   push(node: number, key: number): void {
-    const { nodes, keys } = this
-    let index = nodes.length
-    nodes.push(node)
-    keys.push(key)
+    if (this.size === NodeHeap.nodes.length) {
+      NodeHeap.nodes = grown(NodeHeap.nodes, new Int32Array(this.size * 2))
+      NodeHeap.keys = grown(NodeHeap.keys, new Float64Array(this.size * 2))
+    }
+    const { nodes, keys } = NodeHeap
+    let index = this.size++
     while (index > 0) {
       const parent = (index - 1) >> 1
-      if ((keys[parent] as number) <= key) break
+      const parentKey = keys[parent] as number
+      if (parentKey <= key) break
       nodes[index] = nodes[parent] as number
-      keys[index] = keys[parent] as number
+      keys[index] = parentKey
       index = parent
     }
     nodes[index] = node
@@ -249,20 +272,27 @@ class NodeHeap {
   }
 
   pop(): number {
-    const { nodes, keys } = this
+    const { nodes, keys } = NodeHeap
     const top = nodes[0] as number
-    const last = nodes.pop() as number
-    const lastKey = keys.pop() as number
-    const length = nodes.length
+    const length = --this.size
     if (length === 0) return top
+    const last = nodes[length] as number
+    const lastKey = keys[length] as number
     let index = 0
     for (;;) {
       let child = index * 2 + 1
       if (child >= length) break
-      if (child + 1 < length && (keys[child + 1] as number) < (keys[child] as number)) child++
-      if (lastKey <= (keys[child] as number)) break
+      let childKey = keys[child] as number
+      if (child + 1 < length) {
+        const right = keys[child + 1] as number
+        if (right < childKey) {
+          child++
+          childKey = right
+        }
+      }
+      if (lastKey <= childKey) break
       nodes[index] = nodes[child] as number
-      keys[index] = keys[child] as number
+      keys[index] = childKey
       index = child
     }
     nodes[index] = last
@@ -273,6 +303,9 @@ class NodeHeap {
 
 /** The eight fine cells round one, side and corner. */
 const AROUND = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]] as const
+
+/** The same in the order `neighboursOf` comes to them. */
+const RING = [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1], [-1, 0], [1, 0]] as const
 
 /** A place in mid-Pacific that is the open sea whatever the coastline data. */
 const OPEN_SEA: Position = { lat: 0, lon: -160 }
@@ -486,32 +519,15 @@ function sketchPosition(mask: LandMask, waters: Waters, node: number): Position 
 /** The sketch's nodes touching a node: any whose sea meets its sea. */
 function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node: number, into: number[]): void {
   into.length = 0
-  function add(col: number, row: number): number {
-    const neighbour = sketchNodeAt(mask, open, waters, col, row)
-    if (neighbour !== -1 && neighbour !== node && !into.includes(neighbour)) into.push(neighbour)
-    return neighbour
-  }
   if (node < CELL_BASE) {
     squareOf(mask, node, scratch)
     const col = scratch.col / F
     const row = scratch.row / F
     const size = scratch.size / F
-    const other: NodeSquare = { col: 0, row: 0, size: 0 }
-    function along(fixed: number, from: number, to: number, horizontal: boolean): void {
-      for (let at = from; at <= to;) {
-        const neighbour = horizontal ? add(at, fixed) : add(fixed, at)
-        if (neighbour === -1 || neighbour >= CELL_BASE) {
-          at++
-          continue
-        }
-        squareOf(mask, neighbour, other)
-        at = (horizontal ? other.col : other.row) / F + other.size / F
-      }
-    }
-    along(row - 1, col - 1, col + size, true)
-    along(row + size, col - 1, col + size, true)
-    along(col - 1, row, row + size - 1, false)
-    along(col + size, row, row + size - 1, false)
+    sketchAlong(mask, open, waters, row - 1, col - 1, col + size, true, into)
+    sketchAlong(mask, open, waters, row + size, col - 1, col + size, true, into)
+    sketchAlong(mask, open, waters, col - 1, row, row + size - 1, false, into)
+    sketchAlong(mask, open, waters, col + size, row, row + size - 1, false, into)
     return
   }
   // A water: out from each of its cells on the block's edge, worked out the first time.
@@ -544,7 +560,8 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
           if (whole.includes(other)) continue
           whole.push(other)
         }
-        add(col0 + nx, row0 + ny)
+        const neighbour = sketchNodeAt(mask, open, waters, col0 + nx, row0 + ny)
+        if (neighbour !== -1 && neighbour !== node && !into.includes(neighbour)) into.push(neighbour)
       }
     }
   }
@@ -558,6 +575,17 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
     }
   }
   waters.touching[water] = Int32Array.from(into)
+}
+
+/** Adds the sketch's nodes along one side of a node's ring, as `neighboursAlong`. */
+function sketchAlong(mask: LandMask, open: Uint8Array, waters: Waters, fixed: number, from: number, to: number, horizontal: boolean, into: number[]): void {
+  for (let at = from; at <= to;) {
+    const neighbour = horizontal ? sketchNodeAt(mask, open, waters, at, fixed) : sketchNodeAt(mask, open, waters, fixed, at)
+    if (neighbour !== -1 && !into.includes(neighbour)) into.push(neighbour)
+    // A square or block of sea is passed whole; a coast block's cells may be of several waters.
+    if (neighbour !== -1 && neighbour < CELL_BASE) at = ((horizontal ? found.col : found.row) + found.size) / F
+    else at++
+  }
 }
 
 /** The block in the middle of a node's square. */
@@ -585,11 +613,11 @@ function sketch(mask: LandMask, open: Uint8Array, from: Position, to: Position):
   cameFrom[start] = -1
   frontier.push(start, distanceNmi(sketchPosition(mask, waters, start), goalPosition))
   const neighbours: number[] = []
-  let found = false
+  let there = false
   while (frontier.size > 0) {
     const node = frontier.pop()
     if (node === goal) {
-      found = true
+      there = true
       break
     }
     if (mark[node] === settled) continue
@@ -607,7 +635,7 @@ function sketch(mask: LandMask, open: Uint8Array, from: Position, to: Position):
       frontier.push(neighbour, stepCost + distanceNmi(neighbourAt, goalPosition))
     }
   }
-  if (!found) return undefined
+  if (!there) return undefined
 
   // The corridor: each node's blocks, and the blocks round them.
   const blocks = waters.corridor
@@ -638,93 +666,212 @@ function sketch(mask: LandMask, open: Uint8Array, from: Position, to: Position):
 /** How many blocks to each side of the sketch the cell-by-cell search may stray. */
 const CORRIDOR_MARGIN = 3
 
+/** Nodes are kept in pages of this many, neighbours together: a cut cell's fine cells are one page. */
+const PAGE = 64
+/** Before a search, the store is emptied once it holds more pages or more joins than these. */
+const PAGES_KEPT = 3 << 13
+const JOINS_KEPT = 3 << 20
+
+/** The words of a slot, four bytes each. */
+const SLOT_WORDS = 8
+/** Twice the number of the search that last reached it, and one more once settled. */
+const MARK = 0
+const COST = 1
+/** The slot it was reached from, or -1. */
+const CAME_FROM = 2
+/** Where its joins start, or 0 where they haven't been worked out. */
+const JOINS_AT = 3
+/** The block in the middle of it plus one, or 0 while its place hasn't been worked out. */
+const BLOCK = 4
+/** The miles from it to the search's goal in a straight line, in the last two words: counted in words of eight bytes. */
+const TO_GOAL = 3
+
 /**
- * What a search knows of the nodes it has touched: each one's cost so far, the node it was reached from, and whether
- * it is settled. A table by node, open addressing, kept for a mask from one search to the next and cleared by
- * counting searches, not by wiping it: a search touches some thousands of the chart's tens of millions of nodes, so
- * an array a node would cost hundreds of megabytes, and clearing even this table for each search costs more than the
- * search.
+ * What is known of the nodes searches have touched. Some of it is a mask's and never changes: where each node is, and
+ * the nodes a ship can go to from it with the miles to each, worked out the first time a search leaves it. The rest is
+ * one search's: each node's cost so far, the node it was reached from, and whether it is settled, cleared by counting
+ * searches, not by wiping it.
+ *
+ * A search touches some tens of thousands of the chart's tens of millions of nodes, and the next one near it mostly
+ * the same ones, so they are kept in pages made as they are touched. A node's place in the store is its slot. What
+ * is kept only saves work: a search gives the same way whatever is in the store.
  */
-class NodeTable {
-  private keys = new Int32Array(1 << 16)
-  private stamps = new Uint32Array(1 << 16)
-  cost = new Float32Array(1 << 16)
-  cameFrom = new Int32Array(1 << 16)
-  settled = new Uint8Array(1 << 16)
-  private count = 0
+class NodeStore {
+  private readonly mask: LandMask
+  private readonly open: Uint8Array
+  /** For each page of nodes, its place in the store plus one, or 0 where it isn't kept. */
+  private readonly placeOf: Int32Array
+  /** For each page kept, which it is. */
+  private pageAt = new Int32Array(1 << 8)
+  private pages = 0
+  /** What a search reads and writes of each slot, side by side so that it is fetched at once: `MARK` to `TO_GOAL`. */
+  words = new Int32Array(SLOT_WORDS * PAGE << 8)
+  /** The same memory, for the costs and the miles to the goal. */
+  singles = new Float32Array(this.words.buffer)
+  doubles = new Float64Array(this.words.buffer)
+  /** Each slot's joins together, from its `JOINS_AT`: how many there are, then the slots, and the miles to each. */
+  joins = new Int32Array(1 << 14)
+  joinNmi = new Float64Array(1 << 14)
+  private joined = 1
   private search = 0
+  private readonly square: NodeSquare = { col: 0, row: 0, size: 0 }
+  private readonly next: NodeSquare = { col: 0, row: 0, size: 0 }
+  private readonly neighbours: number[] = []
 
-  /** Forgets every node, for a new search. */
-  clear(): void {
-    this.search++
-    this.count = 0
+  constructor(mask: LandMask, open: Uint8Array) {
+    this.mask = mask
+    this.open = open
+    quadsFor(mask)
+    this.placeOf = new Int32Array(Math.ceil((fineBase + mask.cutCells.length * FINE_IN_CELL) / PAGE))
   }
 
-  private home(node: number): number {
-    return Math.imul(node, 0x9e3779b1) >>> (32 - Math.log2(this.keys.length))
-  }
-
-  /** The node's slot, or -1 if this search hasn't touched it. */
-  find(node: number): number {
-    const last = this.keys.length - 1
-    for (let slot = this.home(node); ; slot = (slot + 1) & last) {
-      if (this.stamps[slot] !== this.search) return -1
-      if (this.keys[slot] === node) return slot
+  /** Starts a search, and gives its mark. */
+  begin(): number {
+    if (this.pages > PAGES_KEPT || this.joined > JOINS_KEPT) {
+      for (let place = 0; place < this.pages; place++) this.placeOf[this.pageAt[place] as number] = 0
+      this.pages = 0
+      this.joined = 1
     }
+    this.search += 2
+    return this.search
   }
 
-  /** A slot for a node this search hasn't touched, its cost, cameFrom and settled to be set. */
-  add(node: number): number {
-    if (this.count * 2 >= this.keys.length) this.grow()
-    const last = this.keys.length - 1
-    let slot = this.home(node)
-    while (this.stamps[slot] === this.search) slot = (slot + 1) & last
-    this.stamps[slot] = this.search
-    this.keys[slot] = node
-    this.settled[slot] = 0
-    this.count++
+  nodeOf(slot: number): number {
+    return (this.pageAt[slot >> 6] as number) * PAGE + (slot & 63)
+  }
+
+  slotOf(node: number): number {
+    const page = node >> 6
+    let place = (this.placeOf[page] as number) - 1
+    if (place === -1) {
+      place = this.pages++
+      if (place === this.pageAt.length) this.growPages()
+      this.pageAt[place] = page
+      this.placeOf[page] = place + 1
+      const first = place * PAGE
+      this.words.fill(0, first * SLOT_WORDS, (first + PAGE) * SLOT_WORDS)
+      if (page * PAGE >= fineBase) this.placeFine(page * PAGE, first)
+    }
+    const slot = place * PAGE + (node & 63)
+    if (this.words[slot * SLOT_WORDS + BLOCK] === 0) {
+      this.words[slot * SLOT_WORDS + BLOCK] = middleBlock(squareOf(this.mask, node, scratch)) + 1
+    }
     return slot
   }
 
-  /** Doubles the table, keeping this search's nodes. */
-  private grow(): void {
-    const { keys, stamps, cost, cameFrom, settled, search } = this
-    const size = keys.length * 2
-    this.keys = new Int32Array(size)
-    this.stamps = new Uint32Array(size)
-    this.cost = new Float32Array(size)
-    this.cameFrom = new Int32Array(size)
-    this.settled = new Uint8Array(size)
-    this.count = 0
-    for (let slot = 0; slot < keys.length; slot++) {
-      if (stamps[slot] !== search) continue
-      const moved = this.add(keys[slot] as number)
-      this.cost[moved] = cost[slot] as number
-      this.cameFrom[moved] = cameFrom[slot] as number
-      this.settled[moved] = settled[slot] as number
+  /** Sets which block a page of fine cells is in, all at once: they are one cut cell's. */
+  private placeFine(node: number, first: number): void {
+    const block = middleBlock(squareOf(this.mask, node, scratch))
+    for (let slot = first; slot < first + PAGE; slot++) this.words[slot * SLOT_WORDS + BLOCK] = block + 1
+  }
+
+  /** `join` for a fine cell, of which there are far more than of all the rest: its eight neighbours looked up directly, those in its own cut cell without leaving it. */
+  private joinFine(slot: number, node: number): number {
+    const { mask } = this
+    const cut = (node - fineBase) >> 6
+    const fx = node & 7
+    const fy = (node >> 3) & 7
+    this.roomFor(RING.length)
+    const start = this.joined++
+    const { col, row } = squareOf(mask, node, this.square)
+    const fromLat = latOf(row + 0.5)
+    const fromLon = lonOf(col + 0.5)
+    for (const [dx, dy] of RING) {
+      const x = fx + dx
+      const y = fy + dy
+      let to: number
+      let lat = latOf(row + dy + 0.5)
+      let lon = lonOf(col + dx + 0.5)
+      if (x >= 0 && x < F && y >= 0 && y < F) {
+        if (fineIsLand(mask, cut, x, y) || (dx !== 0 && dy !== 0 && (fineIsLand(mask, cut, x, fy) || fineIsLand(mask, cut, fx, y)))) continue
+        to = slot + dy * F + dx
+      } else {
+        const neighbour = nodeAt(mask, this.open, col + dx, row + dy)
+        if (neighbour === -1) continue
+        if (neighbour >= fineBase) {
+          if (dx !== 0 && dy !== 0 && (fineCellIsLand(mask, col + dx, row) || fineCellIsLand(mask, col, row + dy))) continue
+          to = this.slotOf(neighbour)
+        } else {
+          // A larger neighbour may be met more than once round the ring.
+          to = this.slotOf(neighbour)
+          if (this.joins.subarray(start + 1, this.joined).includes(to)) continue
+          const nextAt = centreOf(squareOf(mask, neighbour, this.next))
+          if (!canStep(mask, this.square, centreOf(this.square), this.next, nextAt)) continue
+          ;({ lat, lon } = nextAt)
+        }
+      }
+      this.joins[this.joined] = to
+      this.joinNmi[this.joined++] = milesBetween(fromLat, fromLon, lat, lon)
     }
+    this.joins[start] = this.joined - start - 1
+    this.words[slot * SLOT_WORDS + JOINS_AT] = start
+    return start
+  }
+
+  private roomFor(more: number): void {
+    if (this.joined + more + 1 <= this.joins.length) return
+    this.joins = grown(this.joins, new Int32Array(this.joins.length * 2))
+    this.joinNmi = grown(this.joinNmi, new Float64Array(this.joinNmi.length * 2))
+  }
+
+  /** Works out the slots a ship can go to from one, and how far each is. */
+  join(slot: number): number {
+    const node = this.nodeOf(slot)
+    if (node >= fineBase) return this.joinFine(slot, node)
+    const { mask, square, next, neighbours } = this
+    squareOf(mask, node, square)
+    const at = centreOf(square)
+    neighboursOf(mask, this.open, square, neighbours)
+    this.roomFor(neighbours.length)
+    const start = this.joined++
+    for (const neighbour of neighbours) {
+      squareOf(mask, neighbour, next)
+      const nextAt = centreOf(next)
+      if (!canStep(mask, square, at, next, nextAt)) continue
+      this.joins[this.joined] = this.slotOf(neighbour)
+      this.joinNmi[this.joined++] = stepNmi(at, nextAt)
+    }
+    this.joins[start] = this.joined - start - 1
+    this.words[slot * SLOT_WORDS + JOINS_AT] = start
+    return start
+  }
+
+  private growPages(): void {
+    const pages = this.pageAt.length * 2
+    this.pageAt = grown(this.pageAt, new Int32Array(pages))
+    this.words = grown(this.words, new Int32Array(pages * PAGE * SLOT_WORDS))
+    this.singles = new Float32Array(this.words.buffer)
+    this.doubles = new Float64Array(this.words.buffer)
   }
 }
 
-const tables = new WeakMap<LandMask, NodeTable>()
+/** A larger array begun with what a smaller one holds. */
+function grown<Numbers extends Float64Array | Int32Array>(from: Numbers, into: Numbers): Numbers {
+  into.set(from)
+  return into
+}
 
-function tableOf(mask: LandMask): NodeTable {
-  let table = tables.get(mask)
-  if (!table) {
-    table = new NodeTable()
-    tables.set(mask, table)
-  }
-  return table
+const stores = new WeakMap<LandMask, NodeStore>()
+
+function storeOf(mask: LandMask, open: Uint8Array): NodeStore {
+  let store = stores.get(mask)
+  if (!store) stores.set(mask, (store = new NodeStore(mask, open)))
+  return store
 }
 
 const RADIANS = Math.PI / 180
 
 /** The distance between two touching nodes' centres: near enough flat at a quarter of a degree, and far cheaper than the great circle. */
 function stepNmi(from: Position, to: Position): number {
-  let dLon = Math.abs(to.lon - from.lon)
+  return milesBetween(from.lat, from.lon, to.lat, to.lon)
+}
+
+/** `stepNmi` by its numbers. */
+function milesBetween(fromLat: number, fromLon: number, toLat: number, toLon: number): number {
+  let dLon = Math.abs(toLon - fromLon)
   if (dLon > 180) dLon = 360 - dLon
-  const east = dLon * Math.cos(((from.lat + to.lat) / 2) * RADIANS)
-  const north = to.lat - from.lat
+  const east = dLon * Math.cos(((fromLat + toLat) / 2) * RADIANS)
+  const north = toLat - fromLat
   return Math.sqrt(east * east + north * north) * 60
 }
 
@@ -783,51 +930,59 @@ function straighten(mask: LandMask, points: Position[]): Position[] {
  * nodes whose middle block carries the corridor's mark are entered.
  */
 function search(mask: LandMask, open: Uint8Array, start: number, goal: number, corridor?: Corridor): number[] | undefined {
-  const table = tableOf(mask)
-  table.clear()
+  const store = storeOf(mask, open)
+  const reached = store.begin()
+  const settled = reached + 1
+  const first = store.slotOf(start)
+  const last = store.slotOf(goal)
   const goalPosition = nodePosition(mask, goal)
   const frontier = new NodeHeap()
-  const first = table.add(start)
-  table.cost[first] = 0
-  table.cameFrom[first] = -1
-  frontier.push(start, distanceNmi(nodePosition(mask, start), goalPosition))
-
-  const square: NodeSquare = { col: 0, row: 0, size: 0 }
-  const next: NodeSquare = { col: 0, row: 0, size: 0 }
-  const neighbours: number[] = []
-  let found = false
+  let { doubles, joinNmi, joins, singles, words } = store
+  const begin = first * SLOT_WORDS
+  words[begin + MARK] = reached
+  singles[begin + COST] = 0
+  words[begin + CAME_FROM] = -1
+  doubles[(begin >> 1) + TO_GOAL] = distanceNmi(nodePosition(mask, start), goalPosition)
+  frontier.push(first, doubles[(begin >> 1) + TO_GOAL] as number)
+  let arrived = false
   while (frontier.size > 0) {
-    const node = frontier.pop()
-    if (node === goal) {
-      found = true
+    const slot = frontier.pop()
+    if (slot === last) {
+      arrived = true
       break
     }
-    const slot = table.find(node)
-    if (table.settled[slot] === 1) continue
-    table.settled[slot] = 1
-    // Read now: adding a neighbour may move the table's slots.
-    const nodeCost = table.cost[slot] as number
-    squareOf(mask, node, square)
-    const at = centreOf(square)
-    neighboursOf(mask, open, square, neighbours)
-    for (const neighbour of neighbours) {
-      let known = table.find(neighbour)
-      if (known !== -1 && table.settled[known] === 1) continue
-      squareOf(mask, neighbour, next)
-      if (corridor && corridor.blocks[middleBlock(next)] !== corridor.mark) continue
-      const neighbourAt = centreOf(next)
-      const stepCost = nodeCost + stepNmi(at, neighbourAt)
-      if (known !== -1 && stepCost >= (table.cost[known] as number)) continue
-      if (!canStep(mask, square, at, next, neighbourAt)) continue
-      if (known === -1) known = table.add(neighbour)
-      table.cost[known] = stepCost
-      table.cameFrom[known] = node
-      frontier.push(neighbour, stepCost + distanceNmi(neighbourAt, goalPosition))
+    const here = slot * SLOT_WORDS
+    if (words[here + MARK] === settled) continue
+    words[here + MARK] = settled
+    const slotCost = singles[here + COST] as number
+    let join = words[here + JOINS_AT] as number
+    if (join === 0) {
+      join = store.join(slot)
+      // Its arrays may have been replaced by larger ones.
+      ;({ doubles, joinNmi, joins, singles, words } = store)
+    }
+    const end = join + (joins[join] as number)
+    while (++join <= end) {
+      const next = joins[join] as number
+      const there = next * SLOT_WORDS
+      const mark = words[there + MARK] as number
+      if (mark === settled) continue
+      const nextCost = slotCost + (joinNmi[join] as number)
+      if (mark === reached) {
+        if (nextCost >= (singles[there + COST] as number)) continue
+      } else {
+        if (corridor && corridor.blocks[(words[there + BLOCK] as number) - 1] !== corridor.mark) continue
+        words[there + MARK] = reached
+        doubles[(there >> 1) + TO_GOAL] = distanceNmi(nodePosition(mask, store.nodeOf(next)), goalPosition)
+      }
+      singles[there + COST] = nextCost
+      words[there + CAME_FROM] = slot
+      frontier.push(next, nextCost + (doubles[(there >> 1) + TO_GOAL] as number))
     }
   }
-  if (!found) return undefined
+  if (!arrived) return undefined
   const nodes: number[] = []
-  for (let node = goal; node !== -1; node = table.cameFrom[table.find(node)] as number) nodes.push(node)
+  for (let slot = last; slot !== -1; slot = words[slot * SLOT_WORDS + CAME_FROM] as number) nodes.push(store.nodeOf(slot))
   return nodes.reverse()
 }
 

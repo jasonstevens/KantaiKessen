@@ -4,6 +4,7 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { type LandMask, isLand } from '../world/landMask.ts'
 import { isOpenSea } from '../world/pathfinding.ts'
 import { HARBOUR_REACH_M, abreastOf, berthOf } from './berths.ts'
+import { carries } from './lift.ts'
 import { ADMIRAL_RANKS, type Base, type GameData, type Navy, type Scenario } from './schema.ts'
 
 /** The side a navy fought on. */
@@ -40,7 +41,7 @@ export function navyAt(base: Base, side: Side, time: number): Navy | undefined {
 }
 
 /** The first day of the war on the chart; every base has an owner by then. */
-const WAR_OPENS = '1941-12-08'
+export const WAR_OPENS = '1941-12-08'
 
 /** The kinds of fate that take a ship out of the war on their date. */
 const LOSSES: readonly string[] = ['constructiveLoss', 'expended', 'scuttled', 'sunk']
@@ -240,6 +241,16 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`airPractice: ${navy} has carriers and no entry from ${WAR_OPENS}.`)
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`airPractice: ${navy} has two entries from one day.`)
   }
+  // Every navy with ships has its practice with merchant shipping from the war's first day, and one entry a day.
+  for (const navy of new Set(Object.values(data.ships).map(ship => ship.navy))) {
+    const entries = Object.values(data.shippingPractice).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`shippingPractice: ${navy} has ships and no entry from ${WAR_OPENS}.`)
+    if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`shippingPractice: ${navy} has two entries from one day.`)
+  }
+  for (const [id, entry] of Object.entries(data.shippingPractice)) {
+    const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
+    if (!names.includes(id)) problems.push(`shippingPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
+  }
   for (const [id, entry] of Object.entries(data.airPractice)) {
     const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
     if (!names.includes(id)) problems.push(`airPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
@@ -386,6 +397,8 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       const owner = ownerAt(base, start)
       if (record && owner && owner.side !== sideOf(record.navy)) problems.push(`${at}: ${what} is at ${baseId}, which the other side holds.`)
     }
+    // The men of each formation that the forces at sea have with them, or have landed.
+    const away = new Map<string, number>()
     for (const force of scenario.forces) {
       const wrong = afloat(force.position)
       if (wrong) problems.push(`${at}: force "${force.name}" ${wrong}.`)
@@ -401,11 +414,29 @@ export function checkData(data: GameData, mask: LandMask): string[] {
         const record = data.ships[ship]
         if (record && sideOf(record.navy) !== force.side) problems.push(`${at}: ${ship} is in force "${force.name}" of the other side.`)
       }
+      // Its merchant ships are merchant ships, its men fit in what it has, and what it is to do is at a base.
+      let lift = 0
+      for (const [classId, count] of [...Object.entries(force.merchants ?? {}), ...force.ships.map((ship): [string, number] => [data.ships[ship]?.class ?? '', 1])]) {
+        const shipClass = data.classes[classId]
+        if (shipClass) lift += count * carries(shipClass).troops
+      }
+      for (const classId of Object.keys(force.merchants ?? {})) if (!['cargoShip', 'oiler', 'transport'].includes(data.classes[classId]?.type ?? '')) problems.push(`${at}: force "${force.name}" has "${classId}" in company, which is not a class of merchant ship in classes/.`)
+      const men = (force.troops ?? []).reduce((sum, each) => sum + (each.men ?? data.groundUnits[each.unit]?.men ?? 0), 0)
+      if (men > lift) problems.push(`${at}: force "${force.name}" has ${men} men aboard and room for ${lift}.`)
+      for (const each of [...(force.troops ?? []), ...(force.ashore?.troops ?? [])]) {
+        const unit = data.groundUnits[each.unit]
+        if (!unit) problems.push(`${at}: force "${force.name}" carries "${each.unit}", which is not in groundUnits/.`)
+        else if (sideOf(unit.navy) !== force.side) problems.push(`${at}: force "${force.name}" carries "${each.unit}" of the other side.`)
+        else away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? unit.men))
+      }
+      for (const base of [force.mission?.base, force.ashore?.base]) if (base !== undefined && !data.bases[base]) problems.push(`${at}: force "${force.name}" is ordered to "${base}", which is not in bases/.`)
+      if (force.mission?.kind === 'invade' && men === 0) problems.push(`${at}: force "${force.name}" is to land and has no men aboard.`)
       // Fuel given only for its own ships, and how it is known said.
       for (const ship of Object.keys(force.fuel ?? {})) if (!force.ships.includes(ship)) problems.push(`${at}: force "${force.name}" gives fuel for ${ship}, who is not in it.`)
       if ((force.fuel !== undefined || force.oilTons !== undefined) && !force.fuelNotes) problems.push(`${at}: force "${force.name}" gives fuel or oil without fuelNotes saying how it is known.`)
       if (force.oilTons !== undefined && !force.ships.some(ship => { const record = data.ships[ship]; return record !== undefined && data.classes[record.class]?.type === 'oiler' })) problems.push(`${at}: force "${force.name}" carries oil with no oiler to carry it.`)
     }
+    for (const [unit, men] of away) if (men > (data.groundUnits[unit]?.men ?? 0)) problems.push(`${at}: ${men} men of ${unit} are at sea or landed, more than it has.`)
     // Every ship given a berth fits it, in a place in it no other ship or wreck lying there that day has.
     const slots = new Map<string, string>()
     for (const base of [...new Set([...scenario.ports.map(port => port.base), ...scenario.laidUp.map(laidUp => laidUp.base)])]) {

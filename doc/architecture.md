@@ -90,9 +90,12 @@ doc/                     design notes per area (this plan, split up), data sourc
   first, with each water of a coast block as one step, and the cell-by-cell search keeps to the blocks along it;
   if that corridor fails it searches everywhere. On 120 random voyages through the island belt the corridor's
   routes were within about 1% of the exhaustive search's, in a quarter of the time. Which water is joined to the
-  open ocean is worked out once, so a destination on shut-in water is refused at once. Not yet cached between bases.
-  What a search knows of the nodes it touches is kept in a table by node, not an array a node, which at the
-  quarter-mile cells would take hundreds of megabytes.
+  open ocean is worked out once, so a destination on shut-in water is refused at once. Ways
+  between bases are kept once found (`src/sim/logistics/routing.ts`).
+  What a search knows of the nodes it touches is kept in pages made as it touches them, not an array a node, which at
+  the quarter-mile cells would take hundreds of megabytes. The pages also keep which nodes each is joined to and how
+  far off, for the next search there (23 December 2026); they are emptied when they pass a set size, about 100 MB. All
+  this is worked out from the mask and never saved, and a search gives the same way whatever has been kept.
   A leg is clear water when every cell of the mask it enters is sea (and, through a cut cell, every fine cell),
   walked near a coast as half-mile chords of the
   great circle a force sails, so it can't clip a cell's corner between them; a line through the corner of a cell

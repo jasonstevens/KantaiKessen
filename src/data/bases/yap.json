@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -33,7 +42,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Yap\" (https://en.wikipedia.org/wiki/Yap): 9.500, 138.117, 2 nautical miles away.",
     "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate): four 75 mm anti-aircraft guns, the island's force formed in May 1944.",
-    "Still from memory, with no source found: the kind of port it was, its airfield and the day it was usable: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield and the day it was usable: UNSURE.",
+    "Ground: Wikipedia, \"Yap\" (https://en.wikipedia.org/wiki/Yap), opened 22 December 2026: rolling hills and densely vegetated valleys."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 290 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

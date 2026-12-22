@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { hourOfPatrols } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { scenarioStart } from '../data/check.ts'
+import { isUnnamed } from '../data/ships.ts'
+import { menOf } from '../logistics/supply.ts'
 import { SIDES } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { isLand } from '../world/landMask.ts'
@@ -9,7 +11,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { hourOfCanal } from '../logistics/canal.ts'
 import { arrivalBase } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
-import { advanceSeconds } from '../step.ts'
+import { advanceSeconds, tick } from '../step.ts'
 import { createWar, updateShips } from './scenario.ts'
 
 const world = loadWorld()
@@ -35,7 +37,8 @@ describe.each(scenarios)('the war opened from %s', id => {
     expect(placed.filter(ship => !ids.has(ship))).toEqual([])
     // Every other ship is one still to commission or come out, with her day and her base.
     const listed = new Set(placed)
-    for (const ship of state.ships) if (!listed.has(ship.id)) expect(ship.elsewhere?.arrives?.time).toBeGreaterThan(state.startTime)
+    // But for the merchant ships in company with its forces, which have no names.
+    for (const ship of state.ships) if (!listed.has(ship.id) && !isUnnamed(ship.id)) expect(ship.elsewhere?.arrives?.time).toBeGreaterThan(state.startTime)
     for (const ship of state.ships) {
       const places = [ship.taskForceId !== undefined, ship.base !== undefined, ship.elsewhere !== undefined].filter(Boolean)
       expect(places).toHaveLength(1)
@@ -47,7 +50,8 @@ describe.each(scenarios)('the war opened from %s', id => {
     for (const [index, taskForce] of state.taskForces.entries()) {
       const force = scenario.forces[index]!
       expect(isLand(world.mask, taskForce.position.lat, taskForce.position.lon)).toBe(false)
-      expect(taskForce.shipIds).toEqual(force.ships)
+      expect(taskForce.shipIds.slice(0, force.ships.length)).toEqual(force.ships)
+      expect(taskForce.shipIds.length - force.ships.length).toBe(Object.values(force.merchants ?? {}).reduce((sum, count) => sum + count, 0))
       if (force.boundFor !== undefined) expect(taskForce.route.length).toBeGreaterThan(0)
     }
   })
@@ -161,3 +165,54 @@ describe('submarines the war opens at sea', () => {
     expect(patrolling.patrol).toMatchObject(patrol)
   })
 })
+
+describe.each(scenarios)('the forces at sea with troops as the war opens from %s', id => {
+  const scenario = world.data.scenarios[id]!
+  const carrying = scenario.forces.map((force, index) => ({ force, index })).filter(({ force }) => force.troops ?? force.ashore)
+
+  it('have their men aboard or ashore, and in no garrison', () => {
+    const state = createWar(world, id, 1)
+    const away = new Map<string, number>()
+    for (const { force, index } of carrying) {
+      const taskForce = state.taskForces[index]!
+      if (force.troops) expect(menOf(taskForce.cargo!.troops)).toBe(force.troops.reduce((sum, each) => sum + (each.men ?? world.data.groundUnits[each.unit]!.men), 0))
+      if (force.ashore) expect(state.bases.find(base => base.id === force.ashore!.base)!.ashore!.side).toBe(force.side)
+      for (const each of [...(force.troops ?? []), ...(force.ashore?.troops ?? [])]) away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? world.data.groundUnits[each.unit]!.men))
+    }
+    for (const [unit, men] of away) {
+      const inGarrison = state.bases.flatMap(base => base.garrison).filter(each => each.unitId === unit).reduce((sum, each) => sum + each.men, 0)
+      expect(inGarrison).toBeLessThanOrEqual(world.data.groundUnits[unit]!.men - men)
+    }
+  })
+
+  it('are under orders: the staff\'s on its side, the player\'s to overrule on theirs', () => {
+    for (const human of [undefined, ...SIDES]) {
+      const state = createWar(world, id, 1)
+      if (human) state.human = human
+      const ids = scenario.forces.flatMap((force, index) => (force.mission ? [state.taskForces[index]!.id] : []))
+      tick(state, world)
+      for (const taskForce of state.taskForces) {
+        if (!ids.includes(taskForce.id)) continue
+        expect(taskForce.mission).toBeDefined()
+        expect(taskForce.staff === true).toBe(taskForce.side !== human)
+        if (taskForce.side !== human) continue
+        expect(taskForce.opening).toBe(true)
+        expect(applyCommand(state, world, human, { type: 'SetMission', taskForceId: taskForce.id, mission: null })).toEqual({ ok: true })
+        expect(taskForce.mission).toBeUndefined()
+      }
+    }
+  })
+})
+
+it('In December 1941 the enemy is ashore at Kota Bharu from the first hour, and Aparri and Guam are landed on by the 10th', () => {
+  let landed = 0
+  for (const seed of [1, 2, 3]) {
+    const state = createWar(world, '1941-12-08', seed)
+    advanceSeconds(state, world, 3600)
+    expect(state.bases.find(base => base.id === 'kota-bharu')!.ashore?.side).toBe('japan')
+    // To the end of the 10th in Tokyo.
+    advanceSeconds(state, world, (2 * 24 + 14) * 3600)
+    if (['aparri', 'guam'].every(id => { const base = state.bases.find(each => each.id === id)!; return base.side === 'japan' || base.ashore?.side === 'japan' })) landed++
+  }
+  expect(landed).toBeGreaterThanOrEqual(2)
+}, 120_000)

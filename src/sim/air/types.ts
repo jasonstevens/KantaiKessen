@@ -2,6 +2,7 @@ import type { SimTime } from '../core/clock.ts'
 import type { Experience } from '../data/schema.ts'
 import type { Side } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
+import type { BaseTarget } from '../land/targets.ts'
 
 /** Where a squadron lives and a flight returns to: a ship (a carrier, or a ship with catapults) or a base. */
 export type Home = { shipId: string } | { baseId: string }
@@ -75,7 +76,7 @@ export interface FlightTarget {
   taskForceId?: number
   baseId?: string
   /** A base's airfield or the ships lying there. */
-  what?: 'airfield' | 'locks' | 'ships'
+  what?: BaseTarget
   /** Sent for carriers: it doesn't turn aside for a force without one on its way out. */
   carriers?: true
   /** Where the flight is told it is: for a task force, the contact's reported position run on to the hour it arrives. */
@@ -260,6 +261,8 @@ export interface SectionRun {
   nearMisses: number
   /** On an airfield: the aircraft it wrecked on the ground. */
   wrecked?: number
+  /** For a run on a base's guns, stores or troops: the guns put out, the tons burned or the men lost. */
+  done?: number
   /** The hits its crews believed they had made, more than they did; on an airfield, the aircraft they believed they wrecked. */
   claimed: number
   /** Of those, the torpedo hits, where a raid on ships in harbour claimed some whatever it carried. */
@@ -271,7 +274,7 @@ export interface StrikeAttack {
   /** The task force it went for, at sea; or the base, and whether its airfield, its locks or the ships lying there. */
   taskForceId?: number
   baseId?: string
-  what?: 'airfield' | 'locks' | 'ships'
+  what?: BaseTarget
   began: SimTime
   /** When the last section had gone in, the strike had turned for home and its torpedoes had run. */
   ended?: SimTime
