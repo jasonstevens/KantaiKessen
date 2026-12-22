@@ -8,16 +8,74 @@
       "kind": "highExplosive",
       "weightKg": 0.9,
       "burstingChargeKg": 0.068,
-      "muzzleVelocityMps": 881
+      "muzzleVelocityMps": 853
     }
   ],
   "roundsPerMinute": 120,
   "maxRange": {
-    "yards": 11000,
+    "yards": 11019,
     "elevationDegrees": 42
   },
-  "published": [],
+  "published": [
+    {
+      "rangeYards": 1000,
+      "elevationDegrees": 0.42,
+      "timeOfFlightSeconds": 1.23,
+      "angleOfFallDegrees": 0.57,
+      "strikingVelocityMps": 745
+    },
+    {
+      "rangeYards": 1500,
+      "elevationDegrees": 0.7,
+      "timeOfFlightSeconds": 1.99,
+      "angleOfFallDegrees": 0.98,
+      "strikingVelocityMps": 645
+    },
+    {
+      "rangeYards": 2000,
+      "elevationDegrees": 1.05,
+      "timeOfFlightSeconds": 2.88,
+      "angleOfFallDegrees": 1.57,
+      "strikingVelocityMps": 555
+    },
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 3.53,
+      "timeOfFlightSeconds": 7.97,
+      "angleOfFallDegrees": 7.13,
+      "strikingVelocityMps": 320
+    },
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 8.25,
+      "timeOfFlightSeconds": 15.0,
+      "angleOfFallDegrees": 17.08,
+      "strikingVelocityMps": 254
+    },
+    {
+      "rangeYards": 8000,
+      "elevationDegrees": 15.43,
+      "timeOfFlightSeconds": 23.86,
+      "angleOfFallDegrees": 30.4,
+      "strikingVelocityMps": 226
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 26.72,
+      "timeOfFlightSeconds": 36.04,
+      "angleOfFallDegrees": 46.93,
+      "strikingVelocityMps": 219
+    },
+    {
+      "rangeYards": 11019,
+      "elevationDegrees": 42.0,
+      "timeOfFlightSeconds": 50.44,
+      "angleOfFallDegrees": 61.95,
+      "strikingVelocityMps": 237
+    }
+  ],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com/Weapons/WNUS_4cm-56_mk12.php, read 22 December 2026), Tony DiGiulian, \"Bofors 40 mm/60 Model 1936\": US HE Mark 1 and 2 shell 1.985 lb; range table for HE at 2,800 ft/s after BuOrd OP 1188, p. 2, and J. Campbell, Naval Weapons of World War Two, p. 147 (11,019 yards at 42 degrees)."
+  ],
+  "notes": "The velocity is the average over the barrel's life the range table is worked at; a new gun gave 881 m/s. The rate is the nominal cyclic one, 80 to 90 rounds a minute in practice (same page)."
 }

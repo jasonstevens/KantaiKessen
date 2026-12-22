@@ -5,7 +5,7 @@
   "asOf": "1944-02-28",
   "displacement": {
     "standardTons": 740,
-    "fullLoadTons": 940
+    "fullLoadTons": 1000
   },
   "dimensions": {
     "lengthM": 69.5,
@@ -73,8 +73,9 @@
   },
   "crew": 160,
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"丁型海防艦\", and the works it cites (read 22 December 2026): 740 tons standard, 69.5 m, 8.6 m beam, draught 3.05 m, one turbine, 2,500 shp, 17.5 knots, 240 tons of oil, 4,500 nmi at 14 knots.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), pp. 49, 51-52 (fischer-tropsch.org, read 22 December 2026): the first of the class: 1,000 tons full load, 240 tons of oil, 4,500 nmi at 14 knots; two single 12 cm and triple 25 mm; steam turbine.",
+    "Wikipedia, \"Type D escort ship\", and the works it cites (read 22 December 2026): two boilers, complement 160."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As completed in 1944. The two triple 25 mm are the Type C class's. One boiler room for the two boilers is assumed (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

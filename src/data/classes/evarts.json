@@ -10,19 +10,19 @@
   "dimensions": {
     "lengthM": 88.2,
     "beamM": 10.7,
-    "draughtM": 2.7
+    "draughtM": 3.4
   },
   "machinery": {
     "shaftHorsepower": 6000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 21,
+    "maxSpeedKnots": 21.5,
     "diesel": true
   },
   "fuel": {
-    "tons": 198,
-    "enduranceNmi": 4150,
-    "atKnots": 12
+    "tons": 119,
+    "enduranceNmi": 4345,
+    "atKnots": 15
   },
   "armour": {
     "belt": 0,
@@ -43,7 +43,7 @@
       "name": "1",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.14,
+      "station": 0.145,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -61,7 +61,7 @@
       "name": "3",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.85,
+      "station": 0.792,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -69,15 +69,8 @@
   ],
   "batteries": [
     {
-      "gun": "usn-40mm-56-bofors",
-      "mounts": 1,
-      "barrels": 2,
-      "placing": "centreline",
-      "antiAircraft": true
-    },
-    {
       "gun": "usn-20mm-70-oerlikon",
-      "mounts": 9,
+      "mounts": 7,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -88,10 +81,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 156,
+  "crew": 198,
   "sources": [
-    "Wikipedia, \"Evarts-class destroyer escort\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 234-235: the GMT type (Evarts) 289 ft 5 in by 35 ft 2 in, 11 ft at most; 1,140 tons standard and 1,430 full; 21.5 knots, 6,000 hp diesel; 887 barrels of diesel oil; three 3 in/50, one quadruple 40 mm by 1945; 15 officers and 183 men.",
+    "Wikipedia, \"Evarts-class destroyer escort\" (read 22 December 2026): 5,000 miles at 15 knots; seven 20 mm."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The endurance is 5,000 statute miles, 4,345 nmi. The oil is worked from the barrels, 314 gallons to the ton as in FTP 218. The quadruple 40 mm of 1945 is left out, no source read giving what the ships of 1943 had in its place. UNSURE, not found: the engine rooms, given as two and two on the unit system. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

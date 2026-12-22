@@ -8,15 +8,16 @@
     "fullLoadTons": 17000
   },
   "dimensions": {
-    "lengthM": 155,
+    "lengthM": 167.3,
     "beamM": 21,
-    "draughtM": 8.8
+    "draughtM": 8.78
   },
   "machinery": {
     "shaftHorsepower": 16500,
     "shafts": 2,
-    "boilers": 4,
-    "maxSpeedKnots": 21.5
+    "boilers": 2,
+    "maxSpeedKnots": 21.5,
+    "diesel": true
   },
   "fuel": {
     "tons": 2500,
@@ -40,7 +41,7 @@
   "main": [],
   "batteries": [
     {
-      "gun": "ijn-8cm-40-3rd-year-type",
+      "gun": "ijn-12cm-45-3rd-year-type",
       "mounts": 2,
       "barrels": 1,
       "placing": "centreline",
@@ -52,13 +53,13 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 200,
+  "crew": 183,
   "carries": {
     "troops": 1500,
     "cargoTons": 2000
   },
   "sources": [
-    "Made from classes/japanese-transport.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia (Japanese), \"あるぜんちな丸\", and the works it cites (read 22 December 2026): 12,755 gross tons, 167.3 m, 21 m beam, loaded draught 8.78 m, two diesels of 16,500 bhp, 21.5 knots, 8,161 tons deadweight, 183 crew and 895 passengers in 1941; taken up on 29 September 1941; armed with two 12 cm and two 7.7 mm machine guns."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "Argentina Maru and her sister as transports. Her engines were diesels, not the steam plant the entry had before. UNSURE: displacement (12,750 is close to her gross tonnage), fuel, endurance, and the troops and cargo carried are estimates; the mark of the 12 cm guns isn't given; the two machine guns are left out. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

@@ -7,7 +7,7 @@
     {
       "kind": "common",
       "weightKg": 38,
-      "burstingChargeKg": 2,
+      "burstingChargeKg": 3.3,
       "muzzleVelocityMps": 705
     }
   ],
@@ -18,6 +18,7 @@
   },
   "published": [],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com), \"Japan 14 cm/40 (5.5\") 11th Year Type\" (navweaps.com/Weapons/WNJAP_55-40_11ns.php, read 22 December 2026): the submarines' deck gun; common pointed shell of 38.0 kg with a 3.3 kg burster; 700 to 705 m/s; about 5 rounds a minute; 16,000 m (17,500 yards) at 30 degrees, the single mount's greatest elevation."
+  ],
+  "notes": "NavWeaps marks the elevation of the greatest range with a question mark; 30 degrees is the single mount's limit."
 }

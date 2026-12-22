@@ -5,12 +5,12 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 8100,
-    "fullLoadTons": 10900
+    "fullLoadTons": 11570
   },
   "dimensions": {
-    "lengthM": 147.5,
+    "lengthM": 156.4,
     "beamM": 18.6,
-    "draughtM": 6.1
+    "draughtM": 7.2
   },
   "machinery": {
     "shaftHorsepower": 7000,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 16
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 8000,
+    "tons": 1302,
+    "enduranceNmi": 7000,
     "atKnots": 10
   },
   "armour": {
@@ -41,14 +41,14 @@
   "batteries": [
     {
       "gun": "usn-5in-51-mark-8",
-      "mounts": 4,
+      "mounts": 8,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": false
     },
     {
       "gun": "usn-3in-50-mark-10",
-      "mounts": 2,
+      "mounts": 4,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -61,8 +61,8 @@
   },
   "crew": 398,
   "sources": [
-    "Wikipedia, \"USS Holland (AS-3)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 308-311: 513 ft 1 in by 61 ft, 23 ft 9 in; 8,100 tons standard and 11,570 full; 16 knots; one shaft, two boilers; eight 5 in/51 and four 3 in/50.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 372-376: 7,000 shp; 8,790 barrels of fuel oil; four 5 in/38, four twin 40 mm."
   ],
-  "notes": "A submarine tender. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A submarine tender. She had four 5 in/38 and four twin 40 mm by 1945. UNSURE: the text of the 1945 page gives two oil figures, 8,790 and 9,120 barrels, and the first is taken. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (8,000 nmi on 1,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

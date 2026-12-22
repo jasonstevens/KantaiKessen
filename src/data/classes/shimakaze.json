@@ -5,12 +5,12 @@
   "asOf": "1943-05-10",
   "displacement": {
     "standardTons": 2567,
-    "fullLoadTons": 3300
+    "fullLoadTons": 3324
   },
   "dimensions": {
     "lengthM": 129.5,
     "beamM": 11.2,
-    "draughtM": 4.15
+    "draughtM": 4.14
   },
   "machinery": {
     "shaftHorsepower": 75000,
@@ -70,8 +70,15 @@
     {
       "gun": "ijn-25mm-60-type-96",
       "mounts": 2,
-      "barrels": 3,
+      "barrels": 2,
       "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
       "antiAircraft": true
     }
   ],
@@ -90,8 +97,9 @@
   },
   "crew": 267,
   "sources": [
-    "Wikipedia, \"Japanese destroyer Shimakaze (1942)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"島風 (島風型駆逐艦)\", and the works it cites (read 22 December 2026): 2,567 tons standard, 3,323.9 full load, 129.5 m, draught 4.14 m, 75,000 shp, three boilers, 39 knots, 635 tons of oil, 6,000 nmi at 18 knots, 267 men; two twin 25 mm and a twin 13 mm on completion; three quintuple mounts and fifteen torpedoes. June 1944: four triple, a twin and up to fourteen single 25 mm.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 7, 20-24 (fischer-tropsch.org, read 22 December 2026): 75,000 hp and 39 knots; three boiler rooms, not two.",
+    "Navypedia (navypedia.org), \"SHIMAKAZE destroyer (1943)\" (navypedia.org/ships/japan/jap_dd_shimakaze.htm, from the Internet Archive's copy, read 22 December 2026): three twin 12.7 cm, three quintuple mounts, complement 267."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As completed, May 1943. No reloads. The English article gives the 25 mm mounts as two triples. Two engine rooms, one ahead of the other, are the Technical Mission's general statement for the later destroyers, not a plan of hers (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

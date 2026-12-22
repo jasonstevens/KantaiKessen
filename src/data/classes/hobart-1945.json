@@ -42,7 +42,7 @@
       "name": "A",
       "gun": "rn-6in-50-mark-xxiii",
       "barrels": 2,
-      "station": 0.2,
+      "station": 0.186,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60,
@@ -52,7 +52,7 @@
       "name": "B",
       "gun": "rn-6in-50-mark-xxiii",
       "barrels": 2,
-      "station": 0.27,
+      "station": 0.225,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 60,
@@ -62,7 +62,7 @@
       "name": "X",
       "gun": "rn-6in-50-mark-xxiii",
       "barrels": 2,
-      "station": 0.71,
+      "station": 0.772,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 60,
@@ -72,7 +72,7 @@
       "name": "Y",
       "gun": "rn-6in-50-mark-xxiii",
       "barrels": 2,
-      "station": 0.78,
+      "station": 0.838,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60,
@@ -149,5 +149,5 @@
     "Navypedia, Sydney class light cruisers (Wayback Machine copy of 19 December 2024), Modernizations: \"1/1945, Hobart: - 4 x 2 - 20/70, type 272, type 279, type 284 radars; + 3 x 2 - 40/56 Bofors Mk 1.2, 5 x 1 - 40/56 Bofors Mk 1.2, 1 x 1 - 20/70 Oerlikon Mk II/IV, type 276, type 277, type 281B, SG-1, Mk 3 Mod 1 radars\".",
     "Sea Power Centre - Australia, HMAS Hobart (I) (navy.gov.au's copy, Wayback Machine, 2023): she \"arrived on 26 August [1943] for extensive repairs which kept her out of service until December 1944\"; \"She was back at sea on 15 December 1944 for sea trials and work up\"."
   ],
-  "notes": "Hobart as she came back from her repairs after her torpedoing of 20 July 1943: in hand at Cockatoo Island, Sydney, from 26 August 1943, back at sea for trials on 15 December 1944 (the Sea Power Centre; Cassells, pp. 73-5, via Wikipedia, \"HMAS Hobart (D63)\"), the day taken as her asOf. Her light guns by Navypedia's line for her of 1/1945, the only source found giving them: four of her five twin Oerlikons off; three twin and five single 40 mm Bofors and a single Oerlikon on, so one twin and two single Oerlikons. Navypedia's \"Bofors Mk 1.2\" is taken as the British Bofors in the data, the twins given on the centre line and the singles at her sides (their places UNSURE). The count of each is Navypedia's alone (UNSURE). Her quadruple pom-pom is kept: Navypedia takes none off (it gives her two from 1942, the hobart class one, after the photograph of June 1943). Her torpedo tubes are kept: no source found has them off. Her crew is the hobart class's (UNSURE). Her hull, machinery, main battery, twin 4-inch mounts and torpedo tubes as the perth class's, and its caveats. Her radar is her ship record's."
+  "notes": "Hobart as she came back from her repairs after her torpedoing of 20 July 1943: in hand at Cockatoo Island, Sydney, from 26 August 1943, back at sea for trials on 15 December 1944 (the Sea Power Centre; Cassells, pp. 73-5, via Wikipedia, \"HMAS Hobart (D63)\"), the day taken as her asOf. Her light guns by Navypedia's line for her of 1/1945, the only source found giving them: four of her five twin Oerlikons off; three twin and five single 40 mm Bofors and a single Oerlikon on, so one twin and two single Oerlikons. Navypedia's \"Bofors Mk 1.2\" is taken as the British Bofors in the data, the twins given on the centre line and the singles at her sides (their places UNSURE). The count of each is Navypedia's alone (UNSURE). Her quadruple pom-pom is kept: Navypedia takes none off (it gives her two from 1942, the hobart class one, after the photograph of June 1943). Her torpedo tubes are kept: no source found has them off. Her crew is the hobart class's (UNSURE). Her hull, machinery, main battery, twin 4-inch mounts and torpedo tubes as the perth class's, and its caveats. Her radar is her ship record's. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

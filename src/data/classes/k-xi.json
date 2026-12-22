@@ -16,13 +16,13 @@
     "shaftHorsepower": 2400,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 15,
+    "maxSpeedKnots": 17,
     "diesel": true
   },
   "fuel": {
     "tons": 80,
     "enduranceNmi": 3500,
-    "atKnots": 12
+    "atKnots": 8
   },
   "armour": {
     "belt": 0,
@@ -76,8 +76,7 @@
     "testDepthM": 60
   },
   "sources": [
-    "Wikipedia, \"K XI-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"K XI-class submarine\" (read 22 December 2026): 688 tons surfaced and 828 submerged; 3.78 m; 2,400 bhp; 17 knots, 8 submerged; 3,500 nmi at 8 knots; 60 m; two 53 cm and two 45 cm tubes forward, two 45 cm aft, one 88 mm; 31 men."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A DATA LIMIT: four of her six tubes were 45 cm, and no figures were found for the Dutch 45 cm torpedo, so the 53 cm one stands for it. UNSURE, not found: the reloads. UNSURE, not found: the oil, the submerged endurance (the article's is at full speed) and the engine rooms."
 }

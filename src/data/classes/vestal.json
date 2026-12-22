@@ -4,23 +4,23 @@
   "type": "repairShip",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 9435,
-    "fullLoadTons": 12585
+    "standardTons": 6625,
+    "fullLoadTons": 8100
   },
   "dimensions": {
-    "lengthM": 141.9,
+    "lengthM": 142.0,
     "beamM": 18.3,
-    "draughtM": 7.9
+    "draughtM": 5.5
   },
   "machinery": {
     "shaftHorsepower": 7500,
     "shafts": 2,
-    "boilers": 4,
+    "boilers": 3,
     "maxSpeedKnots": 16
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 8000,
+    "tons": 963,
+    "enduranceNmi": 5000,
     "atKnots": 10
   },
   "armour": {
@@ -61,8 +61,8 @@
   },
   "crew": 600,
   "sources": [
-    "Wikipedia, \"USS Vestal\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 334-337: 465 ft 9 in by 60 ft 2 in, 18 ft; 6,625 tons standard and 8,100 full; 16 knots; two shafts, three boilers; four 5 in/51 and one 3 in/50.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 324-328: 6,500 barrels of fuel oil; three 3 in/50 and two twin 40 mm in 1945."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE, not found: the horsepower. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (8,000 nmi on 1,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

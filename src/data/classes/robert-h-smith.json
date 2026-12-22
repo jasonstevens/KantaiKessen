@@ -5,12 +5,12 @@
   "asOf": "1944-08-04",
   "displacement": {
     "standardTons": 2200,
-    "fullLoadTons": 3218
+    "fullLoadTons": 3290
   },
   "dimensions": {
     "lengthM": 114.8,
     "beamM": 12.5,
-    "draughtM": 4.8
+    "draughtM": 5.7
   },
   "machinery": {
     "shaftHorsepower": 60000,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 34
   },
   "fuel": {
-    "tons": 504,
+    "tons": 503,
     "enduranceNmi": 4600,
     "atKnots": 15
   },
@@ -83,7 +83,7 @@
     },
     {
       "gun": "usn-20mm-70-oerlikon",
-      "mounts": 8,
+      "mounts": 11,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -96,8 +96,8 @@
   },
   "crew": 363,
   "sources": [
-    "Wikipedia, \"Robert H. Smith-class destroyer minelayer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 340-343: Robert H. Smith 376 ft 6 in by 40 ft 10 in, 18 ft 10 in at most; 2,200 tons standard and 3,290 full; 34.2 knots on trial, 60,000 shp, four boilers; six 5 in/38, two quadruple and two twin 40 mm, no torpedo tubes; 21 officers and 342 men.",
+    "Wikipedia, \"Robert H. Smith-class destroyer minelayer\", \"Allen M. Sumner-class destroyer\" (read 22 December 2026): 34 knots, 4,600 nmi at 15 knots, eleven 20 mm, 80 mines; 503 tons of oil for the destroyers she was built from."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Allen M. Sumner-class hulls finished as minelayers. UNSURE, not found: two boiler and two engine rooms."
 }

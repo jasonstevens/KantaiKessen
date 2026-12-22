@@ -8,12 +8,12 @@
     "fullLoadTons": 14000
   },
   "dimensions": {
-    "lengthM": 140,
-    "beamM": 18.5,
+    "lengthM": 146,
+    "beamM": 19,
     "draughtM": 8.2
   },
   "machinery": {
-    "shaftHorsepower": 7600,
+    "shaftHorsepower": 7500,
     "shafts": 1,
     "boilers": 1,
     "maxSpeedKnots": 17,
@@ -58,7 +58,7 @@
     "cargoTons": 9000
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"神川丸 (特設水上機母艦)\", and the works it cites (read 22 December 2026): a cargo liner of 1937: 6,853 gross tons, 9,844 deadweight, 146.16 m, 19 m beam, loaded draught 8.23 m, one diesel of 7,500 bhp, 19.56 knots on trial and 16 in service."
   ],
-  "notes": "A merchant type, not one class: the figures are those of a ship typical of it. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A merchant type, not one class: the figures are those of a ship typical of it, judged and not recorded. Dimensions and power are Kamikawa Maru's; the speed lies between her trial and service speeds. Displacement, fuel, endurance, crew, cargo and gun have no source read (UNSURE). A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

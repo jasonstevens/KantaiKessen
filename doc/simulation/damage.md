@@ -72,7 +72,8 @@ There are no hit points: a ship's state is its compartments and systems.
 - **Not built:** smoke, shoring, doors left open in a surprised ship, crews' damage control by navy and date
   (`crews/`), jettisoning depth charges or aircraft, slowing to fight fires, and the repair bill.
 - **Judgement, not record:** the rates of flooding, fire and repair, the chances a hit disables a system, and
-  the magazine risk. The classes' `layout` figures are still mostly inferred (`doc/data/sources.md`).
+  the magazine risk. The classes' `layout` figures are still partly inferred; each class's notes say which
+  (`doc/data/sources.md`).
 
 ## Ships disabled (22 December 2026)
 

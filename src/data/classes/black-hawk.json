@@ -4,23 +4,23 @@
   "type": "tender",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 5690,
-    "fullLoadTons": 8600
+    "standardTons": 5600,
+    "fullLoadTons": 8900
   },
   "dimensions": {
-    "lengthM": 128,
-    "beamM": 16.3,
-    "draughtM": 8.6
+    "lengthM": 128.1,
+    "beamM": 16.4,
+    "draughtM": 6.0
   },
   "machinery": {
-    "shaftHorsepower": 3400,
+    "shaftHorsepower": 3285,
     "shafts": 1,
     "boilers": 3,
-    "maxSpeedKnots": 13
+    "maxSpeedKnots": 12.5
   },
   "fuel": {
-    "tons": 1000,
-    "enduranceNmi": 6000,
+    "tons": 1511,
+    "enduranceNmi": 9000,
     "atKnots": 10
   },
   "armour": {
@@ -52,10 +52,11 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 685,
+  "crew": 471,
   "sources": [
-    "Wikipedia, \"USS Black Hawk (AD-9)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 304-307: 420 ft 2 in by 53 ft 10 in, 19 ft 9 in; 5,600 tons standard and 8,900 full; 12.5 knots; one shaft, three boilers; four 5 in/51.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 18-21: 3,285 shp; 10,200 barrels of fuel oil; 48 officers and 737 men berthed.",
+    "Wikipedia, \"USS Black Hawk (AD-9)\" (read 22 December 2026): 471 men."
   ],
-  "notes": "A destroyer tender. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A destroyer tender. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (6,000 nmi on 1,000 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

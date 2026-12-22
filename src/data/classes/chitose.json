@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 192.5,
     "beamM": 18.8,
-    "draughtM": 7.2
+    "draughtM": 7.21
   },
   "machinery": {
     "shaftHorsepower": 56800,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 29
   },
   "fuel": {
-    "tons": 2600,
+    "tons": 1600,
     "enduranceNmi": 8000,
     "atKnots": 16
   },
@@ -32,7 +32,7 @@
   },
   "layout": {
     "boilerRooms": 2,
-    "engineRooms": 1,
+    "engineRooms": 2,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
     "centrelineBulkhead": false
@@ -60,10 +60,10 @@
     "catapults": 4,
     "floatplane": "f1m2"
   },
-  "crew": 800,
+  "crew": 699,
   "sources": [
-    "Wikipedia, \"Chitose-class aircraft carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"千歳型水上機母艦\", and the works it cites (read 22 December 2026): 11,023 tons standard, 12,550 on trial, 192.5 m, 18.8 m beam, draught 7.21 m, two turbines and two diesels, 56,800 hp, four boilers, 29 knots, 1,600 tons of oil and 2,750 more to supply others, 8,000 nmi at 16 knots, 699 men; two twin 12.7 cm and six twin 25 mm.",
+    "Navypedia (navypedia.org), \"CHITOSE seaplane tenders / light aircraft carriers (1938 / 1943 - 1944)\" (navypedia.org/ships/japan/jap_cv_chitose.htm, from the Internet Archive's copy, read 22 December 2026): 24 seaplanes and four catapults; in 1941 fitted for twelve midget submarines in place of half the seaplanes, two catapults landed; the turbine and diesel engine rooms apart."
   ],
-  "notes": "Chitose and Chiyoda as seaplane carriers, before they were rebuilt as light carriers in 1943 (the class \"chitose-carrier\"). Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The seaplanes and catapults are as completed; when Chitose herself gave up half of them is not settled (UNSURE). The full load is the trial displacement. The number of boiler rooms is assumed (UNSURE)."
 }

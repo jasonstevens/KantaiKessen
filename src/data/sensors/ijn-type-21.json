@@ -7,7 +7,7 @@
   "surfaceRangeNmi": 11,
   "airRangeNmi": 38,
   "sources": [
-    "From memory of the standard accounts (Nakagawa, \"Japanese Radar and Related Weapons of World War II\"; combinedfleet.com): first fitted to Ise in May 1942; surface ships at about 20 km."
+    "combinedfleet.com, \"Radar\" (combinedfleet.com/radar.htm, a table compiled by Martin Favorite, read 22 December 2026): a large surface ship at 20 km (10.8 nmi), a group of aircraft at 100 km and a single one at 70 km (37.8 nmi); first tried in Ise in April 1942."
   ],
-  "notes": "Not re-read: NavWeaps' Japanese radar page could not be fetched. The range and date need a source checked."
+  "notes": "The air range is that for one aircraft. The table dates the first set to April 1942 and Navypedia to May, so its first day is taken as 1 May 1942."
 }
