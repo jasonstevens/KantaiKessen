@@ -18,6 +18,8 @@ export interface Fittings {
   multiple: (x: number, y: number, z: number, dir: 0 | 180, barrels: number, options?: { lengthFt?: number; widthFt?: number; depthFt?: number; mirror?: boolean }) => Part[]
   /** A single light gun on its pedestal. */
   light: (x: number, y: number, z: number, dir: number, options?: { barrelFt?: number; mirror?: boolean }) => Part[]
+  /** An open gun on its pedestal, its base's radius and its barrel's length from the pivot in feet. */
+  openMount: (x: number, y: number, z: number, dir: 0 | 180, gun: { calibreIn: number; barrelFt: number; baseFt: number }) => Part[]
   /** A gun in an open-backed shield on the centre line: its pivot, the shield's depth ahead of and behind it and half its breadth, and its muzzle's distance from the pivot, in feet. */
   shielded: (x: number, z: number, dir: 0 | 180, shape: { front: number; back: number; half: number; muzzle: number; heightFt?: number; barrels?: number[] }) => Part
   /** A deck winch: its drum between its frames, on its bed, across her (or fore and aft): its middle, its size along her and across. */
@@ -95,6 +97,18 @@ export function fittings(planLengthFt: number): Fittings {
     },
     light(x, y, z, dir, { barrelFt = 6.5, mirror = false } = {}) {
       return [{ kind: 'gun', x, y, r: 1.05 * u, dir, length: barrelFt * u, z: z + 5, mirror }]
+    },
+    openMount(x, y, z, dir, { calibreIn, barrelFt, baseFt }) {
+      const way = dir === 0 ? 1 : -1
+      const along = (from: number, to: number): [number, number] => way === 1 ? [x + from * u, x + to * u] : [x - to * u, x - from * u]
+      const box = (from: number, to: number, halfFt: number): [number, number, number, number] => [...along(from, to), y - halfFt * u, y + halfFt * u]
+      const size = calibreIn / 5
+      return [
+        { kind: 'block', circle: [x, y, baseFt * u], z0: z, z: z + 1.4, colour: 'steel' },
+        { kind: 'block', rect: box(-2.6 * size, 3.2 * size, 2 * size), z0: z + 1.4, z: z + 4.6, colour: 'upper' },
+        { kind: 'block', rect: box(barrelFt * 0.45, barrelFt, 0.42 * size + 0.12), z0: z + 5, z: z + 6, colour: 'upperLight' },
+        { kind: 'block', rect: box(-4.6 * size, barrelFt * 0.45, 0.8 * size), z0: z + 4.6, z: z + 6.6, colour: 'upperLight' },
+      ]
     },
     shielded(x, z, dir, { front, back, half, muzzle, heightFt = 8, barrels = [0] }) {
       const way = dir === 0 ? 1 : -1

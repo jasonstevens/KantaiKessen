@@ -1505,6 +1505,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Rapidan's booklet of general plans, 1945: her main deck, with the poop, cargo, upper and forecastle decks
+  // (sheet 6), the boat deck, the bridges and the gun platforms (sheet 5) laid over it. Heights are read by hand off
+  // the outboard profile (sheet 3).
+  patoka: {
+    file: 'patoka-archive-1945.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // Arizona's booklet of general plans, after her 1929-31 modernisation (NARA, public domain): the main, upper and
   // superstructure deck plans laid over one another in register, a line drawing at about 7.3 pixels to a foot. Its
   // side view draws her below the waterline too, with no rule under her, so heights are read from it by hand.
