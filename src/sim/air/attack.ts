@@ -14,7 +14,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
 import { dropBombs, dropTorpedoes } from './drop.ts'
-import { fireLoad } from './readiness.ts'
+import { readinessOf } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, reach, seesLevel, stationOf, weaponOf } from './height.ts'
 import { directed, heightKnown, watcherOver } from './direction.ts'
@@ -416,8 +416,9 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   const bombKg = raid.bombKg ?? aircraft.bombs?.kg ?? 100
   const hit = (along: number): void => {
     const carrier = target.shipClass.aircraft.flightDeck !== undefined
-    const aboard = carrier ? fireLoad(state, world, target.ship.id, raid.met?.warned ?? raid.detected !== undefined) : 0
-    applyBombHit(context, target.ship, { bombKg, along, level, aircraft: aboard })
+    const warned = raid.met?.warned ?? raid.detected !== undefined
+    const readiness = carrier ? readinessOf(state, world, target.ship.id, warned) : undefined
+    applyBombHit(context, target.ship, { bombKg, along, level, aircraft: readiness?.fireLoad ?? 0, warned, ...(readiness && { readiness }) })
     if (carrier) wreckAboard(state, target.ship.id, 0.25)
   }
   // At a ship with a place and a motion of her own, what is let go falls or runs where it was aimed (`drop.ts`).

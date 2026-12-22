@@ -1,3 +1,4 @@
+import type { Readiness } from '../air/readiness.ts'
 import { shipRecord } from '../data/ships.ts'
 import { timeFromGmt } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
@@ -417,6 +418,9 @@ export interface BombHit {
   level: boolean
   /** What was burning to be had where it struck: armed and fuelled aircraft, 0 for none and 1 for a deck or hangar full. */
   aircraft: number
+  /** What a carrier had aboard, and whether the raid was seen coming: not used here yet. */
+  readiness?: Readiness
+  warned?: boolean
 }
 
 /** How much deck armour a bomb goes through, in millimetres: by its weight, and more from a height. */

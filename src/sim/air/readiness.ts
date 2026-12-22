@@ -84,6 +84,8 @@ export interface Readiness {
   /** Aircraft aboard with their weapons on, and those of them whose load is being changed or lies about. */
   armed: number
   loose: number
+  /** Whether aircraft are being fuelled: any just down being serviced, or a flight being armed or spotted. */
+  fuelling: boolean
 }
 
 /** What a carrier has aboard that would burn if she were hit now. `warned`: the raid was seen coming. */
@@ -96,16 +98,19 @@ export function readinessOf(state: SimState, world: World, shipId: string, warne
   let weight = 0
   let armed = 0
   let loose = 0
+  let fuelling = false
   for (const squadron of state.squadrons) {
     if (homeKey(squadron.home) !== key) continue
     let out = 0
     for (const flight of state.flights) for (const part of flight.parts) if (part.squadronId === squadron.id) out += part.count
     weight += Math.max(0, squadron.strength - out) * below
     for (const batch of squadron.servicing) weight += batch.count * JUST_DOWN
+    if (squadron.servicing.length > 0) fuelling = true
   }
   for (const flight of state.flights) {
     if (homeKey(flight.home) !== key || isAirborne(flight) || flight.phase === 'landing') continue
     const left = flight.phase === 'launching' ? Math.max(0, flightCount(flight) - flight.moved) : flightCount(flight)
+    if (flight.phase === 'spotting' || (flight.phase === 'arming' && state.time < (flight.phaseEnds ?? Infinity))) fuelling = true
     if (!flight.armed) {
       weight += left * UNARMED_TO_GO
       continue
@@ -115,7 +120,7 @@ export function readinessOf(state: SimState, world: World, shipId: string, warne
     armed += left
     if (about) loose += left
   }
-  return { fireLoad: Math.min(1, weight / FIRE_LOAD_WHOLE), armed: Math.round(armed), loose: Math.round(loose) }
+  return { fireLoad: Math.min(1, weight / FIRE_LOAD_WHOLE), armed: Math.round(armed), loose: Math.round(loose), fuelling }
 }
 
 /** How much of what would burn a carrier has aboard, 0 to 1. */

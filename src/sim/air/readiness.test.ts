@@ -12,7 +12,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
 import { armSeconds } from './flights.ts'
 import { holdStrike } from './planStrike.ts'
-import { fireLoad } from './readiness.ts'
+import { fireLoad, readinessOf } from './readiness.ts'
 import { airStaff } from './staff.ts'
 import type { Flight, FlightPart } from './types.ts'
 
@@ -90,6 +90,8 @@ describe('a strike held armed', () => {
     applyCommand(state, world, 'japan', { type: 'HoldStrike', squadrons: all(state), load: 'ships' })
     advanceSeconds(state, world, 3600)
     const before = fireLoad(state, world, 'hiryu', false)
+    // Armed an hour, and none being seen to.
+    expect(readinessOf(state, world, 'hiryu', false)).toMatchObject({ fuelling: false, loose: 0 })
     // Fewer, so the load is not whole before it is changed.
     const half = state.squadrons.map(squadron => ({ squadronId: squadron.id, count: Math.floor(squadron.strength / 2) }))
     applyCommand(state, world, 'japan', { type: 'HoldStrike', squadrons: half, load: 'ships' })
@@ -101,6 +103,7 @@ describe('a strike held armed', () => {
     expect(fireLoad(state, world, 'hiryu', false)).toBeGreaterThan(steady)
     advanceSeconds(state, world, Math.floor((change - 120) / 60) * 60)
     expect(raid.phase).toBe('arming')
+    expect(readinessOf(state, world, 'hiryu', false).fuelling).toBe(true)
     expect(raid.loose).toBeCloseTo(raid.phaseEnds as number + 1800, 0)
     advanceSeconds(state, world, 240)
     expect(raid.phase).not.toBe('arming')
