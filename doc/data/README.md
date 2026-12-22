@@ -66,6 +66,10 @@ files. `npx vitest run src/sim/data` holds every file to both.
     `fix` is "recorded"; where it gives only the port left and the port reached, the position is worked out along
     the track and `fix` is "estimated", with the working in `notes`.
   - A ship whose whereabouts aren't on record goes at its last known port, with a note saying so.
+  - Submarines at sea that weren't on their way to a base name the base they go back to (`patrolFrom`), and the check
+    refuses them without one. The war opens them as the staff's, on patrol where they were (or where `boundFor` has
+    them bound), home when their time is up; boats bound for a base go into it. The player can order them as any boat
+    the staff sailed.
   - **Berths** (13 December 2026). A base may name its berths (`berths`: quays, piers, submarine piers, nests,
     buoys, seaplane berths, dry and floating docks, boat landings, and where ships went aground), its `fairways`,
     a `mooringHeading`, and the `wrecks` lying there from the day each went down until she was raised. A port's

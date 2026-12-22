@@ -330,6 +330,12 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       const wrong = afloat(force.position)
       if (wrong) problems.push(`${at}: force "${force.name}" ${wrong}.`)
       if (typeof force.boundFor === 'string' && !data.bases[force.boundFor]) problems.push(`${at}: force "${force.name}" is bound for "${force.boundFor}", which is not in bases/.`)
+      // Boats at sea that are not on their way to a base are on patrol, and need one of their own to go back to.
+      const boats = force.ships.every(ship => { const record = data.ships[ship]; return record !== undefined && data.classes[record.class]?.type === 'submarine' })
+      const home = force.patrolFrom === undefined ? undefined : data.bases[force.patrolFrom]
+      if (force.patrolFrom !== undefined && !boats) problems.push(`${at}: force "${force.name}" is on patrol and is not all submarines.`)
+      if (force.patrolFrom !== undefined && typeof force.boundFor === 'string') problems.push(`${at}: force "${force.name}" is both on patrol and bound for "${force.boundFor}".`)
+      if (boats && typeof force.boundFor !== 'string' && (!home || ownerAt(home, start)?.side !== force.side)) problems.push(`${at}: the submarines of force "${force.name}" need a base of their side they patrol from.`)
       for (const ship of force.ships) {
         place(ship)
         const record = data.ships[ship]

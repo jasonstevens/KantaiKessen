@@ -575,6 +575,8 @@ const scenarioForce = z.strictObject({
   speedKnots: z.number().min(0),
   /** Where it was bound, where that is on record: a base, or a position. */
   boundFor: z.union([id, position]).optional(),
+  /** Submarines on patrol: the base they sailed from, or were to go back to, when their time on station is up. */
+  patrolFrom: id.optional(),
   ships: z.array(id).min(1),
   /** How its place is known; "estimated" where the record gives a day's run rather than a fix. */
   fix: z.enum(['estimated', 'recorded']),

@@ -145,6 +145,7 @@
         "lon": -177.2
       },
       "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
       "ships": [
         "argonaut",
         "trout"
@@ -250,6 +251,7 @@
         "lon": 166.4
       },
       "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
       "ships": [
         "tambor",
         "triton"
