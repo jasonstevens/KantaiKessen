@@ -5,10 +5,10 @@
   "carrier": true,
   "from": "1941-08-01",
   "crew": 1,
-  "cruiseKnots": 160,
-  "maxKnots": 276,
-  "rangeNmi": 720,
-  "radiusNmi": 230,
+  "cruiseKnots": 140,
+  "maxKnots": 255,
+  "rangeNmi": 721,
+  "radiusNmi": 245,
   "fixedGuns": [
     {
       "calibreMm": 12.7,
@@ -18,9 +18,10 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 7,
+  "airCombat": 5.0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Wikipedia, \"Grumman F4F Wildcat\", revision 1391085094, the A&AEE trial of the Martlet II, and the first deliveries.",
+    "US Navy, Bureau of Aeronautics, F4F-4 Airplane Characteristics and Performance, 1 July 1943, p. 1: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/F4F-4_Wildcat_ACP_-_1_July_1943_(Tommy).pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE, still from memory: fixed guns, armour and tank protection. Radius: the F4F-4's, one drop tank. Range and cruising speed are the F4F-4's. \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

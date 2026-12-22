@@ -1,5 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { boat, boatAcross, curve, highAngleTwin } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, coveredBoatAcross, highAngleTwin } from './fittings.ts'
 
 const LENGTH_FT = 520
 /** Her one flush upper deck, above the water. */
@@ -53,12 +54,12 @@ export const akashi: ShipRecord = {
     { kind: 'jib', from: [28, 0], to: [35.8, 0], z: 66, width: 0.36 },
 
     // Her boats between the funnels, some of them stowed at a slant.
-    boatAcross([27.05, -3.25], [33.2, -5.35], 1.5, 27, 32),
-    boatAcross([31.3, -2.62], [38, -3.6], 1.7, 27, 33),
-    boat(31.5, 37.85, -1, 1.65, 27, 33),
-    boat(31.5, 37.7, 1.02, 1.6, 27, 33),
-    boatAcross([30.95, 2.72], [37.5, 4.05], 1.75, 27, 33),
-    boatAcross([25.85, 3.55], [32.5, 5.05], 1.4, 27, 32),
+    coveredBoatAcross([27.05, -3.25], [33.2, -5.35], 1.5, 27, 32),
+    coveredBoatAcross([31.3, -2.62], [38, -3.6], 1.7, 27, 33),
+    coveredBoat(31.5, 37.85, -1, 1.65, 27, 33),
+    coveredBoat(31.5, 37.7, 1.02, 1.6, 27, 33),
+    coveredBoatAcross([30.95, 2.72], [37.5, 4.05], 1.75, 27, 33),
+    coveredBoatAcross([25.85, 3.55], [32.5, 5.05], 1.4, 27, 32),
     ...drums(34.95, -5.45),
     ...drums(36.6, 5.35),
     { kind: 'block', rect: [38.45, 39.9, 3.5, 4.45], z0: UPPER, z: 29.5, colour: 'upperLight' },
@@ -83,7 +84,7 @@ export const akashi: ShipRecord = {
     { kind: 'jib', from: [50.9, -0.45], to: [59.6, -0.12], z: 70, width: 0.2 },
     { kind: 'block', poly: [...curve([[49.4, -3.1], [48.1, -3.45], [47.3, -4.1], [47.1, -4.6], [47.3, -5.1], [48.1, -5.75], [49.4, -6.1]]), ...curve([[55.3, -6.05], [56.4, -5.6], [56.9, -4.6], [56.4, -3.6], [55.3, -3.12]])], z0: 26.4, z: 32, colour: 'boat', receives: true },
     { kind: 'block', rect: [49.6, 54.8, -5.6, -3.6], z0: 32, z: 32.4, colour: 'steel' },
-    boat(52, 62.5, -2.02, 1.85, 27, 34.6),
+    coveredBoat(52, 62.5, -2.02, 1.85, 27, 34.6),
     { kind: 'block', rect: [53, 55.4, -2.55, -1.5], z0: 34.6, z: 36.6, colour: 'upperLight' },
     { kind: 'block', rect: [57.4, 59.2, -2.4, -1.65], z0: 34.6, z: 37, colour: 'upper' },
 
@@ -94,8 +95,8 @@ export const akashi: ShipRecord = {
     { kind: 'block', rect: [61.35, 63, -0.6, 0.65], z0: 28.8, z: 29.4, colour: 'boat' },
     { kind: 'block', rect: [64.45, 66.75, -4.08, -2.05], z0: UPPER, z: 28.4, colour: 'upper', receives: true },
     { kind: 'block', rect: [64.8, 66.4, -3.75, -2.4], z0: 28.4, z: 29.2, colour: 'upperLight' },
-    boat(65.1, 70.8, -4.98, 1.6, 27.5, 32),
-    boat(65.1, 70.9, 5, 1.6, 27.5, 32),
+    coveredBoat(65.1, 70.8, -4.98, 1.6, 27.5, 32),
+    coveredBoat(65.1, 70.9, 5, 1.6, 27.5, 32),
     ...winch(-2.55),
     ...winch(0),
     ...winch(2.55),

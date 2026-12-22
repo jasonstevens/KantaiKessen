@@ -3,11 +3,11 @@
   "navy": "unitedStates",
   "kind": "radar",
   "role": "fireControl",
-  "from": "1941-12-31",
+  "from": "1941-09-01",
   "surfaceRangeNmi": 15,
   "airRangeNmi": 20,
   "sources": [
-    "From memory of NavWeaps, \"United States of America Radar Equipment of World War II\", and N. Friedman, Naval Radar (1981); neither open in this session."
+    "NavWeaps, \"United States of America Radar Equipment of World War II\" (navweaps.com/Weapons/WNUS_Radar_WWII.php, read 22 December 2026): FD, later Mark 4, on the Mark 37 director for the 5-inch battery; first installed in September 1941; 40,000 yards on bombers, 30,000 yards on large ships."
   ],
-  "notes": "UNSURE: from memory (30,000 yards on a large ship, 40,000 on an aircraft). Fire control for the 5-inch dual-purpose battery, on the Mark 37 director; first fitted in 1941, the last day of which stands for it. No ship in the data carries it yet, for the reason given for FC."
+  "notes": "30,000 yards is 15 nm and 40,000 yards 20 nm. Its first day is the first of NavWeaps' month. No ship in the data carries it yet, for the reason given for FC."
 }

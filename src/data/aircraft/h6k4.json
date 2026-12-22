@@ -8,7 +8,7 @@
   "cruiseKnots": 120,
   "maxKnots": 184,
   "rangeNmi": 2590,
-  "radiusNmi": 1000,
+  "radiusNmi": 890,
   "bombs": {
     "kg": 800,
     "count": 2
@@ -20,8 +20,9 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Kawanishi H6K\", specifications (H6K4 Model 22), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "J. P. J. Matsuura, \"H6K\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/h6k.htm",
+    "Wikipedia, \"Kawanishi H6K\", revision 1366372377.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 601A (Mavis 22): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table, which corrected the maximum speed 208 to 184. The radius, loads and ratings remain from memory."
+  "notes": "Radius: three-eighths of its range with its load (2,375 with 1,600 kg, TAIC)."
 }

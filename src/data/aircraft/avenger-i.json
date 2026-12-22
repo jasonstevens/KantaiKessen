@@ -8,9 +8,9 @@
     "barracuda-ii"
   ],
   "crew": 3,
-  "cruiseKnots": 126,
-  "maxKnots": 235,
-  "rangeNmi": 1055,
+  "cruiseKnots": 133,
+  "maxKnots": 223,
+  "rangeNmi": 960,
   "radiusNmi": 225,
   "bombs": {
     "kg": 227,
@@ -27,7 +27,7 @@
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "US Navy, Bureau of Aeronautics, TBF-1C and TBF-1 Airplane Characteristics and Performance, 1 July 1943: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/TBF-1C_and_-1_Avenger_ACP_-_1_July_1943.pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load."
 }

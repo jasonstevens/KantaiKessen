@@ -1,8 +1,10 @@
 {
   "navy": "australia",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "always",
   "starShell": "always",
+  "torpedoesFirst": false,
   "sources": [
     "The Royal Australian Navy fought under the Royal Navy's fighting instructions and trained with it (G. H. Gill, \"Royal Australian Navy 1939-1942\", 1957), so it takes the Royal Navy's entry (britain-1941)."
   ],

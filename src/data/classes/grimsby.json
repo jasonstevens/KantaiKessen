@@ -9,8 +9,8 @@
   },
   "dimensions": {
     "lengthM": 81.2,
-    "beamM": 11,
-    "draughtM": 2.3
+    "beamM": 11.0,
+    "draughtM": 3.0
   },
   "machinery": {
     "shaftHorsepower": 2000,
@@ -80,10 +80,9 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 100,
+  "crew": 160,
   "sources": [
-    "Wikipedia, \"Grimsby-class sloop\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"HMAS Swan (U74)\", \"HMAS Yarra (U77)\", \"Grimsby-class sloop\" (read 22 December 2026): 1,060 tons standard and 1,500 full; 266 ft 3 in by 36 ft, 7 ft 6 in to 10 ft; 2,000 shp on two shafts, two boilers, 16.5 knots; three 4 in and a quadruple 0.5 in at first; 135 men in peace, 160 in war."
   ],
-  "notes": "A sloop. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A sloop, as the Australian ships were; from 1942 Swan had four 4 in in twin mounts, one 40 mm and six 20 mm, which is not modelled. UNSURE, not found: 275 tons of oil, 6,000 nmi at 10 knots, the engine and boiler rooms, and the gun stations, judged from her profile."
 }

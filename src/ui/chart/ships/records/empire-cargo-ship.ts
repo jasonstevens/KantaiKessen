@@ -1,6 +1,7 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { bitts, derricks, hatch, mast, posts, rafts, skylight, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { mooringBitts, derricks, cargoHatch, mast, posts, rafts, skylight, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The shelter deck, the boat deck and the top of the wheelhouse, in feet above the waterline. */
 const [DECK, BOATS, TOP] = [14, 19, 34]
@@ -43,11 +44,11 @@ export const empireCargoShip: ShipRecord = {
   parts: [
     { kind: 'deck', id: 'shelter', surface: 'steel', z0: 13, z: DECK, hull: { from: 0, to: 100, inset: 0.22 } },
     // The five hatches.
-    ...hatch(14.35, 21.7, 2.5, DECK),
-    ...hatch(28.85, 36.1, 2.5, DECK),
-    ...hatch(53.35, 60.45, 2.5, DECK),
-    ...hatch(68.7, 75.8, 2.5, DECK),
-    ...hatch(82.85, 90, 2.5, DECK),
+    ...cargoHatch(14.35, 21.7, 2.5, DECK),
+    ...cargoHatch(28.85, 36.1, 2.5, DECK),
+    ...cargoHatch(53.35, 60.45, 2.5, DECK),
+    ...cargoHatch(68.7, 75.8, 2.5, DECK),
+    ...cargoHatch(82.85, 90, 2.5, DECK),
     // The after deckhouse, the gun's platform over it, the docking bridge across her, and the light gun's stand.
     { kind: 'block', half: [[2.55, 0], [2.55, 1.6], [3, 2.05], [9.7, 2.12], [9.7, 0]], z0: DECK, z: 21.5, colour: 'upper', receives: true },
     { kind: 'block', rect: [0.35, 2.6, -0.48, 0.48], z0: 21.5, z: 22.5, colour: 'upper' },
@@ -62,7 +63,7 @@ export const empireCargoShip: ShipRecord = {
     { kind: 'block', rect: [12.75, 13.65, 0.7, 1.25], z0: DECK, z: DECK + 2, colour: 'upperLight', mirror: true },
     ...vents([[11.75, 2], [13.85, 1.85]], DECK, 9),
     ...rafts(12.75, 14.5, 3.95, 5.35, DECK),
-    ...bitts([[9.3, 4.05], [34.45, 5.3]], DECK),
+    ...mooringBitts([[9.3, 4.05], [34.45, 5.3]], DECK),
     ...mastHouse(24.25, 25.95, 56, derricks(24.1, 14.3, 1.8, 0.45, 23), derricks(26.1, 36.3, 1.95, 1.95, 23)),
     ...vents([[35.65, 4.05]], DECK, 9),
     // The accommodation round the engine casing, the boat deck over it, the skylight, the funnel and the ventilators.
@@ -74,8 +75,8 @@ export const empireCargoShip: ShipRecord = {
     { kind: 'funnel', circle: [48.3, 0, 1.37], z: 47, blackTop: true },
     ...posts([[49.75, 2]], BOATS, 32, 0.42),
     ...COWLS.map(([x, y]): Part => ({ kind: 'block', circle: [x, y, 0.42], z0: BOATS, z: 32, colour: 'upperLight' })),
-    boat(38.35, 43.75, 4.95, 1.68, 21, 25.5, { sharp: true, mirror: true }),
-    boat(45.15, 50.5, 4.95, 1.68, 21, 25.5, { sharp: true, mirror: true }),
+    coveredBoat(38.35, 43.75, 4.95, 1.68, 21, 25.5, { sharp: true, mirror: true }),
+    coveredBoat(45.15, 50.5, 4.95, 1.68, 21, 25.5, { sharp: true, mirror: true }),
     // Number three hatch's derrick posts, their winches and derricks.
     ...posts([[52.55, 4.15]], DECK, 47, 0.3),
     ...winches(53.85, [4.2], DECK),
@@ -101,6 +102,6 @@ export const empireCargoShip: ShipRecord = {
     ...windlass(94.35, 'shelter', DECK, [97.6, 1.1]),
     { kind: 'block', rect: [97.85, 98.55, -0.38, 0.38], z0: DECK, z: DECK + 2, colour: 'upper' },
     ...vents([[97.35, 0.5]], DECK, 5),
-    ...bitts([[91.35, 4.2], [94.2, 2.55]], DECK),
+    ...mooringBitts([[91.35, 4.2], [94.2, 2.55]], DECK),
   ],
 }

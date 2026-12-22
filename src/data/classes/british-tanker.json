@@ -5,22 +5,22 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 5000,
-    "fullLoadTons": 16500
+    "fullLoadTons": 17210
   },
   "dimensions": {
-    "lengthM": 142,
-    "beamM": 18.3,
-    "draughtM": 8.5
+    "lengthM": 146.6,
+    "beamM": 18.9,
+    "draughtM": 8.4
   },
   "machinery": {
     "shaftHorsepower": 3500,
     "shafts": 1,
-    "boilers": 3,
+    "boilers": 1,
     "maxSpeedKnots": 11.5,
     "diesel": true
   },
   "fuel": {
-    "tons": 1300,
+    "tons": 880,
     "enduranceNmi": 10000,
     "atKnots": 10
   },
@@ -60,12 +60,12 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 50,
+  "crew": 40,
   "carries": {
-    "oilTons": 11500
+    "oilTons": 11650
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Dale-class oiler\" (read 22 December 2026): 481 ft by 62 ft, 27 ft 6 in; 17,210 tons full; one diesel; 11.5 knots; 880 tons of oil; 11,650 tons of cargo; 40 men."
   ],
-  "notes": "A merchant type, not one class: the figures are those of a ship typical of it. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A merchant type, not one class: the figures are those of the Dale tankers of 1937-41, motor ships. The endurance and the oil are not a pair any source gives. UNSURE, not found: the light tons, the horsepower, the endurance and the guns, and the boiler and engine rooms."
 }

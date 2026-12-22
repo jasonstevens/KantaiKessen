@@ -1,5 +1,6 @@
 import type { ShipRecord } from '../record.ts'
-import { boat, curve, LINOLEUM, shieldGun, torpedoTubes } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, fittings, LINOLEUM, shieldGun } from './fittings.ts'
 
 /**
  * The Wakatake class second-class destroyer, from the Navy Technical Department's general arrangement of the class,
@@ -32,7 +33,7 @@ export const wakatake: ShipRecord = {
     { kind: 'block', id: 'gunHouse3', half: [[21.55, 0], ...curve([[21.55, 1.6], [21.95, 2.3], [22.8, 2.85], [23.9, 3], [24.9, 2.65], [25.7, 1.95], [26.4, 1.5], [27.4, 1.4], [28.05, 0.85], [28.3, 0]])], z0: 8.2, z: 14.6, colour: 'steel', receives: true },
     shieldGun(24, 180, 14.6, FT),
     { kind: 'mast', x: 28.1, y: 0, legs: [], z: 51, platform: 0.35, platformZ: 47 },
-    ...torpedoTubes(30.2, 37.8, 2, 8.2, FT),
+    ...fittings(FT).tubes(30.2, 37.8, 8.2, 2, 0),
     // The rails that serve the tubes, along her port side.
     { kind: 'track', on: 'upper', from: 24, to: 34, y: -2.6 },
     { kind: 'track', on: 'upper', from: 44.2, to: 66, y: -2.55 },
@@ -42,8 +43,8 @@ export const wakatake: ShipRecord = {
     { kind: 'block', rect: [42.4, 49.8, -1.12, 1.12], z0: 8.2, z: 14.4, colour: 'upper', receives: true },
     { kind: 'block', half: [[42.1, 0], [42.1, 1.6], [42.5, 2], [43.6, 2], [44, 1.6], [44, 0]], z0: 14.4, z: 16.8, colour: 'upperLight', receives: true },
     { kind: 'searchlight', x: 43.1, y: 0, r: 0.8, z: 22.5 },
-    boat(38.1, 45.1, -3.3, 1.7, 9.6, 14),
-    boat(38.1, 45.1, 3.3, 1.7, 9.6, 14),
+    coveredBoat(38.1, 45.1, -3.3, 1.7, 9.6, 14),
+    coveredBoat(38.1, 45.1, 3.3, 1.7, 9.6, 14),
     { kind: 'funnel', circle: [47.4, 0, 0.95], z: 28.4, blackTop: true },
 
     // The second gun on its long platform, and the fore funnel over its casing.
@@ -51,8 +52,8 @@ export const wakatake: ShipRecord = {
     { kind: 'block', id: 'gunHouse2', half: [[49.7, 0], ...curve([[49.7, 1.6], [50.3, 2.4], [51.4, 2.87]]), [54.8, 2.87], [56.5, 1.3], [56.5, 0]], z0: 8.2, z: 15, colour: 'steel', receives: true },
     shieldGun(52.4, 0, 15, FT),
     { kind: 'funnel', oval: [58.6, 62.3, -1.12, 1.12], z: 30.5, blackTop: true },
-    boat(61.3, 67.3, -2.95, 1.75, 9.6, 14),
-    boat(61.3, 67.3, 2.95, 1.75, 9.6, 14),
+    coveredBoat(61.3, 67.3, -2.95, 1.75, 9.6, 14),
+    coveredBoat(61.3, 67.3, 2.95, 1.75, 9.6, 14),
 
     // The bridge: its house, the wheelhouse with its wings, and the compass bridge narrowing to its front.
     { kind: 'block', id: 'bridge1', half: [[64.8, 0], [64.8, 1.15], [66.4, 1.3], [68.8, 2.2], [69, 3.75], [70.8, 2.9], [72.8, 1.5], [72.8, 0]], z0: 8.2, z: 15.9, colour: 'upper', receives: true },
@@ -64,7 +65,7 @@ export const wakatake: ShipRecord = {
     { kind: 'mast', x: 64.9, y: 0, legs: [], z: 65, platform: 0.35, platformZ: 50 },
 
     // The tubes in the well, and the first gun on the forecastle.
-    ...torpedoTubes(73.7, 80.7, 2, 8.2, FT),
+    ...fittings(FT).tubes(73.7, 80.7, 8.2, 2, 0),
     shieldGun(85.4, 0, 16.8, FT),
     { kind: 'block', circle: [91, 0, 0.38], z0: 16.8, z: 19.6, colour: 'upper' },
     { kind: 'chain', on: 'forecastle', points: [[91.3, 0.25], [96.4, 0.8]] },

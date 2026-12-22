@@ -1,5 +1,5 @@
 import type { ShipRecord } from '../record.ts'
-import { curve } from './fittings.ts'
+import { curve } from './curve.ts'
 
 /**
  * The type L submarines, from ONI 222-J's line plan and side view of the RO-60 class of June 1945, the last and most

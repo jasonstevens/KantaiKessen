@@ -5,12 +5,12 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 1620,
-    "fullLoadTons": 2515
+    "fullLoadTons": 2525
   },
   "dimensions": {
-    "lengthM": 106.1,
+    "lengthM": 106.0,
     "beamM": 11,
-    "draughtM": 3.6
+    "draughtM": 5.3
   },
   "machinery": {
     "shaftHorsepower": 50000,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 37.5
   },
   "fuel": {
-    "tons": 453,
-    "enduranceNmi": 6500,
-    "atKnots": 12
+    "tons": 505,
+    "enduranceNmi": 5430,
+    "atKnots": 15.3
   },
   "armour": {
     "belt": 0,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-5in-38-mark-12",
       "barrels": 1,
-      "station": 0.13,
+      "station": 0.23,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -51,7 +51,7 @@
       "name": "2",
       "gun": "usn-5in-38-mark-12",
       "barrels": 1,
-      "station": 0.21,
+      "station": 0.29,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 85
@@ -60,7 +60,7 @@
       "name": "3",
       "gun": "usn-5in-38-mark-12",
       "barrels": 1,
-      "station": 0.6,
+      "station": 0.674,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -69,7 +69,7 @@
       "name": "4",
       "gun": "usn-5in-38-mark-12",
       "barrels": 1,
-      "station": 0.77,
+      "station": 0.786,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 85
@@ -78,7 +78,7 @@
       "name": "5",
       "gun": "usn-5in-38-mark-12",
       "barrels": 1,
-      "station": 0.87,
+      "station": 0.838,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -106,10 +106,11 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 208,
+  "crew": 276,
   "sources": [
-    "Wikipedia, \"Benson-class destroyer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Benson-class destroyer\" (read 22 December 2026): 1,620 tons; 50,000 shp on two shafts, four boilers, 37.5 knots; alternating boiler and engine rooms; as designed five 5 in/38, six 0.50 in and ten tubes in two quintuple mounts; 208 men, 276 in the war.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Benson 347 ft 10 in by 36 ft 1 in, 17 ft 6 in at most, 2,525 tons full, 36.7 knots on trial; 16 officers and 260 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD421 and DD459 classes: 5,430 nmi at 15.3 knots on 505 tons of oil, as steamed in the war."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The guns and tubes are the design's, as she went to war; one 5 in and one set of tubes came off later, which is not modelled here. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

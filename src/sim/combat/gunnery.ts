@@ -70,12 +70,23 @@ const SOLUTION_SECONDS = 150
 const SOLUTION_DECAY = 0.015
 /** Turning faster than this spoils a solution, in degrees a second. */
 const STEADY_TURN = 0.3
+/** A radar plot holds a target through her turn: the solution falls at this share of the rate, and builds again the sooner. */
+const PLOTTED_DECAY = 0.4
+/** Her own turn she can allow for herself, her course being fed to the table: only a hard one loses the solution. */
+const OWN_TURN = 0.6
 
 /** What governs how fast and how far a solution builds. */
 export interface FireControl {
   light: Light
-  /** A radar that can lay the guns, working. */
+  /** A radar that can give the guns a range, working. */
   radar: boolean
+  /** That radar is only a surface search set, which gives a range and a rough bearing. */
+  searchSet?: boolean
+  /**
+   * The guns are laid by radar as a drill, in a navy that fights from a radar plot: the fall of shot is spotted on the
+   * screen, so nobody else's splashes confuse it and the dark makes no odds.
+   */
+  radarDrill?: boolean
   directors: number
   /** Other ships whose splashes are falling round the same target. */
   othersFiring: number
@@ -86,30 +97,43 @@ export interface FireControl {
    * better than in the dark, though the light flickers and shifts and is not daylight (`combat/light.ts`).
    */
   lit?: boolean
+  /** She is known only by the flash of her own guns: an aim at a flash, gone before it can be ranged on. */
+  flash?: boolean
 }
 
 /** The best solution at night, and how much slower it builds than by day: in the dark, on a lit target, and by a radar that lays the guns. */
-const NIGHT_CAP = { dark: 0.6, lit: 0.75, radar: 0.75 }
-const NIGHT_SLOWER = { dark: 2, lit: 1.4, radar: 1.2 }
+const NIGHT_CAP = { dark: 0.6, flash: 0.3, lit: 0.75, radar: 0.75, radarDrill: 0.85, searchSet: 0.65 }
+const NIGHT_SLOWER = { dark: 2, flash: 3, lit: 1.4, radar: 1.2, radarDrill: 1, searchSet: 1.6 }
+/** Each other ship's splashes round the same target take this share off the best solution: whose were whose couldn't be told. */
+const SPLASHES_CONFUSE = 0.06
+
+function radarGrade(control: FireControl): 'radar' | 'radarDrill' | 'searchSet' {
+  return control.searchSet ? 'searchSet' : control.radarDrill ? 'radarDrill' : 'radar'
+}
+
+/** How many other ships' splashes confuse the spotting. */
+function confusing(control: FireControl): number {
+  return control.radar && control.radarDrill && !control.searchSet ? 0 : control.othersFiring
+}
 
 /** The best solution to be had in the conditions. */
 export function solutionCap(control: FireControl, yards: number): number {
   const night = control.light.daylight < 0.5
-  let cap = night ? Math.max(NIGHT_CAP.dark, control.lit ? NIGHT_CAP.lit : 0, control.radar ? NIGHT_CAP.radar : 0) : 0.85
+  let cap = night ? Math.max(control.flash ? NIGHT_CAP.flash : NIGHT_CAP.dark, control.lit ? NIGHT_CAP.lit : 0, control.radar ? NIGHT_CAP[radarGrade(control)] : 0) : 0.85
   if (yards < 6000) cap += 0.1
   if (control.directors === 0) cap -= 0.25
-  return cap * (0.5 + 0.5 * control.crew)
+  return (cap * (0.5 + 0.5 * control.crew)) / (1 + SPLASHES_CONFUSE * confusing(control))
 }
 
 /** Carries a firing ship's solution on her target forward a second. */
-export function trackTarget(firer: ShipBattle, target: ShipBattle, control: FireControl, yards: number): void {
-  if (Math.abs(firer.turnRate) > STEADY_TURN || Math.abs(target.turnRate) > STEADY_TURN) {
-    firer.solution = Math.max(0.1, firer.solution - SOLUTION_DECAY)
+export function trackTarget(firer: Pick<ShipBattle, 'solution' | 'turnRate'>, target: Pick<ShipBattle, 'turnRate'>, control: FireControl, yards: number): void {
+  if (Math.abs(firer.turnRate) > OWN_TURN || Math.abs(target.turnRate) > STEADY_TURN) {
+    firer.solution = Math.max(0.1, firer.solution - SOLUTION_DECAY * (control.radar && control.radarDrill ? PLOTTED_DECAY : 1))
     return
   }
   const night = control.light.daylight < 0.5
-  const slower = Math.min(NIGHT_SLOWER.dark, control.lit ? NIGHT_SLOWER.lit : Infinity, control.radar ? NIGHT_SLOWER.radar : Infinity)
-  const seconds = SOLUTION_SECONDS * (1 + yards / 20000) * (night ? slower : 1) * (control.directors > 0 ? 1 : 2.5) * (1 + 0.25 * control.othersFiring)
+  const slower = Math.min(control.flash ? NIGHT_SLOWER.flash : NIGHT_SLOWER.dark, control.lit ? NIGHT_SLOWER.lit : Infinity, control.radar ? NIGHT_SLOWER[radarGrade(control)] : Infinity)
+  const seconds = SOLUTION_SECONDS * (1 + yards / 20000) * (night ? slower : 1) * (control.directors > 0 ? 1 : 2.5) * (1 + 0.25 * confusing(control))
   firer.solution = Math.min(solutionCap(control, yards), firer.solution + 1 / seconds)
 }
 
@@ -125,6 +149,18 @@ const AIM_LINE = [0.003, 0.015] as const
  */
 const IN_ACTION = { day: 0.3, night: 0.25 }
 const YARDS_PER_METRE = 1.0936
+/**
+ * An optical rangefinder's error grows with the square of the range, so as a share of the range the aim in range is
+ * worse in proportion beyond this many yards, up to twice as bad: by then the fall of shot corrects it as well as it
+ * can be seen. A radar's ranges are as good far off as near.
+ */
+const OPTICS_YARDS = 9000
+const OPTICS_WORST = 2
+
+/** How much worse than close in the aim in range is at a range, by eye or by radar. */
+function opticsError(yards: number, radar: boolean): number {
+  return radar ? 1 : Math.max(1, Math.min(OPTICS_WORST, yards / OPTICS_YARDS))
+}
 
 /** A normally distributed number from two uniform ones. */
 function normal(a: number, b: number): number {
@@ -132,10 +168,10 @@ function normal(a: number, b: number): number {
 }
 
 /** The chance that one shell of a salvo hits, for the tests and for telling what to expect; the salvo itself is drawn shell by shell. */
-export function hitChance(shipClass: ShipClass, yards: number, angleOfFallDegrees: number, targetAngleDegrees: number, solution: number, night: boolean): number {
+export function hitChance(shipClass: ShipClass, yards: number, angleOfFallDegrees: number, targetAngleDegrees: number, solution: number, night: boolean, radar = false): number {
   const space = dangerSpace(shipClass, angleOfFallDegrees, targetAngleDegrees)
   const within = (half: number, sigma: number): number => erf(half / (sigma * Math.SQRT2))
-  const sigmaRange = yards * Math.hypot(DISPERSION_RANGE, AIM_RANGE[0] + (AIM_RANGE[1] - AIM_RANGE[0]) * (1 - solution))
+  const sigmaRange = yards * Math.hypot(DISPERSION_RANGE, AIM_RANGE[0] * opticsError(yards, radar) + (AIM_RANGE[1] - AIM_RANGE[0]) * (1 - solution))
   const sigmaLine = yards * Math.hypot(DISPERSION_LINE, AIM_LINE[0] + (AIM_LINE[1] - AIM_LINE[0]) * (1 - solution))
   return within(space.rangeYards / 2, sigmaRange) * within(space.lineYards / 2, sigmaLine) * (night ? IN_ACTION.night : IN_ACTION.day)
 }
@@ -180,7 +216,7 @@ export function landSalvo(state: SimState, world: World, salvo: Salvo, firer: Sh
   const space = dangerSpace(found.shipClass, line.angleOfFallDegrees, targetAngle)
   // A target that has turned since the salvo was fired is no longer where it was aimed.
   const turned = Math.min(1, Math.abs(turnTo(salvo.targetHeading, target.battle.heading)) / 20)
-  const aimRange = salvo.rangeYards * (AIM_RANGE[0] + (AIM_RANGE[1] - AIM_RANGE[0]) * (1 - salvo.solution) + 0.01 * turned)
+  const aimRange = salvo.rangeYards * (AIM_RANGE[0] * opticsError(salvo.rangeYards, salvo.radar === true) + (AIM_RANGE[1] - AIM_RANGE[0]) * (1 - salvo.solution) + 0.01 * turned)
   const aimLine = salvo.rangeYards * (AIM_LINE[0] + (AIM_LINE[1] - AIM_LINE[0]) * (1 - salvo.solution) + 0.004 * turned)
   const centreRange = normal(random(), random()) * aimRange
   const centreLine = normal(random(), random()) * aimLine

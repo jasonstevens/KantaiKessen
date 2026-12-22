@@ -1,5 +1,6 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { boat, curve } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** A mine rail along both sides of her through a few points. */
 const rail = (...points: Point[]): Part[] =>
@@ -71,7 +72,7 @@ export const hatsutaka: ShipRecord = {
     { kind: 'block', poly: [[45.75, 3.1], [48.1, 2.05], [48.7, 4.2], [46.3, 5.15]], z0: 17, z: 18, colour: 'upper', mirror: true },
     { kind: 'block', poly: [[45.6, 3.75], [48.55, 2.55], [48.7, 3.05], [45.78, 4.25]], z0: 18, z: 20, colour: 'upperLight', mirror: true },
     { kind: 'block', poly: [[45.85, 4.55], [48.75, 3.4], [48.9, 3.9], [46, 5.05]], z0: 18, z: 20, colour: 'upperLight', mirror: true },
-    boat(48.6, 54.6, 4.95, 2.15, 18, 22.4, { mirror: true }),
+    coveredBoat(48.6, 54.6, 4.95, 2.15, 18, 22.4, { mirror: true }),
     { kind: 'mast', x: 48.2, y: 0, legs: [[47.8, 0.5], [47.8, -0.5], [48.8, 0]], z: 31, platform: 0.2, platformZ: 28 },
     { kind: 'block', circle: [50.75, 0, 1.45], z0: 17, z: 20.6, colour: 'upper', receives: true },
     { kind: 'block', rect: [49.25, 52.15, 1.55, 2.95], z0: 17, z: 20.6, colour: 'upper', mirror: true },
@@ -87,7 +88,7 @@ export const hatsutaka: ShipRecord = {
     { kind: 'block', capsule: [55.5, 62.7, -0.9, 0.9], z0: 12.4, z: 15.6, colour: 'upper', receives: true },
     { kind: 'block', capsule: [55.8, 61.3, -0.88, 0.88], z0: 15.6, z: 19.4, colour: 'upper', receives: true },
     { kind: 'funnel', capsule: [56.1, 59.75, -0.86, 0.86], z: 33.5, blackTop: true },
-    boat(54.5, 62.45, 4.95, 2.4, 12.4, 17.4, { mirror: true }),
+    coveredBoat(54.5, 62.45, 4.95, 2.4, 12.4, 17.4, { mirror: true }),
     { kind: 'block', rect: [56.4, 57.3, 1.85, 2.5], z0: 10.8, z: 13.6, colour: 'upperLight', mirror: true },
 
     // The bridge: the galley under it, the wireless and chart house, the compass bridge's roof and the rangefinder.

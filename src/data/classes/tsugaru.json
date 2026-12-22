@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 4000,
-    "fullLoadTons": 4500
+    "fullLoadTons": 4400
   },
   "dimensions": {
     "lengthM": 124.5,
-    "beamM": 15.6,
-    "draughtM": 5.5
+    "beamM": 15.58,
+    "draughtM": 4.92
   },
   "machinery": {
     "shaftHorsepower": 9000,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 20
   },
   "fuel": {
-    "tons": 800,
-    "enduranceNmi": 9500,
-    "atKnots": 10
+    "tons": 597,
+    "enduranceNmi": 6383,
+    "atKnots": 14
   },
   "armour": {
     "belt": 0,
@@ -72,10 +72,10 @@
     "catapults": 1,
     "floatplane": "e8n2"
   },
-  "crew": 414,
+  "crew": 445,
   "sources": [
-    "Wikipedia, \"Japanese minelayer Tsugaru\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"津軽 (敷設艦)\", and the works it cites (read 22 December 2026): 4,000 tons standard, 124.5 m, 15.58 m waterline beam, four boilers, 9,000 shp, 20 knots, 596.6 tons of oil, 6,383 nmi at 14 knots; two twin 12.7 cm, two twin 25 mm; one seaplane and a catapult.",
+    "Navypedia (navypedia.org), \"TSUGARU minelayer (1941)\" (navypedia.org/ships/japan/jap_ml_tsugaru.htm, from the Internet Archive's copy, read 22 December 2026): 4,400 tons normal, draught 4.92 m, complement 445."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The full load is the normal displacement. Boiler and engine rooms are not in the sources read (UNSURE). Gun stations are judged from her profile."
 }

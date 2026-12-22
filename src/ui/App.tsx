@@ -13,12 +13,14 @@ import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
 import { type LoneParts, ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
+import { DisabledShip, disabledShipChoices } from './panels/DisabledShip.tsx'
 import { TaskForceFuel, dryShipChoices } from './panels/TaskForceFuel.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
 import { FUNCTION_HELP, type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
-import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
+import type { SavesActions } from './save/SavesList.tsx'
+import { keepFile } from './save/keepFile.ts'
 import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
 import type { WarChosen } from './setup/WarChoice.tsx'
@@ -88,6 +90,7 @@ export function App() {
   const [dismissed, setDismissed] = useState(0)
   /** The warning on an order the player has dismissed, by its count. */
   const [dismissedWarning, setDismissedWarning] = useState(0)
+  const [dismissedAutosave, setDismissedAutosave] = useState(0)
   const [gallery, setGallery] = useState(false)
   /** The forces list: kept open by the player, or open until the next thing is chosen on the chart. */
   const [forcesPinned, setForcesPinned] = useState(() => localStorage.getItem(FORCES_KEY) === 'pinned')
@@ -297,11 +300,14 @@ export function App() {
     setWatching(undefined)
   }
 
-  async function loadSave(save: SaveSummary): Promise<void> {
-    const state = await readSave(save.name)
-    if (!state) throw new Error('That saved game is no longer there.')
-    select(undefined, undefined)
-    sim.load({ state, side: save.side })
+  /** What the saved games can do, on the front page and in "Load game". */
+  const saves: SavesActions = {
+    onLoad: save => {
+      select(undefined, undefined)
+      return sim.load(save)
+    },
+    onToFile: async save => keepFile(await sim.saveFile({ save })),
+    onFromFile: sim.loadFile,
   }
 
   function startWar(chosen: WarChosen): void {
@@ -317,7 +323,7 @@ export function App() {
       </Suspense>
     )
   }
-  if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
+  if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} {...saves} onGallery={() => setGallery(true)} />
 
   const current = view
   /** The chart goes to a message's place, and what it speaks of is selected. */
@@ -344,6 +350,7 @@ export function App() {
   const foldForces = forcesHidden || (!forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined))
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   const warning = sim.warning && sim.warning.count > dismissedWarning ? sim.warning : undefined
+  const autosaveFailure = sim.autosaveFailure && sim.autosaveFailure.count > dismissedAutosave ? sim.autosaveFailure : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
@@ -499,7 +506,7 @@ export function App() {
               onClose={() => select(undefined, undefined)}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
-              fuel={<TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
+              fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}
               fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
@@ -633,6 +640,7 @@ export function App() {
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
             warning={warning && { reason: warning.reason, onDismiss: () => setDismissedWarning(warning.count) }}
+            autosaveFailure={autosaveFailure && { reason: autosaveFailure.reason, onDismiss: () => setDismissedAutosave(autosaveFailure.count) }}
             choicesFor={message => {
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
               if (!taskForce) return []
@@ -640,6 +648,10 @@ export function App() {
               if (message.kind === 'shipRunningDry' && decision && decision.shipId === message.shipId) {
                 const decisionId = decision.id
                 return dryShipChoices(taskForce).map(({ choice, label }) => ({ label, onChoose: () => sim.send({ type: 'DecideDryShip', taskForceId: taskForce.id, decisionId, choice }) }))
+              }
+              const disabled = taskForce.disabled
+              if (message.kind === 'shipDisabled' && disabled && disabled.shipId === message.shipId) {
+                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label }) => ({ label, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {
@@ -661,10 +673,8 @@ export function App() {
       {dialog === 'save' && (
         <SaveDialog
           onClose={() => setDialog(undefined)}
-          onSave={async name => {
-            const saved = await sim.snapshot()
-            await writeSave(name, saved.state, saved.side)
-          }}
+          onSave={sim.save}
+          onToFile={async name => keepFile(await sim.saveFile({ name }))}
         />
       )}
       {view.ended && endSeen !== view.ended.time && !dialog && (
@@ -708,7 +718,7 @@ export function App() {
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
-      {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
+      {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} {...saves} />}
     </div>
     </HelpProvider>
   )

@@ -1,5 +1,5 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { curve } from './fittings.ts'
+import { curve } from './curve.ts'
 
 /** The rails the floats and wings came forward on, both sides of the catapult: points along each, outer and inner. */
 const RAILS: Point[][] = [

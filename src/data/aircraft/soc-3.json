@@ -3,12 +3,12 @@
   "navy": "unitedStates",
   "role": "floatplane",
   "carrier": false,
-  "from": "1935-11-01",
+  "from": "1935-11-12",
   "crew": 2,
-  "cruiseKnots": 115,
+  "cruiseKnots": 116,
   "maxKnots": 143,
   "rangeNmi": 587,
-  "radiusNmi": 250,
+  "radiusNmi": 175,
   "bombs": {
     "kg": 45,
     "count": 2
@@ -24,8 +24,7 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session.",
-    "Wikipedia, \"Curtiss SOC Seagull\", specifications (SOC-1), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "Wikipedia, \"Curtiss SOC Seagull\", revision 1336307060."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: armour and tank protection. Radius: three-tenths of its range (587)."
 }

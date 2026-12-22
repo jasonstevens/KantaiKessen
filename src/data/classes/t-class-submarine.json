@@ -4,8 +4,8 @@
   "type": "submarine",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 1090,
-    "fullLoadTons": 1575
+    "standardTons": 1290,
+    "fullLoadTons": 1560
   },
   "dimensions": {
     "lengthM": 84.3,
@@ -16,11 +16,11 @@
     "shaftHorsepower": 2500,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 15.25,
+    "maxSpeedKnots": 15.5,
     "diesel": true
   },
   "fuel": {
-    "tons": 132,
+    "tons": 131,
     "enduranceNmi": 8000,
     "atKnots": 10
   },
@@ -61,7 +61,7 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 59,
+  "crew": 48,
   "submerged": {
     "maxSpeedKnots": 9,
     "enduranceNmi": 80,
@@ -69,8 +69,7 @@
     "testDepthM": 91
   },
   "sources": [
-    "Wikipedia, \"British T-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"British T-class submarine\" (read 22 December 2026): 1,290 tons surfaced and 1,560 submerged; 14 ft 7 in aft; two diesels of 1,250 hp; 15.5 knots, 9 submerged; 8,000 nmi at 10 knots on 131 tons of oil; 300 ft; ten tubes, 16 torpedoes, one 4 in; 48 men."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The first group. UNSURE, not found: the submerged endurance and the engine rooms."
 }

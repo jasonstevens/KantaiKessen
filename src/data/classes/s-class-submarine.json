@@ -20,9 +20,9 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 148,
-    "enduranceNmi": 5000,
-    "atKnots": 10
+    "tons": 168,
+    "enduranceNmi": 8950,
+    "atKnots": 9.5
   },
   "armour": {
     "belt": 0,
@@ -69,8 +69,7 @@
     "testDepthM": 61
   },
   "sources": [
-    "Wikipedia, \"United States S-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"United States S-class submarine\", \"USS S-37\", \"USS S-18\" (read 22 December 2026): S-37 854 tons surfaced and 1,062 submerged, 219 ft 3 in by 20 ft 9 in, 16 ft; 1,200 hp; 14.5 knots, 11 submerged; 168 tons of oil; one 4 in/50, four tubes, 12 torpedoes; 42 men. S-18, of the same builder's design, 8,950 nmi at 9.5 knots with oil in the main ballast tanks, twenty hours at 5 knots submerged, 200 ft."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The S boats that fought in the East were of several designs; this is S-37's group. INFERRED: S-18's endurance is given with S-37's 168 tons. UNSURE, not found: the engine rooms."
 }

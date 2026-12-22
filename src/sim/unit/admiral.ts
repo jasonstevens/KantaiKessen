@@ -408,7 +408,7 @@ function tonsOf(world: World, shipId: string): number {
 }
 
 /** The heaviest warship of a force that flies no flag, but for the ones given: never a merchant ship or a submarine, so an admiral whose force has only those left is put ashore. */
-function flagshipFor(state: SimState, world: World, taskForce: TaskForce, except: readonly string[] = []): string | undefined {
+export function flagshipFor(state: SimState, world: World, taskForce: TaskForce, except: readonly string[] = []): string | undefined {
   const flown = new Set(state.admirals.flatMap(admiral => (admiral.killed ? [] : [...(admiral.flagship === undefined ? [] : [admiral.flagship]), ...(admiral.travel && 'flagship' in admiral.travel ? [admiral.travel.flagship] : [])])))
   const ships = shipsById(state)
   let best: string | undefined

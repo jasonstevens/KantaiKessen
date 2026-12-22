@@ -5,10 +5,10 @@
   "carrier": true,
   "from": "1941-07-01",
   "crew": 1,
-  "cruiseKnots": 140,
-  "maxKnots": 279,
-  "rangeNmi": 840,
-  "radiusNmi": 250,
+  "cruiseKnots": 145,
+  "maxKnots": 280,
+  "rangeNmi": 860,
+  "radiusNmi": 330,
   "fixedGuns": [
     {
       "calibreMm": 12.7,
@@ -18,10 +18,9 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 5,
+  "airCombat": 6.0,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session.",
-    "Wikipedia, \"Brewster F2A Buffalo\", specifications (F2A-3), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "US Navy, Bureau of Aeronautics, F2A-3 Performance Data, 1 December 1942: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/F2A-3_Buffalo_PD_-_1_December_1942.pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table, which corrected the cruising speed 160 to 140. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: 0.28 of its range with a drop tank (1,190 on 160 gallons, its long-range fuel, all of it internal). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

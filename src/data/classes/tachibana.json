@@ -5,12 +5,12 @@
   "asOf": "1945-01-20",
   "displacement": {
     "standardTons": 1289,
-    "fullLoadTons": 1580
+    "fullLoadTons": 1640
   },
   "dimensions": {
     "lengthM": 100,
     "beamM": 9.35,
-    "draughtM": 3.4
+    "draughtM": 3.41
   },
   "machinery": {
     "shaftHorsepower": 19000,
@@ -20,8 +20,8 @@
   },
   "fuel": {
     "tons": 370,
-    "enduranceNmi": 4680,
-    "atKnots": 16
+    "enduranceNmi": 3500,
+    "atKnots": 18
   },
   "armour": {
     "belt": 0,
@@ -88,8 +88,8 @@
   },
   "crew": 211,
   "sources": [
-    "Wikipedia, \"Tachibana-class destroyer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"松型駆逐艦\", and the works it cites (read 22 December 2026): the improved type of Tachibana: 1,350 tons standard by the Navy's list or 1,289 long tons by the shipbuilding history, 1,640 on trial, draught 3.41 m, 27.3 knots, the rest as the Matsu class; the machinery in two units: No. 1 boiler and the forward engine room for the port shaft, No. 2 boiler and the after engine room for the starboard.",
+    "Wikipedia, \"Matsu-class destroyer\", and the works it cites (read 22 December 2026): the Tachibana sub-class with four triple and thirteen single 25 mm."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The Matsu class simplified for building. The full load given is the trial displacement, none being found for full load; fuel, endurance and crew are the Matsu class's. Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

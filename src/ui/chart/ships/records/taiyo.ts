@@ -1,5 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { curve, mountAbeam } from './fittings.ts'
+import { curve } from './curve.ts'
+import { mountAbeam } from './fittings.ts'
 
 /** A single 12 cm high-angle gun in its round tub on a sponson, trained out over the side, and its fellow to port. */
 const heavyGun = (x: number, y: number): Part[] => [

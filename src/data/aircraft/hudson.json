@@ -5,10 +5,10 @@
   "carrier": false,
   "from": "1939-05-01",
   "crew": 5,
-  "cruiseKnots": 165,
-  "maxKnots": 214,
-  "rangeNmi": 1700,
-  "radiusNmi": 600,
+  "cruiseKnots": 114,
+  "maxKnots": 232,
+  "rangeNmi": 1521,
+  "radiusNmi": 570,
   "bombs": {
     "kg": 113,
     "count": 4
@@ -24,8 +24,8 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session.",
-    "Wikipedia, \"Lockheed Hudson\", specifications (Hudson Mk I), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "US Navy, Bureau of Aeronautics, PBO-1 Performance Data, 12 October 1942: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/PBO-1_Hudson_PD_-_12_October_1942.pdf",
+    "Wikipedia, \"Lockheed Hudson\", revision 1389555146."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table; its cruising speed there (191 knots) is a fast cruise and is not used. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: bomb load, the day it entered service, armour and tank protection. Radius: three-eighths of its range with its load (1,521 with four depth charges)."
 }

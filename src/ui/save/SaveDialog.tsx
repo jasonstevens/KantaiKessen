@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
-import { type SaveSummary, listSaves } from './saves.ts'
+import { type SaveSummary, listSaves } from '../../worker/saves.ts'
+import { tip, whyTip } from '../help/tip.ts'
 
 interface SaveDialogProps {
   onSave: (name: string) => Promise<void>
+  /** Hands the player a file of the war as it is now, under a name. */
+  onToFile: (name: string) => Promise<void>
   onClose: () => void
 }
 
-export function SaveDialog({ onSave, onClose }: SaveDialogProps) {
+export function SaveDialog({ onSave, onToFile, onClose }: SaveDialogProps) {
   const [name, setName] = useState('')
   const [saves, setSaves] = useState<SaveSummary[]>([])
   /** The name the player has been asked about replacing. */
@@ -15,8 +18,10 @@ export function SaveDialog({ onSave, onClose }: SaveDialogProps) {
 
   useEffect(() => {
     let cancelled = false
-    void listSaves().then(list => {
+    listSaves().then(list => {
       if (!cancelled) setSaves(list)
+    }, () => {
+      // Saving says what is wrong, when it is tried.
     })
     return () => {
       cancelled = true
@@ -26,13 +31,17 @@ export function SaveDialog({ onSave, onClose }: SaveDialogProps) {
   const trimmed = name.trim()
   const exists = saves.some(save => save.name === trimmed)
 
+  function fail(reason: unknown): void {
+    setError(reason instanceof Error ? reason.message : 'The game could not be saved.')
+  }
+
   function submit(): void {
     if (trimmed === '') return
     if (exists && asked !== trimmed) {
       setAsked(trimmed)
       return
     }
-    onSave(trimmed).then(onClose, (reason: unknown) => setError(reason instanceof Error ? reason.message : 'The game could not be saved.'))
+    onSave(trimmed).then(onClose, fail)
   }
 
   return (
@@ -62,6 +71,8 @@ export function SaveDialog({ onSave, onClose }: SaveDialogProps) {
         {asked === trimmed && exists && <p className="warning">A save named “{trimmed}” exists. Replace it?</p>}
         {error && <p className="warning">{error}</p>}
         <div className="dialog-buttons">
+          <button type="button" disabled={trimmed === ''} {...(trimmed === '' ? whyTip('Save to file', 'Give it a name first.') : tip('Save to file', { line: 'A copy to keep outside the browser, or to take to another machine. It is not added to the saved games.' }))} onClick={() => void onToFile(trimmed).then(onClose, fail)}>Save to file</button>
+          <span className="dialog-buttons-gap" />
           <button type="button" onClick={onClose}>Cancel</button>
           <button type="submit" className="primary">{asked === trimmed && exists ? 'Replace' : 'Save'}</button>
         </div>

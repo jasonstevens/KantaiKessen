@@ -1,6 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { bitts, derricks, hatch, kingPosts, mast, posts, skylight, vents, winches } from './cargo.ts'
-import { boat } from './fittings.ts'
+import { mooringBitts, derricks, cargoHatch, kingPosts, mast, posts, skylight, vents, winches } from './cargo.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The main deck, the poop, the forecastle and the decks of the bridge house, in feet above the waterline. */
 const [DECK, POOP, FORECASTLE, BOATS, BRIDGE, NAVIGATING, FLYING] = [17, 22, 26, 24, 32, 40, 48]
@@ -36,14 +36,14 @@ export const c2CargoShip: ShipRecord = {
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 16, z: FORECASTLE, hull: { from: 89.3, to: 100, inset: 0.18 } },
     // The poop: capstan, bitts, the ventilators and the trunk at its break.
     { kind: 'block', circle: [2.75, 0, 0.36], z0: POOP, z: POOP + 3.4, colour: 'upperLight' },
-    ...bitts([[6.3, 2.5]], POOP, 0.5),
+    ...mooringBitts([[6.3, 2.5]], POOP, 0.5),
     ...vents([[4.35, 2.45]], POOP, 11),
     { kind: 'block', rect: [7.35, 8.4, -0.55, 0.55], z0: POOP, z: 29, colour: 'upper' },
     { kind: 'block', rect: [9.05, 10.05, -2.25, 2.25], z0: DECK, z: DECK + 4, colour: 'upper' },
     { kind: 'block', circle: [9.55, -0.7, 0.24], z0: DECK + 4, z: DECK + 5.5, colour: 'upperLight' },
     ...vents([[10.4, 1.5]], DECK, 8),
     // The after hatches, the king posts between them and their derricks lowered over them.
-    ...hatch(12.75, 19.4, 2.32, DECK, 3.5),
+    ...cargoHatch(12.75, 19.4, 2.32, DECK, 3.5),
     ...mastHouse(22.15, 23.25),
     ...kingPosts(22.7, 2.5, DECK, 65),
     mast(22.4, 91, 65),
@@ -52,15 +52,15 @@ export const c2CargoShip: ShipRecord = {
     ...derricks(22, 13.4, 2.35, 1.2, 28),
     { kind: 'block', rect: [25.95, 26.85, -2.3, 2.3], z0: DECK, z: DECK + 3.5, colour: 'steel' },
     { kind: 'block', rect: [25.95, 26.4, 0.75, 2.3], z0: DECK + 3.5, z: 25, colour: 'upper', mirror: true },
-    ...hatch(26.85, 31.4, 2.32, DECK, 3.5),
-    boat(23.65, 29.35, -5.2, 0.84 * 2, DECK + 1, DECK + 6, { sharp: true }),
+    ...cargoHatch(26.85, 31.4, 2.32, DECK, 3.5),
+    coveredBoat(23.65, 29.35, -5.2, 0.84 * 2, DECK + 1, DECK + 6, { sharp: true }),
     ...posts([[31.4, 5.35]], DECK, 53, 0.28),
     ...winches(31.05, [3.7], DECK),
     ...derricks(31.2, 27.4, 5.25, 1.2, 27),
-    ...bitts([[12.3, 4.25]], DECK, 0.5),
+    ...mooringBitts([[12.3, 4.25]], DECK, 0.5),
     // The house: the boat deck out to her sides, then the bridge, navigating and flying bridge decks, each on its house.
     { kind: 'block', half: [[31.6, 0], [31.6, 6.6], [35, 6.72], [40, 6.78], [49.15, 6.78], [49.15, 0]], z0: DECK, z: BOATS, colour: 'steel', receives: true },
-    boat(32.65, 38.75, 5.82, 1.78, BOATS + 1.5, BOATS + 6.5, { sharp: true, mirror: true }),
+    coveredBoat(32.65, 38.75, 5.82, 1.78, BOATS + 1.5, BOATS + 6.5, { sharp: true, mirror: true }),
     { kind: 'block', rect: [32.4, 38.4, -4.1, 4.1], z0: BOATS, z: BRIDGE - 1, colour: 'upper' },
     { kind: 'block', rect: [40.6, 47.3, -5.95, 5.95], z0: BOATS, z: BRIDGE - 1, colour: 'upper' },
     { kind: 'block', half: [[32.2, 0], [32.2, 4], [32.4, 4.22], [38.75, 4.22], [38.75, 4.85], [40.85, 4.85], [40.85, 5.85], [41.05, 6.02], [47.5, 6.02], [47.5, 0]], z0: BRIDGE - 1, z: BRIDGE, colour: 'steel', receives: true },
@@ -91,7 +91,7 @@ export const c2CargoShip: ShipRecord = {
     { kind: 'searchlight', x: 43.25, y: 0, r: 0.42, z: 57 },
     { kind: 'block', circle: [46.15, 0, 0.2], z0: FLYING + 3.5, z: FLYING + 5, colour: 'upperLight' },
     // The forward hatches, king posts, winches and derricks.
-    ...hatch(49.95, 60.85, 2.3, DECK, 3.5),
+    ...cargoHatch(49.95, 60.85, 2.3, DECK, 3.5),
     ...winches(61.75, [1.35], DECK),
     ...mastHouse(63.45, 64.6),
     ...kingPosts(64, 2.5, DECK, 65),
@@ -99,16 +99,16 @@ export const c2CargoShip: ShipRecord = {
     ...winches(66.35, [1.35], DECK),
     ...derricks(63.3, 55, 2.35, 1.2, 28),
     ...derricks(64.8, 70.5, 2.35, 1.2, 28),
-    ...hatch(67.2, 73.9, 2.3, DECK, 3.5),
+    ...cargoHatch(67.2, 73.9, 2.3, DECK, 3.5),
     ...winches(74.85, [1.35], DECK),
     ...mastHouse(76.5, 77.55),
     ...kingPosts(77.05, 2.5, DECK, 64),
     ...winches(79.4, [1.35], DECK),
-    ...hatch(80.4, 86.95, 2.3, DECK, 3.5),
+    ...cargoHatch(80.4, 86.95, 2.3, DECK, 3.5),
     ...derricks(77.8, 86, 2.35, 1.2, 28),
     ...winches(88.35, [1.4], DECK),
     ...posts([[89.6, 1.9]], DECK, 62, 0.28),
-    ...bitts([[50.15, 5.65], [88.2, 3.95]], DECK, 0.5),
+    ...mooringBitts([[50.15, 5.65], [88.2, 3.95]], DECK, 0.5),
     // The forecastle: the breakwater across its after end, the windlass and its cables, and the fore hatch.
     { kind: 'block', poly: [[89.4, 4.5], [89.65, 4.5], [90.75, 1.35], [90.5, 1.35]], z0: FORECASTLE, z: FORECASTLE + 3.5, colour: 'upperLight', mirror: true },
     { kind: 'block', rect: [90.5, 90.72, -1.35, 1.35], z0: FORECASTLE, z: FORECASTLE + 3.5, colour: 'upperLight' },
@@ -117,6 +117,6 @@ export const c2CargoShip: ShipRecord = {
     { kind: 'chain', on: 'forecastle', points: [[92.9, 0.36], [95.4, 0.36]] },
     { kind: 'chain', on: 'forecastle', points: [[92.9, -0.36], [95.4, -0.36]] },
     { kind: 'block', circle: [95.65, 0.38, 0.32], z0: FORECASTLE, z: FORECASTLE + 1.4, colour: 'upperLight', mirror: true },
-    ...hatch(96.4, 97.35, 0.45, FORECASTLE, 2),
+    ...cargoHatch(96.4, 97.35, 0.45, FORECASTLE, 2),
   ],
 }

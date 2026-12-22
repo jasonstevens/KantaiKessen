@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Command } from '../../sim/command.ts'
-import type { SimState } from '../../sim/state.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../../sim/view.ts'
 import { createLandMask, type LandMask } from '../../sim/world/landMask.ts'
 import { type AlertAction, type AlertSettings, readAlertSettings } from '../../worker/alerts.ts'
-import type { FromWorker, ScenarioChoice, ToWorker, WhatIfChoice } from '../../worker/protocol.ts'
+import type { Answer, FromWorker, ScenarioChoice, ToWorker, WhatIfChoice } from '../../worker/protocol.ts'
+import type { SaveSummary } from '../../worker/saves.ts'
+import { useAutosave } from '../save/autosaveSetting.ts'
 
 /** Something the player is being told of, until they dismiss it. */
 export interface Alert {
@@ -17,6 +18,8 @@ export interface Alert {
 const ALERTS_KEY = 'kantai-kessen.alerts'
 /** No more alerts than this wait to be dismissed; the oldest go. */
 const ALERTS_KEPT = 30
+/** How long leaving the page is held up for the war to be saved. */
+const LEAVING_MS = 60
 
 function storedAlertSettings(): AlertSettings {
   try {
@@ -24,11 +27,6 @@ function storedAlertSettings(): AlertSettings {
   } catch {
     return readAlertSettings(undefined)
   }
-}
-
-export interface SavedState {
-  state: SimState
-  side: Side
 }
 
 export interface Sim {
@@ -50,6 +48,8 @@ export interface Sim {
   refusal: { reason: string; count: number } | undefined
   /** The last warning on an order the simulation took (a force without the fuel for it), counted the same way. */
   warning: { reason: string; count: number } | undefined
+  /** Why the last autosave could not be stored, counted the same way: told once, until one is stored again. */
+  autosaveFailure: { reason: string; count: number } | undefined
   /** Alerts not yet dismissed, the oldest first. */
   alerts: Alert[]
   dismissAlerts: (messageIds: number[]) => void
@@ -62,15 +62,19 @@ export interface Sim {
   watch: (shipId: string | undefined) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
   newWar: (scenario: string, side: Side, whatIfs: string[]) => void
-  /** The war's whole state as it is now, for saving. */
-  snapshot: () => Promise<SavedState>
-  load: (saved: SavedState) => void
+  /** Saves the war as it is now under a name, replacing any save of that name. */
+  save: (name: string) => Promise<void>
+  load: (save: SaveSummary) => Promise<void>
+  /** A save as a file, or the war as it is now under a name. */
+  saveFile: (from: { save: SaveSummary } | { name: string }) => Promise<Required<Answer>>
+  /** Adds the war in a file to the saves, once it has passed its checks, and says what it was called there. */
+  loadFile: (file: Blob) => Promise<string>
 }
 
 /** Runs the simulation in its worker and keeps the latest view of it. */
 export function useSim(): Sim {
   const workerRef = useRef<Worker | undefined>(undefined)
-  const pendingSaves = useRef(new Map<number, (saved: SavedState) => void>())
+  const pending = useRef(new Map<number, { resolve: (answer: Answer | undefined) => void; reject: (reason: Error) => void }>())
   const nextRequest = useRef(1)
   const [view, setView] = useState<SideView>()
   const [mask, setMask] = useState<LandMask>()
@@ -81,6 +85,7 @@ export function useSim(): Sim {
   const [viewAt, setViewAt] = useState(0)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
   const [warning, setWarning] = useState<{ reason: string; count: number }>()
+  const [autosaveFailure, setAutosaveFailure] = useState<{ reason: string; count: number }>()
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [alertSettings, setAlertSettingsState] = useState(storedAlertSettings)
 
@@ -97,15 +102,22 @@ export function useSim(): Sim {
         case 'alerts':
           setAlerts(previous => [...previous, ...message.alerts].slice(-ALERTS_KEPT))
           break
+        case 'autosaveFailed':
+          setAutosaveFailure(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
+          break
+        case 'done':
+          pending.current.get(message.requestId)?.resolve(message.answer)
+          pending.current.delete(message.requestId)
+          break
+        case 'failed':
+          pending.current.get(message.requestId)?.reject(new Error(message.reason))
+          pending.current.delete(message.requestId)
+          break
         case 'refused':
           setRefusal(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
           break
         case 'warned':
           setWarning(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
-          break
-        case 'saved':
-          pendingSaves.current.get(message.requestId)?.({ state: message.state, side: message.side })
-          pendingSaves.current.delete(message.requestId)
           break
         case 'scenarios':
           setScenarios(message.scenarios)
@@ -138,6 +150,34 @@ export function useSim(): Sim {
     }
   }, [])
 
+  const autosave = useAutosave()
+  useEffect(() => post({ type: 'autosaveSetting', on: autosave }), [autosave, post])
+  // The war is saved as the page is hidden, and as it closes or is left. A browser ends the worker with the page and
+  // waits for neither, so leaving is held up for the few milliseconds the worker needs to hand the war over.
+  const inWar = view !== undefined
+  useEffect(() => {
+    if (!inWar || !autosave) return
+    let left = -Infinity
+    const onHide = (): void => {
+      if (document.visibilityState === 'hidden') post({ type: 'autosave' })
+    }
+    const onLeave = (): void => {
+      post({ type: 'autosave' })
+      // Once, though a browser tells of it twice.
+      if (performance.now() - left < 1000) return
+      left = performance.now()
+      while (performance.now() - left < LEAVING_MS);
+    }
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('beforeunload', onLeave)
+    window.addEventListener('pagehide', onLeave)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('beforeunload', onLeave)
+      window.removeEventListener('pagehide', onLeave)
+    }
+  }, [autosave, inWar, post])
+
   const send = useCallback((command: Command) => post({ type: 'command', command }), [post])
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
@@ -146,10 +186,25 @@ export function useSim(): Sim {
     setAlerts([])
     post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs })
   }, [post])
-  const load = useCallback((saved: SavedState) => {
+  /** Asks something of the worker that it answers. */
+  const ask = useCallback((message: (requestId: number) => ToWorker) => new Promise<Answer | undefined>((resolve, reject) => {
+    const requestId = nextRequest.current++
+    pending.current.set(requestId, { resolve, reject })
+    post(message(requestId))
+  }), [post])
+  const load = useCallback(async (save: SaveSummary) => {
+    await ask(requestId => ({ type: 'load', requestId, name: save.name }))
     setAlerts([])
-    post({ type: 'load', state: saved.state, side: saved.side })
-  }, [post])
+  }, [ask])
+  const save = useCallback(async (name: string) => {
+    await ask(requestId => ({ type: 'save', requestId, name }))
+  }, [ask])
+  const saveFile = useCallback(async (from: { save: SaveSummary } | { name: string }) => {
+    const answer = await ask(requestId => ('save' in from ? { type: 'saveFile', requestId, save: from.save.name } : { type: 'saveWarFile', requestId, name: from.name }))
+    if (!answer?.file) throw new Error('The file could not be made.')
+    return { name: answer.name, file: answer.file }
+  }, [ask])
+  const loadFile = useCallback(async (file: Blob) => (await ask(requestId => ({ type: 'loadFile', requestId, file })))?.name ?? '', [ask])
   const dismissAlerts = useCallback((messageIds: number[]) => setAlerts(previous => previous.filter(alert => !messageIds.includes(alert.message.id))), [])
   const setAlertSettings = useCallback((settings: AlertSettings) => {
     setAlertSettingsState(settings)
@@ -160,11 +215,6 @@ export function useSim(): Sim {
       // Without storage the settings last until the page is closed.
     }
   }, [post])
-  const snapshot = useCallback(() => new Promise<SavedState>(resolve => {
-    const requestId = nextRequest.current++
-    pendingSaves.current.set(requestId, resolve)
-    post({ type: 'save', requestId })
-  }), [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, save, load, saveFile, loadFile }
 }

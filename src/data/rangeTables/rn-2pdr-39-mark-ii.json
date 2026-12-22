@@ -25,7 +25,7 @@
       "timeOfFlightSeconds": 4.53,
       "angleOfFallDegrees": 5.62,
       "strikingVelocityMps": 219,
-      "sidePenetrationMm": 11,
+      "sidePenetrationMm": 10,
       "deckPenetrationMm": 1
     },
     {
@@ -43,7 +43,7 @@
       "timeOfFlightSeconds": 9.69,
       "angleOfFallDegrees": 16.4,
       "strikingVelocityMps": 155.1,
-      "sidePenetrationMm": 7,
+      "sidePenetrationMm": 6,
       "deckPenetrationMm": 2
     },
     {

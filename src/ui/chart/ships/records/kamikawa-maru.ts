@@ -1,6 +1,7 @@
 import type { OffPlan, Part, ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 const CONVERTED: OffPlan = {
   plan: 'added',
@@ -48,9 +49,9 @@ export const kamikawaMaru: ShipRecord = {
     ...vents([[6.4, 1.3]], 27.5, 6),
 
     // The after hatches, the mainmast and its posts; the hatch before them is where a seaplane stands.
-    ...hatch(9, 15.8, 2.2, 17.6, 3, 'boat'),
-    ...hatch(20.6, 29.6, 2.3, 17.6, 3, 'boat'),
-    ...hatch(33, 39.4, 2.3, 17.6, 3, 'boat'),
+    ...cargoHatch(9, 15.8, 2.2, 17.6, 3, 'boat'),
+    ...cargoHatch(20.6, 29.6, 2.3, 17.6, 3, 'boat'),
+    ...cargoHatch(33, 39.4, 2.3, 17.6, 3, 'boat'),
     ...winchHouse(18, 17.6),
     ...kingPosts(18, 2.35, 17.6, 65),
     mast(18, 111, 65),
@@ -68,8 +69,8 @@ export const kamikawaMaru: ShipRecord = {
     ...vents([[45.6, 2.2], [47.5, 2.2]], 36, 13),
     ...vents([[51.6, 2.6], [54.1, 2.7]], 31, 16),
     ...vents([[41.3, 1.6], [42, 4.2]], 31, 8),
-    boat(42.3, 47.6, 4.9, 1.75, 32.5, 37.5, { sharp: true, mirror: true }),
-    boat(49.6, 52.6, -4.9, 1.4, 32.5, 36.5),
+    coveredBoat(42.3, 47.6, 4.9, 1.75, 32.5, 37.5, { sharp: true, mirror: true }),
+    coveredBoat(49.6, 52.6, -4.9, 1.4, 32.5, 36.5),
 
     // The bridge: its house, the navigating bridge across the ship, and the wheelhouse.
     { kind: 'block', half: [[54.75, 0], [54.75, 2.98], [58.3, 2.98], [58.3, 0]], z0: 31, z: 39.6, colour: 'upper', receives: true },
@@ -78,9 +79,9 @@ export const kamikawaMaru: ShipRecord = {
     { kind: 'block', rect: [57.6, 59.7, -1.35, 1.35], z0: 45.5, z: 49, colour: 'upperLight' },
 
     // The fore deck: three hatches, the king posts and the foremast, a seaplane between them.
-    ...hatch(61.8, 67.4, 2.3, 17.6, 3, 'boat'),
-    ...hatch(71.4, 79, 2.3, 17.6, 3, 'boat'),
-    ...hatch(83.6, 89.4, 2.1, 17.6, 3, 'boat'),
+    ...cargoHatch(61.8, 67.4, 2.3, 17.6, 3, 'boat'),
+    ...cargoHatch(71.4, 79, 2.3, 17.6, 3, 'boat'),
+    ...cargoHatch(83.6, 89.4, 2.1, 17.6, 3, 'boat'),
     ...winchHouse(69.2, 17.6),
     ...winchHouse(81.2, 17.6),
     ...kingPosts(69.2, 2.45, 17.6, 62),

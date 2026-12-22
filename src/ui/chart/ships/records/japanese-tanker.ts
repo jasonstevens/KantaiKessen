@@ -1,6 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
 import { TANK_LIDS, catwalk, mast, tankLids, vents, windlass } from './cargo.ts'
-import { boat } from './fittings.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The Japanese tankers, drawn as San Clemente Maru and San Ramon Maru (1935-37), from ONI 208-J's plan and side view of
@@ -30,7 +30,7 @@ export const japaneseTanker: ShipRecord = {
     { kind: 'block', rect: [13.4, 17.4, -1.2, 1.2], z0: 25, z: 28, colour: 'upperLight' },
     { kind: 'block', rect: [9.6, 11.2, -1.5, 1.5], z0: 25, z: 29, colour: 'upperLight' },
     { kind: 'searchlight', x: 12.5, y: 0, r: 0.42, z: 34 },
-    boat(13.1, 18.2, 4.6, 1.75, 25, 31.5, { sharp: true, mirror: true }),
+    coveredBoat(13.1, 18.2, 4.6, 1.75, 25, 31.5, { sharp: true, mirror: true }),
     ...vents([[14, 2.5], [18, 2.7]], 25, 13),
     ...vents([[21, 3.6]], 17, 18),
     { kind: 'mast', x: 10.2, y: 0, legs: [], z: 44, platform: 0.15, platformZ: 43 },
@@ -43,7 +43,7 @@ export const japaneseTanker: ShipRecord = {
     { kind: 'block', id: 'bridge', half: [[67.9, 0], [67.9, 6.3], [69.1, 6.3], [69.1, 0]], z0: 23.5, z: 35.5, colour: 'upper', wall: 0.16, receives: true },
     { kind: 'block', id: 'wheelhouse', rect: [63.8, 69, -1.9, 1.9], z0: 34.5, z: 39.5, colour: 'upperLight', receives: true },
     { kind: 'block', rect: [66.5, 68.2, -0.9, 0.9], z0: 39.5, z: 43, colour: 'upperLight' },
-    boat(62.8, 66.7, 4.6, 1.6, 23.5, 29.5, { sharp: true, mirror: true }),
+    coveredBoat(62.8, 66.7, 4.6, 1.6, 23.5, 29.5, { sharp: true, mirror: true }),
     // The flying bridge from poop to bridge to forecastle, round the masts on their platforms.
     ...catwalk(25, 61.7, 8, 14),
     ...catwalk(69.1, 90, 10, 16.4),

@@ -8,9 +8,9 @@
     "fullLoadTons": 14400
   },
   "dimensions": {
-    "lengthM": 215.6,
-    "beamM": 18.1,
-    "draughtM": 5.3
+    "lengthM": 215.65,
+    "beamM": 19.58,
+    "draughtM": 6.53
   },
   "machinery": {
     "shaftHorsepower": 13000,
@@ -20,9 +20,9 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 2000,
+    "tons": 1897,
     "enduranceNmi": 10000,
-    "atKnots": 16
+    "atKnots": 18
   },
   "armour": {
     "belt": 0,
@@ -49,8 +49,8 @@
     },
     {
       "gun": "ijn-13mm-76-type-93",
-      "mounts": 6,
-      "barrels": 2,
+      "mounts": 2,
+      "barrels": 4,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -60,9 +60,9 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 440,
+  "crew": 430,
   "sources": [
-    "Made from classes/jingei.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia (Japanese), \"龍鳳 (空母)\", and the works it cites (read 22 December 2026): as the submarine tender Taigei: 14,400 tons on trial, 215.65 m, waterline beam 19.58 m, draught 6.53 m, four diesels giving 13,000 bhp of the 25,600 designed, 18.5 knots, 1,897 tons of oil, 10,000 nmi at 18 knots, 430 men; two twin 12.7 cm, two twin 40 mm, two quadruple 13 mm."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "Taigei before her conversion to the carrier Ryuho, begun in December 1941. The twin 40 mm have no data here and are left out. The full load is the trial displacement. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

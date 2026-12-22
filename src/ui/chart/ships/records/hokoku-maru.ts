@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The upper deck, and the long bridge deck raised on it. */
 const UPPER = 18.5
@@ -44,25 +45,25 @@ export const hokokuMaru: ShipRecord = {
     // The poop house with a boat each side, the after hatches and the two after goalpost masts.
     { kind: 'block', rect: [7.15, 11.2, -1.55, 1.55], z0: 23.4, z: 32, colour: 'upper', receives: true },
     { kind: 'block', rect: [8, 10, -0.8, 0.8], z0: 32, z: 33, colour: 'boat' },
-    boat(4.6, 9.7, 2.75, 1.35, 26, 31, { sharp: true, mirror: true }),
+    coveredBoat(4.6, 9.7, 2.75, 1.35, 26, 31, { sharp: true, mirror: true }),
     { kind: 'dots', on: 'poop', at: [[2.2, 1.5], [2.7, 1.7], [2.2, -1.5], [2.7, -1.7]], r: 0.2 },
     ...mastHouse(16.7, 14.75, 19.5, 3.2),
     ...goalpost(16.7, 2.4, 22.5, 75, 107),
     ...derricks(16.3, 10, 2.3, 1.4, 32),
     ...derricks(17.1, 24.8, 2.3, 1.5, 33),
-    ...hatch(12.5, 14.4, 1.8, UPPER, 3, 'boat'),
-    ...hatch(20.4, 26.7, 2.3, UPPER, 3, 'boat'),
+    ...cargoHatch(12.5, 14.4, 1.8, UPPER, 3, 'boat'),
+    ...cargoHatch(20.4, 26.7, 2.3, UPPER, 3, 'boat'),
     { kind: 'block', half: [[27.85, 0], [27.85, 6.1], [67.3, 6.12], ...curve([[67.3, 6.12], [68.7, 5.6], [70, 4.85], [70.9, 3.4], [71.35, 1.7], [71.5, 0]])], z0: UPPER, z: BRIDGE_DECK, colour: 'steel', receives: true },
     ...goalpost(28.7, 2.8, BRIDGE_DECK, 79),
     ...winches(29.9, [1.3], BRIDGE_DECK),
     ...derricks(28.3, 20.6, 2.6, 1.6, 34),
     ...derricks(29.1, 36.4, 2.6, 1.6, 33),
-    ...hatch(31.2, 37.4, 2.3, BRIDGE_DECK, 3, 'boat'),
+    ...cargoHatch(31.2, 37.4, 2.3, BRIDGE_DECK, 3, 'boat'),
 
     // The passenger decks amidships from side to side, rounded forward.
     { kind: 'block', half: [[38.4, 0], [38.4, 6.1], [62.2, 6.1], ...curve([[62.2, 6.1], [63.6, 5.4], [64.6, 4], [65.15, 2], [65.3, 0]])], z0: BRIDGE_DECK, z: 32.5, colour: 'steel', receives: true },
     { kind: 'block', half: [[40.25, 0], [40.25, 6.1], [60, 6.1], ...curve([[60, 6.1], [61, 5], [61.7, 3.2], [62.05, 1.5], [62.1, 0]])], z0: 32.5, z: 39, colour: 'steel', receives: true },
-    ...[[40.6, 45.1], [46.6, 51.2], [52.4, 57]].map(([x0, x1]): Part => boat(x0!, x1!, 4.95, 1.65, 41, 45.8, { sharp: true, mirror: true })),
+    ...[[40.6, 45.1], [46.6, 51.2], [52.4, 57]].map(([x0, x1]): Part => coveredBoat(x0!, x1!, 4.95, 1.65, 41, 45.8, { sharp: true, mirror: true })),
     { kind: 'block', rect: [43.3, 59.4, -3.65, 3.65], z0: 39, z: 48, colour: 'upper', receives: true },
     { kind: 'block', rect: [46.7, 49.1, -1.5, 1.5], z0: 48, z: 51.4, colour: 'upperLight', receives: true },
     ...vents([[48.2, 2.3], [55, 2.4]], 48, 12),
@@ -75,21 +76,21 @@ export const hokokuMaru: ShipRecord = {
     { kind: 'block', rect: [57.6, 60.4, -1.9, 1.9], z0: 50, z: 55.4, colour: 'upper', receives: true },
 
     // The fore deck: the fore goalpost on the bridge deck, the foremast on its house, the hatches and windlass.
-    ...hatch(65.7, 67.9, 1.7, BRIDGE_DECK, 3, 'boat'),
+    ...cargoHatch(65.7, 67.9, 1.7, BRIDGE_DECK, 3, 'boat'),
     ...goalpost(68.9, 2.8, BRIDGE_DECK, 79),
     ...winches(70.1, [1.1], BRIDGE_DECK),
     ...vents([[69.8, 3.3]], BRIDGE_DECK, 7),
     ...derricks(68.5, 62.6, 2.6, 1.9, 36),
     ...derricks(69.3, 78, 2.6, 1.6, 34),
-    ...hatch(72.3, 78, 2.3, UPPER, 3, 'boat'),
+    ...cargoHatch(72.3, 78, 2.3, UPPER, 3, 'boat'),
     ...mastHouse(81.1, 78.75, 83.4, 3.1),
     ...goalpost(81.1, 2.4, 22.5, 75, 109),
     ...derricks(80.7, 71.8, 2.3, 1.6, 32),
     ...derricks(81.5, 90.2, 2.3, 1.1, 32),
     ...vents([[81.8, 3]], 22.5, 17),
-    ...hatch(84, 86.6, 1.8, UPPER, 3, 'boat'),
+    ...cargoHatch(84, 86.6, 1.8, UPPER, 3, 'boat'),
     ...vents([[86.9, 3]], UPPER, 13),
-    ...hatch(88.4, 91, 1.4, 25, 3, 'boat'),
+    ...cargoHatch(88.4, 91, 1.4, 25, 3, 'boat'),
     ...windlass(93, 'forecastle', 25, [94, 0.8]),
     { kind: 'dots', on: 'forecastle', at: [[91.6, 2.9], [92.1, 2.8], [91.6, -2.9], [92.1, -2.8]], r: 0.2 },
   ],

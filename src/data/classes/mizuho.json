@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 10929,
-    "fullLoadTons": 12150
+    "fullLoadTons": 12798
   },
   "dimensions": {
     "lengthM": 192.5,
     "beamM": 18.8,
-    "draughtM": 7.1
+    "draughtM": 7.08
   },
   "machinery": {
     "shaftHorsepower": 15200,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 2300,
+    "tons": 1200,
     "enduranceNmi": 8000,
     "atKnots": 16
   },
@@ -63,8 +63,8 @@
   },
   "crew": 689,
   "sources": [
-    "Wikipedia, \"Japanese seaplane carrier Mizuho\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"瑞穂 (水上機母艦)\", and the works it cites (read 22 December 2026): 10,929 tons standard, 12,798 full load, 192.5 m, 18.8 m waterline beam, draught 7.08 m, four diesels, 15,200 bhp, 1,200 tons of fuel and 3,348 more to supply others; three twin 12.7 cm, ten twin 25 mm; 24 seaplanes and four catapults.",
+    "Navypedia (navypedia.org), \"MIZUHO seaplane tender (1939)\" (navypedia.org/ships/japan/jap_aux_mizuho.htm, from the Internet Archive's copy, read 22 December 2026): 22 knots, 8,000 nmi at 16 knots."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Navypedia has six twin 25 mm until three more early in 1942. The crew has no source read (UNSURE). A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

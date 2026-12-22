@@ -5,7 +5,7 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 2710,
-    "fullLoadTons": 4080
+    "fullLoadTons": 4161
   },
   "dimensions": {
     "lengthM": 116,
@@ -13,14 +13,14 @@
     "draughtM": 4.9
   },
   "machinery": {
-    "shaftHorsepower": 3175,
+    "shaftHorsepower": 2800,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 15,
+    "maxSpeedKnots": 13.6,
     "diesel": true
   },
   "fuel": {
-    "tons": 600,
+    "tons": 554,
     "enduranceNmi": 18000,
     "atKnots": 10
   },
@@ -61,16 +61,15 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 88,
+  "crew": 87,
   "submerged": {
-    "maxSpeedKnots": 8,
+    "maxSpeedKnots": 7.4,
     "enduranceNmi": 50,
     "atKnots": 5,
     "testDepthM": 91
   },
   "sources": [
-    "Wikipedia, \"USS Argonaut (SM-1)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"USS Argonaut (SM-1)\" (read 22 December 2026): 2,710 tons surfaced and 4,161 submerged; 16 ft; two diesels of 1,400 hp as built, re-engined in 1942; 15 knots designed and 13.6 on trial, 7.4 submerged on trial; 8,000 nmi at 10 knots, 18,000 with oil in the main ballast tanks, 173,875 gallons; ten hours at 5 knots submerged; 300 ft; four tubes, 16 torpedoes, two minelaying tubes and 60 mines, two 6 in/53; 87 men in 1931."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As built: her mines are not modelled. The oil is every tank filled, at 314 gallons to the ton as in FTP 218. UNSURE, not found: the engine rooms."
 }

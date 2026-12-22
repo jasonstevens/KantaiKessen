@@ -1,6 +1,6 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { bitts, hatch, posts, skylight, winches } from './cargo.ts'
-import { curve } from './fittings.ts'
+import { mooringBitts, cargoHatch, posts, skylight, winches } from './cargo.ts'
+import { curve } from './curve.ts'
 
 /** Her main deck aft and forward, the boat deck amidships, the forecastle, and the decks of the bridge house, in feet above the waterline. */
 const [AFTER, FORWARD, BOATS, FORECASTLE, CABIN, BRIDGE, TOP] = [21, 18, 25, 27, 33, 41, 49]
@@ -85,14 +85,14 @@ export const attackTransport: ShipRecord = {
     // The 5-inch gun right aft, the capstans, and the house with the after 40 mm guns over it.
     { kind: 'gun', x: 2.75, y: 0, r: 0.75, dir: 180, length: 2.7, z: 27 },
     { kind: 'block', circle: [5.25, 2, 0.36], z0: AFTER, z: AFTER + 3.4, colour: 'upperLight', mirror: true },
-    ...bitts([[4.1, 3.15], [21.3, 5.95]], AFTER, 0.6),
+    ...mooringBitts([[4.1, 3.15], [21.3, 5.95]], AFTER, 0.6),
     { kind: 'block', rect: [6.6, 12, -2.4, 2.4], z0: AFTER, z: 29, colour: 'upper' },
     { kind: 'block', half: [[6.45, 0], [6.45, 0.7], [7.2, 0.7], [7.2, 3.4], [10.45, 3.4], [10.45, 2.6], [12.1, 2.6], [12.1, 0]], z0: 28, z: 30, colour: 'steel', receives: true },
     ...twinBofors(8.85, 3.7, 1.7, 30, 180),
     lookouts(7.4, 9.6, 1.2, 30),
     ...director(11.3, 1.85, 30),
     // The two tank lighters athwart her on hatch 5, a smaller landing craft inside each.
-    ...hatch(12.45, 19.75, 2.42, AFTER),
+    ...cargoHatch(12.45, 19.75, 2.42, AFTER),
     ...craft(-5.5, 5.95, 14.3, 2.95, AFTER + 5, 34, true),
     ...craft(-4.4, 5.3, 14.3, 2.1, 34, 40, true),
     ...craft(-5.5, 5.95, 17.7, 2.95, AFTER + 5, 34, true),
@@ -106,7 +106,7 @@ export const attackTransport: ShipRecord = {
     ...oerlikon(24.5, 5.6, BOATS, 120),
     ...winches(25.95, [1.55], BOATS),
     // Hatch 4 with four landing craft on it, and two more outboard on either side.
-    ...hatch(29, 34.2, 2.4, BOATS),
+    ...cargoHatch(29, 34.2, 2.4, BOATS),
     ...[1, -1].flatMap((side) => [
       ...craft(27.9, 35.7, side * 2.05, 2.25, BOATS + 4, 35),
       ...craft(26.2, 34.2, side * 4.6, 2.25, BOATS + 1, 33),
@@ -145,8 +145,8 @@ export const attackTransport: ShipRecord = {
     ...winches(57.15, [3.45], BOATS),
     { kind: 'block', rect: [55.6, 57.3, -0.95, 0.75], z0: BOATS, z: BOATS + 7, colour: 'upper' },
     { kind: 'block', capsule: [57.6, 59.3, 1.1, 1.85], z0: BOATS, z: BOATS + 4, colour: 'upperLight', mirror: true },
-    ...hatch(59.75, 61.45, 0.9, BOATS),
-    ...hatch(62.75, 66.1, 2.48, BOATS),
+    ...cargoHatch(59.75, 61.45, 0.9, BOATS),
+    ...cargoHatch(62.75, 66.1, 2.48, BOATS),
     { kind: 'block', rect: [66.95, 68.2, 1.7, 3.95], z0: BOATS, z: BOATS + 3, colour: 'upper', mirror: true },
     { kind: 'block', rect: [67.3, 67.8, 1.55, 4.15], z0: BOATS + 3, z: BOATS + 5, colour: 'upperLight', mirror: true },
     // The foremast through its gun platform, which runs from side to side of her.
@@ -158,8 +158,8 @@ export const attackTransport: ShipRecord = {
     // The forward well: winches, and four landing craft stowed in pairs athwart her over hatch 1.
     { kind: 'block', rect: [71.65, 72.85, 0.4, 2.8], z0: FORWARD, z: FORWARD + 3, colour: 'upper', mirror: true },
     { kind: 'block', rect: [72, 72.5, 0.2, 3], z0: FORWARD + 3, z: FORWARD + 5, colour: 'upperLight', mirror: true },
-    ...bitts([[73.3, 6.15]], FORWARD, 0.65),
-    ...hatch(74, 77.95, 1.3, FORWARD),
+    ...mooringBitts([[73.3, 6.15]], FORWARD, 0.65),
+    ...cargoHatch(74, 77.95, 1.3, FORWARD),
     ...craft(4.05, -3.8, 74.45, 2.3, FORWARD + 4, 35, true),
     ...craft(4.05, -3.8, 77.45, 2.3, FORWARD + 4, 35, true),
     // The forecastle: king posts, winches and the forward pair of twin 40 mm guns with their directors.

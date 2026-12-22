@@ -20,7 +20,7 @@
   },
   "fuel": {
     "tons": 1600,
-    "enduranceNmi": 17000,
+    "enduranceNmi": 20000,
     "atKnots": 10
   },
   "armour": {
@@ -59,12 +59,12 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 62,
+  "crew": 80,
   "carries": {
     "cargoTons": 10800
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Liberty ship\" (read 22 December 2026): 441 ft 6 in by 56 ft 10.75 in, 27 ft 9.25 in; 14,245 tons; 10,865 tons deadweight; two boilers, 2,500 hp; 11 to 11.5 knots; 20,000 nmi; 38 to 62 merchant seamen and 21 to 40 naval gunners."
   ],
-  "notes": "The EC2-S-C1 emergency cargo ship, built to one design. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The EC2-S-C1 emergency cargo ship, built to one design. UNSURE, not found: the oil, the speed the endurance is given for and the guns, which varied. UNSURE, not found: the boiler and engine rooms."
 }

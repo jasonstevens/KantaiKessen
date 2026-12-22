@@ -1,6 +1,6 @@
 import type { Point, ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
-import { boat } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The plan's breadths brought to her own: it draws her 64 feet across in 445, an estimate from photographs, where the
@@ -26,10 +26,10 @@ export const standardCargoShip2A: ShipRecord = {
   parts: [
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 11, z: 14.5, hull: { from: 0, to: 87, inset: 0.12 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 12, z: 26, hull: { from: 86.7, to: 100, inset: 0.1 } },
-    ...hatch(29.3, 38, n(2.8), 14.5),
-    ...hatch(43.1, 53, n(2.8), 14.5),
-    ...hatch(63.3, 73, n(2.8), 14.5),
-    ...hatch(77.6, 85.1, n(2.8), 14.5),
+    ...cargoHatch(29.3, 38, n(2.8), 14.5),
+    ...cargoHatch(43.1, 53, n(2.8), 14.5),
+    ...cargoHatch(63.3, 73, n(2.8), 14.5),
+    ...cargoHatch(77.6, 85.1, n(2.8), 14.5),
     // The engine house aft: the boat deck to her sides, the casing and funnel at its fore end, the gun's round
     // platform on its after end, and two more platforms at her quarters.
     { kind: 'block', half: across([[10.7, 0], [10.7, 3.65], [16.2, 3.65], [16.2, 0]]), z0: 14.5, z: 22, colour: 'upper', receives: true },
@@ -38,7 +38,7 @@ export const standardCargoShip2A: ShipRecord = {
     { kind: 'block', id: 'engineCasing', half: across([[16.2, 0], [16.2, 4.3], [24.4, 4.3], [24.4, 1.75], [27.4, 1.75], [27.4, 0]]), z0: 22, z: 30, colour: 'upper', receives: true },
     { kind: 'funnel', circle: [26, 0, 1.2], z: 52, blackTop: true },
     { kind: 'block', rect: [17.4, 21.3, -n(1.3), n(1.3)], z0: 30, z: 32.2, colour: 'upperLight' },
-    boat(17.1, 23.9, n(5.8), n(1.95), 22, 28.4, { sharp: true, mirror: true }),
+    coveredBoat(17.1, 23.9, n(5.8), n(1.95), 22, 28.4, { sharp: true, mirror: true }),
     ...vents([[17.4, n(2.2)], [21.3, n(2.2)]], 30, 13),
     ...vents([[28.1, n(1.3)]], 22, 12),
     { kind: 'tub', x: 1.6, y: n(2.4), r: n(1.35), z0: 14, z: 18.5, mirror: true },

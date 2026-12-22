@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 1135,
-    "fullLoadTons": 1380
+    "fullLoadTons": 1512
   },
   "dimensions": {
     "lengthM": 93.5,
-    "beamM": 10.6,
-    "draughtM": 2.8
+    "beamM": 10.65,
+    "draughtM": 2.84
   },
   "machinery": {
     "shaftHorsepower": 4800,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 20
   },
   "fuel": {
-    "tons": 200,
+    "tons": 443,
     "enduranceNmi": 3000,
     "atKnots": 14
   },
@@ -40,21 +40,21 @@
   "main": [
     {
       "name": "1",
-      "gun": "ijn-12cm-45-3rd-year-type",
+      "gun": "ijn-12cm-45-10th-year-type",
       "barrels": 1,
       "station": 0.17,
       "side": "centre",
       "superfiring": false,
-      "maxElevationDegrees": 33
+      "maxElevationDegrees": 75
     },
     {
       "name": "2",
-      "gun": "ijn-12cm-45-3rd-year-type",
+      "gun": "ijn-12cm-45-10th-year-type",
       "barrels": 1,
       "station": 0.84,
       "side": "centre",
       "superfiring": false,
-      "maxElevationDegrees": 33
+      "maxElevationDegrees": 75
     }
   ],
   "batteries": [
@@ -71,10 +71,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 180,
+  "crew": 172,
   "sources": [
-    "Wikipedia, \"Japanese minelayer Yaeyama\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"八重山 (敷設艦)\", and the works it cites (read 22 December 2026): 1,135 tons standard, 1,512 full load, 93.5 m, 10.65 m beam, 20 knots, 279 tons of coal and 164 of oil in 1937, 3,000 nmi at 14 knots, 172 men; two single 12 cm high-angle guns with the Takao class's shields; two 12 mm machine guns.",
+    "Navypedia (navypedia.org), \"YAEYAMA minelayer - netlayer (1932)\" (navypedia.org/ships/japan/jap_ml_yaeyama.htm, from the Internet Archive's copy, read 22 December 2026): draught 2.84 m, two boilers, 4,800 ihp."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Her guns are the 10th Year Type high-angle gun, 75 degrees' elevation; the entry gave the low-angle 3rd Year Type before. The two single 13 mm stand for her 12 mm. Boiler and engine rooms are not in the sources read (UNSURE). Gun stations are judged from her profile."
 }

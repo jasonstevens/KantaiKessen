@@ -1,5 +1,5 @@
 import type { ShipRecord } from '../record.ts'
-import { curve } from './fittings.ts'
+import { curve } from './curve.ts'
 
 /**
  * The Junsen cruiser submarines, from ONI 222-J's small line plan and side view of the I-1 class, in its war loss

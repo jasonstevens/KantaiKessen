@@ -341,6 +341,7 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
   class and ship articles of Wikipedia with the books they cite (Conway's, Lacroix and Wells, Friedman, Whitley,
   Campbell) for specifications. Several sites could not be read when the files were compiled (the Navy's own DANFS
   pages, Navypedia, NavSource), so some class figures are as remembered from the books, each flagged in its notes.
+  Japan's and Germany's have since been read ("Japanese and German ships from sources", below).
 - **Which ships:** every battleship, battlecruiser, carrier and cruiser of the six navies that was on the chart on
   either start date, or came onto it between them. Ships that arrived after 8 June 1942 come with step 3b.
 - **Classes divided by me, not by their navies**, because sister ships went to war with different main guns or
@@ -373,9 +374,8 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
     names. A parser read them, and its misses that I caught are put right by hand; a fate given only as "Sunk" has
     no more said of it. Six ships of the Wakatake class had no article I could reach and are from memory, each
     flagged UNSURE in her file. HMS Tenedos has only a month for her completion.
-  - The classes' figures are as remembered from the standard references and flagged so in each file. Three were
-    held against their articles (Minekaze, Mutsuki, Fubuki) and agree; Wikipedia stopped answering before the
-    rest could be. Their gun stations and machinery rooms are judged, not measured.
+  - The classes' figures are as remembered from the standard references and flagged so in each file, Japan's
+    excepted (below). Their gun stations and machinery rooms are judged, not measured.
   - Where they were on each start date is from the orders of battle as remembered (Morison; Dull; the Japanese
     monograph orders for the southern operations and for Midway), not from each ship's record for the day: a
     force's destroyers are with it, and the rest are at their flotilla's base or last known port. This is the
@@ -395,12 +395,72 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
   of 3 March 1948, read at api.parliament.uk/historic-hansard), a new kind of source, the Admiralty's own answer
   to Parliament.
 
+## Allied classes, guns, torpedoes and radars, sourced (22 December 2026)
+
+The American, British, Australian, New Zealand and Dutch files that said "from memory" or "UNSURE" were worked
+through against sources that were opened. Each file names its own, and says after "UNSURE, not found" exactly which
+figures are still judged.
+
+- **American ships:** the Bureau of Ships' *Ships' Data, U.S. Naval Vessels* of 1 January 1942 and 15 April 1945
+  (volumes 1 and 3, shipscribe.com) for dimensions, displacement, trial speed, horsepower, boilers, tank capacities
+  and guns; the Navy's *War Service Fuel Consumption*, FTP 218 (HyperWar) for endurance; the Bureau of Ships' war
+  damage reports (HyperWar) for the machinery of the Brooklyn, New Orleans, Omaha, Essex, Saratoga, South Dakota
+  and Wasp classes; Wikipedia's class articles for armour.
+- **British, Australian, New Zealand and Dutch ships:** Wikipedia's class and ship articles, with the books they cite.
+- **Guns, torpedoes and radars:** NavWeaps, and Wikipedia's articles on the SC and SK radars.
+- **Turret stations** of the classes with a traced plan are measured from the plan.
+- **Not found for most classes:** the depth of side protection, British and Dutch machinery rooms, submarines' engine
+  rooms, Dutch submarines' oil, and most auxiliaries' endurance and light guns. Two merchant types (the British
+  troopship and the KPM steamer) stay judged throughout.
+- **No figures found for the Dutch 45 cm torpedo or the Dutch 8.8 cm gun.** The K VIII and K XI classes carry the 53 cm
+  torpedo in its place.
+- **Calls made by Claude, not the user's:**
+  - American endurance is FTP 218's wartime radius at the speed nearest 15 knots, on the oil it was reckoned for. It
+    is shorter than the design figures quoted elsewhere (Fletcher 5,460 nmi, where 6,500 at 15 knots was designed).
+  - Full load is Ships' Data's of 1945 unless the class article is better placed for the date; speed is the design's
+    where a source gives it, else the trial's.
+  - A submarine's oil is every tank filled, at 314 gallons to the ton.
+  - A tender's or oiler's endurance with no source is the earlier figure scaled to the oil found.
+  - Auxiliaries that were at Pearl Harbor have the guns of the January 1942 book, so no light anti-aircraft guns of
+    later years; those that came later have the guns of 1945.
+  - Renown is as she was from January 1944, and Bogue as first fitted.
+- **Not covered:** about 30 older Allied classes whose files say "as remembered" without either flag (the Clemson, Mahan
+  and British A to N destroyers, Tennessee, Colorado and others).
+
+## Japanese and German ships from sources (22 December 2026)
+
+The Japanese and German classes, guns, torpedoes and radar sets that were entered from memory were read against
+sources, one file at a time. Each file names the page or address, and its notes list what is still judged.
+
+- **Read:** the US Naval Technical Mission to Japan's reports S-01-1 (submarines), S-01-2 (machinery) and S-01-3
+  (hulls and armour), all of 1946, on fischer-tropsch.org; Navypedia, from the Internet Archive's copies;
+  combinedfleet.com's records of movement; NavWeaps; the English and Japanese Wikipedia articles on each class and
+  many of the ships; kbismarck.com for Bismarck's machinery. The mission's reports come before the reference pages
+  where they give the figure. Of its reports, only the ones named were used.
+- **Still judged in most files:** the number of boiler and engine rooms in auxiliaries, the torpedo rooms' reloads in
+  submarines, gun stations, and a few crews and fuel loads. The generic merchant types stand for no one ship: only
+  their speeds are held against a source, the Japanese article on the wartime standard ships.
+- **Not found again:** nothing new was read for the German submarines, blockade runners and supply ships, which were
+  researched on 12 December 2026 and keep the gaps their notes give.
+- **Claude's calls:**
+  - Armour is the greatest thickness, so a belt or deck thicker at the magazines is entered at that figure: Taiho
+    165 and 90 mm, Unryu 140 and 56 mm, Shinano's deck 190 mm, Oyodo's belt 75 mm.
+  - Destroyers from Hatsuharu to Yugumo, and those older than Fubuki, have one engine room, as both turbine sets
+    stood in the forward room and only auxiliaries abaft it. Fubuki and Akatsuki have two, side by side.
+  - Fubuki and Akatsuki carry six reload torpedoes, and make 34 knots at their rebuilt weight.
+  - Takao, Atago and the refitted Maya have Navypedia's 4.2 m of torpedo protection; the class's barbettes are the
+    mission's 75 mm at the sides, though only 38 mm fore and aft.
+  - Taiho's endurance is the Japanese sources' 10,000 nmi and not the mission's 8,000.
+  - Hokoku Maru is as she fitted out in 1941, with four 15 cm guns, not with the eight guns of 1942.
+  - Kamoi and Notoro have no seaplanes in December 1941.
+  - Scharnhorst's 2 cm guns in the Channel dash are those of the refit Navypedia dates "early 1942".
+
 ## The rest of step 3b: later ships, auxiliaries, submarines, escorts, bases, shipping and troops
 
-Compiled in one session with no reference book open, so every file from it says UNSURE where its figures are from
-memory. What was read from a source and what was not:
+Compiled in one session with no reference book open, so every file from it said UNSURE where its figures were from
+memory; all have since been worked through against sources (the two sections above). What was read from a source at first and what was not:
 
-- **Classes** (about 200 more, `classes/`): every figure from memory. Several stand for more than one class or type
+- **Classes** (about 200 more, `classes/`): every figure from memory at first. Several stand for more than one class or type
   and say so in their notes: Junsen, Kaidai and Kaichu submarines, the War Emergency Programme destroyers (Q to Z),
   the Ruler and Attacker escort carriers, each merchant type, the merchant seaplane tenders and armed merchant
   cruisers. Alaska is typed as a battlecruiser. Queen Elizabeth and Valiant use the "warspite" class. Two
@@ -456,10 +516,14 @@ types' silhouettes (`art/silhouettes/README.md`).
   King George V class of 1944-45; Types 271, 272 and 281, the last with Wikipedia's "Type 281 radar", added
   12 December 2026 with Adelaide's, Canberra's, Hobart's and Warspite's own fits, the Australian ships' from
   Navypedia and, for 1942, R. W. Madsen in the Naval Historical Review, September 2019).
-- **From memory, to be checked against a source:** the Japanese Type 21 and Type 22 (NavWeaps' Japanese radar page
-  could not be fetched), and the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so in its file.
+- **Type 21 and Type 22** (22 December 2026): ranges from Martin Favorite's table on combinedfleet.com ("Radar"),
+  which bears out the figures entered from memory. NavWeaps gives no range for the German FuMO 22, 23 and 27; theirs
+  is the Seetakt family's, within the 14 to 25 km NavWeaps gives for the sister sets.
+- **From memory, to be checked against a source:** the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so
+  in its file.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
-- **Added 5 December 2026, all from memory and marked UNSURE:** SC, SK, FC (Mark 3) and FD (Mark 4). The search
+- **Added 5 December 2026:** SC, SK, FC (Mark 3) and FD (Mark 4), sourced on 22 December 2026 as far
+  as each file says (the first days of SC and SK were not found). The search
   sets are fitted by rule, not by each ship's record, to the 299 ships of the classes built with them, from the
   day each commissioned: SC and SG to the Fletcher, Allen M. Sumner, Gearing and South Dakota classes, SC to
   the Atlantas, SK and SG to the Essex, Independence, Iowa, Cleveland, Baltimore and Alaska classes. FC and FD
@@ -483,14 +547,22 @@ types' silhouettes (`art/silhouettes/README.md`).
 
 ## Night fighting (12 December 2026)
 
-- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`): whether its
-  ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
+- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`, or
+  `<navy>-<year>-<month>` for a second change in one year): whether its ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
   ships has one from the war's opening; two of one navy may not start the same day (`checkData`).
-- **All from memory, not re-read, each saying so in its file:** Japan from Evans and Peattie's "Kaigun" and the
-  actions at Savo Island, the first night off Guadalcanal and Kolombangara; the United States from Cape Esperance
-  (Helena and Boise) and the second night off Guadalcanal (Washington), and its 1943 entry from Morison, volume VI,
-  its date judgement; Britain from Matapan, Cunningham and Roskill; Australia and New Zealand from Gill and Waters,
-  taking the Royal Navy's practice. The Netherlands and Germany are judgement.
+- Each also says whether its ships fired torpedoes before opening gunfire (`torpedoesFirst`) and fought from a radar
+  plot (`radarPlot`), and may say that they fired a mount at a time (`torpedoesByMount`). A ship that fought otherwise
+  than her navy has an entry of her own (`<navy>-<year>-<ship>`), which holds until the navy's next: Washington, from
+  1 September 1942, fought from Lee's radar plot when the navy's ships didn't yet.
+- **Read for these entries, 22 December 2026:** the Office of Naval Intelligence's Combat Narratives of the Java Sea
+  Campaign, Savo Island, Cape Esperance and the Naval Battle of Guadalcanal (HyperWar), NavWeaps on Washington's
+  action, and Wikipedia on Lee, Matapan, Tassafaronga and Vella Gulf. They cover Japan, the Netherlands, Washington, the
+  United States in 1941 and from August 1943, and Britain's searchlights.
+- **Still from memory:** Britain's star shell; Australia and New Zealand (Gill and Waters), taking the Royal Navy's
+  practice; and what changed in the American lights in January 1943 (Morison, volume VI). Germany is judgement.
+- **How the American torpedo's faults worked** (`torpedoes/usn-21in-mark-15.json`) is from Wikipedia's articles on the
+  Mark 14 and Mark 15, read the same day: it ran some eleven feet deeper than set, the contact pistol failed on 70% of square hits in tests,
+  and the magnetic exploder fired early. The share of early explosions and of glancing hits that failed is judgement.
 - The figures the model puts on them (reach, burning time, star shell carried, smoke) are judgement, listed in
   `doc/simulation/engagements.md`, "The night action".
 
@@ -516,38 +588,64 @@ paints named, not measured chips.
 
 ## Aircraft and air groups
 
-Everything here was written from memory in one pass, with no source open, and each file's notes say so.
+**The aircraft were sourced on 22 December 2026.** All 95 files were first written from memory. Each now names what
+was opened for it, with its page or address, and its notes list the fields still from memory. Ten have every
+figure sourced, 83 have some left (on half of them only the day the type entered service) and two are untouched, the
+Bf 109T and Ju 87C: no figures of those variants were found. The air groups, air units, air torpedoes, airfields
+and air warning radar below are still from memory.
 
-**Checked 5 December 2026** against the specification table of each type's Wikipedia article (read through
-Wikipedia's API), for the 30 types whose table is of the same variant: maximum speed, cruising speed and range.
-The memory held: 23 agreed within 8% on every figure the table gives. Six were corrected: the Albacore's and
-the F2A-3's cruising speeds (100 to 122 knots, 160 to 140), the H6K4's maximum speed (208 to 184), and the ranges
-of the P-40E (565 to 622 nautical miles), the Vildebeest (550 to 1,086) and the Fokker C.XI-W (394 to 362). The
-G4M1's range is left at 2,300, between the table's normal 1,540 and ferry 2,721, since the check that a radius
-is no more than half a range would otherwise fail on the radius it flew. Each checked file names the article
-and says what was changed. Not checked, because the article's table is of another variant or the type has no
-table of its own: B-17D and E, B-26, D3A1, Do 24K, F4F-3 and -4, Martlet, Hurricane IIB and Sea Hurricane,
-Ki-43-I, Ki-48-I, Martin 139, OS2U-3 (the table disagrees with the remembered source by 4 to 13%), P-39D,
-P-40B, Buffalo I, SBD-3 and TBF-1. Still from memory on every type: radius, loads, guns, the fighter rating and
-durability.
+What was opened, in the order it was preferred:
 
-**The later types** (added 6 December 2026): 39 that came into service from mid-1942 to 1945, among them the
-F6F, F4U, SBD-5, SB2C, TBM, P-38, P-40N, P-47, P-51, B-24 and B-25; the A6M3 and A6M5, D3A2, D4Y, B6N, G4M2, P1Y,
-H8K2, N1K2-J, Ki-43-II, Ki-48-II, Ki-67 and Ki-84; the Seafire, Hellcat, Firefly, Barracuda, Avenger, Spitfire
-and Beaufort. Every figure is from memory and none was held against a published table: UNSURE, and each file's
-notes say so. `from` on these is the month the type reached units in this theatre, also from memory, and
-`replaces` (which types each took over from) is the builder's reading of what happened to the units that flew
-them. The Hurricane IIB does not replace the Buffalo, though it did in Malaya: both records give March 1941 as the
-day they entered service, and a type follows only an older one.
+- US Navy Bureau of Aeronautics sheets (Performance Data, 1942; Airplane Characteristics and Performance,
+  1943-45; Standard Aircraft Characteristics, 1949-50), for the American carrier types, the PBY-5, Hudson, and
+  B-25J's guns. Ranges and speeds there are in statute miles, radii in nautical.
+- The Technical Air Intelligence Center's Manual No. 1 (1944-45), for Japanese types met late in the war: range
+  against speed, loads, guns, armour and tanks. Its top speeds are calculated and, it says, give the Japanese
+  aircraft the benefit of the doubt, so a Japanese figure is preferred for speed where there is one.
+- J. P. J. Matsuura's pages at combinedfleet.com, which set out Francillon's tables for the Japanese navy's types.
+- J. Baugher's pages for the US Army's types, A&AEE trials for the Spitfire Vc and Hurricane II, a US Army memorandum
+  on a captured A6M2, and Wikipedia's tables (each with its revision) for the rest.
+- The Army Air Forces' official history, vol. VI, chapter 6, for how radius follows from range; Naval Aviation
+  Combat Statistics (1946), table 44, for the bombs the US Navy's types dropped.
+
+Not reached: the AAF charts at generalstaff.org, behind a check for automated visitors.
+
+**How each figure is chosen** (Claude's calls):
+
+- **Range and cruising speed** come as a pair from one line of one source, with the usual load. American figures are
+  therefore economical speeds, slower than the ones here before. Where a source gives a normal and a greatest
+  range, the normal one is used unless the radius is more than half of it. A fighter's range is on internal fuel on
+  the same rule, so the A6M2 and the long-range American fighters have theirs with drop tanks.
+- **Radius** is the one printed for the load (fighters with one drop tank), or the longest the type is recorded as
+  flying to fight if that is further. Failing both, it is a share of the range: three-eighths for land-based
+  aircraft and flying boats (the official history says three-eighths to two-fifths); a quarter for carrier bombers
+  and 0.28 of the range on a drop tank for carrier fighters, both about what the US Navy sheets print; three-tenths
+  for floatplanes, as the sheets give scouts, but never under the 150 miles the sim asks of a scout. It is never more
+  than half the range (`check.ts`).
+- **Loads** are the usual one, not the most that could be lifted.
+- **`from`** stays the month a later type reached this theatre, mostly from memory, unless a source gave the day.
+
+**The fighter rating** (`airCombat`) is still a judgement, but one formula for every fighter with a sourced weight
+(36 of 38), set so the A6M2 is 7:
+
+    7 x (maximum speed / 288)^2 x (107.6 / wing loading)^0.25 x (2.56 / power loading)^0.25 x (guns / 55.4)^0.1
+
+Loadings are loaded weight in kg by wing area in square metres and by take-off horsepower; guns is the sum of
+calibre in mm times number. The result is rounded to a half and held between 4 and 10. Speed counts most, then
+turning and climbing alike, then guns. The exponents are Claude's. Armour and tanks are left out because the sim counts them
+separately. The formula knows nothing of height, so types whose engines faded high up (P-39, P-40) come out too well.
+The Ki-43-I and Bf 109T are judged, and so are the low ratings of bombers and floatplanes, which the sim does not use.
+
+Where good sources disagreed: the Ki-61 has TAIC's 1,040 miles, not the 313 of the article's table; the Ki-84 has 370
+knots, on which TAIC and the article agree; the B-29's sheet is from 1950 and generous for 1944; the J2M3 has no armour
+or protected tanks, as TAIC found.
 
 - **Air units that arrive** (`airUnits/`, 79 units, added 6 December 2026): each unit's day, base, type and
   strength are from memory of its history, with no source open, the strengths in round numbers and the base the
   one in the data nearest where it was: UNSURE, all of it, and each file says so. A unit that could not have been
   at its base before history's date for the base (its capture, its strip) is given that date. With them came the
-  B-29, the Ki-61-I and the J2M3, from memory like the other later types.
-- **Aircraft** (`aircraft/`, 92 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
-  and Ki-48, entered under Japan's navy): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
-  and a durability figure (both judgements, not data), and service dates.
+  B-29, the Ki-61-I and the J2M3.
+- **Aircraft** (`aircraft/`, 95 types; the Japanese army's entered under Japan's navy): as above.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
 - **Air groups** (`scenarios/*/air.json`): each carrier's squadrons on both start dates are close to the record
   in type and number; land-based units are placed at the nearest base the data has, with round numbers, and many

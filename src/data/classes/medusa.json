@@ -8,9 +8,9 @@
     "fullLoadTons": 10620
   },
   "dimensions": {
-    "lengthM": 147.4,
-    "beamM": 21.3,
-    "draughtM": 6
+    "lengthM": 147.5,
+    "beamM": 21.4,
+    "draughtM": 6.1
   },
   "machinery": {
     "shaftHorsepower": 7000,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 16
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 8000,
+    "tons": 1938,
+    "enduranceNmi": 10500,
     "atKnots": 10
   },
   "armour": {
@@ -61,8 +61,9 @@
   },
   "crew": 499,
   "sources": [
-    "Wikipedia, \"USS Medusa (AR-1)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 334-337: 483 ft 10 in by 70 ft 3 in, 19 ft 11 in; 8,125 tons standard and 10,620 full; 16 knots; one shaft, two boilers; four 5 in/51 and two 3 in/50.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 324-328: 7,000 shp; 13,080 barrels of fuel oil.",
+    "Wikipedia, \"USS Medusa (AR-1)\" (read 22 December 2026): 499 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (8,000 nmi on 1,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

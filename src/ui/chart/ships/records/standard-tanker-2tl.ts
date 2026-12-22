@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
 import { TANK_LIDS, catwalk, mast, tankLids, vents, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The type 2TL wartime standard tanker, from the plan and side view of the "Type TL (Modified)" in Supplement 3 of ONI
@@ -27,7 +28,7 @@ export const standardTanker2TL: ShipRecord = {
     { kind: 'funnel', capsule: [14.75, 17.25, -0.95, 0.95], z: 59, blackTop: true },
     { kind: 'block', rect: [21.9, 24.8, -1.3, 1.3], z0: 27.6, z: 30, colour: 'upperLight' },
     { kind: 'block', rect: [17, 18.4, 3.05, 4.9], z0: 20, z: 22.5, colour: 'steel', mirror: true },
-    boat(19.9, 25.1, 5, 1.7, 27.6, 33.6, { sharp: true, mirror: true }),
+    coveredBoat(19.9, 25.1, 5, 1.7, 27.6, 33.6, { sharp: true, mirror: true }),
     ...vents([[13.6, 1.45], [17.4, 1.45], [21.7, 1.7], [25, 1.7]], 27.6, 11),
     // The flying bridge, off to port, and the two small houses by it.
     ...catwalk(27.9, 60.9, 12, 18.6, -2.32, 0.38),

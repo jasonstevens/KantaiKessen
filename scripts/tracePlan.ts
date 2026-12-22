@@ -110,6 +110,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Banckert's rigging plan, in three overlapping photographs joined: the whole ship from above, with its side view
+  // for the heights.
+  admiralen: {
+    file: 'admiralen-nlna-1930.png',
+    centre: 133,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   agano: {
     // The Imperial Navy's general arrangement of Yahagi, sheet 1/5 (1/100), as the National Diet Library's microfilm
     // has it (CPD-1 reel R04, frames 202 and 204; public domain): its two halves evened out, joined in register and
@@ -276,12 +290,12 @@ const SOURCES: Record<string, Source> = {
   },
   // The Bureau of Ships' camouflage design Measure 33a Design 27D for the DD-692 (Allen M. Sumner) class, port sheet
   // (US Navy photo 19-N-104907, public domain): a line plan with its centre line, its paper flattened (each pixel
-  // against the brightest paper near it), cut from the sheet, enlarged fourfold and turned end for end; the side
+  // against the brightest paper near it), cut from the sheet, enlarged fourfold and flipped like the side
   // view flipped, the sections and the legend above her painted out, its waterline the sheet's foot line.
   'allen-m-sumner': {
     file: 'allen-m-sumner-nhhc-1944.png',
     profile: { file: 'allen-m-sumner-nhhc-1944-profile.png', waterlineLengthFt: 369, deck: 5, waterline: 1100 },
-    centre: 275,
+    centre: 277,
     blur: 1,
     paper: 190,
     tolerance: 0.6,
@@ -520,6 +534,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The Navy Yard, Portsmouth's, weather deck plan of USS Cachalot (C. & R. No. 201631, revised to 1943): a line
+  // drawing on white with her deck's planks drawn, everything outside her hull (the guards of her propellers)
+  // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile above it on the
+  // sheet.
+  cachalot: {
+    file: 'cachalot-archive-1943.png',
+    centre: 133,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   caledon: {
     file: 'caledon-fm-30-51-1941.png',
     profile: { file: 'caledon-fm-30-51-1941-profile.png', waterlineLengthFt: 450, deck: 14, waterline: 1186 },
@@ -530,6 +560,20 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // USS Earl K. Olsen's Booklet of General Plans of 1954: her main deck, with the superstructure deck and bridge
+  // laid over it by the frames.
+  cannon: {
+    file: 'cannon-archive-1954.png',
+    centre: 172,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   casablanca: {
@@ -635,6 +679,52 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HMAS Sydney's flight deck, November 1948, of the Majestic class, the same ship by design; her hangar deck sheet,
+  // laid over it by the two lifts, gave the sponsons. No side view is with them: heights are judged from
+  // photographs.
+  colossus: {
+    file: 'colossus-archive-1948.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // USS Kula Gulf's booklet of general plans: the hangar deck (plate 8), with the flight deck (plate 6) laid over
+  // it, by the frame numbers both print. Heights are read by hand off the outboard profile (plate 3) and from those
+  // the plates write.
+  'commencement-bay': {
+    file: 'commencement-bay-archive-1946.png',
+    centre: 196,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // USS Pine Island's general plans, 1945 corrected to 1962: her main deck, with the upper, superstructure and boat
+  // decks, the navigating bridge and the pilot house's top laid over it in register by their frame numbers. Heights
+  // are read by hand off her outboard profile. The light guns of 1944 are put back from photographs of USS
+  // Currituck.
+  currituck: {
+    file: 'currituck-archive-1962.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // The D class in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in
   // white lines, enlarged threefold, and the page's side view of the Danae group (no trawler bow) at the plan's
   // scale, with no ruled heights; its scale is her 472 feet over all.
@@ -681,6 +771,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Yosemite's general plans, after her refit of the 1960s: her upper deck, with the main deck and the
+  // superstructure deck laid over it, and the bridge deck and pilot house top of her sister Prairie, 1968. Heights
+  // are read by hand off Yosemite's outboard profile. Her fit of 1944 is put back from photographs.
+  dixie: {
+    file: 'dixie-archive-1970.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // The Edinburgh class (Edinburgh, Belfast) in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with
   // its decks and fittings in white lines, enlarged threefold, and a hatched side view at the plan's scale with no
   // ruled heights; its scale is her 613½ feet over all, its waterline the foot of her hatched side.
@@ -695,6 +800,20 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // USS Stewart's Booklet of General Plans: her main deck, with the superstructure deck and bridge laid over it by
+  // the frames.
+  edsall: {
+    file: 'edsall-archive-1945.png',
+    centre: 172,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
@@ -832,6 +951,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // USS Orion's general plans, corrected into the 1980s: her upper deck, with the main deck, the superstructure
+  // deck, the bridge deck and the pilot house top laid over it. Heights are read by hand off her outboard profile.
+  // The fit of the war is put back from photographs.
+  fulton: {
+    file: 'fulton-archive-1988.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   furutaka: {
     file: 'furutaka-oni-41-42.jpg',
     blur: 2,
@@ -898,6 +1032,20 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // HMAS Yarra as fitted, February 1936: her upper deck, with the forecastle deck, signal deck and bridge laid over
+  // it by her ends and the house under them.
+  grimsby: {
+    file: 'grimsby-naa-1936.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   hatsuharu: {
@@ -1211,6 +1359,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The class's Booklet of General Plans of 1944: the main deck, with the superstructure deck and bridges laid over
+  // it by the frames.
+  'john-c-butler': {
+    file: 'john-c-butler-archive-1944.png',
+    centre: 173,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   junsen: {
     // ONI 222-J's sheet of the I-1 class, in its war loss section (June 1945), a small line plan cut from the Internet
     // Archive's 300 dpi page scan (leaf 150), its paper stretched to white and enlarged threefold, everything outside
@@ -1226,6 +1388,49 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // K X's builder's plan from above, joined from the archive's three photographs by the lines they share, in
+  // register by points along its centre line. Heights are read by hand off the outside view.
+  'k-viii': {
+    file: 'k-viii-nlna-1924.png',
+    centre: 135,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // K XIII's builder's plan from above, joined from the archive's three photographs by the lines they share, in
+  // register by points along its centre line. Heights are read by hand off the outside view.
+  'k-xi': {
+    file: 'k-xi-nlna-1925.png',
+    centre: 135,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // K XIV, K XV and K XVI's builder's plan from above, joined from the archive's three photographs by the lines they
+  // share, in register by four points on its centre line, which bends a little in the scans. Heights are read by
+  // hand off the side view.
+  'k-xiv': {
+    file: 'k-xiv-nlna-1932.png',
+    centre: 134,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   kaichu: {
@@ -1327,6 +1532,35 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // USS Cuyama's general plans, corrected to suit the ship in 1944: her main deck (sheet 5), with the poop and
+  // forecastle, the top of the superstructure, the bridges and the gun platforms (sheet 4) laid over it. Heights are
+  // read by hand off the outboard profile (sheet 2).
+  kanawha: {
+    file: 'kanawha-archive-1944.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // HMAS Manoora's conversion to an armed merchant cruiser: her shelter deck, with the decks above it laid over one
+  // another by her ends and the houses and hatches they share.
+  kanimbla: {
+    file: 'kanimbla-naa-1938.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   katori: {
@@ -1464,6 +1698,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
 
+  // Three blueprints of USS Sandpiper's booklet laid together: her main deck, the superstructure deck over it and
+  // the pilot house over that, turned to dark lines on white. Heights are read by hand off the outboard profile.
+  lapwing: {
+    file: 'lapwing-archive-1937.png',
+    centre: 242,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   leander: {
     file: 'leander-fm-30-50-1943.jpg',
     blur: 1,
@@ -1671,6 +1919,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  // HMAS Nepal as fitted, 1942: her upper deck, with her forecastle deck, signal deck, bridge and gun platforms laid
+  // over it by the guns' centres and the break of the forecastle.
+  'n-class': {
+    file: 'n-class-naa-1942.png',
+    centre: 168,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   nagara: {
@@ -1881,6 +2143,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // O 20's plan from above by the design office, joined from the archive's three photographs by the lines they
+  // share, in register by points along its centre line. Heights are read by hand off the outside view.
+  'o-19': {
+    file: 'o-19-nlna-1937.png',
+    centre: 139,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   okinoshima: {
     // ONI 41-42's Okinoshima sheet (June 1943; public domain), page 246 of the Internet Archive's 600 dpi scans: the
     // plan and the side view cut out in the same columns, the side view levelled, everything outside her painted out.
@@ -1946,6 +2222,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Rapidan's booklet of general plans, 1945: her main deck, with the poop, cargo, upper and forecastle decks
+  // (sheet 6), the boat deck, the bridges and the gun platforms (sheet 5) laid over it. Heights are read by hand off
+  // the outboard profile (sheet 3).
+  patoka: {
+    file: 'patoka-archive-1945.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // Arizona's booklet of general plans, after her 1929-31 modernisation (NARA, public domain): the main, upper and
   // superstructure deck plans laid over one another in register, a line drawing at about 7.3 pixels to a foot. Its
   // side view draws her below the waterline too, with no rule under her, so heights are read from it by hand.
@@ -2003,6 +2294,21 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 110, side: 'below', minArea: 60 },
+    ],
+  },
+  // The main deck of USS Porpoise's booklet of general plans as corrected to 9 August 1944 (sheet 5): a line drawing
+  // on tracing cloth, everything outside her hull (the guards of her propellers) painted out, her hull's line drawn
+  // over. Heights are read by hand off the outboard profile (sheet 3).
+  porpoise: {
+    file: 'porpoise-archive-1944.png',
+    centre: 123,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   porter: {
@@ -2119,6 +2425,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Rudderow's Booklet of General Plans: her main deck, with the superstructure deck and navigating bridge laid
+  // over it by the frames.
+  rudderow: {
+    file: 'rudderow-archive-1943.png',
+    centre: 172,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   ryuho: {
     // Plate VII of the Naval Technical Mission to Japan's report S-06-1 (December 1945): a line drawing of her
     // flight deck's outline, her lifts and two sponsons, its two scanned halves joined on the drawing's own lines and
@@ -2158,6 +2478,51 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // The superstructure deck of USS S-21's booklet of general plans of 1941 (sheet 4): a blue line drawing on stained
+  // cloth, everything outside her hull (the stern planes and propellers) painted out and her hull's line, broken and
+  // faint on the sheet, drawn over. Heights are read by hand off the outboard profile (sheet 2).
+  's-class-submarine': {
+    file: 's-class-submarine-archive-1941.png',
+    centre: 134,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // The main deck of USS Snapper's booklet of general plans of 1945 (sheet 5): a line drawing on white, everything
+  // outside her hull (the guard round her stern planes, which her record draws, and the bridge deck drawn apart)
+  // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile (sheet 3).
+  salmon: {
+    file: 'salmon-archive-1945.png',
+    centre: 130,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // The main deck of USS Spearfish's booklet of general plans as corrected in 1944 (sheet 3), the bridge deck drawn
+  // over it: a line drawing on white, everything outside her hull (her bow planes, drawn rigged out, and her screws)
+  // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile (sheet 4).
+  sargo: {
+    file: 'sargo-archive-1944.png',
+    centre: 133,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   'scharnhorst-battleship': {
     // Alexpl's drawing of Scharnhorst as of 1943 (Wikimedia Commons, CC BY 2.5): shaded colour, every edge drawn in
     // black, her planking olive and her steel grey, at 15.05 pixels to the metre; read by brightness, as Fuso's is.
@@ -2174,6 +2539,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'deck', tone: 150, side: 'above', minArea: 200 },
       { name: 'steel', tone: 60, side: 'above', minArea: 200 },
       { name: 'dark', tone: 40, side: 'below', minArea: 60 },
+    ],
+  },
+  // HMS Stuart as fitted: her upper deck, with the forecastle deck, both bridges and the after gun platform laid
+  // over it by the guns' supports, her ends and the side view. Heights are read by hand off the profile, floated at
+  // 12 feet.
+  'scott-class': {
+    file: 'scott-class-naa-1928.png',
+    centre: 142,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   sendai: {
@@ -2358,6 +2738,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HM Submarines Turpin and Thermopylae's as-fitted plan of the outer hull, superstructure and bridge (Chatham, 3
+  // November 1944), her casing and bridge, drawn above her hull on the same stations, laid on it: a tinted line
+  // drawing, everything outside her hull (the forward hydroplanes, the stern planes' guards) painted out and her
+  // hull's line drawn over. Heights are read by hand off the starboard profile.
+  't-class-submarine': {
+    file: 't-class-submarine-archive-1944.png',
+    centre: 145,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   't2-tanker': {
     // The Marinship Corporation's general arrangement of the T2-SE-A2 tankers M.C. hulls 1822 to 1829 (July 1944), as
     // the Internet Archive has it (mc1822ga1944): levelled, its height brought to its length's scale, and its separate
@@ -2534,6 +2930,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // HMCS Haida as fitted, October 1943: her upper deck, with her forecastle deck, after deckhouse top, signal deck,
+  // bridge and light guns' platforms laid over it by the guns' centres and the break of the forecastle. Her profile
+  // draws no waterline: she is floated at eleven and a half feet.
+  'tribal-class': {
+    file: 'tribal-class-archive-1943.png',
+    centre: 168,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   tromp: {
     // The Nederlandsche Vereenigde Scheepsbouw-Bureaux's "Bak- en tentdek en hooger gelegen dekken", 1:50 (drawing
     // Z116, August 1939; Nationaal Archief 4.MST inv. 3577, public domain), its two photographs joined in register,
@@ -2673,6 +3084,48 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HMS Vampire as fitted: her upper deck, with the forecastle deck, both bridges and the gun and searchlight
+  // platforms laid over it by the guns' supports, her ends and the side view.
+  'v-and-w-class': {
+    file: 'v-and-w-class-naa-1917.png',
+    centre: 144,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // USS Vestal's Booklet of General Plans of 1936: her main deck, with the upper and forecastle decks, the bridges
+  // and the top of the after deck house laid over it by the frames.
+  vestal: {
+    file: 'vestal-archive-1936.png',
+    centre: 183,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // The Historic American Engineering Record's USS Vulcan of 1941: her main deck, with the upper deck,
+  // superstructure deck, bridge and top of house laid over it by her ends, the deck's joints and the side view.
+  vulcan: {
+    file: 'vulcan-archive-1941.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   wakatake: {
     // The Navy Technical Department's general arrangement of the Wakatake class (1/192), as the National Diet
     // Library's microfilm has it (pid 14054474, frame 266; public domain): turned dark on white, levelled, the upper
@@ -2688,6 +3141,22 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // HMS Quality's general arrangement as fitted (NAA MP611/1, 199/D2): the upper deck plan's hull, with the
+  // forecastle deck, signal deck, bridge and gun platforms, drawn apart on the same sheet, laid over it by their
+  // guns' centres; everything outside her side painted out, her side drawn over. Heights are read by hand off the
+  // profile (199/D1).
+  'war-emergency-destroyer': {
+    file: 'war-emergency-destroyer-naa-1944.png',
+    centre: 146,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   warspite: {

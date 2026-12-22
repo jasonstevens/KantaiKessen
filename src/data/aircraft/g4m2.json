@@ -10,20 +10,22 @@
   "crew": 7,
   "cruiseKnots": 170,
   "maxKnots": 236,
-  "rangeNmi": 2600,
-  "radiusNmi": 900,
+  "rangeNmi": 1540,
+  "radiusNmi": 580,
   "bombs": {
     "kg": 250,
     "count": 4
   },
   "torpedo": "ijn-45cm-type-91",
   "fixedGuns": [],
-  "flexibleGuns": 5,
+  "flexibleGuns": 6,
   "armour": false,
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "J. P. J. Matsuura, \"G4M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/g4m.htm",
+    "Wikipedia, \"Mitsubishi G4M\", revision 1377929011.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 502B (Betty 22): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "Radius: three-eighths of its range with its load (1,540). The range is read between the TAIC sheet's 2,670 at 116 knots and 1,016 at 195, at the 170 knots it cruised."
 }

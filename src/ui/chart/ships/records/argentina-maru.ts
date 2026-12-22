@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The upper deck, and the long deck raised on it amidships. */
 const UPPER = 30.5
@@ -11,7 +12,7 @@ const mastHouse = (x: number, from: number, to: number, bow: 1 | -1): Part[] => 
   const middle = (from + to) / 2
   return [
     { kind: 'block', half: [[from, 0], ...curve([[from, 0.4], [from + 0.3, 2], [from + 0.95, 4.2]]), [from + 0.95, 6.2], [to - 0.95, 6.2], ...curve([[to - 0.95, 4.2], [to - 0.3, 2], [to, 0.4]]), [to, 0]], z0: UPPER, z: 36.4, colour: 'upper', receives: true },
-    boat(middle - 2.1, middle + 2.1, 5.35, 1.35, 37, 41, { sharp: true, mirror: true, bow }),
+    coveredBoat(middle - 2.1, middle + 2.1, 5.35, 1.35, 37, 41, { sharp: true, mirror: true, bow }),
     ...winches(x - 1.45, [1.2, 2.9], 36.4),
     ...winches(x + 1.45, [1.2, 2.9], 36.4),
     { kind: 'block', rect: [x - 0.6, x + 0.6, -0.9, 0.9], z0: 36.4, z: 41, colour: 'upperLight' },
@@ -38,23 +39,23 @@ export const argentinaMaru: ShipRecord = {
     // Aft: the awning deck over the poop with a boat each side of it, the after hatches and the mainmast.
     { kind: 'block', rect: [3.4, 10, -2.9, 2.9], z0: UPPER, z: 34, colour: 'upper', receives: true },
     { kind: 'block', rect: [5.2, 8.6, -1.5, 1.5], z0: 34, z: 34.8, colour: 'boat' },
-    boat(5.2, 9.9, 3.95, 1.4, 31.5, 35.5, { sharp: true, mirror: true }),
-    ...hatch(10.7, 13.1, 1.9, UPPER, 3, 'boat'),
+    coveredBoat(5.2, 9.9, 3.95, 1.4, 31.5, 35.5, { sharp: true, mirror: true }),
+    ...cargoHatch(10.7, 13.1, 1.9, UPPER, 3, 'boat'),
     ...mastHouse(16.4, 13.65, 19.35, 1),
     mast(16.4, 137, 103),
     ...derricks(15.9, 6, 1.1, 1.7, 40),
     ...derricks(16.9, 23.6, 1.1, 1.6, 41),
-    ...hatch(19.9, 23.7, 2.2, UPPER, 3, 'boat'),
+    ...cargoHatch(19.9, 23.7, 2.2, UPPER, 3, 'boat'),
     ...kingPosts(24.5, 3.15, UPPER, 77),
 
     // The two decks amidships from side to side, rounded forward.
     { kind: 'block', half: [[25.05, 0], [25.05, 6.38], [68.6, 6.4], ...curve([[68.6, 6.4], [69.7, 5.9], [70.15, 4.9], [70.4, 2.6], [70.5, 0]])], z0: UPPER, z: BRIDGE_DECK, colour: 'steel', receives: true },
-    ...hatch(26.4, 29.6, 2.1, BRIDGE_DECK, 3, 'boat'),
+    ...cargoHatch(26.4, 29.6, 2.1, BRIDGE_DECK, 3, 'boat'),
     ...derricks(25, 31, 3, 1.7, 45),
     { kind: 'block', half: [...curve([[30.45, 0], [30.6, 2.8], [31, 5], [31.45, 6], [32.4, 6.38]]), [66.9, 6.4], ...curve([[66.9, 6.4], [68, 5.9], [68.4, 4.7], [68.7, 2.4], [68.8, 0]])], z0: BRIDGE_DECK, z: 43.5, colour: 'steel', receives: true },
 
     // The boat deck: four boats a side, the long house with the engine room's casing, and the funnel.
-    ...[[32.4, 37.2, 45], [39.1, 44.4, 45], [46.5, 51.7, 45], [53.5, 59, 51]].map(([x0, x1, z]): Part => boat(x0!, x1!, 5.25, 1.7, z!, z! + 4.6, { sharp: true, mirror: true })),
+    ...[[32.4, 37.2, 45], [39.1, 44.4, 45], [46.5, 51.7, 45], [53.5, 59, 51]].map(([x0, x1, z]): Part => coveredBoat(x0!, x1!, 5.25, 1.7, z!, z! + 4.6, { sharp: true, mirror: true })),
     { kind: 'block', rect: [33.8, 60.4, -3.45, 3.45], z0: 43.5, z: 55, colour: 'upper', receives: true },
     { kind: 'block', rect: [45.55, 60.4, -3.45, 3.45], z0: 55, z: 58.4, colour: 'upper', receives: true },
     { kind: 'block', rect: [36.6, 45.55, -2.08, 2.08], z0: 55, z: 64, colour: 'upper', receives: true },
@@ -74,15 +75,15 @@ export const argentinaMaru: ShipRecord = {
 
     // The fore deck: the king posts and the foremast with their hatches, the low house forward, the windlass.
     ...kingPosts(70.95, 3.15, UPPER, 77),
-    ...hatch(72.2, 77.3, 2.2, UPPER, 3, 'boat'),
+    ...cargoHatch(72.2, 77.3, 2.2, UPPER, 3, 'boat'),
     ...derricks(71.4, 78, 3, 1.7, 40),
     ...mastHouse(80.7, 77.95, 84.1, 1),
     mast(80.7, 137, 103),
     ...derricks(80.2, 71.6, 1.1, 1.5, 43),
     ...derricks(81.2, 91.8, 1.1, 1.1, 42),
     { kind: 'block', half: [[84.35, 0], [84.35, 5.75], ...curve([[84.35, 5.75], [85.7, 4.95], [86.9, 3.4], [87.55, 1.6], [87.75, 0]])], z0: UPPER, z: 33.6, colour: 'steel', receives: true },
-    ...hatch(85, 87, 1.6, 33.6, 2, 'boat'),
-    ...hatch(89, 92.2, 1.6, UPPER, 3, 'boat'),
+    ...cargoHatch(85, 87, 1.6, 33.6, 2, 'boat'),
+    ...cargoHatch(89, 92.2, 1.6, UPPER, 3, 'boat'),
     ...vents([[88.5, 2.6]], UPPER, 9),
     ...windlass(94.6, 'upper', UPPER, [96.5, 1.1]),
     { kind: 'dots', on: 'upper', at: [[93.4, 3.2], [93.9, 3], [93.4, -3.2], [93.9, -3]], r: 0.2 },

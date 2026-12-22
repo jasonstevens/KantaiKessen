@@ -1,6 +1,6 @@
 import type { ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
-import { boat } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The Japanese transports, drawn as the Kamogawa Maru class (Kamogawa, Keiyo, Shinko, Tamagawa, Yamagiri, Yamazuki,
@@ -23,12 +23,12 @@ export const japaneseTransport: ShipRecord = {
     { kind: 'deck', id: 'bridgeDeck', surface: 'steel', z0: 13, z: 21, hull: { from: 30.9, to: 67.7, inset: 0.1 } },
     { kind: 'deck', id: 'wellFore', surface: 'steel', z0: 10, z: 15, hull: { from: 67.7, to: 90.3, inset: 0.12 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 13, z: 24, hull: { from: 90.3, to: 100, inset: 0.1 } },
-    ...hatch(12.8, 18.6, 2.2, 13),
-    ...hatch(23.4, 29.6, 2.3, 13),
-    ...hatch(35.2, 40.4, 2.3, 21),
-    ...hatch(59.6, 65.8, 2.3, 21),
-    ...hatch(69.8, 75.6, 2.3, 15),
-    ...hatch(83.4, 88.7, 2.1, 15),
+    ...cargoHatch(12.8, 18.6, 2.2, 13),
+    ...cargoHatch(23.4, 29.6, 2.3, 13),
+    ...cargoHatch(35.2, 40.4, 2.3, 21),
+    ...cargoHatch(59.6, 65.8, 2.3, 21),
+    ...cargoHatch(69.8, 75.6, 2.3, 15),
+    ...cargoHatch(83.4, 88.7, 2.1, 15),
     // The mast houses: the foremast's with its platform wide over it, the after one with her ventilators.
     { kind: 'block', rect: [77, 81.8, -2.3, 2.3], z0: 15, z: 19, colour: 'upper' },
     { kind: 'block', id: 'mastPlatform', rect: [76.3, 82.3, -2.8, 2.8], z0: 19, z: 21.5, colour: 'upperLight', receives: true },
@@ -43,8 +43,8 @@ export const japaneseTransport: ShipRecord = {
     { kind: 'block', rect: [54.7, 56.4, -1, 1], z0: 48.5, z: 51, colour: 'upperLight' },
     { kind: 'funnel', oval: [47.8, 51.5, -1.5, 1.5], z: 56, blackTop: true },
     { kind: 'block', rect: [44.8, 46.8, -1.3, 1.3], z0: 38, z: 40.6, colour: 'upperLight' },
-    boat(43.5, 48, 5.25, 1.7, 32, 38.4, { sharp: true, mirror: true }),
-    boat(49.4, 53.1, 5.35, 1.4, 32, 38, { sharp: true, mirror: true }),
+    coveredBoat(43.5, 48, 5.25, 1.7, 32, 38.4, { sharp: true, mirror: true }),
+    coveredBoat(49.4, 53.1, 5.35, 1.4, 32, 38, { sharp: true, mirror: true }),
     ...vents([[43.3, 2.6], [47.2, 2.3]], 38, 7),
     { kind: 'mast', x: 43.4, y: 0, legs: [], z: 55, platform: 0.12, platformZ: 54 },
     // Mast, king posts, winches, ventilators and derricks.

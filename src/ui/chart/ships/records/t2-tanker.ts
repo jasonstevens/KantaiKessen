@@ -1,6 +1,7 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { bitts, catwalk, kingPosts, mast, oerlikon, tankLids, vents, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { mooringBitts, catwalk, kingPosts, mast, tubOerlikon, tankLids, vents, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The two breaks and the deck between them, in feet above the waterline. */
 const [DECK, RAISED, FORECASTLE] = [10, 19.3, 21.5]
@@ -45,7 +46,7 @@ export const t2Tanker: ShipRecord = {
     // The 5-inch gun's platform over the stern, its bitts and winch beneath it out of sight.
     { kind: 'block', half: [...curve([[0.38, 0], [0.62, 1.1], [1.35, 1.98], [2.9, 2.5]]), [6.4, 2.5], [6.4, 0]], z0: RAISED, z: 28, colour: 'upper', wall: 0.14, receives: true },
     { kind: 'gun', x: 2.9, y: 0, r: 0.75, dir: 180, length: 2.9, z: 32 },
-    ...bitts([[4.95, 3.45]], RAISED),
+    ...mooringBitts([[4.95, 3.45]], RAISED),
     // The boat deck, the full breadth of the ship, and the casing's top with the funnel and the engine room skylight.
     { kind: 'block', half: [[6.45, 0], [6.45, 4.42], [8, 4.86], [10, 5.23], [13, 5.65], [16, 5.96], [20, 6.2], ...front(23.2, 6.32, 0.75)], z0: RAISED, z: 26.5, colour: 'steel', receives: true },
     { kind: 'block', half: [[8, 0], [8, 2.92], [16.3, 2.92], [16.6, 1.78], [21.25, 1.78], [21.25, 0]], z0: 26.5, z: 33.5, colour: 'upper', receives: true },
@@ -58,10 +59,10 @@ export const t2Tanker: ShipRecord = {
     ...[17.25, 17.7, 18.15, 18.6, 19.05, 19.5, 19.95, 20.4].map((x): Part => ({ kind: 'block', circle: [x, -2.4, 0.2], z0: 26.5, z: 29.5, colour: 'upperLight' })),
     { kind: 'block', circle: [21.75, 1.5, 0.42], z0: 26.5, z: 36, colour: 'upperLight', mirror: true },
     { kind: 'block', circle: [7, -0.75, 0.36], z0: 26.5, z: 34, colour: 'upperLight' },
-    boat(12, 16.2, 5.0, 1.2, 28, 32, { sharp: true, mirror: true }),
-    boat(18.1, 22.3, 5.42, 1.2, 28, 32, { sharp: true, mirror: true }),
-    ...oerlikon(8, 2.95, 33.5),
-    ...oerlikon(22.6, 2.8, 35),
+    coveredBoat(12, 16.2, 5.0, 1.2, 28, 32, { sharp: true, mirror: true }),
+    coveredBoat(18.1, 22.3, 5.42, 1.2, 28, 32, { sharp: true, mirror: true }),
+    ...tubOerlikon(8, 2.95, 33.5),
+    ...tubOerlikon(22.6, 2.8, 35),
     // The tank deck: lids, king posts, masts and their winches, rafts, bitts, and the flying bridge from house to house.
     ...tankLids([24.35, 27.5, 34.45, 41.45, 48.5, 55.7, 66.1, 73.2, 77.9], 4.38, DECK, 0.36),
     ...tankLids([82.4], 2.2, DECK, 0.36),
@@ -82,18 +83,18 @@ export const t2Tanker: ShipRecord = {
     { kind: 'jib', from: [79.7, 0.35], to: [87.3, 1.9], z: 24, width: 0.26, light: true },
     { kind: 'jib', from: [79.7, -0.35], to: [87.3, -1.9], z: 24, width: 0.26, light: true },
     raft(31, 32.4, 4.85, 6.3), raft(31, 32.4, -6.3, -4.85), raft(33.25, 34.7, 4.85, 6.3), raft(70.4, 71.85, 4.85, 6.3), raft(70.4, 71.85, -6.3, -4.85),
-    ...bitts([[36, 5.72], [44.45, 5.72], [69.7, 5.72], [83.4, 4.25]], DECK),
+    ...mooringBitts([[36, 5.72], [44.45, 5.72], [69.7, 5.72], [83.4, 4.25]], DECK),
     ...vents([[36.45, 3.2], [44.9, 3.28], [70.75, 3.4]], DECK, 5),
     ...catwalk(26, 57.4, DECK, RAISED, -0.55, 0.42),
     ...catwalk(65, 88.9, DECK, RAISED, -0.55, 0.42),
     // The bridge: its deck and the upper bridge deck over it the full breadth, the house, the wings and the top.
     { kind: 'block', half: [[57.4, 0], [57.4, 6.38], ...front(64, 6.38, 1.15)], z0: DECK, z: 25.5, colour: 'steel', receives: true },
     { kind: 'block', half: [[58.9, 0], [58.9, 2.5], [64.3, 2.5], [64.55, 0]], z0: 25.5, z: 33, colour: 'upper', receives: true },
-    boat(58.35, 62.6, 5.62, 1.2, 27, 31, { sharp: true, mirror: true }),
+    coveredBoat(58.35, 62.6, 5.62, 1.2, 27, 31, { sharp: true, mirror: true }),
     { kind: 'block', half: [[58.6, 0], [58.6, 2.5], [63.6, 2.5], [63.6, 6.3], ...front(64.55, 6.3, 0.6)], z0: 32, z: 36.5, colour: 'upper', wall: 0.14, receives: true },
     { kind: 'block', half: [[59, 0], [59, 2.52], [62.4, 2.52], [62.4, 5.1], ...front(64.5, 5.2, 0.7)], z0: 33, z: 40, colour: 'upperLight', receives: true },
-    ...oerlikon(58.8, 4.3, 38.5),
-    ...oerlikon(63.75, 4.3, 40),
+    ...tubOerlikon(58.8, 4.3, 38.5),
+    ...tubOerlikon(63.75, 4.3, 40),
     { kind: 'block', rect: [61.4, 62.4, -0.42, 0.42], z0: 40, z: 44, colour: 'upper' },
     { kind: 'searchlight', x: 63.6, y: -0.95, r: 0.26, z: 45 },
     mast(59.45, 77, 60),
@@ -106,6 +107,6 @@ export const t2Tanker: ShipRecord = {
     { kind: 'block', half: [[88.6, 0], [88.6, 1.22], [89.8, 1.22], ...curve([[89.8, 1.24], [90.85, 1.63], [92.05, 1.15], [92.5, 0]])], z0: FORECASTLE, z: 30, colour: 'upper', wall: 0.14, receives: true },
     { kind: 'gun', x: 90.85, y: 0, r: 0.6, dir: 0, length: 2.3, z: 33 },
     ...windlass(93.6, 'forecastle', FORECASTLE, [97.1, 0.5]),
-    ...bitts([[91.2, 3.25], [96.1, 1.35]], FORECASTLE, 0.55),
+    ...mooringBitts([[91.2, 3.25], [96.1, 1.35]], FORECASTLE, 0.55),
   ],
 }

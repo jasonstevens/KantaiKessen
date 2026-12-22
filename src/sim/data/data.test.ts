@@ -13,6 +13,13 @@ describe('the historical data', () => {
     expect(() => assembleData({ [scenario]: files[scenario], [path]: files[path] }, true)).not.toThrow()
   })
 
+  it.each(Object.keys(files).sort())('%s says all of it itself, leaning on nothing its schema would fill in', path => {
+    // The app takes the files as they are, unparsed (`bundle.ts`), so what only the schema supplied would be missing in play.
+    const scenario = path.startsWith('scenarios/') ? `${path.slice(0, path.lastIndexOf('/'))}/scenario.json` : path
+    const read = { [scenario]: files[scenario], [path]: files[path] }
+    expect(assembleData(structuredClone(read), false)).toStrictEqual(assembleData(structuredClone(read), true))
+  })
+
   it('follows the rules between its entries and against the chart', () => {
     const { mask } = loadWorld()
     expect(checkData(assembleData(files, true), mask)).toEqual([])

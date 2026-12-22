@@ -4,13 +4,13 @@
   "type": "submarine",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 1142,
+    "standardTons": 1383,
     "fullLoadTons": 1768
   },
   "dimensions": {
     "lengthM": 85.2,
-    "beamM": 7.5,
-    "draughtM": 4.4
+    "beamM": 7.52,
+    "draughtM": 4.42
   },
   "machinery": {
     "shaftHorsepower": 2400,
@@ -61,16 +61,17 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 75,
+  "crew": 70,
   "submerged": {
-    "maxSpeedKnots": 7,
+    "maxSpeedKnots": 6.5,
     "enduranceNmi": 40,
     "atKnots": 4.5,
     "testDepthM": 75
   },
   "sources": [
-    "Wikipedia, \"I-121-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"伊百二十一型潜水艦\", and the works it cites (read 22 December 2026): 1,383 tons surfaced and 1,768 submerged, 85.2 m, 7.52 m beam, draught 4.42 m, 2,400 bhp, 14.9 and 6.5 knots, 225 tons of fuel, 10,500 nmi at 8 knots, 40 at 4.5 submerged, 75 m; one 14 cm, four bow tubes and twelve torpedoes, 42 mines.",
+    "US Naval Technical Mission to Japan, report S-01-1, \"Characteristics of Japanese Naval Vessels, Article 1: Submarines\" (1946), p. 17 (fischer-tropsch.org, read 22 December 2026): I-121 class: 2,400 bhp, 14.5 knots, 228 tons of fuel, 42 mines, 60 m.",
+    "Navypedia (navypedia.org), \"'Kirai-Sen' submarine minelayers (I21) (1927 - 1928)\" (navypedia.org/ships/japan/jap_ss_krs.htm, from the Internet Archive's copy, read 22 December 2026): 14.5 knots; complement 51 to 70."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The surfaced displacement is the normal one; it was given as the standard 1,142 tons before. The mark of torpedo is assumed (UNSURE). The 42 mines are not given here. Displacement is surfaced and submerged; the deck gun is listed with her batteries. Boilers and boiler rooms here are her diesels and engine rooms; the number of rooms is assumed (UNSURE)."
 }

@@ -1,5 +1,6 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { boat, curve, mountAbeam } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, mountAbeam } from './fittings.ts'
 
 /**
  * The Etorofu class escort (kaibokan), from the Imperial Navy's own outboard profile and upper plan of the class
@@ -79,8 +80,8 @@ export const etorofu: ShipRecord = {
     { kind: 'block', circle: [52.2, 0, 0.32], z0: 15, z: 32, colour: 'upperLight' },
 
     // Boats: a six-metre motor launch and a cutter a side.
-    boat(45.6, 53.4, 4.4, 2.55, 11, 17, { mirror: true }),
-    boat(54.1, 62.05, 4.2, 2.65, 11, 16.6, { mirror: true }),
+    coveredBoat(45.6, 53.4, 4.4, 2.55, 11, 17, { mirror: true }),
+    coveredBoat(54.1, 62.05, 4.2, 2.65, 11, 16.6, { mirror: true }),
     { kind: 'dots', on: 'upper', at: [[41.4, -3.95], [43.2, -3.95], [40.2, 3.95], [44.75, 3.95], [53.9, -4], [53.9, 4]], r: 0.38 },
 
     // The foremast, a tripod with its yards, and the derrick for the cutters.

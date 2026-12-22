@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The house at a mast's or king posts' foot, a winch at each corner. */
 const mastHouse = (x: number, half: number, deck: number): Part[] => [
@@ -37,9 +38,9 @@ export const kongoMaru: ShipRecord = {
     ...vents([[10.8, 2.6]], 17, 6),
 
     // The after hatches, the mainmast and the after king posts, each on its house.
-    ...hatch(9.4, 15.6, 2.2, 17, 3, 'boat'),
-    ...hatch(21.4, 28.6, 2.3, 17, 3, 'boat'),
-    ...hatch(34.4, 39.4, 2.3, 17, 3, 'boat'),
+    ...cargoHatch(9.4, 15.6, 2.2, 17, 3, 'boat'),
+    ...cargoHatch(21.4, 28.6, 2.3, 17, 3, 'boat'),
+    ...cargoHatch(34.4, 39.4, 2.3, 17, 3, 'boat'),
     ...mastHouse(18.6, 1.7, 17),
     ...mastHouse(31.8, 2.75, 17),
     mast(18.6, 113, 73),
@@ -53,8 +54,8 @@ export const kongoMaru: ShipRecord = {
     // The house amidships to her sides, cut in at the after end for her boats; the engine casing and funnel.
     { kind: 'block', rect: [40.65, 59.4, -6.45, 6.45], z0: 17, z: 29, colour: 'steel', receives: true },
     { kind: 'block', half: [[40.65, 0], [40.65, 3.95], [48.75, 3.95], [48.75, 6.42], [59.4, 6.42], [59.4, 0]], z0: 29, z: 37, colour: 'steel', receives: true },
-    boat(41.8, 47.8, 5.3, 1.8, 30.5, 35.5, { sharp: true, mirror: true }),
-    boat(52.4, 56, -5.35, 1.4, 38.5, 42.5),
+    coveredBoat(41.8, 47.8, 5.3, 1.8, 30.5, 35.5, { sharp: true, mirror: true }),
+    coveredBoat(52.4, 56, -5.35, 1.4, 38.5, 42.5),
     { kind: 'block', rect: [42.2, 43.7, 0.3, 1.5], z0: 37, z: 42, colour: 'upperLight', mirror: true },
     { kind: 'block', rect: [45, 48.4, -1.3, 1.3], z0: 37, z: 42, colour: 'upper', receives: true },
     ...[45.4, 46.55, 47.7].map((x): Part => ({ kind: 'block', rect: [x - 0.42, x + 0.42, 0.15, 1.1], z0: 42, z: 43, colour: 'upperLight', mirror: true })),
@@ -69,9 +70,9 @@ export const kongoMaru: ShipRecord = {
     { kind: 'block', rect: [55.2, 58.9, -1.9, 1.9], z0: 44.5, z: 48, colour: 'upperLight', receives: true },
 
     // The fore deck, its king posts and the foremast.
-    ...hatch(61, 65.4, 2.3, 17, 3, 'boat'),
-    ...hatch(71.2, 78.6, 2.3, 17, 3, 'boat'),
-    ...hatch(84.2, 89, 2.1, 17, 3, 'boat'),
+    ...cargoHatch(61, 65.4, 2.3, 17, 3, 'boat'),
+    ...cargoHatch(71.2, 78.6, 2.3, 17, 3, 'boat'),
+    ...cargoHatch(84.2, 89, 2.1, 17, 3, 'boat'),
     ...mastHouse(68.1, 2.75, 17),
     ...mastHouse(81.6, 1.7, 17),
     ...kingPosts(68.1, 2.65, 17, 64),

@@ -5,21 +5,21 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 5160,
-    "fullLoadTons": 8600
+    "fullLoadTons": 8288
   },
   "dimensions": {
     "lengthM": 125.4,
     "beamM": 16.2,
-    "draughtM": 6.3
+    "draughtM": 6.28
   },
   "machinery": {
     "shaftHorsepower": 7500,
     "shafts": 2,
-    "boilers": 5,
-    "maxSpeedKnots": 18
+    "boilers": 6,
+    "maxSpeedKnots": 18.5
   },
   "fuel": {
-    "tons": 1200,
+    "tons": 2449,
     "enduranceNmi": 10400,
     "atKnots": 14
   },
@@ -62,8 +62,8 @@
   },
   "crew": 364,
   "sources": [
-    "Wikipedia, \"Jingei-class submarine tender\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"迅鯨型潜水母艦\", and the works it cites (read 22 December 2026): 5,160 tons standard, 125.4 m, 16.2 m beam, draught 6.28 m, six boilers (Chogei five), 7,500 shp, 402 tons of coal and 2,047 of oil, 10,400 nmi at 14 knots, 364 men; two twin 14 cm, two 8 cm; one seaplane.",
+    "Wikipedia, \"Jingei-class submarine tender\", and the works it cites (read 22 December 2026): 18.5 knots; after the rebuilding of the 1930s 6,240 tons standard, 8,288 on trial and 16 knots."
   ],
-  "notes": "A submarine tender. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Standard displacement and speed are as built; as rebuilt she was heavier and, by the English article, slower, but her record of movement has the convoy at 18 knots in 1944. The catapult has no source read (UNSURE). Boiler and engine rooms are not in the sources read (UNSURE)."
 }

@@ -13,8 +13,8 @@
     "draughtM": 7.8
   },
   "machinery": {
-    "shaftHorsepower": 3000,
-    "shafts": 1,
+    "shaftHorsepower": 2400,
+    "shafts": 2,
     "boilers": 2,
     "maxSpeedKnots": 11,
     "diesel": true
@@ -66,7 +66,8 @@
   },
   "sources": [
     "German Wikipedia, \"Doggerbank (Schiff)\" (read 12 December 2026), and the works it cites (Freivogel 2003, pp. 144-148; Wise 2008, pp. 19-26): the British Speybank of 1926, taken by Atlantis; commissioned as Hilfskriegsschiff Schiff 53 on 2 March 1942 at sea; one 10.5 cm L/45 and two 2 cm; 280 mines (155 EMC, 55 EMF, 70 TMB for U-boats) and 50 torpedoes, no mine rails; 1,030 t of diesel; 11 knots; crew 108; 133.7 m by 16.4 m, 7.8 m greatest draught; 5,154 GRT, 7,850 tdw; homeward with about 7,000 t of rubber.",
-    "uboat.net, \"Doggerbank\" (read 12 December 2026): built by Harland & Wolff, Govan, completed April 1926 for Andrew Weir & Co."
+    "uboat.net, \"Doggerbank\" (read 12 December 2026): built by Harland & Wolff, Govan, completed April 1926 for Andrew Weir & Co.",
+    "Wikipedia (German), \"Doggerbank (Schiff)\" (read 22 December 2026): two six-cylinder Harland & Wolff diesels on two shafts, 2,400 hp, 11 knots; 7,850 tdw."
   ],
-  "notes": "Not on record and judged (UNSURE): her engines' 3,000 shp and two engines on one shaft (a Bank Line motor ship of her day, from memory), endurance (her 1,030 t at about 10 t a day), and the displacements (10,900 t full, her 7,850 tdw and a light ship of about 3,000 t; standard two thirds of it). Her mines are not in the data, which has none; her cargo hold is entered for the rubber she carried home."
+  "notes": "Not on record and judged (UNSURE): endurance (her 1,030 t at about 10 t a day), and the displacements (10,900 t full, her 7,850 tdw and a light ship of about 3,000 t; standard two thirds of it). Her mines are not in the data, which has none; her cargo hold is entered for the rubber she carried home."
 }

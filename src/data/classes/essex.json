@@ -19,9 +19,9 @@
     "maxSpeedKnots": 33
   },
   "fuel": {
-    "tons": 6330,
-    "enduranceNmi": 15000,
-    "atKnots": 15
+    "tons": 6492,
+    "enduranceNmi": 15200,
+    "atKnots": 15.0
   },
   "armour": {
     "belt": 102,
@@ -79,10 +79,12 @@
       "hangarDecks": 1
     }
   },
-  "crew": 2600,
+  "crew": 2631,
   "sources": [
-    "Wikipedia, \"Essex-class aircraft carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Essex-class aircraft carrier\" (read 22 December 2026): 36,380 tons full, 872 ft by 93 ft, 150,000 shp, eight boilers, 33 knots; belt 4 in, hangar deck 2.5 in; boiler and machinery spaces alternating; flight deck 862 ft by 108 ft; twelve 5 in/38, 32 to 72 40 mm, 55 to 76 20 mm; 90 to 100 aircraft; 268 officers and 2,363 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 68-73: 27,100 tons standard and 36,380 full, 28 ft 7 in at most, 32.7 knots on trial, eight boilers, two catapults.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CV9 class: 15,200 nmi at 15 knots on 6,492 tons of oil, as steamed in the war.",
+    "U.S.S. Franklin (CV13), War Damage Report No. 56 (ibiblio.org/hyperwar/USN/rep/WDR/WDR56/, read 22 December 2026): four firerooms and two enginerooms."
   ],
-  "notes": "As the first ships completed; the long-bow ships and the later anti-aircraft fits are not told apart. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As the first ships completed; the long-bow ships and the later anti-aircraft fits are not told apart. The light guns are the lowest the class article gives for 40 mm. UNSURE, not found: 46 single 20 mm (the article's lowest is 55), the 1.5 in of the bridge and the 5.2 m of side protection, which the article describes without a depth."
 }

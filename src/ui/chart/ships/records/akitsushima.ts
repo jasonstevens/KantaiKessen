@@ -1,5 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { boat, curve, highAngleTwin, mountAbeam } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, highAngleTwin, mountAbeam } from './fittings.ts'
 
 const LENGTH_FT = 376.6
 /** Her upper deck aft and her forecastle deck, above the water. */
@@ -37,13 +38,13 @@ export const akitsushima: ShipRecord = {
     ...[7.6, 10, 12.4, 14.8, 17.2, 19.6].map((x): Part => { const y = 0.92 - ((x - 5.4) / 14.6) * 0.58; return { kind: 'jib', from: [x, -y], to: [x, y], z: 77.6, width: 0.2, casts: false } }),
 
     // The after deck: two launches side by side, the flying boat's cradle, and boats along the sides.
-    boat(10.4, 21.6, 3.12, 2.45, 16, 20.5, { mirror: true }),
+    coveredBoat(10.4, 21.6, 3.12, 2.45, 16, 20.5, { mirror: true }),
     { kind: 'block', capsule: [22.35, 24.1, -4.85, 4.85], z0: UPPER, z: 16.4, colour: 'steel', receives: true },
     { kind: 'block', rect: [22.75, 23.7, -4.2, 4.2], z0: 16.4, z: 17.2, colour: 'upperLight' },
-    boat(34.1, 41.7, 5.9, 1.95, 16, 21),
+    coveredBoat(34.1, 41.7, 5.9, 1.95, 16, 21),
     { kind: 'block', rect: [35.4, 35.65, 4.9, 6.75], z0: UPPER, z: 21.4, colour: 'upperLight' },
     { kind: 'block', rect: [39.7, 39.95, 4.9, 6.75], z0: UPPER, z: 21.4, colour: 'upperLight' },
-    boat(40.05, 45.3, -5.95, 1.1, 16, 19.5),
+    coveredBoat(40.05, 45.3, -5.95, 1.1, 16, 19.5),
 
     // The funnel on its house, with the wedge-ended store across its after end.
     { kind: 'block', rect: [44.6, 51.2, -2.2, 2.2], z0: UPPER, z: FORECASTLE, colour: 'upper', receives: true },
@@ -60,7 +61,7 @@ export const akitsushima: ShipRecord = {
     { kind: 'block', rect: [58.75, 60.6, -0.9, 0.9], z0: 29.4, z: 33, colour: 'upper', receives: true },
     { kind: 'block', circle: [61.7, 0, 0.4], z0: 29.4, z: 34, colour: 'upper' },
     { kind: 'searchlight', x: 61.7, y: 0, r: 0.62, z: 37 },
-    boat(64.55, 72.6, 4.05, 1.9, 23.5, 27, { sharp: true, mirror: true }),
+    coveredBoat(64.55, 72.6, 4.05, 1.9, 23.5, 27, { sharp: true, mirror: true }),
 
     // The bridge: the wings with the twin 25 mm mounts, the compass platform and the high-angle director.
     { kind: 'block', half: [[66.1, 0], [66.1, 2.65], ...curve([[66.1, 2.68], [67, 3.35], [67.6, 4.6]]), [68.05, 6], [68.25, 6.22], [70.15, 6.17], [70.35, 5.95], [71.25, 3], [71.25, 0]], z0: 27.6, z: 29.4, colour: 'steel', receives: true },

@@ -1,5 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { boat, curve, LINOLEUM, shieldGun, torpedoTubes } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, fittings, LINOLEUM, shieldGun } from './fittings.ts'
 
 /**
  * The Kamikaze class of 1922, from the Navy Technical Department's general arrangement of the class, 1/192
@@ -34,16 +35,16 @@ export const kamikaze: ShipRecord = {
     shieldGun(23.2, 0, 15.3, FT),
     { kind: 'block', half: [[18.7, 0], [18.7, 0.85], [21.4, 0.85], [21.4, 0]], z0: 15.3, z: 20.8, colour: 'upper', receives: true },
     { kind: 'mast', x: 20.3, y: 0, legs: [], z: 52, platform: 0.3, platformZ: 47 },
-    ...torpedoTubes(26.8, 33.4, 2, 9, FT),
-    ...torpedoTubes(35.4, 42, 2, 9, FT),
+    ...fittings(FT).tubes(26.8, 33.4, 9, 2, 0),
+    ...fittings(FT).tubes(35.4, 42, 9, 2, 0),
     { kind: 'track', on: 'upper', from: 33.5, to: 63, y: -2.35 },
 
     // The searchlight's house, the boats beside it, the after funnel and its casing.
     { kind: 'block', half: [[42.3, 0], [42.3, 1.6], [42.6, 1.9], [44, 1.9], [46.3, 0.4], [46.3, 0]], z0: 9, z: 15.2, colour: 'upper', receives: true },
     { kind: 'tub', x: 43.4, y: 0, r: 0.95, z0: 15.2, z: 16.6 },
     { kind: 'searchlight', x: 43.4, y: 0, r: 0.72, z: 21 },
-    boat(43.5, 49.5, -3.32, 1.4, 10.5, 14.8),
-    boat(43.5, 49.5, 3.32, 1.4, 10.5, 14.8),
+    coveredBoat(43.5, 49.5, -3.32, 1.4, 10.5, 14.8),
+    coveredBoat(43.5, 49.5, 3.32, 1.4, 10.5, 14.8),
     { kind: 'block', rect: [47.2, 55.6, -1.1, 1.1], z0: 9, z: 10.4, colour: 'upper', receives: true },
     { kind: 'block', oval: [48.2, 53, -1.2, 1.2], z0: 9, z: 13.5, colour: 'upper' },
     { kind: 'funnel', capsule: [48.6, 51.8, -1.05, 1.05], z: 31.5, blackTop: true },
@@ -57,8 +58,8 @@ export const kamikaze: ShipRecord = {
     { kind: 'funnel', capsule: [61.9, 65, -1.05, 1.05], z: 31.8, blackTop: true },
 
     // The cutters; the bridge, narrowing to a flat front, its wings with a machine gun each, the searchlight over it.
-    boat(64.3, 70.1, -2.8, 1.85, 10.5, 14.8),
-    boat(64.3, 70.1, 2.8, 1.85, 10.5, 14.8),
+    coveredBoat(64.3, 70.1, -2.8, 1.85, 10.5, 14.8),
+    coveredBoat(64.3, 70.1, 2.8, 1.85, 10.5, 14.8),
     { kind: 'block', id: 'bridge1', half: [[66.9, 0], [66.9, 1.55], [69.9, 1.65], [70.1, 3.5], [71.7, 2.75], [73.3, 1.4], [73.3, 0]], z0: 9, z: 15.2, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge2', half: [[67.1, 0], [67.1, 1.2], [69.9, 1.5], [70.2, 2.75], [71.7, 2.6], [73.9, 0.9], [73.9, 0]], z0: 15.2, z: 21.8, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge3', half: [[69.2, 0], [69.2, 1.6], [71.5, 1.9], [73.4, 0.75], [73.4, 0]], z0: 21.8, z: 27.8, colour: 'upperLight', wall: 0.12, receives: true },
@@ -67,7 +68,7 @@ export const kamikaze: ShipRecord = {
     { kind: 'searchlight', x: 69.7, y: 0, r: 0.55, z: 32 },
     { kind: 'mast', x: 68.1, y: 0, legs: [], z: 65, platform: 0.35, platformZ: 50 },
 
-    ...torpedoTubes(74.9, 81.6, 2, 9, FT),
+    ...fittings(FT).tubes(74.9, 81.6, 9, 2, 0),
     shieldGun(83.6, 0, 16.4, FT),
     { kind: 'block', circle: [90.4, 0, 0.35], z0: 16.4, z: 19.2, colour: 'upper' },
     { kind: 'chain', on: 'forecastle', points: [[90.7, 0.25], [96.4, 0.85]] },

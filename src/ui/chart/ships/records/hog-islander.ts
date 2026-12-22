@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { bitts, derricks, hatch, mast, skylight, vents, winches } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { mooringBitts, derricks, cargoHatch, mast, skylight, vents, winches } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The poop, the well decks, the boat deck, the bridge, the gun platform over it and the forecastle, in feet above the waterline. */
 const [POOP, WELL, BOATS, BRIDGE, TOP, FORECASTLE] = [18, 7, 22, 30, 40, 20]
@@ -30,7 +31,7 @@ const mastHouse = (x: number): Part[] => [
 
 /** A motor launch in the well: square-sterned, with the decking over her fore end. */
 const launch = (x0: number, x1: number, y: number, width: number): Part[] => [
-  boat(x0, x1, y, width, WELL + 1, WELL + 6),
+  coveredBoat(x0, x1, y, width, WELL + 1, WELL + 6),
   { kind: 'block', rect: [x0 + (x1 - x0) * 0.32, x0 + (x1 - x0) * 0.6, y - width * 0.36, y + width * 0.36], z0: WELL + 6, z: WELL + 8, colour: 'upper' },
 ]
 
@@ -60,26 +61,26 @@ export const hogIslander: ShipRecord = {
     // The poop: the steering gear in its house, and the 5-inch gun on its round platform with the tower of the 20 mm guns before it.
     { kind: 'block', rect: [1.45, 3.4, -0.62, 0.62], z0: POOP, z: POOP + 4, colour: 'upper' },
     ...vents([[2.55, 3.45]], POOP, 6),
-    ...bitts([[4.5, 3.35], [12.45, 3.95]], POOP, 0.6),
+    ...mooringBitts([[4.5, 3.35], [12.45, 3.95]], POOP, 0.6),
     { kind: 'block', half: [[3.36, 0], ...curve([[3.4, 0.6], [4.35, 2.38], [6.7, 3.36], [9.05, 2.4]]), [9.05, 1.72], [12.6, 1.72], [12.6, 0]], z0: 24, z: 30, colour: 'upper', wall: 0.14, receives: true },
     ...fiveInch(6.72, 180, 27),
     { kind: 'block', half: [[9.72, 0], [9.72, 1.7], ...curve([[9.75, 1.9], [10.2, 2.75], [11.15, 3.08], [12.1, 2.75], [12.5, 1.9]]), [12.52, 1.7], [12.52, 0]], z0: POOP, z: 39, colour: 'upper', wall: 0.14, receives: true },
     light(11.1, 1.6, 36, 120),
     { kind: 'block', rect: [12.95, 13.75, -0.75, 0.75], z0: POOP, z: POOP + 4.5, colour: 'upperLight' },
     // The after well: hatches 4 and 3 with the mainmast and its winches between them, launches at the sides.
-    ...hatch(15.3, 23.8, 2.95, WELL),
+    ...cargoHatch(15.3, 23.8, 2.95, WELL),
     ...winches(25.15, [1.28], WELL),
     ...mastHouse(27.05),
     mast(27, 78, 57),
     ...winches(28.75, [1.28], WELL),
-    ...hatch(30, 38.9, 2.95, WELL),
+    ...cargoHatch(30, 38.9, 2.95, WELL),
     ...derricks(26.2, 14.6, 1.35, 2.75, 19),
     ...derricks(27.9, 39.4, 1.35, 5.1, 21),
     { kind: 'block', rect: [24.75, 27.3, 3.2, 3.95], z0: WELL, z: WELL + 5, colour: 'upper', mirror: true },
     ...launch(17.7, 25.1, 4.9, 2.2),
     ...launch(29.25, 36.9, 5, 2.25),
     ...launch(29.25, 35.9, -5.02, 1.9),
-    ...bitts([[37.4, 5.7]], WELL, 0.45),
+    ...mooringBitts([[37.4, 5.7]], WELL, 0.45),
     // The bridge house: its sides, the wooden boat deck, and two 3-inch guns at its after corners behind a splinter screen.
     { kind: 'block', rect: [39.9, 64.6, -6.42, 6.42], z0: WELL, z: BOATS - 1, colour: 'steel' },
     { kind: 'deck', id: 'boats', surface: 'planking', z0: BOATS - 1, z: BOATS, half: [[39.9, 0], [39.9, 6.42], [64.6, 6.42], [64.6, 0]] },
@@ -97,7 +98,7 @@ export const hogIslander: ShipRecord = {
     light(48.15, 1.65, 30, 60),
     { kind: 'funnel', circle: [51.75, 0, 0.82], z: 51, blackTop: true },
     { kind: 'block', capsule: [50.95, 52.6, 1.35, 1.75], z0: BOATS + 4, z: BOATS + 5.5, colour: 'upperLight', mirror: true },
-    boat(46.7, 53.4, 5.85, 1.85, BOATS + 1.5, BOATS + 6, { sharp: true }),
+    coveredBoat(46.7, 53.4, 5.85, 1.85, BOATS + 1.5, BOATS + 6, { sharp: true }),
     // Two more 3-inch guns amidships, each in a screen that stands out over her side.
     { kind: 'block', poly: [[54.35, 7.05], [54.35, 5.1], ...curve([[54.6, 4.3], [55.4, 3.4], [56.4, 3.18], [57.4, 3.4], [58.2, 4.3]]), [58.45, 5.1], [58.45, 7.05]], z0: BOATS, z: BOATS + 4, colour: 'upper', wall: 0.14, receives: true, mirror: true },
     threeInch(56.4, 5.62, 0),
@@ -115,13 +116,13 @@ export const hogIslander: ShipRecord = {
     { kind: 'block', rect: [60.1, 61, -0.55, 0.55], z0: TOP, z: TOP + 6, colour: 'upperLight' },
     { kind: 'block', circle: [64.75, 0, 0.32], z0: TOP, z: TOP + 6, colour: 'upperLight' },
     // The forward well: hatches 2 and 1, the foremast and its winches, and a raft at either side.
-    ...bitts([[68.5, 5.6], [87.2, 4.1]], WELL, 0.45),
-    ...hatch(65.9, 73.9, 2.9, WELL),
+    ...mooringBitts([[68.5, 5.6], [87.2, 4.1]], WELL, 0.45),
+    ...cargoHatch(65.9, 73.9, 2.9, WELL),
     ...winches(75.2, [1.35], WELL),
     ...mastHouse(77.3),
     mast(77.25, 79, 57),
     ...winches(79.05, [1.35], WELL),
-    ...hatch(80.5, 88.05, 2.9, WELL),
+    ...cargoHatch(80.5, 88.05, 2.9, WELL),
     ...derricks(76.5, 66.2, 1.4, 3.2, 19),
     ...derricks(78.1, 88.9, 1.4, 3.2, 19),
     { kind: 'block', capsule: [76, 78.6, 5.2, 5.95], z0: WELL + 1, z: WELL + 9, colour: 'boat', mirror: true },
@@ -130,7 +131,7 @@ export const hogIslander: ShipRecord = {
     { kind: 'block', half: [[88.2, 0], [88.2, 3.15], [92.8, 3.22], ...curve([[93, 3.22], [94.2, 2.92], [95.25, 2.35]]), [94.3, 1.18], [94.3, 0]], z0: 26, z: 30.5, colour: 'upper', wall: 0.14, receives: true },
     ...fiveInch(92.55, 0, 27.5),
     { kind: 'block', rect: [88.4, 89.2, -2, -1], z0: 27, z: 30, colour: 'upperLight' },
-    ...bitts([[93.4, 3.75], [96, 2.3]], FORECASTLE, 0.5),
+    ...mooringBitts([[93.4, 3.75], [96, 2.3]], FORECASTLE, 0.5),
     { kind: 'block', capsule: [96.3, 97.9, 0.45, 0.85], z0: FORECASTLE, z: FORECASTLE + 1, colour: 'upperLight', mirror: true },
     ...vents([[98.7, 0]], FORECASTLE, 5),
   ],

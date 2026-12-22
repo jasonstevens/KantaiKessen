@@ -68,9 +68,49 @@ There are no hit points: a ship's state is its compartments and systems.
   ordered flooded, and never enough to roll her the other way), flooding a magazine with fire at it, jettisoning
   torpedoes with fire near the mounts, and abandoning ship. On a ship the player is conning each is a "Captain's
   decision needed" alert with a deadline, after which the ship decides; on any other the ship decides at once.
+- **A large torpedo** (22 December 2026) that opens a ship's vitals springs the bulkheads two sections to either side, so
+  she goes on flooding until they are shored; shakes systems out two sections off; often sets her oil alight; and one
+  time in four, by its size, sets off a magazine it opens. One Type 93 sinks a cruiser now and then, two mostly do
+  (of eight cruisers hit once in 1942 and 1943, Java and De Ruyter sank). Chances are Claude's calls.
+- **Torpedoes on deck** go up when a shell bursts among loaded tubes (12% for oxygen torpedoes, 6% for others) or fire
+  reaches them, and open her side. Putting them over the side takes two minutes.
+- **A carrier's hangar** alight from end to end is fought for four hours with water on the fire main, an hour without,
+  before she is given up, and burns three times as long as other spaces: Akagi, hit at 10:26 with her main pump gone,
+  was cleared of most of her crew at 13:50. From July 1942 Japan's carriers drain their petrol lines, as Shokaku did at Santa
+  Cruz, and a hit feeds their hangar fires 0.4 as much. The times and shares, and that date, are Claude's calls.
 - **Losses:** a magazine reached by a hit or by fire may explode; a ship abandoned is no longer fought for.
 - **Not built:** smoke, shoring, doors left open in a surprised ship, crews' damage control by navy and date
-  (`crews/`), jettisoning depth charges or aircraft, slowing to fight fires, reboarding, the admiral's stand-by,
-  tow and scuttle, and the repair bill.
+  (`crews/`), jettisoning depth charges or aircraft, slowing to fight fires, and the repair bill.
 - **Judgement, not record:** the rates of flooding, fire and repair, the chances a hit disables a system, and
-  the magazine risk. The classes' `layout` figures are still mostly inferred (`doc/data/sources.md`).
+  the magazine risk. The classes' `layout` figures are still partly inferred; each class's notes say which
+  (`doc/data/sources.md`).
+
+## Ships disabled (22 December 2026)
+
+`src/sim/combat/disabled.ts`, looked at every five minutes. It holds for any ship at sea, carriers left burning by an air
+attack among them. The rules and figures are Claude's calls.
+
+- **Who.** A ship that is abandoned and afloat, or that can't make 5 knots (or 40% of her best, if that is less). She is
+  dealt with once no gun has fired in the action for ten minutes.
+- **She is left behind.** Her force sails on. She lies where she is as a force of her own, "{ship}, disabled", with a
+  destroyer or escort to stand by her where the force has one, and any admiral aboard her shifts his flag. Until
+  something is done with her that force can't be given a route.
+- **Her admiral is asked** (the alert "Ship disabled", which stops the clock as installed), with an hour to answer:
+  - **Sink her.** Her men are taken off, and half an hour later the ship standing by finishes her, or her own crew does
+    where there is none.
+  - **Tow her.** The heaviest ship within 25 miles that could tow her takes her in tow for the nearest port: a cruiser
+    or smaller, at least a fifth of her weight, able to make 12 knots, not in action or towing already. They make 8
+    knots, or 5 where the tower is much the lighter. An abandoned ship can be towed only if a party can go back aboard:
+    her list under 18°, her fires burnt low, and a third of her reserve buoyancy left. The party is small.
+  - **Stand by her.** The ship with her passes over hoses, pumps and power: she has a working fire main and one more
+    pump. A party goes back aboard an abandoned ship as soon as one can. The question comes again after six hours.
+- **The staff** decides for the forces it runs, for the enemy, and for a player who doesn't answer. It tows a ship when a
+  port is within 900 miles, none of the enemy's ships has been seen within 60 miles in three hours, and she isn't
+  nearer an enemy airfield (inside 250 miles) than her own port. Otherwise it sinks an abandoned ship after an hour, or
+  a quarter of an hour with the enemy near, and an abandoned destroyer always. A large ship
+  afloat that could be towed but is still burning it waits on for up to twelve hours, unless she is alight from end to end or
+  settling. A ship still manned it stands by for
+  a day first, three hours with the enemy near.
+- **She steams again** if her people get her machinery going, and the force with her is free.
+- **Not built:** taking off a crew as men who are saved or lost, a tow parting in heavy weather, and the enemy boarding
+  a hulk.

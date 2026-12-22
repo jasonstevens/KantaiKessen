@@ -1,5 +1,5 @@
 import type { ShipRecord } from '../record.ts'
-import { curve } from './fittings.ts'
+import { curve } from './curve.ts'
 
 /**
  * The RO-100 class small submarines (Ko type), from ONI 222-J's line plan and side view of June 1945

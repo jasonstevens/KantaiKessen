@@ -1,5 +1,6 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { boat, curve, LINOLEUM, shieldGun, torpedoTubes } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, fittings, LINOLEUM, shieldGun } from './fittings.ts'
 
 /**
  * The Chidori class of torpedo boats, from the Navy Technical Department's general arrangement of the class at 1/200
@@ -50,7 +51,7 @@ export const chidori: ShipRecord = {
     shieldGun(35.9, 180, 8, FT),
 
     // The twin tube trained aft under its shield, the machine guns' platform over its breech, and the searchlight's.
-    ...torpedoTubes(48.6, 40.2, 2, 8, FT),
+    ...fittings(FT).tubes(40.2, 48.6, 8, 2, 180),
     { kind: 'block', half: [[43.4, 0], ...curve([[43.4, 1.1], [43.9, 1.5], [44.6, 1.65]]), [46.3, 1.55], [46.3, 0]], z0: 9.6, z: 13.2, colour: 'upper' },
     { kind: 'block', rect: [49.6, 51.2, -0.95, 0.95], z0: 8, z: 15.6, colour: 'upper' },
     { kind: 'block', half: [...curve([[48.1, 0], [48.35, 0.95], [49.1, 1.48], [49.8, 1.55]]), ...curve([[50.4, 1.5], [51.8, 1.72], [53.1, 1.2], [53.7, 0]])], z0: 14.6, z: 15.4, colour: 'steel', receives: true },
@@ -63,10 +64,10 @@ export const chidori: ShipRecord = {
     { kind: 'block', half: [[60.6, 0], [60.6, 1.08], [62.4, 1.08], ...curve([[62.4, 1.08], [63.6, 1.35], [64.8, 1.62]]), [66.2, 1.7], [66.2, 0]], z0: 8, z: 12, colour: 'upper', receives: true },
     { kind: 'funnel', oval: [55.8, 58.75, -0.8, 0.8], z: 27.5, blackTop: true },
     { kind: 'block', poly: [...curve([[54.4, 1.55], [55.6, 1.32], [56, 1.28]]), ...curve([[57.9, 1.28], [58.3, 1.35], [58.45, 1.55], [58.3, 1.76], [57.9, 1.84]]), ...curve([[56, 1.84], [55.6, 1.78], [54.4, 1.55]])], z0: 12, z: 14.2, colour: 'upperLight', mirror: true },
-    boat(48.9, 56.9, -3.35, 1.65, 9.5, 13.5),
-    boat(48.3, 55.4, 3.4, 2.05, 9.5, 14.5),
-    boat(58.95, 66.05, -2.95, 2.3, 10, 14.5),
-    boat(58.95, 66.05, 2.95, 2.3, 10, 14.5),
+    coveredBoat(48.9, 56.9, -3.35, 1.65, 9.5, 13.5),
+    coveredBoat(48.3, 55.4, 3.4, 2.05, 9.5, 14.5),
+    coveredBoat(58.95, 66.05, -2.95, 2.3, 10, 14.5),
+    coveredBoat(58.95, 66.05, 2.95, 2.3, 10, 14.5),
     { kind: 'block', circle: [48, -4, 0.3], z0: 8, z: 16, colour: 'upperLight' },
     { kind: 'jib', from: [48, -4], to: [47.2, -2.7], z: 16.5, width: 0.2, light: true },
     { kind: 'block', circle: [16, -3.95, 0.25], z0: 8, z: 14, colour: 'upperLight' },

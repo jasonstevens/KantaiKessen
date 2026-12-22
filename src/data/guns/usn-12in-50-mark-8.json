@@ -7,23 +7,135 @@
     {
       "kind": "armourPiercing",
       "weightKg": 517,
-      "burstingChargeKg": 7.8,
+      "burstingChargeKg": 7.9,
       "muzzleVelocityMps": 762
     },
     {
       "kind": "highExplosive",
       "weightKg": 426,
-      "burstingChargeKg": 36.3,
+      "burstingChargeKg": 36,
       "muzzleVelocityMps": 808
     }
   ],
-  "roundsPerMinute": 2.7,
+  "roundsPerMinute": 2.4,
   "maxRange": {
-    "yards": 38573,
+    "yards": 36774,
     "elevationDegrees": 45
   },
-  "published": [],
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.9,
+      "timeOfFlightSeconds": 5.07,
+      "angleOfFallDegrees": 2.05,
+      "strikingVelocityMps": 685
+    },
+    {
+      "rangeYards": 5000,
+      "sidePenetrationMm": 542,
+      "deckPenetrationMm": 13
+    },
+    {
+      "rangeYards": 8000,
+      "elevationDegrees": 4.11,
+      "timeOfFlightSeconds": 10.74,
+      "angleOfFallDegrees": 4.75,
+      "strikingVelocityMps": 611
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.36,
+      "timeOfFlightSeconds": 13.85,
+      "angleOfFallDegrees": 6.45,
+      "strikingVelocityMps": 577,
+      "sidePenetrationMm": 463,
+      "deckPenetrationMm": 32
+    },
+    {
+      "rangeYards": 12000,
+      "elevationDegrees": 6.71,
+      "timeOfFlightSeconds": 17.14,
+      "angleOfFallDegrees": 8.38,
+      "strikingVelocityMps": 545
+    },
+    {
+      "rangeYards": 15000,
+      "sidePenetrationMm": 395,
+      "deckPenetrationMm": 54
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 9.77,
+      "timeOfFlightSeconds": 24.36,
+      "angleOfFallDegrees": 13.05,
+      "strikingVelocityMps": 491
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 13.35,
+      "timeOfFlightSeconds": 32.43,
+      "angleOfFallDegrees": 18.8,
+      "strikingVelocityMps": 452,
+      "sidePenetrationMm": 323,
+      "deckPenetrationMm": 77
+    },
+    {
+      "rangeYards": 22000,
+      "elevationDegrees": 15.36,
+      "timeOfFlightSeconds": 36.82,
+      "angleOfFallDegrees": 22.03,
+      "strikingVelocityMps": 437
+    },
+    {
+      "rangeYards": 25000,
+      "sidePenetrationMm": 267,
+      "deckPenetrationMm": 102
+    },
+    {
+      "rangeYards": 26000,
+      "elevationDegrees": 19.96,
+      "timeOfFlightSeconds": 46.49,
+      "angleOfFallDegrees": 29.22,
+      "strikingVelocityMps": 418
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 25.62,
+      "timeOfFlightSeconds": 57.7,
+      "angleOfFallDegrees": 37.13,
+      "strikingVelocityMps": 412,
+      "sidePenetrationMm": 231,
+      "deckPenetrationMm": 130
+    },
+    {
+      "rangeYards": 32000,
+      "elevationDegrees": 29.05,
+      "timeOfFlightSeconds": 64.2,
+      "angleOfFallDegrees": 41.37,
+      "strikingVelocityMps": 415
+    },
+    {
+      "rangeYards": 34000,
+      "elevationDegrees": 33.22,
+      "timeOfFlightSeconds": 71.82,
+      "angleOfFallDegrees": 46.02,
+      "strikingVelocityMps": 422
+    },
+    {
+      "rangeYards": 35000,
+      "sidePenetrationMm": 187,
+      "deckPenetrationMm": 182
+    },
+    {
+      "rangeYards": 36774,
+      "elevationDegrees": 45.0,
+      "timeOfFlightSeconds": 91.25,
+      "angleOfFallDegrees": 56.47,
+      "strikingVelocityMps": 452
+    }
+  ],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com/Weapons/WNUS_12-50_mk8.php, read 22 December 2026), Tony DiGiulian, \"12\"/50 (30.5 cm) Mark 8\": AP Mark 18 1,140 lb with 17.4 lb burster, HC Mark 17 940 lb with 79.44 lb, 2,500 and 2,650 ft/s in a new gun, 2.4 to 3.0 rounds a minute, 166 rounds a gun; range table for AP Mark 18 after BuOrd OP 1188, p. 37 (36,774 yards at 45 degrees); penetration after Garzke and Dulin."
+  ],
+  "notes": "Rate of fire is the lower published figure."
 }

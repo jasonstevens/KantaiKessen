@@ -4,13 +4,13 @@
   "type": "repairShip",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 9140,
+    "standardTons": 9100,
     "fullLoadTons": 16200
   },
   "dimensions": {
-    "lengthM": 161.4,
-    "beamM": 22.3,
-    "draughtM": 7.1
+    "lengthM": 161.3,
+    "beamM": 22.4,
+    "draughtM": 7.2
   },
   "machinery": {
     "shaftHorsepower": 11000,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 19.2
   },
   "fuel": {
-    "tons": 2500,
-    "enduranceNmi": 12000,
+    "tons": 3766,
+    "enduranceNmi": 18000,
     "atKnots": 15
   },
   "armour": {
@@ -68,8 +68,8 @@
   },
   "crew": 1297,
   "sources": [
-    "Wikipedia, \"Vulcan-class repair ship\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 334-337: 9,100 tons standard, estimated; four 5 in/38.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 324-328: 529 ft 4 in by 73 ft 4 in, 23 ft 8 in; 16,200 tons at most; 19.2 knots on trial; 11,000 shp, two shafts, four boilers; 25,420 barrels of fuel oil; 53 officers and 1,244 men; four 5 in/38, four twin 40 mm."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. The 40 mm are 1945's; in January 1942 the book gives the 5 in alone. UNSURE: the 20 mm. INFERRED: the endurance, not found, is the earlier unsourced figure (12,000 nmi on 2,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

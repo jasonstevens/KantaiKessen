@@ -8,10 +8,10 @@
     "p-40n"
   ],
   "crew": 1,
-  "cruiseKnots": 220,
-  "maxKnots": 372,
-  "rangeNmi": 890,
-  "radiusNmi": 400,
+  "cruiseKnots": 169,
+  "maxKnots": 373,
+  "rangeNmi": 1564,
+  "radiusNmi": 585,
   "bombs": {
     "kg": 227,
     "count": 2
@@ -25,9 +25,11 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 8,
+  "airCombat": 9.5,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "J. Baugher, \"Republic P-47D Thunderbolt\": joebaugher.com/usaf_fighters/p47_4.html",
+    "Wikipedia, \"Republic P-47 Thunderbolt\", revision 1391023022, engine and wing.",
+    "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. VI, chapter 6 (tactical radius three-eighths to two-fifths of combat range): ibiblio.org/hyperwar/AAF/VI/AAF-VI-6.html"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: bomb load, the day it entered service. Radius: three-eighths of its range with drop tanks (1,564). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

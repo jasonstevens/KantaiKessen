@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { bitts, catwalk, hatch, mast, skylight, vents } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { mooringBitts, catwalk, cargoHatch, mast, skylight, vents } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The upper deck, the poop, the boat deck and the forecastle, in feet above the waterline. */
 const [DECK, POOP, BOATS, FORECASTLE] = [11, 17.5, 25.5, 21.5]
@@ -45,7 +46,7 @@ export const americanTanker: ShipRecord = {
     // The stern gun, with the capstans and bitts abaft the house.
     { kind: 'gun', x: 3.3, y: 0, r: 0.72, dir: 180, length: 3.1, z: 23 },
     { kind: 'block', circle: [5.4, 2.1, 0.36], z0: POOP, z: POOP + 3.4, colour: 'upperLight', mirror: true },
-    ...bitts([[4.15, 3]], POOP),
+    ...mooringBitts([[4.15, 3]], POOP),
     // The boat deck over the poop house, the 3-inch guns on their sponsons at its after corners.
     { kind: 'block', half: [[7.65, 0], [7.65, 4.95], [10, 5.24], [12, 5.42], [15, 5.65], [18, 5.82], [22, 5.98], [25, 6.08], [29.45, 6.2], [29.45, 0]], z0: POOP, z: BOATS, colour: 'steel', receives: true },
     { kind: 'block', poly: [[7.65, 2.3], ...curve([[7.45, 2.4], [7.08, 3.1], [7.12, 4.1], [7.5, 4.8]]), ...curve([[8.3, 5.2], [9.3, 5.22], [10.2, 4.7], [10.7, 3.9], [10.72, 3.1]]), [10.3, 2.3]], z0: BOATS, z: BOATS + 3.5, colour: 'upper', wall: 0.13, receives: true, mirror: true },
@@ -54,8 +55,8 @@ export const americanTanker: ShipRecord = {
     ...vents([[12.95, 1.8]], BOATS, 13),
     ...skylight(13.35, 15.9, 1.02, BOATS, 3),
     { kind: 'block', rect: [12.35, 13.15, -1, 1], z0: BOATS, z: BOATS + 3, colour: 'upper' },
-    boat(13.4, 19.85, -4.28, 1.95, 28, 32.5),
-    boat(12.95, 21.2, 4.15, 2.05, 28, 32.5),
+    coveredBoat(13.4, 19.85, -4.28, 1.95, 28, 32.5),
+    coveredBoat(12.95, 21.2, 4.15, 2.05, 28, 32.5),
     // The 20 mm platform on its house over the machinery hatch, its ready service boxes in the middle.
     { kind: 'block', half: [[15.45, 0], [15.45, 1.5], ...curve([[15.5, 1.85], [15.85, 2.25], [16.4, 2.48]]), ...curve([[19, 3.22], [19.7, 3.18], [20.2, 2.75], [20.4, 1.9]]), [20.45, 0]], z0: BOATS + 6, z: 38, colour: 'upper', wall: 0.13, receives: true },
     { kind: 'block', rect: [18.15, 19.95, 0.06, 0.92], z0: 38, z: 40.5, colour: 'upperLight', mirror: true },
@@ -85,14 +86,14 @@ export const americanTanker: ShipRecord = {
     ...mastWinch(80.8),
     { kind: 'jib', from: [79.6, 0.4], to: [88.9, 2.6], z: 24, width: 0.26, light: true },
     { kind: 'jib', from: [79.6, -0.4], to: [85, -1.2], z: 24, width: 0.26, light: true },
-    ...bitts([[34.4, 6], [51.2, 5.95], [70.1, 5.55], [84.7, 5.3]], DECK, 0.5),
+    ...mooringBitts([[34.4, 6], [51.2, 5.95], [70.1, 5.55], [84.7, 5.3]], DECK, 0.5),
     ...vents([[79.05, 3.65], [84.3, 3.65]], DECK, 7),
     // The 3-inch guns forward of the bridge, on platforms at her sides.
     { kind: 'block', poly: [[72.45, 2.3], [76, 2.3], [76, 4.4], ...curve([[75.95, 4.7], [75.6, 5.55], [74.9, 6.12]]), ...curve([[73.6, 6.12], [72.85, 5.55], [72.5, 4.7]])], z0: DECK, z: 23.5, colour: 'upper', wall: 0.13, receives: true, mirror: true },
     { kind: 'gun', x: 74.2, y: 4.62, r: 0.5, dir: 0, length: 2.3, z: 26.5, mirror: true },
     // The bridge: the bridge deck with its whaleboats, the navigating bridge and its wings, and the pilot house top.
     { kind: 'block', half: [[59.25, 0], [59.25, 3.6], [58.7, 3.95], [58.7, 6.2], [67.4, 6.1], [67.4, 0]], z0: DECK, z: 24.5, colour: 'steel', receives: true },
-    boat(59.55, 65.1, 5.15, 1.62, 26, 30.5, { sharp: true, mirror: true }),
+    coveredBoat(59.55, 65.1, 5.15, 1.62, 26, 30.5, { sharp: true, mirror: true }),
     { kind: 'block', rect: [60.5, 67.3, -1.78, 1.78], z0: 24.5, z: 32.5, colour: 'upper', receives: true },
     { kind: 'block', half: [[60.9, 0], [60.9, 1.8], [65.6, 1.8], [65.6, 3.35], [66.2, 3.35], [66.2, 6.15], [67.5, 6.15], [67.5, 0]], z0: 31.5, z: 36, colour: 'upper', wall: 0.13, receives: true },
     { kind: 'block', rect: [63.4, 67.4, -1.74, 1.74], z0: 32.5, z: 41, colour: 'upper', receives: true },
@@ -102,13 +103,13 @@ export const americanTanker: ShipRecord = {
     { kind: 'block', circle: [66.4, 0, 0.24], z0: 43.5, z: 47, colour: 'upper' },
     { kind: 'mast', x: 59.55, y: 0, legs: [], z: 68, platform: 0.4, platformZ: 66 },
     // The dry cargo hatch, the house at the forecastle's break, and the forward 5-inch gun on its round platform.
-    ...hatch(85.4, 87.3, 1.8, DECK),
+    ...cargoHatch(85.4, 87.3, 1.8, DECK),
     { kind: 'block', rect: [87.65, 89.4, -1.8, 1.8], z0: DECK, z: 28, colour: 'upper', receives: true },
     { kind: 'block', half: [[87.65, 0], [87.65, 1.85], [89.6, 1.85], ...curve([[89.65, 1.85], [90.3, 2.32], [91.9, 2.82], [93.6, 2.25], [94.7, 0]])], z0: 27.5, z: 32, colour: 'upper', wall: 0.14, receives: true },
     { kind: 'gun', x: 91.9, y: 0, r: 0.72, dir: 0, length: 4, z: 34.5 },
     light(89.95, 3.3, 27.5, 45),
     // On the forecastle: ventilators, bitts and the capstans.
-    ...bitts([[93.2, 4.15]], FORECASTLE, 0.5),
+    ...mooringBitts([[93.2, 4.15]], FORECASTLE, 0.5),
     { kind: 'block', rect: [96.9, 97.5, 0.95, 1.6], z0: FORECASTLE, z: FORECASTLE + 4, colour: 'upperLight', mirror: true },
     { kind: 'block', circle: [97.9, 0.45, 0.3], z0: FORECASTLE, z: FORECASTLE + 3.4, colour: 'upperLight', mirror: true },
   ],

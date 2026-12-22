@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { hatch, skylight, vents } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { cargoHatch, skylight, vents } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** The shelter, after, forward and boat decks, the tops of the houses, and the top of the officers' house, in feet above the waterline. */
 const [SHELTER, AFTER, FORWARD, BOATS, HOUSES, OFFICERS] = [21, 29, 34, 36, 44, 56]
@@ -45,17 +46,17 @@ export const britishTroopship: ShipRecord = {
     { kind: 'block', circle: [2.35, 0, 0.3], z0: SHELTER, z: SHELTER + 3.5, colour: 'upperLight' },
     // Over the stern: the docking bridge, five boats, the companion and hatches 5 to 3 between four cranes.
     { kind: 'block', capsule: [3.85, 4.5, -3.15, 3.15], z0: AFTER + 7, z: AFTER + 9, colour: 'upper' },
-    boat(5.2, 9.9, 3.72, 1.2, AFTER + 2, AFTER + 7, { sharp: true, mirror: true }),
-    boat(5.2, 10.2, 1.98, 1.55, AFTER + 2, AFTER + 7, { sharp: true, mirror: true }),
-    boat(5.9, 9.6, 0, 1.5, AFTER + 6, AFTER + 12, { sharp: true }),
+    coveredBoat(5.2, 9.9, 3.72, 1.2, AFTER + 2, AFTER + 7, { sharp: true, mirror: true }),
+    coveredBoat(5.2, 10.2, 1.98, 1.55, AFTER + 2, AFTER + 7, { sharp: true, mirror: true }),
+    coveredBoat(5.9, 9.6, 0, 1.5, AFTER + 6, AFTER + 12, { sharp: true }),
     { kind: 'block', rect: [9.7, 11, -0.85, 0.85], z0: AFTER, z: AFTER + 8, colour: 'upper' },
-    ...hatch(11.9, 14, 1.12, AFTER),
-    ...hatch(16.45, 19.4, 1.15, AFTER),
+    ...cargoHatch(11.9, 14, 1.12, AFTER),
+    ...cargoHatch(16.45, 19.4, 1.15, AFTER),
     ...crane(10.8, 2.55, [13.8, 1.75], AFTER),
     ...crane(18.4, 3.32, [15.5, 2.05], AFTER),
     // The boat deck from side to side of her, with nine lifeboats a side.
     { kind: 'deck', id: 'boats', surface: 'planking', z0: 19, z: BOATS, half: [...curve([[19.45, 0], [19.6, 2.2], [20.15, 4.7]]), [20.4, 5.35], [23.4, 5.5], [30, 5.72], [42, 5.8], [62, 5.78], [70, 5.62], [77.9, 5.42], ...curve([[78.3, 4.9], [78.95, 3], [79.5, 0]])] },
-    ...LIFEBOATS.map(([x0, x1]) => boat(x0, x1, 5.75, 1.4, BOATS + 1, BOATS + 6, { sharp: true, mirror: true })),
+    ...LIFEBOATS.map(([x0, x1]) => coveredBoat(x0, x1, 5.75, 1.4, BOATS + 1, BOATS + 6, { sharp: true, mirror: true })),
     { kind: 'mast', x: 21.6, y: 0, legs: [], z: 160, platform: 0.3, platformZ: 110 },
     // The long house on the boat deck, wider where the officers live and carried out to her sides at the bridge.
     { kind: 'block', half: [[22.05, 0], [22.05, 3.8], [69.05, 3.8], [69.05, 4.85], [75.4, 4.85], [75.4, 0]], z0: BOATS, z: HOUSES, colour: 'steel', receives: true },
@@ -85,13 +86,13 @@ export const britishTroopship: ShipRecord = {
     { kind: 'block', circle: [75.6, 0, 0.26], z0: OFFICERS, z: OFFICERS + 5, colour: 'upperLight' },
     { kind: 'searchlight', x: 77.65, y: 0, r: 0.3, z: OFFICERS + 5 },
     // The fore deck: hatch 2 between its cranes, the steerage entrance with the foremast through it, hatch 1.
-    ...hatch(80, 82.2, 1.1, FORWARD),
+    ...cargoHatch(80, 82.2, 1.1, FORWARD),
     ...crane(83.1, 3.05, [80.3, 1.85], FORWARD),
     { kind: 'block', half: [[82.95, 0], [82.95, 2.38], [86.05, 2.38], ...curve([[86.1, 2.36], [86.7, 1.3], [86.95, 0]])], z0: FORWARD, z: FORWARD + 8, colour: 'upper', receives: true },
     { kind: 'block', poly: [[84.55, -0.95], [85.15, -1.45], [85.6, -0.95], [85, -0.45]], z0: FORWARD + 8, z: FORWARD + 11, colour: 'upperLight', mirror: true },
     { kind: 'mast', x: 84, y: 0, legs: [], z: 161, platform: 0.5, platformZ: 78 },
     { kind: 'block', poly: [[85.2, 4.55], [85.36, 4.6], [87.05, 2.35], [86.9, 2.25]], z0: FORWARD, z: FORWARD + 3.5, colour: 'upperLight', mirror: true },
-    ...hatch(87.45, 89.7, 1.05, FORWARD),
+    ...cargoHatch(87.45, 89.7, 1.05, FORWARD),
     { kind: 'block', rect: [90.5, 91.7, 0.6, 1.8], z0: FORWARD, z: FORWARD + 0.8, colour: 'steel', mirror: true },
     { kind: 'block', circle: [91.1, 1.2, 0.36], z0: FORWARD, z: FORWARD + 3.5, colour: 'upperLight', mirror: true },
     { kind: 'chain', on: 'forward', points: [[91.5, 1], [96, 0.68]] },

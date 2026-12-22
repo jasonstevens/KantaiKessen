@@ -1,4 +1,5 @@
 import type { OffPlan, Part, Point } from '../record.ts'
+import { bittsAt, winchAt } from './fittings.ts'
 
 /** A merchant ship's cargo gear and deck fittings, each drawn the same way in every record that has one. */
 
@@ -6,19 +7,16 @@ import type { OffPlan, Part, Point } from '../record.ts'
  * A cargo hatch, tarpaulined inside its steel coaming, from x to x and `half` to either side of the centre line. A
  * warship's `deck` paint is her linoleum or her planking, so a merchant ship commissioned as one covers hers in `boat`.
  */
-export function hatch(x0: number, x1: number, half: number, deck: number, high = 3, cover: 'boat' | 'deck' = 'deck'): Part[] {
+export function cargoHatch(x0: number, x1: number, half: number, deck: number, high = 3, cover: 'boat' | 'deck' = 'deck'): Part[] {
   return [
     { kind: 'block', rect: [x0, x1, -half, half], z0: deck, z: deck + high, colour: 'steel' },
     { kind: 'block', rect: [x0 + 0.16, x1 - 0.16, 0.16 - half, half - 0.16], z0: deck + high, z: deck + high + 0.6, colour: cover },
   ]
 }
 
-/** Cargo winches at a station, one at each `y` and its fellow to port: a bed with its drum across it. */
+/** Cargo winches at a station, one at each `y` and its fellow to port. */
 export function winches(x: number, ys: readonly number[], deck: number): Part[] {
-  return ys.flatMap((y): Part[] => [
-    { kind: 'block', rect: [x - 0.42, x + 0.42, y - 0.5, y + 0.5], z0: deck, z: deck + 2, colour: 'upper', mirror: true },
-    { kind: 'block', rect: [x - 0.18, x + 0.18, y - 0.64, y + 0.64], z0: deck + 2, z: deck + 3.6, colour: 'upperLight', mirror: true },
-  ])
+  return ys.flatMap(y => winchAt(x, y, deck, 0.42, 0.64, { mirror: true }))
 }
 
 /** A pair of king posts, `y` to either side, joined by a bridge at their heads. */
@@ -75,20 +73,16 @@ export const TANK_LIDS: OffPlan = {
 }
 
 /** A 20 mm Oerlikon in a splinter-walled tub `r` in radius, standing on `z0`, its fellow to port drawn too. */
-export function oerlikon(x: number, y: number, z0: number, r = 0.95): Part[] {
+export function tubOerlikon(x: number, y: number, z0: number, r = 0.95): Part[] {
   return [
     { kind: 'tub', x, y, r, z0, z: z0 + 3.5, mirror: true },
     { kind: 'gun', x, y, r: 0.24, dir: y > 0 ? 90 : 270, length: 1.05, z: z0 + 4.4, mirror: true },
   ]
 }
 
-/** Mooring bitts: a pair of bollards on one bed, at each point and its fellow to port. */
-export function bitts(at: readonly Point[], deck: number, half = 0.6): Part[] {
-  return at.flatMap(([x, y]): Part[] => [
-    { kind: 'block', capsule: [x - half, x + half, y - 0.2, y + 0.2], z0: deck, z: deck + 0.6, colour: 'upper', mirror: true },
-    { kind: 'block', circle: [x - half * 0.6, y, 0.15], z0: deck + 0.6, z: deck + 2.6, colour: 'upperLight', mirror: true },
-    { kind: 'block', circle: [x + half * 0.6, y, 0.15], z0: deck + 0.6, z: deck + 2.6, colour: 'upperLight', mirror: true },
-  ])
+/** Mooring bitts at each point and their fellows to port, `half` the length of their base plate. */
+export function mooringBitts(at: readonly Point[], deck: number, half = 0.6): Part[] {
+  return at.flatMap(([x, y]) => bittsAt(x, y, deck, half, { mirror: true }))
 }
 
 /** Derrick posts standing apart, or tall ventilator trunks: one at each point and its fellow to port. */

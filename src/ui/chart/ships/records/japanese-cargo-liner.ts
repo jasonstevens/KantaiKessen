@@ -1,6 +1,6 @@
 import type { ShipRecord } from '../record.ts'
-import { derricks, hatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
-import { boat } from './fittings.ts'
+import { derricks, cargoHatch, kingPosts, mast, vents, winches, windlass } from './cargo.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The Japanese cargo liners, drawn as Nippon Yusen's six Nagara Maru class (Nagara, Nako, Naruto, Nojima, Noshiro and
@@ -25,12 +25,12 @@ export const japaneseCargoLiner: ShipRecord = {
     { kind: 'deck', id: 'wellFore', surface: 'steel', z0: 13, z: 17, hull: { from: 68.2, to: 89.8, inset: 0.12 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 15, z: 28, hull: { from: 89.8, to: 100, inset: 0.1 } },
     // Her six hatches.
-    ...hatch(10.6, 15.6, 2.15, 15.5),
-    ...hatch(20.6, 29, 2.3, 15.5),
-    ...hatch(32.8, 37.9, 2.45, 22),
-    ...hatch(58.4, 65.6, 2.45, 22),
-    ...hatch(71.2, 79, 2.45, 17),
-    ...hatch(84.6, 89, 2.2, 17),
+    ...cargoHatch(10.6, 15.6, 2.15, 15.5),
+    ...cargoHatch(20.6, 29, 2.3, 15.5),
+    ...cargoHatch(32.8, 37.9, 2.45, 22),
+    ...cargoHatch(58.4, 65.6, 2.45, 22),
+    ...cargoHatch(71.2, 79, 2.45, 17),
+    ...cargoHatch(84.6, 89, 2.2, 17),
     // The house: its long lower tiers to the ship's side, the bridge and its wings across her fore end, the wheelhouse.
     { kind: 'block', id: 'house', half: [[39, 0], [39, 4.3], [39.4, 4.3], [39.4, 6.42], [55.3, 6.42], [56.25, 2], [56.35, 0]], z0: 22, z: 38, colour: 'upper', receives: true },
     { kind: 'block', id: 'boatDeckHouse', rect: [40.2, 47.6, -3.6, 3.6], z0: 38, z: 44, colour: 'upper', receives: true },
@@ -43,7 +43,7 @@ export const japaneseCargoLiner: ShipRecord = {
     { kind: 'block', rect: [46.4, 47.3, 0.5, 2.1], z0: 44, z: 46.5, colour: 'upperLight' },
     ...vents([[48.5, 2.4], [48.5, 4.6]], 38, 13),
     ...vents([[40.7, 3.1]], 44, 7),
-    boat(40.4, 46.9, 5.5, 1.75, 38, 43.5, { sharp: true, mirror: true }),
+    coveredBoat(40.4, 46.9, 5.5, 1.75, 38, 43.5, { sharp: true, mirror: true }),
     // Her masts and king posts, and the winches and ventilators at their feet.
     mast(17.3, 110, 80),
     mast(81.6, 115, 80),

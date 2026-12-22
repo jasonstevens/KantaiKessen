@@ -1,6 +1,7 @@
 import type { ShipRecord } from '../record.ts'
-import { derricks, hatch, mast, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { derricks, cargoHatch, mast, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The Japanese freighters, drawn as the six ships of the Bordeaux Maru class (Bordeaux, Montreal, Nanman, Norfolk,
@@ -21,24 +22,24 @@ export const japaneseFreighter: ShipRecord = {
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 10, z: 14, hull: { from: 0, to: 92.4, inset: 0.12 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 12, z: 23, hull: { from: 91.4, to: 100, inset: 0.1 } },
     // Her six hatches: the small one between the houses is for her bunkers.
-    ...hatch(11.8, 19.3, 2.2, 14),
-    ...hatch(24.2, 30.9, 2.2, 14),
-    ...hatch(32.7, 38.5, 2.2, 14),
-    ...hatch(57, 61.3, 1.9, 15.5),
-    ...hatch(70.7, 77.6, 2.2, 14),
-    ...hatch(83.8, 89.2, 2.2, 14),
+    ...cargoHatch(11.8, 19.3, 2.2, 14),
+    ...cargoHatch(24.2, 30.9, 2.2, 14),
+    ...cargoHatch(32.7, 38.5, 2.2, 14),
+    ...cargoHatch(57, 61.3, 1.9, 15.5),
+    ...cargoHatch(70.7, 77.6, 2.2, 14),
+    ...cargoHatch(83.8, 89.2, 2.2, 14),
     // The poop house, its boat deck cut back round the stern, the steering house and boats on it.
     { kind: 'block', id: 'poopHouse', half: [[1.6, 0], ...curve([[1.6, 0.55], [1.85, 1.2], [2.35, 1.75], [3, 2.05], [3.7, 2.1]]), ...curve([[3.7, 4.45], [5, 5], [6.5, 5.42], [8, 5.68], [10.1, 5.88]]), [10.1, 0]], z0: 14, z: 23, colour: 'upper', receives: true },
     { kind: 'block', rect: [7.4, 10.1, -1.7, 1.7], z0: 23, z: 30, colour: 'upperLight' },
     { kind: 'block', rect: [3.7, 5.9, -0.9, 0.9], z0: 23, z: 26, colour: 'upperLight' },
-    boat(4.7, 9.4, 4.1, 1.55, 23, 27.5, { sharp: true, mirror: true }),
+    coveredBoat(4.7, 9.4, 4.1, 1.55, 23, 27.5, { sharp: true, mirror: true }),
     // The engine house amidships, her funnel at its fore end and the boats along it.
     { kind: 'block', id: 'engineHouse', half: [[39.7, 0], [39.7, 6.15], [52.8, 6.15], [52.8, 2.2], [55.6, 2.2], [55.6, 0]], z0: 14, z: 21, colour: 'upper', receives: true },
     { kind: 'block', id: 'casing', rect: [42.2, 53.8, -1.9, 1.9], z0: 21, z: 25, colour: 'upper', receives: true },
     { kind: 'funnel', circle: [51.6, 0, 1.38], z: 60, blackTop: true },
     { kind: 'block', rect: [43.2, 47.2, -0.9, 0.9], z0: 25, z: 28, colour: 'upperLight' },
-    boat(45.3, 49.9, 4.9, 1.7, 21, 26, { sharp: true, mirror: true }),
-    boat(40.5, 44.1, 4.95, 1.4, 21, 25.4, { sharp: true, mirror: true }),
+    coveredBoat(45.3, 49.9, 4.9, 1.7, 21, 26, { sharp: true, mirror: true }),
+    coveredBoat(40.5, 44.1, 4.95, 1.4, 21, 25.4, { sharp: true, mirror: true }),
     ...vents([[43.4, 2.6], [48.2, 2.6], [53.7, 1.5]], 21, 18),
     // The bridge, a tall block across the ship by itself, open wings before the wheelhouse.
     { kind: 'block', id: 'bridgeHouse', rect: [63, 69.4, -6.15, 6.15], z0: 14, z: 21, colour: 'upper', receives: true },

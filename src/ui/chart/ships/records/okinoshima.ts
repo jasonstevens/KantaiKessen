@@ -1,5 +1,5 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { curve } from './fittings.ts'
+import { curve } from './curve.ts'
 
 /** Her upper deck, above the water. */
 const UPPER = 15.4

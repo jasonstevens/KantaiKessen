@@ -1,5 +1,6 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { boat, curve, LINOLEUM, torpedoTubes } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, fittings, LINOLEUM } from './fittings.ts'
 
 /** One edge of the trough that brings the spare torpedoes to the tubes. */
 const rail = (points: Point[]): Part[] => points.slice(1).map((to, i): Part => ({ kind: 'line', on: 'linoleumAft', points: [points[i]!, to] }))
@@ -54,7 +55,7 @@ export const otori: ShipRecord = {
     closedGun(35.4, 180, 7.8),
 
     // The triple tube trained aft in its shield, the 40 mm's platform over its breech, and the searchlight's.
-    ...torpedoTubes(49, 40.3, 3, 7.8, 290.4),
+    ...fittings(290.4).tubes(40.3, 49, 7.8, 3, 180),
     { kind: 'block', half: [[41.65, 0], [41.65, 1.45], ...curve([[41.7, 1.7], [42.6, 1.98], [43.8, 2.2]]), ...curve([[45, 2.2], [45.3, 2], [45.75, 1.4]]), [45.8, 0]], z0: 9.4, z: 14.2, colour: 'upper' },
     { kind: 'block', rect: [49.7, 52, -0.85, 0.85], z0: 7.8, z: 14.6, colour: 'upper' },
     { kind: 'block', half: [...curve([[48.05, 0], [48.3, 0.95], [48.95, 1.6], [49.8, 1.8], [50.6, 1.6], [51.3, 1.12]]), ...curve([[51.6, 1.1], [52.5, 1.33], [53.4, 0.95], [53.75, 0]])], z0: 14.6, z: 15.4, colour: 'steel', receives: true },
@@ -66,10 +67,10 @@ export const otori: ShipRecord = {
     { kind: 'block', half: [...curve([[55.85, 0], [56.05, 1], [56.8, 1.9], [57.9, 2.3]]), ...curve([[60, 2.3], [61, 1.95], [61.75, 1], [61.95, 0]])], z0: 7.8, z: 12.6, colour: 'upper', receives: true },
     { kind: 'block', half: [[61.7, 0], [61.7, 1.05], [65, 1.05], ...curve([[65, 1.05], [66.2, 1.25], [67.4, 1.6]]), [68, 1.65], [68, 0]], z0: 7.8, z: 12.6, colour: 'upper', receives: true },
     { kind: 'funnel', oval: [56.3, 60.6, -0.97, 0.97], z: 27.5, blackTop: true },
-    boat(50.7, 57.4, -3.68, 1.75, 9.3, 13.3),
-    boat(48, 54.6, 3.38, 2.25, 9.3, 14),
-    boat(58.5, 65, -3.2, 2.3, 9.8, 14.4),
-    boat(58.7, 65.2, 3.1, 2.25, 9.8, 14.4),
+    coveredBoat(50.7, 57.4, -3.68, 1.75, 9.3, 13.3),
+    coveredBoat(48, 54.6, 3.38, 2.25, 9.3, 14),
+    coveredBoat(58.5, 65, -3.2, 2.3, 9.8, 14.4),
+    coveredBoat(58.7, 65.2, 3.1, 2.25, 9.8, 14.4),
     { kind: 'block', circle: [47.6, -4.35, 0.32], z0: 7.8, z: 15, colour: 'upperLight' },
     { kind: 'jib', from: [47.6, -4.35], to: [46.9, -3.15], z: 15.5, width: 0.2, light: true },
 

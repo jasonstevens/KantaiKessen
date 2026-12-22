@@ -1,5 +1,5 @@
 import type { OffPlan, Part, ShipRecord } from '../record.ts'
-import { boat, mountAbeam } from './fittings.ts'
+import { coveredBoat, mountAbeam } from './fittings.ts'
 
 /**
  * The Ukuru class escort (kaibokan), from the Imperial Navy's own completion drawing of Uku, 1/50: her outboard
@@ -69,9 +69,9 @@ export const ukuru: ShipRecord = {
     { kind: 'block', circle: [43.9, 0.95, 0.35], z0: 15, z: 18.5, colour: 'upper' },
 
     // Boats: the motor boat and a cutter to port, a cutter to starboard, with the plan's lockers abreast them.
-    boat(46.8, 54.6, -4.48, 2.35, 10, 17),
-    boat(54.8, 62.6, -4.24, 2.55, 10, 15.8),
-    boat(54.8, 62.6, 4.32, 2.55, 10, 15.8),
+    coveredBoat(46.8, 54.6, -4.48, 2.35, 10, 17),
+    coveredBoat(54.8, 62.6, -4.24, 2.55, 10, 15.8),
+    coveredBoat(54.8, 62.6, 4.32, 2.55, 10, 15.8),
     { kind: 'block', rect: [47.5, 51.1, 4.65, 5.25], z0: 8.3, z: 9.9, colour: 'upper' },
     { kind: 'block', rect: [46.4, 47.4, 4.4, 5.25], z0: 8.3, z: 11.3, colour: 'upper' },
 

@@ -1,5 +1,6 @@
 import type { OffPlan, Part, Point, ShipRecord } from '../record.ts'
-import { boat, curve, LINOLEUM, torpedoTubes } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, fittings, LINOLEUM } from './fittings.ts'
 
 const FT = 423.3
 
@@ -16,7 +17,7 @@ const BRIDGE: OffPlan = {
 
 /** One of her quintuple tubes: the bank trained aft under its shield, from the muzzles at x. */
 const quintuple = (x: number): Part[] => [
-  ...torpedoTubes(x + 6.7, x, 5, 9.8, FT),
+  ...fittings(FT).tubes(x, x + 6.7, 9.8, 5, 180, { boreIn: 24 }),
   { kind: 'block', half: [[x + 0.75, 0], [x + 0.75, 1.25], [x + 1.3, 1.65], ...curve([[x + 1.95, 1.95], [x + 2.3, 2.02], [x + 2.7, 2.03]]), [x + 4.1, 2.03], ...curve([[x + 4.3, 2], [x + 4.55, 1.8], [x + 4.6, 1.5]]), [x + 4.6, 0]], z0: 11.4, z: 18.4, colour: 'upper' },
 ]
 
@@ -88,8 +89,8 @@ export const shimakaze: ShipRecord = {
     { kind: 'block', half: [[56.3, 0], [56.3, 1.72], [58.2, 1.72], [59.2, 1.3], [65, 1.1], [65, 0]], z0: 9.8, z: 11, colour: 'upper', receives: true },
     { kind: 'block', half: [...curve([[58.6, 0], [58.85, 0.9], [59.35, 1.35], [60, 1.55]]), ...curve([[60, 1.55], [60.8, 1.35], [61.3, 1.08]]), [63.2, 1.02], [64.3, 0.9], [64.3, 0]], z0: 11, z: 20, colour: 'upper', receives: true },
     { kind: 'funnel', capsule: [59.6, 62.9, -0.95, 0.95], z: 38, grating: true },
-    boat(58.55, 64.15, -3.1, 1.6, 11.4, 16),
-    boat(57.85, 64.75, 3.25, 1.85, 11.4, 17),
+    coveredBoat(58.55, 64.15, -3.1, 1.6, 11.4, 16),
+    coveredBoat(57.85, 64.75, 3.25, 1.85, 11.4, 17),
 
     // The bridge: the galley under its after end, the house, the levels above it and the director on top.
     { kind: 'block', half: [[64.85, 0], [64.85, 1.75], [65.15, 2.08], [68.2, 2.08], [68.9, 1.65], [68.9, 0]], z0: 9.8, z: 17.2, colour: 'steel', receives: true },
@@ -99,7 +100,7 @@ export const shimakaze: ShipRecord = {
     { kind: 'block', half: [[68.1, 0], [68.1, 0.85], [69.5, 0.95], [70.1, 0.55], [70.1, 0]], z0: 36.6, z: 43.2, colour: 'upper', receives: true, offPlan: BRIDGE },
     { kind: 'block', capsule: [68.45, 68.95, -1.1, 1.1], z0: 43.2, z: 45.8, colour: 'upperLight', offPlan: BRIDGE },
     { kind: 'mast', x: 65.4, y: 0, legs: [[64.7, 1], [64.7, -1], [67.4, 0]], z: 71, platform: 0.3, platformZ: 57 },
-    boat(67, 72.2, 3.05, 1.55, 18.4, 22.4, { mirror: true }),
+    coveredBoat(67, 72.2, 3.05, 1.55, 18.4, 22.4, { mirror: true }),
 
     // The forecastle: No. 1 mount, the capstan and cables.
     turret(78.35, 0, 17.4),

@@ -1,6 +1,7 @@
 import type { ShipRecord } from '../record.ts'
-import { derricks, hatch, mast, vents, winches, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { derricks, cargoHatch, mast, vents, winches, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /**
  * The Japanese small freighters, drawn as the standard type D ship, the Amakasu Maru No. 1 class, about forty of which
@@ -21,15 +22,15 @@ export const japaneseSmallFreighter: ShipRecord = {
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 11, z: 20, hull: { from: 88.8, to: 100, inset: 0.12 } },
     { kind: 'block', half: [...curve([[86.8, 0], [86.85, 1.5], [87.3, 2.4], [88, 2.95], [88.9, 3.1]]), [88.9, 0]], z0: 11.7, z: 20, colour: 'steel', receives: true },
     // The long hatch between the houses and the short one forward.
-    ...hatch(35.3, 63.9, 4.25, 11.7),
-    ...hatch(77.2, 86.3, 4.25, 13),
+    ...cargoHatch(35.3, 63.9, 4.25, 11.7),
+    ...cargoHatch(77.2, 86.3, 4.25, 13),
     { kind: 'block', rect: [64.2, 66.5, -1.75, 1.85], z0: 11.7, z: 18.7, colour: 'upper' },
     // The engine house: the boat deck rounded over the stern, the casing and funnel, the bunker hatches either side.
     { kind: 'block', id: 'boatDeck', half: [...curve([[6.6, 0], [6.75, 0.85], [7.2, 1.5], [8, 1.95]]), ...curve([[8, 6.25], [11, 6.75], [15, 7.05], [22.2, 7.28]]), [22.2, 2.35], [28.2, 2.35], [28.2, 0]], z0: 16.5, z: 25.6, colour: 'upper', receives: true },
     { kind: 'block', rect: [23.4, 27.7, 3.5, 6.05], z0: 16.5, z: 19, colour: 'steel', mirror: true },
     { kind: 'funnel', circle: [24.2, 0, 1.75], z: 55, blackTop: true },
     { kind: 'block', rect: [14, 17.9, -1.4, 1.4], z0: 25.6, z: 27.8, colour: 'upperLight' },
-    boat(10.5, 19.3, 4.75, 2.25, 25.6, 30.6, { sharp: true, mirror: true }),
+    coveredBoat(10.5, 19.3, 4.75, 2.25, 25.6, 30.6, { sharp: true, mirror: true }),
     ...vents([[18.8, 1.1], [19.8, 1.9], [27.8, 1.6]], 25.6, 12),
     { kind: 'block', rect: [20, 21.1, 5.6, 6.7], z0: 25.6, z: 29, colour: 'upper' },
     // The bridge: its lower house to her sides, the cabins, the wheelhouse and wings; her one boat there is to port.
@@ -37,7 +38,7 @@ export const japaneseSmallFreighter: ShipRecord = {
     { kind: 'block', id: 'bridgeMid', half: [[70.9, 0], [70.9, 4.1], [76.8, 4.1], [76.8, 0]], z0: 17.6, z: 27.5, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge', half: [[75.4, 0], [75.4, 7.42], [76.8, 7.42], [76.8, 0]], z0: 17.6, z: 30.5, colour: 'upper', wall: 0.2, receives: true },
     { kind: 'block', id: 'wheelhouse', half: [[70.9, 0], [70.9, 2.25], [73.1, 2.25], [73.1, 4.05], [76.7, 4.05], [76.7, 0]], z0: 27.5, z: 35, colour: 'upperLight', receives: true },
-    boat(69.7, 74.9, -6.3, 1.45, 17.6, 22.6, { sharp: true }),
+    coveredBoat(69.7, 74.9, -6.3, 1.45, 17.6, 22.6, { sharp: true }),
     // Masts, winches and derricks.
     mast(31.9, 80, 61.5),
     mast(89.4, 80, 61.5),

@@ -1,6 +1,7 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { catwalk, derricks, hatch, mast, skylight, tankLids, vents, windlass } from './cargo.ts'
-import { boat, curve } from './fittings.ts'
+import { catwalk, derricks, cargoHatch, mast, skylight, tankLids, vents, windlass } from './cargo.ts'
+import { curve } from './curve.ts'
+import { coveredBoat } from './fittings.ts'
 
 /** Cargo pipes along the tank deck, a pair just off the centre line, with their crossings to the loading valves. */
 const pipes = (from: number, to: number, deck: number, crossings: readonly number[]): Part[] => [
@@ -44,8 +45,8 @@ export const kawasakiTanker: ShipRecord = {
     ...skylight(20, 24.3, 1.35, 32.5, 4),
     { kind: 'block', rect: [25.05, 27.05, -1.2, 1.2], z0: 32.5, z: 39, colour: 'upperLight', receives: true },
     { kind: 'funnel', circle: [17.2, 0, 1.5], z: 56, blackTop: true },
-    boat(18.3, 24.2, 4.75, 1.6, 27.5, 32.5, { sharp: true, mirror: true }),
-    boat(25, 28.5, 4.75, 1.35, 27.5, 32, { sharp: true, mirror: true }),
+    coveredBoat(18.3, 24.2, 4.75, 1.6, 27.5, 32.5, { sharp: true, mirror: true }),
+    coveredBoat(25, 28.5, 4.75, 1.35, 27.5, 32, { sharp: true, mirror: true }),
     ...vents([[20.4, 1.75], [23.9, 1.75]], 32.5, 11),
     ...vents([[18.8, 2.7], [16.5, 2.7], [13.2, 1.5]], 26, 13),
     ...vents([[11, 1.4], [6.4, 1.2]], 20, 6),
@@ -76,7 +77,7 @@ export const kawasakiTanker: ShipRecord = {
     ...pipes(69.6, 83, 10, [71.4, 75.4, 80.6]),
     ...tankLids([73.4, 77, 79.2, 82.4], 3.75, 10),
     ...catwalk(69.4, 91.1, 10, 18.6, -2.5, 0.3),
-    ...hatch(84.4, 88.4, 1.35, 10, 6),
+    ...cargoHatch(84.4, 88.4, 1.35, 10, 6),
     mast(77.6, 94, 60),
     ...derricks(78, 89.6, 0.6, 0.9, 23),
     ...vents([[82, 1.7]], 10, 18),

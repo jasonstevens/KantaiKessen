@@ -18,9 +18,9 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 6,
+  "airCombat": 5.5,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Wikipedia, \"Grumman F4F Wildcat\", revision 1391085094, aboard Furious in July 1941."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE, still from memory: cruising speed, maximum speed, range, radius, fixed guns, armour and tank protection. Weight for the rating is the Hurricane IIC's. \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

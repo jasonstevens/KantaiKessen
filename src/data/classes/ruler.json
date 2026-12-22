@@ -10,18 +10,18 @@
   "dimensions": {
     "lengthM": 151,
     "beamM": 21.2,
-    "draughtM": 7.9
+    "draughtM": 7.8
   },
   "machinery": {
     "shaftHorsepower": 8500,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 18
+    "maxSpeedKnots": 17
   },
   "fuel": {
-    "tons": 3160,
-    "enduranceNmi": 26300,
-    "atKnots": 15
+    "tons": 3420,
+    "enduranceNmi": 27060,
+    "atKnots": 15.2
   },
   "armour": {
     "belt": 0,
@@ -74,8 +74,9 @@
   },
   "crew": 646,
   "sources": [
-    "Wikipedia, \"Ruler-class escort carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Ruler-class escort carrier\" (read 22 December 2026): 11,420 tons, 25 ft 6 in, 17 knots; two 5 in/38, eight twin 40 mm and twenty 20 mm; 24 aircraft, two lifts; 646 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 82-87, 98-101: Bogue, her American half-sister: 8,500 shp on one shaft, two boilers.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CVE9 class, Bogue: 27,060 nmi at 15.2 knots on 3,420 tons of oil."
   ],
-  "notes": "Entered from memory, with no source open: UNSURE. American Bogue-class hulls lent to the Royal Navy; stands for the Attacker class too. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "American Bogue-class hulls lent to the Royal Navy; stands for the Attacker class too. Fuel and power are Bogue's. UNSURE, not found: the full load of 15,390 tons and the flight deck's size. INFERRED: one boiler room and one engine room."
 }

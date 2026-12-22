@@ -1,5 +1,6 @@
 import type { ShipRecord } from '../record.ts'
-import { boat, curve, LINOLEUM, shieldGun, torpedoTubes } from './fittings.ts'
+import { curve } from './curve.ts'
+import { coveredBoat, fittings, LINOLEUM, shieldGun } from './fittings.ts'
 
 /**
  * The Minekaze class, from the Navy Technical Department's general arrangement of the class, 1/192
@@ -34,15 +35,15 @@ export const minekaze: ShipRecord = {
     shieldGun(18.2, 180, 17.3, FT),
     { kind: 'block', circle: [21, 0, 1.05], z0: 17.3, z: 24.4, colour: 'upper', receives: true },
     { kind: 'gun', x: 21, y: 0, r: 0.25, dir: 180, length: 0.9, z: 26.5 },
-    ...torpedoTubes(21.4, 28.4, 2, 10, FT),
+    ...fittings(FT).tubes(21.4, 28.4, 10, 2, 0),
     { kind: 'mast', x: 28.6, y: 0, legs: [], z: 63, platform: 0.3, platformZ: 59 },
 
     // The searchlight's stand between the after tubes, a boat each side of it.
     { kind: 'block', half: [[28.9, 0], [28.9, 1.75], [31.4, 1.75], [31.4, 0]], z0: 10, z: 18.8, colour: 'upper', receives: true },
     { kind: 'searchlight', x: 30.3, y: 0, r: 0.75, z: 25.5 },
-    boat(27.5, 33.6, -3.12, 1.45, 11.5, 15.8),
-    boat(27.5, 33.6, 3.12, 1.45, 11.5, 15.8),
-    ...torpedoTubes(33.7, 40.7, 2, 10, FT),
+    coveredBoat(27.5, 33.6, -3.12, 1.45, 11.5, 15.8),
+    coveredBoat(27.5, 33.6, 3.12, 1.45, 11.5, 15.8),
+    ...fittings(FT).tubes(33.7, 40.7, 10, 2, 0),
     // The rails that serve the tubes, along her port side.
     { kind: 'track', on: 'upper', from: 34.5, to: 62, y: -2.3 },
 
@@ -62,8 +63,8 @@ export const minekaze: ShipRecord = {
     { kind: 'funnel', capsule: [61.9, 65.1, -1.08, 1.08], z: 32.6, blackTop: true },
 
     // The cutters, and the bridge: its house, the chart house and the round-fronted compass bridge under canvas.
-    boat(63.8, 69.8, -2.72, 1.75, 11.5, 15.8),
-    boat(63.8, 69.8, 2.72, 1.75, 11.5, 15.8),
+    coveredBoat(63.8, 69.8, -2.72, 1.75, 11.5, 15.8),
+    coveredBoat(63.8, 69.8, 2.72, 1.75, 11.5, 15.8),
     { kind: 'block', id: 'bridge1', half: [[66, 0], [66, 1.6], [70.2, 1.6], [70.3, 3.55], [70.9, 3.05], [71.6, 2.7], [72.4, 2.5], [72.4, 0]], z0: 10, z: 17, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge2', half: [[66.7, 0], [66.7, 1.35], [70.4, 1.35], ...curve([[70.4, 2.75], [72, 2.5], [73, 1.75], [73.55, 0.85], [73.7, 0]])], z0: 17, z: 24, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge3', half: [[69.6, 0], ...curve([[69.6, 1.75], [71.4, 1.9], [72.5, 1.45], [73.05, 0.75], [73.2, 0]])], z0: 24, z: 30.5, colour: 'upperLight', wall: 0.12, receives: true },
@@ -72,7 +73,7 @@ export const minekaze: ShipRecord = {
     { kind: 'mast', x: 67.2, y: 0, legs: [], z: 74, platform: 0.35, platformZ: 52 },
 
     // The tubes in the well, and the first gun on the forecastle behind its curved breakwater.
-    ...torpedoTubes(74.4, 81, 2, 10, FT),
+    ...fittings(FT).tubes(74.4, 81, 10, 2, 0),
     shieldGun(83.2, 0, 17.2, FT),
     { kind: 'block', half: [...curve([[86.45, 0], [86.3, 0.8], [85.65, 1.95], [84.65, 2.95], [83.6, 3.65]]), ...curve([[83.75, 3.8], [84.85, 3.1], [85.9, 2.05], [86.58, 0.85], [86.72, 0]])], z0: 17.2, z: 19.8, colour: 'upperLight' },
     { kind: 'block', circle: [90.4, 0, 0.35], z0: 17.2, z: 20, colour: 'upper' },

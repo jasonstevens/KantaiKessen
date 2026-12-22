@@ -9,9 +9,9 @@
   ],
   "crew": 4,
   "cruiseKnots": 139,
-  "maxKnots": 230,
-  "rangeNmi": 1250,
-  "radiusNmi": 500,
+  "maxKnots": 229,
+  "rangeNmi": 1390,
+  "radiusNmi": 520,
   "bombs": {
     "kg": 227,
     "count": 4
@@ -28,7 +28,7 @@
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Wikipedia, \"Bristol Beaufort\", revision 1378385064."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: cruising speed, bomb load, the day it entered service, armour and tank protection. Radius: three-eighths of its range with its load (1,390). The speed is with a torpedo."
 }

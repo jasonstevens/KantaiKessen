@@ -4,24 +4,24 @@
   "type": "escort",
   "asOf": "1943-04-10",
   "displacement": {
-    "standardTons": 1253,
+    "standardTons": 1200,
     "fullLoadTons": 1590
   },
   "dimensions": {
     "lengthM": 93.3,
     "beamM": 11.2,
-    "draughtM": 2.7
+    "draughtM": 3.7
   },
   "machinery": {
     "shaftHorsepower": 6000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 21,
+    "maxSpeedKnots": 21.2,
     "diesel": true
   },
   "fuel": {
-    "tons": 280,
-    "enduranceNmi": 9100,
+    "tons": 262,
+    "enduranceNmi": 10800,
     "atKnots": 12
   },
   "armour": {
@@ -43,7 +43,7 @@
       "name": "1",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.14,
+      "station": 0.13,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.22,
+      "station": 0.197,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 85
@@ -61,7 +61,7 @@
       "name": "3",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.85,
+      "station": 0.818,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -96,10 +96,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 186,
+  "crew": 216,
   "sources": [
-    "Wikipedia, \"Edsall-class destroyer escort\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 234-235: the FMR type (Edsall) 306 ft by 36 ft 7 in, 12 ft 3 in at most; 1,200 tons standard and 1,590 full; 21.2 knots, 6,000 hp geared diesel; 1,959 barrels of diesel oil; three 3 in/50; 15 officers and 201 men.",
+    "Wikipedia, \"Edsall-class destroyer escort\", \"Template:Edsall class destroyer escort armament\" (read 22 December 2026): 10,800 nmi at 12 knots; one twin 40 mm, eight 20 mm, a triple torpedo tube."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The oil is worked from the barrels, 314 gallons to the ton as in FTP 218. UNSURE, not found: the engine rooms, given as two and two on the unit system. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

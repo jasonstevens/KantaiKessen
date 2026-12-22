@@ -41,17 +41,17 @@
   "main": [],
   "batteries": [
     {
-      "gun": "ijn-12cm-45-3rd-year-type",
+      "gun": "ijn-15cm-50-41st-year-type",
       "mounts": 2,
       "barrels": 1,
       "placing": "centreline",
-      "antiAircraft": false
+      "antiAircraft": true
     },
     {
-      "gun": "ijn-25mm-60-type-96",
+      "gun": "ijn-8cm-40-3rd-year-type",
       "mounts": 2,
-      "barrels": 2,
-      "placing": "sides",
+      "barrels": 1,
+      "placing": "centreline",
       "antiAircraft": true
     }
   ],
@@ -65,7 +65,8 @@
     "oilTons": 13000
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"川崎型油槽船\", and the works it cites (read 22 December 2026): the ships of about 10,000 gross tons, 152 m between perpendiculars, 20 m beam, one diesel, about 20 knots on trial.",
+    "Wikipedia, \"Kawasaki-type oiler\", and the works it cites (read 22 December 2026): about 10,000 bhp; Shinkoku Maru in 1941 two 15 cm, two 8 cm and two 7.7 mm; Kyokuto Maru in 1944 two 12 cm and sixteen 25 mm."
   ],
-  "notes": "The fast merchant tankers of about 10,000 gross tons that the fleet took up as oilers, among them the eight that fuelled the Carrier Striking Force; tonnage is a judgement. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The fast merchant tankers of about 10,000 gross tons that the fleet took up as oilers, among them the eight that fuelled the Carrier Striking Force. The guns are Shinkoku Maru's of 1941. Displacement, draught, fuel, endurance, crew and cargo are judgements (UNSURE); the speed is taken a knot under the trial figure. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }
