@@ -370,7 +370,20 @@ it" is the same code on the older damage model. Order and brackets as above, the
 | Santa Cruz | now | 0.03 (0.28) | 0.53 (0.02) | 34, 54 | 0.5 | 4.4 |
 | | without it | 0.01 (0.28) | 0.66 (0.00) | 35, 57 | 0.6 | 4.3 |
 
-CAUSES
+What the carriers were lost to, a seed: aircraft torpedoes, bombs, guns, scuttled. No bench has a submarine in it. "Before" and "after" are
+the first table's, over 30 seeds but for "after" on the two Coral Sea days, over 100.
+
+| Bench | Japan's before | after | now | Allies' before | after | now |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | 0.03, 0.03, **0.70**, 0.03 | 0.03, 0.04, **0.68**, 0.02 | 0, 0.61, 0, 0.05 | 0.07, 0.03, 0, 0 | 0.12, 0.04, 0, 0 | 0.03, 0, 0, 0 |
+| Coral Sea, 8 May | 0.17, 0, 0, 0 | 0.23, 0.01, **0.11**, 0.01 | 0.03, 0, 0, 0.04 | 0.67, 0.03, **0.03**, 0 | 0.51, 0.05, **0.01**, 0.01 | 0.76, 0.09, 0, 0.09 |
+| Eastern Solomons | 0.23, 0.17, 0, 0 | 0.47, 0.30, 0, 0 | 0.48, 0.28, 0, 0.02 | 0, 0, 0, 0 | 0.60, 0, 0, 0 | 0.41, 0, 0, 0.01 |
+| Midway | 1.50, 1.20, **0.30**, 0.60 | 1.90, 0.60, **0.10**, 0.50 | 1.20, 0.30, **0.01**, 0.18 | 0.17, 0, **0.03**, 0 | 0.20, 0, 0, 0 | 0.38, 0.02, 0, 0.02 |
+| Santa Cruz | 0.03, 0.03, 0, 0 | 0.30, 0, 0, 0 | 0.02, 0.01, 0, 0 | 1.10, 0.20, 0, 0 | 0.57, 0.13, 0, 0 | 0.47, 0.06, 0, 0 |
+
+So nine in ten of the Shohos "lost" on 7 May had been lost to the Support Group's guns. Now she is lost to bombs, in 61% of seeds, and guns are fired in 4 seeds
+of Midway's 100 and in none of the others'.
+
 The two damage models differ by no more than chance in most of these. The exceptions are Ryujo, lost in 78% of seeds from 90%, and Hiei at Santa Cruz, 28% from 46%.
 
 **A test that fails, and says so.** Santa Cruz's test asked for more than 60 Japanese aircraft. It was met with the Japanese
