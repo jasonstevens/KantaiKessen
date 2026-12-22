@@ -179,6 +179,15 @@ const TYPE_NAMES: Partial<Record<ShipType, string>> = {
   seaplaneTender: 'tender',
 }
 
+/** What the submarine war's log is told of (`scripts/submarineWatch.ts`). One per line, in name order. */
+export type SubmarineEvent =
+  | { kind: 'approach'; boats: TaskForce; target: TaskForce; nmi: number; knots: number; screen: number; night: boolean; chance: number; in: boolean }
+  | { kind: 'attack'; boats: TaskForce; target: TaskForce; boat: ShipState; ship: ShipState; type: ShipType; knots: number; night: boolean; fired: number; hits: number; duds: number }
+  | { kind: 'lost'; boats: TaskForce; target: TaskForce; boat: ShipState; hunters: number }
+
+/** Set by a script to follow the submarine war. It is only told: a war is the same with it on or off. */
+export const submarineLog: { on?: (event: SubmarineEvent) => void } = {}
+
 /** One boat's attack on a force within her reach. */
 function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState, target: TaskForce, nmi: number, night: boolean): void {
   const data = world.data
@@ -202,7 +211,9 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   // A force a boat has lately fired on is alert: zigzagging, its screen hunting.
   const alert = target.submarineAlert !== undefined && state.time - target.submarineAlert < AFTER_ATTACK_SECONDS ? ALERT_SHARE : 1
   const approach = (alert * Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - targetKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
-  if (roll() > approach) {
+  const gotIn = roll() <= approach
+  submarineLog.on?.({ kind: 'approach', boats, target, nmi, knots: targetKnots, screen, night, chance: approach, in: gotIn })
+  if (!gotIn) {
     // A force under way that she could not get in on has gone by: she is left astern of it.
     if (targetKnots >= PASSES_ABOVE_KNOTS) boats.passedBy = { taskForceId: target.id, time: state.time }
     return
@@ -232,6 +243,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
     hits++
     applyTorpedoHit({ state, world }, best.ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
   }
+  submarineLog.on?.({ kind: 'attack', boats, target, boat, ship: best.ship, type: best.type, knots: targetKnots, night, fired, hits, duds })
   const what = TYPE_NAMES[best.type] ?? best.type
   const name = shipRecord(data, best.ship.id)?.name ?? `a ${what}`
   const claimed = hits === 0 ? (duds > 0 ? 'torpedoes heard to hit and fail' : 'no hits') : hits === 1 ? 'one hit' : `${hits} hits`
@@ -262,6 +274,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   const escapes = (1 - huntKills(target.side, state.time)) ** hunters
   if (hunters > 0 && roll() > escapes) {
     sinkShip({ state, world }, boat, 'Depth charged')
+    submarineLog.on?.({ kind: 'lost', boats, target, boat, hunters })
     // Her own side learns only that she does not come back.
     const told = state.messages.findLast(message => message.kind === 'shipSunk' && message.shipId === boat.id)
     if (told) {
