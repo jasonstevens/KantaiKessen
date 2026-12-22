@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import { AUTOSAVE_REAL_MINUTES, AUTOSAVE_WAR_DAYS } from '../../worker/autosave.ts'
+import { AUTOSAVES_KEPT } from '../../worker/saves.ts'
 import { setHints, useHints } from '../help/hints.ts'
 import { resetStaffNotes } from '../help/staffNotes.ts'
+import { setAutosave, useAutosave } from '../save/autosaveSetting.ts'
 import { Switch } from '../symbols/Switch.tsx'
 import { whyTip } from '../help/tip.ts'
 
@@ -10,12 +13,23 @@ interface SettingsDialogProps {
 
 /** The game's own settings, kept in the browser for every war. The alerts have a dialog of their own, from the bell. */
 export function SettingsDialog({ onClose }: SettingsDialogProps) {
+  const autosave = useAutosave()
   const hints = useHints()
   const [reset, setReset] = useState(false)
   return (
     <div className="dialog-backdrop" onClick={event => event.target === event.currentTarget && onClose()}>
       <div className="dialog settings-dialog" role="dialog" aria-label="Settings">
         <h2>Settings</h2>
+        <div className="settings-row">
+          <Switch
+            label="Autosave"
+            className="layer-switch"
+            mark={<span className="switch-track" aria-hidden><span className="switch-knob" /></span>}
+            on={autosave}
+            onChange={setAutosave}
+          />
+          <p className="hint">The war is saved on its own every {AUTOSAVE_WAR_DAYS} days of the war, at least every {AUTOSAVE_REAL_MINUTES} minutes of play, and when you leave the page. The last {AUTOSAVES_KEPT} are kept among your saved games, beside your own saves and never over one.</p>
+        </div>
         <div className="settings-row">
           <Switch
             label="Hints"
