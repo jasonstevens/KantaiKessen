@@ -49,6 +49,7 @@ export function describeMessage(message: MessageView): string {
     case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
+    case 'bombardment': return `${message.taskForceName ? `${message.taskForceName} at ` : ''}${message.baseName ?? 'A base'}: ${message.detail}`
     case 'canalOpen': return 'The Panama Canal is open again.'
     case 'canalShut': return `The Panama Canal's locks are damaged: the canal is shut until about ${message.detail ?? 'their repair'}.`
     case 'contactIdentified': return `Contact ${message.contactId} identified: ${estimate}.`
@@ -114,6 +115,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   baseLost: 'bases',
   battleBegins: 'engagement',
   battleEnds: 'engagement',
+  bombardment: 'bases',
   canalOpen: 'bases',
   canalShut: 'bases',
   contactIdentified: 'contacts',
@@ -172,6 +174,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   baseLost: 'Base lost',
   battleBegins: 'Battle begins',
   battleEnds: 'Battle ends',
+  bombardment: 'Bombardment',
   canalOpen: 'Canal open',
   canalShut: 'Canal shut',
   contactIdentified: 'Contact identified',
@@ -233,6 +236,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   baseLost: 'urgent',
   battleBegins: 'urgent',
   battleEnds: 'notable',
+  bombardment: 'notable',
   canalOpen: 'notable',
   canalShut: 'urgent',
   contactIdentified: 'notable',

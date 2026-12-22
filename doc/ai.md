@@ -187,6 +187,17 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     fifth of which are found.
   - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer goes in by runs, 800 at
     the least in the first; if none has sailed in a fortnight it goes by transport if it can.
+- **Bombardments** (`src/sim/ai/bombardment.ts`, mission `bombard`; design 3.8; the firing is in
+  `simulation/gunnery.md`). At local noon, for a base being fought for with an enemy field of 20 aircraft or more at it or
+  within 170 miles that is not believed out, the staff sends heavy ships of 26 knots or more from within 1,300 miles, if
+  men wait to go in, or ships of its own have been sunk by bombs near that field in the last week.
+  - The fewest ships, heaviest first, whose rounds would keep the field out through the next day; or all there, if they
+    would do it real harm. Screened, or not sent. Weighed as any operation, and pulled out as a covering force is.
+  - It waits 200 miles off, goes in to be there three hours after dusk, and is out of his aircraft's reach at the speed it
+    came in.
+  - Up to two fast battleships are moved to the nearest harbour within 1,300 miles with 30,000 tons of oil for it.
+  - Where the shelling is to put the field out for the day, a transport convoy sails from the staging base to be there at
+    first light after. Three hours before, if the staff does not believe the field out until dusk, it turns back.
 - **Troop moves** (`src/sim/ai/redeploy.ts`; design 3.9). Men are brought to the staging base from the nearest base that
   can spare them, a convoy a day, until there are as many as are wanted ashore. Then formations the side's own plan has
   at another of its bases twelve days from now (`stations` in the data) are taken there, each whole. Two moves a day a
@@ -344,7 +355,7 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   - The numbers here are the builder's: the dates, the chances, the distances and the count of carriers.
 
 Not built: an estimate of the enemy's whole fleet from contacts and sinkings (the staff weighs a carrier action
-on the one contact report), bombardment missions, moving squadrons forward to new bases, and convoy routing by
+on the one contact report), moving squadrons forward to new bases, and convoy routing by
 threat. Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.

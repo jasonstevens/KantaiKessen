@@ -17,6 +17,7 @@ import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { splitCargo } from './logistics/supply.ts'
+import { endBombardment, orderBombardment } from './combat/bombard.ts'
 import { setLandOrders } from './ai/ashore.ts'
 import { rulePlan } from './ai/plans.ts'
 import type { ShipState, SimState, World } from './state.ts'
@@ -59,6 +60,7 @@ export type Command =
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number }
   | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'locks' | 'ships' }
+  | { type: 'OrderBombardment'; taskForceId: number; baseId: string; stop?: true }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
@@ -323,6 +325,13 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
+    case 'OrderBombardment': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      if (!command.stop) return done(orderBombardment(state, world, taskForce, command.baseId))
+      endBombardment(state, world, taskForce)
+      return { ok: true }
+    }
     case 'OrderSearch': {
       const valid = [command.fromBearing, command.toBearing].every(bearing => Number.isFinite(bearing) && bearing >= 0 && bearing <= 360) && Number.isFinite(command.rangeNmi)
       if (!valid) return refuse('A search needs its two bearings, 0 to 360, and a range.')
@@ -500,6 +509,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.route = []
       delete taskForce.convoy
       delete taskForce.landing
+      endBombardment(state, world, taskForce)
       delete taskForce.patrol
       return { ok: true }
     }
@@ -535,6 +545,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.route = route
       delete taskForce.convoy
       delete taskForce.landing
+      endBombardment(state, world, taskForce)
       delete taskForce.mission
       delete taskForce.patrol
       delete taskForce.staff

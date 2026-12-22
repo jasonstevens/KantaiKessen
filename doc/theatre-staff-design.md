@@ -1179,6 +1179,18 @@ aircraft the field truly held; the staff sends two such battleships where one's 
 through the day, never unscreened, never where the weighing says hold; a convoy turns back where the field is not
 believed out.
 
+**As built (step 8, 22 December 2026; the changes are Claude's calls).** `combat/bombard.ts` and `ai/bombardment.ts`.
+
+- The command is `OrderBombardment { taskForceId, baseId, stop? }`, as `bases-design.md` 4.0 has it, with only the airfield
+  as its target.
+- A ship of the Kongō class has 80 rounds a gun in the data, not the 100 this section reckoned with, so 0.6 of them would
+  be 768 rounds and not the 973 fired. The guns fire 61 rounds each instead, which is what those ships fired, and never
+  more than 77% of what a ship has.
+- The fast battleships go to their harbour on the staff's day (`dayOfHeavies`), and no slower ones.
+- "A convoy gathered and waiting" is men wanted ashore, `FEWEST_MEN` of them at the staging base.
+- The convoy timed on a bombardment is not held by its weighing, which counts his aircraft as they are when it sails;
+  the check before dawn is what stops it.
+
 ### 3.9 Troops: each formation's plan, and moves between bases
 
 File: `src/sim/ai/redeploy.ts`, with tests; `ai/theatre.ts` (`launch`, `expedition`, `hourOfMissions`).

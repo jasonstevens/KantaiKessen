@@ -607,6 +607,34 @@ export function bombsOnField(state: SimState, world: World, raid: Flight, part: 
 }
 
 /**
+ * What bombs or shells do to a field: aircraft on the ground wrecked, fewer where they are dispersed, and the field
+ * cratered. `effect` is in bombers that bomb well; `strafing` is the fighters shooting up the field. Returns the aircraft wrecked.
+ */
+export function damageField(state: SimState, baseId: string, effect: number, dispersed: boolean, strafing = 0): number {
+  let wrecked = 0
+  const key = homeKey({ baseId })
+  for (const own of state.squadrons) {
+    if (homeKey(own.home) !== key) continue
+    let up = 0
+    for (const flight of state.flights) if (isAirborne(flight)) for (const part of flight.parts) if (part.squadronId === own.id) up += part.count
+    const grounded = own.strength - up
+    const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effect * 0.008 + strafing * 0.004) * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
+    own.strength -= gone
+    wrecked += gone
+    // Those wrecked come first from flights not yet off.
+    for (const flight of state.flights) {
+      if (isAirborne(flight) || flight.phase === 'landing') continue
+      for (const part of flight.parts) if (part.squadronId === own.id) part.count = Math.min(part.count, Math.max(0, own.strength - up))
+    }
+  }
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  if (!base) return 0
+  base.airfieldDamage = Math.min(1, (base.airfieldDamage ?? 0) + effect * 0.008)
+  base.bombed = state.time
+  return wrecked
+}
+
+/**
  * A section's run on a base's airfield or its canal's locks: the base's fire, then each bomber that bombs well wrecks
  * aircraft on the ground and craters the field, or has its chance of a hit on a gate or a lock wall; or fighters
  * strafing the field. `dispersed`: the field was bombed before this raid, and its aircraft are dispersed and in pens.
@@ -629,24 +657,7 @@ export function runOnField(state: SimState, world: World, raid: Flight, section:
     run.claimed = run.bombHits
     return run
   }
-  let wrecked = 0
-  const key = homeKey({ baseId })
-  for (const own of state.squadrons) {
-    if (homeKey(own.home) !== key) continue
-    let up = 0
-    for (const flight of state.flights) if (isAirborne(flight)) for (const part of flight.parts) if (part.squadronId === own.id) up += part.count
-    const grounded = own.strength - up
-    const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effective * 0.008 + (strafing ? dropping : 0) * 0.004) * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
-    own.strength -= gone
-    wrecked += gone
-    // Those wrecked come first from flights not yet off.
-    for (const flight of state.flights) {
-      if (isAirborne(flight) || flight.phase === 'landing') continue
-      for (const part of flight.parts) if (part.squadronId === own.id) part.count = Math.min(part.count, Math.max(0, own.strength - up))
-    }
-  }
-  base.airfieldDamage = Math.min(1, (base.airfieldDamage ?? 0) + effective * 0.008)
-  base.bombed = state.time
+  const wrecked = damageField(state, baseId, effective, dispersed, strafing ? dropping : 0)
   run.wrecked = wrecked
   run.claimed = wrecked + chance(state, wrecked * 0.4)
   return run

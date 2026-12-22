@@ -17,6 +17,7 @@ export const MESSAGE_KINDS = [
   'baseLost',
   'battleBegins',
   'battleEnds',
+  'bombardment',
   'canalOpen',
   'canalShut',
   'contactIdentified',

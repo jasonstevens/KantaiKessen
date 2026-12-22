@@ -20,6 +20,9 @@ interface TaskForceMissionProps {
 function describeMission(mission: Mission, baseName: (id: string) => string, taskForceName: (id: number) => string): string {
   switch (mission.kind) {
     case 'barrier': return `Lying off ${baseName(mission.base)} by night to meet what comes, then back to ${baseName(mission.home)}.`
+    case 'bombard': return mission.fired
+      ? `Back to ${baseName(mission.home)} from ${baseName(mission.base)}.`
+      : `Going in by night to shell the airfield at ${baseName(mission.base)}, then back to ${baseName(mission.home)}.`
     case 'cover': return `Covering the landing at ${baseName(mission.base)}, then back to ${baseName(mission.home)}.`
     case 'escort': return `Joining ${taskForceName(mission.taskForceId)} as its escort.`
     case 'fuel': return `Taking oil to ${taskForceName(mission.taskForceId)}, then back to ${baseName(mission.home)}.`

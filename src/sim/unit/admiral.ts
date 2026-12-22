@@ -219,7 +219,7 @@ const OBJECTIVE_WEIGHTS = [0.25, 0.5, 0.75]
  * The staff gives a flag officer to a force it sends out on these: the real commands. A run of men and supplies to
  * a base is routine and has none, but for the one kind history led with an admiral ("RUN_UNDER_FLAG").
  */
-export const FLAG_MISSIONS: ReadonlySet<string> = new Set(['barrier', 'cover', 'hunt', 'intercept', 'invade', 'raid', 'run'])
+export const FLAG_MISSIONS: ReadonlySet<string> = new Set(['barrier', 'bombard', 'cover', 'hunt', 'intercept', 'invade', 'raid', 'run'])
 /** The ships of a force whose number and kind decide the grade the staff wants for it: its carriers and battleships. */
 const CAPITAL_SHIPS: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'fleetCarrier', 'lightCarrier'])
 export const CARRIER_TYPES: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])

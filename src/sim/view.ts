@@ -499,7 +499,7 @@ export interface MessageView extends Message {
 /** The view carries this many of the side's latest messages. */
 const MESSAGES_SHOWN = 200
 
-export interface TaskForceView extends Omit<TaskForce, 'orders'> {
+export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders'> {
   /** What its fuel will do for it at its present speed, and the staff's proposal for oil where it hasn't enough (`logistics/reach.ts`). */
   fuel: FuelOutlook & { proposal?: OilProposal; warning?: string }
   /** It has an oiler with oil aboard: other forces can meet it for oil. */
@@ -520,6 +520,8 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   alongside: number[]
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
+  /** The bombardment it is carrying out. */
+  bombarding?: { base: string; minutes: number; rounds: number }
   /** The troops it carries, by formation. */
   troops: TroopsView[]
   /** For a disabled ship it lies by: which ship could tow her and how fast, or why none can (`combat/disabled.ts`). */
@@ -1168,6 +1170,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           const record = world.data.bases[base.id]
           return (base.side !== side || base.ashore !== undefined) && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
         })?.id,
+        ...(taskForce.bombarding && { bombarding: { base: taskForce.bombarding.base, minutes: taskForce.bombarding.minutes, rounds: taskForce.bombarding.rounds } }),
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
         ...commanderView(state, world, taskForce),

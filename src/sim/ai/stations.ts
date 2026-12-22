@@ -6,11 +6,12 @@ import { classOf } from '../logistics/fuel.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
+import { BOMBARD_FROM_NMI, NIGHT_WORK_KNOTS, fieldToShell } from './bombardment.ts'
 import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
 import { DAY_DANGER_NMI } from './risk.ts'
 import { RUN_SHIPS } from './runs.ts'
-import { fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
+import { basesNear, fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
 
 /**
  * Where the gunships lie (`doc/ai.md`, "A contested base"): each side's staff keeps cruisers and destroyers at the
@@ -21,6 +22,8 @@ export const STATION_OIL_TONS = 10_000
 const RUN_REACH_NMI = 600
 const RUN_OIL_TONS = 2000
 const STATION_ODDS = 1
+const HEAVY_OIL_TONS = 30_000
+const HEAVIES_TOGETHER = 2
 const LEAST_CRUISERS = 2
 const LEAST_DESTROYERS = 4
 const MOST_CRUISERS = 8
@@ -198,6 +201,48 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
       order(state, world, force, { kind: 'retire', base: portId }, `The staff has sent cruisers and destroyers from ${nameOf(world, base.id)} to ${nameOf(world, portId)}, to be near the fighting.`)
       sail(state, world, force, record.position, base.id, 20)
       break
+    }
+  }
+}
+
+/**
+ * Fast battleships for a contest: up to two, from the nearest port that has them, to the nearest harbour with oil enough
+ * for them that is near enough to shell the enemy's field from in a night.
+ */
+export function dayOfHeavies(state: SimState, world: World, side: Side): void {
+  const data = world.data
+  const isFast = ({ ship, type }: { ship: ShipState; type: ShipType }): boolean => (type === 'battlecruiser' || type === 'battleship') && (classOf(data, ship.id)?.machinery.maxSpeedKnots ?? 0) >= NIGHT_WORK_KNOTS
+  for (const contest of state.contests) {
+    if (contest.side !== side) continue
+    delete contest.heavies
+    const field = contest.runs ? fieldToShell(state, world, contest) : undefined
+    const at = field && data.bases[field.id]?.position
+    if (!at) continue
+    const near = basesNear(state, world, side, at)
+    const port = near.find(({ base, nmi }) => {
+      const record = data.bases[base.id]
+      return nmi <= BOMBARD_FROM_NMI && record !== undefined && record.port !== 'anchorage' && !base.ashore && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
+    })
+    const record = port && data.bases[port.base.id]
+    if (!port || !record) continue
+    contest.heavies = port.base.id
+    const bound = state.taskForces.some(each => each.side === side && each.mission !== undefined && (each.mission.kind === 'bombard' || (each.mission.kind === 'retire' && each.mission.base === port.base.id)) && each.shipIds.some(id => isFast({ ship: { id } as ShipState, type: classOf(data, id)?.type as ShipType })))
+    if (bound || near.some(({ base, nmi }) => nmi <= BOMBARD_FROM_NMI && fitShips(state, data, base.id, side, contest.base).some(isFast))) continue
+    const navy = holderNavy(record, state.time)
+    for (const { base: from, nmi } of basesNear(state, world, side, record.position)) {
+      const fit = sparing(fitShips(state, data, from.id, side))
+      const chosen = fit.filter(each => {
+        const own = data.ships[each.ship.id]?.navy
+        return isFast(each) && own !== undefined && (navy === undefined || PORTS_OF[own].includes(navy))
+      }).slice(0, HEAVIES_TOGETHER).map(each => each.ship)
+      if (chosen.length === 0) continue
+      const { ships, loading } = outfit(world, from, fit, chosen, nmi)
+      if (!ships.some(ship => chosen.includes(ship))) continue
+      const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.base.id)} battleship force`, loading)
+      if (typeof force === 'string') continue
+      order(state, world, force, { kind: 'retire', base: port.base.id }, `The staff has sent fast battleships from ${nameOf(world, from.id)} to ${nameOf(world, port.base.id)}, to be near the fighting.`)
+      sail(state, world, force, record.position, from.id, 18)
+      return
     }
   }
 }

@@ -2,9 +2,10 @@ import { runOn } from '../air/aim.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, tellPullingOut } from './contest.ts'
+import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { dayOfMoves, dueToLeave, plannedFor } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
-import { dayOfStations, keptFor } from './stations.ts'
+import { dayOfHeavies, dayOfStations, keptFor } from './stations.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan } from './plans.ts'
 import { DAY_DANGER_NMI, type Proposal, type Weighing, addTypes, bolder, riskOrderFor, typesOfShips, weigh } from './risk.ts'
@@ -999,6 +1000,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
     }
 
     dayOfStations(state, world, side)
+    dayOfHeavies(state, world, side)
 
     // An operation to bring the American carriers out, when Japan has the carriers for one.
     if (side === 'japan') drawOut(state, world, missions)
@@ -1266,6 +1268,11 @@ export function hourOfMissions(state: SimState, world: World): void {
       delete taskForce.mission
       continue
     }
+    if ((mission.kind === 'invade' || mission.kind === 'reinforce') && turnsBack(state, world, side, mission)) {
+      tellPullingOut(state, world, taskForce, target.id, 'the enemy\'s airfield is not believed out of use')
+      goHome(mission.home)
+      continue
+    }
     if (mission.kind === 'reinforce') {
       if (target.side !== side || low) goHome(mission.home)
       else if (target.ashore) {
@@ -1279,6 +1286,10 @@ export function hourOfMissions(state: SimState, world: World): void {
         }
       } else if (taskForce.landing) delete taskForce.landing
       else if (make(record.position, ALONGSIDE_NMI)) enterPort(state, world, taskForce, target)
+      continue
+    }
+    if (mission.kind === 'bombard') {
+      if (hourOfBombard(state, world, taskForce, mission, low) === 'home') goHome(mission.home)
       continue
     }
     if (mission.kind === 'barrier' || mission.kind === 'cover') {

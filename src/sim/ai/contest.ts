@@ -16,6 +16,7 @@ import { findRoute } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
 import { duskOf, fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
+import { bombardTonight, convoyForDawn } from './bombardment.ts'
 import { runTonight } from './runs.ts'
 import { DAY_DANGER_NMI, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, typesOfShips, weigh } from './risk.ts'
 import { GUNSHIPS, aims, cruise, fitShips, holdsCapitalShip, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat } from './theatre.ts'
@@ -41,6 +42,10 @@ export interface Contest {
   wayNmi?: number
   /** Men and stores are to go in by night, in warships. */
   runs?: true
+  /** When a transport convoy is to be there: the dawn after a bombardment that is to put the field out (`bombardment.ts`). */
+  convoyAt?: SimTime
+  /** The harbour its fast battleships lie at. */
+  heavies?: string
   /** The men the staff wants there of a first landing that goes in by such runs. */
   first?: number
   /** When the last run sailed, and how many in turn the enemy has met. */
@@ -216,7 +221,7 @@ function worthLeft(state: SimState, world: World, taskForce: TaskForce): number 
  * sailed with, or what the staff now believes it would meet is more than it could stand up to. Weighed by what the
  * side's staff knows of its own ships and believes of the enemy's, by one rule for both sides.
  */
-export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'cover' | 'run' }>): string | undefined {
+export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'bombard' | 'cover' | 'run' }>): string | undefined {
   const base = state.bases.find(each => each.id === mission.base)
   const at = world.data.bases[mission.base]?.position
   if (!base || !at) return undefined
@@ -392,12 +397,17 @@ export function hourOfContest(state: SimState, world: World): void {
       const hours = bound.hours - (state.time - contact.lastSeen) / 3600
       sendBarrier(state, world, side, bound.base, { worth: threat(contact), heavies: holdsCapitalShip(contact), hours, bearing: bearingDegrees(at, contact.position), until: state.time + Math.max(0, hours) * 3600 + SECONDS_PER_DAY, what: `contact ${contact.id}` })
     }
-    for (const contest of state.contests) if (contest.side === side && contest.runs) runTonight(state, world, contest)
+    for (const contest of state.contests) {
+      if (contest.side !== side) continue
+      if (contest.convoyAt !== undefined) convoyForDawn(state, world, contest)
+      else if (contest.runs) runTonight(state, world, contest)
+    }
     // At noon there, for the night to come.
     for (const contest of state.contests) {
       const at = contest.side === side ? world.data.bases[contest.base]?.position : undefined
       const base = state.bases.find(each => each.id === contest.base)
       if (!at || !base || duskOf(state.time, at) === duskOf(state.time - 3600, at)) continue
+      if (bombardTonight(state, world, contest)) continue
       const nights = nightsLately(state, side, contest.base)
       if (nights.length < HABIT_NIGHTS || metAt(state, side, contest.base)) continue
       const worth = Math.max(...nights.map(night => night.worth))

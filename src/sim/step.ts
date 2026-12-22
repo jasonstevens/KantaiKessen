@@ -15,6 +15,7 @@ import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './comba
 import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
+import { hourOfBombardments } from './combat/bombard.ts'
 import { dayOfLand, hourOfLandings } from './land/invasion.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
@@ -85,6 +86,7 @@ function theatre(state: SimState, world: World): void {
     hourOfPatrols(state, world)
     hourOfEstimates(state, world)
     hourOfLandings(state, world)
+    hourOfBombardments(state, world)
     hourOfFlotillas(state, world)
     hourOfAdmirals(state, world)
     hourOfFleets(state, world)
