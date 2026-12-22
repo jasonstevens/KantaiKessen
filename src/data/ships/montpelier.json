@@ -12,8 +12,8 @@
   "refits": [
     {
       "class": "cleveland",
-      "from": "1944-08-17",
-      "days": 75
+      "from": "1944-08-22",
+      "days": 64
     }
   ],
   "sensors": [
@@ -40,7 +40,9 @@
     "Wikipedia, \"USS Montpelier (CL-57)\", and the Dictionary of American Naval Fighting Ships entry it follows: her overhaul in the United States from August 1944.",
     "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Montpelier (CL-57)\"); the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_cleveland.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_cleveland.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Montpelier II (CL-57)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026).",
+    "NavSource, \"USS Montpelier (CL-57)\", captions to the yard photographs, http://www.navsource.net/archives/04/057/04057.htm (read 22-23 December 2026)."
   ],
-  "notes": "Her refit to the cleveland class is taken as the overhaul in the United States she left the Marianas for on 2 August 1944; she rejoined off Leyte Gulf on 25 November (Wikipedia, which shows her at the Mare Island Navy Yard in 1944). No source found gives its days or says what was fitted (UNSURE): it opens on 17 August, judged for the passage, and its 75 days are judged to have her sail at the end of October. She was at Nouméa on 18 January 1943 (Wikipedia, \"USS Montpelier (CL-57)\"). Navypedia: SC, SG, Mark 8 and two Mark 12 as built, and still SC in January 1946."
+  "notes": "Her refit to the cleveland class is taken as her overhaul at Mare Island, from 22 August to 25 October 1944 (DANFS; NavSource). UNSURE: no source found says what light guns it fitted. She was at Nouméa on 18 January 1943 (Wikipedia, \"USS Montpelier (CL-57)\"). Navypedia: SC, SG, Mark 8 and two Mark 12 as built, and still SC in January 1946."
 }

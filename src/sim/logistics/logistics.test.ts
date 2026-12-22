@@ -261,13 +261,15 @@ describe('repairs and fuelling at sea', () => {
   it('take a damaged ship in hand when she enters port, for longer the worse she is hit and the smaller the port', () => {
     const state = war()
     const ship = state.ships.find(each => each.id === 'haruna')!
-    const damage = { flood: [], breach: [], leak: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
+    const damage = { flood: [], breach: [], leak: [], riddled: [], riddledPort: [], torn: {}, boundary: [], risersCut: {}, smokedOut: [], readings: [], fireWaterTons: 0, girder: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], shut: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, bombsInside: 0, opened: 1, drowned: [], list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
     ship.damage = damage
     const yard = repairDays(state, world, ship, 'kure')
-    expect(yard).toBe(14)
+    // A hold laid open by a torpedo is three months' work and more: La Vallette's was 114 days, New Orleans's about 120.
+    expect(yard).toBeGreaterThan(90)
+    expect(yard).toBeLessThan(120)
     expect(repairDays(state, world, ship, 'truk')).toBeGreaterThanOrEqual(yard)
-    expect(repairDays(state, world, ship, 'jaluit')).toBe(56)
-    ship.damage = { ...damage, torpedoHits: 3 }
+    expect(repairDays(state, world, ship, 'jaluit')).toBe(365)
+    ship.damage = { ...damage, torpedoHits: 3, opened: 3 }
     expect(repairDays(state, world, ship, 'kure')).toBeGreaterThan(yard)
   })
 

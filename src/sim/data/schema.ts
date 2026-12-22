@@ -150,6 +150,8 @@ export const torpedoSchema = z.strictObject({
   settings: z.array(z.strictObject({ knots: z.number().positive(), rangeYards: z.number().positive() })).min(1),
   /** How plainly its track showed. */
   wake: z.enum(['faint', 'visible']),
+  /** What the warhead's filling is worth weight for weight against TNT, about 1.5 for torpex; unset, 1. */
+  tntFactor: z.number().positive().optional(),
   /** Recorded faults and when each was put right, e.g. the Mark 14's depth keeping. */
   faults: z.array(z.strictObject({
     fault: z.string().min(1),
@@ -240,6 +242,10 @@ export const classSchema = z.strictObject({
     torpedoDefenceDepthM: z.number().min(0),
     /** Whether a centreline bulkhead divides the machinery spaces, which makes flooding one-sided. */
     centrelineBulkhead: z.boolean(),
+    /** How many emergency diesel generators she has, where it is known; unset, one in a destroyer and two in any other. */
+    emergencyDiesels: z.number().int().min(0).max(2).optional(),
+    /** Her metacentric height at full load, in metres, where it is known; unset, a figure for her type. */
+    gmM: z.number().positive().optional(),
   }),
   main: z.array(turret),
   batteries: z.array(battery),
@@ -508,6 +514,43 @@ export const nightFightingSchema = z.strictObject({
   ...sourced,
 })
 
+/** A figure by size of ship: battleships and fleet carriers; cruisers, light and escort carriers; destroyers and escorts. */
+const bySize = <Figure extends z.ZodType>(figure: Figure) => z.strictObject({ capital: figure, cruiser: figure, destroyer: figure })
+
+/**
+ * What a navy's crews could do from a day (`doc/data/README.md`). Only damage control so far (`doc/simulation/damage.md`):
+ * the training and equipment it had, each a particular thing and never one rating. A ship's is the latest of her navy's
+ * on or before the day.
+ */
+export const crewsSchema = z.strictObject({
+  navy,
+  /** The day it held from. */
+  from: date,
+  damageControl: z.strictObject({
+    /** Fire pumps with their own diesel engines, by size of ship. */
+    dieselFirePumps: bySize(z.number().int().min(0)),
+    /** How much of what her portable pumps move is by electric ones, which need the ship's power, in cubic metres a minute. */
+    electricPumps: bySize(z.number().min(0)),
+    /** The share of a ship's company taught at a fire-fighting school, 0 to 1. */
+    fireSchooled: z.number().min(0).max(1),
+    /** Hours to make a holed flight deck fit to fly from at sea; null where it was left for a yard. */
+    flightDeckHours: z.number().positive().nullable(),
+    /** Fog nozzles and foam at the repair stations in quantity. */
+    fogAndFoam: z.boolean(),
+    /** Sprinklers and water curtains in carriers' hangars. */
+    hangarSprinklers: z.boolean(),
+    /** A fire main in loops with cross-connections: a cut riser is shut off and the rest keeps its pressure. */
+    loopedFireMain: z.boolean(),
+    /** What her portable pumps move together, in cubic metres a minute, by size of ship. */
+    portablePumps: bySize(z.number().min(0)),
+    /** Paint, linoleum, wooden furniture and loose bedding taken out of ships. */
+    stripped: z.boolean(),
+    /** Petrol tanks walled in with concrete or water. */
+    tanksProtected: z.boolean(),
+  }),
+  ...sourced,
+})
+
 /**
  * How a navy's carriers worked their aircraft from a day (`doc/simulation/air.md`): their searches, their strikes and
  * their patrols. A navy's practice on a day is its latest entry on or before it.
@@ -517,6 +560,8 @@ export const airPracticeSchema = z.strictObject({
   /** The day this practice came in. */
   from: date,
   search: z.strictObject({
+    /** How far the second search of the day goes, after noon, where it went further than the first. */
+    afternoonRangeNmi: z.number().positive().optional(),
     /** Who flies a carrier force's search, in the order they are called on. */
     flownBy: z.array(z.enum(['carrierAttack', 'carrierScout', 'floatplane'])).min(1),
     /** Whether one carrier of a group flies all its carrier aircraft's searches. */
@@ -524,6 +569,8 @@ export const airPracticeSchema = z.strictObject({
     /** The most carrier aircraft a group gives to one search. */
     carrierAircraft: z.number().int().min(0),
     rangeNmi: z.number().positive(),
+    /** How far a search toward ships already reported goes, where it went further than one all round. */
+    reportRangeNmi: z.number().positive().optional(),
     /** Degrees between neighbouring lines. */
     lineDegrees: z.number().positive(),
     /** The sector searched with a report to steer by, and with none; 360 is all round. */
@@ -547,6 +594,8 @@ export const airPracticeSchema = z.strictObject({
     levelFt: z.number().positive(),
     /** Where aircraft are armed and wait. */
     armedIn: z.enum(['deck', 'hangar']),
+    /** Aircraft that go with a strike only to find its target, one out on each side, and not to attack; none where a navy sent none. */
+    contactAircraft: z.number().int().min(0),
   }),
   patrol: z.strictObject({
     /** The height a fighter patrol stands at, in feet. */
@@ -1017,6 +1066,7 @@ export type ShipRecord = z.infer<typeof shipSchema>
 export type Sensor = z.infer<typeof sensorSchema>
 export type Base = z.infer<typeof baseSchema>
 export type Craft = z.infer<typeof craftSchema>
+export type Crews = z.infer<typeof crewsSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
 export type GunRole = (typeof GUN_ROLES)[number]
@@ -1040,6 +1090,7 @@ export interface GameData {
   bases: Record<string, Base>
   classes: Record<string, ShipClass>
   craft: Record<string, Craft>
+  crews: Record<string, Crews>
   flotillas: Record<string, Flotilla>
   groundUnits: Record<string, GroundUnit>
   guns: Record<string, Gun>
@@ -1066,6 +1117,7 @@ export const DATA_KINDS = {
   bases: baseSchema,
   classes: classSchema,
   craft: craftSchema,
+  crews: crewsSchema,
   flotillas: flotillaSchema,
   groundUnits: groundUnitSchema,
   guns: gunSchema,

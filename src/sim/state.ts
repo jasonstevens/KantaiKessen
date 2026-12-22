@@ -34,10 +34,13 @@ import type { LandMask } from './world/landMask.ts'
  * has been alight; 32: fleets, and the one each task force is in; 33: the hits a ship had already taken when she went
  * into action; 34: carrier battles as `doc/simulation/air.md` has them: the track a contact has made good, a strike's
  * navigation, deckloads and waves, strikes held armed and their loads, patrols' heights, air actions, scouts' lines and
- * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans; 37: bases as `doc/bases-design.md` has them: their
- * guns, fields, ground and unloading); a save from another format is refused, not converted.
+ * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans; 36: damage as `doc/damage-design.md`
+ * has it: machinery spaces divided by a centreline bulkhead, holes above the waterline, the girder, petrol and ordnance, and
+ * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
+ * guns, fields, ground and unloading, and 37 was theirs before the two were joined); a save from another format is refused,
+ * not converted.
  */
-export const STATE_FORMAT = 37
+export const STATE_FORMAT = 39
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -125,6 +128,7 @@ export const DECISION_KINDS = [
   'counterFlood',
   'floodMagazine',
   'jettisonTorpedoes',
+  'salvageParty',
 ] as const
 
 export type DecisionKind = (typeof DECISION_KINDS)[number]
@@ -150,6 +154,32 @@ export interface ShipDamage {
   breach: number[]
   /** The area by which each compartment's bulkheads leak to its neighbours. */
   leak: number[]
+  /** The area of the holes in the side of each compartment above the waterline, in square metres: they pass the sea only when it reaches them. */
+  riddled: number[]
+  /** How much of that is in her port side; the rest is in her starboard. A list puts one under and lifts the other clear. */
+  riddledPort: number[]
+  /** Set at her first hit: whether her doors, hatches and scuttles stand open, as they do in a ship caught unready, and until when. */
+  doors?: { open: boolean; until: SimTime }
+  /** What is torn between two compartments, in square metres, by their numbers as "3/7", the lower first. */
+  torn: Record<string, number>
+  /** The seconds a party has given to making each flooded compartment's boundaries tight. */
+  boundary: number[]
+  /** What torpedoes and mines have cut of the hull's strength amidships: where, in metres from the bow, the share of it, and how long a hole. */
+  girder: { atM: number; loss: number; holeM: number }[]
+  /** The end she has lost, and the section it is gone from. */
+  ends?: { bow?: number; stern?: number }
+  /** How her petrol for aircraft stood when she was first hit; since when it has leaked from her tanks, and how full of its vapour she is, 0 to 1; whether it has burnt or exploded; and the compartment of the tanks that leak. */
+  fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true; tanks?: number }
+  /** Armed aircraft, and weapons lying loose, where a hangar fire can reach them. */
+  ordnance?: number
+  /** When one last went off. */
+  ordnanceAt?: SimTime
+  /** What there is in a carrier's hangar to burn, 0 to 1: the most any bomb found there. */
+  hangarLoad?: number
+  /** The sprinklers in her hangar have been got on. */
+  sprinklers?: true
+  /** The water put into her fighting fires, by hoses, sprinklers and cut mains, in tons: what the pumps have since lifted is not taken off. */
+  fireWaterTons: number
   /** How fiercely each compartment burns, 0 to 1. */
   fire: number[]
   /** How much of what could burn in each compartment has, 0 to 1. */
@@ -160,11 +190,21 @@ export interface ShipDamage {
   systems: number[]
   /** Compartments flooded on purpose: counter-flooding and magazines. */
   deliberate: number[]
+  /** Those of them that have filled, and whose valves to the sea are shut again. */
+  shut: number[]
   parties: RepairParty[]
+  /** The machinery spaces whose watch the fire above has driven out. */
+  smokedOut: number[]
+  /** When each cut riser of the fire main was cut, by its system: it pours until it is shut off. */
+  risersCut: Record<number, SimTime>
   crewLost: number
   shellHits: number
   torpedoHits: number
   bombHits: number
+  /** Bombs that burst inside her, holds a torpedo, mine or near miss laid open, and the sections whose machinery the water has stood in: the yard's work (`combat/damage/repair.ts`). */
+  bombsInside: number
+  opened: number
+  drowned: number[]
   /** A carrier's flight deck is holed and can't work aircraft until this time. */
   deckOutUntil?: SimTime
   /** Days of yard work heavy weather has made of her hull: sprung plates, buckled frames, a folded flight deck. */
@@ -180,13 +220,17 @@ export interface ShipDamage {
   /** Decisions turned down, not to be put again until a time. */
   declined: { kind: DecisionKind; until: SimTime }[]
   jettisoned: boolean
+  /** Her list, trim and the water in her at the last few looks, the oldest ten minutes ago, for whether she is getting worse. */
+  readings: { time: SimTime; list: number; trimM: number; tons: number }[]
+  /** Since when her fires have been beyond what there is to fight them with. */
+  hopelessSince?: SimTime
   /** Since when a carrier's hangar has been alight from end to end. */
   ablazeSince?: SimTime
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true
-  /** A salvage party is aboard after she was abandoned: she isn't given up again for want of men. */
-  salvage?: true
+  /** Since when all but a salvage party have been off her: she is still her side's, with fewer hands. */
+  salvageParty?: SimTime
   /** When her side was last told she had been hit, and whether it has been told she is crippled. */
   toldHit?: SimTime
   toldCrippled?: boolean

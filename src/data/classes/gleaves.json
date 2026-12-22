@@ -35,7 +35,8 @@
     "engineRooms": 2,
     "unitMachinery": true,
     "torpedoDefenceDepthM": 0,
-    "centrelineBulkhead": false
+    "centrelineBulkhead": false,
+    "emergencyDiesels": 0
   },
   "main": [
     {
@@ -109,7 +110,8 @@
   "crew": 208,
   "sources": [
     "Wikipedia, \"Gleaves-class destroyer\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "Bureau of Ships, War Damage Report 50, on destroyers hit by torpedo and mine, Naval History and Heritage Command (history.navy.mil, read 22 December 2026): \"1630-tonners have no emergency diesel\"."
   ],
   "notes": "As completed, with five guns and ten tubes; most lost a gun and a bank of tubes for light anti-aircraft guns during 1942. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

@@ -15,6 +15,7 @@ import type { TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { isLand, segmentIsClear } from '../world/landMask.ts'
 import type { Light } from '../world/sky.ts'
+import { dangerous, hasCarrier } from './keepClear.ts'
 
 /**
  * How ships and task forces fight when no one is giving them orders (`doc/simulation/battle-ai.md`): the enemy's
@@ -324,7 +325,9 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const reloading = ships.some(ship => ship.reloadAt !== undefined)
   const strength = own * (craft && loaded > 0.3 ? (night ? TORPEDO_WORTH.night : TORPEDO_WORTH.day) : 1)
 
-  if (previous?.mode === 'retire' || strength < against * ratio || own === 0 || (shunsNight && !craft) || hurt || confusion >= holds || lostHim) {
+  // A force with a carrier has no business in a gun action with warships, whatever the odds: it draws off (`ai/keepClear.ts`).
+  const shunsGuns = hasCarrier(world, ships) && dangerous(seen.length > 0 ? Object.fromEntries(seen.flatMap(ship => classOf(world.data, ship.id)?.type ?? []).map(type => [type, 1])) : contact?.estimate.types)
+  if (previous?.mode === 'retire' || shunsGuns || strength < against * ratio || own === 0 || (shunsNight && !craft) || hurt || confusion >= holds || lostHim) {
     taskForce.battle = { ...kept, heading: away, speedKnots: topSpeed, mode: 'retire', gunsFree: coverFire }
     return
   }

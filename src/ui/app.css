@@ -2271,7 +2271,6 @@ button.link {
 }
 .dc-kind {
   fill: var(--ink);
-  font-size: 1.9px;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
@@ -2313,6 +2312,10 @@ button.link {
   stroke-width: 0.6;
   pointer-events: none;
 }
+.dc-breached.dc-riddled {
+  stroke: #f0c14a;
+  stroke-dasharray: 1.2 0.8;
+}
 .dc-topside {
   fill: none;
   stroke: rgba(233, 236, 238, 0.7);
@@ -2351,6 +2354,9 @@ button.link {
 }
 .dc-key.open {
   border: 2px solid #ff5c4a;
+}
+.dc-key.riddled {
+  border: 2px dashed #f0c14a;
 }
 .damage-control {
   display: flex;
@@ -2489,28 +2495,92 @@ button.link {
 .sheet.dc-large > .warning {
   margin: 10px 14px 0;
 }
+.dc-tiles-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dc-tiles-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dc-tiles-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+/* A decision is waiting on the captain: it stays in sight at the foot of the sheet however far that is scrolled, and moves nothing. */
+.dc-large > .dc-decisions {
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  padding: 8px 14px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--well);
+}
+/* The plan of her spaces has the sheet's whole width, with what is told of her in two columns under it. */
 .dc-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template: 'spaces spaces' auto 'told side' 1fr / minmax(0, 1fr) 320px;
 }
-.dc-main,
+.dc-spaces {
+  grid-area: spaces;
+}
 .dc-side {
+  grid-area: side;
+  border-left: 1px solid var(--well);
+}
+.dc-told {
+  grid-area: told;
+}
+.dc-side,
+.dc-spaces,
+.dc-told {
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
   padding: 0 14px 14px;
 }
-.dc-side {
-  border-left: 1px solid var(--well);
+/* On a wide screen the plan would be taller than the sheet: the systems go beside it. */
+@container (min-width: 1100px) {
+  .dc-columns {
+    grid-template: 'spaces side' auto 'told side' 1fr / minmax(0, 1fr) 320px;
+  }
 }
-.dc-side > .dc-decisions {
-  margin-top: 12px;
+/* Too narrow for two columns, or for seven figures in a row: one column, the plan at the top of it. */
+@container (max-width: 640px) {
+  .dc-columns {
+    display: contents;
+  }
+  .dc-large > .panel-tiles {
+    flex: none;
+    order: 1;
+  }
+  .dc-side {
+    order: 2;
+    border-left: 0;
+  }
+  .dc-told {
+    order: 3;
+  }
+  .dc-large > .dc-decisions {
+    order: 4;
+  }
+  .dc-large .panel-tile {
+    padding: 7px 10px 8px;
+  }
+  .dc-large .dc-tiles-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dc-large .dc-tiles-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dc-large .dc-tiles-7 > :last-child {
+    grid-column: span 2;
+  }
 }
 .dc-columns h4 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
   margin: 0 -14px;
   padding: 6px 14px;
   background: #272c30;

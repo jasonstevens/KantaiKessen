@@ -56,6 +56,7 @@ export function describeMessage(message: MessageView): string {
     case 'contactLost': return `Contact ${message.contactId} lost (${estimate}).`
     case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
     case 'convoyArrived': return `${message.taskForceName} has unloaded at ${message.baseName ?? 'its port'}${message.detail ? `: ${message.detail}` : ''}.`
+    case 'damageReport': return `${shipName(message)}: ${(message.detail ?? 'damaged').charAt(0).toLowerCase()}${(message.detail ?? 'damaged').slice(1)}.`
     case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
     case 'enemyShipSunk': return message.claim === 'struck' ? `${message.detail}` : message.claim === 'made' ? `${message.detail ?? 'An enemy ship'} is claimed sunk.` : `${message.detail ?? 'An enemy ship'} has sunk.`
     case 'flightLost': return `${home}: ${message.detail}`
@@ -123,6 +124,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   contactLost: 'contacts',
   contactSighted: 'contacts',
   convoyArrived: 'movement',
+  damageReport: 'damage',
   decisionNeeded: 'damage',
   enemyShipSunk: 'damage',
   flightLost: 'air',
@@ -183,6 +185,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   contactLost: 'Contact lost',
   contactSighted: 'Enemy force sighted',
   convoyArrived: 'Convoy arrived',
+  damageReport: 'Ship badly damaged',
   decisionNeeded: "Captain's decision needed",
   enemyShipSunk: 'Enemy ship sunk',
   flightLost: 'Aircraft lost',
@@ -246,6 +249,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   contactLost: 'routine',
   contactSighted: 'notable',
   convoyArrived: 'routine',
+  damageReport: 'urgent',
   decisionNeeded: 'urgent',
   enemyShipSunk: 'notable',
   flightLost: 'notable',

@@ -497,7 +497,8 @@ types' silhouettes (`art/silhouettes/README.md`).
 ## Ships against their own records (22 December 2026)
 
 The ship files that said "from memory" or "UNSURE" (954 of 2,237) were read against sources that were opened. 300 of
-2,170 still carry the word, nearly all for one day inside a known span. Each says in its notes what was not found.
+2,170 still carried the word, and 274 do since the second reading (below), nearly all for one day inside a known span.
+Each says in its notes what was not found.
 
 **Read for this**
 
@@ -536,6 +537,48 @@ The ship files that said "from memory" or "UNSURE" (954 of 2,237) were read agai
 **Not found:** the files of RO-45, I-351, I-201 to I-203, I-501 to I-506 and RO-501, which are still to be made; the day
 several Allied destroyers left the Indian Ocean in 1942; and the light guns fitted in some American cruisers' refits.
 
+### Second reading: the UNSURE days, and every big ship's loss (22-23 December 2026)
+
+**Read for this**
+
+- NavSource (navsource.net): the captions to yard photographs, many of which give the days a ship was in overhaul and
+  some of which name a set or the light guns.
+- DANFS, on history.navy.mil, read through the Internet Archive for about 60 ships.
+- The Office of Naval Intelligence's Combat Narratives (ibiblio.org/hyperwar): which ships had SG at Cape Esperance, off
+  Guadalcanal on 12-13 November 1942 and at Tassafaronga.
+- G. B. Mason's service histories again, for the Type 271, 273 and 284.
+- combinedfleet.com again, for the losses.
+
+**What changed**
+
+- **Settled:** 26 ships no longer say UNSURE. Twelve are Fletchers whose five-twin 40 mm refit now has its own days;
+  one ship, Lardner, now says it for the first time.
+- **Corrected against the rule or Navypedia:** New Orleans, Portland and Salt Lake City had SG in the autumn of 1942, and
+  Drayton and Perkins by 30 November. Atlanta was lost without it. Lardner had none on 30 November 1942. Minneapolis has
+  SK from September 1943. Nevada's rebuilding ends on 14 December 1942, not in October.
+- **Losses:** every Japanese ship of light cruiser size and up, and every American, British, Australian and Dutch ship
+  entered as lost, was held against a record. Ten files changed: Agano, Tone, Hyuga, Argentina Maru (the carrier Kaiyo),
+  Kamoi, Kanawha and Arrow in the day or kind of loss; Taigei (Ryuho), Kiyokawa Maru and Sakawa in how they ended.
+- **Dates are local**, not GMT: the day where the ship was, as 7 December 1941 at Pearl Harbor.
+
+**Claude's calls**
+
+- A mark comes off a radar only where a source names the set and its yard stay, or shows it aboard and one yard stay fits.
+  A yard stay with no word of radar settles nothing, as sets were also fitted at tenders.
+- A set first on record in a battle, with no yard stay known, is dated to that battle.
+- For a Fletcher, the mark came off where a source gives the days of her first stateside yard stay after the directive of
+  June 1943. Only for Nicholas, O'Bannon, Saufley and Pringle does a source also name the five twins; for the others
+  the directive is taken as carried out. Where the days are not all given, the mark stays.
+- Tone settled on the bottom on 29 July 1945, and Hyuga on 26 July, by their records of movement; Wikipedia differs by a few
+  days on both.
+- Casablanca trained crews in Puget Sound until August 1944, so she joins at Manus in September 1944 and not at Pearl
+  Harbor in July 1943.
+- Walke's action report has her firing by FD radar on 15 November 1942, though the Combat Narrative says only Benham had
+  one. The report is followed.
+
+**Looks wrong, not settled:** the carrier Hiyo, sunk on 20 June 1944 (combinedfleet.com), has a class but no ship file.
+Hugh W. Hadley is entered as surviving, though she was wrecked at Okinawa and scrapped.
+
 ## Radar
 
 - `src/data/sensors/` has one file per set, with the day it first went to sea and the range at which it finds a
@@ -549,7 +592,7 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
 - **Type 21 and Type 22** (22 December 2026): ranges from Martin Favorite's table on combinedfleet.com ("Radar"),
   which bears out the figures entered from memory. NavWeaps gives no range for the German FuMO 22, 23 and 27; theirs
   is the Seetakt family's, within the 14 to 25 km NavWeaps gives for the sister sets.
-- **Still from memory:** Repulse's Type 284, and the sets of sixteen old American destroyers (Allen, Barker, Bulmer, Chew,
+- **Still from memory:** Repulse's Type 284, and the sets of fifteen old American destroyers (Barker, Bulmer, Chew,
   Crane, Fox, Hatfield, John D. Edwards, John D. Ford, Kennison, King, Lawrence, Litchfield, Parrott, Paul Jones and
   Whipple), fitted by the rule below. Navypedia lists none for them.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
@@ -566,7 +609,8 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
     and Shokaku from the summer of 1942, most Type 22 only from June 1944. No carrier has the Type 22, nor do the
     Mutsuki, Wakatake and Momi classes, Akizuki, Hatsuzuki, Wakatsuki, Ikazuchi, Inazuma, Sendai, Natori or Naka.
   - United States: the Casablanca class has SK, not SC. The later Bristol ships of the Gleaves class have SG from
-    completion, not April 1943. Portland and Indianapolis get SG in May 1943 and New Orleans in November 1943;
+    completion, not April 1943. Indianapolis gets SG in May 1943 (Portland and New Orleans by November 1942, "Second
+    reading", above);
     Washington's is dated November 1942.
   - Britain, Australia and New Zealand: cruisers and battleships by the month of each refit. Cornwall, Dorsetshire,
     Hermes and Dragon have none, Achilles none before May 1944, and Arunta and Warramunga none that finds ships.
@@ -600,6 +644,25 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
   and the magnetic exploder fired early. The share of early explosions and of glancing hits that failed is judgement.
 - The figures the model puts on them (reach, burning time, star shell carried, smoke) are judgement, listed in
   `doc/simulation/engagements.md`, "The night action".
+
+## Crews (22 December 2026)
+
+- `src/data/crews/` has one file per navy and the day a change in its crews came in (`<navy>-<year>`, or
+  `<navy>-<year>-<month>` for a second change in one year). So far it holds damage control only: pumps, the fire main's
+  loops, foam and fog nozzles, hangar sprinklers, the stripping of ships, the fire-fighting schools, protected petrol
+  tanks, and how long a holed flight deck takes to mend at sea. Every navy with ships has one from the war's opening; two
+  of one navy may not start the same day (`checkData`). Each file's notes say which figures are sourced and which judged.
+- **The United States** (1941, June 1943, June 1944) is from the Bureau of Ships' war damage reports, by the number the
+  damage design gives them (`doc/damage-design.md`, section 3.1): 16 on Lexington, 29 on Quincy, Astoria and
+  Vincennes, 50 and 51 on destroyers, and its war history of Enterprise. The days the changes took effect are judgement: the
+  orders are sourced, when the fleet had what was ordered is not.
+- **Japan** (1941, September 1942, August 1944) is **provisional** until the user has answered on
+  `doc/japan-damage-control-design.md`, whose section 6.3 gives every value and whose section 3 lists the sources: the
+  U.S. Naval Technical Mission's reports S-84(N), S-01-8, S-01-3, S-06-1 and S-06-2, the movement records at
+  combinedfleet.com, and, second hand, Japanese Wikipedia's pages on the carriers. The dates are judgement.
+- **Every other navy** is a copy of the American entry of 1941, UNSURE throughout: no report of theirs was opened.
+- **The recorded cases** the damage model is set by and tried on are not data but a test's fixture
+  (`src/sim/combat/damageCases.ts`), each with its source's key from `doc/damage-design.md`, section 3.1.
 
 ## Paint
 

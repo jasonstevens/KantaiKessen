@@ -16,10 +16,10 @@ import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
 import { navyAt, timeOfDate } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
-import { type Condition, condition, modelOf } from './combat/damage.ts'
+import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
 import { towOffered } from './combat/disabled.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
-import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
+import type { CompartmentKind, CompartmentSide, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { type DeckRates, deckOf } from './air/flights.ts'
 import { altitudeOf, stationOf } from './air/height.ts'
@@ -328,6 +328,8 @@ export interface DamageSummary {
   /** Decisions waiting for the captain. */
   decisions: number
   abandoned: boolean
+  /** Only a salvage party is aboard. */
+  salvageParty: boolean
   shellHits: number
   torpedoHits: number
 }
@@ -335,7 +337,7 @@ export interface DamageSummary {
 /** One of a ship's compartments as the damage control panel draws it. */
 export interface CompartmentView {
   section: number
-  side: 'centre' | 'port' | 'starboard'
+  side: CompartmentSide
   level: 'deck' | 'hold'
   kind: CompartmentKind
   /** How full of water it is, and how fiercely it burns, 0 to 1. */
@@ -343,6 +345,8 @@ export interface CompartmentView {
   fire: number
   /** Open to the sea. */
   breached: boolean
+  /** Holed above the waterline, where the sea comes in only if she sinks or heels to it. */
+  riddled: boolean
   /** Flooded on purpose. */
   deliberate: boolean
 }
@@ -378,6 +382,15 @@ export interface ShipDetail {
   decisions: Decision[]
   log: { time: SimTime; text: string }[]
   abandoned: boolean
+  salvageParty: boolean
+  /** The water put into her fighting fires, in tons. */
+  fireWaterTons: number
+  /** Whether an explosion has cut into her girder so that she may break, and the ends she has lost. */
+  hull: { strained: boolean; bowLost: boolean; sternLost: boolean }
+  /** Her petrol for aircraft as it stood when she was hit, and whether its vapour is loose in her; unset for a ship with none, or not hit. */
+  petrol?: { state: 'inUse' | 'purged' | 'secured'; vapour: boolean; spent: boolean }
+  /** Whether she carries petrol for aircraft. */
+  hasPetrol: boolean
   turrets: { name: string; gun: string; barrels: number; rounds: number; roundsFull: number; working: boolean }[]
   torpedoes: { name: string; tubes: number; loaded: number; reloads: number; working: boolean }[]
   reloadAt?: SimTime
@@ -838,6 +851,7 @@ function damageSummary(world: World, ship: ShipState): DamageSummary | undefined
     turretsOut: now.turrets.filter(working => !working).length,
     decisions: damage.decisions.length,
     abandoned: damage.abandoned !== undefined,
+    salvageParty: damage.salvageParty !== undefined,
     shellHits: damage.shellHits,
     torpedoHits: damage.torpedoHits,
   }
@@ -850,11 +864,10 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
   const { shipClass, model } = found
   const damage = ship.damage
   const now = condition(shipClass, model, damage)
-  const systemState = (index: number, compartment: number): SystemView['state'] => {
+  const systemState = (index: number): SystemView['state'] => {
     if (!damage) return 'working'
     if ((damage.systems[index] as number) < 0.5) return 'destroyed'
-    const flooded = (damage.flood[compartment] as number) / (model.compartments[compartment]?.floodableM3 ?? 1) >= 0.3
-    return flooded || (damage.fire[compartment] as number) >= 0.5 ? 'out' : 'working'
+    return working(model, damage, index) ? 'working' : 'out'
   }
   return {
     shipId: ship.id,
@@ -868,9 +881,10 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
       flood: damage ? Math.min(1, (damage.flood[compartment.index] as number) / compartment.floodableM3) : 0,
       fire: damage?.fire[compartment.index] ?? 0,
       breached: (damage?.breach[compartment.index] ?? 0) > 0,
+      riddled: (damage?.riddled[compartment.index] ?? 0) > 0,
       deliberate: damage?.deliberate.includes(compartment.index) ?? false,
     })),
-    systems: model.systems.map(system => ({ name: system.name, kind: system.kind, section: model.compartments[system.compartment]?.section ?? 0, state: systemState(system.index, system.compartment) })),
+    systems: model.systems.map(system => ({ name: system.name, kind: system.kind, section: model.compartments[system.compartment]?.section ?? 0, state: systemState(system.index) })),
     condition: now,
     list: damage?.list ?? 0,
     trimM: damage?.trimM ?? 0,
@@ -884,6 +898,11 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
     decisions: (damage?.decisions ?? []).map(decision => ({ ...decision })),
     log: (damage?.log ?? []).map(entry => ({ ...entry })),
     abandoned: damage?.abandoned !== undefined,
+    salvageParty: damage?.salvageParty !== undefined,
+    fireWaterTons: damage?.fireWaterTons ?? 0,
+    hull: { strained: damage !== undefined && girderGone(damage) >= GIRDER_CUT, bowLost: damage?.ends?.bow !== undefined, sternLost: damage?.ends?.stern !== undefined },
+    ...(damage?.fuel && { petrol: { state: damage.fuel.state, vapour: damage.fuel.leakingSince !== undefined, spent: damage.fuel.spent === true } }),
+    hasPetrol: model.systems.some(system => system.kind === 'aviationFuel'),
     turrets: shipClass.main.map((turret, index) => ({
       name: turret.name,
       gun: world.data.guns[turret.gun]?.name ?? turret.gun,
@@ -1213,6 +1232,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
         ...(unloading && { unloading: { base: unloading.base, over: world.data.bases[unloading.base]!.unloading.over, hours: hoursToUnload(state, world, taskForce, world.data.bases[unloading.base]!) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
+        ...(taskForce.keepingClear && { keepingClear: { ...taskForce.keepingClear } }),
         ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce) }),
         ...withFlightOps(flightOpsView(state, world, taskForce)),
       }

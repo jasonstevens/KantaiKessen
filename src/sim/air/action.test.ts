@@ -110,6 +110,25 @@ function torpedoHits(trials: number, what: Omit<Scene, 'seed'>, yards: [number, 
   return hits / dropped
 }
 
+/** Hits for each bomb dropped by dive bombers at a ship, over so many trials, before any damage slows her. */
+function diveHits(trials: number, what: Omit<Scene, 'seed'>, holding = false): number {
+  let hits = 0
+  let dropped = 0
+  for (let seed = 1; seed <= trials; seed++) {
+    const { world, state, raid, ship } = scene({ ...what, seed })
+    if (holding) holdOn(ship)
+    runOut(state, world, raid, () => {
+      delete ship.damage
+    })
+    for (const { run } of raid.attack!.sections) {
+      if (run?.shipId !== ship.id) continue
+      hits += run.bombHits
+      dropped += run.dropped
+    }
+  }
+  return hits / dropped
+}
+
 // The fourteen that went for her were two carriers' squadrons, Shokaku's and Zuikaku's.
 const LEXINGTON = { ship: 'lexington', knots: 30, aircraft: 'b5n2', squadrons: [8, 6], experience: 'veteran', time: timeFromGmt(1942, 5, 8, 0, 0) } as const
 const ENTERPRISE = { ship: 'enterprise', knots: 28, aircraft: 'b5n2', squadrons: [9], experience: 'veteran', time: timeFromGmt(1942, 10, 26, 0, 0) } as const
@@ -118,6 +137,10 @@ const SHOKAKU = { ship: 'shokaku', knots: 34, aircraft: 'tbd-1', squadrons: [12]
 
 /** How many trials of each. Two hundred were run when the pilots' errors were set (`doc/verification.md`); these are enough to see them move. */
 const TRIALS = 60
+/** The helm's worth against bombs is small, so more are needed to see it. */
+const HELM_TRIALS = 200
+/** Trials of each recorded dive bombing attack. */
+const DIVE_TRIALS = 15
 
 describe('torpedoes from the air, against four recorded attacks', () => {
   it('hit Lexington, 8 May 1942: two hits, from both bows at 500 to 1,200 yards', () => {
@@ -141,33 +164,59 @@ describe('torpedoes from the air, against four recorded attacks', () => {
   })
 })
 
+const MAY_8 = timeFromGmt(1942, 5, 8, 0, 0)
+const JUNE_4 = timeFromGmt(1942, 6, 4, 0, 0)
+const AUGUST_24 = timeFromGmt(1942, 8, 24, 5, 30)
+const OCTOBER_26 = timeFromGmt(1942, 10, 26, 0, 0)
+/**
+ * Attacks on carriers by dive bombers in 1942: how many went in and how many hit (`doc/simulation/carrier-battles-record.md`,
+ * "Dive bombing, attack by attack"). Where counts of hits differ, the middle.
+ */
+const DIVES: readonly { ship: string; by: string; went: number; hit: number; time: number; knots: number }[] = [
+  { ship: 'lexington', by: 'd3a1', went: 19, hit: 2, time: MAY_8, knots: 30 },
+  { ship: 'yorktown', by: 'd3a1', went: 14, hit: 1, time: MAY_8, knots: 30 },
+  { ship: 'shokaku', by: 'sbd-3', went: 26, hit: 3, time: MAY_8, knots: 30 },
+  { ship: 'akagi', by: 'sbd-3', went: 3, hit: 1, time: JUNE_4, knots: 30 },
+  { ship: 'hiryu', by: 'sbd-3', went: 24, hit: 4, time: JUNE_4, knots: 30 },
+  { ship: 'kaga', by: 'sbd-3', went: 25, hit: 4, time: JUNE_4, knots: 27 },
+  { ship: 'soryu', by: 'sbd-3', went: 13, hit: 3, time: JUNE_4, knots: 30 },
+  { ship: 'yorktown', by: 'd3a1', went: 8, hit: 3, time: JUNE_4, knots: 30 },
+  { ship: 'enterprise', by: 'd3a1', went: 27, hit: 3, time: AUGUST_24, knots: 30 },
+  { ship: 'enterprise', by: 'd3a1', went: 17, hit: 2, time: OCTOBER_26, knots: 28 },
+  { ship: 'enterprise', by: 'd3a1', went: 17, hit: 0, time: OCTOBER_26, knots: 28 },
+  { ship: 'hornet', by: 'd3a1', went: 21, hit: 3, time: OCTOBER_26, knots: 28 },
+  { ship: 'shokaku', by: 'sbd-3', went: 15, hit: 4.5, time: OCTOBER_26, knots: 30 },
+]
+
+describe('dive bombing, against thirteen recorded attacks', () => {
+  it('hits with about as many of those that went in as did, all together: 33 or 34 of 229', () => {
+    const went = DIVES.reduce((sum, dive) => sum + dive.went, 0)
+    const recorded = DIVES.reduce((sum, dive) => sum + dive.hit, 0) / went
+    const here = DIVES.reduce((sum, { ship, by, went: count, time, knots }) => {
+      const japan = by === 'sbd-3'
+      return sum + count * diveHits(DIVE_TRIALS, { ship, knots, aircraft: by, squadrons: [count], experience: japan ? 'trained' : 'veteran', time, escorts: japan ? ['tone', 'chikuma', 'kazagumo', 'yugumo'] : ['northampton', 'pensacola', 'balch', 'maury'] })
+    }, 0) / went
+    expect(here).toBeGreaterThan(recorded * 0.75)
+    expect(here).toBeLessThan(recorded * 1.25)
+  })
+})
+
 describe('the helm', () => {
   it('halves the torpedo hits on a 28-knot carrier attacked from both bows, or better', () => {
     expect(torpedoHits(TRIALS, ENTERPRISE, [1000, 1500], { holding: true })).toBeGreaterThan(2 * torpedoHits(TRIALS, ENTERPRISE, [1000, 1500]))
   })
 
-  it('cuts the bombs that hit her from dive bombers by a third, to about one in four', () => {
-    const bombed = (holding: boolean): number => {
-      let hits = 0
-      let dropped = 0
-      for (let seed = 1; seed <= TRIALS; seed++) {
-        const { world, state, raid, ship } = scene({ ship: 'enterprise', knots: 30, aircraft: 'sbd-3', squadrons: [18], experience: 'trained', time: ENTERPRISE.time, seed })
-        if (holding) holdOn(ship)
-        // The first section's bombs, before any damage slows her.
-        runOut(state, world, raid, () => {
-          delete ship.damage
-        })
-        for (const section of raid.attack!.sections) {
-          hits += section.run?.bombHits ?? 0
-          dropped += section.run?.dropped ?? 0
-        }
-      }
-      return hits / dropped
-    }
-    const evading = bombed(false)
-    expect(bombed(true)).toBeGreaterThan(1.4 * evading)
-    expect(evading).toBeGreaterThan(0.15)
-    expect(evading).toBeLessThan(0.33)
+  /**
+   * The record gives no share of bombs the helm saves, and what it has says it is small. In HMS Glorious's trials of 1939
+   * dive bombers' mean error was 49 yards at a ship lying still and 44 at one manoeuvring (Smith, Dive Bomber!, p. 66, as
+   * Wikipedia, "Dive bomber", quotes it). She moves about ten metres off her course in a bomb's eight seconds.
+   */
+  it('saves her some of the dive bombers\' bombs, and not most', () => {
+    const what = { ship: 'enterprise', knots: 30, aircraft: 'sbd-3', squadrons: [18], experience: 'trained', time: ENTERPRISE.time } as const
+    const evading = diveHits(HELM_TRIALS, what)
+    const holding = diveHits(HELM_TRIALS, what, true)
+    expect(holding).toBeGreaterThan(evading)
+    expect(holding).toBeLessThan(2 * evading)
   })
 
   it('is left alone by her staff when the player has the conn', () => {

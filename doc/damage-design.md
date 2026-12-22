@@ -2,7 +2,7 @@
 
 A design and a build brief, written 22 December 2026 by a Fable session for an Opus session to build from. It
 replaces most of what `doc/simulation/damage.md` lists as judgement with figures taken from ships that were really
-hit. It is not built. Nothing in `src/` was changed to write it.
+hit. It is being built on the branch `damage-build`; section 13 says what was built and what departed from it.
 
 It lands after the carrier battles (`doc/simulation/carrier-battles-design.md`), whose builder is told to leave
 `src/sim/combat/damage.ts` alone.
@@ -11,29 +11,30 @@ Where this says "the record" it means the 98 cases of section 3, every one read 
 named beside it. Where a figure is marked **J** it is judgement; **S** is a figure read in a source; **F** is fitted
 to named cases of the fitting set; **P** is plain physics.
 
-## 1. Calls that need your answer
+## 1. The user's answers
 
-Four. Each has my recommendation; the build can start on the rest without them.
+The four calls put to the user, and what the user answered on 22 December 2026.
 
-1. **Ships hurt by torpedoes will be months in the yard, where now they are weeks.** The code charges 12 days a
-   torpedo. The record: La Vallette 114 days in the yard after one aircraft torpedo, New Orleans about four months
-   after losing her bow, Houston six and a half months, Naka eleven months from hit to service. Bomb damage stays
-   at weeks (Enterprise 27 days, Shokaku six to eight weeks). This changes the war more than anything else here:
-   a torpedoed cruiser is out for a campaign. *Recommended: yes, the recorded times.*
+1. **Ships hurt by torpedoes are months in the yard, where they were weeks.** The code charged 12 days a torpedo. The
+   record: La Vallette 114 days in the yard after one aircraft torpedo, New Orleans about four months after losing her
+   bow, Houston six and a half months, Naka eleven months from hit to service. Bomb damage stays at weeks (Enterprise
+   27 days, Shokaku six to eight weeks). This changes the war more than anything else here: a torpedoed cruiser is out
+   for a campaign. **The user: yes, torpedo damage costs the recorded months in the yard.**
 2. **A badly hurt ship keeps a salvage party aboard and does not simply become "abandoned".** The record is that
    captains took most men off and left a few hundred to fight on (Northampton, Princeton, Houston, Franklin, the
-   second day of Yorktown). The game would do the same: the ship stays yours, with fewer hands, and may yet be
-   saved or towed. You will see more cripples that need a decision. *Recommended: yes.*
-3. **Scuttling may fail.** Now a scuttled ship always sinks half an hour after the order. Hornet took nine American
-   torpedoes and 369 shells and stayed afloat. The design has the scuttling ship fire real torpedoes, with their
-   real faults, at a hull that floods by the same rules as any other. Sometimes the wreck is left for the enemy.
-   *Recommended: yes.*
-4. **Japan's damage control is set down from what the United States Naval Technical Mission wrote in 1946.** That is
-   the victor's account, and the only opened source that says anything of Japanese pumps, training and practice.
-   I have used it for particular things it reports (no portable submersible pumps, petrol-engined pumps nobody
-   could work in Shinano, woodwork and bedding left in Musashi, foam systems in carriers) and not for its general
-   verdict ("far below both U.S. and British standards"), which goes into no number. *Recommended: accept it for
-   those particulars, marked as from that source, until a Japanese source is opened.*
+   second day of Yorktown). The ship stays her side's, with fewer hands, and may yet be saved or towed. **The user:
+   yes, a badly hurt ship keeps a salvage party aboard.**
+3. **Whether scuttling may fail is open.** Now a scuttled ship always sinks half an hour after the order. Hornet took
+   nine American torpedoes and 369 shells and stayed afloat. Section 4.14 has the scuttling ship fire real torpedoes,
+   with their real faults, at a hull that floods by the same rules as any other. **The user has asked for a good reason
+   for it and has not decided.** Until then scuttling is as it was, and 4.14 with its message and its tests is not
+   built; the rest is built so that it can be added.
+4. **Japan's damage control is open.** The design set it down from what the United States Naval Technical Mission wrote
+   in 1946, the victor's account, used for the particular things it reports and not for its verdict. The user accepts
+   that Japanese damage control was bad, but wants a better basis than that report's particulars. The research done for
+   that is `doc/japan-damage-control-design.md`; its values (its section 10, items 1 to 5) are in `crews/`. **The user
+   has not yet answered on it**, so the entries are marked provisional, and every figure that is Japan's own is in that
+   data, so that the answer goes in without touching the code. Its two further rules and its ledger script are not built.
 
 ## 2. Causes found in the code
 
@@ -636,6 +637,8 @@ export const crewsSchema = z.strictObject({
   damageControl: z.strictObject({
     /** Fire pumps with their own diesel engines, by size of ship. */
     dieselFirePumps: bySize(z.number().int().min(0)),
+    /** How much of portablePumps is by electric ones, which need the ship's power (added in the building). */
+    electricPumps: bySize(z.number().min(0)),
     /** The share of a ship's company taught at a fire-fighting school, 0 to 1. */
     fireSchooled: z.number().min(0).max(1),
     /** Hours to make a holed flight deck fit to fly from at sea; null where it was left for a yard. */
@@ -667,8 +670,9 @@ The entries to write, with what each figure rests on:
 | `unitedStates-1941`, from 7 December 1941 | `fireSchooled` 0; `fogAndFoam` false; `stripped` false; `loopedFireMain` false; `dieselFirePumps` 0, 0, 0; `portablePumps` destroyer 2.2, cruiser 4.4, capital 6.6; `hangarSprinklers` true; `flightDeckHours` 1.5; `tanksProtected` false | S: "inadequate fire protection" in the first year [W51]; Lexington's "nonavailability of fog nozzles" [W16]; the loop, diesel pump and pumps ordered only after Savo [W29]; a destroyer's two 60-gallon pumps and three submersibles [W50]; Lexington's water curtain and Enterprise's sprinklers [W16, EWH]. J: a submersible's 150 gallons a minute, which no report read gives; the cruiser's and capital ship's pumps (twice and three times a destroyer's); 1.5 hours, the present figure |
 | `unitedStates-1943`, from 1 June 1943 | `fireSchooled` 0.5; `fogAndFoam` true; `stripped` true; `loopedFireMain` true; `dieselFirePumps` 0, 1, 1; `portablePumps` 2.2, 8.2, 12 | S: the Savo orders, six 60-gallon pumps and twelve submersibles in a heavy cruiser, one 1,000-gallon diesel pump [W29]; Enterprise's stripping [EWH]. J: the date (when the orders were carried out was not read), 0.5, and the capital ship's pumps |
 | `unitedStates-1944`, from 1 June 1944 | `fireSchooled` 0.9; `portablePumps` 7.3, 8.2, 12; the rest as 1943 | S: Killen's 99% in 1944; a destroyer's three 60-gallon pumps, two of 500 and five submersibles [W50, W51]. J: the date |
-| `japan-1941`, from 7 December 1941 | `fireSchooled` 0; `fogAndFoam` false; `stripped` false; `loopedFireMain` false; `dieselFirePumps` 0, 0, 0; `portablePumps` 0.45, 0.9, 1.4; `hangarSprinklers` false; `flightDeckHours` null; `tanksProtected` false | S: no portable submersible pumps, and petrol-driven ones that existed [J2]; woodwork and bedding still in Musashi in 1944 [J2]; Shokaku's aircraft "couldn't land on board" after her hits at Santa Cruz [U16]. J and UNSURE: everything else, which no opened source speaks of for 1941; two, four and six 60-gallon pumps |
-| `japan-1944`, from 1 July 1944 | `fogAndFoam` true; `hangarSprinklers` true; `tanksProtected` true; the rest as 1941 | S: "all Japanese carriers were provided with large capacity fog foam systems", and the concrete, after Taiho [J2]. J: that the foam dates from then |
+| `japan-1941`, from 7 December 1941 | `fireSchooled` 0; `fogAndFoam` false; `stripped` false; `loopedFireMain` false; `dieselFirePumps` 0, 0, 0; `portablePumps` 0.45, 0.9, 1.0; `hangarSprinklers` false; `flightDeckHours` null; `tanksProtected` false | As `doc/japan-damage-control-design.md`, section 6.3, gives them, with its sources. S: a capital ship's four to six hand pumps, no submersibles, a single fire main with too few valves, no school for whole companies, wooden furniture to the end. J: the smaller ships' hand pumps; that schooling is 0 |
+| `japan-1942`, from 1 September 1942 | `hangarSprinklers` true; `dieselFirePumps` 0, 0, 1; the rest as 1941 | S, second hand: foam in carriers' hangars and added fire pumps after Midway. J: the day; that battleships had the pumps |
+| `japan-1944`, from 1 August 1944 | `fogAndFoam` true; `tanksProtected` true; `portablePumps` 0.55, 1.1, 1.8; the rest as 1942 | S: the concrete, after Taiho; petrol pumps from late 1943 and their faults; portable foam gear by 1945. J: the day; petrol pumps counted at half. The carriers' "large capacity fog foam systems" [J2] were aboard before Taiho was lost: that they were fitted because of her was a misreading here |
 | Every other navy with ships | A copy of `unitedStates-1941`, its notes saying so | Generated: no report of theirs was opened. UNSURE throughout |
 
 ### 4.13 The officer: salvage parties, abandoning, reboarding
@@ -766,8 +770,8 @@ and above the armored deck… open" [J2]. J for the sizes.
 
 | Kind | What | Who writes it |
 | --- | --- | --- |
-| `src/data/crews/` (new) | The entries of 4.12: `unitedStates-1941`, `-1943`, `-1944`; `japan-1941`, `-1944`; one for each of `australia`, `britain`, `germany`, `netherlands`, `newZealand` from 1941, copied and marked UNSURE. Each names its sources and says in `notes` which figures are sourced and which judged | The builder of this design, from section 4.12 |
-| `classes/*.json`, `layout.gmM` (optional) | Taiho 2.13 [J2]. Independence 1.7 [W52]. Shinano is not a class in the data | The builder, those two only |
+| `src/data/crews/` (new) | The entries of 4.12: `unitedStates-1941`, `-1943`, `-1944`; `japan-1941`, `-1942`, `-1944`; one for each of `australia`, `britain`, `germany`, `netherlands`, `newZealand` from 1941, copied and marked UNSURE. Each names its sources and says in `notes` which figures are sourced and which judged | The builder of this design, from section 4.12 |
+| `classes/*.json`, `layout.gmM` (optional) | Taiho 2.13 [J2]. Independence 1.7 [W52]. Shinano 3.5 [J2] is in the data (this said she was not) | The builder |
 | `classes/*.json`, `layout.emergencyDiesels` (optional, a count) | 0 for the Benson and Gleaves classes ("1630-tonners have no emergency diesel" [W50]). Absent means as the model makes them now | The builder, those two only |
 | `torpedoes/*.json`, `tntFactor` (optional, default 1) | 1.5 for a torpex warhead [J2, W54]. Which entries are torpex, and from when, is for the owners of that data: the present files hold one warhead a torpedo, and the Mark 13's 183 kg and Mark 14's 303 kg are of different years. Until they say, `W = warheadKg` | Asked of the submarine and carrier battles jobs (section 6) |
 | `doc/data/sources.md` | A "Crews" section saying how the entries were made, and the entries of sections 3.1 and 4.12 by key | The builder |
@@ -1012,7 +1016,7 @@ None of these is yours yet. Each is the default the build will take.
    state, and so will save a few ships he might have lost and lose men he saved.
 4. **Japanese crews fight an ordinary fire as well as American crews of 1941.** The cases read do not show
    otherwise (Zuiho's hangar fire out in 12 minutes, Kinugasa's petrol fire in 3). What Japan lacks in the data is
-   pumps, loops, schools and, until 1944, foam.
+   pumps, loops, schools and, until 1944, portable foam.
 5. **The dates the American improvements take effect** (June 1943 and June 1944) are judgement. The orders are
    sourced; when the fleet had them is not.
 6. **Other navies copy the American entry of 1941.**
@@ -1024,3 +1028,89 @@ None of these is yours yet. Each is the default the build will take.
 10. **A scuttling ship fires at most four torpedoes** before asking again.
 11. **A ship caught unready has five minutes of open doors**, on Kako alone.
 12. **`damage.ts` is split in four.** It could stay one file of 1,200 lines.
+
+## 13. As built (22 December 2026)
+
+Built on the branch `damage-build` in the order of section 7, one commit a step, by an Opus session. Not built: 4.14 and
+its message and tests (the user has not decided), and items 6 and 7 of `doc/japan-damage-control-design.md`, section 10.
+`doc/simulation/damage.md` says how it works now and `doc/verification.md` how it does; the targets of section 8.2
+that it misses are listed there and nothing was moved to meet them.
+
+**Where the build departs from the design.** All of these are the builder's (Claude's) calls.
+
+Water and strength:
+
+- **Stability** (4.7) weighs the water: below the waterline it steadies her, above it makes her top-heavy, a
+  part-flooded space's water runs only as far as it can, and her righting arm goes with her freeboard. The linear rule
+  the design kept capsized ships by formula at a list of 5 degrees.
+- **Cuts in the girder add up where they overlap**, by how near they are, and not over the whole hull.
+- **A lost end counts half** in the water aboard, since its own weight has gone with it.
+- **A space flooded on purpose has its sea valves shut when it is full** (`shut`). Nothing in the design or the old code
+  did, and a flooded magazine filled ships from the sea without end through any leak.
+- **The ship's own pumps draw only from her holds.** Water on the decks above is for portable pumps and the scuppers.
+
+Bombs, fire and petrol:
+
+- **A bomb opens the side above the water only where nothing keeps its burst in or up**: not through a flight deck, which
+  is above the hull, and not behind 60 mm or more of belt. As first built to the letter of B2 it capsized battleships and
+  carriers, against the design's own source that bombs "can not do sinking damage unless they are capable of penetrating
+  below the waterline" [J2].
+- **A loaded hangar catches along its length by a rule of its own.** By the ordinary rule, which the design says takes a
+  quarter of an hour, it took an hour and a half.
+- **One shell in four that bursts in a magazine's part of the ship finds its powder.** The fitting ships had one such
+  fire (Boise) in some 200 hits; without this the model gave four.
+- **A cruiser's petrol burns and makes no vapour**, and what explodes of it is small. It is floatplanes' petrol.
+- **Deck armour of 60 mm keeps a fire's heat from a magazine under it.**
+- **A carrier has bomb stowage at both ends of her machinery**, not forward alone.
+- **Spare parties go to the fires.**
+
+The officer:
+
+- **A ship is also given up burnt out, with no power and only buckets**, after three hours of fires past fighting, though
+  no magazine is heating. So Akagi, Kaga, Soryu and Hiryu were left; Franklin, no less burnt, had water.
+- **A ship going down by an end is given up when half her last ten minutes' settling would take her under**, not all of
+  it: most settle slower and slower, and stop.
+- **A burnt-out ship can't be boarded again** (`gutted`).
+
+The rest:
+
+- **Crews:** portable pumps say which of them need the ship's power (`electricPumps`); a navy may have two entries in a
+  year.
+- **Repair** (4.15): the shells' days are one item, since they share a cap; a hold holed by less than 1 m² costs none.
+- **Unready** (4.16): a force with no action-stations time set counts as surprised only in an action. A ship torpedoed
+  out of the blue by a submarine is therefore closed up, unless her case says otherwise as Kako's and Shinano's do.
+- **What the player sees** (step 9): no "Hull broken", since a ship whose hull breaks has sunk; the messages are one new
+  kind, "Ship badly damaged".
+
+**The second round (23 December 2026).** The first build lost American destroyers too seldom to one torpedo, carriers too seldom to
+their own petrol, and cruisers and battleships too often to shells and bombs. The causes, and what was changed, all of it the
+builder's (Claude's) calls:
+
+- **Sections are 10 m long in destroyers and escorts**, one machinery space each, as W50's bulkheads have them (29 to 36 ft). At 13 m a
+  Benson had three such spaces for four, and a blast reached too few bulkheads. Her draught is what floats her weight at a block of 0.50
+  (Hambleton), where the data's is "at most", to the foot of the screws. The same rule serves both navies.
+- **A shaft thrown out of line** tears the next bulkhead it runs through one time in two: a further space flooded so in five ships of ten
+  (Beatty, Wadleigh, Chevalier when she was rammed, Canberra, Houston; not Hambleton, La Vallette, Denver, Independence or Reno).
+- **More machinery spaces flooded than she bears** now multiplies the girder's hazard by 20, not 10. Beatty and Fechteler broke in some six
+  hours of it between them, which is about 0.3 an hour; this gives a third of that.
+- **Trim** goes by the waterplane's own inertia. The rule before, a hundredth of the displacement to the centimetre, trimmed every ship two
+  or three times too far. Killen, some 700 tons forward, trimmed about nine feet [W51]: 75 tonne-metres a centimetre, where the old
+  rule gave 29 and this gives 68.
+- **A hole above the water is on one side.** A list puts the holes of one side under and lifts the other's clear; before, all were taken as on the low side.
+- **A warship's reserve of buoyancy** is 0.48 of her hull between waterline and main deck, in place of a share of displacement by type (M1).
+  That is Aaron Ward's; Houston floated at 0.36. It keeps destroyers where they were (0.65 to 0.8 of displacement), and raises cruisers (0.52 to about 0.6) and fleet
+  carriers (0.40, a guess, to about 0.55). Merchant hulls and escort carriers keep the old guesses.
+- **A bomb blows out the side** only of a ship with less than two decks above the water, since it bursts one deck down; and what bursts
+  in a hangar opens no way for water, nor does what bursts over an armoured deck open that deck.
+- **A torpedo hit notes what is in a carrier's hangar**, as a bomb hit did; before, the aircraft and weapons aboard a torpedoed ship counted for nothing.
+- **Petrol opened in use goes on leaking as it burns**, and explodes in minutes (Soryu); before, it burned once and was spent. Fleet carriers
+  have tanks before and abaft the machinery (Franklin's "forward" and "after" systems [W56]); others keep one group, forward.
+- **A vapour explosion** reaches as far along the hangar as the vapour has filled the ship, and the petrol it throws there burns as aircraft do.
+
+W50 counts 24 of 31 destroyers lost, but that includes ships hit by more than one torpedo or by other weapons. By the Bureau's three summaries,
+October 1941 to December 1944, a single torpedo amidships lost about 10 of 13 and one near an end about half, most of those later or by another hand
+(rammed, scuttled, a magazine, broken weeks after).
+
+**Corrections to the text above.** Shinano is in the data after all, with her class, so her case runs. A shell's hole
+does not take over half an hour to fill a cruiser's wing tank, as 8.1 has it: the tank is too small. The rule's test
+fills a fireroom.

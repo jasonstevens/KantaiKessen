@@ -6,7 +6,7 @@
   "joins": {
     "date": "1943-01-04",
     "base": "noumea",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -27,7 +27,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Edwards (DD-619)\": commissioned 18 September 1942; sailed from New York on 8 November 1942 to join the Pacific Fleet, and then Task Force 18.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Edwards II (DD-619)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026)."
   ],
-  "notes": "The day she reached Noumea is an estimate from her sailing. UNSURE. Navypedia: SC, SG and Mark 4 as built."
+  "notes": "She joined Task Force 18 at Nouméa on 4 January 1943 (DANFS). Navypedia: SC, SG and Mark 4 as built."
 }

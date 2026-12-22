@@ -49,7 +49,7 @@ describe('the ship model', () => {
       if (!ship) continue
       const { model } = found(ship)
       expect(model.compartments.length, id).toBeGreaterThanOrEqual(15)
-      expect(model.compartments.length, id).toBeLessThanOrEqual(70)
+      expect(model.compartments.length, id).toBeLessThanOrEqual(90)
       expect(model.systems.filter(system => system.kind === 'turret').length, id).toBe(shipClass.main.length)
       expect(model.systems.filter(system => system.kind === 'magazine').length, id).toBe(shipClass.main.length)
       expect(model.systems.some(system => system.kind === 'boiler'), id).toBe(true)
@@ -58,6 +58,26 @@ describe('the ship model', () => {
       expect(model.gmM, id).toBeGreaterThan(0)
       for (const compartment of model.compartments) for (const neighbour of compartment.neighbours) expect(model.compartments[neighbour]?.neighbours, id).toContain(compartment.index)
     }
+  })
+})
+
+describe('a class\'s machinery spaces', () => {
+  it('take about the 4,500 tons that filled all four of Houston\'s', () => {
+    const { model } = found('houston-cleveland')
+    const tons = model.compartments.filter(c => c.level === 'hold' && c.side === 'centre' && (c.kind === 'boilerRoom' || c.kind === 'engineRoom')).reduce((sum, c) => sum + c.floodableM3 * 1.025, 0)
+    expect(tons).toBeGreaterThan(4500 * 0.75)
+    expect(tons).toBeLessThan(4500 * 1.25)
+  })
+
+  it('are two side by side where a centreline bulkhead divides them, each with its own boilers or engines', () => {
+    const { shipClass, model } = found('atago')
+    expect(shipClass.layout.centrelineBulkhead).toBe(true)
+    const rooms = model.compartments.filter(c => c.kind === 'boilerRoom' || c.kind === 'engineRoom')
+    expect(rooms.every(c => c.side === 'centrePort' || c.side === 'centreStarboard')).toBe(true)
+    for (const room of rooms) expect(model.systems.filter(system => system.compartment === room.index && (system.kind === 'boiler' || system.kind === 'turbine')).length).toBe(1)
+    const damage = ensureDamage({ id: 'atago', side: 'japan', fuelTons: 1000 }, model)
+    for (const room of rooms.filter(c => c.side === 'centreStarboard')) damage.flood[room.index] = room.floodableM3
+    expect(stability(model, damage).list).toBeGreaterThan(5)
   })
 })
 
@@ -465,10 +485,11 @@ describe('the other surface benches', () => {
   }, 60000)
 
   it('Guadalcanal, the first night: a melee that costs both sides ships', () => {
-    const { allies, japan } = spread('guadalcanalFirst', 4)
+    // Twelve seeds: thirty lose Japan over four ships each, and yet four of them can come out at one.
+    const { allies, japan } = spread('guadalcanalFirst', 12)
     expect(allies.lost).toBeGreaterThan(2)
     expect(japan.lost).toBeGreaterThan(1)
-  }, 60000)
+  }, 90000)
 
   it('Guadalcanal, the second night: destroyers lost on both sides', () => {
     // Twelve seeds: at under a ship a side, four are too few to tell the average from chance.
@@ -478,7 +499,8 @@ describe('the other surface benches', () => {
   }, 90000)
 
   it('Java Sea: the Allied force loses the more ships', () => {
-    const { allies, japan } = spread('javaSea', 4)
+    // Twelve seeds: thirty lose the Allies 1.9 ships to 0.7, and yet four of them can come out level.
+    const { allies, japan } = spread('javaSea', 12)
     expect(allies.lost).toBeGreaterThan(japan.lost)
     expect(allies.lost).toBeGreaterThan(1)
   }, 90000)

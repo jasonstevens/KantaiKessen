@@ -8,6 +8,7 @@
     "dutyCarrier": true,
     "carrierAircraft": 18,
     "rangeNmi": 200,
+    "reportRangeNmi": 250,
     "lineDegrees": 20,
     "sectorWithReport": 180,
     "sectorWithout": 360,
@@ -21,7 +22,8 @@
     "diveFt": 17000,
     "torpedoFt": 1500,
     "levelFt": 20000,
-    "armedIn": "deck"
+    "armedIn": "deck",
+    "contactAircraft": 0
   },
   "patrol": {
     "capFt": 10000,

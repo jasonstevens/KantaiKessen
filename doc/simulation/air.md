@@ -42,7 +42,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   only on the wind over her deck ("Into the wind" below): a task force turns into the wind for it unless ordered to
   hold its course.
 - **Searches** (who flies them and where: "Carrier battles" below) fan out: out, across and back, between two bearings. An aircraft sights what
-  its visibility lets it (`src/sim/detect/contacts.ts`), reports types wrongly and positions tens of miles out,
+  the air lets it (`airSightNmi`: a third further than the visibility at the sea's face, so 27 miles on a fair day and 35 on the
+  clearest; cloud hides ships from a strike above it, not from a scout below it), reports types wrongly and positions tens of miles out,
   and shadows what it finds for up to 4 hours (`SHADOW_SECONDS`), or until her fuel sends her home.
 - **Strikes** fly to where the contact should be when they arrive, and hunt round it while fuel allows ("Finding the
   target" below); finding nothing they say so and bring their bombs home. Fighters sent go as escort.
@@ -219,6 +220,29 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   climb back. High bombers no one met are met on the way out.
 - American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared.
 
+**After noon** (23 December 2026): an American carrier's search from August 1942 goes to 250 miles, and to 200 in the morning, as
+on 24 August. It is the one afternoon search whose distance was found (`afternoonRangeNmi`). Fighters over a full deckload
+stay behind.
+
+**Toward a report** (23 December 2026): until August 1942 an American carrier's search toward ships last reported goes to 250
+miles (`reportRangeNmi`), as Yorktown's scouts were told to on 7 May; all round it goes to 200, as on the 8th.
+
+**The strike kept for carriers** (`staff.ts`, `planStrike.ts`; 23 December 2026):
+
+- A carrier with enemy ships reported within 300 miles since the day before holds a strike armed from first light, not only
+  once they are in sight (`expectsShips`).
+- With no carrier made out in what is reported, she waits while any of her force's scouts are on their way out or closing
+  something they haven't made out (`waitsOnScouts`). Carriers then take the strike from any force with none, if worth as much.
+- The staff sends a held deckload as it stands. Aircraft that would have to be armed first stay behind when most are ready;
+  a player's order is not cut.
+- Japan's strikes have contact aircraft with them (`contactAircraft`): two at Santa Cruz, not counted among the strike's. One flies out on either side, so
+  the strike finds what lies within twice its own sight. No source read gives other navies any.
+
+**A strike not yet gone** (`staff.ts`, `takeBetterTarget`; 22 December 2026): one of the staff's still arming, spotting,
+warming up or launching is sent at another contact worth half as much again (`BETTER_TARGET`, judgement), if it reaches it
+before sunset. A contact is worth the ships a strike would be told off for (those worth six tenths of the best there), so a
+screen adds nothing to two battleships. At Santa Cruz the strikes went once the carriers were reported.
+
 **The air action** (`action.ts`, `drop.ts`, `helm.ts`, `state.airActions`):
 
 - A force under air attack has its ships in places of their own, as in a surface action, stepped by the second while
@@ -226,8 +250,13 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
 - A dive bomber's bomb falls where its pilot judged she would be eight seconds on, and hits if her hull is there. A
   torpedo goes into the water at its drop, 300 to 2,000 yards off, further the heavier the fire, and runs as any other
   does. Four recorded attacks set the pilot's errors in speed (0.4) and heading (30 degrees): `action.test.ts`.
+- Thirteen recorded attacks set how far a dive bomber's bomb falls from its mark (a spread of 40 metres across the dive
+  and 95 along it, 22 December 2026): about 15 in 100 of those that went in hit. It was 25 and 60, set to match the
+  chance the attack had before the helm was in it, and hit with 25 in 100.
 - **The helm**, every five seconds where the player hasn't the conn: she steers clear of torpedoes sighted within
   2,500 yards, else end-on to torpedo planes coming in, else full helm under the dives.
+  The helm saves a carrier about a fifth of the dive bombers' bombs, for she moves some ten metres off her course in the
+  eight seconds a pilot can't correct. The record gives no share, and the one trial found says it is small.
 - A neighbour's heavy guns cover a ship by 0.3 to 2,500 yards, falling to nothing at 5,000. Level bombing keeps its
   chance.
 

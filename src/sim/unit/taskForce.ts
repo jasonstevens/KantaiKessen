@@ -179,6 +179,8 @@ export interface TaskForce {
   holdCourse?: true
   /** Turned into the wind for its carriers to launch or land (`air/wind.ts`): its course and speed in place of its route's, since when, and since when its decks have been clear. */
   intoWind?: IntoWind
+  /** Steering clear of enemy warships its carriers must not come near (`ai/keepClear.ts`): its course and speed in place of its route's, and since when. */
+  keepingClear?: { heading: number; speedKnots: number; since: number }
 }
 
 /** A force's run into the wind: its route waits for it, unchanged. */

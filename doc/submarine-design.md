@@ -44,6 +44,7 @@ Four. Each has the default this design takes if there is no answer.
    presumed mined and six were lost to grounding or accident [L], and mines took 9.3% of Japan's merchant tonnage [U].
    - **Recommended: stay out for now.** The targets in section 9 leave them out, so Allied boats lost should come to
      about three quarters of history's count and no nearer.
+   - **The user's answer, 22 December 2026:** roadmap them. The design is `doc/mines-design.md`.
 
 ## 2. Causes found
 

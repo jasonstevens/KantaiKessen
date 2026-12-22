@@ -12,8 +12,8 @@
   "refits": [
     {
       "class": "cleveland",
-      "from": "1944-10-20",
-      "days": 85
+      "from": "1944-10-21",
+      "days": 52
     }
   ],
   "sensors": [
@@ -40,7 +40,8 @@
     "Wikipedia, \"USS Cleveland (CL-55)\", and the Dictionary of American Naval Fighting Ships entry it follows: her stateside overhaul from October 1944.",
     "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cleveland (CL-55)\"); the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_cleveland.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_cleveland.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Cleveland II (CL-55)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026)."
   ],
-  "notes": "Her refit to the cleveland class (the light-gun fit of 1944-45) is taken as the stateside overhaul she sailed from Manus for on 5 October 1944; she was next at Subic Bay on 9 February 1945 (Wikipedia, DANFS). No source found names the yard, gives the overhaul's days or says what was fitted (UNSURE): it opens on 20 October, judged for the passage, and its 85 days are judged to have her sail in mid-January. She was at Efate (Havannah Harbour) on 16 January 1943 (Wikipedia, \"USS Cleveland (CL-55)\"). Navypedia: SC, SG, Mark 8 and two Mark 12 as built, and still SC in January 1946."
+  "notes": "Her refit to the cleveland class (the light-gun fit of 1944-45) is her refit at Terminal Island, San Pedro, reached on 21 October 1944: in dry dock from 25 October to 6 December, her radar and fire control brought up to date, all her batteries regunned and \"the heavy machine guns on board\" doubled, and at sea for trials on 12 December (DANFS). It is counted from her arrival to her trials. She was at Efate (Havannah Harbour) on 16 January 1943 (Wikipedia, \"USS Cleveland (CL-55)\"). Navypedia: SC, SG, Mark 8 and two Mark 12 as built, and still SC in January 1946."
 }

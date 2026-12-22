@@ -70,6 +70,10 @@ the benches run again after each; the surface and carrier tuning is settled once
 
 ## Roadmapped for later
 
+- **Mines, and beaching a sinking ship** (the user, 22 December 2026, on leaving mines out: "we probably need to
+  roadmap it. Give me a more detailed design"). Designed in `doc/mines-design.md`, in five stages that each stand
+  alone; not approved for building, and its seven calls are unanswered.
+
 - **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): all
   built. On 22 December 2026 the fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's
   Fifth), with a time-in-command measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
@@ -597,6 +601,9 @@ this list when it is fixed.
   man; unloading at each port's own rate; and fields that fly on their stores
   (`doc/simulation/land.md`, `logistics.md`, `gunnery.md`). What still departs from the record is in
   `doc/verification.md`, "Bases".
+- **Damage:** rebuilt from the record of 98 ships that were hit (22 December 2026; `doc/simulation/damage.md`,
+  `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
+  (`crews/`), and a repair bill in the months the yards took. Open: whether scuttling may fail, and Japan's entries.
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
   ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force
