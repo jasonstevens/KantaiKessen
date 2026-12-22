@@ -28,11 +28,13 @@
   ],
   "fate": {
     "kind": "survived",
-    "how": "Converted into a light aircraft carrier"
+    "date": "1945-11-30",
+    "how": "As Ryuho, damaged by carrier aircraft at Kure on 19 March 1945 and never repaired; struck off after the surrender"
   },
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Ryūhō\", and the works it cites: commissioning and fate from the article's summary box.",
-    "combinedfleet.com, tabular record of movement of Taigei (Taigei_t.htm)."
+    "combinedfleet.com, tabular record of movement of Taigei (Taigei_t.htm).",
+    "combinedfleet.com, \"IJN Ryuho: Tabular Record of Movement\" (Ryuho.htm): her end."
   ],
   "notes": "The days of her rebuilding are her record of movement's; the other yards it may be done at are a judgement."
 }

@@ -10,7 +10,7 @@
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-04-01"
+      "from": "1942-12-31"
     }
   ],
   "fate": {
@@ -18,7 +18,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Allen (DD-66)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"USS Allen (DD-66)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Wikipedia, \"USS Allen (DD-66)\" (read 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Antennas of the SC and SU types were \"seen mounted on ship by late 1942\" (Wikipedia); the data has no SU, so the SG stands for it, from the end of that year. UNSURE: the day of the SC is by rule (doc/data/sources.md, \"Radar\")."
 }

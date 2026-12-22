@@ -14,7 +14,7 @@
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1943-09-15"
     }
   ],
   "fate": {
@@ -25,7 +25,8 @@
   "sources": [
     "Wikipedia, \"USS Richmond (CL-9)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Richmond\" (CL-9), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_omaha.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_omaha.htm (read through the Internet Archive, 22 December 2026).",
+    "NavSource, \"USS Richmond (CL-9)\", captions to the yard photographs, http://www.navsource.net/archives/04/009/04009.htm (read 22-23 December 2026)."
   ],
-  "notes": "Navypedia: SC and Mark 3 in 1942, two SG in 1943-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and Mark 3 in 1942, two SG in 1943-44. Her SG was at the masthead as she left Mare Island on 15 September 1943 (NavSource), which dates it. UNSURE: the day of the SC and Mark 3 is by rule (doc/data/sources.md, \"Radar\")."
 }
