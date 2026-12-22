@@ -878,6 +878,70 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  'japanese-cargo-liner': {
+    // ONI 208-J's plan of the Nagara Maru class, cut from the Internet Archive's page scan (leaf 160), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-cargo-liner-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 206,
+    profile: { file: 'japanese-cargo-liner-oni-208-j-1945-profile.png', waterlineLengthFt: 470, deck: 8, waterline: 677 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-freighter': {
+    // ONI 208-J's plan of the Bordeaux Maru class, cut from the Internet Archive's page scan (leaf 245), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-freighter-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 194,
+    profile: { file: 'japanese-freighter-oni-208-j-1945-profile.png', waterlineLengthFt: 424, deck: 8, waterline: 584 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-tanker': {
+    // ONI 208-J's plan of the San Clemente Maru class, cut from the Internet Archive's page scan (leaf 329), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-tanker-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 210,
+    profile: { file: 'japanese-tanker-oni-208-j-1945-profile.png', waterlineLengthFt: 453, deck: 8, waterline: 561 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-transport': {
+    // ONI 208-J's plan of the Kamogawa Maru class, cut from the Internet Archive's page scan (leaf 148), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-transport-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 207,
+    profile: { file: 'japanese-transport-oni-208-j-1945-profile.png', waterlineLengthFt: 456, deck: 8, waterline: 646 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   java: {
     // The Navy's "Hr.Ms. Java en Sumatra, Algemeen plan (na verbouwing)", 1:200 (Nationaal Archief 4.MST inv. 3529,
     // public domain): her top view after her refit of the 1930s, cut from the 5,000-pixel scan as it is, level, outside

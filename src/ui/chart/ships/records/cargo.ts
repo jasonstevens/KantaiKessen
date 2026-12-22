@@ -1,0 +1,65 @@
+import type { Part, Point } from '../record.ts'
+
+/** A merchant ship's cargo gear and deck fittings, each drawn the same way in every record that has one. */
+
+/** A cargo hatch, tarpaulined inside its steel coaming, from x to x and `half` to either side of the centre line. */
+export function hatch(x0: number, x1: number, half: number, deck: number, high = 3): Part[] {
+  return [
+    { kind: 'block', rect: [x0, x1, -half, half], z0: deck, z: deck + high, colour: 'steel' },
+    { kind: 'block', rect: [x0 + 0.16, x1 - 0.16, 0.16 - half, half - 0.16], z0: deck + high, z: deck + high + 0.6, colour: 'deck' },
+  ]
+}
+
+/** Cargo winches at a station, one at each `y` and its fellow to port: a bed with its drum across it. */
+export function winches(x: number, ys: readonly number[], deck: number): Part[] {
+  return ys.flatMap((y): Part[] => [
+    { kind: 'block', rect: [x - 0.42, x + 0.42, y - 0.5, y + 0.5], z0: deck, z: deck + 2, colour: 'upper', mirror: true },
+    { kind: 'block', rect: [x - 0.18, x + 0.18, y - 0.64, y + 0.64], z0: deck + 2, z: deck + 3.6, colour: 'upperLight', mirror: true },
+  ])
+}
+
+/** A pair of king posts, `y` to either side, joined by a bridge at their heads. */
+export function kingPosts(x: number, y: number, deck: number, top: number): Part[] {
+  return [
+    { kind: 'block', circle: [x, y, 0.27], z0: deck, z: top, colour: 'upperLight', mirror: true },
+    { kind: 'block', rect: [x - 0.17, x + 0.17, -y, y], z0: top - 4, z: top - 1, colour: 'upperLight' },
+  ]
+}
+
+/** A pair of derricks lowered fore and aft from their heels to their crutches, `y0` out at the heel and `y1` at the end. */
+export function derricks(from: number, to: number, y0: number, y1: number, z: number): Part[] {
+  const one = (side: 1 | -1): Part => ({ kind: 'jib', from: [from, side * y0], to: [to, side * y1], z, width: 0.24, light: true })
+  return [one(1), one(-1)]
+}
+
+/** Cowl ventilators, one at each point and its fellow to port. */
+export function vents(at: readonly Point[], deck: number, high = 9): Part[] {
+  return at.map(([x, y]): Part => ({ kind: 'block', circle: [x, y, 0.3], z0: deck, z: deck + high, colour: 'upperLight', ...(y ? { mirror: true } : {}) }))
+}
+
+/** A cargo mast on the centre line with its table, the heels of its derricks, and its shrouds left out. */
+export function mast(x: number, top: number, table: number): Part {
+  return { kind: 'mast', x, y: 0, legs: [], z: top, platform: 0.5, platformZ: table }
+}
+
+/** A windlass on the forecastle, with the cables running forward to the hawse pipes. */
+export function windlass(x: number, on: string, deck: number, hawse: Point): Part[] {
+  return [
+    { kind: 'block', rect: [x - 0.5, x + 0.5, -1.1, 1.1], z0: deck, z: deck + 3, colour: 'upper' },
+    { kind: 'block', rect: [x - 0.22, x + 0.22, -1.45, 1.45], z0: deck + 3, z: deck + 4.4, colour: 'upperLight' },
+    { kind: 'chain', on, points: [[x + 0.5, 0.6], hawse] },
+    { kind: 'chain', on, points: [[x + 0.5, -0.6], [hawse[0], -hawse[1]]] },
+  ]
+}
+
+/** A tanker's flying bridge along the centre line (or `y` off it), over the pipes on her tank deck. */
+export function catwalk(from: number, to: number, deck: number, z: number, y = 0, half = 0.36): Part[] {
+  const posts: Part[] = []
+  for (let x = from + 1; x < to; x += 3.4) posts.push({ kind: 'block', rect: [x - 0.12, x + 0.12, y - half - 0.16, y + half + 0.16], z0: deck, z: z - 0.6, colour: 'upper' })
+  return [...posts, { kind: 'block', rect: [from, to, y - half, y + half], z0: z - 1, z, colour: 'upperLight' }]
+}
+
+/** The lids of a tanker's tanks: a row either side at `y`, a lid at each station. */
+export function tankLids(xs: readonly number[], y: number, deck: number, r = 0.42): Part[] {
+  return xs.map((x): Part => ({ kind: 'block', circle: [x, y, r], z0: deck, z: deck + 2.6, colour: 'upper', mirror: true }))
+}

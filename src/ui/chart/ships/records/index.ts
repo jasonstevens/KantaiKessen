@@ -68,6 +68,10 @@ import { iowa } from './iowa.ts'
 import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
 import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
+import { japaneseCargoLiner } from './japanese-cargo-liner.ts'
+import { japaneseFreighter } from './japanese-freighter.ts'
+import { japaneseTanker } from './japanese-tanker.ts'
+import { japaneseTransport } from './japanese-transport.ts'
 import { java } from './java.ts'
 import { junsen } from './junsen.ts'
 import { kaga } from './kaga.ts'
@@ -254,6 +258,10 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   ise,
   'ise-hybrid': iseHybrid,
   'jacob-van-heemskerck': jacobVanHeemskerck,
+  'japanese-cargo-liner': japaneseCargoLiner,
+  'japanese-freighter': japaneseFreighter,
+  'japanese-tanker': japaneseTanker,
+  'japanese-transport': japaneseTransport,
   java,
   jintsu: sendai,
   'john-c-butler': rudderow,

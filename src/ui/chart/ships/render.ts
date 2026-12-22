@@ -77,6 +77,8 @@ function ovalOf([x0, x1, y0, y1]: readonly [number, number, number, number], sid
 }
 
 function capsuleOf([x0, x1, y0, y1]: readonly [number, number, number, number], sides = 9): Point[] {
+  // One wider than it is long has its rounds at her sides instead of its ends.
+  if (y1 - y0 > x1 - x0) return capsuleOf([y0, y1, x0, x1], sides).map(([y, x]): Point => [x, y]).reverse()
   const r = (y1 - y0) / 2
   const cy = (y0 + y1) / 2
   const points: Point[] = []
