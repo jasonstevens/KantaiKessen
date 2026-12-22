@@ -112,6 +112,27 @@ describe('a patrol nobody directs', () => {
   })
 })
 
+describe('a patrol whose plot gives the height of a raid', () => {
+  it('sends fighters up to dive bombers it can\'t see, and about three in ten find them before the bombs', () => {
+    const met = (time: number): number => {
+      let engaged = 0
+      for (let seed = 1; seed <= 20; seed++) {
+        const state = setup('allies', [['Fighters', 'f4f-4', 20, 'trained']], [['Dive', 'd3a1', 18, 'trained']], seed)
+        state.time = time
+        up(state, 'Fighters', 20, { capFt: 10000 })
+        const raid = up(state, 'Dive', 18, { nmi: 24, detected: true })
+        raid.met = meetRaid(state, world, raid, AT)
+        engaged += levelOf(raid, 'dive').engaged
+      }
+      return engaged / 20
+    }
+    expect(met(JUNE)).toBe(0)
+    const august = met(timeFromGmt(1942, 8, 24, 4, 0))
+    expect(august).toBeGreaterThan(3)
+    expect(august).toBeLessThan(9)
+  })
+})
+
 describe('fighters gone after a raid', () => {
   /** Torpedo planes met, and how many of the patrol are left for dive bombers. */
   function left(side: Side): number {

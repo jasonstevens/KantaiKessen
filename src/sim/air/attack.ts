@@ -46,6 +46,11 @@ export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
 
 /** The share of the fighters sent that reach a raid found by radar or sighted in time; and of a patrol that meet one it was not shown, or that went by it. */
 const WARNED_SHARE = 1
+/**
+ * Of fighters sent up on the plot's word to a height they can't see from their station, the share that find it before the
+ * bombs: 11 of the 38 whose fights were gone into after Eastern Solomons (`doc/simulation/carrier-battles-record.md`).
+ */
+const PLOTTED_SHARE = 0.3
 export const SURPRISED_SHARE = 0.4
 /** Proximity fuzes reached the US fleet's heavy anti-aircraft guns from this day. */
 const PROXIMITY_FUZE_FROM = timeOfDate('1943-01-05')
@@ -154,7 +159,7 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
     const station = stationOf(state, world, patrol)
     const sent = directed(state, world, watcher, patrol)
     const levels = levelsOf(state, world, raid)
-    const known = warned && heightKnown(state, world, watcher, raid)
+    const known = warned && heightKnown(state, world, watcher, patrol)
     const seen = warned ? levels.filter(level => known || seesLevel(station, level.altitudeFt)) : []
     const low = levels.filter(level => !seen.includes(level) && (level.altitudeFt <= LOW_FT || (!warned && seesLevel(station, level.altitudeFt))))
     if (seen.length + low.length === 0) continue
@@ -204,7 +209,7 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
       const entry = result.levels.find(each => each.kind === level.kind)
       if (entry && seen.includes(level)) entry.seen = true
       const already = stayLow(level)
-      goFor(level, count + already, already + chance(state, count * WARNED_SHARE * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
+      goFor(level, count + already, already + chance(state, count * (known && !seesLevel(station, level.altitudeFt) ? PLOTTED_SHARE : WARNED_SHARE) * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
     }
     for (const level of low) {
       if (going.includes(level)) continue

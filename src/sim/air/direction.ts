@@ -92,12 +92,12 @@ export function directed(state: SimState, world: World, watcher: Watcher | undef
 }
 
 /**
- * Whether the watch can tell its patrol how high a raid is. No set can here: true of May 1942, when it "was not
- * determined", and not of that August and October, when the plot gave one. A height alone is the lesser half of what a
- * director did with it, so it waits for the rest.
+ * Whether the watch can tell a patrol how high a raid is, by its navy's practice (`patrol.plotsHeight`): "not determined"
+ * on 8 May 1942, "estimated at 12,000 feet" that 24 August. A director's mistakes, and how many raids a plot can hold,
+ * are not here yet.
  */
-export function heightKnown(_state: SimState, _world: World, _watcher: Watcher | undefined, _raid: Flight): boolean {
-  return false
+export function heightKnown(state: SimState, world: World, watcher: Watcher | undefined, patrol: Flight): boolean {
+  return directed(state, world, watcher, patrol) && practiceFor(state, world, patrol.home).patrol.plotsHeight === true
 }
 
 /** Whether a force's lookouts, or its patrol's eyes, find a flight this near: a strike all of it high goes over unseen until it tips over. */
