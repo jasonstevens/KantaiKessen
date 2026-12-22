@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { timeOfDate } from '../data/check.ts'
 import { detect } from '../detect/contacts.ts'
+import { capture } from '../land/invasion.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { SECONDS_PER_DAY } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
@@ -139,6 +140,8 @@ describe('a submarine force', () => {
     const boats = force(state, 'japan', 'kwajalein', lying(state, 'kwajalein', 'submarine', 1))
     const fast = force(state, 'allies', 'pearl-harbor', lying(state, 'pearl-harbor', 'destroyer', 6), { lat: SEA.lat, lon: SEA.lon + 0.03 })
     fast.speedKnots = 22
+    // Under way: with nowhere to go it would lie stopped, whatever its speed.
+    fast.route = [{ lat: SEA.lat + 5, lon: SEA.lon }]
     until(state, false)
     const boat = state.ships.find(ship => ship.id === boats.shipIds[0])!
     let attacks = 0
@@ -214,4 +217,122 @@ describe('patrols', () => {
     advanceSeconds(state, world, 3 * SECONDS_PER_DAY)
     expect(state.taskForces.filter(taskForce => taskForce.patrol).length).toBeGreaterThan(10)
   }, 120_000)
+})
+
+describe('a boat whose home port falls', () => {
+  const homeless = (): { state: SimState; boats: TaskForce } => {
+    const state = war()
+    const boats = force(state, 'japan', 'kwajalein', lying(state, 'kwajalein', 'submarine', 1))
+    boats.staff = true
+    boats.patrol = { centre: { ...SEA }, radiusNmi: 60, targets: 'warships', home: 'kwajalein', onStation: true, until: state.time - 1 }
+    return { state, boats }
+  }
+  const lose = (state: SimState, ids: (id: string) => boolean): void => {
+    for (const base of state.bases) if (base.side === 'japan' && ids(base.id)) base.side = 'allies'
+  }
+
+  it('goes to the nearest port of her side\'s left that can take her, whether it fell before she turned for home or after', () => {
+    for (const turned of [false, true]) {
+      const { state, boats } = homeless()
+      if (turned) hourOfPatrols(state, world)
+      lose(state, id => id === 'kwajalein')
+      hourOfPatrols(state, world)
+      const home = boats.patrol!.home!
+      expect(home).not.toBe('kwajalein')
+      expect(state.bases.find(base => base.id === home)!.side).toBe('japan')
+      expect(world.data.bases[home]!.port).not.toBe('anchorage')
+      expect(boats.route.length).toBeGreaterThan(0)
+      boats.position = { ...world.data.bases[home]!.position }
+      hourOfPatrols(state, world)
+      expect(state.taskForces).not.toContain(boats)
+    }
+  })
+
+  it('lies where she is with none left, and makes for one as soon as there is', () => {
+    const { state, boats } = homeless()
+    lose(state, () => true)
+    hourOfPatrols(state, world)
+    expect(boats.patrol).toMatchObject({ back: true })
+    expect(boats.route).toEqual([])
+    state.bases.find(base => base.id === 'truk')!.side = 'japan'
+    hourOfPatrols(state, world)
+    expect(boats.patrol!.home).toBe('truk')
+    expect(boats.route.length).toBeGreaterThan(0)
+  })
+
+  it('and who was lying in it is bound for another', () => {
+    const state = war()
+    const inPort = lying(state, 'kwajalein', 'submarine', 2)
+    for (const ship of state.ships) if (ship.base === 'kwajalein' && !inPort.includes(ship.id)) ship.elsewhere = { where: 'out of the test' }
+    capture(state, world, state.bases.find(base => base.id === 'kwajalein')!, 'allies', [])
+    const fled = state.taskForces.find(each => each.shipIds.includes(inPort[0]!))!
+    expect(fled.patrol).toMatchObject({ back: true })
+    fled.position = { ...world.data.bases[fled.patrol!.home!]!.position }
+    hourOfPatrols(state, world)
+    expect(state.ships.find(ship => ship.id === inPort[0])!.base).toBe(fled.patrol!.home)
+  })
+})
+
+describe('a submarine\'s target', () => {
+  /** In what share of 200 hours, or of those until it is sunk, a boat fires on a force ordered to steam at 30 knots, lying dead without fuel or not. */
+  const attacks = (dead: boolean): number => {
+    const state = war()
+    const boats = force(state, 'japan', 'kwajalein', lying(state, 'kwajalein', 'submarine', 1))
+    const target = force(state, 'allies', 'pearl-harbor', lying(state, 'pearl-harbor', 'destroyer', 1), { lat: SEA.lat, lon: SEA.lon + 0.03 })
+    target.speedKnots = 30
+    target.route = [{ lat: SEA.lat + 5, lon: SEA.lon }]
+    target.outOfFuel = dead
+    until(state, false)
+    let fired = 0
+    let tries = 0
+    while (tries < 200) {
+      tries++
+      delete boats.attackedAt
+      delete boats.passedBy
+      delete target.submarineAlert
+      const told = state.messages.at(-1)?.id ?? 0
+      state.messages = state.messages.slice(-1)
+      for (const ship of state.ships) {
+        delete ship.sunk
+        delete ship.damage
+        delete ship.tubes
+        delete ship.reloads
+      }
+      hourOfSubmarines(state, world)
+      if (state.messages.some(message => message.id > told && message.kind === 'submarineAttack')) fired++
+      if (!state.taskForces.includes(target) || target.shipIds.length === 0 || boats.shipIds.length === 0) break
+    }
+    return fired / tries
+  }
+
+  it('lying dead is one at no speed, whatever was ordered', () => {
+    // Submerged by day she has next to no chance on 30 knots; one lying close by and stopped she gets in on more often than not.
+    expect(attacks(false)).toBeLessThan(0.15)
+    expect(attacks(true)).toBeGreaterThan(0.5)
+  })
+})
+
+describe('a submarine sunk by the escorts', () => {
+  it('is told of once, whether or not they held a contact on her', () => {
+    for (const held of [true, false]) {
+      let told: number | undefined
+      for (let seed = 1; seed <= 60 && told === undefined; seed++) {
+        const state = war()
+        state.seed = seed
+        state.time = timeOfDate('1944-08-01')
+        const boats = force(state, 'japan', 'kwajalein', lying(state, 'kwajalein', 'submarine', 1))
+        const boat = state.ships.find(ship => ship.id === boats.shipIds[0])!
+        force(state, 'allies', 'pearl-harbor', lying(state, 'pearl-harbor', 'destroyer', 6), { lat: SEA.lat, lon: SEA.lon + 0.03 }).speedKnots = 5
+        until(state, false)
+        if (held) detect(state, world)
+        for (let tries = 0; tries < 10 && !boat.sunk; tries++) {
+          delete boats.attackedAt
+          delete boats.passedBy
+          hourOfSubmarines(state, world)
+        }
+        if (boat.sunk) told = state.messages.filter(message => message.side === 'allies' && message.kind === 'enemyShipSunk').length
+      }
+      expect(told).toBe(1)
+    }
+  })
 })

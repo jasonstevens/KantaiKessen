@@ -27,9 +27,10 @@ import type { LandMask } from './world/landMask.ts'
  * sea, which the staff's choice of admiral weighs; 30: surface battles: what each ship sees for herself, secondary
  * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them;
  * 31: the side a ship last fired her side tubes on, when she last fired torpedoes, and since when a carrier's hangar
- * has been alight); a save from another format is refused, not converted.
+ * has been alight; 32: the hits a ship had already taken when she went into action); a save from another format is refused, not
+ * converted.
  */
-export const STATE_FORMAT = 31
+export const STATE_FORMAT = 32
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -80,7 +81,7 @@ export interface ShipState {
   reloadAt?: SimTime
   /** The player has her conn: her helm, target and torpedoes are theirs. */
   conned?: boolean
-  /** When her own crew is closed up, where her force was caught unready and she has been hit. */
+  /** When her own crew is closed up, where her force was caught unready and she has been hit. Gone when the action ends. */
   readyAt?: SimTime
   /** The captain's orders while conned. */
   helm?: { heading: number; speedKnots: number }
@@ -192,6 +193,8 @@ export interface ShipBattle {
   speedKnots: number
   orderedHeading: number
   orderedSpeed: number
+  /** The hits she had taken when she went into this action, which are no news of the enemy in it. Unset, none. */
+  hitsBefore?: number
   /** Degrees a second, positive to starboard. */
   turnRate: number
   targetId?: string

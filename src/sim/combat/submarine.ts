@@ -4,7 +4,7 @@ import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
-import { classOf, shipsById } from '../logistics/fuel.ts'
+import { classOf, knotsMade, shipsById } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
@@ -185,6 +185,8 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   const torpedo = tubes && data.torpedoes[tubes.torpedo]
   if (!shipClass || !torpedo || torpedoesLeft(boat, shipClass) === 0) return
   const roll = (): number => nextRandom(state.random, state.seed, 'submarine')
+  // What she is making, not what is ordered: one lying dead or stopped for oil is a target that doesn't move.
+  const targetKnots = knotsMade(target)
   // Whether she gets in: the nearer and the slower her target the better, and on the surface at night she can chase.
   // Submerged by day she makes a few knots and gets in only on a force coming almost over her; and each destroyer
   // or escort of its screen is one more she must get past.
@@ -196,10 +198,10 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   }
   // A force a boat has lately fired on is alert: zigzagging, its screen hunting.
   const alert = target.submarineAlert !== undefined && state.time - target.submarineAlert < AFTER_ATTACK_SECONDS ? ALERT_SHARE : 1
-  const approach = (alert * Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - target.speedKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
+  const approach = (alert * Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - targetKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
   if (roll() > approach) {
     // A force under way that she could not get in on has gone by: she is left astern of it.
-    if (target.speedKnots >= PASSES_ABOVE_KNOTS) boats.passedBy = { taskForceId: target.id, time: state.time }
+    if (targetKnots >= PASSES_ABOVE_KNOTS) boats.passedBy = { taskForceId: target.id, time: state.time }
     return
   }
   const wants = boats.patrol?.targets ?? (boat.side === 'japan' ? 'warships' : 'merchants')
@@ -215,7 +217,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   const fired = fire(boat, shipClass, WARSHIP_VALUE[best.type] >= 2 ? 6 : 3)
   if (fired === 0) return
   const works = reliability(torpedo, state.time)
-  const chance = 0.32 * Math.max(0.3, 1 - target.speedKnots / 50) * (night ? 0.8 : 1)
+  const chance = 0.32 * Math.max(0.3, 1 - targetKnots / 50) * (night ? 0.8 : 1)
   let hits = 0
   let duds = 0
   for (let each = 0; each < fired; each++) {
@@ -259,7 +261,8 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
       told.kind = 'submarineLost'
       delete told.detail
     }
-    tell(state, { side: target.side, kind: 'enemyShipSunk', position: { ...target.position }, detail: `${target.name}'s escorts: a submarine` })
+    // Told already as she sank where they held a contact on her.
+    if (!boat.sunk?.seen) tell(state, { side: target.side, kind: 'enemyShipSunk', position: { ...target.position }, detail: `${target.name}'s escorts: a submarine` })
   }
 }
 
@@ -305,15 +308,27 @@ export function hourOfSubmarines(state: SimState, world: World): void {
   }
 }
 
-/** Sends a force back to its patrol's home port, or ends the patrol if there is no way there. */
+/**
+ * Sends a force back to its patrol's home port or, that being the enemy's or out of reach by sea, to the nearest port
+ * of its side's that isn't under attack and can be reached. With none to go to it lies where it is, still bound home,
+ * and looks for one again each hour (`hourOfPatrols`).
+ */
 function comeHome(state: SimState, world: World, boats: TaskForce): void {
   const patrol = boats.patrol
   if (!patrol) return
-  const home = patrol.home === undefined ? undefined : world.data.bases[patrol.home]
-  const held = state.bases.some(base => base.id === patrol.home && base.side === boats.side)
   delete patrol.onStation
   patrol.back = true
-  if (!home || !held || !sailTo(world, boats, home.position)) delete boats.patrol
+  const ports = state.bases
+    .flatMap(base => {
+      const record = world.data.bases[base.id]
+      if (base.side !== boats.side || !record) return []
+      const home = base.id === patrol.home
+      return home || (record.port !== 'anchorage' && !base.ashore) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
+    })
+    .sort((a, b) => a.nmi - b.nmi)
+  boats.route = []
+  const port = ports.find(({ at }) => distanceNmi(boats.position, at) <= ALONGSIDE_NMI || sailTo(world, boats, at))
+  if (port) patrol.home = port.id
 }
 
 /** Once an hour: patrols reach their stations, keep them, and come home when their time, fuel or torpedoes are spent. */
@@ -326,9 +341,9 @@ export function hourOfPatrols(state: SimState, world: World): void {
     if (patrol.back) {
       const base = state.bases.find(candidate => candidate.id === patrol.home && candidate.side === boats.side)
       const record = base && data.bases[base.id]
-      if (!base || !record) delete boats.patrol
+      if (!base || !record) comeHome(state, world, boats)
       else if (distanceNmi(boats.position, record.position) <= ALONGSIDE_NMI) enterPort(state, world, boats, base)
-      else if (boats.route.length === 0 && !boats.outOfFuel && !sailTo(world, boats, record.position)) delete boats.patrol
+      else if (boats.route.length === 0 && !boats.outOfFuel && !sailTo(world, boats, record.position)) comeHome(state, world, boats)
       continue
     }
     if (!patrol.onStation) {
