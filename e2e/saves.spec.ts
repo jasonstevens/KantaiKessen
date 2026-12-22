@@ -17,10 +17,16 @@ async function startWar(page: Page): Promise<void> {
   await expect(page.locator('.clock')).toBeVisible({ timeout: 60_000 })
 }
 
+async function stop(page: Page): Promise<void> {
+  const button = page.getByRole('button', { name: 'Stop', exact: true })
+  await button.click()
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+}
+
 async function play(page: Page, speed: string, until: RegExp): Promise<void> {
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: `${speed} a second`, exact: true }).click()
   await expect(page.locator('.clock')).toHaveText(until, { timeout: 120_000 })
-  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await stop(page)
 }
 
 /** Has the page believe it has been hidden, as another tab over it does. */
@@ -65,7 +71,7 @@ test('the war is saved on its own, beside the player’s saves, and only when it
     const clock = await page.locator('.clock').textContent()
     await page.getByRole('button', { name: '10 min a second', exact: true }).click()
     await expect(page.locator('.clock')).not.toHaveText(clock!)
-    await page.getByRole('button', { name: 'Stop', exact: true }).click()
+    await stop(page)
     await hide(page)
   }
   await page.getByRole('button', { name: 'Load game' }).click()
