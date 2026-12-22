@@ -5055,6 +5055,10 @@ button.what-if-toggle.chosen {
   margin: 0 0 10px;
 }
 
+.fleet-command button:disabled:not(.primary) {
+  opacity: 0.4;
+}
+
 .fleet-command .panel-buttons {
   margin: 10px 0;
 }

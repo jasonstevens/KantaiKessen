@@ -1346,6 +1346,27 @@ of the bar's war buttons (`doc/admirals.md`).
   opens him in the Admirals panel, or "No flag officer"; while an admiral is on his way to it, "No flag officer
   until" his grade and name (which opens him) "arrives" and when, GMT.
 
+### Fleets (22 December 2026)
+
+`src/ui/panels/FleetsPanel.tsx`; the rules are in `doc/admirals.md`, "Fleets".
+
+- **The list:** the Admirals panel has two tabs, "Flag officers" and "Fleets". "Fleets" lists the side's fleets by name,
+  each with its task forces counted, its commander and his days in command, and "Relief due" when his turn is up. Under it
+  "Form a fleet": a name, typed or taken from three offered.
+- **A fleet:** "← Fleets" back; tiles for the days in command, with the day relief is due under them, its task forces
+  and its ships at sea and in port; three tabs. *Orders:* posture, risk and three objectives in order, the same fields as an
+  admiral's (`OrdersFields.tsx`). *Command:* its commander and where his flag flies; an admiral and a place for his flag, "Give him
+  the fleet" and "Shift the flag there"; the man next in turn and the fleet's name in his turn, "Make him next", "Nobody
+  next" and "Hand over to him"; its name, "Rename it" and "Disband the fleet". *Task forces:* every task force at sea that could be in it, by
+  name, ticked where it is, each row the same size ticked or not.
+- **An admiral's directive** while his force is in a fleet with a commander shows the fleet's posture, risk and objectives,
+  dimmed with the reason, under a line that names the fleet, opens it, and gives his own orders in words. The
+  line is always there. His own line says the fleet he commands, is to take over, is next for, or is in.
+- **A task force's card** has a second line, always there: the fleet it is in, which opens it, or "In no fleet". The
+  forces list's search finds a fleet's task forces by its name.
+- **The prompt:** the alert "Fleet commander due to be relieved" (as installed, shows only) has "Open" and the fleet's
+  name.
+
 ## The night action (12 December 2026)
 
 The user's call, 12 December 2026, on the roadmap's concept C1: "I think we've already got roadmap for C1… we do

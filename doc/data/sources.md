@@ -697,6 +697,16 @@ the data (Turner's McCawley, Ghormley's Argonne) is left out, and the command ha
 - Posthumous promotions are left out, and so are history's later times away ill or wounded: the war replays only
   those that cover its opening day. His departures from the fleet are replayed in every war (below).
 
+### Fleets (22 December 2026)
+
+A fleet commander's turn (`TURN_SECONDS` in `src/sim/unit/fleet.ts`), 137 days, is the mean of the two whole turns the
+fast carriers' fleet was commanded in, from the English Wikipedia article "Fast Carrier Task Force" (read 22 December
+2026): Spruance to Halsey on 26 August 1944, Halsey to Spruance on 26 January 1945 (153 days), Spruance to Halsey on 28
+May 1945 (122 days). Halsey's last, to the surrender on 2 September 1945, was ended by the war, and Spruance's first,
+which began before the fleet had the name, is left out. Halsey's own file has the last change on 27 May, from the general record.
+The articles on the fleets themselves (read the same day) give the names: the Third and the Seventh formed on 15 March
+1943, the Fifth on 26 April 1944. Japan's names are from the commands in the admirals' files.
+
 ### More admirals (21 December 2026)
 
 30 more, each from the English Wikipedia article on him (read 21 December 2026, named in each file), made the same

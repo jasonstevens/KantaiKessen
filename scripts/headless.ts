@@ -15,6 +15,9 @@
  * Then an admirals report: the commands given with a journey to the new flagship, by side, and how long the journeys
  * took; and the runs and covering forces whose arrival the staff timed by night or by day, as their admirals inclined.
  *
+ * And a fleets report: the fleets each side's staff formed and when, who commanded each in turn and for how long, and
+ * how many task forces were in each.
+ *
  * At every tick it checks that no ship is on land (`shipsOnLand`: task forces, ships in action and flotillas, and
  * every ten minutes each ship on her station), prints the count at the end, and exits with an error if there were any.
  */
@@ -246,6 +249,27 @@ function admiralsReport(): void {
   for (const death of deaths) console.log(`    ${death}`)
 }
 
+/** The fleets report's tallies (`fleetsHour`, `fleetsReport`): each fleet's commanders in turn, and the forces that were in it. */
+const fleetsSeen = new Map<number, { side: string; formed: number; turns: { name: string; admiral: string; since: number; until: number }[]; forces: Set<number> }>()
+function fleetsHour(): void {
+  for (const fleet of state.fleets) {
+    const seen = fleetsSeen.get(fleet.id) ?? { side: fleet.side, formed: state.time, turns: [], forces: new Set<number>() }
+    fleetsSeen.set(fleet.id, seen)
+    for (const taskForce of state.taskForces) if (taskForce.fleetId === fleet.id) seen.forces.add(taskForce.id)
+    if (!fleet.commander) continue
+    const turn = seen.turns.at(-1)
+    if (turn?.admiral === fleet.commander.admiral && turn.since === fleet.commander.since) turn.until = state.time
+    else seen.turns.push({ name: fleet.name, admiral: `${fleet.commander.admiral}${fleet.commander.acting ? ' (acting)' : ''}`, since: fleet.commander.since, until: state.time })
+  }
+}
+
+function fleetsReport(): void {
+  console.log(`\nFleets:${fleetsSeen.size === 0 ? ' none' : ''}`)
+  for (const seen of fleetsSeen.values()) {
+    console.log(`  ${seen.side}, formed ${formatTime(seen.formed).split(',')[0]}, ${seen.forces.size} task forces in it: ${seen.turns.map(turn => `${turn.name} under ${turn.admiral} ${Math.round((turn.until - turn.since) / SECONDS_PER_DAY)} days`).join(', ')}`)
+  }
+}
+
 const began = performance.now()
 const startedAt = state.time
 for (let day = 0; day < days; day++) {
@@ -258,6 +282,7 @@ for (let day = 0; day < days; day++) {
     if (state.time % 3600 === 0) {
       fuelHour()
       admiralsHour()
+      fleetsHour()
     }
     const aground = shipsOnLand(state, world, state.time % 600 === 0)
     onLand += aground.length
@@ -307,6 +332,7 @@ for (const side of ['allies', 'japan'] as const) {
 
 fuelReport()
 admiralsReport()
+fleetsReport()
 
 /** How each side's ships went down, with --causes: the cause as the sinking recorded it, shorn of names and places. */
 if (process.argv.includes('--causes')) {

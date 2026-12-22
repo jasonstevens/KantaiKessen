@@ -70,9 +70,9 @@ the benches run again after each; the surface and carrier tuning is settled once
 
 ## Roadmapped for later
 
-- **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): a
-  fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's Fifth), with a time-in-command
-  measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
+- **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): all
+  built. On 22 December 2026 the fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's
+  Fifth), with a time-in-command measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
   weighing in carrier decisions, objectives for air strikes, travel to a new flagship and flags flown ashore, and
   night action in the theatre staff's plans. On 22 December 2026: admirals leave the fleet on history's days and
   hold their commands ashore out of command at sea, the staff fits the admiral to the force, and routine runs of men

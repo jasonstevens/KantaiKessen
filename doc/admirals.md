@@ -34,7 +34,7 @@ On 21 December 2026:
   to every task force under him, while each task force's admiral keeps his own temperament (aggression, prudence and
   nerve) for his own battle decisions, as Spruance's holding the fleet near Saipan bound Mitscher at the Marianas;
   and the player forms and names the fleets (Third, Fifth and Seventh as suggested names) at any date, the staff
-  doing the same for its own side. Not built yet.
+  doing the same for its own side. Built on 22 December 2026 ("Fleets").
 
 ## As built
 
@@ -54,9 +54,63 @@ On 21 December 2026:
   gone from the fleet for a time, is on leave until the day he came back. The dead, those gone from the fleet for
   good, and those not yet flag officers or not yet in the theatre are left out; each joins on his day, and takes
   each grade on the day history gave it, unless he holds it already.
-- **No fleet level yet.** A "fleet" here is a set of task forces under one senior admiral; for now each task force
-  is commanded on its own, and the player is the fleet commander. Fleets (Halsey's and Spruance's turns in command
-  of the Third and Fifth) are the next step.
+- A set of task forces can be put under one commander, a fleet ("Fleets"). An admiral whose flag flies over a fleet
+  leaves the force it flies in to that force's own flag officer, and commands it himself only where it has none.
+
+### Fleets
+
+Built 22 December 2026: `src/sim/unit/fleet.ts` (what a fleet is), `fleetCommand.ts` (what a side does with it),
+`fleetStaff.ts` (the staff's own), `src/sim/fleetView.ts`, `src/ui/panels/FleetsPanel.tsx`.
+
+- **Forming one:** the player forms a fleet at any date and names it: the Third, Fifth and Seventh are offered to the
+  Allies, the Second, Third and Eighth to Japan, and any other name will do. He puts task forces in it and takes them
+  out, any but submarines and the staff's convoys, and can rename or disband it.
+- **What stays in it:** a force formed of ships more than half of them the fleet's is in it: ships detached from one of
+  its forces, and ships that went into port with one and sail again. A force that joins another goes by the fleet of
+  the one it joins. The task force's card always says which fleet it is in, or none.
+- **The commander's orders** are posture, risk and objectives in order, as in an admiral's directive. While the fleet has
+  a commander in office they stand in place of those three in the directive of every task force's admiral, and over
+  the staff's standard doctrine in a force with no flag officer. The admiral keeps his character, his strain and his
+  standing orders (night action, break-off, damage). The seam is `doctrineOf`, which every part of the battle, carrier,
+  air and theatre AI already goes through.
+- **The admiral's own directive** is kept while his force is in a fleet. His page shows the fleet's orders where his own
+  would be, says whose they are, and gives his own in words; they stand again when his force leaves the fleet or
+  the fleet has no commander.
+- **Giving a fleet to an admiral:** any flag officer not killed, on leave, lately relieved or on his way to a post. He
+  goes to where his flag is to fly: a task force of the fleet, or a harbour or fleet base; told neither, he stays where he
+  is if his flag flies in the fleet already, else goes to its heaviest warship at sea, else is ashore. One holding a
+  command ashore commands the fleet from there, as Halsey did from Nouméa. The man in office keeps the fleet until
+  the new one arrives and the old one's force is out of action; then he goes ashore, free for another command. While a
+  commander shifts his flag he stays in office and his orders stand. A fleet commander can't be given a task force.
+- **In turn:** a fleet can have a man next in turn, and the name it goes by while he has it. Handed over, the same ships
+  change their name and the man relieved is next in turn, as Halsey's Third and Spruance's Fifth.
+- **When the commander is lost,** relieved, rested or leaves the theatre, the senior flag officer at sea in the fleet is acting
+  commander, keeps his own force, and the fleet's orders stand. With no flag officer in it the fleet has no commander, and its
+  task forces go by their own directives. The side is told either way.
+- **The turn:** the days a commander has held the fleet are on its page, with the day he is due to be relieved: 137 days
+  on, the mean of Halsey's 153 days (26 August 1944 to 26 January 1945) and Spruance's 122 (to 28 May 1945;
+  `doc/data/sources.md`, "Fleets"). On the day the player is told once ("Fleet commander due to be relieved", a kind
+  of its own in "Alert settings"), and the fleet is marked until he is relieved. Nothing else happens: the
+  change is the player's to make. An acting commander has no turn.
+- **What a side sees:** its own fleets only; nothing of the enemy's, nor that it has any.
+
+#### The staff's fleets
+
+The other side's staff does the same for its side, once an hour, and never for the player's, whatever is left to the
+staff. A side has at most two, of its main navy's forces (Japan's, the United States') out on operations that an admiral
+could command: the striking fleet, of forces with carriers, and the landing fleet, of the rest. It forms each when two such forces are at
+sea at once and there is an admiral to command it.
+
+- **Names:** the American striking fleet is the Third and the Fifth in turn, the landing fleet the Seventh. Japan's landing
+  fleet is the Second; its striking fleet the First Air Fleet, or the Third Fleet if formed after 14 July 1942.
+- **The commander** is a vice admiral or an admiral whose flag is not at sea, the highest grade first, so the full admirals
+  command here; then a carrier admiral for the striking fleet and another for the landing fleet; then the least
+  strained, the longest ashore and the senior. A full admiral with a command ashore can be given one, a vice
+  admiral can't. He commands from ashore.
+- **His orders** come from his character: seek battle at aggression 4 or 5, else as the staff would; low risk at prudence 4 or
+  5, high at 1 or 2; carriers first for an aviator. The staff never orders a fleet to avoid battle.
+- **Rotation:** he is relieved when his turn is up, or at 0.6 strain, if another man fits; the one before him first. One
+  holding a command ashore in history is not.
 
 ### Leaving the fleet
 
@@ -219,7 +273,15 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
 
 ## Claude's calls (say if any should change)
 
-- No fleet level in this first slice: each task force is commanded on its own.
+- Fleets (22 December 2026): the fleet's orders kept with the fleet, so they outlast a change of commander; no orders from
+  a fleet with no commander; the flag in the heaviest warship by default; the man in office keeping the fleet until he
+  is relieved; the senior flag officer acting when the commander is lost, though the player hasn't chosen him; a
+  force's own flag officer commanding it under a fleet flag flown in it; ships staying the fleet's through port; 137 days to a
+  turn, counted ashore as at sea; one prompt a turn; submarines and the staff's convoys in no fleet; and the names offered to Japan.
+- The staff's fleets (22 December 2026): two a side, when two forces are out; the American names from 1941, though the
+  numbered fleets date from March 1943 and the Fifth from April 1944; commanders ashore, where history's flew their
+  flags at sea, because the staff's task forces last one operation; orders by character, never "avoid"; no fleets for
+  the British, Australian and Dutch forces.
 - Three traits, aggression, prudence and nerve, from 1 to 5, read from what the sources say of each man. They are
   judgement and each file says so.
 - The numbers in the doctrine table, and the strain figures above.
@@ -259,7 +321,7 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
   (4 Allied, 8 Japanese) and 4 in the 1942 start (2 and 2), against history's 4 Allied and 5 Japanese killed at
   sea from December 1941. With the grade fitted to the force, Halsey, Spruance and Koga, full admirals in the later
   war, rarely command: the staff seldom forms a force of five carriers and battleships, and history's later
-  flagships (Halsey's Missouri) are not hoisted after a war's opening day. A fleet level (Next) is where they belong.
+  flagships (Halsey's Missouri) are not hoisted after a war's opening day. The fleet level is where they belong.
 - Seconds in command have their actions on their records, and strain from them, but the losses of a force count
   against its commander alone.
 - Who is in: 53 admirals (`doc/data/sources.md`, "Admirals"). The first 23: the American task force commanders, the
@@ -278,5 +340,5 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
 
 ## Next
 
-- Fleets: a level over task forces, commanded in turn (Halsey's Third Fleet and Spruance's Fifth), whose commander's
-  doctrine the task forces under him take, with a time-in-command measure and a "due" prompt for rotation.
+- Fleets are built. Not built: the staff's fleet commanders at sea, and a commander's line on the panel of a
+  task force of one ship, which shows neither its flag officer nor its fleet.
