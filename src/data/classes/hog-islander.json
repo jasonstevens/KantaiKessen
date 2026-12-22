@@ -5,10 +5,10 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 3200,
-    "fullLoadTons": 10800
+    "fullLoadTons": 11360
   },
   "dimensions": {
-    "lengthM": 119,
+    "lengthM": 122.2,
     "beamM": 16.5,
     "draughtM": 7.4
   },
@@ -16,11 +16,11 @@
     "shaftHorsepower": 2500,
     "shafts": 1,
     "boilers": 3,
-    "maxSpeedKnots": 11
+    "maxSpeedKnots": 11.5
   },
   "fuel": {
-    "tons": 1200,
-    "enduranceNmi": 10000,
+    "tons": 1109,
+    "enduranceNmi": 9000,
     "atKnots": 10
   },
   "armour": {
@@ -57,7 +57,8 @@
     "cargoTons": 7000
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 82-87: Capella 401 ft by 54 ft 1 in, 24 ft 5 in; 11,360 tons at most; 11.5 knots; 2,500 shp, one shaft, three boilers; 7,485 barrels of fuel oil.",
+    "Wikipedia, \"Hog Islander\" (read 22 December 2026): 7,825 tons deadweight; 2,500 shp geared turbine."
   ],
-  "notes": "A merchant type, not one class: the figures are those of a ship typical of it. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The ships built at Hog Island in 1918-21; the figures are Capella's in naval service, with the merchant ship's cargo and gun. UNSURE, not found: the standard tons, the crew and the gun. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. INFERRED: the endurance, not found, is the earlier unsourced figure (10,000 nmi on 1,200 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

@@ -4,13 +4,13 @@
   "type": "seaplaneTender",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 8671,
+    "standardTons": 8625,
     "fullLoadTons": 13475
   },
   "dimensions": {
     "lengthM": 160.7,
     "beamM": 21.1,
-    "draughtM": 6.6
+    "draughtM": 6.5
   },
   "machinery": {
     "shaftHorsepower": 12000,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 19.7
   },
   "fuel": {
-    "tons": 2300,
+    "tons": 1433,
     "enduranceNmi": 12000,
     "atKnots": 12
   },
@@ -45,20 +45,6 @@
       "barrels": 1,
       "placing": "centreline",
       "antiAircraft": true
-    },
-    {
-      "gun": "usn-1-1in-75-mark-1",
-      "mounts": 4,
-      "barrels": 4,
-      "placing": "sides",
-      "antiAircraft": true
-    },
-    {
-      "gun": "usn-20mm-70-oerlikon",
-      "mounts": 12,
-      "barrels": 1,
-      "placing": "sides",
-      "antiAircraft": true
     }
   ],
   "torpedoes": [],
@@ -68,8 +54,9 @@
   },
   "crew": 1195,
   "sources": [
-    "Wikipedia, \"Curtiss-class seaplane tender\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 314-317: 527 ft 4 in; 8,625 tons standard; two shafts, four boilers; four 5 in/38.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 422-424: 69 ft 3 in, 21 ft 4 in; 13,475 tons full; 19.7 knots on trial; 12,000 shp; 9,670 barrels of fuel oil; 160 officers and 1,035 men; four 5 in/38, two twin and three quadruple 40 mm.",
+    "Wikipedia, \"Curtiss-class seaplane tender\" (read 22 December 2026): 12,000 nmi at 12 knots."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "By 1945 she had three quadruple and two twin 40 mm as well. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. UNSURE, not found: the boiler and engine rooms."
 }

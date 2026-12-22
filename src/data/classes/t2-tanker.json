@@ -4,23 +4,23 @@
   "type": "oiler",
   "asOf": "1942-10-01",
   "displacement": {
-    "standardTons": 5730,
+    "standardTons": 5782,
     "fullLoadTons": 21880
   },
   "dimensions": {
     "lengthM": 159.6,
     "beamM": 20.7,
-    "draughtM": 9.2
+    "draughtM": 9.4
   },
   "machinery": {
     "shaftHorsepower": 6000,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 14.5
+    "maxSpeedKnots": 15
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 12600,
+    "tons": 1368,
+    "enduranceNmi": 10950,
     "atKnots": 14
   },
   "armour": {
@@ -68,10 +68,12 @@
   },
   "crew": 60,
   "carries": {
-    "oilTons": 16500
+    "oilTons": 15300
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"T2 tanker\" (read 22 December 2026): 6,000 shp, turbo-electric; about 15 knots; range up to 12,600 miles.",
+    "Wikipedia, \"Suamico-class oiler\" (read 22 December 2026): 523 ft 6 in by 68 ft, 30 ft 10 in; 5,782 tons light and 21,880 full.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 176-181: Suamico 9,235 barrels of fuel oil; 15,300 tons of cargo."
   ],
-  "notes": "The T2-SE-A1 standard tanker. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The T2-SE-A1 standard tanker, the merchant sister of the Suamico oilers, whose hull, tons and oil she is given. The endurance is taken as 12,600 statute miles, as the article prints it. UNSURE, not found: the speed it is given for, the guns and the crew. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. UNSURE, not found: the boiler and engine rooms."
 }
