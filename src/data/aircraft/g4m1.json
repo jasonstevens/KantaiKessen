@@ -3,15 +3,15 @@
   "navy": "japan",
   "role": "levelBomber",
   "carrier": false,
-  "from": "1941-04-01",
+  "from": "1941-04-02",
   "replaces": [
     "g3m2"
   ],
   "crew": 7,
   "cruiseKnots": 170,
   "maxKnots": 231,
-  "rangeNmi": 2300,
-  "radiusNmi": 850,
+  "rangeNmi": 1540,
+  "radiusNmi": 580,
   "bombs": {
     "kg": 250,
     "count": 3
@@ -23,8 +23,9 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Mitsubishi G4M\", specifications (G4M1 Model 11), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "J. P. J. Matsuura, \"G4M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/g4m.htm",
+    "Wikipedia, \"Mitsubishi G4M\", revision 1377929011.",
+    "Wikipedia, \"Guadalcanal campaign\", revision 1392354689."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum and cruising speeds agree with the published table. Its range there is 1,540 nautical miles as normally loaded and 2,721 for ferrying; the 2,300 here lies between, for the fuel it flew its long strikes with (565 miles from Rabaul to Guadalcanal and back), and is left. The radius, loads and ratings remain from memory."
+  "notes": "Radius: three-eighths of its range with its load (1,540); Rabaul to Guadalcanal is 561."
 }

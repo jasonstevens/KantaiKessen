@@ -9,10 +9,10 @@
     "sbd-3"
   ],
   "crew": 2,
-  "cruiseKnots": 139,
+  "cruiseKnots": 121,
   "maxKnots": 219,
-  "rangeNmi": 970,
-  "radiusNmi": 250,
+  "rangeNmi": 969,
+  "radiusNmi": 240,
   "bombs": {
     "kg": 454,
     "count": 1
@@ -28,7 +28,7 @@
   "selfSealingTanks": true,
   "airCombat": 3,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "US Navy, Bureau of Aeronautics, SBD-5 Airplane Characteristics and Performance, 1 June 1944: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/SBD-5_Dauntless_ACP_-_1_June_1944.pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load. \"airCombat\" is judged."
 }

@@ -142,6 +142,26 @@ Where it departs from the day:
 - The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
   seed where the American strike goes late.
 
+### Aircraft figures from sources (22 December 2026)
+
+The four benches, the same 20 seeds each, before and after the aircraft's figures were sourced
+(`doc/data/sources.md`, "Aircraft and air groups"). A seed on average; carriers are sunk, abandoned, and unable to fly.
+
+| Bench | Side | Carriers, before | Carriers, after | Aircraft lost, before and after | Bomb hits taken | Torpedo hits taken |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea | Allies | 0.25, 0.05, 0.00 | 0.45, 0.20, 0.00 | 39, 42 | 14.3, 13.3 | 5.60, 5.80 |
+| Coral Sea | Japan | 0.30, 0.00, 0.00 | 0.75, 0.00, 0.00 | 23, 32 | 5.8, 17.6 | 0.90, 1.70 |
+| Eastern Solomons | Allies | 0.35, 0.15, 0.00 | 0.40, 0.10, 0.00 | 37, 42 | 4.7, 5.0 | 1.15, 1.55 |
+| Eastern Solomons | Japan | 0.25, 0.30, 0.00 | 0.15, 0.15, 0.05 | 57, 44 | 3.8, 4.0 | 0.40, 0.65 |
+| Midway | Allies | 0.30, 0.20, 0.00 | 0.25, 0.50, 0.00 | 103, 101 | 4.0, 4.5 | 1.65, 1.75 |
+| Midway | Japan | 0.70, 1.30, 0.85 | 0.70, 1.05, 0.45 | 153, 138 | 19.1, 12.8 | 1.55, 2.05 |
+| Santa Cruz | Allies | 0.05, 0.05, 0.10 | 0.25, 0.10, 0.00 | 48, 48 | 6.0, 5.0 | 1.50, 1.60 |
+| Santa Cruz | Japan | 0.50, 0.45, 0.90 | 0.30, 0.15, 1.10 | 114, 98 | 14.0, 13.7 | 1.40, 1.50 |
+
+The Coral Sea moved most, and towards the record: Shoho is sunk in 75% of seeds, from 30%. Midway moved away from it:
+Japan loses fewer carriers and takes fewer bombs. Twenty seeds are too few to tell the
+smaller changes from chance.
+
 ### Strikes as they went in (12 December 2026)
 
 The four benches, 200 seeds each, before and after strikes on ships at sea went in section by section with the patrol

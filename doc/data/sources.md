@@ -580,38 +580,64 @@ paints named, not measured chips.
 
 ## Aircraft and air groups
 
-Everything here was written from memory in one pass, with no source open, and each file's notes say so.
+**The aircraft were sourced on 22 December 2026.** All 95 files were first written from memory. Each now names what
+was opened for it, with its page or address, and its notes list the fields still from memory. Ten have every
+figure sourced, 83 have some left (on half of them only the day the type entered service) and two are untouched, the
+Bf 109T and Ju 87C: no figures of those variants were found. The air groups, air units, air torpedoes, airfields
+and air warning radar below are still from memory.
 
-**Checked 5 December 2026** against the specification table of each type's Wikipedia article (read through
-Wikipedia's API), for the 30 types whose table is of the same variant: maximum speed, cruising speed and range.
-The memory held: 23 agreed within 8% on every figure the table gives. Six were corrected: the Albacore's and
-the F2A-3's cruising speeds (100 to 122 knots, 160 to 140), the H6K4's maximum speed (208 to 184), and the ranges
-of the P-40E (565 to 622 nautical miles), the Vildebeest (550 to 1,086) and the Fokker C.XI-W (394 to 362). The
-G4M1's range is left at 2,300, between the table's normal 1,540 and ferry 2,721, since the check that a radius
-is no more than half a range would otherwise fail on the radius it flew. Each checked file names the article
-and says what was changed. Not checked, because the article's table is of another variant or the type has no
-table of its own: B-17D and E, B-26, D3A1, Do 24K, F4F-3 and -4, Martlet, Hurricane IIB and Sea Hurricane,
-Ki-43-I, Ki-48-I, Martin 139, OS2U-3 (the table disagrees with the remembered source by 4 to 13%), P-39D,
-P-40B, Buffalo I, SBD-3 and TBF-1. Still from memory on every type: radius, loads, guns, the fighter rating and
-durability.
+What was opened, in the order it was preferred:
 
-**The later types** (added 6 December 2026): 39 that came into service from mid-1942 to 1945, among them the
-F6F, F4U, SBD-5, SB2C, TBM, P-38, P-40N, P-47, P-51, B-24 and B-25; the A6M3 and A6M5, D3A2, D4Y, B6N, G4M2, P1Y,
-H8K2, N1K2-J, Ki-43-II, Ki-48-II, Ki-67 and Ki-84; the Seafire, Hellcat, Firefly, Barracuda, Avenger, Spitfire
-and Beaufort. Every figure is from memory and none was held against a published table: UNSURE, and each file's
-notes say so. `from` on these is the month the type reached units in this theatre, also from memory, and
-`replaces` (which types each took over from) is the builder's reading of what happened to the units that flew
-them. The Hurricane IIB does not replace the Buffalo, though it did in Malaya: both records give March 1941 as the
-day they entered service, and a type follows only an older one.
+- US Navy Bureau of Aeronautics sheets (Performance Data, 1942; Airplane Characteristics and Performance,
+  1943-45; Standard Aircraft Characteristics, 1949-50), for the American carrier types, the PBY-5, Hudson, and
+  B-25J's guns. Ranges and speeds there are in statute miles, radii in nautical.
+- The Technical Air Intelligence Center's Manual No. 1 (1944-45), for Japanese types met late in the war: range
+  against speed, loads, guns, armour and tanks. Its top speeds are calculated and, it says, give the Japanese
+  aircraft the benefit of the doubt, so a Japanese figure is preferred for speed where there is one.
+- J. P. J. Matsuura's pages at combinedfleet.com, which set out Francillon's tables for the Japanese navy's types.
+- J. Baugher's pages for the US Army's types, A&AEE trials for the Spitfire Vc and Hurricane II, a US Army memorandum
+  on a captured A6M2, and Wikipedia's tables (each with its revision) for the rest.
+- The Army Air Forces' official history, vol. VI, chapter 6, for how radius follows from range; Naval Aviation
+  Combat Statistics (1946), table 44, for the bombs the US Navy's types dropped.
+
+Not reached: the AAF charts at generalstaff.org, behind a check for automated visitors.
+
+**How each figure is chosen** (Claude's calls):
+
+- **Range and cruising speed** come as a pair from one line of one source, with the usual load. American figures are
+  therefore economical speeds, slower than the ones here before. Where a source gives a normal and a greatest
+  range, the normal one is used unless the radius is more than half of it. A fighter's range is on internal fuel on
+  the same rule, so the A6M2 and the long-range American fighters have theirs with drop tanks.
+- **Radius** is the one printed for the load (fighters with one drop tank), or the longest the type is recorded as
+  flying to fight if that is further. Failing both, it is a share of the range: three-eighths for land-based
+  aircraft and flying boats (the official history says three-eighths to two-fifths); a quarter for carrier bombers
+  and 0.28 of the range on a drop tank for carrier fighters, both about what the US Navy sheets print; three-tenths
+  for floatplanes, as the sheets give scouts, but never under the 150 miles the sim asks of a scout. It is never more
+  than half the range (`check.ts`).
+- **Loads** are the usual one, not the most that could be lifted.
+- **`from`** stays the month a later type reached this theatre, mostly from memory, unless a source gave the day.
+
+**The fighter rating** (`airCombat`) is still a judgement, but one formula for every fighter with a sourced weight
+(36 of 38), set so the A6M2 is 7:
+
+    7 x (maximum speed / 288)^2 x (107.6 / wing loading)^0.25 x (2.56 / power loading)^0.25 x (guns / 55.4)^0.1
+
+Loadings are loaded weight in kg by wing area in square metres and by take-off horsepower; guns is the sum of
+calibre in mm times number. The result is rounded to a half and held between 4 and 10. Speed counts most, then
+turning and climbing alike, then guns. The exponents are Claude's. Armour and tanks are left out because the sim counts them
+separately. The formula knows nothing of height, so types whose engines faded high up (P-39, P-40) come out too well.
+The Ki-43-I and Bf 109T are judged, and so are the low ratings of bombers and floatplanes, which the sim does not use.
+
+Where good sources disagreed: the Ki-61 has TAIC's 1,040 miles, not the 313 of the article's table; the Ki-84 has 370
+knots, on which TAIC and the article agree; the B-29's sheet is from 1950 and generous for 1944; the J2M3 has no armour
+or protected tanks, as TAIC found.
 
 - **Air units that arrive** (`airUnits/`, 79 units, added 6 December 2026): each unit's day, base, type and
   strength are from memory of its history, with no source open, the strengths in round numbers and the base the
   one in the data nearest where it was: UNSURE, all of it, and each file says so. A unit that could not have been
   at its base before history's date for the base (its capture, its strip) is given that date. With them came the
-  B-29, the Ki-61-I and the J2M3, from memory like the other later types.
-- **Aircraft** (`aircraft/`, 92 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
-  and Ki-48, entered under Japan's navy): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
-  and a durability figure (both judgements, not data), and service dates.
+  B-29, the Ki-61-I and the J2M3.
+- **Aircraft** (`aircraft/`, 95 types; the Japanese army's entered under Japan's navy): as above.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
 - **Air groups** (`scenarios/*/air.json`): each carrier's squadrons on both start dates are close to the record
   in type and number; land-based units are placed at the nearest base the data has, with round numbers, and many

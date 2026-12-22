@@ -9,10 +9,10 @@
     "swordfish"
   ],
   "crew": 3,
-  "cruiseKnots": 150,
-  "maxKnots": 198,
-  "rangeNmi": 597,
-  "radiusNmi": 250,
+  "cruiseKnots": 169,
+  "maxKnots": 209,
+  "rangeNmi": 596,
+  "radiusNmi": 150,
   "bombs": {
     "kg": 227,
     "count": 3
@@ -24,7 +24,7 @@
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Wikipedia, \"Fairey Barracuda\", revision 1383365983."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: bomb load, the day it entered service, armour and tank protection. Radius: a quarter of its range with its load (596). The article's table does not name the mark."
 }

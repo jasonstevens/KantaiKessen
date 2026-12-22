@@ -5,10 +5,10 @@
   "carrier": false,
   "from": "1936-03-01",
   "crew": 3,
-  "cruiseKnots": 83,
+  "cruiseKnots": 80,
   "maxKnots": 117,
-  "rangeNmi": 520,
-  "radiusNmi": 220,
+  "rangeNmi": 521,
+  "radiusNmi": 155,
   "bombs": {
     "kg": 113,
     "count": 2
@@ -19,8 +19,7 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session.",
-    "Wikipedia, \"Supermarine Walrus\", specifications (Walrus I), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "Wikipedia, \"Supermarine Walrus\", revision 1386693113."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: bomb load, the day it entered service, armour and tank protection. Radius: three-tenths of its range (521)."
 }

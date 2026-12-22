@@ -24,9 +24,7 @@
   "selfSealingTanks": true,
   "airCombat": 1,
   "sources": [
-    "Wikipedia, \"Junkers Ju 87\" (read 12 December 2026), and the works it cites: the Ju 87 Tr(C) decided on 18 August 1937 as a dive and torpedo bomber for the Kriegsmarine; the V10 and the folding-wing V11, B-0 airframes with the Jumo 211 A, flown 17 March and 12 May 1938, the V11 becoming the C-0 on 8 October 1938; 915 arrested landings on land by 15 December 1939; 120 Tr(C) cancelled on 6 October 1939; take-off weight 5,300 kg, launched at 133 km/h with an SC 500 and four SC 50 under the fuselage; two MG 17 in the wings and an MG 15 for the gunner; a quick fuel dump and flotation bags; on 18 May 1940 C-1 production switched to the R-1 (M. Griehl, 2001, pp. 240-243). The D-4, a torpedo bomber converted from the D-3 to fly from Graf Zeppelin in place of the C.",
-    "Wikipedia, \"Graf Zeppelin-class aircraft carrier\" (read 12 December 2026): 170 Ju 87C ordered and cancelled when work stopped in 1940 (Breyer, p. 72); the Ju 87E, a torpedo and reconnaissance conversion of the D-4, cancelled when work stopped in February 1943 (Breyer, p. 73).",
-    "Wikipedia (German), \"Graf Zeppelin (Schiff, 1938)\" (read 12 December 2026): the 1942 plan, 28 Ju 87 E."
+    "Wikipedia, \"Junkers Ju 87\", revision 1392750425, read: its table is of another variant."
   ],
-  "notes": "The carrier Stuka of Graf Zeppelin's air group. Never in service: its first day is her completion in the what-if (whatIfs/graf-zeppelin-finished), when the group would have embarked. The 1942 plan's carrier Stuka was the Ju 87E, a navalised D, never built; the C-1, the B-2 with folding wings, hook and catapult fittings, stands for it here (UNSURE), the E's heavier loads and torpedo left out. UNSURE: speeds and range are from memory of the Ju 87B-2's published figures (about 380 km/h, 205 knots; some 800 km, 430 nm, with a 500 kg bomb), not read; the cruising speed and radius are judged, short as the Stuka's always were. Armour and self-sealing tanks as the Ju 87B's. \"airCombat\" is a judged rating, as the other dive bombers'."
+  "notes": "UNSURE, still from memory: every figure. \"airCombat\" is judged."
 }
