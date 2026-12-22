@@ -613,6 +613,7 @@ export function App() {
               air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} name={selectedBase.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
+              onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
               onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}

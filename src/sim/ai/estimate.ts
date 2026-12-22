@@ -90,6 +90,8 @@ const LANDING_SEEN_SECONDS = 3 * SECONDS_PER_DAY
 const ASHORE_LEARN = 0.25
 /** The staff sends this many men for each it thinks is there. */
 export const MEN_FOR_EACH = 2.5
+/** And this many where a landing is overdue, or for its men ashore to attack. */
+export const MEN_FOR_EACH_OVERDUE = 1.5
 const UNKNOWN_FIELD_AIRCRAFT = 24
 const FIELD_MEMORY_SECONDS = 14 * SECONDS_PER_DAY
 const NIGHTS_KEPT = 14

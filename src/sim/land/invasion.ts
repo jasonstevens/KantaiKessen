@@ -7,8 +7,8 @@ import type { ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { newTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
-import { OFF_BASE_NMI, addTroops, menOf, roomOf, settleCargo, strengthOf } from '../logistics/supply.ts'
-import type { BaseState, SimState, Troops, World } from '../state.ts'
+import { OFF_BASE_NMI, STARVING, addTroops, menOf, roomOf, settleCargo, strengthOf } from '../logistics/supply.ts'
+import type { BaseState, LandForce, SimState, Troops, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 
@@ -27,6 +27,8 @@ const WORST_WAVE_LOSS = 0.15
 /** A man fights for this much a day, in tons, and each side loses this share of the other's strength a day. */
 const TONS_PER_MAN = 0.004
 const DAILY_LOSS = 0.05
+/** Where neither side attacks, patrols and shelling cost each this share of the other's strength. */
+const QUIET_LOSS = 0.002
 /** What being dug in, being out of supplies and having ships offshore do to a side's strength. */
 const DUG_IN = 1.5
 const UNSUPPLIED = 0.5
@@ -102,6 +104,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   base.suppliesTons = Math.round(base.suppliesTons / 2) + (base.ashore?.suppliesTons ?? 0)
   baseFell(state, base, to)
   delete base.ashore
+  delete base.defence
   delete base.landedOn
   delete base.building
   tell(state, { side: to, kind: 'baseCaptured', baseId: base.id, position })
@@ -181,7 +184,9 @@ function shipsOffshore(state: SimState, world: World, base: BaseState, side: Sid
  */
 function factorsOf(state: SimState, world: World, base: BaseState, attacker: Side, attackerFed: boolean, to: Side): string {
   const whose = (side: Side, thing: string): string => (side === to ? `Our ${thing}` : `The enemy's ${thing}`)
-  const factors = [`${whose(base.side, 'garrison')} was dug in (×${DUG_IN}).`]
+  const factors: string[] = []
+  if (base.ashore?.attacks && !base.defence?.attacks) factors.push(`${whose(base.side, 'garrison')} was dug in (×${DUG_IN}).`)
+  if (base.defence?.attacks && !base.ashore?.attacks) factors.push(`${whose(attacker, 'troops ashore')} were dug in (×${DUG_IN}).`)
   if (!attackerFed) factors.push(`${whose(attacker, 'troops ashore')} were short of supplies (×${UNSUPPLIED}).`)
   if (base.suppliesTons <= 0) factors.push(`${whose(base.side, 'garrison')} was short of supplies (×${UNSUPPLIED}).`)
   for (const side of [attacker, base.side]) {
@@ -201,6 +206,7 @@ export function dayOfLand(state: SimState, world: World): void {
     const defenders = menOf(base.garrison)
     if (attackers <= 0) {
       delete base.ashore
+      delete base.defence
       continue
     }
     if (defenders <= 0) {
@@ -209,22 +215,28 @@ export function dayOfLand(state: SimState, world: World): void {
     }
     const need = attackers * TONS_PER_MAN
     const fed = ashore.suppliesTons >= need
+    const short = need > 0 ? 1 - Math.min(1, ashore.suppliesTons / need) : 0
     ashore.suppliesTons = Math.max(0, ashore.suppliesTons - need)
     const roll = (): number => 0.75 + 0.5 * nextRandom(state.random, state.seed, 'land')
-    const attack = strengthOf(world.data, ashore.troops) * (fed ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, ashore.side) ? SHIPS_OFFSHORE : 1)
-    const defence = strengthOf(world.data, base.garrison) * DUG_IN * (base.suppliesTons > 0 ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, base.side) ? SHIPS_OFFSHORE : 1)
-    base.garrison = lose(base.garrison, attack * DAILY_LOSS * roll())
-    ashore.troops = lose(ashore.troops, defence * DAILY_LOSS * roll())
+    // The side that holds while the other attacks is dug in; where both attack, or neither, no one is the better for it.
+    const loss = ashore.attacks || base.defence?.attacks ? DAILY_LOSS : QUIET_LOSS
+    const dugIn = (holds: LandForce | undefined, other: LandForce | undefined): number => (!holds?.attacks && other?.attacks ? DUG_IN : 1)
+    const attack = strengthOf(world.data, ashore.troops) * dugIn(ashore, base.defence) * (fed ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, ashore.side) ? SHIPS_OFFSHORE : 1)
+    const defence = strengthOf(world.data, base.garrison) * dugIn(base.defence, ashore) * (base.suppliesTons > 0 ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, base.side) ? SHIPS_OFFSHORE : 1)
+    base.garrison = lose(base.garrison, attack * loss * roll())
+    ashore.troops = lose(ashore.troops, defence * loss * roll())
+    if (short > 0) ashore.troops = lose(ashore.troops, menOf(ashore.troops) * STARVING * short)
     if (menOf(base.garrison) <= 0) {
       capture(state, world, base, ashore.side, ashore.troops)
       continue
     }
     if (menOf(ashore.troops) <= 0) {
+      const [whyDefender, whyAttacker] = [factorsOf(state, world, base, ashore.side, fed, base.side), factorsOf(state, world, base, ashore.side, fed, ashore.side)]
       delete base.ashore
+      delete base.defence
       if (state.time - ashore.since <= SECONDS_PER_DAY) thrownBack(state, world, base, ashore.side, attackers)
-      const why = (side: Side): string => factorsOf(state, world, base, ashore.side, fed, side)
-      tell(state, { side: base.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has been thrown back into the sea. ${why(base.side)}` })
-      tell(state, { side: ashore.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has failed, and no one is left ashore. ${why(ashore.side)}` })
+      tell(state, { side: base.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has been thrown back into the sea. ${whyDefender}` })
+      tell(state, { side: ashore.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has failed, and no one is left ashore. ${whyAttacker}` })
     }
   }
 }

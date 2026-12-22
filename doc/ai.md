@@ -172,6 +172,11 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     ships that can't make half their speed; or when, weighed again every six hours with all the side has there, it is
     worth less than two thirds of what it would want to be sent. One rule for both sides, on what the staff believes.
     The player is told why.
+- **The fight ashore** (`src/sim/ai/ashore.ts`, and `simulation/land.md`). Before each day's fighting the staff has its
+  men on a base attack or hold. They attack with half as many men again as they believe they face, and on the day they
+  land whatever they believe; they break off when a quarter of those the attack began with are lost. Those who have
+  held for three weeks with no supplies, at under a third of what they face, are given up (`takeOff`). A landing goes in
+  again to a base where the side's men are ashore and too few.
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
     over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his

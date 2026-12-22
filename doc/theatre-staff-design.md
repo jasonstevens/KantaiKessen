@@ -974,14 +974,19 @@ a submarine draws nothing; a barrier force lying off a base holds a contact on a
 `ai/contest.test.ts`); where the day is the enemy's the force is 170 miles off five hours after dawn; a covering
 force is at the beach at midnight, gone two days after the last man lands, and never stopped for 16 days.
 
-**As built (step 4, 22 December 2026; the changes are Claude's calls).** `contest.ts` and
-`stations.ts`. What differs from 3.4 to 3.6:
+**As built (steps 4 and 5, 22 December 2026; the changes are Claude's calls).** `contest.ts`, `stations.ts` and
+`ashore.ts`. What differs from 3.4 to 3.6:
 
 - *Pulling out*, which the user was promised and the design had only as the end of cover (call 16): a covering or
   barrier force goes home for its losses, or when what is believed near it is too strong (`pullsOut`; the shares are in
   `doc/ai.md`).
 - A force in the enemy's day splits the daylight its risk order allows between going in and coming out, so the sum is
   what the weighing counted; one that cannot then have an hour of the night does not go in.
+- An attack ashore, once begun, goes on until it has lost its quarter. With the odds asked again each day it would end
+  the day the staff learnt the truth, which is not the battle of October 1942 worked through in 3.4. Broken off, it is
+  taken up again after a day if the odds are there: a landing at one and a half to one loses more than a quarter in
+  winning.
+- Men out of supplies lose 0.003 of their number a day, garrison and landing alike, as `bases-design.md` 4.0 has it.
 - A contest has a station only once it is fought ashore, or is the side's own: a landing yet to be made has its cover.
 - A relief (`reinforce`) into a base with the enemy ashore is weighed, and has a covering force.
 - The staging base and fast battleships' station are built with the runs and the bombardment (steps 6 and 8).

@@ -3,7 +3,7 @@ import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { boundFor, dayAir, dayOfContests, hourOffBase, tellPullingOut } from './contest.ts'
 import { dayOfStations, keptFor } from './stations.ts'
-import { MEN_FOR_EACH, believedGarrison, believedStrength } from './estimate.ts'
+import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan } from './plans.ts'
 import { DAY_DANGER_NMI, type Proposal, type Weighing, addTypes, bolder, riskOrderFor, typesOfShips, weigh } from './risk.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
@@ -47,7 +47,6 @@ const LEAD_SECONDS = 12 * SECONDS_PER_DAY
  * It lands this many men for each it thinks is there, and never fewer than the fewest: the better odds while the
  * base is not long overdue, since a landing at long odds wins with far fewer lost, and the lesser once it is.
  */
-const MEN_FOR_EACH_OVERDUE = 1.5
 const OVERDUE_SECONDS = 30 * SECONDS_PER_DAY
 const FEWEST_MEN = 800
 /** A staging base is no further than this from its target, and keeps this share of its garrison, or this many men if that is fewer. */
@@ -912,9 +911,13 @@ export function dayOfTheatre(state: SimState, world: World): void {
     let begun = 0
     for (const { base, due } of aims(state, world, side)) {
       if (landings >= INVASIONS_AT_ONCE || begun >= INVASIONS_A_DAY) break
-      if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id) || base.ashore?.side === side) continue
+      if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id)) continue
       const odds = state.time > due + OVERDUE_SECONDS ? MEN_FOR_EACH_OVERDUE : MEN_FOR_EACH
-      const need = Math.max(FEWEST_MEN, Math.ceil(believedStrength(state, world, side, base.id) * odds))
+      // Men already ashore there count, and are not reinforced when they are enough or are to be brought away.
+      const there = base.ashore?.side === side ? strengthOf(data, base.ashore.troops) : 0
+      const wanted = Math.ceil(believedStrength(state, world, side, base.id) * odds) - there
+      if (there > 0 && (wanted <= 0 || base.ashore?.takeOff)) continue
+      const need = Math.max(FEWEST_MEN, wanted)
       if (!launch(state, world, side, base, need, 'invade')) continue
       landings++
       begun++

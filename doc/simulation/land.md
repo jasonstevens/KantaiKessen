@@ -17,9 +17,16 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
 - **A landing** is ordered from a task force with troops aboard lying within 10 nautical miles of an enemy base.
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
   to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave.
-- **The fight ashore** is settled once a day. Each side's strength is its men; the defenders count half as much
+- **The fight ashore** is settled once a day. Each side attacks or holds (22 December 2026, the user's yes to the
+  staff design's call 1): the staff decides for each (`src/sim/ai/ashore.ts`), or the player for their own men
+  (`SetLandOrders`). Each side's strength is its men; the one that holds while the other attacks counts half as much
   again for being dug in; a side out of supplies counts half; a side with battleships, cruisers or destroyers
-  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength, give or take a quarter.
+  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength, give or take a quarter,
+  where either attacks, and 0.2% where neither does. A force ashore against a garrison that holds is the fight as it
+  always was; two that hold can face each other for months.
+- **Out of supplies**, a garrison and men ashore alike lose 0.3% of their men a day, in proportion to what is missing
+  (`bases-design.md`, 4.0 and 4.12, which has the two garrisons the figure is from). It was 1.5% for a garrison and
+  nothing for men ashore.
   When the garrison is gone the base is taken; when the landing is, it has failed.
 - **A base taken** changes hands with half its oil and supplies. Ships in port that can sail get away as a task
   force bound for the nearest of their side's ports; those laid up are scuttled. Merchant ships, flotillas and

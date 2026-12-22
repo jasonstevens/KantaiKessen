@@ -17,6 +17,7 @@ import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { splitCargo } from './logistics/supply.ts'
+import { setLandOrders } from './ai/ashore.ts'
 import { rulePlan } from './ai/plans.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
@@ -75,6 +76,7 @@ export type Command =
   | { type: 'SetFleetOrders'; fleetId: number; orders: Partial<FleetOrders> }
   | { type: 'SetFlightOpsCourse'; taskForceId: number; course: 'automatic' | 'hold' }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
+  | { type: 'SetLandOrders'; base: string; attack: boolean | null }
   | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
   | { type: 'SetNextInTurn'; fleetId: number; next: { admiralId: string; name: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
@@ -469,6 +471,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       ship.helm = { heading: command.heading, speedKnots: command.speedKnots }
       return { ok: true }
     }
+    case 'SetLandOrders':
+      return done(setLandOrders(state, side, command.base, command.attack))
     case 'SetMission': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')

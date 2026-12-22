@@ -344,6 +344,18 @@ export interface FlotillaState {
   sea?: { position: Position; heading: number; speedKnots: number; route: Position[]; to: string; suppliesTons: number }
 }
 
+/** How one side's men on a base being fought for are fighting (`ai/ashore.ts`). */
+export interface LandForce {
+  /** They are attacking; else they hold where they are, dug in. */
+  attacks?: boolean
+  /** The men the attack began with, or has been built up to. */
+  began?: number
+  /** When they last went over to holding. */
+  heldSince?: SimTime
+  /** The player's order; unset, the staff decides. */
+  ordered?: boolean
+}
+
 /** A base as the war has it: who holds it now, and what it has. */
 export interface BaseState {
   id: string
@@ -355,7 +367,9 @@ export interface BaseState {
   shipping: Record<string, number>
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
-  ashore?: { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number }
+  ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean }
+  /** How its garrison is fighting them. */
+  defence?: LandForce
   /** How far a strip being built there has got, 0 to 1. */
   building?: number
   /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */

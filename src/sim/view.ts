@@ -636,7 +636,15 @@ export interface BaseView {
   /** How far along its airstrip is, 0 to 1, while one is being built. */
   building?: number
   /** A fight ashore: whose landing it is, and for the side whose men they are, how many are left. */
-  ashore?: { side: Side; men?: number }
+  ashore?: {
+    side: Side
+    men?: number
+    /** Whether the men ashore are attacking, and whether the garrison is. */
+    attacks: boolean
+    sallies: boolean
+    /** The player's order to their own men there: to attack, to hold, or left to the staff. */
+    ordered: boolean | null
+  }
   /** Its air warning radar's range in nautical miles, where it has one working: only for the side that holds it. */
   radarNmi?: number
   /** It holds the Panama Canal's locks; for the side that holds it, until when the canal is shut, if it is. */
@@ -1195,7 +1203,15 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         }).sort((a, b) => a.name.localeCompare(b.name)),
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
         ...(base.side === side && base.building !== undefined && { building: base.building }),
-        ...(base.ashore && { ashore: { side: base.ashore.side, ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }) } }),
+        ...(base.ashore && {
+          ashore: {
+            side: base.ashore.side,
+            ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }),
+            attacks: base.ashore.attacks === true,
+            sallies: base.defence?.attacks === true,
+            ordered: (base.side === side ? base.defence : base.ashore.side === side ? base.ashore : undefined)?.ordered ?? null,
+          },
+        }),
         ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
         ...(record.canal && { canal: base.side === side && base.canalShut ? { shutUntil: base.canalShut.until } : {} }),
         ...harbourView(state, world, record),

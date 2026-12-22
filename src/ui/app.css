@@ -5349,3 +5349,11 @@ button.what-if-toggle.chosen {
 .staff-plan-ruling button {
   width: 72px;
 }
+
+/* The orders to men ashore: three buttons, always there and each its own size whichever is pressed. */
+.land-orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}

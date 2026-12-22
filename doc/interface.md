@@ -756,6 +756,8 @@ palette of its own. No sound in this plan.
 
 ## Step 9 as built
 
+- A base being fought for shows, with its garrison, who is attacking and who is dug in, and three orders for the
+  player's own men there: "Attack", "Hold" and "Leave to the staff", which is how it starts (22 December 2026).
 - "The staff's plans", the last line of "Left to the staff" with how many there are, opens a panel of what the staff
   has ordered or holds back from, by base: where each stands and since when, and why, with the figures it was weighed by
   (22 December 2026). Each has "Hold" and "Go", always there and the same size. Pressed, a button stays lit, and pressed

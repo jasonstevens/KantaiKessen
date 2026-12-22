@@ -9,6 +9,8 @@ import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import { dayOfOrdersAshore } from '../ai/ashore.ts'
+import { dayOfEstimates } from '../ai/estimate.ts'
 import { dayOfLand, hourOfLandings } from './invasion.ts'
 
 const world = loadWorld()
@@ -17,6 +19,14 @@ function war(): SimState {
   const state = createWar(world, '1941-12-08', 4)
   state.squadrons = state.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === 'rabaul')
   return state
+}
+
+/** A day ashore: each side's men have their orders, by what the staff has learnt, and then the fight is settled. */
+function dayAshore(state: SimState): void {
+  dayOfOrdersAshore(state, world)
+  dayOfLand(state, world)
+  dayOfEstimates(state, world)
+  state.time += 86_400
 }
 
 const baseOf = (state: SimState, id: string): SimState['bases'][number] => state.bases.find(base => base.id === id)!
@@ -84,10 +94,10 @@ describe('a landing', () => {
     expect(ashore).toBeGreaterThan(4500)
     expect(ashore).toBeLessThan(world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men)
     expect(rabaul.ashore!.suppliesTons).toBeGreaterThan(1000)
-    dayOfLand(state, world)
+    dayAshore(state)
     expect(menOf(rabaul.garrison)).toBeLessThan(defenders)
     expect(menOf(rabaul.ashore!.troops)).toBeLessThan(ashore)
-    for (let day = 0; day < 40 && rabaul.side === 'allies'; day++) dayOfLand(state, world)
+    for (let day = 0; day < 40 && rabaul.side === 'allies'; day++) dayAshore(state)
     expect(rabaul.side).toBe('japan')
     expect(rabaul.ashore).toBeUndefined()
     expect(rabaul.garrison.map(each => each.unitId)).toEqual(['ija-sakaguchi-detachment-56th-infantry-group'])
@@ -106,13 +116,14 @@ describe('a landing', () => {
     expect(applyCommand(state, world, 'japan', { type: 'Land', taskForceId: taskForce.id, base: 'rabaul' })).toEqual({ ok: true })
     hourOfLandings(state, world)
     expect(rabaul.ashore).toBeDefined()
-    for (let day = 0; day < 40 && rabaul.ashore; day++) dayOfLand(state, world)
+    for (let day = 0; day < 40 && rabaul.ashore; day++) dayAshore(state)
     expect(rabaul.ashore).toBeUndefined()
     expect(rabaul.side).toBe('allies')
     expect(state.messages.some(message => message.kind === 'landingFought' && message.side === 'allies' && message.baseId === 'rabaul')).toBe(true)
+    // Too few to attack after their first day, they held where they were, and the garrison came out to finish them.
     // Each side is told what weighed on the fight, in its own words.
-    expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'allies')?.detail).toContain('Our garrison was dug in (×1.5).')
-    expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'japan')?.detail).toContain("The enemy's garrison was dug in (×1.5).")
+    expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'allies')?.detail).toContain("The enemy's troops ashore were dug in (×1.5).")
+    expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'japan')?.detail).toContain('Our troops ashore were dug in (×1.5).')
   })
 })
 

@@ -34,7 +34,7 @@ const TONS_PER_MAN = 0.004
 const SUPPLIES_PER_AIRCRAFT = 0.15
 const OIL_PER_AIRCRAFT = 0.25
 /** A garrison with nothing coming in loses this share of its men a day to hunger and sickness. */
-const STARVING = 0.015
+export const STARVING = 0.003
 /** Filling a ship's magazines and store rooms takes this share of her standard displacement in supplies. */
 const REARM_SHARE = 0.01
 /** A strip takes this many days to build: the Americans' construction battalions were far the quicker. One per line, in name order. */
@@ -310,7 +310,8 @@ export function dayOfSupply(state: SimState, world: World): void {
     const men = menOf(base.garrison)
     const need = men * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT
     if (need > base.suppliesTons && men > 0) {
-      for (const each of base.garrison) each.men = Math.floor(each.men * (1 - STARVING))
+      const short = 1 - base.suppliesTons / need
+      for (const each of base.garrison) each.men = Math.floor(each.men * (1 - STARVING * short))
       base.garrison = base.garrison.filter(each => each.men > 0)
       if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
     }
