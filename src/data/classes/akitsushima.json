@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 450,
+    "tons": 455,
     "enduranceNmi": 8000,
     "atKnots": 14
   },
@@ -50,7 +50,7 @@
     {
       "gun": "ijn-25mm-60-type-96",
       "mounts": 2,
-      "barrels": 3,
+      "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -60,10 +60,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 338,
+  "crew": 545,
   "sources": [
-    "Wikipedia, \"Japanese seaplane tender Akitsushima\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"秋津洲 (水上機母艦)\", and the works it cites (read 22 December 2026): 4,650 tons standard, 5,000 on trial, 114.8 m, 15.8 m beam, draught 5.4 m, four diesels, 8,000 bhp, 19 knots, 455 tons of fuel, 8,000 nmi at 14 knots; two twin 12.7 cm and two twin 25 mm as completed (six triples and three singles at the end); one flying boat at anchor.",
+    "Wikipedia, \"Japanese seaplane tender Akitsushima\", and the works it cites (read 22 December 2026): complement 545."
   ],
-  "notes": "A tender to flying boats. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As completed. Her full load is the trial displacement. She worked flying boats and had none of her own, so no aircraft are given. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

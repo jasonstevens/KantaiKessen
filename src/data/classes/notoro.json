@@ -8,9 +8,9 @@
     "fullLoadTons": 15400
   },
   "dimensions": {
-    "lengthM": 138.7,
+    "lengthM": 143.5,
     "beamM": 17.7,
-    "draughtM": 8.1
+    "draughtM": 8.08
   },
   "machinery": {
     "shaftHorsepower": 5850,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 12
   },
   "fuel": {
-    "tons": 1500,
+    "tons": 1350,
     "enduranceNmi": 8000,
-    "atKnots": 10
+    "atKnots": 8
   },
   "armour": {
     "belt": 0,
@@ -56,14 +56,13 @@
   ],
   "torpedoes": [],
   "aircraft": {
-    "carried": 8,
-    "catapults": 0,
-    "floatplane": "e8n2"
+    "carried": 0,
+    "catapults": 0
   },
-  "crew": 250,
+  "crew": 305,
   "sources": [
-    "Wikipedia, \"Japanese seaplane tender Notoro\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"能登呂 (水上機母艦)\" and \"知床型給油艦\", and the works they cite (read 22 December 2026): 14,050 tons standard, 15,400 normal, 470 ft 9 in (143.5 m), 58 ft beam, draught 26 ft 6 in, one triple-expansion engine, 5,850 ihp, four Kampon boilers as a tender, 12 knots, 1,350 tons of coal, 8,000 nmi at 8 knots, 305 men in June 1941; two 12 cm and two 8 cm.",
+    "Wikipedia, \"Japanese seaplane tender Notoro\", and the works it cites (read 22 December 2026): her aircraft passed to Fujikawa Maru in July 1941 and her air group was disbanded."
   ],
-  "notes": "A converted oiler of the Shiretoko class; her aircraft are hoisted out. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A converted oiler of the Shiretoko class; by December 1941 she had no seaplanes of her own, so none are given (the entry had eight before). Boiler and engine rooms are not in the sources read (UNSURE)."
 }

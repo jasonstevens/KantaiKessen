@@ -102,7 +102,7 @@
   },
   "crew": 1463,
   "sources": [
-    "Navypedia (navypedia.org), \"ISE battleships (1917-1918)\" (navypedia.org/ships/japan/jap_bb_ise.htm, from the Internet Archive's copy, read 22 December 2026): after the conversion of 1943: 35,350 tons standard and 38,676 full load, 219.6 m overall, 31.7 m beam, draught 9.03 m, eight boilers, 80,000 shp, 25.3 knots, 4,249 tons of oil, 7,870 nmi at 16 knots; belt 305 mm, main deck 97 mm between the end barbettes and upper deck 51 mm, barbettes 305 mm, turret faces 305 mm, conning tower 305 mm; four twin 36 cm, eight twin 12.7 cm, nineteen triple 25 mm; two catapults; complement 1,463; more 25 mm in 1944 and the catapults off that November.",
+    "Navypedia (navypedia.org), \"ISE battleships (1917 - 1918)\" (navypedia.org/ships/japan/jap_bb_ise.htm, from the Internet Archive's copy, read 22 December 2026): after the conversion of 1943: 35,350 tons standard and 38,676 full load, 219.6 m overall, 31.7 m beam, draught 9.03 m, eight boilers, 80,000 shp, 25.3 knots, 4,249 tons of oil, 7,870 nmi at 16 knots; belt 305 mm, main deck 97 mm between the end barbettes and upper deck 51 mm, barbettes 305 mm, turret faces 305 mm, conning tower 305 mm; four twin 36 cm, eight twin 12.7 cm, nineteen triple 25 mm; two catapults; complement 1,463; more 25 mm in 1944 and the catapults off that November.",
     "Wikipedia (Japanese), \"伊勢型戦艦\" and \"日向 (戦艦)\", and the works they cite (read 22 December 2026): all sixteen 14 cm removed at the conversion, eight twin 12.7 cm and nineteen triple 25 mm; 38,676 tons full load, 9.03 m; 31 triple and 11 single 25 mm later.",
     "The rest as classes/ise.json, whose sources it shares."
   ],
