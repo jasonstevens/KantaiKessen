@@ -4,13 +4,13 @@
   "type": "heavyCruiser",
   "asOf": "1943-04-15",
   "displacement": {
-    "standardTons": 14472,
-    "fullLoadTons": 17031
+    "standardTons": 13600,
+    "fullLoadTons": 17200
   },
   "dimensions": {
     "lengthM": 205.3,
     "beamM": 21.6,
-    "draughtM": 7.3
+    "draughtM": 8.2
   },
   "machinery": {
     "shaftHorsepower": 120000,
@@ -19,16 +19,16 @@
     "maxSpeedKnots": 33
   },
   "fuel": {
-    "tons": 2250,
-    "enduranceNmi": 10000,
-    "atKnots": 15
+    "tons": 2326,
+    "enduranceNmi": 8400,
+    "atKnots": 15.0
   },
   "armour": {
     "belt": 152,
     "deck": 64,
     "turretFace": 203,
     "barbette": 160,
-    "conningTower": 152
+    "conningTower": 165
   },
   "layout": {
     "boilerRooms": 4,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-8in-55-mark-12",
       "barrels": 3,
-      "station": 0.22,
+      "station": 0.224,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 41,
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-8in-55-mark-12",
       "barrels": 3,
-      "station": 0.3,
+      "station": 0.29,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 41,
@@ -62,7 +62,7 @@
       "name": "3",
       "gun": "usn-8in-55-mark-12",
       "barrels": 3,
-      "station": 0.74,
+      "station": 0.773,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 41,
@@ -98,10 +98,12 @@
     "catapults": 2,
     "floatplane": "os2u-3"
   },
-  "crew": 1142,
+  "crew": 1146,
   "sources": [
-    "Wikipedia, \"Baltimore-class cruiser\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Baltimore-class cruiser\" (read 22 December 2026): 13,600 tons standard, 120,000 shp, four boilers, two engine rooms, 33 knots; belt 6 in, deck 2.5 in, turrets to 8 in, barbettes 6.3 in, conning tower 6.5 in; twelve quadruple 40 mm and 24 single 20 mm; 61 officers and 1,085 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 26-31: 673 ft 5 in by 70 ft 10 in, 26 ft 10 in at most; 13,600 tons standard and 17,200 full; 32.6 knots on trial at 16,570 tons; twelve quadruple 40 mm, two catapults, 105 officers and 1,667 men in 1945.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CA68 class: 8,400 nmi at 15 knots on 2,326 tons of oil, as steamed in the war.",
+    "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): the unit system of St. Louis and Helena was used in all later American cruisers."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "INFERRED: one boiler to each of four boiler rooms; the sources read give four boilers, two engine rooms and the unit system. UNSURE: the four aircraft and 150 rounds a gun, from memory. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }
