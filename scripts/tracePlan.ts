@@ -2415,6 +2415,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 90, side: 'below', minArea: 200 },
     ],
   },
+  taiyo: {
+    // ONI 222-J's line plan and side view of the Otaka (Taiyo) class, cut from the Internet Archive's page scan (leaf
+    // 149), each levelled and enlarged, everything outside her painted out. A small line plan.
+    file: 'taiyo-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 458,
+    profile: { file: 'taiyo-oni-222-j-1945-profile.png', waterlineLengthFt: 590, deck: 8, waterline: 414 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   takao: {
     file: 'takao-oni-41-42.jpg',
     // The side view cut to the plan's columns (her stern at column 33 of both), the sheet's figures painted out.

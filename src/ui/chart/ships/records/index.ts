@@ -170,6 +170,7 @@ import { t2Tanker } from './t2-tanker.ts'
 import { tachibana } from './tachibana.ts'
 import { tacoma } from './tacoma.ts'
 import { taiho } from './taiho.ts'
+import { taiyo } from './taiyo.ts'
 import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
 import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
@@ -410,6 +411,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tachibana,
   tacoma,
   taiho,
+  taiyo,
   takao,
   tench,
   tennessee,
