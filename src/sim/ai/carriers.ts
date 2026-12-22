@@ -45,9 +45,9 @@ const HUNT_STALE_SECONDS = 48 * 3600
 const HUNT_SECONDS = 8 * SECONDS_PER_DAY
 /**
  * The staff seeks battle with at least this share of the carriers reported (`STANDARD_DOCTRINE`); carriers already
- * at sea go by their admiral's doctrine.
+ * at sea go by their admiral's doctrine. Read when asked for: `unit/admiral.ts` imports its way round to this file.
  */
-const SEEK_ODDS = STANDARD_DOCTRINE.seekOdds
+const seekOdds = (): number => STANDARD_DOCTRINE.seekOdds
 /** A carrier force at sea turns for home from carriers it will not fight that are this near. */
 const REFUSE_NMI = 400
 /** Carriers striking a landing on one of their side's bases stand this far off it, for this long. */
@@ -199,7 +199,7 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
         if (nmi > HUNT_FROM_NMI) break
         const found = carriersAt(state, world, side, base.id, flies)
         const ours = weightOf(world, found.carriers.map(ship => ship.id), flies)
-        if (ours <= 0 || ours < theirs * SEEK_ODDS) continue
+        if (ours <= 0 || ours < theirs * seekOdds()) continue
         const area = basesNear(state, world, side, contact.position)[0]?.base.id ?? base.id
         const weighing = weighCarriers(state, world, side, found, base, runOn(contact, state.time, 3600), HUNT_SECONDS / 4)
         if (!allowed(state, side, 'carriers', area, weighing.go)) {
@@ -265,7 +265,7 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
       if (home === undefined) continue
       const stand = standOff(world, id, home, CONTEST_STANDOFF_NMI)
       // Not against carriers it would not seek battle with, nor under his airfields.
-      const could = weightOf(world, found.carriers.map(ship => ship.id), flies) >= covering * SEEK_ODDS && !fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)
+      const could = weightOf(world, found.carriers.map(ship => ship.id), flies) >= covering * seekOdds() && !fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)
       const weighing = could ? weighCarriers(state, world, side, found, base, stand, CONTEST_WEIGHED_SECONDS) : undefined
       const fights = weighing !== undefined && allowed(state, side, 'carriers', id, weighing.go)
       if (weighing && !fights) holdPlan(state, world, side, 'carriers', id, `the carriers' attack on the landing at ${nameOf(world, id)}`, weighing)

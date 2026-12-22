@@ -94,8 +94,8 @@ Not built, or simpler than the plan:
 - Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
 - A raid on a base goes in section by section, but each section's run is one step at its moment ("Raids on bases as
   they went in" below).
-- Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`): no director knows a raid's
-  height, errs, or runs short of plot.
+- Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`), with a raid's height on
+  the plot from a date (`patrol.plotsHeight`): no director errs or runs short of plot.
 - Kamikazes.
 - Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
   has 79 of those that came into it.
@@ -172,6 +172,8 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   own course. Each aircraft comes home midway between its line and the next.
 - A scout that finds a force closes once to tell its ships, course and speed, then stands off and holds it. A
   patrol in reach shoots one down at 0.08 a five-minute check (it was up to 0.5, which left none alive to report).
+- A search of more than one squadron leaves the deck as one deckload (`goesWith` in `flights.ts`; 23 December 2026), as
+  Enterprise's 20 did on 24 August and 16 on 26 October. The second half had waited for the first and for the fighters.
 - **Two phases**, Japan from May 1943: floatplanes leave their catapults in the dark, to be at the end of their lines as
   the light comes, and the whole search goes again at first light. Half of a ship's floatplanes at most go early, and
   a deck's aircraft fly their lines once.
@@ -184,6 +186,11 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   from an aircraft that holds the target: ships keep radio silence.
 - Over an empty sea he flies on for 40 miles along the way he came, as leaders did at Santa Cruz (the distance is judgement),
   then hunts from there in a widening square, with legs of 30, 30, 60, 60, 90, 90, 120 and 120 miles.
+- **Rain squalls** (`world/squall.ts`; 23 December 2026) lie over part of the sea under broken cloud, 9 miles across for half
+  an hour, and a strike doesn't see a force under one until it is a mile off. One hid Task Force 17 on 7 May, a Japanese
+  carrier made for one on the 8th, and "several small rain squalls passed over" at Santa Cruz. That they did is sourced;
+  how many, how large and how long is judgement, UNSURE. They are not drawn on the chart, and scouts are not hindered.
+  The benches fly under their day's recorded weather (`sky` in `airBench.ts`); a war has its seed's.
 - A strike sent for carriers passes a force it can tell has none, and goes back for it if it finds nothing better
   within 40 miles of it. It never makes for a submarine under water.
 - The day's last strike goes if it gets there before sunset. It may come home in the dark, and loses aircraft landing.
@@ -222,6 +229,9 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   climb back. High bombers no one met are met on the way out. Those still low after one low raid go on to the next low
   one as soon as the first has dropped and they have formed up, without the climb: at Midway the same patrol met
   Torpedo Eight, Six and Three.
+- An American plot gives a raid's height from August 1942 (`plotsHeight`; 23 December 2026): "not determined" on 8 May,
+  "estimated at 12,000 feet" on 24 August. Fighters are then sent to a level they can't see, and three in ten find it
+  before the bombs, as 11 of 38 did that day.
 - American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared, and
   leave them out of the strike they hold. Any carrier that expects ships keeps her patrols up before the first is sighted.
 - **Torpedo planes held back** (`torpedoesHeldBack`): from the day after Midway to the end of September 1942 Japan's carriers
@@ -294,7 +304,8 @@ Code in `src/sim/air/wind.ts`; the order is `SetFlightOpsCourse` in `src/sim/com
 - **The order**, per task force: "Turn into the wind for flight operations", Automatic or Hold course
   (`TaskForce.holdCourse`, unset for Automatic). Automatic is the default, for the player's forces and the staff's.
 - **Automatic.** Each theatre tick, before task forces move (`turnIntoWind`, first in `theatre()` in
-  `src/sim/step.ts`), a force whose carriers have a flight spotted and warming up or launching, or aircraft in the
+  `src/sim/step.ts`), a force whose carriers have a flight within two minutes of being warmed up (`TURN_BEFORE_SECONDS`,
+  judgement; the whole ten minutes until 23 December 2026) or launching, or aircraft in the
   landing circle or landing, and haven't the wind they want on its ordered course and speed, turns onto the course
   into the wind (`windFrom`). It steams at the least speed that gives the wind wanted, never slower than it was
   going (and at least 5 knots, steerage way, judgement), and no faster than its slowest ship, or a tow, allows. The
@@ -305,6 +316,15 @@ Code in `src/sim/air/wind.ts`; the order is `SetFlightOpsCourse` in `src/sim/com
   round any land between it and its next waypoint (`rejoinRoute`), as after a fight. The fuel model burns for the
   speed it makes (`knotsMade` in `src/sim/logistics/fuel.ts`), as do a strike's chance of hitting it and the enemy's
   report of its speed.
+- **Making good its advance** (23 December 2026, `advance.ts`; Claude's call). With aircraft of its own up, a force steams its
+  route between turns faster than ordered, to be where it was ordered to be in the end. It keeps no reckoning of the ground
+  lost (a field for it was tried on 23 December and made good no more: what is still lost goes in air actions, in keeping clear
+  of the enemy and at the 25 knots): it goes by the share of its time its flights now up will hold it to the
+  wind (70 seconds an aircraft and six minutes a flight, over four hours away), up to 60%, at no more than 25 knots or its slowest
+  ship. The fuel, the enemy's report and a submarine's chance go by the speed it makes. One that holds its course, tows or is
+  ordered 25 knots or more does not. So a force ordered 15 knots may be seen making 20. The five battles' forces lost from
+  a tenth to more than all of their advance; now most make good nine tenths of it. The busiest, Task Force 17 on 7 May and 16 at Midway, still lose half
+  or more. Some loss is right: on 24 August turns into the wind "considerably delayed our efforts to close the enemy".
 - **Land to windward** (15 December 2026, after the merge with raids on bases showed a carrier off a coast that could
   never launch): a force wants clear water for ten minutes' steaming on the course it takes. Where land lies straight
   to windward it tries headings off the wind, 10 degrees at a time either side by turns, out to 70 degrees

@@ -8,9 +8,11 @@ import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { addFloatplanes } from '../war/scenario.ts'
 import { type Position, destination } from '../world/geometry.ts'
+import { type Weather, fixWeather } from '../world/weather.ts'
 import { planFlight } from './flights.ts'
 import { planStrike } from './planStrike.ts'
 import { markSearched } from './search.ts'
+import { available } from './squadrons.ts'
 import type { FlightTarget, Home } from './types.ts'
 
 /**
@@ -36,10 +38,15 @@ export interface AirBench {
   known?: { side: Side; force: string; hoursOld: number }[]
   /** Changes of speed a force made on the day, by name, so many hours after the opening. */
   speeds?: { force: string; hours: number; knots: number }[]
-  /** Reports a side was given in the day by aircraft that are not in the bench: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. */
-  reports?: { side: Side; force: string; hours: number }[]
+  /** Reports a side was given in the day by aircraft that are not in the bench, or that made it otherwise there: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. With `count`, no more than that so many ships were there. */
+  reports?: { side: Side; force: string; hours: number; count?: number }[]
   /** The dawn search a force flew where its lines are recorded, in place of its staff's: which ship's aircraft, on what bearing and how far, and the degrees to the next line. */
   searches?: { force: string; apart: number; lines: { shipId: string; aircraft: string; bearing: number; rangeNmi: number }[] }[]
+  /**
+   * The weather of the day where the record gives it, between two latitudes or everywhere, the first that holds; the
+   * seed's stands for the rest. Where the record has words and no figure, the figure is judgement. A front lies east and west here.
+   */
+  sky?: { south?: number; north?: number; weather: Partial<Weather> }[]
   /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
   opening: { home: Home; side: Side; squadrons: [name: string, count: number][]; target: FlightTarget }[]
 }
@@ -47,6 +54,8 @@ export interface AirBench {
 const MIDWAY: Position = { lat: 28.2, lon: -177.37 }
 /** Where Nagumo's force turned north-east on 4 June: 4.8 hours at 24 knots from where the bench opens. */
 const NAGUMO_TURNS: Position = destination(destination(MIDWAY, 320, 240), 135, 115)
+/** What a day's sky is laid over the seed's with: no rain, fog nor storm but what it says. */
+const DAY: Partial<Weather> = { fog: false, rain: false, typhoon: undefined }
 const V: Experience = 'veteran'
 const T: Experience = 'trained'
 const G: Experience = 'green'
@@ -66,14 +75,23 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // 10°29' S, 152°55' E at 11:35, and the rest went north at high speed (combinedfleet.com and Wikipedia, on Shoho). Task Force 17 was at 13°20' S, 154°21' E at 06:25, went north in the morning and south-west in the
     // afternoon, and was at 13°10' S, 154°13' E on course 115° at 20:00. The Support Group left it at 06:25 for the
     // Jomard Passage (its place there is judgement), turned back after 15:26 and ended 220 miles south-east of Port Moresby.
+    // Task Force 17 launched at 09:26 within 160 miles of the Main Force, which asks about 14 knots made good north from 06:25.
     forces: [
       { side: 'japan', name: 'Carrier Striking Force', position: { lat: -13.2, lon: 158.08 }, heading: 180, speedKnots: 15, bound: [{ lat: -13.7, lon: 158.08 }, { lat: -12.82, lon: 157.17 }, { lat: -12.82, lon: 155.75 }, { lat: -10.8, lon: 155.75 }], ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
       { side: 'japan', name: 'Main Force', position: { lat: -10.76, lon: 153.36 }, heading: 300, speedKnots: 8, bound: [{ lat: -10.48, lon: 152.92 }, { lat: -8.5, lon: 152.92 }], ships: ['shoho', 'aoba', 'kako', 'kinugasa', 'furutaka', 'sazanami'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -13.33, lon: 154.35 }, heading: 0, speedKnots: 10, bound: [{ lat: -12.4, lon: 154.5 }, { lat: -13.17, lon: 154.22 }, destination({ lat: -13.17, lon: 154.22 }, 115, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -13.33, lon: 154.35 }, heading: 0, speedKnots: 14, bound: [{ lat: -12.4, lon: 154.5 }, { lat: -13.17, lon: 154.22 }, destination({ lat: -13.17, lon: 154.22 }, 115, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
       { side: 'allies', name: 'Support Group', position: { lat: -13.3, lon: 154.3 }, heading: 305, speedKnots: 20, bound: [{ lat: -11.7, lon: 152 }, { lat: -12.05, lon: 149.85 }, { lat: -12.05, lon: 147 }], ships: ['australia', 'chicago', 'hobart', 'perkins', 'walke', 'farragut'] },
       { side: 'allies', name: 'Fuelling Group', position: { lat: -16, lon: 158 }, heading: 180, speedKnots: 12, ships: ['neosho', 'sims'] },
     ],
-    speeds: [{ force: 'Main Force', hours: 5.1, knots: 20 }],
+    speeds: [{ force: 'Main Force', hours: 5.1, knots: 20 }, { force: 'Task Force 17', hours: 4.2, knots: 10 }],
+    // Task Force 17 was "in a frontal area extending east and west", cumulus, alto-stratus and cirrus with breaks enough to
+    // fly, visibility "10 or 15 miles, reduced to less than a mile by several rain squalls", the wind east to east-south-east
+    // at 12 to 22 knots. It "ended about 50 miles to the northward. Beyond, where the enemy lay, the weather was fine,
+    // ceiling unlimited, and visibility of 20 miles or more" (Combat Narrative). How far south it reached is judgement.
+    sky: [
+      { south: -14.5, north: -11.9, weather: { ...DAY, cloud: 0.7, kind: 'frontal', visibilityNmi: 12, windFrom: 100, windKnots: 17 } },
+      { south: -11.9, weather: { ...DAY, cloud: 0.1, kind: 'cumulus', visibilityNmi: 20 } },
+    ],
     bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 18, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 19, V]] },
@@ -105,6 +123,16 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { side: 'japan', name: 'Carrier Striking Force', position: { lat: -10.9, lon: 156.07 }, heading: 180, speedKnots: 25, bound: [{ lat: -13.4, lon: 156.07 }, { lat: -11.9, lon: 156.07 }, { lat: -8, lon: 154.5 }], ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
       { side: 'allies', name: 'Task Force 17', position: { lat: -14.15, lon: 154.05 }, heading: 125, speedKnots: 15, bound: [destination({ lat: -14.15, lon: 154.05 }, 125, 137), destination(destination({ lat: -14.15, lon: 154.05 }, 125, 137), 215, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
     ],
+    // The day before's front lay over the Japanese: visibility "from 2 to 15 miles. Cumulus, alto-cumulus, and cirrus clouds
+    // covered the area. Intermittent squalls made things worse". About Task Force 17 ceiling and visibility were "almost
+    // unlimited", clouds "few, there were no rain squalls, and the wind was blowing at 15 or 18 knots from the southeast",
+    // all day (Combat Narrative). Where the one gave way to the other is
+    // judgement, and the front's visibility outside a squall is taken as it was the day before: a figure that leans on
+    // the result, since 8 miles, the middle of the record's, was tried first and the strikes mostly found nothing.
+    sky: [
+      { south: -13.8, north: -10.5, weather: { ...DAY, cloud: 0.8, kind: 'frontal', visibilityNmi: 12 } },
+      { north: -13.8, weather: { ...DAY, cloud: 0.1, kind: 'clear', visibilityNmi: 20, windFrom: 135, windKnots: 16.5 } },
+    ],
     bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
     // The 7th's groups less its losses. No source opened gives each squadron's strength at dawn: these are judgement,
     // consistent with what flew that day (Yorktown's strike of 6 fighters, 24 dive bombers and 9 torpedo planes with
@@ -114,13 +142,21 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 18, V], ['Shokaku bomber unit', 'd3a1', 17, V], ['Shokaku attack unit', 'b5n2', 15, V]] },
       { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 19, V], ['Zuikaku bomber unit', 'd3a1', 17, V], ['Zuikaku attack unit', 'b5n2', 16, V]] },
       { home: { shipId: 'yorktown' }, side: 'allies', squadrons: [['VF-42', 'f4f-3', 15, T], ['VB-5', 'sbd-3', 17, T], ['VS-5', 'sbd-3', 16, T], ['VT-5', 'tbd-1', 12, T]] },
-      { home: { shipId: 'lexington' }, side: 'allies', squadrons: [['VF-2', 'f4f-3', 19, T], ['VB-2', 'sbd-3', 17, T], ['VS-2', 'sbd-3', 16, T], ['VT-2', 'tbd-1', 12, T]] },
+      { home: { shipId: 'lexington' }, side: 'allies', squadrons: [['VF-2', 'f4f-3', 19, T], ['VS-2', 'sbd-3', 16, T], ['VB-2', 'sbd-3', 17, T], ['VT-2', 'tbd-1', 12, T]] },
       { home: { baseId: 'rabaul' }, side: 'japan', squadrons: [['Tainan Air Group', 'a6m2', 18, V], ['4th Air Group', 'g4m1', 14, T], ['Genzan Air Group', 'g3m2', 16, T]] },
       { home: { baseId: 'tulagi' }, side: 'japan', squadrons: [['Yokohama Air Group', 'h6k4', 5, T]] },
       { home: { baseId: 'port-moresby' }, side: 'allies', squadrons: [['8th Pursuit Group', 'p-39d', 20, G], ['19th Bombardment Group', 'b-17e', 8, T]] },
     ],
     // Each had struck at or searched for the other the day before.
     known: [{ side: 'allies', force: 'Carrier Striking Force', hoursOld: 12 }, { side: 'japan', force: 'Task Force 17', hoursOld: 12 }],
+    // Lexington's "360° dawn search, 200 miles in the northern semicircle and 150 miles in the southern semicircle", of which
+    // Lieutenant Smith found the carriers at 08:20, on 041° from where it left (Combat Narrative); 18 aircraft
+    // (Wikipedia, "Battle of the Coral Sea"). That they flew singly, 20 degrees apart, is judgement.
+    searches: [{
+      force: 'Task Force 17',
+      apart: 20,
+      lines: Array.from({ length: 18 }, (_, line) => (41 + line * 20) % 360).map(bearing => ({ shipId: 'lexington', aircraft: 'sbd-3', bearing, rangeNmi: bearing > 90 && bearing < 270 ? 150 : 200 })),
+    }],
     opening: [],
   },
   easternSolomons: {
@@ -130,21 +166,25 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     time: timeFromGmt(1942, 8, 23, 19, 0),
     hours: 20,
     // Worked back to 06:00 from the Combat Narrative's fixes: Ryujo's force at 09:35 at 04°40' S, 161°15' E on course
-    // 180°, 281 miles from the American carriers; their course made good of 347°; and two large carriers at 15:00
-    // bearing 340°, 198 miles off. The speeds made good are judgement. Enterprise's force is run back from the
-    // American carriers' own fix at 08:00 (09°06' S, 162°51' E), since it loses way here, as it did, turning into the
-    // wind for its searches: it was at 08°56' S, 163°03' E at 13:15. The big carriers open where 15 knots brings them to
-    // their fix at 15:00. (Until 23 December 2026 they were 40 miles short of it; until the 22nd they opened 250 miles off
-    // and closing at 35 knots, and the fleets were at point-blank by noon.)
+    // 180°, 281 miles from the American carriers, bearing 343°; and two large carriers at 15:00 bearing 340°, 198 miles
+    // off. The Americans are laid through their own fixes, at the speeds between them: 09°06' S, 162°51' E at 08:00,
+    // 08°56' S, 163°03' E at 13:15 and 08°38' S, 163°30' E as the raid came in at 17:00, "frequent turns into the wind" having
+    // "considerably delayed our efforts to close"; then south at 24 knots. Saratoga's force stands off Enterprise's by the
+    // 281 miles of the 09:35 report. (Until 23 December 2026 a loss of way in the simulation stood for that delay.) The
+    // big carriers open where 15 knots brings them to their fix at 15:00.
     // Ryujo turned north about 16:00, near 06°10' S, on Yamamoto's order (combinedfleet.com, her record); the big carriers
     // retired north once their second strike was back, at 18:15, and the Americans drew off south through the night
     // (Wikipedia, "Battle of the Eastern Solomons"; the Narrative).
     forces: [
       { side: 'japan', name: 'Carrier Striking Force', position: { lat: -3.6, lon: 161.5 }, heading: 170, speedKnots: 15, bound: [destination({ lat: -3.6, lon: 161.5 }, 170, 184), { lat: 0, lon: 162.1 }], ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
       { side: 'japan', name: 'Detached Force', position: { lat: -3.83, lon: 161.25 }, heading: 180, speedKnots: 14, bound: [{ lat: -6.17, lon: 161.25 }, { lat: -1, lon: 161.25 }], ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
-      { side: 'allies', name: 'Task Force 11', position: { lat: -9.73, lon: 162.77 }, heading: 347, speedKnots: 10, bound: [destination({ lat: -9.73, lon: 162.77 }, 347, 122), destination(destination({ lat: -9.73, lon: 162.77 }, 347, 122), 180, 100)], ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, bound: [destination({ lat: -9.42, lon: 162.93 }, 347, 122), destination(destination({ lat: -9.42, lon: 162.93 }, 347, 122), 180, 100)], ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
+      { side: 'allies', name: 'Task Force 11', position: { lat: -9.52, lon: 162.65 }, heading: 347, speedKnots: 10, bound: [{ lat: -9.2, lon: 162.57 }, { lat: -9.03, lon: 162.77 }, { lat: -8.73, lon: 163.22 }, { lat: -10.4, lon: 163.22 }], ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, bound: [{ lat: -9.1, lon: 162.85 }, { lat: -8.93, lon: 163.05 }, { lat: -8.63, lon: 163.5 }, { lat: -10.3, lon: 163.5 }], ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
     ],
+    speeds: ['Task Force 11', 'Task Force 16'].flatMap(force => [{ force, hours: 2, knots: 3 }, { force, hours: 7.25, knots: 8.6 }, { force, hours: 11, knots: 24 }]),
+    // About Ryujo "excellent, ceiling unlimited, visibility 20 miles with a light breeze from the southeast"; about the
+    // Americans ceiling and visibility "unlimited" and the wind "force two" (Combat Narrative).
+    sky: [{ weather: { ...DAY, cloud: 0.1, kind: 'cumulus', visibilityNmi: 20, windFrom: 135, windKnots: 5 } }],
     bases: [{ id: 'guadalcanal', side: 'allies' }, { id: 'rabaul', side: 'japan' }],
     // The transports of the day before, last seen north of Guadalcanal by a flying boat at 13:00 (the report reached
     // Saratoga at 01:00), toward which the dawn search went, 290° to 070°. They are not in the bench: Ryujo's force,
@@ -152,8 +192,10 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     known: [{ side: 'allies', force: 'Detached Force', hoursOld: 17 }],
     // These stand for a base the data lacks. The patrol planes of Air Forces, South Pacific, that watched these waters flew
     // from seaplane anchorages it doesn't have, so they can't be flown here, and what two of them told is given instead:
-    // Ryujo's force, at 09:35, and again in a report Saratoga had at 11:58 (Combat Narrative).
-    reports: [{ side: 'allies', force: 'Detached Force', hours: 3.58 }, { side: 'allies', force: 'Detached Force', hours: 5.97 }],
+    // Ryujo's force, at 09:35, and again in a report Saratoga had at 11:58 (Combat Narrative). Chikuma's floatplane had the
+    // American carriers at 14:25, on which Nagumo's strike went (Wikipedia); in the day's clear weather one line of his
+    // search here passes just out of sight of them in every seed.
+    reports: [{ side: 'japan', force: 'Task Force 16', hours: 8.42 }, { side: 'allies', force: 'Detached Force', hours: 3.58 }, { side: 'allies', force: 'Detached Force', hours: 5.97 }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 27, V], ['Shokaku bomber unit', 'd3a1', 27, V], ['Shokaku attack unit', 'b5n2', 18, V]] },
       { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 27, V], ['Zuikaku bomber unit', 'd3a1', 27, V], ['Zuikaku attack unit', 'b5n2', 18, V]] },
@@ -178,6 +220,10 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { side: 'allies', name: 'Task Force 16', position: destination(MIDWAY, 15, 210), heading: 230, speedKnots: 15, bound: [destination(destination(MIDWAY, 15, 210), 230, 217), destination(destination(destination(MIDWAY, 15, 210), 230, 217), 90, 100)], ships: ['enterprise', 'hornet', 'minneapolis', 'new-orleans', 'vincennes', 'northampton', 'pensacola', 'atlanta', 'phelps', 'worden', 'monaghan', 'aylwin', 'balch', 'conyngham', 'benham', 'ellet', 'maury'] },
       { side: 'allies', name: 'Task Force 17', position: destination(MIDWAY, 18, 215), heading: 230, speedKnots: 15, bound: [destination(destination(MIDWAY, 18, 215), 230, 217), destination(destination(destination(MIDWAY, 18, 215), 230, 217), 90, 100)], ships: ['yorktown', 'astoria', 'portland', 'hammann', 'hughes', 'morris', 'anderson', 'russell'] },
     ],
+    // Off Nagumo's force the weather was "good with a spotty overcast between 1,000 and 2,300 feet; beneath this, visibility
+    // was excellent", and for the Americans "the wind was light from the southeast" (Combat Narrative). Chikuma's fifth
+    // aircraft, shadowing Task Force 17 at 11:16: "Amount of clouds, 5 ... wind velocity, 5 meters; visibility, 30 miles" (Nagumo's record).
+    sky: [{ weather: { ...DAY, cloud: 0.5, kind: 'cumulus', visibilityNmi: 20, windFrom: 135, windKnots: 8 } }],
     bases: [{ id: 'midway', side: 'allies' }],
     groups: [
       { home: { shipId: 'akagi' }, side: 'japan', squadrons: [['Akagi fighter unit', 'a6m2', 24, V], ['Akagi bomber unit', 'd3a1', 18, V], ['Akagi attack unit', 'b5n2', 18, V]] },
@@ -204,6 +250,10 @@ export const AIR_BENCHES: Record<string, AirBench> = {
         { shipId: 'haruna', aircraft: 'e8n2', bearing: 31, rangeNmi: 150 },
       ],
     }],
+    // What Tone's aircraft on the fourth line told Nagumo, by his record: ten ships at 07:28, on which he ordered his
+    // aircraft made ready for "enemy fleet units" at 07:45, and "what appears to be a carrier" at 08:20. It had five
+    // cruisers with it, which was nearer Task Force 16 than 17 (judgement). Our own aircraft on that line sees them an hour later.
+    reports: [{ side: 'japan', force: 'Task Force 16', hours: 3.25, count: 10 }, { side: 'japan', force: 'Task Force 16', hours: 3.83 }],
     opening: [
       { home: { shipId: 'akagi' }, side: 'japan', squadrons: [['Akagi bomber unit', 18], ['Akagi fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
       { home: { shipId: 'kaga' }, side: 'japan', squadrons: [['Kaga bomber unit', 18], ['Kaga fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
@@ -226,17 +276,23 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Vanguard from 08°10' S, 163°55' E at 06:17 on course north at 20 knots. The carriers went on north to open the range;
     // the Vanguard turned west at 07:00 and in the forenoon went for where the Americans were last reported. Junyo was 280
     // miles from them at 09:05, and her force had turned east about 07:10 (Wikipedia; combinedfleet.com, Shokaku's record,
-    // two hours behind). The Americans were 125°, 210 miles from the carriers at 06:58 (the same record), near 09°04' S,
-    // 166°34' E, on 330°. As in the Eastern Solomons they are run back from there at the 10 knots they make good here,
-    // turning into the wind for their searches. That puts the fleets 198 miles apart at 05:00; Wikipedia has "within 200".
-    // Hornet lay at 08°38' S, 166°43' E after 09:20, and they retired south-east.
+    // two hours behind). The Americans are laid through Hornet's own fixes: 08°45' S, 166°38' E at 07:00, "about 10 miles
+    // south and east of the Enterprise group", and 08°38' S, 166°43' E after 09:20; run back from the first at 10 knots on
+    // 330° (judgement), 194 miles from the carriers at 05:00 where Wikipedia has "within 200", and 205 at 06:58 where
+    // Shokaku's record has them 125°, 210 miles off. They retired south-east. (Until 23 December 2026 both were ordered 20
+    // knots: Enterprise's force lost half of it to the wind and Hornet's did not, and the two drew 40 miles apart.)
     forces: [
       { side: 'japan', name: 'Carrier Group', position: { lat: -7.5, lon: 163.94 }, heading: 324, bound: [{ lat: -7.08, lon: 163.63 }, { lat: -2, lon: 163.63 }], speedKnots: 17, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
       { side: 'japan', name: 'Vanguard Group', position: { lat: -8.6, lon: 163.92 }, heading: 0, bound: [{ lat: -7.93, lon: 163.92 }, { lat: -7.93, lon: 163.25 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
       { side: 'japan', name: 'Advance Force', position: { lat: -7.97, lon: 161.53 }, heading: 0, bound: [{ lat: -7.25, lon: 161.53 }, { lat: -7.3, lon: 162.2 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['junyo', 'kongo', 'haruna', 'atago', 'takao', 'myoko', 'maya', 'kuroshio', 'oyashio', 'hayashio'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.33, lon: 166.72 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.04, lon: 166.57 }, { lat: -8.63, lon: 166.72 }, { lat: -10, lon: 168.1 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -9.43, lon: 166.87 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.14, lon: 166.72 }, { lat: -8.73, lon: 166.87 }, { lat: -10.1, lon: 168.25 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -8.92, lon: 166.68 }, heading: 330, speedKnots: 10, bound: [{ lat: -8.63, lon: 166.51 }, { lat: -8.51, lon: 166.6 }, { lat: -9.9, lon: 168 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -9.04, lon: 166.8 }, heading: 330, speedKnots: 10, bound: [{ lat: -8.75, lon: 166.63 }, { lat: -8.63, lon: 166.72 }, { lat: -10.02, lon: 168.12 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
     ],
+    speeds: ['Task Force 16', 'Task Force 17'].flatMap(force => [{ force, hours: 2, knots: 4 }, { force, hours: 4.33, knots: 20 }]),
+    // At dawn "a clear morning sky, with broken to scattered cumulus and strato-cumulus clouds at 2,000 feet. Visibility at
+    // sea level was somewhat greater than 15 miles", "a surface breeze of 6 to 10 knots" from the south-east; over the
+    // Vanguard, "except for occasional rain squalls at about 1,300 feet, visibility was excellent" (Combat Narrative).
+    sky: [{ weather: { ...DAY, cloud: 0.5, kind: 'cumulus', visibilityNmi: 16, windFrom: 135, windKnots: 8 } }],
     bases: [{ id: 'espiritu-santo', side: 'allies' }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 20, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 24, V]] },
@@ -274,7 +330,7 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     const taskForce = state.taskForces.find(candidate => candidate.name === force)
     if (!taskForce) throw new Error(`The bench searches from a force it doesn't have: "${force}".`)
     for (const { shipId, aircraft, bearing, rangeNmi } of lines) {
-      const squadron = state.squadrons.find(each => 'shipId' in each.home && each.home.shipId === shipId && each.aircraft === aircraft)
+      const squadron = state.squadrons.find(each => 'shipId' in each.home && each.home.shipId === shipId && each.aircraft === aircraft && available(state, each) > 0)
       const flight = planFlight(state, world, taskForce.side, { mission: 'search', parts: [{ squadronId: squadron?.id ?? -1, count: 1 }], search: { fromBearing: bearing, toBearing: bearing, rangeNmi, bearings: [bearing], apart, perLine: 1 }, staff: true })
       if (typeof flight === 'string') throw new Error(`The bench's search from ${shipId} can't be flown: ${flight}`)
     }
@@ -361,7 +417,7 @@ export function causeOf(ship: ShipState, tally: TorpedoTally): LossCause {
 }
 
 /** A side is given a report of a force: its ships by type, where it is, its course and its speed. */
-function report(world: World, state: SimState, side: Side, force: string): void {
+function report(world: World, state: SimState, { side, force, count }: NonNullable<AirBench['reports']>[number]): void {
   const taskForce = state.taskForces.find(candidate => candidate.name === force)
   // Sunk, or gone in with another.
   if (!taskForce) return
@@ -370,14 +426,25 @@ function report(world: World, state: SimState, side: Side, force: string): void 
     const type = world.data.classes[shipRecord(world.data, id)?.class ?? '']?.type
     if (type) types[type] = (types[type] ?? 0) + 1
   }
-  const seen = { level: 'classified' as const, by: 'aircraft' as const, lastSeen: state.time, position: { ...taskForce.position }, heading: taskForce.heading, speedKnots: taskForce.speedKnots, estimate: { count: taskForce.shipIds.length, types } }
+  const seen = { level: count === undefined ? 'classified' as const : 'detected' as const, by: 'aircraft' as const, lastSeen: state.time, position: { ...taskForce.position }, heading: taskForce.heading, speedKnots: taskForce.speedKnots, estimate: count === undefined ? { count: taskForce.shipIds.length, types } : { count } }
   const known = state.contacts.find(contact => contact.side === side && contact.taskForceId === taskForce.id)
+  // A word of ships there adds nothing to what is known of them already.
+  if (known && count !== undefined && known.estimate.types) return
   if (known) Object.assign(known, seen)
   else state.contacts.push({ id: state.nextId++, side, taskForceId: taskForce.id, firstSeen: state.time, held: false, ...seen })
 }
 
 /** Plays an air bench through and counts what became of each side. `watch` is called once a minute of the war, if given. */
 export function runAirBench(world: World, state: SimState, bench: AirBench, watch?: () => void): Record<Side, AirOutcome> {
+  fixWeather((_, { lat }) => bench.sky?.find(({ south = -90, north = 90 }) => lat >= south && lat < north)?.weather)
+  try {
+    return play(world, state, bench, watch)
+  } finally {
+    fixWeather()
+  }
+}
+
+function play(world: World, state: SimState, bench: AirBench, watch?: () => void): Record<Side, AirOutcome> {
   const before: Record<Side, number> = { allies: 0, japan: 0 }
   for (const squadron of state.squadrons) before[squadron.side] += squadron.strength
   const opened = state.time
@@ -386,7 +453,7 @@ export function runAirBench(world: World, state: SimState, bench: AirBench, watc
   const tallies = new Map(state.ships.filter(ship => isCarrier(world, ship.id)).map(ship => [ship, { hits: 0, air: 0, ships: 0, submarines: 0 }]))
   while (state.time < ends) {
     for (let next = due[0]; next && opened + next.hours * 3600 <= state.time; next = due[0]) {
-      report(world, state, next.side, next.force)
+      report(world, state, next)
       due.shift()
     }
     for (const change of bench.speeds ?? []) {

@@ -115,13 +115,15 @@ attack among them. The rules and figures are Claude's calls.
     or smaller, at least a fifth of her weight, able to make 12 knots, not in action or towing already. They make 8
     knots, or 5 where the tower is much the lighter. An abandoned ship can be towed only if a party can go back aboard:
     her list under 18°, her fires burnt low, a third of her reserve buoyancy left, and not burnt out. The party is a salvage party.
+    No ship is taken in tow while she burns, manned or not (23 December 2026): Hornet's line was passed once her fires were out.
   - **Stand by her.** The ship with her passes over hoses, pumps and power: she has a working fire main and one more
     pump. A party goes back aboard an abandoned ship as soon as one can. The question comes again after six hours.
 - **The staff** decides for the forces it runs, for the enemy, and for a player who doesn't answer. It tows a ship when a
   port is within 900 miles, none of the enemy's ships has been seen within 60 miles in three hours, and she isn't
   nearer an enemy airfield (inside 250 miles) than her own port. With a carrier of its own within 100 miles able to fly, and no enemy carrier known of within
   300 miles in the last day, it tows her from under the enemy's airfields and up to 1,400 miles, as Franklin, Houston and
-  Canberra were (the distances are judgement). Otherwise it sinks an abandoned ship after an hour, or
+  Canberra were (the distances are judgement). A ship burnt out and with no machinery left it tows only with such a carrier
+  to cover her, and casts off one that comes to that in tow: nobody tried a tow for the four at Midway. Otherwise it sinks an abandoned ship after an hour, or
   a quarter of an hour with the enemy near, and an abandoned destroyer always. A large ship
   afloat that could be towed but is still burning it waits on for up to twelve hours, unless she is alight from end to end or
   settling. A ship still manned it stands by for

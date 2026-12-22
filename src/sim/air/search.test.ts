@@ -73,7 +73,7 @@ describe('a carrier force\'s search', () => {
   })
 
   it('is all round with no report, and 18 single aircraft to 200 miles in May 1942', () => {
-    const { searches } = planned(bench('coralSea8'), 'allies')
+    const { searches } = planned({ ...bench('coralSea8'), searches: [] }, 'allies')
     const own = searches.filter(flight => 'shipId' in flight.home)
     expect(countOf(own)).toBe(18)
     const lines = linesOf(own)
@@ -95,7 +95,7 @@ describe('a carrier force\'s search', () => {
   })
 
   it('comes home between its line and the next on its left', () => {
-    const { state } = planned(bench('coralSea8'), 'allies')
+    const { state } = planned({ ...bench('coralSea8'), searches: [] }, 'allies')
     const lines = (): Flight[] => state.flights.filter(flight => flight.side === 'allies' && flight.mission === 'search' && flight.sector && 'shipId' in flight.home)
     for (let minute = 0; minute < 90 && lines().length === 0; minute++) advanceSeconds(state, world, 60)
     const flight = lines()[0] as Flight

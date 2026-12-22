@@ -10,12 +10,13 @@ import { tell } from '../detect/messages.ts'
 import { crowding, runwaysOf } from '../land/fields.ts'
 import { fireOn, flakAt, shellGuns } from '../land/guns.ts'
 import { hitLocks } from '../logistics/canal.ts'
-import { classOf, knotsMade } from '../logistics/fuel.ts'
+import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { objectiveWeight, objectivesOfShip } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
+import { speedMade } from './advance.ts'
 import { dropBombs, dropTorpedoes } from './drop.ts'
 import { type Flak, HEAVY_CALIBRE_MM, gunFlak, heavyFlak, servedBy } from './flak.ts'
 import { practiceFor } from './practice.ts'
@@ -50,6 +51,11 @@ export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
 
 /** The share of the fighters sent that reach a raid found by radar or sighted in time; and of a patrol that meet one it was not shown, or that went by it. */
 const WARNED_SHARE = 1
+/**
+ * Of fighters sent up on the plot's word to a height they can't see from their station, the share that find it before the
+ * bombs: 11 of the 38 whose fights were gone into after Eastern Solomons (`doc/simulation/carrier-battles-record.md`).
+ */
+const PLOTTED_SHARE = 0.3
 export const SURPRISED_SHARE = 0.4
 /** A gate or a lock's wall is a small target: the share of the bombers bombing well that hit one. */
 const LOCK_HITS_PER_BOMBER = 0.15
@@ -154,7 +160,7 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
     const station = stationOf(state, world, patrol)
     const sent = directed(state, world, watcher, patrol)
     const levels = levelsOf(state, world, raid)
-    const known = warned && heightKnown(state, world, watcher, raid)
+    const known = warned && heightKnown(state, world, watcher, patrol)
     const seen = warned ? levels.filter(level => known || seesLevel(station, level.altitudeFt)) : []
     const low = levels.filter(level => !seen.includes(level) && (level.altitudeFt <= LOW_FT || (!warned && seesLevel(station, level.altitudeFt))))
     if (seen.length + low.length === 0) continue
@@ -204,7 +210,7 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
       const entry = result.levels.find(each => each.kind === level.kind)
       if (entry && seen.includes(level)) entry.seen = true
       const already = stayLow(level)
-      goFor(level, count + already, already + chance(state, count * WARNED_SHARE * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
+      goFor(level, count + already, already + chance(state, count * (known && !seesLevel(station, level.altitudeFt) ? PLOTTED_SHARE : WARNED_SHARE) * reach(climb, (toGo + RELEASE[level.kind].first) / 60, station, level.altitudeFt)), 'approach')
     }
     for (const level of low) {
       if (going.includes(level)) continue
@@ -548,7 +554,7 @@ export function shipTargets(state: SimState, world: World, taskForce: TaskForce)
   const byId = new Map<string, ShipState>()
   for (const ship of state.ships) if (wanted.has(ship.id)) byId.set(ship.id, ship)
   const ships = taskForce.shipIds.flatMap(id => byId.get(id) ?? [])
-  const knots = knotsMade(taskForce)
+  const knots = speedMade(state, world.data, taskForce)
   return targetsOf(state, world, ships, ship => Math.max(ship.battle?.speedKnots ?? knots, 0.75 * (classOf(world.data, ship.id)?.machinery.maxSpeedKnots ?? 20)), ship => shipPosition(world, taskForce, ship))
 }
 

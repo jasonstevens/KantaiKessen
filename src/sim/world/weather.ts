@@ -342,19 +342,24 @@ function fromCentre(lat: number, lon: number, typhoon: Typhoon): { nmi: number; 
   return { nmi: Math.sqrt(east * east + north * north), east, north }
 }
 
-let fixed: Partial<Weather> | undefined
+/** Weather set in place of a seed's: the same everywhere, or by time and place, undefined where the seed's stands. */
+export type FixedWeather = Partial<Weather> | ((time: SimTime, at: Position) => Partial<Weather> | undefined)
+
+let fixed: FixedWeather | undefined
 
 /**
- * For a test that needs the weather it sets, not the seed's: these figures everywhere, over whatever the seed would
- * give, until it is called again with none.
+ * For a test that needs the weather it sets, or a bench that has its day's, not the seed's: these figures, over
+ * whatever the seed would give, until it is called again with none.
  */
-export function fixWeather(weather?: Partial<Weather>): void {
+export function fixWeather(weather?: FixedWeather): void {
   fixed = weather
 }
 
+const fixedAt = (time: SimTime, at: Position): Partial<Weather> | undefined => (typeof fixed === 'function' ? fixed(time, at) : fixed)
+
 export function weatherAt(seed: number, time: SimTime, at: Position): Weather {
   const { weather } = seedWeather(seed, time, at)
-  return fixed ? { ...weather, ...fixed } : weather
+  return fixed ? { ...weather, ...fixedAt(time, at) } : weather
 }
 
 /**
@@ -364,8 +369,9 @@ export function weatherAt(seed: number, time: SimTime, at: Position): Weather {
  */
 export function chartWeatherAt(seed: number, time: SimTime, at: Position): { weather: Weather; under: number; kindUnder: CloudKind; open: number } {
   const parts = seedWeather(seed, time, at)
-  if (!fixed) return parts
-  return { ...parts, weather: { ...parts.weather, ...fixed }, under: fixed.cloud ?? parts.under, kindUnder: fixed.kind ?? parts.kindUnder }
+  const set = fixedAt(time, at)
+  if (!set) return parts
+  return { ...parts, weather: { ...parts.weather, ...set }, under: set.cloud ?? parts.under, kindUnder: set.kind ?? parts.kindUnder }
 }
 
 function seedWeather(seed: number, time: SimTime, at: Position): { weather: Weather; under: number; kindUnder: CloudKind; open: number } {
