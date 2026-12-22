@@ -602,8 +602,9 @@ squalls" and thick cloud, and Task Force 17 was in the clear.
 
 So a bench now has its day's sky, wind and visibility, for both sides, where the Combat Narrative gives them (`sky` in `airBench.ts`, each with its
 words; a figure for words is judgement). On 8 May a squall now lies over the Japanese force about a quarter of the time. Visibility outside
-one is taken at 12 miles, as the front had it the day before; at 8, the middle of the "2 to 15" recorded, most seeds' strikes
-found nothing. Lexington's all-round search of 18 aircraft is flown too: the staff's own lines missed the carriers under the front.
+one is taken at 12 miles. **This figure leans on the result.** The record has "2 to 15". The middle of that, 8, was tried first; most
+dive bombers then found nothing and scouts found the carriers late or not at all, so 12, the figure for the same front the day before,
+was put in its place. Within the record's range, it was still chosen after seeing what 8 did. Lexington's all-round search of 18 aircraft is flown too: the staff's own lines missed the carriers under the front.
 As the weather of 24 August no longer varies, a line of Nagumo's search passed just out of sight of the
 Americans in every seed looked at; Chikuma's report of 14:25 is given him, as those of Ryujo were to the Americans.
 
@@ -629,7 +630,7 @@ What is still wrong, besides the list above:
 
 - **8 May: both Japanese carriers are hit in half of the seeds in which either is** (14 of 28). On the day they were "6 or 8 miles apart", and one made for a
   squall while the other was attacked. Here two carriers of one force keep 600 yards apart, so one squall hides both or
-  neither, and no ship steers for one.
+  neither, and no ship steers for one. **This spacing of carriers in formation is the next cause to mend.**
 - **8 May: 0.28 of a Japanese carrier is still lost** for none, and Lexington in only 32%.
 - **24 August: Saratoga is hit, not Enterprise**, and too often: 9.4 bombs for 3. All of Japan's strikes find the Americans, where on the day
   the second wave missed them. Japan loses 37 aircraft for about 75.

@@ -127,7 +127,8 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // covered the area. Intermittent squalls made things worse". About Task Force 17 ceiling and visibility were "almost
     // unlimited", clouds "few, there were no rain squalls, and the wind was blowing at 15 or 18 knots from the southeast",
     // all day (Combat Narrative). Where the one gave way to the other is
-    // judgement, and the front's visibility outside a squall is taken as it was the day before.
+    // judgement, and the front's visibility outside a squall is taken as it was the day before: a figure that leans on
+    // the result, since 8 miles, the middle of the record's, was tried first and the strikes mostly found nothing.
     sky: [
       { south: -13.8, north: -10.5, weather: { ...DAY, cloud: 0.8, kind: 'frontal', visibilityNmi: 12 } },
       { north: -13.8, weather: { ...DAY, cloud: 0.1, kind: 'clear', visibilityNmi: 20, windFrom: 135, windKnots: 16.5 } },
