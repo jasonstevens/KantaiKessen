@@ -304,6 +304,21 @@
       ],
       "fix": "estimated",
       "notes": "Left Cavite on 3 December for the coast north of Manila and was off Cape Bolinao; she heard on patrol that war had come (Wikipedia, \"USS S-36 (SS-141)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Plunger, off Diamond Head",
+      "side": "allies",
+      "position": {
+        "lat": 21.2,
+        "lon": -157.83
+      },
+      "speedKnots": 8,
+      "ships": [
+        "plunger"
+      ],
+      "fix": "estimated",
+      "notes": "Off Diamond Head when the attack came (Wikipedia, \"USS Plunger (SS-179)\"); how far she had moved by early afternoon is not on record. Placed about three miles south of it. The speed is assumed.",
+      "patrolFrom": "pearl-harbor"
     }
   ],
   "ports": [
@@ -579,10 +594,15 @@
     {
       "base": "pearl-harbor",
       "ships": [
-        "narwhal",
-        "plunger"
+        "narwhal"
       ],
-      "notes": "Narwhal in overhaul in the navy yard, one of four submarines there; Plunger off Diamond Head when the attack came, given the harbour she was making for (Wikipedia, \"USS Narwhal (SS-167)\", \"USS Plunger (SS-179)\")."
+      "notes": "At berth S-9 of the Submarine Base, by her commanding officer's action report of 12 December 1941 (ibiblio.org/hyperwar/USN/ships/logs/SS/ss167-Pearl.html, read 23 December 2026); in overhaul (Wikipedia, \"USS Narwhal (SS-167)\").",
+      "berths": {
+        "narwhal": {
+          "berth": "S-9",
+          "fix": "recorded"
+        }
+      }
     },
     {
       "base": "manila",

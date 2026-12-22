@@ -15,7 +15,9 @@
 - **Ships.** A named ship counts by her type, as a submarine weighs her as a target (`WARSHIP_VALUE`: a fleet
   carrier 10, a battleship 6, a heavy cruiser 3, a destroyer 0.5). A side's score for ships is history's losses
   of its own less its losses, plus the enemy's losses less history's of his. History's losses are the ships
-  whose `fate` is sunk, scuttled or a constructive loss, from the day the war opened to the date.
+  whose `fate` is sunk, scuttled or a constructive loss, from the day the war opened to the date. A converted ship
+  counts as what she was when she was lost, in history and in the war alike: Chitose sunk in October 1944 is a light
+  carrier, not a seaplane carrier.
 - **Merchant ships and transports** are unnamed, so history has no count of them here: "War" shows each side's
   losses with "Not on record" beside them, and they are not scored.
 - **What a side knows.** While the war goes on, a side's score counts only the enemy ships it saw go down (it

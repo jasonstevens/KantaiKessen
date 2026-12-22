@@ -9,16 +9,6 @@
     "fix": "recorded"
   },
   "canal": {},
-  "sensors": [
-    {
-      "sensor": "usn-sk",
-      "from": "1943-08-04"
-    },
-    {
-      "sensor": "usn-sg",
-      "from": "1943-08-04"
-    }
-  ],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrapping"

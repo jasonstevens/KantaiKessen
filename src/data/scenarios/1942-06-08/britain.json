@@ -488,6 +488,10 @@
         "date": "1944-12-10",
         "base": "trincomalee"
       }
+    },
+    {
+      "ship": "despatch",
+      "where": "Chatham Dockyard, refitting (Mason)."
     }
   ],
   "sources": [
