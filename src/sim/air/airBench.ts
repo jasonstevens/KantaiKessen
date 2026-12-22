@@ -131,21 +131,22 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     time: timeFromGmt(1942, 8, 23, 19, 0),
     hours: 20,
     // Worked back to 06:00 from the Combat Narrative's fixes: Ryujo's force at 09:35 at 04°40' S, 161°15' E on course
-    // 180°, 281 miles from the American carriers; their course made good of 347°; and two large carriers at 15:00
-    // bearing 340°, 198 miles off. The speeds made good are judgement. Enterprise's force is run back from the
-    // American carriers' own fix at 08:00 (09°06' S, 162°51' E), since it loses way here, as it did, turning into the
-    // wind for its searches: it was at 08°56' S, 163°03' E at 13:15. The big carriers open where 15 knots brings them to
-    // their fix at 15:00. (Until 23 December 2026 they were 40 miles short of it; until the 22nd they opened 250 miles off
-    // and closing at 35 knots, and the fleets were at point-blank by noon.)
+    // 180°, 281 miles from the American carriers, bearing 343°; and two large carriers at 15:00 bearing 340°, 198 miles
+    // off. The Americans are laid through their own fixes, at the speeds between them: 09°06' S, 162°51' E at 08:00,
+    // 08°56' S, 163°03' E at 13:15 and 08°38' S, 163°30' E as the raid came in at 17:00, "frequent turns into the wind" having
+    // "considerably delayed our efforts to close"; then south at 24 knots. Saratoga's force stands off Enterprise's by the
+    // 281 miles of the 09:35 report. (Until 23 December 2026 a loss of way in the simulation stood for that delay.) The
+    // big carriers open where 15 knots brings them to their fix at 15:00.
     // Ryujo turned north about 16:00, near 06°10' S, on Yamamoto's order (combinedfleet.com, her record); the big carriers
     // retired north once their second strike was back, at 18:15, and the Americans drew off south through the night
     // (Wikipedia, "Battle of the Eastern Solomons"; the Narrative).
     forces: [
       { side: 'japan', name: 'Carrier Striking Force', position: { lat: -3.6, lon: 161.5 }, heading: 170, speedKnots: 15, bound: [destination({ lat: -3.6, lon: 161.5 }, 170, 184), { lat: 0, lon: 162.1 }], ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
       { side: 'japan', name: 'Detached Force', position: { lat: -3.83, lon: 161.25 }, heading: 180, speedKnots: 14, bound: [{ lat: -6.17, lon: 161.25 }, { lat: -1, lon: 161.25 }], ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
-      { side: 'allies', name: 'Task Force 11', position: { lat: -9.73, lon: 162.77 }, heading: 347, speedKnots: 10, bound: [destination({ lat: -9.73, lon: 162.77 }, 347, 122), destination(destination({ lat: -9.73, lon: 162.77 }, 347, 122), 180, 100)], ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, bound: [destination({ lat: -9.42, lon: 162.93 }, 347, 122), destination(destination({ lat: -9.42, lon: 162.93 }, 347, 122), 180, 100)], ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
+      { side: 'allies', name: 'Task Force 11', position: { lat: -9.52, lon: 162.65 }, heading: 347, speedKnots: 10, bound: [{ lat: -9.2, lon: 162.57 }, { lat: -9.03, lon: 162.77 }, { lat: -8.73, lon: 163.22 }, { lat: -10.4, lon: 163.22 }], ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, bound: [{ lat: -9.1, lon: 162.85 }, { lat: -8.93, lon: 163.05 }, { lat: -8.63, lon: 163.5 }, { lat: -10.3, lon: 163.5 }], ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
     ],
+    speeds: ['Task Force 11', 'Task Force 16'].flatMap(force => [{ force, hours: 2, knots: 3 }, { force, hours: 7.25, knots: 8.6 }, { force, hours: 11, knots: 24 }]),
     bases: [{ id: 'guadalcanal', side: 'allies' }, { id: 'rabaul', side: 'japan' }],
     // The transports of the day before, last seen north of Guadalcanal by a flying boat at 13:00 (the report reached
     // Saratoga at 01:00), toward which the dawn search went, 290° to 070°. They are not in the bench: Ryujo's force,
@@ -231,17 +232,19 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Vanguard from 08°10' S, 163°55' E at 06:17 on course north at 20 knots. The carriers went on north to open the range;
     // the Vanguard turned west at 07:00 and in the forenoon went for where the Americans were last reported. Junyo was 280
     // miles from them at 09:05, and her force had turned east about 07:10 (Wikipedia; combinedfleet.com, Shokaku's record,
-    // two hours behind). The Americans were 125°, 210 miles from the carriers at 06:58 (the same record), near 09°04' S,
-    // 166°34' E, on 330°. As in the Eastern Solomons they are run back from there at the 10 knots they make good here,
-    // turning into the wind for their searches. That puts the fleets 198 miles apart at 05:00; Wikipedia has "within 200".
-    // Hornet lay at 08°38' S, 166°43' E after 09:20, and they retired south-east.
+    // two hours behind). The Americans are laid through Hornet's own fixes: 08°45' S, 166°38' E at 07:00, "about 10 miles
+    // south and east of the Enterprise group", and 08°38' S, 166°43' E after 09:20; run back from the first at 10 knots on
+    // 330° (judgement), 194 miles from the carriers at 05:00 where Wikipedia has "within 200", and 205 at 06:58 where
+    // Shokaku's record has them 125°, 210 miles off. They retired south-east. (Until 23 December 2026 both were ordered 20
+    // knots: Enterprise's force lost half of it to the wind and Hornet's did not, and the two drew 40 miles apart.)
     forces: [
       { side: 'japan', name: 'Carrier Group', position: { lat: -7.5, lon: 163.94 }, heading: 324, bound: [{ lat: -7.08, lon: 163.63 }, { lat: -2, lon: 163.63 }], speedKnots: 17, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
       { side: 'japan', name: 'Vanguard Group', position: { lat: -8.6, lon: 163.92 }, heading: 0, bound: [{ lat: -7.93, lon: 163.92 }, { lat: -7.93, lon: 163.25 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
       { side: 'japan', name: 'Advance Force', position: { lat: -7.97, lon: 161.53 }, heading: 0, bound: [{ lat: -7.25, lon: 161.53 }, { lat: -7.3, lon: 162.2 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['junyo', 'kongo', 'haruna', 'atago', 'takao', 'myoko', 'maya', 'kuroshio', 'oyashio', 'hayashio'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.33, lon: 166.72 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.04, lon: 166.57 }, { lat: -8.63, lon: 166.72 }, { lat: -10, lon: 168.1 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -9.43, lon: 166.87 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.14, lon: 166.72 }, { lat: -8.73, lon: 166.87 }, { lat: -10.1, lon: 168.25 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -8.92, lon: 166.68 }, heading: 330, speedKnots: 10, bound: [{ lat: -8.63, lon: 166.51 }, { lat: -8.51, lon: 166.6 }, { lat: -9.9, lon: 168 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -9.04, lon: 166.8 }, heading: 330, speedKnots: 10, bound: [{ lat: -8.75, lon: 166.63 }, { lat: -8.63, lon: 166.72 }, { lat: -10.02, lon: 168.12 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
     ],
+    speeds: ['Task Force 16', 'Task Force 17'].flatMap(force => [{ force, hours: 2, knots: 4 }, { force, hours: 4.33, knots: 20 }]),
     bases: [{ id: 'espiritu-santo', side: 'allies' }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 20, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 24, V]] },
