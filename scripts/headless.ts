@@ -258,8 +258,9 @@ function fleetsHour(): void {
     for (const taskForce of state.taskForces) if (taskForce.fleetId === fleet.id) seen.forces.add(taskForce.id)
     if (!fleet.commander) continue
     const turn = seen.turns.at(-1)
-    if (turn?.admiral === fleet.commander.admiral && turn.since === fleet.commander.since) turn.until = state.time
-    else seen.turns.push({ name: fleet.name, admiral: `${fleet.commander.admiral}${fleet.commander.acting ? ' (acting)' : ''}`, since: fleet.commander.since, until: state.time })
+    const admiral = `${fleet.commander.admiral}${fleet.commander.acting ? ' (acting)' : ''}`
+    if (turn?.admiral === admiral && turn.since === fleet.commander.since) turn.until = state.time
+    else seen.turns.push({ name: fleet.name, admiral, since: fleet.commander.since, until: state.time })
   }
 }
 
