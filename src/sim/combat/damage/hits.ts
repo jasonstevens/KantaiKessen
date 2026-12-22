@@ -398,9 +398,9 @@ function springBulkheads(model: ShipModel, damage: ShipDamage, section: number, 
 }
 
 /** A shaft thrown out of line tears the nearest bulkhead it runs through that the blast has not split. */
-function throwShaft(model: ShipModel, damage: ShipDamage, section: number, along: number, from: 'port' | 'starboard'): void {
+function throwShaft(context: Context, model: ShipModel, damage: ShipDamage, section: number, along: number, from: 'port' | 'starboard'): void {
   const foremost = model.compartments.find(c => c.kind === 'engineRoom')?.section
-  if (foremost === undefined || section < foremost) return
+  if (foremost === undefined || section < foremost || roll(context) >= SHAFT_TEARS) return
   const at = along * model.sections
   const holds = (a: number): number => inboard(model, a, from).index
   // Each bulkhead stands between a section and the next: from her foremost engine room's forward one to the last before the steering gear.
@@ -439,7 +439,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
     springBulkheads(model, damage, section, along, hit.warheadKg, at => inboard(model, at, hit.from))
   } else if (!opened && load > 0.8) tear(damage, outer.index, inner.index, (0.3 * (load - 0.8)) / 0.5)
 
-  if (opened && roll(context) < SHAFT_TEARS) throwShaft(model, damage, section, along, hit.from)
+  if (opened) throwShaft(context, model, damage, section, along, hit.from)
 
   if (!cutGirder(context, ship, model, damage, along, hit.warheadKg)) return
   if (opened && inner.kind === 'magazine' && !damage.deliberate.includes(inner.index)) {
