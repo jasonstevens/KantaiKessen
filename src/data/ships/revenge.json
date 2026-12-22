@@ -11,11 +11,11 @@
     },
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1942-03-17"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-03-17"
     }
   ],
   "fate": {
@@ -27,5 +27,5 @@
     "uboat.net, Allied Warships: HMS Revenge.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_royal_sovereign.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She leaves on 13 February 1943, the day Force A sailed from Addu Atoll for Kilindini, her last time inside the chart: she stayed with the Eastern Fleet at Kilindini until she went home in the autumn of 1943 (Mason; uboat.net). Between April 1942 and February 1943 she was at Kilindini, outside the chart; that absence is not modelled. Radar, from Navypedia: Type 279 in November 1941, Types 273 and 284 in 1942. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 13 February 1943, the day Force A sailed from Addu Atoll for Kilindini, her last time inside the chart: she stayed with the Eastern Fleet at Kilindini until she went home in the autumn of 1943 (Mason; uboat.net). Between April 1942 and February 1943 she was at Kilindini, outside the chart; that absence is not modelled. Radar, from Navypedia: Type 279 in November 1941, Types 273 and 284 in 1942. Both were fitted in her refit at Durban from 24 February 1942, and tried on 17 March (Mason), which dates them."
 }

@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-07-08",
   "joins": {
-    "date": "1943-07-15",
-    "base": "pearl-harbor",
+    "date": "1944-09-10",
+    "base": "manus",
     "fix": "estimated"
   },
   "sensors": [
@@ -24,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Casablanca (CVE-55)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Casablanca (CVE-55)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. Navypedia: SG and SK as built."
+  "notes": "She was a training ship in Puget Sound from her commissioning to August 1944, not in the theatre in July 1943 as the data had it. She left San Francisco on 24 August 1944 with aircraft and men for Manus and was back at Seattle on 8 October (DANFS). UNSURE: the day she reached Manus is not given; 10 September is judged for the passage. Navypedia: SG and SK as built."
 }

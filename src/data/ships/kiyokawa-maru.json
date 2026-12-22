@@ -5,9 +5,11 @@
   "commissioned": "1941-10-05",
   "fate": {
     "kind": "survived",
-    "how": "Scrapped"
+    "date": "1946-08-10",
+    "how": "Bombed by carrier aircraft in July 1945 and beached near Kaminoseki; capsized there in a storm on 22 November 1945"
   },
   "sources": [
-    "Wikipedia, \"Japanese seaplane tender Kiyokawa Maru\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese seaplane tender Kiyokawa Maru\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Kiyokawa Maru: Tabular Record of Movement\" (Kiyokawa_t.htm): her end."
   ]
 }

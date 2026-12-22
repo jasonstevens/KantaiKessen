@@ -11,8 +11,9 @@
     }
   ],
   "fate": {
-    "kind": "survived",
-    "how": "Damaged and written off as a constructive total loss"
+    "kind": "constructiveLoss",
+    "date": "1943-08-04",
+    "how": "Wrecked at Algiers by the explosion of the merchant ship Fort La Montee and written off"
   },
   "sources": [
     "Wikipedia, \"HMS Arrow (H42)\", and the works it cites: commissioning and fate, read from the article's summary box.",

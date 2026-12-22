@@ -4,10 +4,13 @@
   "navy": "japan",
   "commissioned": "1922-09-12",
   "fate": {
-    "kind": "survived",
-    "how": "Scrapped post war"
+    "kind": "constructiveLoss",
+    "date": "1945-04-13",
+    "how": "Bombed at Hong Kong on 5 April 1945 by Army aircraft and abandoned on the 13th; raised and scrapped after the war"
   },
   "sources": [
-    "Wikipedia, \"Japanese seaplane tender Kamoi\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"Japanese seaplane tender Kamoi\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Kamoi: Tabular Record of Movement\" (Kamoi_t.htm): her loss."
+  ],
+  "notes": "Her fate had been read from the summary box as only \"scrapped post war\"; her record of movement has the hulk abandoned by her crew on 13 April 1945, the day taken."
 }

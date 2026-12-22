@@ -6,11 +6,11 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1943-11-15"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-04-01"
+      "from": "1943-11-15"
     }
   ],
   "fate": {
@@ -19,7 +19,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Downes (DD-375)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026).",
+    "Wikipedia, \"USS Downes (DD-375)\" (read 22 December 2026)."
   ],
-  "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and SG, \"presumably\", as rebuilt after Pearl Harbor. She was recommissioned at Mare Island on 15 November 1943 (Wikipedia), which dates both."
 }

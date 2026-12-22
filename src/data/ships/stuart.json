@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "rn-type-271",
-      "from": "1943-01-01"
+      "from": "1942-04-30"
     }
   ],
   "fate": {
@@ -16,7 +16,9 @@
   "sources": [
     "Wikipedia, \"HMAS Stuart (D00)\", and the works it cites: commissioning and fate, read from the article's summary box.",
     "Wikipedia, \"HMAS Stuart (D00)\": left the Mediterranean 22 August 1941, reached Melbourne 27 September and was in refit there until April 1942; Layton's dispositions of 15 December 1941 (naval-history.net): \"STUART: Refitting Melbourne\". uboat.net (ship 4437, Arunta): Stuart and Arunta escorted convoy OC 2 out of Melbourne on 13 June 1942.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_scott.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_scott.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMAS Stuart\".",
+    "Wikipedia, \"HMAS Stuart (D00)\" (read 22 December 2026)."
   ],
-  "notes": "Radar, from Navypedia: Type 271 between 1941 and 1944 on most of the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 271 between 1941 and 1944 on most of the class. It was fitted in her refit and conversion to an escort at Williamstown from 27 September 1941 (Mason), which ended in April 1942 (Wikipedia), whose last day stands for it. Mason has the end under 1943, a slip for 1942."
 }
