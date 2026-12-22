@@ -52,7 +52,8 @@ They are a check on the model: nothing in it was set by them.
 - **Eastern Solomons' Allied aircraft:** 7 a seed before and after. Its test asks for more than 10 over five seeds, which
   main met by chance and this branch doesn't (exactly 10).
 - **The helm test** (`air/action.test.ts`) asks that holding a course cost 1.4 times the hits of dodging. At 300 trials it is 1.38 on
-  main and 1.37 here; its own 60 trials passed on main and give 1.38 here. Neither test was changed.
+  main and 1.37 here; its own 60 trials passed on main and give 1.38 here. Neither test was changed then; both, and the
+  battleships, are dealt with under "Carrier battles put right" below.
 
 ### Surface battles, second round, as they stand (22 December 2026)
 
@@ -301,6 +302,56 @@ at dawn, leaves each side's staff to fly it, and prints the spread; `--watch` ad
 whom, what was dropped and what hit (`src/sim/air/airBench.ts`;
 `src/sim/air/air.test.ts` holds it to broad brackets).
 
+### Carrier battles put right (23 December 2026)
+
+100 seeds each: before (9750daaa, the damage model rebuilt) and after. "Lost" is sunk or abandoned, in brackets those afloat
+and unable to fly at the end; aircraft are Japan's, then the Allies'. Eastern Solomons ran 20 hours before and 14 after.
+
+| Bench | Recorded | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | Shoho lost | before | 0.84 (0.11) | 0.11 (0.07) | 24, 17 | 7.3 | 1.1 |
+| | | after | 0.77 (0.15) | 0.16 (0.08) | 26, 22 | 4.2 | 1.3 |
+| Coral Sea, 8 May | Shokaku unable to fly by 3 bombs; Lexington lost; 3 bombs on American carriers | before | 0.33 (1.46) | 0.76 (0.14) | 90, 91 | 11.7 | 7.9 |
+| | | after | 0.36 (1.41) | 0.58 (0.01) | 87, 67 | 8.2 | 4.6 |
+| Eastern Solomons | Ryujo lost; Enterprise hit by 3 bombs; 75, 20 aircraft | before | 0.36 (0.20) | 0 (0) | 23, 6 | 3.6 | 0 |
+| | | after | 0.76 (0.24) | 0.51 (0.23) | 41, 51 | 6.0 | 5.3 |
+| Midway | 4 lost to 1; about 12 bombs (8 to 24); 250, 150 aircraft | before | 3.17 (0.68) | 0.44 (0.01) | 234, 78 | 33.8 | 2.6 |
+| | | after | 3.01 (0.76) | 0.52 (0) | 228, 80 | 23.9 | 1.5 |
+| Santa Cruz | Hornet lost; Shokaku and Zuiho unable to fly; 99, 81 aircraft | before | 0.12 (0.96) | 1.21 (0.07) | 68, 120 | 3.0 | 13.1 |
+| | | after | 0.25 (1.97) | 0.68 (0.03) | 110, 87 | 8.1 | 6.0 |
+
+What was mended, in order:
+
+1. **A strike went where it was first ordered.** At Santa Cruz the Vanguard was reported ten minutes before the carriers and
+   drew every American strike, an hour before any left. Strikes at the carriers: 30% to 77%. Hiei is lost in 2% of seeds
+   (51%) and Kirishima in 2% (34%).
+2. **Dive bombers hit too often**, with 27 in 100 of thirteen recorded attacks' aircraft where about 15 did.
+   Their errors are now set by those attacks (`doc/simulation/carrier-battles-record.md`); at 100 seeds they hit with
+   about 16. Haruna and Kirishima are lost at Midway in 8% and 10% (32% and 24%).
+3. **Fighters over a full deck flew as a strike of their own**, ahead of the bombers.
+4. **The Eastern Solomons bench left out what found the enemy.** Two patrol planes' reports of Ryujo at 09:35 and 11:58 are
+   given at their hours; the big carriers start where they reach their recorded fix at 15:00; the American afternoon search
+   goes to 250 miles, as recorded. Ryujo is lost in 75% (34%). Japan sights the Americans at 8.4 hours (9.8; recorded 8.4)
+   and attacks at 10.6 (11.6; recorded 10.5), in 60% of seeds (26%).
+
+**The two tests.** Eastern Solomons' test, more than 10 Allied aircraft, passes unchanged. The helm test asked that holding a
+course cost 1.4 times the bombs of dodging. No record gives that, and it was set with the old errors. It now asks that holding
+cost more, and less than twice; over 300 trials the test's Enterprise takes 0.169 of the bombs holding on and 0.133 dodging, 1.27
+times. Its bracket on the hits themselves (0.15 to 0.33) gave way to the thirteen attacks together, within
+a quarter of the record.
+
+What is still wrong:
+
+- **Eastern Solomons: the Allies lose too much**, 0.51 carriers and 51 aircraft, where none and about 20 were. Japan's first
+  strikes carry torpedo planes; on the day both waves were dive bombers and fighters alone, and the second found nothing. No
+  rule was found that would hold at Santa Cruz too, so none was written. Saratoga is lost in 37% of seeds.
+- **8 May: 8.2 bombs on Japan's carriers** against 3. Zuikaku lay under a squall and most of Lexington's dive bombers never
+  found their target in cloud; a force has one weather here.
+- **Midway: 160 dive bombers drop at carriers**, about twice the day's, partly on ones already stopped. Japan strikes back in 45%.
+- **Forces in the benches run into each other and fight with guns**, for they hold the course they had at dawn: at 2.8 hours on
+  7 May and about 9 on 8 May in eight seeds of eight, and at Midway after 8 hours in seven of eight. None did. It adds to the ships lost there, before and
+  after alike. Turning them away at 60 miles was tried and spoiled 7 May (Shoho lost in 33% of 30 seeds), so it was left.
+
 ### Carrier battles, step by step (22 December 2026)
 
 What each step of the carrier battles (`doc/simulation/air.md`, "Carrier battles") did to the five benches. A seed on
@@ -415,7 +466,7 @@ Sea's two days as one and open Eastern Solomons and Santa Cruz differently, so o
 So main has itself risen from the first "before" row's 1.97 at Midway to 2.81; which of its changes did that was not
 tried apart. This work, before any of it was merged, stood at 3.40 (step 4).
 
-**Against the ranges set before the build** (Claude's, from the record):
+**Against the ranges set before the build** (Claude's, from the record), as they stood on 22 December:
 
 | Bench | In range | Outside it |
 | --- | --- | --- |

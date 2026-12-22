@@ -221,6 +221,10 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   climb back. High bombers no one met are met on the way out.
 - American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared.
 
+**After noon** (23 December 2026): an American carrier's search from August 1942 goes to 250 miles, and to 200 in the morning, as
+on 24 August. It is the one afternoon search whose distance was found (`afternoonRangeNmi`). Fighters over a full deckload
+stay behind.
+
 **A strike not yet gone** (`staff.ts`, `takeBetterTarget`; 22 December 2026): one of the staff's still arming, spotting,
 warming up or launching is sent at another contact worth half as much again (`BETTER_TARGET`, judgement), if it reaches it
 before sunset. A contact is worth the ships a strike would be told off for (those worth six tenths of the best there), so a
@@ -238,7 +242,7 @@ screen adds nothing to two battleships. At Santa Cruz the strikes went once the 
   chance the attack had before the helm was in it, and hit with 25 in 100.
 - **The helm**, every five seconds where the player hasn't the conn: she steers clear of torpedoes sighted within
   2,500 yards, else end-on to torpedo planes coming in, else full helm under the dives.
-  The helm saves a carrier about a sixth of the dive bombers' bombs, for she moves some ten metres off her course in the
+  The helm saves a carrier about a fifth of the dive bombers' bombs, for she moves some ten metres off her course in the
   eight seconds a pilot can't correct. The record gives no share, and the one trial found says it is small.
 - A neighbour's heavy guns cover a ship by 0.3 to 2,500 yards, falling to nothing at 5,000. Level bombing keeps its
   chance.
