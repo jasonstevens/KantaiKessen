@@ -1211,6 +1211,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'kamikawa-maru': {
+    // ONI 208-J's plan of the Hirokawa Maru class, cut from the Internet Archive's page scan (leaf 108), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'kamikawa-maru-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 230,
+    profile: { file: 'kamikawa-maru-oni-208-j-1945-profile.png', waterlineLengthFt: 508, deck: 8, waterline: 676 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kamikaze: {
     // The Navy Technical Department's general arrangement of the Kamikaze class (1/192), as the National Diet
     // Library's microfilm has it (pid 14054474, frame 263; public domain): turned dark on white, levelled, the upper

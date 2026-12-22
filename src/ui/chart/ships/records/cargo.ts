@@ -2,11 +2,14 @@ import type { OffPlan, Part, Point } from '../record.ts'
 
 /** A merchant ship's cargo gear and deck fittings, each drawn the same way in every record that has one. */
 
-/** A cargo hatch, tarpaulined inside its steel coaming, from x to x and `half` to either side of the centre line. */
-export function hatch(x0: number, x1: number, half: number, deck: number, high = 3): Part[] {
+/**
+ * A cargo hatch, tarpaulined inside its steel coaming, from x to x and `half` to either side of the centre line. A
+ * warship's `deck` paint is her linoleum or her planking, so a merchant ship commissioned as one covers hers in `boat`.
+ */
+export function hatch(x0: number, x1: number, half: number, deck: number, high = 3, cover: 'boat' | 'deck' = 'deck'): Part[] {
   return [
     { kind: 'block', rect: [x0, x1, -half, half], z0: deck, z: deck + high, colour: 'steel' },
-    { kind: 'block', rect: [x0 + 0.16, x1 - 0.16, 0.16 - half, half - 0.16], z0: deck + high, z: deck + high + 0.6, colour: 'deck' },
+    { kind: 'block', rect: [x0 + 0.16, x1 - 0.16, 0.16 - half, half - 0.16], z0: deck + high, z: deck + high + 0.6, colour: cover },
   ]
 }
 
