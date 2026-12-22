@@ -21,7 +21,23 @@
     "land": true,
     "seaplanes": false
   },
+  "guns": [
+    {
+      "battery": "Anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 40,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-01-08",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Kendari\" (https://en.wikipedia.org/wiki/Kendari): -3.991, 122.509, 7 nautical miles away.",
+    "Wikipedia, \"Haluoleo Airport\" (https://en.wikipedia.org/wiki/Haluoleo_Airport): forty anti-aircraft guns on 8 January 1944.",
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+  ],
+  "notes": "The kinds of the forty guns are not given; they are entered as 25 mm."
 }

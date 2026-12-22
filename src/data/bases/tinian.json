@@ -151,11 +151,11 @@
     }
   ],
   "sources": [
+    "Position checked against Wikipedia, \"Battle of Tinian\" (https://en.wikipedia.org/wiki/Battle_of_Tinian): 15.000, 145.633, 3 nautical miles away.",
     "C. W. Hoffman, The Seizure of Tinian (USMC, 1951), pp. 5-14 and 116 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Tinian/USMC-M-Tinian-1.html): Ushi Point's hard-surfaced runway, 4,750 feet; the guns; the island declared secured on 1 August 1944.",
     "H. I. Shaw, B. C. Nalty and E. T. Turnbladh, Central Pacific Drive (History of U.S. Marine Corps Operations in World War II, vol. 3), pp. 360-361 (https://www.ibiblio.org/hyperwar/USMC/III/USMC-III-V-1.html): the 56th Guard Force's guns.",
-    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 359 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Ushi Point flown from by the Americans the day after it was taken.",
-    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: its position: UNSURE."
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 359 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Ushi Point's 4,700-foot strip under repair by the Americans from 27 July 1944.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)"
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day its guns were in place, and the day Gurguan Point opened, are my estimates. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

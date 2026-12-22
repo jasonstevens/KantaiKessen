@@ -22,7 +22,10 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Buka Airport\" (https://en.wikipedia.org/wiki/Buka_Airport): -5.421, 154.676, 2 nautical miles away.",
+    "Wikipedia, \"Buka Airport\" (https://en.wikipedia.org/wiki/Buka_Airport): a primitive strip in December 1941, blocked by the Australians on 2 January 1942.",
+    "D. McCarthy, South-West Pacific Area: First Year (Australia in the War of 1939-1945, Army, vol. 5), chapter 2 (https://www.awm.gov.au/collection/C1417310): Japanese ships at Buka on 8 March 1942, and the lasting landing on 30 March.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 1040 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

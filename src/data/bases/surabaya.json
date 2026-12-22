@@ -27,7 +27,7 @@
   },
   "suppliesPerDay": 800,
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
+    "Position checked against Wikipedia, \"Port of Tanjung Perak\" (https://en.wikipedia.org/wiki/Port_of_Tanjung_Perak): -7.198, 112.723, 1 nautical mile away.",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
   ]

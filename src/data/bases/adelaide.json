@@ -16,7 +16,23 @@
     "land": true,
     "seaplanes": false
   },
+  "guns": [
+    {
+      "battery": "Fort Largs",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Parafield Airport\" (https://en.wikipedia.org/wiki/Parafield_Airport): -34.793, 138.633, 8 nautical miles away.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"Fort Largs\" (https://en.wikipedia.org/wiki/Fort_Largs): 6-inch Mark VII guns in the war.",
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+  ],
+  "notes": "Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found."
 }

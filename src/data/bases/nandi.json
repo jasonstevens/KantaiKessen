@@ -14,10 +14,29 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": false
+    "seaplanes": false,
+    "fields": [
+      {
+        "name": "Nandi",
+        "navy": "britain",
+        "runways": 2,
+        "surface": "grass",
+        "fix": "estimated"
+      },
+      {
+        "name": "Nandi bomber runway",
+        "navy": "britain",
+        "from": "1942-01-15",
+        "runways": 1,
+        "lengthM": 2134,
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Lautoka\" (https://en.wikipedia.org/wiki/Lautoka): -17.624, 177.453, 8 nautical miles away.",
+    "Wikipedia, \"Nadi International Airport\" (https://en.wikipedia.org/wiki/Nadi_International_Airport): the first strips built by New Zealand between August 1939 and March 1940; a 7,000-foot runway by January 1942 and two more by April.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

@@ -42,10 +42,111 @@
     "depotTons": 500000
   },
   "suppliesPerDay": 5000,
+  "guns": [
+    {
+      "battery": "Fort Rosecrans, Battery Ashburn",
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rosecrans, Batteries Whistler and White (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1942-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rosecrans, Batteries Calef and Wilkeson",
+      "navy": "unitedStates",
+      "gun": "usa-10in-m1895",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rosecrans, Battery Strong",
+      "navy": "unitedStates",
+      "gun": "usn-8in-45-mark-6",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rosecrans, Battery Woodward and Battery Humphreys",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rosecrans, Battery Zeilin",
+      "navy": "unitedStates",
+      "gun": "usn-7in-45-mark-2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Rosecrans, Battery Gillespie",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Emory, Battery Grant",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Motor torpedo boat batteries Cabrillo, Cortez and Fetterman",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
-  ]
+    "Position checked against Wikipedia, \"Naval Air Station North Island\" (https://en.wikipedia.org/wiki/Naval_Air_Station_North_Island): 32.699, -117.215, 2 nautical miles away.",
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the Harbor Defenses of San Diego. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "No count of its anti-aircraft guns was found. Older and re-lined marks of a calibre are entered as the nearest pattern that has a gun file."
 }

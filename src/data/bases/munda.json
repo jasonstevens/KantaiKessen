@@ -25,9 +25,108 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1942-12-15"
+    "landFrom": "1942-12-15",
+    "fields": [
+      {
+        "name": "Munda",
+        "navy": "japan",
+        "from": "1942-12-15",
+        "runways": 1,
+        "surface": "coral",
+        "fix": "recorded"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "14 cm battery",
+      "navy": "japan",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "12 cm battery",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8 cm battery",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1943-08-05",
+      "until": "1944-02-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-08-05",
+      "until": "1944-02-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-08-05",
+      "until": "1944-02-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-08-05",
+      "until": "1944-02-28",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Munda, Solomon Islands\" (https://en.wikipedia.org/wiki/Munda,_Solomon_Islands): -8.328, 157.271, 2 nautical miles away.",
+    "H. I. Shaw and D. T. Kane, Isolation of Rabaul (History of U.S. Marine Corps Operations in World War II, vol. 2, https://www.ibiblio.org/hyperwar/USMC/II/index.html), p. 48: three coast batteries at Munda with 14, 12 and 8 cm guns.",
+    "L. Morton, Strategy and Command (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/index.html), p. 368: the strip usable on 15 December 1942.",
+    "Wikipedia, \"Munda Airport\" (https://en.wikipedia.org/wiki/Munda_Airport): taken on 5 August 1943.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
+  ],
+  "notes": "The number of guns in each Japanese battery is my estimate, as is their day. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

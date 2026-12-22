@@ -17,7 +17,9 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Severo-Kurilsk\" (https://en.wikipedia.org/wiki/Severo-Kurilsk): 50.667, 156.117, 4 nautical miles away.",
+    "Wikipedia, \"Shumshu\" (https://en.wikipedia.org/wiki/Shumshu) and \"Paramushir\": the bases of the northern Kurils, raided from the Aleutians from 1943, taken by the Soviet Union in August 1945.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

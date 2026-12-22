@@ -17,7 +17,9 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Matua (island)\" (https://en.wikipedia.org/wiki/Matua_(island)): 48.090, 153.200, 5 nautical miles away.",
+    "Wikipedia, \"Matua (island)\" (https://en.wikipedia.org/wiki/Matua_(island)): its garrison held until August 1945.",
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

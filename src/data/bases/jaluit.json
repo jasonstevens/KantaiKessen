@@ -16,8 +16,22 @@
     "land": false,
     "seaplanes": true
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Coast guns, 15 cm",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval6.html): three 15 cm guns.",
+    "Still from memory, with no source found: its position, the kind of port it was and its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The days its guns were in place were not found: the start of 1943 is my estimate."
 }

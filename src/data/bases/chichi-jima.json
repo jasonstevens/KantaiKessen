@@ -17,7 +17,9 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Chichijima Airfield\" (https://en.wikipedia.org/wiki/Chichijima_Airfield): 27.090, 142.191, 1 nautical mile away.",
+    "Wikipedia, \"Chichijima Airfield\" (https://en.wikipedia.org/wiki/Chichijima_Airfield): its airfield at Susaki.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

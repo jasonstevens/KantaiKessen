@@ -25,10 +25,37 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1943-06-08"
+    "landFrom": "1943-06-08",
+    "fields": [
+      {
+        "name": "Alexai Point",
+        "navy": "unitedStates",
+        "from": "1943-06-08",
+        "runways": 1,
+        "surface": "steelMat",
+        "fix": "recorded"
+      }
+    ]
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "155 mm guns, Chichagof Harbor and Murder Point",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1943-08-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Casco Cove Coast Guard Station\" (https://en.wikipedia.org/wiki/Casco_Cove_Coast_Guard_Station): 52.833, 173.176, 1 nautical mile away.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): its guns, with no years given.",
+    "Wikipedia, \"Alexai Point Army Airfield\" (https://en.wikipedia.org/wiki/Alexai_Point_Army_Airfield): begun on 30 May 1943, the first landing on 8 June.",
+    "Wikipedia, \"Japanese occupation of Attu\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Attu): taken on 7 June 1942, held until 30 May 1943.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The guns' day is my estimate. What the Japanese had there was not counted in any source opened."
 }

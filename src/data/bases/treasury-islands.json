@@ -25,10 +25,24 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1944-01-01"
+    "landFrom": "1944-01-01",
+    "fields": [
+      {
+        "name": "Stirling",
+        "navy": "unitedStates",
+        "from": "1944-01-01",
+        "runways": 1,
+        "lengthM": 1707,
+        "surface": "coral",
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Battle of the Treasury Islands\" (https://en.wikipedia.org/wiki/Battle_of_the_Treasury_Islands): -7.387, 155.558, less than a mile away.",
+    "Wikipedia, \"Mono Island\" (https://en.wikipedia.org/wiki/Mono_Island): the landing of 27 October 1943.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 267 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-25.html): its strip on Stirling, 5,600 feet of coral, done within a month of 28 November 1943.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 660 metres off, at the nearest open water."
 }

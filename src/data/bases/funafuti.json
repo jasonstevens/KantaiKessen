@@ -20,9 +20,70 @@
   "airfield": {
     "land": true,
     "seaplanes": true,
-    "landFrom": "1942-11-20"
+    "landFrom": "1942-11-20",
+    "fields": [
+      {
+        "name": "Funafuti",
+        "navy": "unitedStates",
+        "from": "1942-11-20",
+        "runways": 1,
+        "lengthM": 1524,
+        "surface": "coral",
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "5th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-10-02",
+      "fix": "estimated"
+    },
+    {
+      "battery": "5th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-10-02",
+      "fix": "estimated"
+    },
+    {
+      "battery": "5th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-10-02",
+      "fix": "estimated"
+    },
+    {
+      "battery": "5th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-10-02",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Funafuti International Airport\" (https://en.wikipedia.org/wiki/Funafuti_International_Airport): -8.525, 179.196, 3 nautical miles away.",
+    "Wikipedia, \"Naval Base Funafuti\" (https://en.wikipedia.org/wiki/Naval_Base_Funafuti): the landing of 2 October 1942 and the coral runway of 5,000 feet in use that November.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+  ],
+  "notes": "The day in November is my estimate. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

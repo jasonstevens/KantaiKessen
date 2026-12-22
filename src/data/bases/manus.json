@@ -28,7 +28,10 @@
     "landFrom": "1943-10-01"
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Admiralty Islands campaign\" (https://en.wikipedia.org/wiki/Admiralty_Islands_campaign): -2.033, 147.267, 2 nautical miles away.",
+    "Wikipedia, \"Momote Airport\" (https://en.wikipedia.org/wiki/Momote_Airport) and J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/index.html), pp. 316-350: the landing of 29 February 1944, Momote taken on 2 March and flown from within days.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 295-298 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html): the base built there.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day Momote opened under Japan was not found: UNSURE."
 }

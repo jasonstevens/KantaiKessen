@@ -19,10 +19,80 @@
   "oil": {
     "depotTons": 80000
   },
-  "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Still from memory, with no source found: its airfield, its seaplane station and its oil (a round figure): UNSURE."
+  "guns": [
+    {
+      "battery": "15 cm naval guns, 1942",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 10,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8 cm naval guns, 1942",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 18,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "8 cm anti-aircraft guns, 1942",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1942-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "12.7 cm anti-aircraft guns, 1942",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1942-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Heavy anti-aircraft guns added by 1944",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 26,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1944-02-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Sapuk Battery, 8-inch",
+      "navy": "japan",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-02-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "No count of its guns was found in any source opened, so none are entered: the survey that has one, the Strategic Bombing Survey's Reduction of Truk, could not be had."
+  "sources": [
+    "Position checked against Wikipedia, \"Chuuk Lagoon\" (https://en.wikipedia.org/wiki/Chuuk_Lagoon): 7.415, 151.735, 4 nautical miles away.",
+    "Still from memory, with no source found: its airfield, its seaplane station and its oil (a round figure): UNSURE.",
+    "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate): its guns in 1942.",
+    "Naval History and Heritage Command, H-Gram 026-3 (https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-026/H-026-3.html): more than forty heavy anti-aircraft guns in February 1944.",
+    "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/Sapuk/Sapuk06.html): the four 8-inch guns at Sapuk on Moen."
+  ],
+  "notes": "The day in 1942 is my estimate, as is the calibre of the heavy guns added to make up the forty of 1944. The Strategic Bombing Survey's Reduction of Truk, which has the full count, could not be had, and the Army's guns are not entered."
 }

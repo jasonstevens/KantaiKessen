@@ -39,11 +39,12 @@
     }
   ],
   "sources": [
+    "Position checked against Wikipedia, \"Fort Cornwallis\" (https://en.wikipedia.org/wiki/Fort_Cornwallis): 5.420, 100.344, less than a mile away.",
     "Fort Siloso, \"The Guns of Singapore\" (http://fortsiloso.com/history/1919/fixed/fixed.htm): two Mark VII and two Mark XXIV 6-inch guns at Penang.",
     "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), p. 1251: two 6-inch batteries and no anti-aircraft guns.",
     "Air Chief Marshal Sir Robert Brooke-Popham and Air Vice-Marshal Sir Paul Maltby's despatch on air operations in Malaya and the Netherlands East Indies, 1941-42 (Supplement to the London Gazette, 38216, 26 February 1948): the island given up on the night of 16 December 1941.",
     "Wikipedia, \"Penang\" (https://en.wikipedia.org/wiki/Penang): the Japanese there on 19 December 1941, the marines on 3 September 1945.",
-    "Still from memory, with no source found: its position, its airfield and its seaplane station: UNSURE."
+    "Still from memory, with no source found: its airfield and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Butterworth, on the mainland opposite, had eight 40 mm Bofors from 9 December 1941; they are not entered."
 }

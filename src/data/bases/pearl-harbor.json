@@ -1428,7 +1428,7 @@
     }
   ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
+    "Position checked against Wikipedia, \"Pearl Harbor Naval Shipyard\" (https://en.wikipedia.org/wiki/Pearl_Harbor_Naval_Shipyard): 21.351, -157.957, less than a mile away.",
     "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
     "Its berths, fairways and wrecks: placed from OpenStreetMap's quays, piers, docks, mooring dolphins and wrecks (Overpass, 13 December 2026) on the chart's own coast. Their names and which were in use from the Navy's list of ships present and their berths, 7 December 1941, in H. P. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), Appendix G, and Wikipedia's \"List of ships present at Pearl Harbor on 7 December 1941\"; the wrecks and when each was raised from Wallin, chapters 12 and 13. Recorded: F-2, F-3, F-6, F-7, F-8, F-11 and Dry Dock No. 1, placed on their quays or wrecks. Estimated: the rest, whose places are worked out from the modern features or, in the lochs and for the general berths, set by the builder in open water (doc/data/sources.md, \"Berths\").",
     "Where Nevada beached and Vestal grounded: their commanding officers' action reports (Naval History and Heritage Command, through web.archive.org): Nevada at Waipio Point opposite Hospital Point, Vestal off Aiea with the Old Aiea railroad station bearing 073 degrees, heading 092.",

@@ -31,17 +31,52 @@
     }
   ],
   "airfield": {
-    "land": false,
-    "seaplanes": true
+    "land": true,
+    "seaplanes": true,
+    "landFrom": "1942-04-06",
+    "fields": [
+      {
+        "name": "Tafuna",
+        "navy": "unitedStates",
+        "from": "1942-04-06",
+        "runways": 2,
+        "lengthM": 762,
+        "surface": "coral",
+        "fix": "recorded"
+      }
+    ]
   },
   "oil": {
     "depotTons": 20000
   },
-  "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
+  "guns": [
+    {
+      "battery": "6-inch naval guns",
+      "navy": "unitedStates",
+      "gun": "usn-6in-50-mark-8",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft guns, 7th Defense Battalion",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 480 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Blunts Point Battery\" (https://en.wikipedia.org/wiki/Blunts_Point_Battery): -14.285, -170.677, less than a mile away.",
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 68 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): four 6-inch naval guns and six 3-inch anti-aircraft guns.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 212 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): 2,500 feet of Tafuna's runway usable on 6 April 1942; its two coral runways, 6,000 and 3,000 feet, finished in late June.",
+    "Still from memory, with no source found: its seaplane station and its oil (a round figure): UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 480 metres off, at the nearest open water. Its field for land aircraft was left out before 22 December 2026."
 }

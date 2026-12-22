@@ -23,7 +23,9 @@
     "landFrom": "1942-10-01"
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Car Nicobar\" (https://en.wikipedia.org/wiki/Car_Nicobar): 9.170, 92.780, 3 nautical miles away.",
+    "Wikipedia, \"Car Nicobar Air Force Station\" (https://en.wikipedia.org/wiki/Car_Nicobar_Air_Force_Station): a 3,000-foot bitumen runway built by Japan in the occupation.",
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day it opened was not found: UNSURE."
 }

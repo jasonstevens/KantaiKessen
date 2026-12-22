@@ -14,9 +14,67 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Taroa",
+        "navy": "japan",
+        "runways": 2,
+        "lengthM": 1463,
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "Coast guns, 6-inch, two batteries",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Coast guns, 12 cm",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "12.7 cm dual-purpose guns",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 5,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Heavy and light anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 69,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Taroa Airfield\" (https://en.wikipedia.org/wiki/Taroa_Airfield): 8.705, 171.231, 2 nautical miles away.",
+    "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/japanese/Taroa/Taroa.html): eight 6-inch and two 12 cm coast guns, five 12.7 cm dual-purpose guns, sixty-nine anti-aircraft guns, two runways of 4,800 and 4,100 feet and two radar sets seeing 50 miles; the base begun in December 1939.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+  ],
+  "notes": "The days its guns were in place were not found: the start of 1943 is my estimate. Its sixty-nine anti-aircraft guns are not split by kind in the source and are entered as 25 mm."
 }

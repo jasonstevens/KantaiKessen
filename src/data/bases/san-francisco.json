@@ -39,10 +39,229 @@
     "depotTons": 1500000
   },
   "suppliesPerDay": 30000,
+  "guns": [
+    {
+      "battery": "Fort Funston, Battery Davis",
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Cronkhite, Battery Townsley",
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Barry, Battery Wallace",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895-long-range",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Barry, Battery Mendell",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Miley, Battery Chester",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Winfield Scott, Batteries Godfrey and Saffold",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895",
+      "mounts": 5,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Baker, Battery Spencer",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Barry, Battery Alexander (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Funston, Battery Howe (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1945-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Miley, Batteries Livingston and Springer (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 16,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Winfield Scott, Batteries McKinnon and Stotsenburg (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Winfield Scott, Battery Cranston",
+      "navy": "unitedStates",
+      "gun": "usa-10in-m1895",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Barry, Batteries Guthrie, McIndoe, Rathbone and Smith",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Winfield Scott, Battery Chamberlin",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Winfield Scott, Battery Crosby",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Barry, Battery O'Rorke",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1945-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Baker, Battery Yates",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Milagra Ridge, Battery 244",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1945-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Funston, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Motor torpedo boat batteries",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
-  ]
+    "Position checked against Wikipedia, \"Naval Air Station Alameda\" (https://en.wikipedia.org/wiki/Naval_Air_Station_Alameda): 37.786, -122.319, 3 nautical miles away.",
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the Harbor Defenses of San Francisco. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 1 (1947), p. 174 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-8.html): the yards of San Francisco Bay, Mare Island (p. 195) with four docks and Hunters Point.",
+    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "No count of its anti-aircraft guns was found. Older and re-lined marks of a calibre are entered as the nearest pattern that has a gun file."
 }
