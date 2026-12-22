@@ -39,6 +39,7 @@ import { dido } from './dido.ts'
 import { didoFourTurret } from './dido-four-turret.ts'
 import { edinburgh } from './edinburgh.ts'
 import { emerald } from './emerald.ts'
+import { empireCargoShip } from './empire-cargo-ship.ts'
 import { essex } from './essex.ts'
 import { etorofu } from './etorofu.ts'
 import { evarts } from './evarts.ts'
@@ -230,6 +231,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   edinburgh,
   edsall: buckley,
   emerald,
+  'empire-cargo-ship': empireCargoShip,
   essex,
   etorofu,
   evarts,

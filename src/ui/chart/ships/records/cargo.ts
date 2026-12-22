@@ -87,3 +87,24 @@ export function bitts(at: readonly Point[], deck: number, half = 0.6): Part[] {
     { kind: 'block', circle: [x + half * 0.6, y, 0.15], z0: deck + 0.6, z: deck + 2.6, colour: 'upperLight', mirror: true },
   ])
 }
+
+/** Derrick posts standing apart, or tall ventilator trunks: one at each point and its fellow to port. */
+export function posts(at: readonly Point[], deck: number, top: number, r = 0.3): Part[] {
+  return at.map(([x, y]): Part => ({ kind: 'block', circle: [x, y, r], z0: deck, z: top, colour: 'upperLight', mirror: true }))
+}
+
+/** Wooden life rafts on their sloping skids at the ship's side, from x to x and y to y, and the same to port. */
+export function rafts(x0: number, x1: number, y0: number, y1: number, deck: number): Part[] {
+  return [
+    { kind: 'block', rect: [x0, x1, y0, y1], z0: deck + 1, z: deck + 6, colour: 'boat', mirror: true },
+    { kind: 'block', rect: [x0 + (x1 - x0) * 0.24, x1 - (x1 - x0) * 0.24, y0 + 0.24, y1 - 0.24], z0: deck + 6, z: deck + 6.6, colour: 'deck', mirror: true },
+  ]
+}
+
+/** The glazed skylight over an engine room: its casing, and its sashes in pairs down either side. */
+export function skylight(x0: number, x1: number, half: number, deck: number, sashes = 3): Part[] {
+  const pitch = (x1 - x0) / sashes
+  const out: Part[] = [{ kind: 'block', rect: [x0, x1, -half, half], z0: deck, z: deck + 3, colour: 'upper' }]
+  for (let i = 0; i < sashes; i++) out.push({ kind: 'block', rect: [x0 + i * pitch + 0.12, x0 + (i + 1) * pitch - 0.12, half * 0.12, half * 0.86], z0: deck + 3, z: deck + 3.8, colour: 'upperLight', mirror: true })
+  return out
+}

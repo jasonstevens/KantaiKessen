@@ -548,6 +548,23 @@ const SOURCES: Record<string, Source> = {
   // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
   // photo 80-G-105508, public domain): a line plan with its centre line, cut from the sheet, enlarged fourfold and
   // turned end for end; the side view flipped, the sections, title and lettering painted out.
+  'empire-cargo-ship': {
+    // William Doxford & Sons' general arrangement of Empire City (ship 708, December 1942), as the Internet Archive
+    // has it (yn708ga1942): white lines on blue turned dark on white, levelled, and its separate decks laid on the
+    // shelter deck at their frames.
+    file: 'empire-cargo-ship-archive-1942.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 309,
+    profile: { file: 'empire-cargo-ship-archive-1942-profile.png', waterlineLengthFt: 441.5, deck: 8, waterline: 727 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   etorofu: {
     // The Imperial Navy's outboard profile and upper plan of the Etorofu class (ND50-1013.7), as the National Diet
     // Library's microfilm has it (CPD-1 reel R05, frames 446 and 447; public domain): its two halves evened out,
