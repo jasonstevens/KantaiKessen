@@ -1,0 +1,13 @@
+{
+  "name": "S-18",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1924-04-03",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-18 (SS-123)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

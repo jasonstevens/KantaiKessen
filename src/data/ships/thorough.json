@@ -1,0 +1,20 @@
+{
+  "name": "Thorough",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-03-01",
+  "joins": {
+    "date": "1944-07-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Thorough (P324)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 25 and patrolgram 24, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 15 July 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
+}

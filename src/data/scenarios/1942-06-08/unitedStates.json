@@ -690,6 +690,174 @@
       ],
       "fix": "estimated",
       "notes": "Left Australian waters on 29 May and reached Pearl Harbor on 15 June (Wikipedia, \"USS Black Hawk (AD-9)\"). Placed on the track at that pace."
+    },
+    {
+      "name": "Narwhal, east of Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.4,
+        "lon": -175.5
+      },
+      "speedKnots": 6,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "narwhal"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol from 28 May to 13 June in defence of Midway, scouting east of the atoll (Wikipedia, \"USS Narwhal (SS-167)\"). No fix for the day was found."
+    },
+    {
+      "name": "Nautilus, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.3,
+        "lon": -178.2
+      },
+      "speedKnots": 6,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "nautilus"
+      ],
+      "fix": "estimated",
+      "notes": "She took on fuel and torpedoes at Midway between 7 and 9 June and then went on west with her patrol (Wikipedia, \"USS Nautilus (SS-168)\"). No fix for the day was found."
+    },
+    {
+      "name": "Plunger, for the East China Sea",
+      "side": "allies",
+      "position": {
+        "lat": 24.5,
+        "lon": -171
+      },
+      "speedKnots": 10,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "plunger"
+      ],
+      "fix": "estimated",
+      "notes": "Her second patrol, from 5 June to 15 July, was off Shanghai (Wikipedia, \"USS Plunger (SS-179)\"). Her position is worked out from that. No fix for the day was found."
+    },
+    {
+      "name": "S-18, off Umnak Pass",
+      "side": "allies",
+      "position": {
+        "lat": 52.6,
+        "lon": -168.5
+      },
+      "speedKnots": 6,
+      "patrolFrom": "dutch-harbor",
+      "ships": [
+        "s-18"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol in the southern approaches to Umnak Pass from 2 to 10 June (Wikipedia, \"USS S-18 (SS-123)\"). No fix for the day was found."
+    },
+    {
+      "name": "S-23, west of Unalaska",
+      "side": "allies",
+      "position": {
+        "lat": 53.8,
+        "lon": -169.5
+      },
+      "speedKnots": 6,
+      "patrolFrom": "dutch-harbor",
+      "ships": [
+        "s-23"
+      ],
+      "fix": "estimated",
+      "notes": "Left Dutch Harbor on 3 June, after the first raid, for her patrol area and stayed until the 11th (Wikipedia, \"USS S-23 (SS-128)\"). No fix for the day was found."
+    },
+    {
+      "name": "S-27 and S-28, off the Aleutians",
+      "side": "allies",
+      "position": {
+        "lat": 52.2,
+        "lon": -170.5
+      },
+      "speedKnots": 6,
+      "patrolFrom": "dutch-harbor",
+      "ships": [
+        "s-27",
+        "s-28"
+      ],
+      "fix": "estimated",
+      "notes": "Both on patrol from the end of May; S-27 put into Dutch Harbor on 12 June (Wikipedia, \"USS S-27 (SS-132)\", \"USS S-28 (SS-133)\"). They worked apart; their areas are not given. UNSURE."
+    },
+    {
+      "name": "S-34, north of Attu",
+      "side": "allies",
+      "position": {
+        "lat": 53.6,
+        "lon": 173
+      },
+      "speedKnots": 6,
+      "patrolFrom": "dutch-harbor",
+      "ships": [
+        "s-34"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol north of Attu from the end of May until 11 June (Wikipedia, \"USS S-34 (SS-139)\"). No fix for the day was found."
+    },
+    {
+      "name": "S-31, S-32 and S-33, for San Diego",
+      "side": "allies",
+      "position": {
+        "lat": 15,
+        "lon": -98.5
+      },
+      "speedKnots": 9,
+      "boundFor": "san-diego",
+      "ships": [
+        "s-31",
+        "s-32",
+        "s-33"
+      ],
+      "fix": "estimated",
+      "notes": "S-31 went north from the Canal Zone toward the end of May, S-32 and S-33 in June (Wikipedia, \"USS S-31 (SS-136)\", \"USS S-32 (SS-137)\", \"USS S-33 (SS-138)\"). UNSURE: the days are not given, and they are put together on the way."
+    },
+    {
+      "name": "S-43, for Brisbane",
+      "side": "allies",
+      "position": {
+        "lat": -24,
+        "lon": 154.8
+      },
+      "speedKnots": 4,
+      "boundFor": "brisbane",
+      "ships": [
+        "s-43"
+      ],
+      "fix": "estimated",
+      "notes": "Limping home on one engine since 2 June; she arrived on the 10th (Wikipedia, \"USS S-43 (SS-154)\"). Placed on the track at that pace."
+    },
+    {
+      "name": "S-45, off Bougainville",
+      "side": "allies",
+      "position": {
+        "lat": -5.5,
+        "lon": 153.8
+      },
+      "speedKnots": 6,
+      "patrolFrom": "brisbane",
+      "ships": [
+        "s-45"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol between Bougainville, Buka and New Ireland into mid-June; back on the 19th (Wikipedia, \"USS S-45 (SS-156)\"). No fix for the day was found."
+    },
+    {
+      "name": "S-46, in the Vitiaz Strait",
+      "side": "allies",
+      "position": {
+        "lat": -6.2,
+        "lon": 147.9
+      },
+      "speedKnots": 6,
+      "patrolFrom": "brisbane",
+      "ships": [
+        "s-46"
+      ],
+      "fix": "estimated",
+      "notes": "From 7 June between Cape Cretin and the south end of Dampier Strait; she headed for Brisbane on the 11th (Wikipedia, \"USS S-46 (SS-157)\")."
     }
   ],
   "ports": [
@@ -945,6 +1113,25 @@
         "tangier"
       ],
       "notes": "Tangier: tending flying boats at Noumea since the end of February, back at Pearl Harbor on 4 July (Wikipedia, \"USS Tangier (AV-8)\")."
+    },
+    {
+      "base": "brisbane",
+      "ships": [
+        "s-37",
+        "s-38",
+        "s-39",
+        "s-40",
+        "s-41"
+      ],
+      "notes": "S-40 and S-41 in from patrol on 3 and 6 June; S-37 under overhaul until the 22nd (Wikipedia, \"USS S-40 (SS-145)\", \"USS S-41 (SS-146)\", \"USS S-37 (SS-142)\"). UNSURE: S-38 and S-39 were back from patrols begun in May, on days not given."
+    },
+    {
+      "base": "balboa",
+      "ships": [
+        "warrington",
+        "sampson"
+      ],
+      "notes": "With the Southeast Pacific Force, on patrol and escort out of Balboa (Wikipedia, \"USS Warrington (DD-383)\", \"USS Sampson (DD-394)\"). UNSURE: their whereabouts on the day are not on record."
     }
   ],
   "laidUp": [
@@ -1322,35 +1509,11 @@
       }
     },
     {
-      "ship": "sangamon",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1943-01-15",
-        "base": "efate"
-      }
-    },
-    {
-      "ship": "santee",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1944-02-28",
-        "base": "san-diego"
-      }
-    },
-    {
       "ship": "chemung",
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1945-08-10",
         "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "chenango",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1943-01-18",
-        "base": "noumea"
       }
     },
     {
@@ -1610,11 +1773,155 @@
       }
     },
     {
-      "ship": "suwannee",
-      "where": "Atlantic: at Newport News, being made an escort carrier.",
+      "ship": "arkansas",
+      "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-01-04",
+        "date": "1944-11-29",
+        "base": "san-pedro"
+      }
+    },
+    {
+      "ship": "ellyson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "emmons",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "forrest",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-03-09",
+        "base": "ulithi"
+      }
+    },
+    {
+      "ship": "gleaves",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-08-04",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "hobson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-11",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "mayrant",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-21",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "mcdougal",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-31",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "new-york",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-12-06",
+        "base": "san-pedro"
+      }
+    },
+    {
+      "ship": "niblack",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-12",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "rhind",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-30",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "rodman",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "roe",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-03-12",
+        "base": "buna"
+      }
+    },
+    {
+      "ship": "texas",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-12-01",
+        "base": "san-pedro"
+      }
+    },
+    {
+      "ship": "trippe",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-16",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "tuscaloosa",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-12-15",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "wainwright",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-10",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "wichita",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-01-15",
         "base": "noumea"
+      }
+    },
+    {
+      "ship": "woolsey",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-18",
+        "base": "san-diego"
       }
     }
   ],

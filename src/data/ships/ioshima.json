@@ -1,0 +1,20 @@
+{
+  "name": "Ioshima",
+  "class": "yasoshima",
+  "navy": "japan",
+  "commissioned": "1944-06-10",
+  "joins": {
+    "date": "1944-06-10",
+    "base": "kobe",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-19",
+    "how": "Torpedoed by USS Shad south of Omaezaki"
+  },
+  "sources": [
+    "Wikipedia, \"Chinese cruiser Ning Hai\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The Chinese cruiser Ning Hai, raised in 1938, a hulk at Sasebo and rebuilt at the Harima yard, Aioi, near Kobe, by June 1944. UNSURE: Kobe stands for Aioi. Both ships had search radar by the class's article, which names no set, so none is given."
+}

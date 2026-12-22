@@ -22,7 +22,8 @@ same ask, and are kept or let go in the war itself (`logistics.md`, "Recalls").
   Escape closes it. Any number may be chosen, for either side, whichever side the player takes. (The user, 12 December
   2026: "we're going to need a pop-up for this now instead of a giant box.")
 - A carrier's ship record may name the squadrons she brought (`airGroup`); she flies those on arrival, in place of a
-  group made up from her navy's newest carrier types. Every what-if carrier has her own.
+  group made up from her navy's newest carrier types. Every what-if carrier has her own. An empty list is a carrier
+  that brought none: the British ferry carriers (Activity, Patroller, Striker and others) have one.
 - A chosen what-if's ship due after the war opens arrives as a reinforcement does ("Reinforcement and withdrawal" in
   `logistics.md`): on her day at her base, or a rear base of her navy's if the enemy holds it, a carrier with an air
   group made up for her. One due on or before the opening is in port at that base when it opens.

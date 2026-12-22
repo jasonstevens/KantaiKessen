@@ -1,0 +1,22 @@
+{
+  "name": "Clyde",
+  "class": "river-class-submarine",
+  "navy": "britain",
+  "commissioned": "1935-04-12",
+  "joins": {
+    "date": "1944-06-16",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "leaves": "1945-06-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Clyde (N12)\", and the works it cites: fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 25 and 30 and patrolgrams 24 and 30, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS CLYDE\": her completion among the rest, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 16 June 1944, an estimate. Hezlet's chart shows her in harbour from that day, on passage since April; Wikipedia has her there in May. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 1 June 1945: the chart has her gone to East Africa that day for anti-submarine training. UNSURE, for the same reason."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "McDougal",
+  "class": "porter",
+  "navy": "unitedStates",
+  "commissioned": "1936-12-23",
+  "joins": {
+    "date": "1942-08-31",
+    "base": "balboa",
+    "fix": "recorded"
+  },
+  "leaves": "1944-08-28",
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS McDougal (DD-358)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS McDougal (DD-358)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_porter.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at Balboa on 31 August 1942 (Wikipedia, \"USS McDougal (DD-358)\"). With the Southeast Pacific Force, between Nicaragua and the Straits of Magellan. She leaves on 28 August 1944, judged from her reaching New York on 4 September. Navypedia: SC and SG in 1942-43. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+}

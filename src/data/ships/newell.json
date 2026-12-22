@@ -1,0 +1,21 @@
+{
+  "name": "Newell",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-30",
+  "joins": {
+    "date": "1945-06-22",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Newell (DE-322)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Newell (DE-322)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Balboa on 22 June 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Newell (DE-322)\")."
+}

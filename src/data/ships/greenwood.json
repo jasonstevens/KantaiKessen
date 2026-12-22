@@ -1,0 +1,21 @@
+{
+  "name": "Greenwood",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-25",
+  "joins": {
+    "date": "1943-12-26",
+    "base": "pago-pago",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Greenwood (DE-679)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Greenwood (DE-679)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Pago Pago on 26 December 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Greenwood (DE-679)\")."
+}

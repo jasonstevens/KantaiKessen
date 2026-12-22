@@ -1,0 +1,129 @@
+{
+  "name": "London (rebuilt)",
+  "navy": "britain",
+  "type": "heavyCruiser",
+  "asOf": "1944-02-28",
+  "displacement": {
+    "standardTons": 11015,
+    "fullLoadTons": 14578
+  },
+  "dimensions": {
+    "lengthM": 193,
+    "beamM": 20.1,
+    "draughtM": 6.91
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.25
+  },
+  "fuel": {
+    "tons": 3043,
+    "enduranceNmi": 12500,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 89,
+    "deck": 35,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.5,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "B",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "X",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Y",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 2,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-vii",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 784,
+  "sources": [
+    "Navypedia, \"LONDON heavy cruisers\", https://www.navypedia.org/ships/uk/brit_cr_london.htm (read through the Internet Archive, 22 December 2026): London rebuilt at Chatham, March 1939 to April 1941: an 89 mm belt 2.4 m deep over the machinery, two funnels, four twin 4-inch, two eight-barrelled pom-poms; 11,015 tons standard and 14,578 full; eight Oerlikons for her machine guns in January 1942, her catapult out and seven more in May 1943, three singles for four twins in February 1944; draught 6.91 m and oil 3,000-3,043 tons finally.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), County classes.",
+    "Wikipedia, \"County-class cruiser\", and the works it cites."
+  ],
+  "notes": "London alone, as she joined the Eastern Fleet in March 1944 from her refit at Rosyth. She never served in the theatre in an earlier fit, so this is her class from the start. The hull, machinery, main battery and layout are the london class's. UNSURE: her endurance is the unrebuilt ships'. The four 40 mm of June 1945 are not modelled."
+}

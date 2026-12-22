@@ -1,0 +1,52 @@
+{
+  "name": "Wichita",
+  "class": "wichita-1942",
+  "navy": "unitedStates",
+  "commissioned": "1939-02-16",
+  "joins": {
+    "date": "1943-01-15",
+    "base": "noumea",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "refits": [
+    {
+      "class": "wichita",
+      "from": "1943-09-04",
+      "days": 90
+    }
+  ],
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-04-30"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-04-30"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-04-30"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-12-03"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-12-03"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wichita (CA-45)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Wichita (CA-45)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_wichita.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Wichita (CA-45)\" (hyperwar copy, ibiblio.org/hyperwar/USN/ships/dafs/, read 23 December 2026). Her refit at Puget Sound, 4 September to 3 December 1943."
+  ],
+  "notes": "She is given Nouméa on 15 January 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Wichita (CA-45)\"). No source read gives the day she reached the South Pacific: she left New York some time after 19 November 1942 and was in action off Rennell Island on 29 January 1943. UNSURE. Navypedia: SC, Mark 4 and Mark 8 in April 1942; SG and SK in November 1943, given from the end of that refit."
+}

@@ -1,13 +1,34 @@
 {
   "name": "Suwannee",
-  "class": "cimarron",
+  "class": "sangamon",
   "navy": "unitedStates",
-  "commissioned": "1941-07-16",
+  "commissioned": "1942-09-24",
+  "joins": {
+    "date": "1943-01-04",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1942-12-11"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-09-24"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-09-24"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold to US Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Suwannee (AO-33)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"USS Suwannee (AO-33)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal on 11-12 December 1942 (Wikipedia, \"USS Suwannee (CVE-27)\").",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_sangamon.htm (read through the Internet Archive, 23 December 2026): her radars."
+  ],
+  "notes": "She was a fleet oiler of the Cimarron class from 1941-07-16 and never came to the Pacific as one, so the data has her only as the carrier she was made into, from the day she was commissioned again. Navypedia gives SC and SG for the class and no dates."
 }

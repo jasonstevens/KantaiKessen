@@ -1,0 +1,66 @@
+{
+  "name": "7.5-inch BL Mark VI",
+  "navy": "britain",
+  "calibreMm": 190.5,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 90.7,
+      "burstingChargeKg": 4.1,
+      "muzzleVelocityMps": 844
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 90.7,
+      "burstingChargeKg": 7.8,
+      "muzzleVelocityMps": 844
+    }
+  ],
+  "roundsPerMinute": 5,
+  "maxRange": {
+    "yards": 21110,
+    "elevationDegrees": 30
+  },
+  "published": [
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 2.5,
+      "timeOfFlightSeconds": 6.8,
+      "angleOfFallDegrees": 3.32,
+      "strikingVelocityMps": 548
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 7,
+      "timeOfFlightSeconds": 17.3,
+      "angleOfFallDegrees": 12.53,
+      "strikingVelocityMps": 371
+    },
+    {
+      "rangeYards": 15000,
+      "elevationDegrees": 15.3,
+      "timeOfFlightSeconds": 32.1,
+      "angleOfFallDegrees": 27.55,
+      "strikingVelocityMps": 316
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 28,
+      "timeOfFlightSeconds": 51.1,
+      "angleOfFallDegrees": 44.58,
+      "strikingVelocityMps": 326
+    },
+    {
+      "rangeYards": 20500,
+      "elevationDegrees": 29.6,
+      "timeOfFlightSeconds": 53.5,
+      "angleOfFallDegrees": 46.35,
+      "strikingVelocityMps": 329
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"United Kingdom 7.5\"/45 (19 cm) Mark VI\" (WNBR_75-45_mk6.php, read 23 December 2026): SAPC and HE of 200 lb at 2,770 ft/s, 5 to 6 rounds a minute, 150 rounds a gun, 30 degrees, and the range table for the SAPC shell at 2,700 ft/s."
+  ],
+  "notes": "UNSURE: the bursting charges are not on the page; they are the 8-inch Mark VIII's (5.2 and 10.0 kg) scaled by the weight of shell. The published table is for 2,700 ft/s, a worn gun; the muzzle velocity is the new gun's."
+}

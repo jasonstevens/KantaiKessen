@@ -1,0 +1,42 @@
+{
+  "name": "New Jersey",
+  "class": "iowa",
+  "navy": "unitedStates",
+  "commissioned": "1943-05-23",
+  "joins": {
+    "date": "1944-01-22",
+    "base": "funafuti",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1944-01-07"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1943-05-23"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-05-23"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1943-05-23"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1943-05-23"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS New Jersey (BB-62)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS New Jersey (BB-62)\").",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_iowa.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at Funafuti on 22 January 1944 (Wikipedia, \"USS New Jersey (BB-62)\"). Navypedia: SK or SK-2, two SG, two Mark 8 and four Mark 4 or Mark 12 as built."
+}

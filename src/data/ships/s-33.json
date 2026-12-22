@@ -1,0 +1,21 @@
+{
+  "name": "S-33",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-04-18",
+  "joins": {
+    "date": "1942-04-01",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-33 (SS-138)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS S-33 (SS-138)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "Overhauled at Philadelphia from the end of December 1941, she had made two patrols off the canal by the end of May 1942 (Wikipedia, \"USS S-33 (SS-138)\"). UNSURE."
+}

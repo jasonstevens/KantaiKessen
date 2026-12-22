@@ -1182,6 +1182,64 @@
         "ro-31"
       ],
       "notes": "Submarine Division 6 (RO-57, RO-58, RO-59) moved from the Yokosuka gunnery school to the Kure Naval District on 1 November 1941 and trained crews in home waters through the war; RO-31 was a training boat of the same district from 9 February 1942 (Wikipedia, \"Japanese submarine Ro-57\", \"Ro-58\", \"Ro-59\" and \"Ro-31\")."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "iwate",
+        "yakumo"
+      ],
+      "notes": "Training ships in the Inland Sea. Source: combinedfleet.com, tabular records of movement (Iwate_t.htm, Yakumo_t.htm). UNSURE: Iwate's port on the day is not given."
+    },
+    {
+      "base": "sasebo",
+      "ships": [
+        "tokiwa"
+      ],
+      "notes": "At Sasebo since 24 March for the repair of her damage at Kwajalein; out of dock on 10 April and back with the Fourth Fleet in July. Source: combinedfleet.com, tabular records of movement (tokiwa_t.htm)."
+    },
+    {
+      "base": "samah",
+      "ships": [
+        "otori"
+      ],
+      "notes": "On patrol and escort duty about Hainan from April to September. Source: combinedfleet.com, tabular records of movement (otori_t.htm)."
+    },
+    {
+      "base": "hong-kong",
+      "ships": [
+        "kasasagi"
+      ],
+      "notes": "At Hong Kong, on patrol and escort duty. Source: combinedfleet.com, tabular records of movement (kasasa_t.htm)."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "hato"
+      ],
+      "notes": "Left dock on 4 June and Kure on the 8th for the western Inland Sea. Source: combinedfleet.com, tabular records of movement (hato_t.htm)."
+    },
+    {
+      "base": "mako",
+      "ships": [
+        "hayabusa",
+        "sagi"
+      ],
+      "notes": "Hayabusa escorting convoys from Kure to Manila and back between 1 and 27 June, Sagi between Moji, Mako and Manila; Mako is the middle of both. Source: combinedfleet.com, tabular records of movement (hayabu_t.htm, sagi_t.htm)."
+    },
+    {
+      "base": "rangoon",
+      "ships": [
+        "kari"
+      ],
+      "notes": "On patrol and escort duty about Rangoon since April; at Singapore on the 12th. Source: combinedfleet.com, tabular records of movement (kari_t.htm)."
+    },
+    {
+      "base": "tsingtao",
+      "ships": [
+        "kiji"
+      ],
+      "notes": "At Tsingtao, which she left on the 15th. Source: combinedfleet.com, tabular records of movement (kiji_t.htm)."
     }
   ],
   "laidUp": [
@@ -1311,6 +1369,12 @@
       "base": "kure",
       "until": "1942-06-30",
       "why": "Repairs at Kure in May and June after a collision with I-153 on 6 May. The day they ended is not on record: the end of June stands for it (source: combinedfleet.com, tabular record of movement, Chogei_t.htm)."
+    },
+    {
+      "ship": "izumo",
+      "base": "hong-kong",
+      "until": "1942-10-07",
+      "why": "Repairing at Hong Kong the damage of a mine in Lingayen Gulf on 31 December 1941 (combinedfleet.com, Izumo_t.htm). UNSURE: the day the work ended is not given; the day her next captain was appointed stands for it."
     }
   ],
   "elsewhere": [

@@ -4,6 +4,7 @@ import { sideOf, timeOfDate } from '../data/check.ts'
 import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { classInHistory } from '../logistics/rebuild.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 
@@ -93,8 +94,11 @@ export function historyAt(data: GameData, startTime: number, time: number): Reco
   for (const [id, ship] of Object.entries(data.ships)) {
     // A ship of a what-if has no fate in this war's history to score against.
     if (ship.whatIf !== undefined || !LOST.has(ship.fate.kind) || ship.fate.date === undefined) continue
+    // Lost after she had left for another sea, she is no loss of this war.
+    if (ship.leaves !== undefined && ship.fate.date > ship.leaves) continue
     const when = timeOfDate(ship.fate.date)
-    const type = classOf(data, id)?.type
+    // As she was the day she was lost: Chitose, converted by then, is a light carrier, whatever this war has made of her.
+    const type = data.classes[classInHistory(data, id, when) ?? '']?.type
     if (type && when >= startTime && when <= time) count(ledgers[sideOf(ship.navy)].lost, type)
   }
   if (remembered.size > 64) remembered.clear()

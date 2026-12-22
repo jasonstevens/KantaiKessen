@@ -1,0 +1,36 @@
+{
+  "name": "Forrest",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1942-01-13",
+  "joins": {
+    "date": "1945-03-09",
+    "base": "ulithi",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-fd",
+      "from": "1942-01-13"
+    },
+    {
+      "sensor": "usn-sc",
+      "from": "1942-01-13"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Forrest (DD-461)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Forrest (DD-461)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at Ulithi on 9 March 1945 (Wikipedia, \"USS Forrest (DD-461)\"). She left the Chesapeake on 17 January 1945 by San Diego and Pearl Harbor. A destroyer minesweeper from the end of 1944, on the gleaves class as her sisters of Mine Squadron 20 are. Hit by a kamikaze on 27 May 1945, she reached Boston on 6 August and was decommissioned in November; her article does not say why, so she is left a survivor. Navypedia: SC and Mark 4 as built, SG added in 1942-44. UNSURE: the day of the SG is by rule (doc/data/sources.md, \"Radar\")."
+}

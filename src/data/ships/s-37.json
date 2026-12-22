@@ -1,0 +1,12 @@
+{
+  "name": "S-37",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1923-07-16",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-37 (SS-142)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

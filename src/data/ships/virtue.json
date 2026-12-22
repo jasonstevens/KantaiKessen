@@ -1,0 +1,20 @@
+{
+  "name": "Virtue",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-02-29",
+  "joins": {
+    "date": "1944-12-15",
+    "base": "bombay",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Virtue (P75)\", and the works it cites: fate from the article's summary box.",
+    "Wikipedia, \"List of submarines of World War II\": her commissioning.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 27, read 23 December 2026."
+  ],
+  "notes": "She is given Bombay on 15 December 1944, an estimate. She was sent from the Mediterranean to Bombay in November 1944 for anti-submarine training (Hezlet, who gives no day); about a month is allowed. UNSURE."
+}

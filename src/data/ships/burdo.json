@@ -1,0 +1,21 @@
+{
+  "name": "Burdo",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-06-02",
+  "joins": {
+    "date": "1945-08-05",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Burdo (APD-133)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Burdo (APD-133)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given San Diego on 5 August 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Burdo (APD-133)\")."
+}

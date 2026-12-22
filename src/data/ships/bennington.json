@@ -1,0 +1,34 @@
+{
+  "name": "Bennington",
+  "class": "essex",
+  "navy": "unitedStates",
+  "commissioned": "1944-08-06",
+  "joins": {
+    "date": "1944-12-29",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1944-12-21"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1944-08-06"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-08-06"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bennington (CV-20)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bennington (CV-20)\")."
+  ],
+  "notes": "She was at San Diego on 29 December 1944 (Wikipedia, \"USS Bennington (CV-20)\")."
+}

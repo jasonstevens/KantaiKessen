@@ -1,0 +1,21 @@
+{
+  "name": "Cavallaro",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-13",
+  "joins": {
+    "date": "1945-05-30",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to South Korea"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cavallaro (APD-128)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cavallaro (APD-128)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Pearl Harbor on 30 May 1945 (Wikipedia, \"USS Cavallaro (APD-128)\")."
+}

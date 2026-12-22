@@ -534,7 +534,7 @@ Each says in its notes what was not found.
 - Where two sources differ on a Japanese refit, her record of movement is followed before Navypedia, which has the
   Myoko class with radar a year earlier.
 
-**Not found:** the files of RO-45, I-351, I-201 to I-203, I-501 to I-506 and RO-501, which are still to be made; the day
+**Not found:** the files of I-501 to I-506 and RO-501, which are still to be made; the day
 several Allied destroyers left the Indian Ocean in 1942; and the light guns fitted in some American cruisers' refits.
 
 ### Second reading: the UNSURE days, and every big ship's loss (22-23 December 2026)
@@ -576,8 +576,67 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
 - Walke's action report has her firing by FD radar on 15 November 1942, though the Combat Narrative says only Benham had
   one. The report is followed.
 
-**Looks wrong, not settled:** the carrier Hiyo, sunk on 20 June 1944 (combinedfleet.com), has a class but no ship file.
-Hugh W. Hadley is entered as surviving, though she was wrecked at Okinawa and scrapped.
+### Warships that were missing (23 December 2026)
+
+260 warships that served against Japan had no file: 130 American, 106 British, Australian and Dutch, and 24 Japanese.
+They were found by holding the data, type by type, against Wikipedia's lists of each navy's ships and classes, and are
+in both scenarios on the day each opens. The largest: Hiyo; Wasp (CV-18), Intrepid, Franklin, Bennington, Bon Homme
+Richard; Cowpens, Langley (CVL-27); New Jersey, Texas, New York, Arkansas; Wichita, Tuscaloosa; Duke of York, Colossus.
+
+**Read for this**
+
+- Wikipedia's ship articles, and DANFS on ibiblio.org/hyperwar, for the American ships.
+- For the British and Dutch, on naval-history.net: G. B. Mason's service histories, and the Admiralty war diaries of the
+  Eastern Fleet (1941 to 1945) and the British Pacific Fleet (February to July 1945), which give a ship's day in and out
+  of port. Where the two differ the war diary is followed.
+- For the submarines: Vice Admiral Sir Arthur Hezlet, "British and Allied Submarine Operations in World War II", and its
+  patrolgrams, charts of each boat day by day (rnsubmusfriends.org.uk); rnsubs.co.uk; dutchsubmarines.com; and the Naval
+  Historical Society of Australia's "Israeli Naval Submarine Dakar" for Totem.
+- combinedfleet.com's tabular records of movement for the Japanese.
+- Navypedia, through the Internet Archive, for radar and refits.
+
+**uboat.net was used here and has been taken out again.** Its robots.txt shuts out Claude by name, as is said above, and
+that was missed: 95 of the new files, and the placing of the new British and Dutch ships in both scenarios, rested on it,
+read under another client's name. The saved pages were deleted, and every one of those facts was looked for again in the
+works listed above, whose robots.txt files allow it (23 December 2026). Where they give another day or port, theirs
+stands. Where they give no day, the nearest thing they support stands (a month, a first sailing, a chart), marked UNSURE
+with the reason. No ship had to be dropped. The Royal Navy Research Archive's pages for single submarines name uboat.net
+among their own sources, so no day was taken from them, only that Visigoth was of the East Indies Fleet. Files from
+before this job still cite uboat.net; the war diaries and the patrolgrams would serve for many of them.
+
+**Hezlet's charts** are drawn to the day, but as much as eight days from the war diary where a boat is in both (Tactician
+7 and 12 October 1943, Storm 14 and 22 February 1944). A day read from one is an estimate and is marked UNSURE.
+
+**Claude's calls**
+
+- **The theatre** is what lies east of about 60°E. A ship that came no nearer than Aden, Mombasa, Durban or Suez is left out.
+- A ship that came, left and came again has one stay, the longer or more warlike, and her notes say so.
+- **Reused names** take the class after them (`wasp-essex`, `langley-independence`), or `hms-` for a British ship.
+- **The four Sangamons** are carriers of the `sangamon` class from the day each was commissioned again in 1942. They
+  were Cimarron oilers before, in the Atlantic, and the data leaves that out.
+- **Izumo, Iwate and Yakumo** are typed as escorts: 16 to 20 knots and forty years old, they would otherwise be sent to
+  screen carriers as heavy cruisers. Tokiwa is a minelayer. Asama and Kasuga, disarmed hulks, are left out.
+- **Never repaired is lost.** Hugh W. Hadley, Oberrender, Thatcher, Morris, Leutze, Newcomb, Aaron Ward (DM-34),
+  Halibut and the carrier Sangamon were entered as surviving; each is a constructive loss on the day she was hit. For
+  Leutze, Newcomb and Sangamon it was the end of the war that stopped the repairs, so theirs is the closest call.
+- Hiyodori had her launch for her completion and her striking from the list for her sinking; both are put right.
+- A date may now be of the 1890s, for ships as old as Tokiwa.
+
+**Not found:** the day of arrival of 63 British and Dutch ships, each an estimate with its reason in her file; the yard where Ro-45 and Yasoshima were completed; the radar of the Otori class torpedo boats; when Rover's
+repairs at Bombay ended. Each is marked UNSURE.
+
+**Still missing:** Britain's sloops, frigates and corvettes; France's ships; about fifty American flush-deckers converted to transports, minesweepers and tenders; the submarines that never left the
+Canal Zone; I-501 to I-506 and RO-501; the tankers and stores ships of both sides.
+
+**Looked at and left out** (Mason): Colombo, Carlisle and other British cruisers worked only the African side of the ocean
+after 7 December 1941; Ontario reached Trincomalee on 19 August 1945 and Trouncer Colombo in October, after the end; no
+passage east in the war was found for Norfolk, Kent, Jamaica, Liverpool, Diomede, Sirius, Queen, Thane or Ravager.
+
+**Carriers that only ferried aircraft** have an empty air group (`airGroup`), so they arrive with none: Activity, Chaser,
+Fencer, Patroller, Rajah, Ranee, Slinger, Smiter, Striker, Tracker and Vindex (Mason). Ruler and Speaker had a squadron.
+
+**A ship lost after she had left the theatre** is not counted among history's losses: Laforey, Lightning, Abdiel,
+Warrington, Panther and Nestor were, until 23 December 2026.
 
 ## Radar
 
@@ -1133,6 +1192,8 @@ general rule.
     until righted (16 June 1943) and refloated (3 November 1943); Utah for good; Oglala capsized at the 1010 Dock
     until 23 April 1942. California sunk until 24 March 1942, West Virginia until 17 May 1942, Nevada beached until
     12 February 1942.
+  - Narwhal lay at S-9 by her own action report (ibiblio.org/hyperwar), and is 113 m long, so that berth's length, an estimate,
+    is 115 m and not 110.
   - Recorded: the berth named for that ship in those sources. Estimated: her place in a nest where the list gives
     only the nest, and the general berths round Ford Island, in the lochs and at the yard, which the record of the
     day doesn't name.

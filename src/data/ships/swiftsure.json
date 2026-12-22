@@ -1,0 +1,35 @@
+{
+  "name": "Swiftsure",
+  "class": "swiftsure",
+  "navy": "britain",
+  "commissioned": "1944-06-22",
+  "joins": {
+    "date": "1944-12-08",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-277",
+      "from": "1944-06-22"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1944-06-22"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1944-06-22"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Swiftsure (08)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_swiftsure.htm (read through the Internet Archive, 23 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS SWIFTSURE\", read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 8 December 1944, the day she arrived (Mason). Radar, from Navypedia: Types 277, 281B and 284 as built."
+}

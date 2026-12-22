@@ -1,0 +1,21 @@
+{
+  "name": "S-32",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-06-15",
+  "joins": {
+    "date": "1942-02-15",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-32 (SS-137)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS S-32 (SS-137)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Coco Solo in February 1942, no day given (Wikipedia, \"USS S-32 (SS-137)\"); Balboa stands for it. UNSURE."
+}

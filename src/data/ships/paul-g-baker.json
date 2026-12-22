@@ -1,0 +1,19 @@
+{
+  "name": "Paul G. Baker",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-25",
+  "joins": {
+    "date": "1944-07-20",
+    "base": "san-francisco",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Paul G. Baker (DE-642)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "She was at San Francisco Bay on 20 July 1944 (Wikipedia, \"USS Paul G. Baker (DE-642)\")."
+}

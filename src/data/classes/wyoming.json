@@ -1,0 +1,152 @@
+{
+  "name": "Wyoming",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1944-11-01",
+  "displacement": {
+    "standardTons": 26066,
+    "fullLoadTons": 30610
+  },
+  "dimensions": {
+    "lengthM": 171.3,
+    "beamM": 32.3,
+    "draughtM": 9.13
+  },
+  "machinery": {
+    "shaftHorsepower": 28000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 5543,
+    "enduranceNmi": 14000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 280,
+    "deck": 114,
+    "turretFace": 305,
+    "barbette": 254,
+    "conningTower": 292
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-12in-50-mark-7",
+      "barrels": 2,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 15,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-12in-50-mark-7",
+      "barrels": 2,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 15,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-12in-50-mark-7",
+      "barrels": 2,
+      "station": 0.5,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 15,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-12in-50-mark-7",
+      "barrels": 2,
+      "station": 0.56,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 15,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "5",
+      "gun": "usn-12in-50-mark-7",
+      "barrels": 2,
+      "station": 0.75,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 15,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "6",
+      "gun": "usn-12in-50-mark-7",
+      "barrels": 2,
+      "station": 0.82,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 15,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 9,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 1,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1242,
+  "sources": [
+    "Navypedia, \"WYOMING battleships (1912)\", https://www.navypedia.org/ships/usa/us_bb_wyoming.htm (read through the Internet Archive, 23 December 2026): as modernised in 1925-27, 26,066 tons standard and 30,610 full; 171.3 m overall, 32.3 m beam, 9.13 m at full load; four Parsons turbines, four White-Forster boilers, 28,000 shp, 21 knots; oil 3,786 tons, 5,543 at most; 14,000 nmi at 10 knots; belt 280-229 mm, new main deck 114 mm over magazines, 120 over boilers and 132 over turbines, barbettes 254 mm above, turret faces 305 mm, conning tower 292 mm; one catapult and three seaplanes; 1,242 men; the changes of 1942-44 by date.",
+    "Wikipedia, \"Wyoming-class battleship\" (read 23 December 2026): by 1945 nine quadruple 40 mm, 36 20 mm in two quadruple and 28 single mounts, and ten 3 in; the Mark IX turrets elevated to 15 degrees; six twin turrets.",
+    "NavWeaps (navweaps.com), \"USA 12\"/50 (30.5 cm) Mark 7\" (WNUS_12-50_mk7.php, read 23 December 2026): the gun, 100 rounds each, and 15 degrees of elevation."
+  ],
+  "notes": "Arkansas alone, as she came to the Pacific in November 1944; Wyoming was a gunnery training ship and never came. UNSURE: Navypedia has the turrets raised to 30 degrees in July 1942; NavWeaps, from the Bureau's own tables, and Wikipedia have 15, which is taken. Six 5 in/51 are Navypedia's for January 1946. ESTIMATED torpedo defence: the bulge alone, from the growth in beam (28.4 to 32.3 m), as for the Nevada class. ESTIMATED layout: a room to each boiler and two engine rooms; no plan was read. Turret stations are judged from profile drawings, not measured from plans."
+}
