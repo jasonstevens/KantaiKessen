@@ -1,4 +1,5 @@
 import type { OffPlan, Part, ShipRecord } from '../record.ts'
+import { boat, mountAbeam } from './fittings.ts'
 
 /**
  * The Ukuru class escort (kaibokan), from the Imperial Navy's own completion drawing of Uku, 1/50: her outboard
@@ -7,11 +8,6 @@ import type { OffPlan, Part, ShipRecord } from '../record.ts'
  * shapes, and its height off the profile above it, which is to the same scale. The other ships of the class differed
  * in their light guns and depth charge gear, which are drawn as Uku's.
  */
-
-/** A triple 25 mm on its low round base, trained out on the beam: `side` 1 to starboard, -1 to port. */
-function tripleAbeam(x: number, y: number, side: 1 | -1, z: number): Part {
-  return { kind: 'mount', rect: [x - 0.85, x + 0.85, Math.min(y, y + side * 1.3), Math.max(y, y + side * 1.3)], dir: side > 0 ? 90 : -90, barrels: [[x - 0.4, y + side * 1.3], [x, y + side * 1.3], [x + 0.4, y + side * 1.3]], length: 1.35, z }
-}
 
 /** The type 3 throwers along the quarterdeck, one a side at each station, each with its loading frame outboard. */
 const THROWERS = [9.95, 11.2, 12.45, 13.7, 14.9, 16.15, 17.4, 19.6]
@@ -63,8 +59,8 @@ export const ukuru: ShipRecord = {
     { kind: 'block', poly: [[40.95, 2.75], [41.4, 2.65], [42.1, 5.35], [41.65, 5.5]], z0: 15, z: 17, colour: 'upperLight', mirror: true },
     { kind: 'block', poly: [[45.7, 5], [46.1, 5.1], [46.75, 3.7], [46.3, 3.6]], z0: 15, z: 17, colour: 'upperLight', mirror: true },
     { kind: 'block', poly: [[46.3, 3.6], [46.75, 3.7], [45.7, 0.75], [45.25, 0.9]], z0: 15, z: 17, colour: 'upperLight', mirror: true },
-    tripleAbeam(43.85, 3.3, 1, 19),
-    tripleAbeam(43.85, -3.3, -1, 19),
+    mountAbeam(43.85, 3.3, 1, 3, 19),
+    mountAbeam(43.85, -3.3, -1, 3, 19),
     // The mainmast, its two struts splayed forward, and the exhaust's hexagonal funnel in its low casing.
     { kind: 'mast', x: 36.6, y: 0, legs: [[38.1, -1.1], [38.1, 1.1]], z: 50, platform: 0.2, platformZ: 40 },
     { kind: 'block', rect: [37.5, 38.5, -0.7, 0.6], z0: 15, z: 20.5, colour: 'upper' },
@@ -73,9 +69,9 @@ export const ukuru: ShipRecord = {
     { kind: 'block', circle: [43.9, 0.95, 0.35], z0: 15, z: 18.5, colour: 'upper' },
 
     // Boats: the motor boat and a cutter to port, a cutter to starboard, with the plan's lockers abreast them.
-    { kind: 'block', poly: [[46.8, -5.35], [49, -5.62], [51, -5.6], [53, -5.2], [54.55, -4.4], [53, -3.6], [51, -3.3], [49, -3.35], [46.8, -3.65]], z0: 10, z: 17, colour: 'boat' },
-    { kind: 'block', poly: [[54.8, -5.1], [57, -5.5], [59, -5.5], [61, -5.05], [62.55, -4.05], [61, -3.35], [59, -2.98], [57, -3.05], [54.8, -3.5]], z0: 10, z: 15.8, colour: 'boat' },
-    { kind: 'block', poly: [[54.8, 5.25], [57, 5.55], [59, 5.6], [61, 5.2], [62.55, 4.2], [61, 3.45], [59, 3.08], [57, 3.2], [54.8, 3.6]], z0: 10, z: 15.8, colour: 'boat' },
+    boat(46.8, 54.6, -4.48, 2.35, 10, 17),
+    boat(54.8, 62.6, -4.24, 2.55, 10, 15.8),
+    boat(54.8, 62.6, 4.32, 2.55, 10, 15.8),
     { kind: 'block', rect: [47.5, 51.1, 4.65, 5.25], z0: 8.3, z: 9.9, colour: 'upper' },
     { kind: 'block', rect: [46.4, 47.4, 4.4, 5.25], z0: 8.3, z: 11.3, colour: 'upper' },
 
@@ -100,8 +96,8 @@ export const ukuru: ShipRecord = {
     { kind: 'block', half: [[62, 0], [62, 2.6], [70.3, 2.6], [71.8, 1.8], [71.8, 0]], z0: 8.3, z: 15.2, colour: 'upper' },
     { kind: 'block', poly: [[61.95, 2.75], [62.4, 2.5], [63.7, 5], [63.2, 5.25]], z0: 15.2, z: 17.3, colour: 'upperLight', mirror: true },
     { kind: 'block', poly: [[67.85, 4.65], [68.3, 4.75], [68.75, 3.4], [68.3, 3.25]], z0: 15.2, z: 17.3, colour: 'upperLight', mirror: true },
-    tripleAbeam(65.7, 4, 1, 19.4),
-    tripleAbeam(65.7, -4, -1, 19.4),
+    mountAbeam(65.7, 4, 1, 3, 19.4),
+    mountAbeam(65.7, -4, -1, 3, 19.4),
     // The bridge: its block, the wheelhouse and compass bridge narrowing forward, and the type 97 rangefinder on top.
     { kind: 'block', id: 'bridge1', half: [[61.7, 0], [61.7, 2.05], [64.4, 2.95], [68, 2.95], [70.65, 1.65], [70.65, 0]], z0: 15.2, z: 25.8, colour: 'upper', wall: 0.14, receives: true },
     { kind: 'block', id: 'bridge2', half: [[63.9, 0], [64.05, 1.55], [65.65, 1.6], [65.65, 2.7], [67.95, 2.7], [70.55, 1.45], [70.55, 0]], z0: 25.8, z: 30.2, colour: 'upper', receives: true },

@@ -548,6 +548,24 @@ const SOURCES: Record<string, Source> = {
   // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
   // photo 80-G-105508, public domain): a line plan with its centre line, cut from the sheet, enlarged fourfold and
   // turned end for end; the side view flipped, the sections, title and lettering painted out.
+  etorofu: {
+    // The Imperial Navy's outboard profile and upper plan of the Etorofu class (ND50-1013.7), as the National Diet
+    // Library's microfilm has it (CPD-1 reel R05, frames 446 and 447; public domain): its two halves evened out,
+    // joined in register and levelled on her centre line, everything outside her painted out, at 0.225 of the film's
+    // size. A line drawing.
+    file: 'etorofu-ndl-1943.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 184,
+    profile: { file: 'etorofu-ndl-1943-profile.png', waterlineLengthFt: 255, deck: 8, waterline: 682 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   evarts: {
     file: 'evarts-nhhc-1943.png',
     profile: { file: 'evarts-nhhc-1943-profile.png', waterlineLengthFt: 283.5, deck: 5, waterline: 1440 },
@@ -2041,7 +2059,7 @@ const SOURCES: Record<string, Source> = {
     file: 'ukuru-ndl-1945.png',
     // Her centre line, midway between her sides amidships.
     centre: 190,
-    profile: { file: 'ukuru-ndl-1945-profile.png', waterlineLengthFt: 251, deck: 8, waterline: 627 },
+    profile: { file: 'ukuru-ndl-1945-profile.png', waterlineLengthFt: 258.5, deck: 8, waterline: 627 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,

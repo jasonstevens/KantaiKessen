@@ -40,6 +40,7 @@ import { didoFourTurret } from './dido-four-turret.ts'
 import { edinburgh } from './edinburgh.ts'
 import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
+import { etorofu } from './etorofu.ts'
 import { evarts } from './evarts.ts'
 import { farragut } from './farragut.ts'
 import { fiji } from './fiji.ts'
@@ -215,6 +216,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   edsall: buckley,
   emerald,
   essex,
+  etorofu,
   evarts,
   farragut,
   fiji,
@@ -323,6 +325,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'saratoga-rebuilt': saratogaRebuilt,
   'scharnhorst-battleship': scharnhorst,
   sendai,
+  // The Shimushu class: the Etorofus were her design with the bow and rudder simplified, the same from overhead but for more depth charges.
+  shimushu: etorofu,
   shinano,
   shiratsuyu,
   shokaku,
