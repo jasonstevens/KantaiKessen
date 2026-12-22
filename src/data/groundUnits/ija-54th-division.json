@@ -5,11 +5,12 @@
   "men": 12000,
   "stations": [
     {
-      "from": "1943-10-01",
+      "from": "1944-01-31",
       "base": "akyab"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"54th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/54th_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "In Java and Malaya in 1943; given to 28th Army and sent to Burma in January 1944: it was entered at Akyab in October 1943 before. Still unsourced: the strength, a round figure for a division of its kind, and the day in the month."
 }

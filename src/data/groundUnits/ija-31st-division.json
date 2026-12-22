@@ -5,11 +5,16 @@
   "men": 13000,
   "stations": [
     {
+      "from": "1943-03-22",
+      "base": "bangkok"
+    },
+    {
       "from": "1943-06-01",
       "base": "rangoon"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"31st Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/31st_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Raised at Bangkok on 22 March 1943, and in Burma by the end of that year. Still unsourced: the day it moved to Burma, and the strength."
 }

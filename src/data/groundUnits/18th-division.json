@@ -2,7 +2,7 @@
   "name": "18th Division",
   "navy": "britain",
   "service": "army",
-  "men": 13863,
+  "men": 17298,
   "stations": [
     {
       "from": "1942-01-29",
@@ -12,5 +12,5 @@
   "sources": [
     "Wikipedia, \"18th Infantry Division (United Kingdom)\" (https://en.wikipedia.org/wiki/18th_Infantry_Division_(United_Kingdom)), read December 2026"
   ],
-  "notes": "One brigade landed on 13 January 1942 without guns or transport, most of the rest on 29 January and the last on 5 February. The strength is the 1939 establishment of a British infantry division, 13,863 (Wikipedia, \"British Army during the Second World War\")."
+  "notes": "One brigade landed on 13 January 1942 without guns or transport, most of the rest on 29 January and the last on 5 February. The strength is the war establishment of the time, 17,298."
 }

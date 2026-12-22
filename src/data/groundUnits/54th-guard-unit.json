@@ -2,7 +2,7 @@
   "name": "54th Guard Unit",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 2500,
+  "men": 400,
   "stations": [
     {
       "from": "1942-01-10",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, the 4th Fleet's base forces and guard units, 14 July 1942 (http://www.niehorster.org/014_japan/42-07-14_navy/fleet_04/baseforce_06.html)"
+  ],
+  "notes": "The guard unit at Guam is on record there; its strength is still unsourced (its sisters in the Marshalls had 398 men), and so is the day it was formed."
 }

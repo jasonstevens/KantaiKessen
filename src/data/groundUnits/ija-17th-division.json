@@ -5,11 +5,12 @@
   "men": 12000,
   "stations": [
     {
-      "from": "1943-10-01",
+      "from": "1943-10-05",
       "base": "rabaul"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"17th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/17th_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "The first echelon reached Rabaul on 5 October 1943, the last on 12 November; 1,087 men were lost at sea. Still unsourced: the strength, a round figure for a division of its kind."
 }

@@ -5,11 +5,12 @@
   "men": 14000,
   "stations": [
     {
-      "from": "1943-06-15",
+      "from": "1943-11-15",
       "base": "chittagong"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"5th Infantry Division (India)\" (https://en.wikipedia.org/wiki/5th_Infantry_Division_(India)), read December 2026"
+  ],
+  "notes": "Back from the Middle East and in Arakan by late 1943. Still unsourced: the strength, and the day."
 }

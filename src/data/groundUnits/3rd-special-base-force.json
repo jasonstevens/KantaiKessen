@@ -2,7 +2,7 @@
   "name": "3rd Special Base Force",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 2600,
+  "men": 2000,
   "stations": [
     {
       "from": "1943-02-15",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Battle of Tarawa\" (https://en.wikipedia.org/wiki/Battle_of_Tarawa), read December 2026"
+  ],
+  "notes": "About 4,500 to 5,000 men in the garrison with the 7th Sasebo force (1,497, entered apart), a construction unit and labourers; the article \"Special Naval Landing Forces\" counts 2,000 base personnel, mostly of this force. Still unsourced: the day it was formed at Tarawa."
 }

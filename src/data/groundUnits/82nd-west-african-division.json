@@ -2,14 +2,15 @@
   "name": "82nd West African Division",
   "navy": "britain",
   "service": "army",
-  "men": 14000,
+  "men": 15000,
   "stations": [
     {
-      "from": "1944-07-15",
-      "base": "bombay"
+      "from": "1944-07-20",
+      "base": "colombo"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"82nd (West Africa) Division\" (https://en.wikipedia.org/wiki/82nd_(West_Africa)_Division), read December 2026"
+  ],
+  "notes": "Sailed for Ceylon on 20 May 1944 and assembled there on 20 July: it was entered at Bombay before."
 }

@@ -2,7 +2,7 @@
   "name": "4th Base Force",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 3000,
+  "men": 300,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, 4th Base Force, December 1941 (http://www.niehorster.org/014_japan/41-12-08_navy/fleet_04/04-fleet_4-bf.html)"
+  ],
+  "notes": "At Truk with its guard units. Still unsourced: the strength; its sister base forces had 220 to 250 defence troops each and the figure here is a tenth of the one entered before from memory."
 }

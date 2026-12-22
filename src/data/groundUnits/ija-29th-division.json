@@ -2,14 +2,15 @@
   "name": "29th Division",
   "navy": "japan",
   "service": "army",
-  "men": 11000,
+  "men": 20060,
   "stations": [
     {
-      "from": "1944-03-01",
-      "base": "saipan"
+      "from": "1944-03-04",
+      "base": "guam"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"29th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/29th_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "20,060 men by the article, counting what was lost at sea and attached. Most of it went to Guam, a regiment to Tinian: it was entered at Saipan before. Still unsourced: the day in March 1944."
 }
