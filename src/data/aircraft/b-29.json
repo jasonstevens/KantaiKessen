@@ -5,10 +5,10 @@
   "carrier": false,
   "from": "1944-04-01",
   "crew": 11,
-  "cruiseKnots": 200,
-  "maxKnots": 310,
-  "rangeNmi": 2820,
-  "radiusNmi": 1400,
+  "cruiseKnots": 198,
+  "maxKnots": 347,
+  "rangeNmi": 3445,
+  "radiusNmi": 1720,
   "bombs": {
     "kg": 227,
     "count": 20
@@ -19,7 +19,8 @@
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Military Aircraft since 1909; not held against the book in this session."
+    "US Air Force, Standard Aircraft Characteristics, B-29, 19 April 1950, pp. 3-4: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/B-29_Superfortress_SAC_-_19_April_1950.pdf",
+    "Wikipedia, \"Boeing B-29 Superfortress\", revision 1388117019."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: the sheet prints 1,843 for the basic mission with 10,000 lb; held to half the range. A post-war sheet at 140,000 lb, so on the generous side for 1944."
 }

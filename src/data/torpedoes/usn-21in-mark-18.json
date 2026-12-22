@@ -2,7 +2,7 @@
   "name": "21\" Mark 18",
   "navy": "unitedStates",
   "diameterMm": 533,
-  "warheadKg": 261,
+  "warheadKg": 272,
   "settings": [
     {
       "knots": 29,
@@ -12,6 +12,8 @@
   "wake": "faint",
   "faults": [],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 21\" Mark 18, electric and trackless; Mod 0 600 lb (272 kg) and Mod 1 595 lb (270 kg) of Torpex; 4,000 yards at 29 knots.",
+    "Wikipedia, \"Mark 18 torpedo\" (read 22 December 2026): its low speed, batteries sensitive to cold water, and no guard against circular runs."
+  ],
+  "notes": "Its early troubles (cold batteries, circular runs) are not recorded as faults here: no share of failures was found for them."
 }

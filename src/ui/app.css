@@ -413,8 +413,8 @@ dd {
   border-radius: 8px;
 }
 
-.dialog.wide {
-  width: 760px;
+.dialog.saves-dialog {
+  width: 1040px;
 }
 
 .dialog.alerts-dialog {
@@ -432,9 +432,51 @@ dd {
   gap: 8px;
 }
 
+.saves-box {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 4px;
+}
+/* A file held over the list, to be dropped. */
+.saves-box.over {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+.saves-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.saves-dialog .saves-scroll {
+  min-height: 120px;
+  max-height: 55vh;
+}
+/* "Load from a file", and beside it what came of the last thing asked: its room, two lines of it, is always kept. */
+.saves-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.saves-foot button {
+  flex: none;
+}
+.saves-said {
+  display: grid;
+  align-content: center;
+  min-height: 2.6em;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--ink-dim);
+}
+.saves-said.warning {
+  color: var(--warn);
+}
+
 .saves {
   width: 100%;
-  margin: 0 0 12px;
+  margin: 0;
   border-collapse: collapse;
 }
 
@@ -444,6 +486,14 @@ dd {
   border-bottom: 1px solid var(--line);
   text-align: left;
   white-space: nowrap;
+}
+
+.saves .save-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.saves .autosave .save-name {
+  font-style: italic;
 }
 
 .saves th {
@@ -958,6 +1008,8 @@ dd {
   left: clamp(16px, 4vw, 56px);
   bottom: clamp(24px, 7vh, 72px);
   display: grid;
+  /* As wide as this whatever "Continue" names beside it. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   width: min(440px, calc(100% - 32px));
 }
@@ -1250,15 +1302,57 @@ button.front-go:disabled {
   outline-offset: 3px;
 }
 /* The saved games, each in a well cut into the plate. */
-.front-saves:not([hidden]) {
-  overflow: auto;
+.front-saves .saves-box {
+  height: 100%;
+}
+.front-saves .saves-foot {
+  padding: 8px 0 0;
+  font-size: 13px;
+}
+.front-saves .saves-said {
+  color: #d9d3c4;
+}
+.front-saves .saves-said.warning {
+  color: var(--warn);
+}
+.front-saves .row-buttons {
+  gap: 6px;
+}
+.front-saves .row-buttons button {
+  padding: 3px 7px;
+}
+/* Each save is two lines here: its name, then its side and dates with the buttons beside them. */
+.front-saves .saves,
+.front-saves .saves tbody {
+  display: block;
+}
+.front-saves .saves tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.front-saves .saves td {
+  padding: 0;
+  border: 0;
+}
+.front-saves .saves .save-name {
+  grid-column: 1 / -1;
+}
+.front-saves .saves .save-dates {
+  white-space: normal;
+  color: #c4beaf;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.front-saves .saves .save-dates span {
+  display: block;
 }
 .front-saves .saves {
   font: 13px var(--front-type);
   color: #e2dccb;
-}
-.front-saves .saves th {
-  color: #d9d3c4;
 }
 .front-slot button.setup-gallery {
   display: grid;

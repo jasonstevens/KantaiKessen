@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 384,
+    "tons": 347,
     "enduranceNmi": 11000,
     "atKnots": 10
   },
@@ -45,7 +45,9 @@
       "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
-      "stations": [0.54],
+      "stations": [
+        0.54
+      ],
       "antiAircraft": false
     }
   ],
@@ -77,9 +79,8 @@
     "testDepthM": 76
   },
   "sources": [
-    "US Navy, \"U.S. Submarine Sealion No. 195, Booklet of General Plans\" (Electric Boat Company, 1940), sheet 3 (main deck) and sheet 4 (outboard profile), National Archives, via the Internet Archive: https://archive.org/details/ss195bogp1940.",
-    "Wikipedia, \"Sargo-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Sargo-class submarine\" (read 22 December 2026): 1,450 tons surfaced and 2,350 submerged; 5,200-5,500 shp; 21 knots, 8.75 submerged; 11,000 nmi at 10 knots; 48 hours at 2 knots submerged; 250 ft; eight tubes, 24 torpedoes, one 3 in/50; 59 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 266-337: Sargo 310 ft 6 in by 27 ft 1 in, 1,460 tons and 2,350 submerged, 20.6 knots on trial, 109,000 gallons."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered. The deck gun's station is Sealion's booklet's: her 3-inch Mark XVIII on the casing abaft the conning tower fairwater, its pivot 54 per cent of her length from the bow."
+  "notes": "As she went to war. The oil is every tank filled, at 314 gallons to the ton as in FTP 218. UNSURE, not found: the engine rooms."
 }

@@ -13,11 +13,11 @@
   ],
   "roundsPerMinute": 15,
   "maxRange": {
-    "yards": 21300,
+    "yards": 21325,
     "elevationDegrees": 45
   },
   "published": [],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+    "NavWeaps (navweaps.com), \"Japan 10 cm/65 (3.9\") Type 98\" (navweaps.com/Weapons/WNJAP_39-65_t98.php, read 22 December 2026): HE Type 0 of 13.0 kg with a 0.95 kg burster, no other service shell made; 1,000 m/s; 15 to 19 rounds a minute, 15 the more typical by Akizuki's crew; 19,500 m (21,325 yards) at 45 degrees; -10 to +90 degrees; 300 rounds a gun in the Akizuki class, 200 in Oyodo, about 400 in Taiho and Shinano."
   ]
 }

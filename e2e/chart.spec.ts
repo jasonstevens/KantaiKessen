@@ -120,13 +120,13 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await page.getByRole('button', { name: 'Save game' }).click()
   const saveDialog = page.getByRole('dialog', { name: 'Save game' })
   await saveDialog.getByLabel('Name').fill('Off Sydney')
-  await saveDialog.getByRole('button', { name: 'Save' }).click()
+  await saveDialog.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(saveDialog).toBeHidden()
 
   // Saving under a name already used asks before replacing.
   await page.getByRole('button', { name: 'Save game' }).click()
   await saveDialog.getByLabel('Name').fill('Off Sydney')
-  await saveDialog.getByRole('button', { name: 'Save' }).click()
+  await saveDialog.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(saveDialog).toContainText('A save named “Off Sydney” exists. Replace it?')
   await saveDialog.getByRole('button', { name: 'Cancel' }).click()
 

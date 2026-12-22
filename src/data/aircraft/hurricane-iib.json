@@ -6,9 +6,9 @@
   "from": "1941-03-01",
   "crew": 1,
   "cruiseKnots": 180,
-  "maxKnots": 297,
-  "rangeNmi": 400,
-  "radiusNmi": 170,
+  "maxKnots": 287,
+  "rangeNmi": 521,
+  "radiusNmi": 195,
   "fixedGuns": [
     {
       "calibreMm": 7.7,
@@ -18,9 +18,10 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 6,
+  "airCombat": 6.5,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "A&AEE trial of a Hurricane II, 21 October 1941 (330 mph at 25,000 feet): wwiiaircraftperformance.org, \"Hurricane Mk II Performance\"",
+    "Wikipedia, \"Hawker Hurricane\", revision 1389644165, range and weight, of the IIC."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE, still from memory: cruising speed, the day it entered service, armour and tank protection. Radius: three-eighths of its range (521). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

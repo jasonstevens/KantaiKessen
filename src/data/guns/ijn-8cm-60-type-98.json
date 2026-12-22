@@ -7,17 +7,18 @@
     {
       "kind": "highExplosive",
       "weightKg": 5.99,
-      "burstingChargeKg": 0.3,
+      "burstingChargeKg": 0.31,
       "muzzleVelocityMps": 900
     }
   ],
   "roundsPerMinute": 25,
   "maxRange": {
-    "yards": 14900,
+    "yards": 14870,
     "elevationDegrees": 45
   },
   "published": [],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com), \"Japan 8 cm/60 (3\") Type 98\" (navweaps.com/Weapons/WNJAP_3-60_t98.php, read 22 December 2026): actual bore 7.62 cm; Type 98 common HE of 5.99 kg with a 0.31 kg burster; 900 to 920 m/s; 25 rounds a minute, the hoists' limit once the ready rounds are gone; 13,600 m (14,870 yards) at 45 degrees; 250 rounds a gun."
+  ],
+  "notes": "The muzzle velocity is the lower end of the published 900 to 920 m/s."
 }

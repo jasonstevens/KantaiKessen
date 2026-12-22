@@ -5,7 +5,7 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 2650,
-    "fullLoadTons": 4000
+    "fullLoadTons": 3415
   },
   "dimensions": {
     "lengthM": 127.4,
@@ -16,11 +16,11 @@
     "shaftHorsepower": 72000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 39.75
+    "maxSpeedKnots": 38
   },
   "fuel": {
     "tons": 591,
-    "enduranceNmi": 5300,
+    "enduranceNmi": 5810,
     "atKnots": 15
   },
   "armour": {
@@ -75,9 +75,9 @@
       "antiAircraft": true
     },
     {
-      "gun": "rn-20mm-70-oerlikon",
-      "mounts": 7,
-      "barrels": 1,
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 2,
+      "barrels": 4,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -89,8 +89,7 @@
   },
   "crew": 242,
   "sources": [
-    "Wikipedia, \"Abdiel-class minelayer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Abdiel-class minelayer\" (read 22 December 2026): 2,650 tons standard and 3,415 full; 418 ft by 40 ft, 14 ft 9 in; 38 knots, 40 light; 5,810 nmi at 15 knots; six 4 in in twin mounts, one quadruple 2-pounder and two quadruple 0.5 in, the last later replaced by up to twelve 20 mm; no armour, large machinery spaces; 156 mines; 242 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The first four ships. UNSURE, not found: the oil (591 tons), two boiler and two engine rooms, and the gun stations, judged from her profile."
 }

@@ -25,6 +25,8 @@ interface AlertsProps {
   refusal?: { reason: string; onDismiss: () => void } | undefined
   /** An order taken with a warning (a force without the fuel to get there), with the way to dismiss it. */
   warning?: { reason: string; onDismiss: () => void } | undefined
+  /** Why the war could not be saved on its own account, with the way to dismiss it. */
+  autosaveFailure?: { reason: string; onDismiss: () => void } | undefined
   /** The answers an alert offers, where its kind has any: what to do with a ship running dry, meeting an oiler. */
   choicesFor: (message: MessageView) => { label: string; onChoose: () => void }[]
   /** The port a task force that has arrived lies off, if it can go in: its alert offers to. */
@@ -50,13 +52,13 @@ function Icon({ children }: { children: ReactNode }) {
  * What the player is being told of, at the chart's bottom left, the latest lowest, until each is dismissed. The
  * stack stands on whatever is open across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, warning, choicesFor, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, warning, autosaveFailure, choicesFor, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open, by its message. */
   const [picking, setPicking] = useState<number>()
 
   // The sheet and the log open and shut without telling the alerts, so the foot of the chart is watched for them.
-  const shown = alerts.length > 0 || refusal !== undefined || warning !== undefined
+  const shown = alerts.length > 0 || refusal !== undefined || warning !== undefined || autosaveFailure !== undefined
   useLayoutEffect(() => {
     const element = stack.current
     const main = element?.parentElement
@@ -74,7 +76,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
     return () => watcher.disconnect()
   }, [shown])
 
-  if (alerts.length === 0 && !refusal && !warning) return null
+  if (alerts.length === 0 && !refusal && !warning && !autosaveFailure) return null
   const latest = alerts.slice(-SHOWN)
   return (
     <section className="alerts" aria-label="Alerts" ref={stack}>
@@ -137,6 +139,18 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
           </div>
         )
       })}
+      {autosaveFailure && (
+        <div className="alert warned" role="alert">
+          <div className="alert-head">
+            <i className="log-mark notable" />
+            <strong>Autosave failed</strong>
+            <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={autosaveFailure.onDismiss}>
+              <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
+            </button>
+          </div>
+          <p>{autosaveFailure.reason} The war goes on, and your earlier saves are untouched.</p>
+        </div>
+      )}
       {warning && (
         <div className="alert warned" role="alert">
           <div className="alert-head">

@@ -1,6 +1,5 @@
 import type { Command } from '../sim/command.ts'
 import type { SimTime } from '../sim/core/clock.ts'
-import type { SimState } from '../sim/state.ts'
 import type { Navy } from '../sim/data/schema.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../sim/view.ts'
@@ -28,22 +27,43 @@ export interface WhatIfChoice {
   ships: { name: string; arrives: SimTime }[]
 }
 
-/** One member per line, in name order. */
+/**
+ * One member per line, in name order. Those with a `requestId` are each answered by a `done` or a `failed` with it.
+ * Saves are written and read here, not on the page's own thread, so a long war's never holds up the interface.
+ */
 export type ToWorker =
   | { type: 'alertSettings'; settings: AlertSettings }
+  /** Save the war now if it has changed, as the page is hidden or closing. */
+  | { type: 'autosave' }
+  | { type: 'autosaveSetting'; on: boolean }
   | { type: 'command'; command: Command }
   | { type: 'init'; mask: ArrayBuffer; fineMask: ArrayBuffer }
-  | { type: 'load'; state: SimState; side: Side }
+  /** Puts the war back as the save of this name has it. */
+  | { type: 'load'; requestId: number; name: string }
+  /** Adds the war in a file to the saves, if it passes its checks; answered with the name it was given. */
+  | { type: 'loadFile'; requestId: number; file: Blob }
   | { type: 'new'; seed: number; side: Side; scenario: string; whatIfs: string[] }
-  | { type: 'save'; requestId: number }
+  | { type: 'save'; requestId: number; name: string }
+  /** Makes a file of a save, or of the war as it is now under a name; answered with the file. */
+  | { type: 'saveFile'; requestId: number; save: string }
+  | { type: 'saveWarFile'; requestId: number; name: string }
   | { type: 'time'; paused?: boolean; compression?: number }
   | { type: 'watch'; shipId: string | undefined }
+
+/** What a request brought back: a file to be kept, under a name, or the name a save was given. */
+export interface Answer {
+  name: string
+  file?: Blob
+}
 
 /** One member per line, in name order. */
 export type FromWorker =
   | { type: 'alerts'; alerts: { message: MessageView; action: AlertAction }[] }
+  /** An autosave could not be stored: said once, until one is again. */
+  | { type: 'autosaveFailed'; reason: string }
+  | { type: 'done'; requestId: number; answer?: Answer }
+  | { type: 'failed'; requestId: number; reason: string }
   | { type: 'refused'; reason: string }
-  | { type: 'saved'; requestId: number; state: SimState; side: Side }
   | { type: 'scenarios'; scenarios: ScenarioChoice[]; whatIfs: WhatIfChoice[] }
   | { type: 'view'; view: SideView; paused: boolean; compression: number }
   | { type: 'warned'; reason: string }

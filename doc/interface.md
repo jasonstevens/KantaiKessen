@@ -35,8 +35,9 @@
   base shows only who holds it.
 - **Save and load:** "Save game" in the top bar at any time, paused or running, under a name the player gives it;
   "Load game" there and on the setup screen lists the saves (name, side, start date, the war's date, when saved),
-  newest first, each with "Load" and "Delete". Loading puts the war back exactly as it was: every unit, order,
-  contact and message, the clock and the random seed. Saving over an existing name asks first.
+  newest first, each with "Load", "Save to file" and "Delete". Loading puts the war back exactly as it was: every
+  unit, order, contact and message, the clock and the random seed. Saving over an existing name asks first.
+  "Autosave" and "Saves as files" below say the rest.
 - **Top bar:** date and time, pause and compression, alerts.
 - **Alerts.** Every event the player might want to know of has a kind, and "Alert settings" (from the top bar)
   lists the kinds, each with what it does:
@@ -620,7 +621,7 @@ the gallery's button, one under the other) the screen had been.
 - **The logo** (seal and name, in capitals) is at the top left in the photo's sky, "The war in the Pacific, 1941 to
   1945" under it.
 - **The menu,** at the lower left in the logo's face: "Continue", "New war", "Saved games", "Ship gallery".
-  - "Continue" loads the newest save at once, and shows its name and the war's date beside it. With no save it is
+  - "Continue" loads the newest save at once, an autosave or the player's own, and shows its name and the war's date beside it. With no save it is
     dimmed in its place ("No saved game yet"), never taken away.
   - The other three are tabs: each shows what it holds in one slot under the menu, which is the same size whichever
     is chosen, so nothing round it moves. "New war" is chosen when the screen opens.
@@ -638,8 +639,9 @@ the gallery's button, one under the other) the screen had been.
     and of a box alone, "It's maybe not super clear that it's a button"): it opens the what-ifs' dialog, and its box
     is ticked in brass while any is chosen. The top bar's "New war" has the same keys and "What if …" in the game's
     own look. A start date that opens at midnight GMT, as all do now, is given as its day alone.
-  - "Saved games": the saves, newest first, each with "Load" and "Delete", here without the start date and the time
-    saved so the list fits the slot (the top bar's "Load game" lists them all); a long list scrolls in the slot.
+  - "Saved games": the saves, newest first, each with "Load", "To file" and "Delete", its side and the war's date
+    under its name, and on an autosave when it was saved; the top bar's "Load game" lists the start date and the time
+    saved of them all. A long list scrolls in the slot, over "Load from a file", which stays.
   - "Ship gallery": the gallery's large button, "Open the ship gallery".
 - **The caption,** at the lower right in a box that never changes size: the archive's own words and number, set
   like a typed caption on the back of a print (a typewriter face the computer has, Courier New, as the game asks no
@@ -647,6 +649,43 @@ the gallery's button, one under the other) the screen had been.
   any goes to its photo.
 - A narrow window stacks the logo, the menu and the caption down the photo and scrolls; the game is for the desktop
   and this is only so nothing spills off.
+
+## Autosave (22 December 2026)
+
+The user took up both this and saves as files from the list of suggestions. What follows is Claude's calls.
+
+- **When:** five days of the war after it was last saved, though never within a minute of real time of it; or three
+  minutes of real time after, whichever is first; and as the page is hidden, left or closed. Never while nothing has
+  changed since the war was last saved, loaded or begun; an order given while the clock is stopped is a change. The
+  minute is for the fastest speeds: at eight hours a second five days go by in 15 seconds, and the three kept would
+  span under a minute.
+- **On closing the page** a browser waits for nothing, so leaving is held up 60 ms, which gives the worker time to hand
+  the war over. In Chromium a war was saved so on reloading, going to another page and closing the tab; without the
+  wait hardly ever. A browser that crashes loses what has happened since the last one.
+- **What is kept:** the last three of each war, beside the player's saves and never over one. They are listed with the
+  rest in italics as "Autosave", or "Autosave of Off Sydney" once the war has been saved or loaded under that name,
+  with the war's date and the real time. Two sides of one war, and two wars, each have their own three.
+- **What it costs:** the war is copied and stored in the worker, after the view has gone to the page. On a war
+  played to April 1943 (1.6 MB, 250 KB as a file) copying it takes 5 ms and storing it is done behind the war's back;
+  one four times the size took 20 ms. The gaps between views, and the page's frames, were no longer round a save than
+  away from one. A war of 1945 has not been measured: the state grew from 0.6 MB in its first day to 1.6 MB there.
+- **When it fails** (no room left, or a browser set to store nothing) an alert, "Autosave failed", says why, once,
+  until one has been stored again. The clock runs on, and the saves already there are untouched, the oldest autosave
+  included: it goes only as the new one is stored. The next is tried in its turn.
+- **"Autosave" in Settings** turns it off. It is on as installed, and kept in the browser for every war, like "Hints".
+
+## Saves as files (22 December 2026)
+
+- **"Save to file"** on any save in the list, an autosave too, and in the "Save game" dialog, where it takes the war as
+  it is now under the name given, without adding it to the saved games. The browser keeps it as a download named for
+  the war and its date: "Kantai Kessen - Off Sydney, 3 March 1943.kantai".
+- **"Load from a file"** under the list, or a file dropped on it (a dashed brass line shows where), adds the war to the
+  saved games; loading it is then a press of "Load". It takes the name it had when it was made, or "Off Sydney (2)"
+  where that is taken: nothing is ever replaced. It counts as saved when it was added, so it comes first, and an
+  autosave from a file is a save like any other, which is never let go.
+- **A file is refused,** with the reason beside the button, where that line always has its room: it is not a saved
+  game; it is from another version of the game; it is damaged or incomplete; it is far larger than any saved game.
+  How it is checked is in `doc/architecture.md`.
 
 ## Chart art
 

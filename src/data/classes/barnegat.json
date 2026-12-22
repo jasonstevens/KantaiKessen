@@ -4,8 +4,8 @@
   "type": "seaplaneTender",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 1766,
-    "fullLoadTons": 2592
+    "standardTons": 1695,
+    "fullLoadTons": 2619
   },
   "dimensions": {
     "lengthM": 94.7,
@@ -13,14 +13,14 @@
     "draughtM": 3.8
   },
   "machinery": {
-    "shaftHorsepower": 6000,
+    "shaftHorsepower": 6080,
     "shafts": 2,
     "boilers": 4,
     "maxSpeedKnots": 18.6,
     "diesel": true
   },
   "fuel": {
-    "tons": 270,
+    "tons": 263,
     "enduranceNmi": 6000,
     "atKnots": 12
   },
@@ -42,7 +42,7 @@
   "batteries": [
     {
       "gun": "usn-5in-38-mark-12",
-      "mounts": 2,
+      "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
       "antiAircraft": true
@@ -63,7 +63,7 @@
     },
     {
       "gun": "usn-20mm-70-oerlikon",
-      "mounts": 8,
+      "mounts": 4,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -76,8 +76,9 @@
   },
   "crew": 215,
   "sources": [
-    "Wikipedia, \"Barnegat-class seaplane tender\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 326-330: 310 ft 9 in by 41 ft 1 in, 12 ft 7 in; 1,695 tons standard, estimated, and 2,619 full; two shafts, diesels; two 5 in/38.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 430-434: 18.6 knots on trial; 6,080 shp; 1,965 barrels of diesel oil; one 5 in/38, two twin and one quadruple 40 mm.",
+    "Wikipedia, \"Barnegat-class seaplane tender\" (read 22 December 2026): four diesels; 6,000 nmi at 12 knots; four 20 mm in 1944; 215 men without the airmen."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE: the standard tons, 1,695 estimated in the 1942 book. The guns are 1945's; she was completed with two 5 in/38. The oil is her tanks' barrels of diesel oil at 314 gallons to the ton. UNSURE, not found: the boiler and engine rooms."
 }

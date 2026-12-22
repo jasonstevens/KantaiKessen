@@ -10,8 +10,8 @@
   "crew": 10,
   "cruiseKnots": 180,
   "maxKnots": 276,
-  "rangeNmi": 1740,
-  "radiusNmi": 700,
+  "rangeNmi": 1738,
+  "radiusNmi": 650,
   "bombs": {
     "kg": 227,
     "count": 8
@@ -22,7 +22,8 @@
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "J. Baugher, \"Boeing B-17E Fortress\": web.archive.org/web/2015id_/http://www.joebaugher.com/usaf_bombers/b17_8.html",
+    "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. VI, chapter 6 (tactical radius three-eighths to two-fifths of combat range): ibiblio.org/hyperwar/AAF/VI/AAF-VI-6.html"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-eighths of its range with its load (1,738 with 4,000 lb); the history gives later marks 600 to 700 statute miles."
 }

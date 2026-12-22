@@ -8,10 +8,10 @@
     "f4f-4"
   ],
   "crew": 1,
-  "cruiseKnots": 182,
-  "maxKnots": 362,
-  "rangeNmi": 880,
-  "radiusNmi": 340,
+  "cruiseKnots": 158,
+  "maxKnots": 354,
+  "rangeNmi": 882,
+  "radiusNmi": 350,
   "fixedGuns": [
     {
       "calibreMm": 12.7,
@@ -21,9 +21,9 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 9,
+  "airCombat": 9.5,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "US Navy, Bureau of Aeronautics, F4U-1 Airplane Characteristics and Performance, 1 March 1944, p. 1: wwiiaircraftperformance.org/f4u/f4u-1-acp.pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load, full internal fuel of 361 gallons (125 on 237). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

@@ -7,8 +7,8 @@
   "crew": 1,
   "cruiseKnots": 160,
   "maxKnots": 235,
-  "rangeNmi": 650,
-  "radiusNmi": 250,
+  "rangeNmi": 648,
+  "radiusNmi": 180,
   "fixedGuns": [
     {
       "calibreMm": 7.7,
@@ -18,10 +18,10 @@
   "flexibleGuns": 0,
   "armour": false,
   "selfSealingTanks": false,
-  "airCombat": 4,
+  "airCombat": 4.5,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Mitsubishi A5M\", specifications (A5M4), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "J. P. J. Matsuura, \"A5M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/a5m.htm",
+    "Wikipedia, \"Mitsubishi A5M\", revision 1384188781, weights."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: cruising speed, the day it entered service, armour and tank protection. Radius: 0.28 of its range with a drop tank (648, with its drop tank). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

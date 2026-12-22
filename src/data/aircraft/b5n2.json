@@ -10,8 +10,8 @@
   "crew": 3,
   "cruiseKnots": 140,
   "maxKnots": 204,
-  "rangeNmi": 530,
-  "radiusNmi": 250,
+  "rangeNmi": 1075,
+  "radiusNmi": 280,
   "bombs": {
     "kg": 800,
     "count": 1
@@ -23,8 +23,9 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Nakajima B5N\", specifications (B5N2), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "J. P. J. Matsuura, \"B5N\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/b5n.htm",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 301A (Kate 12): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Wikipedia, \"Battle of the Coral Sea\", revision 1389460980, the dusk strike of 7 May 1942 (12 dive bombers and 15 torpedo aircraft sent out to 280 nautical miles)."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: the 280 nautical miles it was sent out to at the Coral Sea; so the range is the greatest one."
 }

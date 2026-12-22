@@ -10,8 +10,8 @@
   "crew": 7,
   "cruiseKnots": 216,
   "maxKnots": 290,
-  "rangeNmi": 1500,
-  "radiusNmi": 600,
+  "rangeNmi": 1512,
+  "radiusNmi": 565,
   "bombs": {
     "kg": 250,
     "count": 3
@@ -23,7 +23,8 @@
   "selfSealingTanks": true,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "Wikipedia, \"Mitsubishi Ki-67\", revision 1367491096.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 554A (Peggy 1): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "Radius: three-eighths of its range with its load (1,512)."
 }

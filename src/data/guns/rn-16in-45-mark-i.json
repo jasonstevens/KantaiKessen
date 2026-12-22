@@ -8,16 +8,86 @@
       "kind": "armourPiercing",
       "weightKg": 929,
       "burstingChargeKg": 23.2,
-      "muzzleVelocityMps": 788
+      "muzzleVelocityMps": 770
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 929,
+      "burstingChargeKg": 75.3,
+      "muzzleVelocityMps": 770
     }
   ],
   "roundsPerMinute": 1.5,
   "maxRange": {
-    "yards": 39780,
+    "yards": 38000,
     "elevationDegrees": 40
   },
-  "published": [],
+  "published": [
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 2.3,
+      "angleOfFallDegrees": 2.5,
+      "strikingVelocityMps": 685
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.1,
+      "timeOfFlightSeconds": 13.4,
+      "angleOfFallDegrees": 5.9,
+      "strikingVelocityMps": 608
+    },
+    {
+      "rangeYards": 15000,
+      "elevationDegrees": 8.5,
+      "angleOfFallDegrees": 10.2,
+      "strikingVelocityMps": 542,
+      "sidePenetrationMm": 366,
+      "deckPenetrationMm": 50
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 12.5,
+      "timeOfFlightSeconds": 31.1,
+      "angleOfFallDegrees": 16.5,
+      "strikingVelocityMps": 490,
+      "sidePenetrationMm": 310,
+      "deckPenetrationMm": 72
+    },
+    {
+      "rangeYards": 25000,
+      "elevationDegrees": 17.5,
+      "angleOfFallDegrees": 24.6,
+      "strikingVelocityMps": 453,
+      "sidePenetrationMm": 261,
+      "deckPenetrationMm": 99
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 23.7,
+      "timeOfFlightSeconds": 54.7,
+      "angleOfFallDegrees": 33.5,
+      "strikingVelocityMps": 436,
+      "sidePenetrationMm": 224,
+      "deckPenetrationMm": 130
+    },
+    {
+      "rangeYards": 35000,
+      "elevationDegrees": 32.4,
+      "angleOfFallDegrees": 43.7,
+      "strikingVelocityMps": 443,
+      "sidePenetrationMm": 193,
+      "deckPenetrationMm": 165
+    },
+    {
+      "rangeYards": 37500,
+      "elevationDegrees": 39.2,
+      "timeOfFlightSeconds": 82.8,
+      "angleOfFallDegrees": 50.5,
+      "strikingVelocityMps": 458
+    }
+  ],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com/Weapons/WNBR_16-45_mk1.php, read 22 December 2026), Tony DiGiulian, \"16\"/45 (40.6 cm) Mark I\": APC Mark IB 2,048 lb with 51.2 lb burster, HE Mark IB 2,048 lb with 166 lb; 1.5 rounds a minute designed; ranges, times of flight and angles of fall for AP at 2,525 ft/s (770 m/s), about 38,000 yards at 40 degrees; side and deck penetration."
+  ],
+  "notes": "The velocity is the one the published range table is worked at, 770 m/s. A new gun gave 788 m/s and 39,090 yards with Mark I rifling, or 797 m/s and 39,780 yards with Mark II (same page). The high explosive shell's velocity is taken as the armour-piercing shell's, the weights being the same."
 }

@@ -15,11 +15,11 @@
   "machinery": {
     "shaftHorsepower": 6500,
     "shafts": 1,
-    "boilers": 2,
+    "boilers": 4,
     "maxSpeedKnots": 17
   },
   "fuel": {
-    "tons": 3300,
+    "tons": 3144,
     "enduranceNmi": 40000,
     "atKnots": 10
   },
@@ -48,15 +48,15 @@
     },
     {
       "gun": "km-3-7cm-83-sk-c30",
-      "mounts": 2,
+      "mounts": 1,
       "barrels": 2,
-      "placing": "sides",
+      "placing": "centreline",
       "antiAircraft": true
     },
     {
       "gun": "km-2cm-65-c30",
       "mounts": 4,
-      "barrels": 2,
+      "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -77,7 +77,9 @@
   },
   "crew": 349,
   "sources": [
-    "Wikipedia, \"German auxiliary cruiser Thor\" (read 12 December 2026), and the works it cites (Duffy 2001, pp. 94-103; Jackson 2000, pp. 71, 77; Rohwer and Hümmelchen 2005, pp. 154, 174, 181; Jordan 2006): converted from the Oldenburg-Portugiesische fruit ship Santa Cruz by Deutsche Werft; 3,862 GRT, 9,200 t; 122 m by 16.7 m, 7.1 m draught; an oil-fired steam turbine, 17 knots; 40,000 nm; complement 349; six 15 cm SK L/45, two twin 3.7 cm SK C/30, four twin 2 cm FlaK 30, four 53.3 cm tubes; one Arado Ar 196 A-1."
+    "Wikipedia, \"German auxiliary cruiser Thor\" (read 12 December 2026), and the works it cites (Duffy 2001, pp. 94-103; Jackson 2000, pp. 71, 77; Rohwer and Hümmelchen 2005, pp. 154, 174, 181; Jordan 2006): converted from the Oldenburg-Portugiesische fruit ship Santa Cruz by Deutsche Werft; 3,862 GRT, 9,200 t; 122 m by 16.7 m, 7.1 m draught; an oil-fired steam turbine, 17 knots; 40,000 nm; complement 349; six 15 cm SK L/45, two twin 3.7 cm SK C/30, four twin 2 cm FlaK 30, four 53.3 cm tubes; one Arado Ar 196 A-1.",
+    "\"KMS Thor Technical Information\" (oocities.org/pentagon/2833/kriegsmarine/raider/thor/thordata.html, a copy of a private site, read 22 December 2026): one geared turbine of 6,500 hp, four boilers, one shaft, 3,144 tons of oil, 40,000 nmi at 10 knots, 18 knots; one twin 3.7 cm, four single 2 cm, two twin torpedo tubes.",
+    "German Naval History, \"Thor\" (german-navy.de/kriegsmarine/ships/auxcruiser/thor/index.html, read 22 December 2026): 6,500 shp, 18 knots, 9,200 t; two 3.7 cm, four 2 cm, four torpedo tubes."
   ],
-  "notes": "Given as she sailed on her second cruise, 30 November 1941. Not on record and judged (UNSURE): the turbine's 6,500 shp and two boilers (from memory), the 3,300 t of oil (worked from 40,000 nm, taken at 10 knots, at about 20 t a day), the standard displacement (two thirds of the 9,200 t, as other merchant conversions in the data are given), the tubes' arrangement as two twin mounts and no reloads (the raiders carried spare torpedoes; how many Thor had is not read). The 2 cm guns are four twins as the article gives them (UNSURE: FlaK 30 was a single mount). Her Ar 196 A-1 flies as the data's A-3, there being no file for the A-1. Raiders carried mines; the data has no mines."
+  "notes": "Given as she sailed on her second cruise, 30 November 1941. The machinery, fuel, range and guns follow the technical page named below, which german-navy.de's figures bear out in all they share; Wikipedia gives twice the light guns, as twin mounts, but the 2 cm C/30 was a single mount. The two pages give 18 knots; Wikipedia's 17 is kept. Judged (UNSURE): the standard displacement (two thirds of the 9,200 t, as other merchant conversions in the data are given), one boiler room and one engine room, and no reloads for the tubes (the raiders carried spare torpedoes; how many Thor had is not read). Her Ar 196 A-1 flies as the data's A-3, there being no file for the A-1. Raiders carried mines; the data has no mines."
 }

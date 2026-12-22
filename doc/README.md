@@ -76,8 +76,10 @@ that zooms from the whole ocean down to a single formation.
 - Real time with pause and compression, not turns.
 - Staff: the player's side's AI runs whatever the player doesn't, and starts with convoys, submarines and routine
   patrols.
-- No server; saves stay in the browser, so a save made in one browser is not on another machine; an older save
-  format is refused. Saves are named by the player, with no limit on their number.
+- No server; saves stay in the browser, and go to another machine as a file; an older save format is refused. Saves
+  are named by the player, with no limit on their number.
+- Autosave and saves as files (both the user's to have, 22 December 2026): when an autosave is taken, how many are
+  kept, and how a file is checked and named (`doc/interface.md`, "Autosave" and "Saves as files").
 - Desktop browsers, English only, no sound.
 - The chart's extent (15°E to 66°W, 70°N to 60°S; widened by ten degrees north and south at the user's call, 5 December 2026, and east and west at the user's call to Cape Horn and the Cape of Good Hope, with the water east of the Americas' Pacific coast not sailable) and the navies included.
 - Named ships from destroyer escorts up; which craft count as small (patrol craft, minesweepers, submarine
@@ -110,8 +112,6 @@ that zooms from the whole ocean down to a single formation.
 
 - More start dates (Coral Sea, the Guadalcanal landings, 1944).
 - Mines.
-- An autosave (say, each day of the war and before closing the tab).
-- Saving a game to a file and loading it from one, to move a war between machines or keep it outside the browser.
 - Sound.
 - A replay of a finished battle or war on the chart.
 - Atlantic and Mediterranean theatres on the same engine.

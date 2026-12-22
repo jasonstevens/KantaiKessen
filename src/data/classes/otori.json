@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 840,
-    "fullLoadTons": 1040
+    "fullLoadTons": 1124
   },
   "dimensions": {
     "lengthM": 88.5,
-    "beamM": 8.2,
-    "draughtM": 2.8
+    "beamM": 8.18,
+    "draughtM": 2.86
   },
   "machinery": {
     "shaftHorsepower": 19000,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 30.5
   },
   "fuel": {
-    "tons": 150,
+    "tons": 245,
     "enduranceNmi": 4000,
     "atKnots": 14
   },
@@ -31,7 +31,7 @@
     "conningTower": 0
   },
   "layout": {
-    "boilerRooms": 1,
+    "boilerRooms": 2,
     "engineRooms": 1,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
@@ -68,7 +68,7 @@
   ],
   "batteries": [
     {
-      "gun": "ijn-13mm-76-type-93",
+      "gun": "ijn-25mm-60-type-96",
       "mounts": 1,
       "barrels": 2,
       "placing": "centreline",
@@ -88,10 +88,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 113,
+  "crew": 129,
   "sources": [
-    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"鴻型水雷艇\", and the works it cites (read 22 December 2026): 840 tons standard, 1,124 full load as designed, 88.5 m, 8.18 m beam, draught 2.86 m, 19,000 shp, two boilers, 30.5 knots, 245 tons of oil, 4,000 nmi at 14 knots, planned complement 129; three single 12 cm; one triple 53 cm mount and three torpedoes, no reloads; a twin 25 mm planned, but most completed with a single 40 mm; both turbines in one engine room.",
+    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 22 December 2026): two boilers, 19,000 shp."
   ],
-  "notes": "A torpedo boat. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A torpedo boat. The light gun is the twin 25 mm of the design, which Kari and Hato had by 1938; when the others changed their single 40 mm for it is not known (UNSURE). A room to each boiler is the Chidori class's (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

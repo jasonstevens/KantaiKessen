@@ -16,7 +16,7 @@
     "shaftHorsepower": 13000,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 20.9,
+    "maxSpeedKnots": 21.1,
     "diesel": true
   },
   "fuel": {
@@ -41,11 +41,11 @@
   "main": [],
   "batteries": [
     {
-      "gun": "ijn-14cm-50-3rd-year-type",
-      "mounts": 8,
+      "gun": "ijn-15cm-50-41st-year-type",
+      "mounts": 4,
       "barrels": 1,
       "placing": "sides",
-      "antiAircraft": false
+      "antiAircraft": true
     },
     {
       "gun": "ijn-8cm-40-3rd-year-type",
@@ -55,9 +55,9 @@
       "antiAircraft": true
     },
     {
-      "gun": "ijn-25mm-60-type-96",
+      "gun": "ijn-13mm-76-type-93",
       "mounts": 2,
-      "barrels": 2,
+      "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -78,8 +78,10 @@
   },
   "crew": 350,
   "sources": [
-    "Wikipedia, \"Hōkoku Maru-class ocean liner\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "combinedfleet.com, \"IJN Hokoku Maru: Tabular Record of Movement\" (Hokoku_t.htm, read 22 December 2026): from 30 August 1941 fitted with four 152 mm and two 76 mm guns, 13.2 mm machine guns and two 53 cm mounts.",
+    "Wikipedia, \"Aikoku Maru (1940)\", and the works it cites (read 22 December 2026): four 15 cm/50 41st Year Type, two 76 mm, two 13.2 mm and two twin 53 cm mounts in September 1941; two twin 25 mm added in 1942.",
+    "Wikipedia (Japanese), \"報国丸級貨客船\", and the works it cites (read 22 December 2026): 10,437 gross tons, 160.8 m, 20.2 m beam, draught 8.8 m, two diesels of 13,000 bhp, 21.1 knots.",
+    "Wikipedia, \"Hōkoku Maru-class ocean liner\", and the works it cites (read 22 December 2026): two E7K floatplanes in 1941; eight 14 cm in Aikoku Maru by March 1942."
   ],
-  "notes": "Tonnage is a judgement from her 10,438 gross tons. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As fitted out in September 1941. The entry gave eight 14 cm before, which came in 1942; the class article has eight 15 cm in October 1941, which the two ships' own records don't. Displacement is a judgement from her gross tonnage; fuel, endurance, crew and the mark of torpedo have no source read (UNSURE). A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

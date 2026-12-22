@@ -11,7 +11,7 @@
   "cruiseKnots": 200,
   "maxKnots": 355,
   "rangeNmi": 574,
-  "radiusNmi": 240,
+  "radiusNmi": 215,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -25,9 +25,9 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 9,
+  "airCombat": 10,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Wikipedia, \"Supermarine Spitfire (late Merlin-powered variants)\", revision 1373826417, maximum speed of the F Mk VIII."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: cruising speed, range, fixed guns, the day it entered service, armour and tank protection. Radius: three-eighths of its range (574, itself unsourced). Weight and power for the rating are the Mark V's. \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

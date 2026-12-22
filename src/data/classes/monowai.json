@@ -13,10 +13,10 @@
     "draughtM": 7.8
   },
   "machinery": {
-    "shaftHorsepower": 13000,
+    "shaftHorsepower": 14740,
     "shafts": 2,
     "boilers": 6,
-    "maxSpeedKnots": 19
+    "maxSpeedKnots": 18
   },
   "fuel": {
     "tons": 2000,
@@ -52,6 +52,13 @@
       "barrels": 1,
       "placing": "centreline",
       "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [],
@@ -61,8 +68,7 @@
   },
   "crew": 366,
   "sources": [
-    "Wikipedia, \"HMNZS Monowai (F59)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"HMNZS Monowai (F59)\" (read 22 December 2026): 158.2 m by 19.3 m; 10,852 gross tons; reciprocating engines with exhaust turbines, 14,740 bhp, two shafts; 18 knots; eight 6 in, two 3 in and six 20 mm; 366 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE, not found: the displacement, the draught, the boilers, the oil and the endurance. UNSURE, not found: the boiler and engine rooms."
 }

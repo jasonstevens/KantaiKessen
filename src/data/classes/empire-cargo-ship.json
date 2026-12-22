@@ -8,7 +8,7 @@
     "fullLoadTons": 13500
   },
   "dimensions": {
-    "lengthM": 136,
+    "lengthM": 129.5,
     "beamM": 17.4,
     "draughtM": 8.2
   },
@@ -64,7 +64,7 @@
     "cargoTons": 9500
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Empire ship\", \"Ocean ship\" (read 22 December 2026): 425 ft by 56 to 57 ft; about 10,000 tons deadweight; triple-expansion engine; 10 to 11 knots."
   ],
-  "notes": "A merchant type, not one class: the figures are those of a ship typical of it. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A merchant type, not one class: the dimensions are those of the standard ships. UNSURE, not found: the displacement, the horsepower, the boilers, the oil, the endurance, the guns and the crew. UNSURE, not found: the boiler and engine rooms."
 }
