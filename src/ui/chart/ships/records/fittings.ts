@@ -1,4 +1,5 @@
 import type { Part, Point } from '../record.ts'
+import { curve } from './curve.ts'
 
 /**
  * The fittings every Allied ship's plan draws alike (boats, floats, light guns, open gun shields, torpedo tubes,
@@ -7,6 +8,8 @@ import type { Part, Point } from '../record.ts'
  * Directions are in degrees from ahead, to starboard; `mirror` draws a fitting again on the port side.
  */
 export interface Fittings {
+  /** A pair of mooring bitts on their base plate, fore and aft: their middle, and the plate's length (about 7 feet on a large ship). */
+  bitts: (x: number, y: number, z: number, options?: { lengthFt?: number; across?: boolean; mirror?: boolean }) => Part[]
   /** A boat stowed fore and aft, her stem forward (aft if `aft`): her middle, length and beam. */
   boat: (x: number, y: number, z: number, lengthFt: number, beamFt: number, options?: { aft?: boolean; mirror?: boolean; square?: boolean }) => Part[]
   /** A Carley float lying flat, fore and aft (or across her): its middle, length and breadth. */
@@ -17,6 +20,8 @@ export interface Fittings {
   light: (x: number, y: number, z: number, dir: number, options?: { barrelFt?: number; mirror?: boolean }) => Part[]
   /** A gun in an open-backed shield on the centre line: its pivot, the shield's depth ahead of and behind it and half its breadth, and its muzzle's distance from the pivot, in feet. */
   shielded: (x: number, z: number, dir: 0 | 180, shape: { front: number; back: number; half: number; muzzle: number; heightFt?: number; barrels?: number[] }) => Part
+  /** A deck winch: its drum between its frames, on its bed, across her (or fore and aft): its middle, its size along her and across. */
+  winch: (x: number, y: number, z: number, alongFt: number, acrossFt: number, options?: { mirror?: boolean; fore?: boolean }) => Part[]
   /** A bank of torpedo tubes on the centre line, `count` abreast, from x to x, their mouths at the end `dir` points to. */
   tubes: (x0: number, x1: number, z: number, count: number, dir: 0 | 180, options?: { y?: number; pivot?: number; mirror?: boolean }) => Part[]
 }
@@ -25,18 +30,41 @@ export function fittings(planLengthFt: number): Fittings {
   const u = 100 / planLengthFt
   /** A boat's outline: a fine stem, a fuller stern. */
   const hullOf = (x: number, y: number, length: number, beam: number, way: 1 | -1, square: boolean): Point[] => {
-    const half: [number, number][] = square
+    const half: Point[] = curve(square
       ? [[-0.5, 0.36], [-0.44, 0.42], [-0.3, 0.47], [-0.1, 0.5], [0.1, 0.49], [0.25, 0.43], [0.36, 0.33], [0.44, 0.19], [0.48, 0.09], [0.5, 0]]
-      : [[-0.5, 0], [-0.48, 0.1], [-0.43, 0.23], [-0.34, 0.37], [-0.22, 0.46], [-0.05, 0.5], [0.12, 0.48], [0.26, 0.41], [0.37, 0.29], [0.45, 0.14], [0.5, 0]]
+      : [[-0.5, 0], [-0.48, 0.1], [-0.43, 0.23], [-0.34, 0.37], [-0.22, 0.46], [-0.05, 0.5], [0.12, 0.48], [0.26, 0.41], [0.37, 0.29], [0.45, 0.14], [0.5, 0]], 3)
     const side = half.map(([along, across]): Point => [x + way * along * length, y + across * beam])
     return [...side, ...half.filter(([, across]) => across > 0).map(([along, across]): Point => [x + way * along * length, y - across * beam]).reverse()]
   }
   return {
+    bitts(x, y, z, { lengthFt = 7, across = false, mirror = false } = {}) {
+      const half = (lengthFt * u) / 2
+      const [a, b] = across ? [half * 0.32, half] : [half, half * 0.32]
+      const [p, q] = across ? [0, half * 0.55] : [half * 0.55, 0]
+      return [
+        { kind: 'block', rect: [x - a, x + a, y - b, y + b], z0: z, z: z + 0.4, colour: 'steel', mirror },
+        { kind: 'block', circle: [x - p, y - q, half * 0.25], z0: z, z: z + 2.4, colour: 'upperLight', mirror },
+        { kind: 'block', circle: [x + p, y + q, half * 0.25], z0: z, z: z + 2.4, colour: 'upperLight', mirror },
+      ]
+    },
+    winch(x, y, z, alongFt, acrossFt, { mirror = false, fore = false } = {}) {
+      const a = (alongFt * u) / 2
+      const b = (acrossFt * u) / 2
+      const drum: [number, number, number, number] = fore ? [x - a * 0.72, x + a * 0.72, y - b * 0.42, y + b * 0.42] : [x - a * 0.42, x + a * 0.42, y - b * 0.72, y + b * 0.72]
+      const ends: [number, number, number, number][] = fore
+        ? [[x - a, x - a * 0.72, y - b * 0.8, y + b * 0.8], [x + a * 0.72, x + a, y - b * 0.8, y + b * 0.8]]
+        : [[x - a * 0.8, x + a * 0.8, y - b, y - b * 0.72], [x - a * 0.8, x + a * 0.8, y + b * 0.72, y + b]]
+      return [
+        { kind: 'block', rect: [x - a, x + a, y - b, y + b], z0: z, z: z + 0.5, colour: 'steel', mirror },
+        { kind: 'block', rect: drum, z0: z, z: z + 3, colour: 'upperLight', mirror },
+        ...ends.map((rect): Part => ({ kind: 'block', rect, z0: z, z: z + 3.8, colour: 'upper', mirror })),
+      ]
+    },
     boat(x, y, z, lengthFt, beamFt, { aft = false, mirror = false, square = false } = {}) {
       const way = aft ? -1 : 1
       return [
         { kind: 'block', poly: hullOf(x, y, lengthFt * u, beamFt * u, way, square), z0: z, z: z + 3.2, colour: 'boat', mirror },
-        { kind: 'block', poly: hullOf(x - way * 0.01 * lengthFt * u, y, lengthFt * u * 0.84, beamFt * u * 0.66, way, square), z0: z + 3.1, z: z + 3.3, colour: 'deck', mirror },
+        { kind: 'block', poly: hullOf(x - way * 0.01 * lengthFt * u, y, lengthFt * u * 0.84, beamFt * u * 0.72, way, square), z0: z + 3.1, z: z + 3.3, colour: 'deck', mirror },
       ]
     },
     float(x, y, z, lengthFt, widthFt, { across = false, mirror = false } = {}) {

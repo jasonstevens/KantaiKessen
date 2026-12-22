@@ -1045,6 +1045,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
 
+  // Three blueprints of USS Sandpiper's booklet laid together: her main deck, the superstructure deck over it and
+  // the pilot house over that, turned to dark lines on white. Heights are read by hand off the outboard profile.
+  lapwing: {
+    file: 'lapwing-archive-1937.png',
+    centre: 242,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   leander: {
     file: 'leander-fm-30-50-1943.jpg',
     blur: 1,

@@ -81,6 +81,7 @@ import { kitakami, kitakamiKaiten, kitakamiTransport } from './kitakami.ts'
 import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
 import { kuma } from './kuma.ts'
+import { lapwing } from './lapwing.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
 import { libertyShip } from './liberty-ship.ts'
@@ -275,6 +276,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'kitakami-transport': kitakamiTransport,
   kongo,
   kuma,
+  lapwing,
   leander,
   lexington,
   'liberty-ship': libertyShip,
