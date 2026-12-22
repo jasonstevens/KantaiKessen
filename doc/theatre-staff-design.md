@@ -4,6 +4,10 @@
 (`theatre-staff`, from main at `8b77fa63`). It is written for a builder who knows only the repository and this
 document.
 
+**Built on 22 and 23 December 2026**, in the order of section 7. The sections below are the design as it was written; where
+the build differs it says so under **As built** or **Mended**. What the wars show is in `doc/verification.md`, "The
+theatre staff, step by step".
+
 The aim (the work order of 22 December 2026): the theatre staff, each side's AI, which also runs what the player
 leaves to it, fights the war closer to history. Six things had to be covered, all listed as not built in `doc/ai.md`
 or shown wanting by the headless wars of `doc/verification.md`: an estimate of the enemy's fleet, wrong as history's

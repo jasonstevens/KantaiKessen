@@ -677,6 +677,189 @@ After each step of that design's build four wars are watched for 150 days: from 
 seeds 1 and 2 of each. Two seeds show faults, not balance: a figure that moves by half between them says nothing about
 which side is favoured.
 
+#### The steps, 150 days each
+
+"Before" is main at `63fa7681`; the columns are in the order the steps were built. "By night off a contested base":
+warships of both sides within 50 miles of a base with men of both sides on it. The columns are the code as each step
+was first committed; step 10 was not watched from June 1942. "Mended" is the whole staff after what the next part
+tells of.
+
+| 8 June 1942, seed 1 | Before | 1 | 7 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | Mended |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ships sunk, Allied and Japanese | 216, 77 | 85, 39 | 85, 39 | 69, 13 | 77, 23 | 90, 28 | 109, 26 | 111, 37 | 117, 36 | 96, 28 |   | 132, 37 |
+| of them merchant ships | 148, 28 | 80, 22 | 80, 22 | 65, 11 | 69, 16 | 74, 16 | 79, 20 | 82, 24 | 80, 28 | 62, 7 |   | 79, 17 |
+| Bases taken by either side | 17 | 7 | 7 | 9 | 9 | 8 | 11 | 15 | 10 | 11 |   | 11 |
+| Engagements with fire between warships alone, and by night off a contested base | 4, 1 | 1, 0 | 0, 0 | 0, 0 | 0, 0 | 2, 0 | 2, 2 | 0, 0 | 6, 4 | 2, 6 |   | 3, 3 |
+| Oilers sent to a force out of fuel, and sunk | 134, 43 | 0, 0 | 0, 0 | 1, 0 | 0, 0 | 1, 0 | 0, 0 | 2, 0 | 0, 0 | 1, 0 |   | 6, 0 |
+| Sorties after a contact, and by one ship | 190, 56 | 9, 0 | 9, 0 | 2, 0 | 4, 0 | 2, 0 | 1, 0 | 2, 0 | 1, 0 | 4, 0 |   | 5, 0 |
+| Landings of under 1,000 men on over 2,500 | 5 of 11 | 3 of 9 | 3 of 9 | 0 of 2 | 0 of 3 | 0 of 3 | 0 of 4 | 0 of 4 | 0 of 5 | 0 of 4 |   | 0 of 7 |
+| Carrier forces with one carrier | 1 of 7 | 1 of 3 | 1 of 3 | 0 of 3 | 2 of 7 | 2 of 9 | 3 of 9 | 3 of 9 | 1 of 10 | 1 of 6 |   | 3 of 8 |
+| Longest spell with both sides ashore, days | 17.0 | 11.0 | 11.0 | 8.6 | 15.0 | 10.5 | 19.9 | 35.4 | 23.9 | 22.3 |   | 28.9 |
+| Runs, and bombardments | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 9, 0 | 4, 5 | 7, 13 |   | 2, 3 |
+
+| 8 June 1942, seed 2 | Before | 1 | 7 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | Mended |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ships sunk, Allied and Japanese | 198, 64 | 81, 46 | 81, 46 | 86, 17 | 91, 17 | 113, 34 | 107, 32 | 101, 21 | 93, 17 | 81, 45 |   | 117, 31 |
+| of them merchant ships | 148, 27 | 73, 31 | 73, 31 | 80, 14 | 81, 6 | 84, 23 | 83, 24 | 79, 9 | 72, 9 | 42, 23 |   | 82, 17 |
+| Bases taken by either side | 10 | 8 | 8 | 9 | 8 | 9 | 9 | 10 | 10 | 8 |   | 12 |
+| Engagements with fire between warships alone, and by night off a contested base | 3, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 2, 0 | 0, 0 | 0, 0 | 5, 9 |   | 1, 0 |
+| Oilers sent to a force out of fuel, and sunk | 153, 66 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 1, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |   | 0, 0 |
+| Sorties after a contact, and by one ship | 161, 49 | 7, 0 | 7, 0 | 7, 0 | 2, 0 | 2, 0 | 1, 0 | 4, 0 | 2, 0 | 2, 0 |   | 1, 0 |
+| Landings of under 1,000 men on over 2,500 | 5 of 11 | 1 of 8 | 1 of 8 | 0 of 1 | 0 of 2 | 1 of 3 | 0 of 2 | 0 of 2 | 0 of 2 | 1 of 5 |   | 0 of 5 |
+| Carrier forces with one carrier | 1 of 4 | 1 of 4 | 1 of 4 | 1 of 3 | 3 of 7 | 2 of 6 | 2 of 7 | 3 of 5 | 3 of 5 | 1 of 10 |   | 3 of 10 |
+| Longest spell with both sides ashore, days | 10.0 | 10.0 | 10.0 | 11.0 | 14.5 | 8.0 | 9.0 | 9.5 | 9.5 | 24.9 |   | 21.3 |
+| Runs, and bombardments | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 3 | 1, 3 |   | 0, 2 |
+
+| 8 December 1941, seed 1 | Before | 1 | 7 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | Mended |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ships sunk, Allied and Japanese | 110, 304 | 63, 288 | 75, 208 | 60, 245 | 65, 169 | 83, 218 | 133, 187 | 168, 135 | 175, 163 | 133, 159 | 195, 124 | 203, 132 |
+| of them merchant ships | 56, 226 | 42, 230 | 40, 183 | 24, 204 | 33, 129 | 26, 179 | 64, 150 | 112, 103 | 88, 134 | 57, 125 | 125, 88 | 105, 102 |
+| Bases taken by either side | 45 | 25 | 23 | 26 | 31 | 36 | 33 | 23 | 18 | 55 | 48 | 59 |
+| Engagements with fire between warships alone, and by night off a contested base | 3, 6 | 5, 0 | 7, 2 | 1, 0 | 5, 0 | 14, 9 | 7, 6 | 13, 19 | 27, 13 | 25, 25 | 11, 1 | 19, 9 |
+| Oilers sent to a force out of fuel, and sunk | 57, 10 | 1, 0 | 0, 0 | 0, 0 | 2, 0 | 1, 0 | 2, 2 | 4, 0 | 1, 0 | 9, 1 | 10, 2 | 2, 0 |
+| Sorties after a contact, and by one ship | 177, 48 | 33, 0 | 50, 0 | 23, 0 | 26, 0 | 17, 0 | 11, 0 | 5, 0 | 7, 0 | 6, 0 | 5, 0 | 4, 0 |
+| Landings of under 1,000 men on over 2,500 | 1 of 29 | 0 of 17 | 1 of 20 | 0 of 23 | 0 of 22 | 1 of 29 | 0 of 20 | 0 of 17 | 0 of 14 | 0 of 26 | 1 of 32 | 0 of 31 |
+| Carrier forces with one carrier | 7 of 8 | 4 of 8 | 3 of 8 | 16 of 18 | 9 of 13 | 6 of 18 | 2 of 14 | 4 of 9 | 1 of 6 | 4 of 17 | 4 of 12 | 2 of 13 |
+| Longest spell with both sides ashore, days | 51.6 | 45.4 | 24.3 | 53.6 | 71.6 | 50.3 | 63.1 | 150.0 | 150.0 | 128.0 | 28.3 | 34.5 |
+| Runs, and bombardments | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 60, 0 | 102, 38 | 95, 24 | 14, 34 | 5, 34 |
+
+| 8 December 1941, seed 2 | Before | 1 | 7 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | Mended |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ships sunk, Allied and Japanese | 116, 245 | 55, 182 | 78, 246 | 75, 253 | 62, 148 | 71, 227 | 77, 167 | 177, 174 | 186, 190 | 120, 116 | 165, 115 | 195, 147 |
+| of them merchant ships | 57, 186 | 23, 162 | 42, 219 | 36, 209 | 35, 99 | 22, 191 | 22, 122 | 102, 133 | 131, 140 | 72, 79 | 88, 78 | 92, 111 |
+| Bases taken by either side | 69 | 21 | 28 | 25 | 36 | 38 | 51 | 35 | 43 | 24 | 43 | 66 |
+| Engagements with fire between warships alone, and by night off a contested base | 19, 3 | 3, 0 | 3, 4 | 6, 0 | 1, 1 | 12, 3 | 12, 5 | 28, 34 | 19, 26 | 16, 14 | 18, 11 | 9, 5 |
+| Oilers sent to a force out of fuel, and sunk | 56, 5 | 0, 0 | 3, 0 | 3, 0 | 1, 0 | 0, 0 | 1, 0 | 5, 0 | 8, 0 | 4, 0 | 5, 0 | 2, 0 |
+| Sorties after a contact, and by one ship | 157, 35 | 27, 0 | 36, 0 | 35, 0 | 34, 0 | 11, 0 | 13, 0 | 4, 0 | 4, 0 | 5, 0 | 4, 0 | 1, 0 |
+| Landings of under 1,000 men on over 2,500 | 0 of 32 | 3 of 24 | 0 of 23 | 0 of 21 | 0 of 23 | 3 of 24 | 0 of 24 | 1 of 24 | 0 of 23 | 1 of 20 | 0 of 23 | 0 of 26 |
+| Carrier forces with one carrier | 7 of 10 | 3 of 6 | 5 of 8 | 3 of 8 | 5 of 11 | 11 of 15 | 10 of 23 | 3 of 16 | 10 of 15 | 2 of 7 | 1 of 11 | 1 of 6 |
+| Longest spell with both sides ashore, days | 49.5 | 22.6 | 45.3 | 35.3 | 54.8 | 47.5 | 38.1 | 138.5 | 135.3 | 72.2 | 127.3 | 134.6 |
+| Runs, and bombardments | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 249, 0 | 60, 30 | 21, 42 | 61, 18 | 4, 35 |
+
+- **Oilers and lone ships (step 1).** Oilers sent after a force out of fuel fell from 134 and 153 in the June wars to
+  none, and from 57 and 56 in the December ones to 1 and none. No ship goes out alone after a contact, where 35 to 56
+  did.
+- **Hopeless landings (step 2).** Landings of under 1,000 men on more than 2,500 are nearly gone, though not wholly: a
+  belief can be wrong, and is.
+- **The fight at sea (steps 4 to 9).** From June 1942 warships met by night off a contested base 6 and 9 times in 150
+  days after step 9, against 1 and none before; the design looked for 3 to 10. With the mended staff it is 3 and none.
+  From December 1941 it is 9 and 5, against 6 and 3 before.
+
+Where they depart from the design's ranges: runs in the June wars, 7 and 1 after step 9 and 2 and none mended, where
+20 to 60 were looked for (the staff sends transports when it can); and few cruisers near a contested base, one to five
+a side on an average day after step 9, where four or more were; mended, 0.4 Allied and 2.0 Japanese at Guadalcanal in
+June, seed 1. Men are still ashore against each other for months at a base neither side can win: Manila for 135 days
+in one December war. Two measures of 8.1 are not in the observer: how many runs land what they carry, and claims
+against sinkings.
+
+#### Japan's advance and the Allies' reliefs (23 December 2026)
+
+The first build of the staff held Japan's landings for battleships far off and stopped the Allies' reliefs; what was
+wrong and how it was mended is in `doc/theatre-staff-design.md`, 3.2, 3.7, 3.9 and 3.10. The wars are from 8 December
+1941, 180 days, three seeds: "before" is main at `63fa7681`, without the theatre staff; "as built" is the mended
+staff. A base is given the first day it is Japan's, and – where it never was. "Score" is Japan against history, bases
+and ships.
+
+| Day it fell | History | before, 1 | before, 2 | before, 3 | as built, 1 | as built, 2 | as built, 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Guam | 2 | 13 | 53 | 13 | 3 | 3 | 3 |
+| Hong Kong | 17 | 17 | 16 | 17 | 14 | 14 | 13 |
+| Manila | 25 | – | 42 | 51 | 46 | – | 41 |
+| Rabaul | 46 | 58 | 49 | 47 | 45 | 119 | 52 |
+| Balikpapan | 47 | 65 | 79 | 56 | 69 | 53 | 50 |
+| Singapore | 69 | – | – | – | – | – | – |
+| Batavia | 87 | – | – | 80 | – | – | 87 |
+| Surabaya | 90 | – | 94 | 83 | – | – | 91 |
+| Rangoon | 90 | – | – | – | – | – | 126 |
+| Score on day 30 | 0 | 1.8 | −39.8 | −14 | 17.9 | 20.4 | 10.4 |
+| Score on day 60 | 0 | −29.6 | −40.1 | −16.1 | 15.9 | 3.1 | 3.8 |
+| Score on day 90 | 0 | −131 | −98 | −67.8 | −47 | −64.3 | −36.5 |
+| Score on day 120 | 0 | −170.5 | −91 | −84.7 | −60.5 | −60.3 | −43 |
+| Score on day 150 | 0 | −210.2 | −119.4 | −123.7 | −88.5 | −102.8 | −99 |
+| Score on day 180 | 0 | −192.2 | −138.8 | −111.1 | −67 | −77.5 | −58 |
+
+Forces that sailed with men for a base of the Allies' own, by the month they sailed:
+
+| Allied forces taking men, by month | before, 1 | before, 2 | before, 3 | as built, 1 | as built, 2 | as built, 3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| December 1941 | 6 | 6 | 7 | 5 | 4 | 4 |
+| January 1942 | 1 | 1 | 0 | 9 | 20 | 1 |
+| February 1942 | 1 | 1 | 2 | 15 | 10 | 11 |
+| March 1942 | 5 | 1 | 2 | 16 | 8 | 17 |
+| April 1942 | 1 | 1 | 0 | 5 | 1 | 1 |
+| May 1942 | 0 | 0 | 0 | 0 | 1 | 0 |
+| June 1942 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+What the three pairs show, and don't:
+
+- **Japan's advance keeps to history for two months and falls behind in the third**, where main was behind by the
+  second: on day 90 the score is −47, −64 and −37 against −131, −98 and −68, and on day 180 −67, −78 and −58 against
+  −192, −139 and −111. The first build of the staff, before the mend, was no better than main in the two seeds played:
+  −95 and −107 on day 90. All three pairs go the same way; how large the gain is, three can't say.
+- **Singapore never falls, in main or now, and Rangoon once in six wars.** That is older than the staff (its first
+  build took Singapore once, on day 106). It wants 33,000 to 60,000 men ashore at once, more than Japan has with ships
+  to carry them near it. In history they came overland from Singora, and the game has no fighting between bases. In
+  the war looked at on day 120 (seed 1) 13,000 men at Kuantan and 9,000 at Penang waited for troopships, which are
+  held for Singapore's aircraft and for battleships believed at Surabaya and Trincomalee.
+- **Manila falls three weeks late or not at all.** The fighting ashore is slow to end; its rate (`DAILY_LOSS`) was not
+  this design's to change.
+- **Japan's ships are lost faster than history's from the third month**, fleet carriers above all: 2, 2 and 4 by day
+  180. Level bombers hit moving ships far more often than they did in history. In main the staff knew where every
+  enemy aircraft was and kept its carriers clear; now it believes, and is sometimes wrong. The hit model is not the
+  staff's.
+- **The Allies' reliefs go on**: 50, 44 and 34 forces sail with men in 180 days, against 14, 11 and 11 before. They
+  all but stop in April and May, when no strip waits for builders and little is due to move, and go on again from June
+  1942 in the longer wars (below). Of the 134 troopships the Allies begin with, 31, 35 and 60 are sunk by day 60,
+  where 72, 77 and 97 were before empty ones, builders and reliefs at sea were weighed.
+
+#### Wars of 600 days (23 December 2026)
+
+The four wars of 5 December again, with the mended staff. Each cell is the run, with history for the same days in
+brackets. No ship was found on land in any.
+
+| Lost in 600 days: the run (history) | 8 December 1941, seed 1 | 8 December 1941, seed 2 | 8 December 1941, seed 3 | 8 June 1942, seed 1 |
+| --- | --- | --- | --- | --- |
+| Allied fleet carriers | 6 (4) | 3 (4) | 2 (4) | 5 (2) |
+| Allied light carriers | 0 (1) | 0 (1) | 0 (1) | 2 (0) |
+| Allied battleships | 1 (1) | 1 (1) | 1 (1) | 1 (0) |
+| Allied battlecruisers | 0 (1) | 0 (1) | 1 (1) | 0 (0) |
+| Allied heavy cruisers | 13 (10) | 10 (10) | 14 (10) | 13 (6) |
+| Allied light cruisers | 12 (6) | 18 (6) | 16 (6) | 10 (3) |
+| Allied destroyers | 93 (44) | 104 (44) | 70 (44) | 63 (27) |
+| Allied submarines | 19 (17) | 7 (17) | 14 (17) | 3 (17) |
+| Japanese fleet carriers | 4 (4) | 2 (4) | 4 (4) | 2 (0) |
+| Japanese light carriers | 3 (2) | 1 (2) | 2 (2) | 3 (1) |
+| Japanese battleships | 2 (3) | 3 (3) | 5 (3) | 4 (4) |
+| Japanese battlecruisers | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| Japanese heavy cruisers | 6 (4) | 7 (4) | 4 (4) | 4 (3) |
+| Japanese light cruisers | 6 (3) | 14 (3) | 11 (3) | 5 (5) |
+| Japanese destroyers | 75 (43) | 76 (43) | 67 (43) | 34 (52) |
+| Japanese submarines | 13 (32) | 5 (32) | 8 (32) | 14 (41) |
+| Merchant ships lost, Allied and Japanese | 129 and 229 | 164 and 199 | 157 and 196 | 108 and 90 |
+| Bases held at the end, Allied and Japanese | 93 and 143 | 89 and 147 | 84 and 152 | 83 and 153 |
+| Japan against history at the end (bases, ships) | −106.6 (−71, −35.6) | −64.1 (−44, −20.1) | −76.9 (−25, −51.9) | 37.1 (22, 15.1) |
+| Seconds to run, four at once | 2999.6 | 2973.1 | 2946.0 | 2526.8 |
+
+Against what the design expected (`doc/theatre-staff-design.md`, 8.2):
+
+- **Three wars of four end worse than −60, the most that was to be allowed**: −107, −64 and −77, all from December
+  1941. Before the mend the first two of them had ended at −33 and −47 (the third was stopped), so the better first
+  six months are not kept, and four wars can't say whether the end is worse by rule or by seed. In the worst, seed 1,
+  71 of the 107 points are bases: Singapore, Java and Rangoon are never taken, for want of men who can be brought to
+  them, and the score has stood between −87 and −118 since July 1942. In seed 3, 52 of the 77 are ships.
+- **The war from June 1942 ends at +37 for Japan**, 22 of it bases.
+- **Far too many destroyers are lost**: the Allies 93, 104, 70 and 63, where 25 to 50 (15 to 35 from June 1942) were
+  expected and history lost 44 (27); Japan 75, 76 and 67 against 43, but 34 against 52 from June 1942. Most of the
+  Allies' go to torpedoes. The cause was not looked for.
+- **Allied heavy cruisers** at 13, 10, 14 and 13 are above the range (5 to 12; 3 to 8 from June 1942), where they had
+  been far below it on 5 December. Japan's, 6, 7, 4 and 4, are in it.
+- **Japanese battleships** at 2, 3, 5 and 4: history's 3, or near it.
+- **Fleet carriers**: Japan 4, 2, 4 and 2, the Allies 6, 3, 2 and 5. The spread between seeds is smaller than on 5
+  December for Japan (5, 0, 1 and 1 then) and no smaller for the Allies.
+- **Merchant ships**: the Allies lose 108 to 164, where fewer than on 5 December (31 to 60) were expected. The cause
+  was not looked for.
+- The Allies' reliefs run on through the whole of each war, in most months from June 1942.
+
 ### Bases (22 December 2026)
 
 What `bases-design.md` built, measured with `--bases`, which adds to a war's end how the bases served it. "The staff alone"
