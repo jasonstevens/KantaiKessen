@@ -26,6 +26,12 @@ export interface AirBench {
   /** Bases in it and who holds them. */
   bases: { id: string; side: Side }[]
   groups: { home: Home; side: Side; squadrons: [name: string, aircraft: string, count: number, experience: Experience][] }[]
+  /**
+   * What each side knew at dawn: a force of the other side's, by name, reported so many hours before the bench opens
+   * where it stands at the opening, no better made out than that ships were there, and not held since. Too old to
+   * strike on, and what a staff points its search at.
+   */
+  known?: { side: Side; force: string; hoursOld: number }[]
   /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
   opening: { home: Home; side: Side; squadrons: [name: string, count: number][]; target: FlightTarget }[]
 }
@@ -38,11 +44,11 @@ const G: Experience = 'green'
 /** One per line, in name order. */
 export const AIR_BENCHES: Record<string, AirBench> = {
   coralSea: {
-    name: 'Coral Sea, 7 and 8 May 1942',
-    recorded: 'Shoho sunk on the 7th and Shokaku bombed out of action on the 8th; Lexington lost and Yorktown bombed, with Neosho and Sims sunk; Japan lost about 90 aircraft and the United States about 70',
+    name: 'Coral Sea, 7 May 1942',
+    recorded: 'Shoho sunk; Neosho and Sims sunk, taken for a carrier and a cruiser; neither carrier force found the other',
     // Dawn on the 7th in the Coral Sea (GMT+11).
     time: timeFromGmt(1942, 5, 6, 19, 30),
-    hours: 38,
+    hours: 14,
     forces: [
       { side: 'japan', name: 'Carrier Striking Force', position: { lat: -13.3, lon: 158 }, heading: 180, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
       { side: 'japan', name: 'Main Force', position: { lat: -10.5, lon: 152.7 }, heading: 150, speedKnots: 16, ships: ['shoho', 'aoba', 'kako', 'kinugasa', 'furutaka', 'sazanami'] },
@@ -61,6 +67,40 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { baseId: 'tulagi' }, side: 'japan', squadrons: [['Yokohama Air Group', 'h6k4', 6, T]] },
       { home: { baseId: 'port-moresby' }, side: 'allies', squadrons: [['8th Pursuit Group', 'p-39d', 20, G], ['19th Bombardment Group', 'b-17e', 8, T]] },
     ],
+    // Fletcher searched toward the ships "reported to be heading for Port Moresby through Jomard Passage", of which
+    // there had been no word since the previous afternoon (Combat Narrative: The Battle of the Coral Sea).
+    known: [{ side: 'allies', force: 'Main Force', hoursOld: 14 }],
+    opening: [],
+  },
+  coralSea8: {
+    name: 'Coral Sea, 8 May 1942',
+    recorded: 'Lexington lost and Yorktown bombed; Shokaku bombed out of action; each side found the other about 08:20',
+    // Six in the morning in the Coral Sea (GMT+11).
+    time: timeFromGmt(1942, 5, 7, 19, 0),
+    hours: 14,
+    // Run back to 06:00 from the Combat Narrative's fixes: Task Force 17 at 08:00 at 14°25' S, 154°31' E on course
+    // 125°; the Japanese carriers at 08:20 at 11°51' S, 156°04' E, "standing south at high speed". The speeds are
+    // judgement.
+    forces: [
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -10.9, lon: 156.07 }, heading: 180, speedKnots: 25, ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -14.15, lon: 154.05 }, heading: 125, speedKnots: 15, ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
+    ],
+    bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
+    // The 7th's groups less its losses. No source opened gives each squadron's strength at dawn: these are judgement,
+    // consistent with what flew that day (Yorktown's strike of 6 fighters, 24 dive bombers and 9 torpedo planes with
+    // eight fighters more on patrol; Japan's of 18 fighters, 33 dive bombers and 18 torpedo planes after seven
+    // torpedo planes had gone on search).
+    groups: [
+      { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 18, V], ['Shokaku bomber unit', 'd3a1', 17, V], ['Shokaku attack unit', 'b5n2', 15, V]] },
+      { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 19, V], ['Zuikaku bomber unit', 'd3a1', 17, V], ['Zuikaku attack unit', 'b5n2', 16, V]] },
+      { home: { shipId: 'yorktown' }, side: 'allies', squadrons: [['VF-42', 'f4f-3', 15, T], ['VB-5', 'sbd-3', 17, T], ['VS-5', 'sbd-3', 16, T], ['VT-5', 'tbd-1', 12, T]] },
+      { home: { shipId: 'lexington' }, side: 'allies', squadrons: [['VF-2', 'f4f-3', 19, T], ['VB-2', 'sbd-3', 17, T], ['VS-2', 'sbd-3', 16, T], ['VT-2', 'tbd-1', 12, T]] },
+      { home: { baseId: 'rabaul' }, side: 'japan', squadrons: [['Tainan Air Group', 'a6m2', 18, V], ['4th Air Group', 'g4m1', 14, T], ['Genzan Air Group', 'g3m2', 16, T]] },
+      { home: { baseId: 'tulagi' }, side: 'japan', squadrons: [['Yokohama Air Group', 'h6k4', 5, T]] },
+      { home: { baseId: 'port-moresby' }, side: 'allies', squadrons: [['8th Pursuit Group', 'p-39d', 20, G], ['19th Bombardment Group', 'b-17e', 8, T]] },
+    ],
+    // Each had struck at or searched for the other the day before.
+    known: [{ side: 'allies', force: 'Carrier Striking Force', hoursOld: 12 }, { side: 'japan', force: 'Task Force 17', hoursOld: 12 }],
     opening: [],
   },
   easternSolomons: {
@@ -149,6 +189,12 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     for (const [name, aircraft, count, experience] of group.squadrons) state.squadrons.push({ id: state.nextId++, side: group.side, name, aircraft, home: { ...group.home }, strength: count, experience, servicing: [] })
   }
   addFloatplanes(state, world.data)
+  for (const report of bench.known ?? []) {
+    const taskForce = state.taskForces.find(candidate => candidate.name === report.force)
+    if (!taskForce) throw new Error(`The bench knows of a force it doesn't have: "${report.force}".`)
+    const seen = bench.time - report.hoursOld * 3600
+    state.contacts.push({ id: state.nextId++, side: report.side, taskForceId: taskForce.id, level: 'detected', by: 'aircraft', firstSeen: seen, lastSeen: seen, held: false, position: { ...taskForce.position }, estimate: { count: taskForce.shipIds.length } })
+  }
   for (const strike of bench.opening) {
     const parts = strike.squadrons.map(([name, count]) => ({ squadronId: state.squadrons.find(squadron => squadron.name === name)?.id ?? -1, count }))
     const flight = planFlight(state, world, strike.side, { mission: strike.target.baseId === undefined ? 'strike' : 'baseAttack', parts, target: strike.target })
@@ -166,21 +212,42 @@ export interface AirOutcome {
   carriersOut: number
   bombHits: number
   torpedoHits: number
+  /** Of those, the hits on ships with a flight deck. */
+  carrierBombHits: number
+  carrierTorpedoHits: number
   aircraftLost: number
 }
 
-/** Plays an air bench through and counts what became of each side. */
-export function runAirBench(world: World, state: SimState, hours: number): Record<Side, AirOutcome> {
+function noOutcome(aircraft: number): AirOutcome {
+  return { sunk: [], carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, carrierBombHits: 0, carrierTorpedoHits: 0, aircraftLost: aircraft }
+}
+
+/** Whether a ship is a carrier: one with a flight deck. */
+export function isCarrier(world: World, shipId: string): boolean {
+  return world.data.classes[shipRecord(world.data, shipId)?.class ?? '']?.aircraft.flightDeck !== undefined
+}
+
+/** Plays an air bench through and counts what became of each side. `watch` is called once a minute of the war, if given. */
+export function runAirBench(world: World, state: SimState, hours: number, watch?: () => void): Record<Side, AirOutcome> {
   const before: Record<Side, number> = { allies: 0, japan: 0 }
   for (const squadron of state.squadrons) before[squadron.side] += squadron.strength
-  advanceSeconds(state, world, hours * 3600)
-  const outcome: Record<Side, AirOutcome> = { allies: { sunk: [], carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, aircraftLost: before.allies }, japan: { sunk: [], carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, aircraftLost: before.japan } }
+  if (watch) {
+    for (let minute = 0; minute < hours * 60; minute++) {
+      advanceSeconds(state, world, 60)
+      watch()
+    }
+  } else advanceSeconds(state, world, hours * 3600)
+  const outcome: Record<Side, AirOutcome> = { allies: noOutcome(before.allies), japan: noOutcome(before.japan) }
   for (const squadron of state.squadrons) outcome[squadron.side].aircraftLost -= squadron.strength
   for (const ship of state.ships) {
-    const carrier = world.data.classes[shipRecord(world.data, ship.id)?.class ?? '']?.aircraft.flightDeck !== undefined
+    const carrier = isCarrier(world, ship.id)
     const side = outcome[ship.side]
     side.bombHits += ship.damage?.bombHits ?? 0
     side.torpedoHits += ship.damage?.torpedoHits ?? 0
+    if (carrier) {
+      side.carrierBombHits += ship.damage?.bombHits ?? 0
+      side.carrierTorpedoHits += ship.damage?.torpedoHits ?? 0
+    }
     if (ship.sunk) {
       side.sunk.push(ship.id)
       if (carrier) side.carriersSunk++

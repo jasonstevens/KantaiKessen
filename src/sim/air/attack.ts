@@ -167,7 +167,7 @@ export interface AttackResult {
 const HANGAR_LOAD: Record<Side, number> = { allies: 0.1, japan: 0.3 }
 
 /** How much of what would burn a carrier has aboard, 0 to 1: aircraft fuelled and armed and not yet off, those just down, and those below. */
-function aircraftAboard(state: SimState, shipId: string, side: Side): number {
+export function aircraftAboard(state: SimState, shipId: string, side: Side): number {
   const key = homeKey({ shipId })
   let armed = 0
   for (const squadron of state.squadrons) {
