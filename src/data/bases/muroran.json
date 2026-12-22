@@ -12,6 +12,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
   "sources": [
     "Position checked against Wikipedia, \"Muroran\" (https://en.wikipedia.org/wiki/Muroran): 42.317, 140.967, 2 nautical miles away.",
     "Still from memory, with no source found: the kind of port it was: UNSURE."

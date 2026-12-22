@@ -22,6 +22,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -56,7 +60,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Kolombangara\" (https://en.wikipedia.org/wiki/Kolombangara): -7.967, 157.067, 11 nautical miles away.",
     "H. I. Shaw and D. T. Kane, Isolation of Rabaul (History of U.S. Marine Corps Operations in World War II, vol. 2, https://www.ibiblio.org/hyperwar/USMC/II/index.html), p. 48: Vila's strip guarded by the 58th Field Antiaircraft Battalion, less a battery, and two machine cannon companies.",
-    "Still from memory, with no source found: the kind of port it was, the days it changed hands, its airfield and the day it was usable: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands, its airfield and the day it was usable: UNSURE.",
+    "Ground: Wikipedia, \"Kolombangara\" (https://en.wikipedia.org/wiki/Kolombangara), opened 22 December 2026: a volcano, Mount Veve."
   ],
   "notes": "The units are on record, their numbers of guns and the day are my estimate."
 }

@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -97,7 +101,8 @@
     "Position checked against Wikipedia, \"Wotje Airport\" (https://en.wikipedia.org/wiki/Wotje_Airport): 9.458, 170.239, less than a mile away.",
     "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/WWII/Wotje.html): six 15 cm and two 12 cm coast guns, six twin 12.7 cm mounts, about ninety anti-aircraft guns, two runways, the longer 5,000 feet, and a radar set seeing 50 miles; the base begun late in 1939.",
     "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): its guns by kind.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Wotje Atoll\" (https://en.wikipedia.org/wiki/Wotje_Atoll), opened 22 December 2026: a coral atoll of 75 islands, about 8 square kilometres in all."
   ],
   "notes": "The days its guns were in place were not found: the start of 1943 is my estimate. Machine guns under 12.7 mm and field guns are left out. The 12.7 cm guns are taken as so many twin mounts, as the table heads them; if it counts barrels, they are half as many."
 }

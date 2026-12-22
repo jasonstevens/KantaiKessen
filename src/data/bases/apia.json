@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -20,7 +24,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Apia\" (https://en.wikipedia.org/wiki/Apia): -13.833, -171.750, 1 nautical mile away.",
     "Wikipedia, \"Faleolo International Airport\" (https://en.wikipedia.org/wiki/Faleolo_International_Airport): the runway, 4,000 feet, finished in July 1942 and lengthened to 6,000 in March 1943.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Upolu\" (https://en.wikipedia.org/wiki/Upolu), opened 22 December 2026: one massive shield volcano."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The 7th Defense Battalion had a detachment there; its guns were not counted."
 }

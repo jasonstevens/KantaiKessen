@@ -12,6 +12,10 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true

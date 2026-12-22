@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { GunRole } from '../../sim/data/schema.ts'
+import type { GroundKind, GunRole } from '../../sim/data/schema.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
@@ -79,7 +79,7 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
 const LAND_ORDERS = [
   { label: 'Attack', attack: true, line: 'Your men attack each day until you say otherwise, whatever it costs. Those attacked are dug in.' },
   { label: 'Hold', attack: false, line: 'Your men hold where they are, dug in. If the enemy holds too, few are lost on either side.' },
-  { label: 'Leave to the staff', attack: null, line: 'The staff attacks where it believes it has half as many men again as the enemy, and breaks off when a quarter are lost.' },
+  { label: 'Leave to the staff', attack: null, line: 'The staff attacks where it believes it has half as many men again as the enemy, and breaks off when one in eight is lost.' },
 ] as const
 
 /** Who is attacking ashore, and the player's order to their own men there. */
@@ -95,6 +95,13 @@ function LandFight({ base, side, onLandOrders }: { base: BaseView; side: Side; o
       </div>
     </>
   )
+}
+
+/** What the ground means for a fight over it (`doc/simulation/land.md`, "The ground"). */
+const GROUND_WORDS: Record<GroundKind, string> = {
+  broken: 'Broken ground, hills or jungle: a fight here is slow, and a garrison that loses the base falls back and fights on.',
+  islet: 'A small island: a fight here is quick, and there is nowhere to fall back to.',
+  open: 'Open ground: a garrison that loses the base falls back and fights on.',
 }
 
 const ROLE_WORDS: Record<GunRole, string> = { antiAircraft: 'Anti-aircraft', coast: 'Coast', dualPurpose: 'Both' }
@@ -138,6 +145,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
         {base.believed.ashore && <p>The staff believes he has {men(base.believed.ashore.men)} ashore{learnt(base.believed.ashore, time)}.</p>}
         {!own && base.believed.garrison && <p>Garrison believed {men(base.believed.garrison.men)}{learnt(base.believed.garrison, time)}.</p>}
         {!own && base.airfield && <p>{base.believed.field ? `Airfield believed in use: ${base.believed.field.aircraft} aircraft or more (${contactAge(time - base.believed.field.asOf)} ago).` : 'Airfield believed empty: nothing has been seen to fly from it lately.'}</p>}
+        <p className="hint">{GROUND_WORDS[base.ground.kind]}{base.ground.works ? ' Our men have fortified works here, which are worth three times their number while they hold them.' : ''}</p>
         {own && base.garrison.length === 0 && <p className="hint">No troops here.</p>}
         {own && (
           <ul className="plain-list">

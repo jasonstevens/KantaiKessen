@@ -1,0 +1,18 @@
+{
+  "name": "Landing Vehicle Tracked (LVT-2)",
+  "navy": "unitedStates",
+  "kind": "landingCraft",
+  "tons": 11,
+  "speedKnots": 5.4,
+  "enduranceNmi": 65,
+  "guns": [],
+  "carries": {
+    "troops": 24,
+    "cargoTons": 2.9
+  },
+  "amphibious": true,
+  "crew": 3,
+  "sources": [
+    "Wikipedia, \"Landing Vehicle Tracked\" (https://en.wikipedia.org/wiki/Landing_Vehicle_Tracked), opened 22 December 2026: 24,250 lb unarmoured, 5.4 knots and 75 miles (65 nautical) on the water, 6,500 lb or 24 fully equipped troops; a crew of two or three (its figure for the LVT-4)."
+  ]
+}

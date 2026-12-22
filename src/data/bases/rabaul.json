@@ -17,6 +17,16 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1943-11-01"
+      }
+    ],
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -112,7 +122,8 @@
     "Position checked against Wikipedia, \"Bombing of Rabaul (November 1943)\" (https://en.wikipedia.org/wiki/Bombing_of_Rabaul_(November_1943)): -4.199, 152.168, 2 nautical miles away.",
     "J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II), pp. 230 and 312 (https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-16.html): 367 anti-aircraft guns (192 the army's, 175 the navy's) from 13.2 mm to 12.7 cm and 43 coast guns up to 15 cm at its strongest; four all-weather fields, Lakunai, Vunakanau, Rapopo and Tobera.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 4, p. 313 (https://www.ibiblio.org/hyperwar/AAF/IV/AAF-IV-10.html), and H. I. Shaw and D. T. Kane, Isolation of Rabaul (History of U.S. Marine Corps Operations in World War II, vol. 2), pp. 487 and 537: the same counts, and eleven radar sets in the Rabaul and Kavieng area seeing up to 90 miles, with as many smaller ones to 72.",
-    "S. Milner, Victory in Papua (US Army in World War II), p. 7 (https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/USA-P-Papua-1.html): the landing in the night of 22 January 1942."
+    "S. Milner, Victory in Papua (US Army in World War II), p. 7 (https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/USA-P-Papua-1.html): the landing in the night of 22 January 1942.",
+    "Ground: Wikipedia, \"Neutralisation of Rabaul\" (https://en.wikipedia.org/wiki/Neutralisation_of_Rabaul), opened 22 December 2026: heavily fortified, with many kilometres of tunnel (counted from November 1943: mine)."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 800 metres off, at the nearest open water. Only totals are on record for its guns: the source's words are \"367 antiaircraft weapons\", from 13.2 mm to 12.7 cm, and \"43 coast defense guns\" up to 150 mm. The split by kind, and mid-1943 as their day, are my estimate. The Japanese radar cannot be entered: the war gives a base's radar to whoever holds it. Rapopo's and Tobera's opening days are my estimate; Keravat, never fully working, is left out."
 }

@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -32,7 +36,8 @@
   ],
   "sources": [
     "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate) (\"Mereyon\"): four 75 mm anti-aircraft guns, the island's force formed in May 1944.",
-    "Still from memory, with no source found: its position and the kind of port it was: UNSURE."
+    "Still from memory, with no source found: its position and the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Woleai\" (https://en.wikipedia.org/wiki/Woleai), opened 22 December 2026: an atoll of about 4.5 square kilometres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

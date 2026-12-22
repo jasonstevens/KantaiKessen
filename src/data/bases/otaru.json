@@ -12,6 +12,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
   "oil": {
     "perDay": 400,
     "depotTons": 20000

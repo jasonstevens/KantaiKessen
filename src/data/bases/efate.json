@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -71,7 +75,8 @@
     "Position checked against Wikipedia, \"Port Vila International Airport\" (https://en.wikipedia.org/wiki/Port_Vila_International_Airport): -17.699, 168.320, 9 nautical miles away.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 193-205 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): its field first used on 8 May 1942 and open to heavy bombers on the 28th.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Efate\" (https://en.wikipedia.org/wiki/Efate), opened 22 December 2026: volcanic, to 647 metres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The first aircraft came on 8 May 1942; the later day is kept. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

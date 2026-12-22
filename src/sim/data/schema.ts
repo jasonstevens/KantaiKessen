@@ -569,6 +569,17 @@ export const GUN_ROLES = [
 ] as const
 
 /** What a field's runways were made of. One per line, in name order. */
+/** What the ground a base stands on is like to fight over (`land/ground.ts`). */
+export const GROUND_KINDS = [
+  /** Hills, jungle, swamp or caves, with country to fall back to. */
+  'broken',
+  /** Too small to have anywhere to fall back to. */
+  'islet',
+  /** Easily crossed, with country to fall back to. */
+  'open',
+] as const
+export type GroundKind = (typeof GROUND_KINDS)[number]
+
 export const FIELD_SURFACES = [
   /** Crushed and rolled coral. */
   'coral',
@@ -593,6 +604,16 @@ export const baseSchema = z.strictObject({
     'fleetBase',
     'harbour',
   ]),
+  /**
+   * The ground a fight for it is on: its kind, and the fortified defences prepared there, by whose men they were and
+   * the day they are counted from (left out, before the war opened). It describes the place and never how a fight went.
+   */
+  ground: z.strictObject({
+    kind: z.enum(GROUND_KINDS),
+    prepared: z.array(z.strictObject({ navy, from: date.optional() })).min(1).optional(),
+    /** "recorded" where an opened source describes it; "generated" where worked out from the land mask (`scripts/buildGround.ts`). */
+    fix: z.enum(['generated', 'recorded']),
+  }),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
   dockTons: z.number().positive().optional(),
   /**
@@ -821,6 +842,8 @@ export const craftSchema = z.strictObject({
   sonar: z.boolean().optional(),
   /** What one craft lands or carries. */
   carries: z.strictObject({ troops: z.number().int().positive().optional(), cargoTons: z.number().positive().optional() }).optional(),
+  /** Tracked: it crosses a reef and climbs the beach (`doc/simulation/land.md`, "Reefs and the beach"). */
+  amphibious: z.literal(true).optional(),
   crew: z.number().int().positive(),
   ...sourced,
 })

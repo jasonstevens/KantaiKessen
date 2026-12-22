@@ -8,10 +8,10 @@
   "guns": [],
   "carries": {
     "troops": 70,
-    "cargoTons": 12
+    "cargoTons": 10
   },
   "crew": 12,
   "sources": [
-    "Entered from memory, with no source open: UNSURE."
+    "Wikipedia, \"Daihatsu-class landing craft\" (https://en.wikipedia.org/wiki/Daihatsu-class_landing_craft), opened 22 December 2026: 21 tons, 8 knots, 100 nautical miles at 7.5 knots, 70 men or 10 tons, a crew of 12."
   ]
 }

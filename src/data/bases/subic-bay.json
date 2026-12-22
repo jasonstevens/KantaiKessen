@@ -22,6 +22,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true

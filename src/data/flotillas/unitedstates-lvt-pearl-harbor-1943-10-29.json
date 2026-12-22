@@ -1,0 +1,11 @@
+{
+  "name": "Tractors of the 193d Tank Battalion",
+  "navy": "unitedStates",
+  "craft": "lvt",
+  "count": 48,
+  "base": "pearl-harbor",
+  "from": "1943-10-29",
+  "sources": [
+    "P. A. Crowl and E. G. Love, Seizure of the Gilberts and Marshalls (U.S. Army in World War II, 1955), chapter 3 (https://www.ibiblio.org/hyperwar/USA/USA-P-Gilberts/USA-P-Gilberts-3.html), opened 22 December 2026: forty-eight LVTs for the 27th Division at Makin, delivered at Oahu on 29 October 1943."
+  ]
+}

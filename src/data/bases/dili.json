@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -25,7 +29,8 @@
     "Position checked against Wikipedia, \"Dili\" (https://en.wikipedia.org/wiki/Dili): -8.554, 125.578, 2 nautical miles away.",
     "Wikipedia, \"Presidente Nicolau Lobato International Airport\" (https://en.wikipedia.org/wiki/Presidente_Nicolau_Lobato_International_Airport): Dutch and Australian troops in on 17 December 1941.",
     "Wikipedia, \"Battle of Timor\" (https://en.wikipedia.org/wiki/Battle_of_Timor): the Japanese landing in the night of 19 February 1942.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Timor\" (https://en.wikipedia.org/wiki/Battle_of_Timor), opened 22 December 2026: the mountains of Portuguese Timor, where the commandos hid."
   ],
   "notes": "It was Portuguese and neutral until 17 December 1941; it is entered as Australia's from the war's first day."
 }

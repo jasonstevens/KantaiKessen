@@ -389,7 +389,7 @@ export interface BaseState {
   shipping: Record<string, number>
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
-  ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean }
+  ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true }
   /** How its garrison is fighting them. */
   defence?: LandForce
   /** Its fields for land aircraft, in use or to be built (`land/fields.ts`). */

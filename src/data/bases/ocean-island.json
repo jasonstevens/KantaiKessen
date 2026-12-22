@@ -17,9 +17,14 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "sources": [
     "Position checked against Wikipedia, \"Banaba\" (https://en.wikipedia.org/wiki/Banaba): -0.859, 169.537, 2 nautical miles away.",
     "Wikipedia, \"Banaba\" (https://en.wikipedia.org/wiki/Banaba): occupied on 26 August 1942.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Banaba\" (https://en.wikipedia.org/wiki/Banaba), opened 22 December 2026: a solitary raised coral island of 6 square kilometres."
   ]
 }

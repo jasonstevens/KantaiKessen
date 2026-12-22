@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -64,7 +68,8 @@
     "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 159 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): the runway begun in September 1941, 4,000 feet when done.",
     "Wikipedia, \"Johnston Atoll\" (https://en.wikipedia.org/wiki/Johnston_Atoll): the runway complete by 7 December 1941.",
-    "Still from memory, with no source found: its seaplane station: UNSURE."
+    "Still from memory, with no source found: its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Johnston Atoll\" (https://en.wikipedia.org/wiki/Johnston_Atoll), opened 22 December 2026: an atoll of two small islands."
   ],
   "notes": "Its longitude is a thousandth of a degree west of the minute it is entered to, which was the edge between two cells of the land mask: on the water side of it, as before the chart was widened."
 }

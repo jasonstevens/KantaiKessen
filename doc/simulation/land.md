@@ -16,13 +16,14 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   still where the war had them (`formedFrom`; "Units made from others" in `air.md`).
 - **A landing** is ordered from a task force with troops aboard lying within 10 nautical miles of an enemy base.
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
-  to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave.
+  to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave. Reefs, and what the craft
+  themselves lose, are under "Reefs and the beach" below.
 - **The fight ashore** is settled once a day. Each side attacks or holds (22 December 2026, the user's yes to the
   staff design's call 1): the staff decides for each (`src/sim/ai/ashore.ts`), or the player for their own men
   (`SetLandOrders`). Each side's strength is its men; the one that holds while the other attacks counts half as much
   again for being dug in; a side out of supplies counts half; a side with battleships, cruisers or destroyers
-  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength, give or take a quarter,
-  where either attacks, and 0.2% where neither does. A force ashore against a garrison that holds is the fight as it
+  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength on an islet and less on other
+  ground ("The ground" below), give or take a quarter, where either attacks, and 0.2% where neither does. A force ashore against a garrison that holds is the fight as it
   always was; two that hold can face each other for months.
 - **Out of supplies**, a garrison and men ashore alike lose 0.3% of their men a day, in proportion to what is missing
   (`bases-design.md`, 4.0 and 4.12, which has the two garrisons the figure is from). It was 1.5% for a garrison and
@@ -59,6 +60,37 @@ Built 22 December 2026 from `bases-design.md`, 4.1 and 4.2 (`src/sim/land/guns.t
   on one place meets that place's share and three tenths of the heavy fire of the rest. Level bombers meet half the
   heavy guns and none of the light; strafing fighters the light ones alone; everything else both.
 - The base's panel lists them under "Garrison", for the side that holds it.
+
+## The ground
+
+Built 22 December 2026 (`src/sim/land/ground.ts`; `bases-design.md`, 4.11, has the fitting). The user's call was to fix
+the fighting ashore, and "it probably needs to be per base"; how it is described, and every figure, is Claude's.
+
+- **Every base's file says what its ground is** (`ground`), never how a fight there went: *islet*, too small to have
+  anywhere to fall back to; *open*, easily crossed, with country behind; *broken*, hills, jungle, swamp or caves. Beside
+  it, whose men had prepared fortified works there and from when.
+- **The pace.** A day's losses, both sides', are at the full 5% on an islet, half of that on open ground and a quarter
+  on broken.
+- **Works.** Men who hold works of their own side's, while the other side attacks, count three times instead of half as
+  much again. Where there is country round them they lose half as many as well. A landing has no works.
+- **The base falls** when, on a day the men ashore attack, its garrison is worth less than half of them by men, quality
+  and supply. The garrison isn't lost with it: what is left falls back inland with up to 14 days' supplies, keeps its
+  works, and is from then on a force ashore on an enemy base like any other, to be fed, taken off, or hunted down. On an
+  islet there is nowhere to go, and the fight is to the last man.
+- The same rule serves both sides. The base's panel says what the ground is, under "Garrison".
+- **Not modelled:** surrender. Singapore, Corregidor and Hong Kong gave up with most of their men alive; here such a
+  garrison holds out inland or fights on.
+
+## Reefs and the beach
+
+Built 22 December 2026 from `bases-design.md`, 4.8 (`hourOfLandings` in `src/sim/land/invasion.ts`; Claude's calls).
+
+- At a defended base with a `reef`, only men in tracked vehicles (`amphibious` craft) ride in. The rest wade from its
+  edge at four times the losses, up to half a wave; and a quarter of a boat's cargo gets over it.
+- Barges and landing craft are lost on the run in to a defended beach, and tracked vehicles over a reef much faster:
+  of 125 at Betio 35 still ran by the first night, which the rate is fitted to. Landing ships stay out.
+- Forces landing at one base share what its beach takes from ships' boats, 150 tons an hour.
+- The staff takes tractors along to a base with a reef and leaves them behind otherwise.
 
 ## Airfields
 

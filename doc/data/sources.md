@@ -1168,3 +1168,16 @@ general rule.
   on record and left out for that reason. Iba's set, lost on the war's first day, stays in Manila's.
 - **Claude's calls:** the estimated entries, the split of totals, the days taken from years or months, and which older
   marks share a gun file.
+
+### The ground of a base (22 December 2026)
+
+Every base has a `ground` (`doc/bases-design.md`, 5.5). For 82 it is from the Wikipedia article of the battle fought
+there or of the island, opened 22 December 2026 and named in the file with what it says. The other 154 are generated
+from the land mask by `scripts/buildGround.ts`. Works prepared there are only ever from a source; most pages don't give
+the day they were ready, so that day is an estimate and each file says so.
+
+### Landing vehicles (22 December 2026)
+
+`craft/lvt.json` and `craft/daihatsu.json` are from Wikipedia's articles on each. The six flotillas of tractors are the
+battalions whose numbers a volume of *U.S. Army in World War II* gives (Betio's 125, Makin's 48, Kwajalein's 360,
+Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, are estimates, said in each file.

@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
@@ -32,7 +36,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Diego Garcia\" (https://en.wikipedia.org/wiki/Diego_Garcia): -7.313, 72.411, 4 nautical miles away.",
     "Wikipedia, \"Diego Garcia\" (https://en.wikipedia.org/wiki/Diego_Garcia): two 6-inch guns at Cannon Point from 1942; a fuelling base after April 1942.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Diego Garcia\" (https://en.wikipedia.org/wiki/Diego_Garcia), opened 22 December 2026: a coral atoll."
   ],
   "notes": "The guns are given by year only."
 }

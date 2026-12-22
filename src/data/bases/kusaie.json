@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
@@ -32,7 +36,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Kosrae\" (https://en.wikipedia.org/wiki/Kosrae): 5.317, 162.983, 4 nautical miles away.",
     "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate): two 8 cm guns.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Kosrae\" (https://en.wikipedia.org/wiki/Kosrae), opened 22 December 2026: mountainous, to 634 metres in 110 square kilometres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The start of 1944 is my estimate of their day."
 }

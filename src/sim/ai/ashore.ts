@@ -12,7 +12,7 @@ import { MEN_FOR_EACH_OVERDUE, believedGarrison } from './estimate.ts'
 
 /** A side attacks with this many times what it believes it faces, and breaks off having lost this share of what it began with. */
 const ATTACK_FOR_EACH = MEN_FOR_EACH_OVERDUE
-const BREAK_OFF = 0.25
+const BREAK_OFF = 0.12
 /** Men ashore who have held this long, out of supplies and with less than this share of what they believe they face, are to be taken off. */
 const GIVE_UP_SECONDS = 21 * SECONDS_PER_DAY
 const GIVE_UP_ODDS = 0.33

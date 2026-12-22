@@ -242,9 +242,13 @@ describe('the staff\'s care of its ships', () => {
     contact(state, 'pearl-harbor', { submarine: 1 })
     dayOfTheatre(state, world)
     expect(striking(state)).toEqual([])
-    contact(state, 'pearl-harbor', { cargoShip: 2, transport: 2 })
-    dayOfTheatre(state, world)
-    expect(striking(state).length).toBe(1)
+    // The same day with a convoy there as well. (Not the next day: the destroyers may have gone with builders by then.)
+    const convoy = war('japan')
+    put(convoy, 'pearl-harbor', 'allies', 'destroyer', 4)
+    contact(convoy, 'pearl-harbor', { submarine: 1 })
+    contact(convoy, 'pearl-harbor', { cargoShip: 2, transport: 2 })
+    dayOfTheatre(convoy, world)
+    expect(striking(convoy).length).toBe(1)
   })
 
   it('sends the lightest ships that are enough after a convoy, never one alone, and no battleship', () => {

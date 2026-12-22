@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -31,7 +35,8 @@
   },
   "sources": [
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 161 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): the seaplane runway and Tern Island's coral landing field, 3,100 feet, built between July 1942 and March 1943.",
-    "Still from memory, with no source found: its position and the kind of port it was: UNSURE."
+    "Still from memory, with no source found: its position and the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"French Frigate Shoals\" (https://en.wikipedia.org/wiki/French_Frigate_Shoals), opened 22 December 2026: an atoll of twelve sandbars."
   ],
   "notes": "Its landing field was left out before 22 December 2026. It was a small staging field with room for twenty-four small aircraft; the days are to the month."
 }

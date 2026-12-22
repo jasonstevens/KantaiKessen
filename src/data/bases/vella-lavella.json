@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -76,7 +80,8 @@
     "Position checked against Wikipedia, \"Barakoma Airfield\" (https://en.wikipedia.org/wiki/Barakoma_Airfield): -7.913, 156.706, 1 nautical mile away.",
     "J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/index.html): the landing of 15 August 1943 and the strip at Barakoma.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Vella Lavella\" (https://en.wikipedia.org/wiki/Vella_Lavella), opened 22 December 2026: volcanic cones, to 790 metres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

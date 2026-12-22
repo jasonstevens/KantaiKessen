@@ -94,10 +94,13 @@ describe('a landing', () => {
     expect(ashore).toBeGreaterThan(4500)
     expect(ashore).toBeLessThan(world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men)
     expect(rabaul.ashore!.suppliesTons).toBeGreaterThan(1000)
+    // Less than half as strong with hills behind it, the garrison loses the town on the first day and fights on inland (`ground.ts`).
     dayAshore(state)
-    expect(menOf(rabaul.garrison)).toBeLessThan(defenders)
-    expect(menOf(rabaul.ashore!.troops)).toBeLessThan(ashore)
-    for (let day = 0; day < 40 && rabaul.side === 'allies'; day++) dayAshore(state)
+    expect(rabaul.side).toBe('japan')
+    expect(rabaul.ashore?.side).toBe('allies')
+    expect(menOf(rabaul.ashore!.troops)).toBeLessThan(defenders)
+    expect(menOf(rabaul.garrison)).toBeLessThan(ashore)
+    for (let day = 0; day < 60 && rabaul.ashore; day++) dayAshore(state)
     expect(rabaul.side).toBe('japan')
     expect(rabaul.ashore).toBeUndefined()
     expect(rabaul.garrison.map(each => each.unitId)).toEqual(['ija-sakaguchi-detachment-56th-infantry-group'])
@@ -124,6 +127,78 @@ describe('a landing', () => {
     // Each side is told what weighed on the fight, in its own words.
     expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'allies')?.detail).toContain("The enemy's troops ashore were dug in (×1.5).")
     expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'japan')?.detail).toContain('Our troops ashore were dug in (×1.5).')
+  })
+})
+
+/**
+ * A strong garrison at a base with a reef or without, and landing forces off it with so many tractors in company. The
+ * men lost getting ashore in some hours, a mean of ten wars.
+ */
+function assault(reef: boolean, tractors: number, { hours = 4, garrison = 4000, forces = 1, men: aboard = 0 } = {}): { lost: number; landed: number; left: number; tons: number } {
+  const total = { lost: 0, landed: 0, left: 0, tons: 0 }
+  const { reef: _reef, ...record } = world.data.bases['rabaul']!
+  const beach = { mask: world.mask, data: { ...world.data, bases: { ...world.data.bases, rabaul: { ...record, ...(reef && { reef: true as const }) } } } }
+  for (let seed = 1; seed <= 10; seed++) {
+    const state = war()
+    state.seed = seed
+    const rabaul = baseOf(state, 'rabaul')
+    rabaul.garrison = garrison > 0 ? [{ unitId: 'ija-55th-division', men: garrison }] : []
+    const taskForce = invaders(state, 'rabaul')
+    if (aboard > 0) {
+      taskForce.cargo!.capacity.troops = aboard
+      taskForce.cargo!.troops[0]!.men = aboard
+    }
+    const all = [taskForce]
+    for (let each = 1; each < forces; each++) {
+      const other = structuredClone(taskForce)
+      other.id = state.nextId++
+      other.shipIds = taskForce.shipIds
+      state.taskForces.push(other)
+      all.push(other)
+    }
+    const men = all.reduce((sum, each) => sum + menOf(each.cargo!.troops), 0)
+    const stores = all.reduce((sum, each) => sum + each.cargo!.suppliesTons, 0)
+    state.flotillas = tractors > 0 ? [{ id: state.nextId++, side: 'japan', name: 'Tractors', craft: 'lvt', count: tractors, taskForceId: taskForce.id }] : []
+    for (const each of all) each.landing = { base: 'rabaul' }
+    for (let hour = 0; hour < hours; hour++) hourOfLandings(state, beach)
+    const ashore = menOf(rabaul.ashore?.troops ?? rabaul.garrison)
+    const afloat = all.reduce((sum, each) => sum + menOf(each.cargo?.troops ?? []), 0)
+    total.landed += (men - afloat) / 10
+    total.lost += (men - afloat - ashore) / 10
+    total.left += (state.flotillas[0]?.count ?? 0) / 10
+    total.tons += (stores - all.reduce((sum, each) => sum + (each.cargo?.suppliesTons ?? 0), 0)) / 10
+  }
+  return total
+}
+
+describe('a reef off the beach', () => {
+  it('costs men who must wade about four times what it does those in tracked vehicles, and more than an open beach', () => {
+    // Enough tractors for the whole wave, and none.
+    const riding = assault(true, 400, { hours: 1, garrison: 1500 })
+    const wading = assault(true, 0, { hours: 1, garrison: 1500 })
+    const open = assault(false, 0, { hours: 1, garrison: 1500 })
+    const share = (run: { lost: number; landed: number }): number => run.lost / run.landed
+    expect(share(wading)).toBeGreaterThan(3 * share(open))
+    expect(share(wading)).toBeLessThan(5 * share(open))
+    expect(share(riding)).toBeLessThan(share(open))
+  })
+
+  it('is nothing with no garrison behind it', () => {
+    expect(assault(true, 0, { garrison: 0 }).lost).toBe(0)
+  })
+
+  it('wears out the tractors over a day against a strong garrison, and hardly at all against a weak one', () => {
+    // Betio: 125 tractors, 35 of them still running by the first night (`doc/bases-design.md`, 3.5).
+    const betio = assault(true, 125, { hours: 12, garrison: 3600, men: 12_000 }).left
+    expect(betio).toBeGreaterThan(20)
+    expect(betio).toBeLessThan(60)
+    expect(assault(true, 125, { hours: 12, garrison: 100, men: 12_000 }).left).toBeGreaterThan(100)
+  })
+
+  it('lets a quarter of a boat\'s cargo over it, and two forces share the one beach', () => {
+    expect(assault(false, 0, { hours: 2 }).tons).toBeCloseTo(300)
+    expect(assault(true, 0, { hours: 2 }).tons).toBeCloseTo(75)
+    expect(assault(false, 0, { hours: 2, forces: 2 }).tons).toBeCloseTo(300)
   })
 })
 

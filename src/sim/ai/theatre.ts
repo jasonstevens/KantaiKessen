@@ -360,7 +360,7 @@ export function openingMission(state: SimState, world: World, taskForce: TaskFor
  * The troops and ships a base could send against so many defenders: undefined if it has not the men or the lift. A base
  * landed on lately keeps its men; one just taken without a fight gives them up only to land further on.
  */
-function expedition(state: SimState, world: World, base: BaseState, need: number, kind: 'invade' | 'reinforce', part = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
+function expedition(state: SimState, world: World, base: BaseState, target: string, need: number, kind: 'invade' | 'reinforce', part = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
   const record = world.data.bases[base.id]
   const all = menOf(base.garrison)
   if (base.ashore || [base.landedOn, kind === 'reinforce' ? base.taken : undefined].some(since => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS)) return undefined
@@ -424,8 +424,12 @@ function expedition(state: SimState, world: World, base: BaseState, need: number
   }
   const cargo = classes.find(each => each.troops === 0 && each.suppliesTons > 0 && each.count > 0)
   if (cargo) merchants[cargo.classId] = 1
-  const craft = state.flotillas.find(flotilla => flotilla.base === base.id && flotilla.side === base.side && world.data.craft[flotilla.craft]?.carries?.troops !== undefined)
-  return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: suppliesFor(men), ...(craft && { flotillas: [craft.id] }) } }
+  // Craft to land them: tracked ones too where a reef lies off the beach, and never where none does.
+  const reef = kind === 'invade' && world.data.bases[target]?.reef === true
+  const craftThere = state.flotillas.filter(flotilla => flotilla.base === base.id && flotilla.side === base.side && world.data.craft[flotilla.craft]?.carries?.troops !== undefined)
+  const boats = craftThere.find(flotilla => !world.data.craft[flotilla.craft]?.amphibious)
+  const craft = [...(boats ? [boats] : []), ...(reef ? craftThere.filter(flotilla => world.data.craft[flotilla.craft]?.amphibious) : [])]
+  return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: suppliesFor(men), ...(craft.length > 0 && { flotillas: craft.map(each => each.id) }) } }
 }
 
 /** The warships at a staging base that would go with a landing or a relief, and what they load for the way. */
@@ -572,7 +576,7 @@ function launch(state: SimState, world: World, side: Side, target: BaseState, ne
   const parts: { staging: BaseState; nmi: number; found: ReturnType<typeof expedition> }[] = []
   for (const { base: staging, nmi } of near) {
     if (nmi > STAGING_REACH_NMI) break
-    const found = expedition(state, world, staging, need, kind)
+    const found = expedition(state, world, staging, target.id, need, kind)
     if (!found) continue
     parts.push({ staging, nmi, found })
     break
@@ -582,7 +586,7 @@ function launch(state: SimState, world: World, side: Side, target: BaseState, ne
     let strength = 0
     for (const { base: staging, nmi } of near) {
       if (nmi > TOGETHER_REACH_NMI || strength >= need) break
-      const found = expedition(state, world, staging, need - strength, kind, true)
+      const found = expedition(state, world, staging, target.id, need - strength, kind, true)
       if (!found) continue
       parts.push({ staging, nmi, found })
       strength += found.strength
@@ -610,7 +614,7 @@ function launch(state: SimState, world: World, side: Side, target: BaseState, ne
   for (const part of parts) {
     if (sent && single) break
     const { staging, nmi } = part
-    const found = (part.found ??= expedition(state, world, staging, need, kind))
+    const found = (part.found ??= expedition(state, world, staging, target.id, need, kind))
     if (!found || !send(state, world, side, target, staging, nmi, found, kind)) continue
     if (!sent && weighed) {
       const cover = coverFor(state, world, side, target, staging)
@@ -901,15 +905,6 @@ export function dayOfTheatre(state: SimState, world: World): void {
       launch(state, world, side, base, Math.max(500, Math.round(menOf(base.ashore.troops) * 0.5)), 'reinforce')
     }
 
-    // A base with a field to build soon and too few men to build it is sent builders: one such party a day.
-    for (const base of state.bases) {
-      const record = data.bases[base.id]
-      const work = record && nextFieldWork(record, base, state.time)
-      if (base.side !== side || base.ashore || work === undefined || work > state.time + BUILDERS_AHEAD_SECONDS) continue
-      if (menOf(base.garrison) >= BUILDERS || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
-      if (launch(state, world, side, base, BUILDERS, 'reinforce')) break
-    }
-
     // Landings on the bases that are due.
     let landings = missions.filter(mission => mission.kind === 'invade').length
     let begun = 0
@@ -949,6 +944,16 @@ export function dayOfTheatre(state: SimState, world: World): void {
         if (sail(state, world, force, runOn(contact, state.time, 3600), base.id, 24)) sorties++
         break
       }
+    }
+
+    // A base with a field to build soon and too few men to build it is sent builders: one such party a day.
+    // They have three weeks' notice, so they go with what ships the day's landings and sorties leave.
+    for (const base of state.bases) {
+      const record = data.bases[base.id]
+      const work = record && nextFieldWork(record, base, state.time)
+      if (base.side !== side || base.ashore || work === undefined || work > state.time + BUILDERS_AHEAD_SECONDS) continue
+      if (menOf(base.garrison) >= BUILDERS || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
+      if (launch(state, world, side, base, BUILDERS, 'reinforce')) break
     }
 
     dayOfStations(state, world, side)

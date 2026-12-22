@@ -17,6 +17,10 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "channel": [
     {
       "lat": 1.36,
@@ -194,7 +198,8 @@
     "Air Chief Marshal Sir Robert Brooke-Popham and Air Vice-Marshal Sir Paul Maltby's despatch on air operations in Malaya and the Netherlands East Indies, 1941-42 (Supplement to the London Gazette, 38216, 26 February 1948), paragraphs 82 and 304 and the appendices: four radar stations working when the war opened, the raid of 8 December picked up 130 to 140 miles off, forty 3.7-inch guns, and 3-inch guns a third of the heavy anti-aircraft.",
     "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), pp. 1251-1257: four heavy anti-aircraft regiments and a light one, and the coast guns' two fire commands.",
     "Wikipedia, \"Fall of Singapore\" (https://en.wikipedia.org/wiki/Fall_of_Singapore): the surrender on 15 February 1942.",
-    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Battle of Singapore\" (https://en.wikipedia.org/wiki/Battle_of_Singapore), opened 22 December 2026: its north-west shore mostly mangrove swamp and jungle, cut by rivers and creeks."
   ],
   "notes": "Its light anti-aircraft guns (one regiment, less a battery) are not counted in the despatches and are left out. The Sphinx Battery's Mark XXIV guns are entered as Mark VII, though they reached 24,500 yards. How the fields were surfaced was not found: grass, as estimated."
 }

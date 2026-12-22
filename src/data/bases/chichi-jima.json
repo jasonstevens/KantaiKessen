@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -19,7 +23,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Chichijima Airfield\" (https://en.wikipedia.org/wiki/Chichijima_Airfield): 27.090, 142.191, 1 nautical mile away.",
     "Wikipedia, \"Chichijima Airfield\" (https://en.wikipedia.org/wiki/Chichijima_Airfield): its airfield at Susaki.",
-    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Chichijima\" (https://en.wikipedia.org/wiki/Chichijima), opened 22 December 2026: two mountains."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

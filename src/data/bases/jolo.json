@@ -22,6 +22,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -30,6 +34,7 @@
     "Position checked against Wikipedia, \"Jolo Airport\" (https://en.wikipedia.org/wiki/Jolo_Airport): 6.054, 121.011, 1 nautical mile away.",
     "L. Morton, The Fall of the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-PI/index.html), p. 112: the force sent there from Davao and Legaspi.",
     "R. R. Smith, Triumph in the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/index.html), p. 598: the landing of 9 April 1945.",
-    "Still from memory, with no source found: the kind of port it was, the days it changed hands and its airfield: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands and its airfield: UNSURE.",
+    "Ground: Wikipedia, \"Jolo Island\" (https://en.wikipedia.org/wiki/Jolo_Island), opened 22 December 2026: an active volcanic island of cones and craters."
   ]
 }

@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "guns": [
     {
       "battery": "9th Defense Battalion, 155 mm guns",
@@ -71,7 +75,8 @@
     "Position checked against Wikipedia, \"Rendova Island\" (https://en.wikipedia.org/wiki/Rendova_Island): -8.533, 157.333, 7 nautical miles away.",
     "Wikipedia, \"Rendova Island\" (https://en.wikipedia.org/wiki/Rendova_Island): the landing of 30 June 1943.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Rendova Island\" (https://en.wikipedia.org/wiki/Rendova_Island), opened 22 December 2026: a volcanic cone of 1,050 metres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 850 metres off, at the nearest open water. The battalion moved over to Munda when it fell. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

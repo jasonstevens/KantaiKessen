@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -82,7 +86,8 @@
     "Position checked against Wikipedia, \"Marshall Islands International Airport\" (https://en.wikipedia.org/wiki/Marshall_Islands_International_Airport): 7.065, 171.272, 5 nautical miles away.",
     "R. D. Heinl and J. A. Crown, The Marshalls: Increasing the Tempo (USMC, 1954), pp. 52-61 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Marshalls/USMC-M-Marshalls-3.html): taken without a fight on 31 January 1944.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 320 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): Dalap's runway complete on 15 April 1944.",
-    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)"
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Ground: Wikipedia, \"Majuro\" (https://en.wikipedia.org/wiki/Majuro), opened 22 December 2026: a coral atoll of 64 islands."
   ],
   "notes": "Its garrison came in March 1944, the day not given. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

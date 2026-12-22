@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -110,7 +114,8 @@
     "Position checked against Wikipedia, \"Mili Airport\" (https://en.wikipedia.org/wiki/Mili_Airport): 6.085, 171.731, 1 nautical mile away.",
     "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/WWII/Mili.html): eight 6-inch and three 14 cm coast guns, four 12.7 cm dual-purpose guns, thirty-five heavy and more than seventy light anti-aircraft guns, three runways of 4,400 to 4,750 feet begun in the autumn of 1942, and a radar set seeing 50 miles.",
     "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): its guns by kind.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Mili Atoll\" (https://en.wikipedia.org/wiki/Mili_Atoll), opened 22 December 2026: a coral atoll of 92 islands, about 15 square kilometres in all."
   ],
   "notes": "The days its guns were in place were not found: the start of 1943 is my estimate. Machine guns under 12.7 mm and field guns are left out. The 12.7 cm guns are taken as so many twin mounts, as the table heads them; if it counts barrels, they are half as many. It was largely finished only late in 1943."
 }

@@ -12,6 +12,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -56,7 +60,8 @@
     "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): its guns, with no years given; its 155 mm guns are listed without a number and left out.",
     "Wikipedia, \"Adak Island\" (https://en.wikipedia.org/wiki/Adak_Island): flying began in September 1942.",
     "Wikipedia, \"Naval Air Facility Adak\" (https://en.wikipedia.org/wiki/Naval_Air_Facility_Adak): the field set up on 30 August 1942.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Adak Island\" (https://en.wikipedia.org/wiki/Adak_Island), opened 22 December 2026: mountains to 3,924 feet over tundra."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The guns' year is my estimate. No count of its anti-aircraft guns was found."
 }

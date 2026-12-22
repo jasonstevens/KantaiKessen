@@ -174,7 +174,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     The player is told why.
 - **The fight ashore** (`src/sim/ai/ashore.ts`, and `simulation/land.md`). Before each day's fighting the staff has its
   men on a base attack or hold. They attack with half as many men again as they believe they face, and on the day they
-  land whatever they believe; they break off when a quarter of those the attack began with are lost. Those who have
+  land whatever they believe; they break off when 12% of those the attack began with are lost (a quarter until 22 December 2026). Those who have
   held for three weeks with no supplies, at under a third of what they face, are given up (`takeOff`). A landing goes in
   again to a base where the side's men are ashore and too few.
 - **Each day** (`dayOfTheatre`), in this order:
@@ -206,6 +206,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
     a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.
+  - Builders are sent, one party a day, to a base with a field to begin within three weeks and fewer than 500 men
+    there. They go after the landings and sorties, with what ships are left (22 December 2026).
   - Every 14 days, carriers in port raid the enemy base nearest them that has ships or an airfield, standing
     170 nautical miles off for two days. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks

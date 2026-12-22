@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -24,7 +28,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Ngurah Rai International Airport\" (https://en.wikipedia.org/wiki/Ngurah_Rai_International_Airport): -8.748, 115.168, 3 nautical miles away.",
     "Wikipedia, \"Battle of Badung Strait\" (https://en.wikipedia.org/wiki/Battle_of_Badung_Strait): the landing of 18 February 1942.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Bali\" (https://en.wikipedia.org/wiki/Bali), opened 22 December 2026: a coastal plain a few miles wide under wooded hills and mountains."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

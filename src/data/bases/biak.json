@@ -22,6 +22,16 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1944-05-01"
+      }
+    ],
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -30,7 +40,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Frans Kaisiepo Airport\" (https://en.wikipedia.org/wiki/Frans_Kaisiepo_Airport): -1.190, 136.107, 2 nautical miles away.",
     "Wikipedia, \"Battle of Biak\" (https://en.wikipedia.org/wiki/Battle_of_Biak) and R. R. Smith, The Approach to the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Approach/index.html): the landing of 27 May 1944 and the three Japanese fields.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Biak\" (https://en.wikipedia.org/wiki/Battle_of_Biak), opened 22 December 2026: coral cliffs with a honeycomb of caves and pillboxes over the airfield (counted from May 1944: mine)."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day Mokmer opened under Japan was not found: UNSURE."
 }

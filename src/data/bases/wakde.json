@@ -22,6 +22,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -31,7 +35,8 @@
     "Position checked against Wikipedia, \"Battle of Wakde\" (https://en.wikipedia.org/wiki/Battle_of_Wakde): -1.933, 139.017, less than a mile away.",
     "R. R. Smith, The Approach to the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Approach/index.html), pp. 20 and 234-236: its completed field, and the landing of 18 May 1944.",
     "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 2: Sarmi, on the coast opposite, taken between 1 and 20 April 1942.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Wakde\" (https://en.wikipedia.org/wiki/Battle_of_Wakde), opened 22 December 2026: the airfield island: largely flat, 3,000 feet at its widest."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 350 metres off, at the nearest open water. The day the Japanese field opened was not found: UNSURE."
 }

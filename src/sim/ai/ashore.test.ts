@@ -3,7 +3,7 @@ import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { dayOfLand } from '../land/invasion.ts'
 import { menOf } from '../logistics/supply.ts'
-import type { BaseState, SimState } from '../state.ts'
+import type { BaseState, SimState, World } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfOrdersAshore } from './ashore.ts'
@@ -26,22 +26,31 @@ function fight(ashore: number, garrison: number, believed: { garrison?: number; 
   return { state, base }
 }
 
-function day(state: SimState): void {
-  dayOfOrdersAshore(state, world)
-  dayOfLand(state, world)
-  dayOfEstimates(state, world)
+/** The same place as an islet, where a fight is at its full pace and nobody falls back (`doc/bases-design.md`, 4.11). */
+const islet: World = { ...world, data: { ...world.data, bases: { ...world.data.bases, guadalcanal: { ...world.data.bases['guadalcanal']!, ground: { kind: 'islet', fix: 'recorded' } } } } }
+
+function day(state: SimState, on = world): void {
+  dayOfOrdersAshore(state, on)
+  dayOfLand(state, on)
+  dayOfEstimates(state, on)
   state.time += SECONDS_PER_DAY
 }
 
 describe('the fight ashore', () => {
-  it('is the fight it was where the landing has the men: the base falls to two and a half to one', () => {
+  it('is the fight it was on an islet where the landing has the men: the base falls to two and a half to one', () => {
     const { state, base } = fight(10_000, 4000)
-    // As it was fought when both sides fought every day: five in a hundred, the garrison dug in.
+    // As it was fought when both sides fought every day: five in a hundred, the garrison dug in. The landing breaks
+    // off at 12% now (4.0) and goes in again after a day, so it is not attacking every day.
     let days = 0
+    let attacked = 0
     for (; days < 60 && base.side === 'allies'; days++) {
-      day(state)
-      if (base.ashore) expect([base.ashore.attacks, base.defence?.attacks]).toEqual([true, undefined])
+      dayOfOrdersAshore(state, islet)
+      if (base.ashore?.attacks) attacked++
+      dayOfLand(state, islet)
+      dayOfEstimates(state, islet)
+      state.time += SECONDS_PER_DAY
     }
+    expect(attacked).toBeGreaterThanOrEqual(days * 0.75)
     expect(base.side).toBe('japan')
     expect(days).toBeGreaterThanOrEqual(8)
     expect(days).toBeLessThanOrEqual(12)
@@ -56,8 +65,9 @@ describe('the fight ashore', () => {
       day(state)
       if (base.ashore?.attacks) attacked++
     }
-    expect(attacked).toBeGreaterThanOrEqual(2)
-    expect(attacked).toBeLessThanOrEqual(3)
+    // An eighth lost at a quarter of an islet's pace: four days, where it was a quarter at the full pace in two or three (4.0 and 4.11).
+    expect(attacked).toBeGreaterThanOrEqual(3)
+    expect(attacked).toBeLessThanOrEqual(4)
     const left = menOf(base.ashore!.troops)
     expect(left).toBeGreaterThan(4000)
     // With the garrison holding too, a month on they are there yet, fewer by the quiet losses.

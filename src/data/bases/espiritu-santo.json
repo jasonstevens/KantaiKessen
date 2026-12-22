@@ -12,6 +12,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -39,7 +43,8 @@
     "Position checked against Wikipedia, \"Naval Advance Base Espiritu Santo\" (https://en.wikipedia.org/wiki/Naval_Advance_Base_Espiritu_Santo): -15.514, 167.177, 1 nautical mile away.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 228 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): Turtle Bay's strip, 6,000 feet of coral, first used on 28 July 1942.",
     "Wikipedia, \"Turtle Bay Airfield\" (https://en.wikipedia.org/wiki/Turtle_Bay_Airfield): begun on 8 July 1942.",
-    "Still from memory, with no source found: its seaplane station: UNSURE."
+    "Still from memory, with no source found: its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Espiritu Santo\" (https://en.wikipedia.org/wiki/Espiritu_Santo), opened 22 December 2026: high mountain forests, with Vanuatu's highest peak."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Part of the 4th Defense Battalion's guns were there; they are entered at Efate."
 }

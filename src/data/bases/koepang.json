@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -24,7 +28,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Kupang\" (https://en.wikipedia.org/wiki/Kupang): -10.170, 123.608, 4 nautical miles away.",
     "Wikipedia, \"Battle of Timor\" (https://en.wikipedia.org/wiki/Battle_of_Timor): the landing of 20 February 1942 and Penfui airfield.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Timor\" (https://en.wikipedia.org/wiki/Battle_of_Timor), opened 22 December 2026: thick jungle, into which beaten men fled."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 640 metres off, at the nearest open water."
 }

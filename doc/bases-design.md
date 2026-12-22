@@ -809,59 +809,58 @@ she raises nothing; by night she fires nothing unordered; a raid on `troops` tak
 and not the next; 900 men ashore against 11,000 leave the field flying and receiving aircraft; 12,000 against
 11,000 stop it.
 
-### 4.11 The pace of the fight, and when a base falls (call 1)
+### 4.11 The ground: the pace of the fight, and when a base falls (call 1, rewritten as built)
 
-Files: `land/invasion.ts`; `data/schema.ts` and `data/check.ts` (`atoll`, section 5.5).
-
-Built only on the user's yes. Both parts are the same for either side.
-
-**Ground.** The share of the other's strength a side loses on a day of fighting is `DAILY_LOSS × ground(base)`:
-1 at a base with `atoll`, `OPEN_GROUND` anywhere else. With the staff's attack-or-hold built, this is the rate of a
-day on which either side attacks; a quiet day's `QUIET_LOSS` is not touched.
-
-**The base falls.** Off an atoll, after the day's losses on a day the men ashore attack: if the garrison's strength
-in the fight (men by quality, by supply, dug in, with help) is less than `FALLS` of the attackers', the base is
-theirs. `capture` runs as now for everything it does (ships, squadrons, dumps, guns by 4.1, fields kept by 4.7),
-with one difference: the garrison's survivors are not lost. They become the men ashore on the base they held:
-
-```ts
-base.ashore = { side: loser, troops: survivors, since: state.time, suppliesTons: carried }
-```
-
-They hold (`attacks: false` in the staff's terms; the new garrison goes on attacking them if it was attacking).
-They carry `FELL_BACK_DAYS` of their own need out of the dumps before the dumps are halved. From there they are a
-beaten force on an island, and everything the staff's design does for one applies to them: fed by runs, taken off,
-or worn down. On an atoll there is nowhere to go, and the fight runs to the last man as now.
-
-A landing is never made to "fall": a beaten landing holds or is destroyed, as the staff's design has it.
+Built 22 December 2026 in `land/ground.ts` and `land/invasion.ts`; `doc/simulation/land.md`, "The ground", says how it
+plays. This replaces the design's `atoll` flag, since the user's call was that it "probably needs to be per base". The
+data's shape is 5.5.
 
 | Constant | Value | From |
 | --- | --- | --- |
-| `DAILY_LOSS` | 0.05 | as now; right for an atoll (Betio 12 to 16 per cent; Kwajalein about 5, from memory) |
-| `OPEN_GROUND` | 0.25 | fitted to the table of 3.6: Iwo Jima 0.8, Attu 0.8, Saipan 1.9, Okinawa 0.7 per cent a day, against 1.25 |
-| `FALLS` | 0.5 | judgement. Guadalcanal's field was taken on the second day by 11,000 against 2,800 (3.5); Manila fell eleven days after the main landing and Iwo Jima's first airfield on the second day (both from memory, not opened) |
+| `DAILY_LOSS` | 0.05 | as before, now an islet's |
+| `PACE` | islet 1, open 0.5, broken 0.25 | fitted to the six fights marked below |
+| `PREPARED` | 3, in place of `DUG_IN`'s 1.5 | fitted with it: a man in prepared works did two to eight times what one attacking him did (3.6) |
+| `SHELTERED` | 0.5 | fitted with it: the losses of men in works with country round them |
+| `FALLS` | 0.5 | judgement, as the design had it: by raw strength, so works don't keep the airfield at Iwo Jima but do keep the fight going |
 | `FELL_BACK_DAYS` | 14 | judgement |
+| `BREAK_OFF` | 0.12 | 4.0 |
 
-By arithmetic, with the game's own garrisons (men by quality, dug in at 1.5):
+Predicted against recorded days, the war's own orders and day of fighting played alone on each base's ground, a mean of
+10 seeds (`node scripts/fightBench.ts`). The end is taken as the garrison down to 3 per cent. The strengths and dates
+are Wikipedia's for each battle, opened 22 December 2026. Six were used for the fitting; the rest are the check.
 
-- Guadalcanal, 7 August 1942: 2,800 men, most of them labourers, against 11,000. Under a half at once: the base
-  falls in the first day's fight (it takes about five days today), and some 2,700 Japanese are on the island for
-  Japan's staff to feed or take off.
-- Guam in 1941, 825 against 5,500, and Rabaul in 1942, 2,100 against 5,000: the first day. (Three and nine days
-  today; a day each in history.)
-- Manila, 28,500 against 43,000: the ratio is 0.66 and falls to a half in about 24 days (16 today, to the last
-  man); some 19,000 then hold out. (Eleven days, and Bataan three months more.)
-- Iwo Jima, 31,500 against 70,000: the base falls on the first day; the 21,000 hold out and lose 875 a day, 24
-  days. (Six days today; 36 in history.) The attackers lose about 400 a day, some 6,000 in all, against 26,000
-  casualties in history: that is `DUG_IN` (3.6), which is not changed here.
-- Betio, an atoll: as today, about five days against 76 hours.
+| Fight | Ground | Predicted | Recorded | Base falls on day | Attackers lost | Use |
+| --- | --- | --- | --- | --- | --- | --- |
+| Attu | broken | 11.8 | 19 | 1.0 | 290 | check |
+| Betio | islet, prepared | 8.5 | 3.2 | 7.7 | 1,841 | fitted |
+| Biak | broken, prepared | not in 200 | 83 | never | 4,652 | check |
+| Buna | broken, prepared | 43.7 | 67 | 1.0 | 4,580 | fitted |
+| Eniwetok | islet | 7.1 | 6 | 6.5 | 913 | check |
+| Guam, 1944 | broken | 22.1 | 20 | 1.0 | 3,877 | check |
+| Iwo Jima | broken, prepared | 43.7 | 36 | 1.0 | 15,899 | fitted |
+| Kwajalein | islet | 4.3 | 4 | 3.5 | 574 | fitted |
+| Makin | islet | 2.5 | 3.5 | 2.1 | 57 | check |
+| Noemfoor | broken | 13.3 | 60 | 1.0 | 258 | check |
+| Okinawa | broken, prepared | not in 200 | 82 | 4.1 | 133,216 | check |
+| Peleliu | broken, prepared | 78.9 | 73 | 1.0 | 16,149 | check |
+| Saipan | broken | 30.5 | 24 | 1.0 | 8,361 | fitted |
+| Tarakan, 1945 | broken | 9.6 | 52 | 1.0 | 201 | check |
+| Tinian | open | 7.9 | 8.5 | 1.0 | 1,306 | fitted |
+| Tulagi | islet, prepared | 3.8 | 2.5 | 3.2 | 352 | check |
 
-Tests: the same fight at an `atoll` base runs as today to the day (this is the staff's test, "takes the base in the
-same number of days as today", which with this built holds at an atoll and not elsewhere); elsewhere a day's losses
-are a quarter; a garrison under half the attackers' strength loses the base that day and its survivors are
-`base.ashore` of their side, holding, with fourteen days' supplies; the taker has the port and the field next day;
-those survivors starve, are attacked and can be taken off like any men ashore; at an atoll nobody survives a lost
-base.
+What the check shows. Six of the ten checks come within a factor of two (Attu, Eniwetok, Guam, Makin, Peleliu and
+Tulagi). Four don't, and nothing was bent to hide it; the first of the fitted ones is off as well:
+
+- **Okinawa and Biak never end.** Works at three times their number and half the losses are too much for a garrison
+  nearly as large as the force attacking it: the attackers wear themselves out (133,000 at Okinawa against some 50,000
+  in history). Both were reinforced in history and here are not.
+- **Noemfoor and Tarakan are far too quick** (13 days for 60, 10 for 52). The recorded days are mostly hunting down a
+  few hundred men in the jungle after the airfield was won, which the game has as one pace for the whole fight.
+- **Betio takes nearly three times as long** as 76 hours: one pace serves every islet, and Kwajalein's four days pull
+  the other way.
+
+**What was not modelled: surrender** (Singapore, Corregidor, Hong Kong and Wake in 1941), so those four aren't in the
+table.
 
 ### 4.12 Starved garrisons, barges, and what the player sees
 
@@ -1140,23 +1139,22 @@ reef: z.literal(true).optional(),
 Sources go in the file's own `sources` and in `doc/data/sources.md` under a section of the job's own, as for every
 kind of data. A figure is sourced only if the source was opened and the figure seen in it.
 
-### 5.5 Atolls: `atoll` (only on the user's yes to call 1)
+### 5.5 The ground: `ground` (on every base, as built)
 
 ```ts
-// in baseSchema, before `canal`:
-/**
- * A low coral island or islet, with no ground to fall back to: a fight for it is fought out where it stands
- * (`doc/bases-design.md`, 4.11).
- */
-atoll: z.literal(true).optional(),
+ground: z.strictObject({
+  kind: z.enum(['broken', 'islet', 'open']),
+  prepared: z.array(z.strictObject({ navy, from: date.optional() })).min(1).optional(),
+  fix: z.enum(['generated', 'recorded']),
+}),
 ```
 
-- `true` where the base stands on a low coral island: an islet of an atoll or a low reef island (the Gilberts and
-  the Marshalls, Wake, Midway, Johnston, Palmyra, Canton, Funafuti, Marcus), by a source opened for it. Not a raised
-  or volcanic island however small (Iwo Jima, Peleliu, Nauru, Ocean Island): there was ground there to hold.
-- Check 7, in `check.ts`: a base with `atoll` has less than 40 square kilometres of land in the land mask within 3
-  nautical miles of its marker (the mask's cells are a quarter of a mile and count a thin islet generously, so this
-  only stops the flag being put on a large island or the mainland).
+- `recorded` where a page opened for it describes the place: 82 bases, each with the page and what it says in the
+  file's `sources`. The day works are counted `from` is mine wherever the page gives none, and the file says so.
+- `generated` for the other 154, by one rule from the land mask (`generatedGround`, stamped by
+  `node scripts/buildGround.ts`, and a test holds every file to it): less than 100 square kilometres of land within 12
+  nautical miles of its marker, an islet; on a continent, open; any other island, broken. No works are generated.
+- It describes the place and never the result: nothing in it says how long a fight took.
 
 ### 5.6 Craft: `amphibious`, and a tracked landing vehicle
 

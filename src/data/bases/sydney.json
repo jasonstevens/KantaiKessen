@@ -12,6 +12,10 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "open",
+    "fix": "generated"
+  },
   "channel": [
     {
       "lat": -33.838,

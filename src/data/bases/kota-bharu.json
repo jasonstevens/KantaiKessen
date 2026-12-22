@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -24,6 +28,7 @@
   "sources": [
     "Position checked against Wikipedia, \"Sultan Ismail Petra Airport\" (https://en.wikipedia.org/wiki/Sultan_Ismail_Petra_Airport): 6.167, 102.292, 3 nautical miles away.",
     "Air Chief Marshal Sir Robert Brooke-Popham and Air Vice-Marshal Sir Paul Maltby's despatch (Supplement to the London Gazette, 38216, 26 February 1948): the airfield, attacked on 8 December 1941 and given up; it had no radar.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ground: Wikipedia, \"Japanese invasion of Malaya\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Malaya), opened 22 December 2026: thick rainforest crossed by tracks."
   ]
 }

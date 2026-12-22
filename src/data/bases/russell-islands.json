@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,

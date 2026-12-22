@@ -17,6 +17,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "open",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -26,7 +30,8 @@
     "Position checked against Wikipedia, \"Car Nicobar\" (https://en.wikipedia.org/wiki/Car_Nicobar): 9.170, 92.780, 3 nautical miles away.",
     "Wikipedia, \"Car Nicobar Air Force Station\" (https://en.wikipedia.org/wiki/Car_Nicobar_Air_Force_Station): a 3,000-foot bitumen runway built by Japan in the occupation.",
     "Wikipedia, \"Veer Savarkar International Airport\" (https://en.wikipedia.org/wiki/Veer_Savarkar_International_Airport): the Nicobars taken in June 1942.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ground: Wikipedia, \"Car Nicobar\" (https://en.wikipedia.org/wiki/Car_Nicobar), opened 22 December 2026: remarkably flat but for cliffs in the north and small hilly areas."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day it opened was not found: UNSURE."
 }

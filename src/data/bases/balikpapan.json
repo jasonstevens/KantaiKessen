@@ -22,6 +22,16 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1945-01-01"
+      }
+    ],
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -79,7 +89,8 @@
     "Position checked against Wikipedia, \"Battle of Balikpapan (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Balikpapan_(1942)): -1.246, 116.822, 1 nautical mile away.",
     "Wikipedia, \"Battle of Balikpapan (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Balikpapan_(1942)): Dutch 12 cm guns; landed on on the night of 23 January 1942.",
     "G. Long, The Final Campaigns (Australia in the War of 1939-1945, Army, vol. 7), chapter 21 (https://www.awm.gov.au/collection/C1417312): at least 18 coast guns, 26 heavy dual-purpose guns and 78 medium and light anti-aircraft guns in 1945; the landing of 1 July 1945.",
-    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station and its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Battle of Balikpapan (1945)\" (https://en.wikipedia.org/wiki/Battle_of_Balikpapan_(1945)), opened 22 December 2026: a flat coast with ridges behind it and rainforest inland; trenches on the ridges, pillboxes and tunnels (counted from January 1945: mine)."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1510 metres off, at the nearest open water. The number of Dutch guns is my estimate. The Japanese guns' kinds are not given, nor their day: 1945 is that of the count."
 }

@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "open",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -19,6 +23,7 @@
   "sources": [
     "Position checked against Wikipedia, \"Tongatapu\" (https://en.wikipedia.org/wiki/Tongatapu): -21.211, -175.153, 7 nautical miles away.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 206 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the fuel station, twenty-two tanks of 10,000 barrels.",
-    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE.",
+    "Ground: Wikipedia, \"Tongatapu\" (https://en.wikipedia.org/wiki/Tongatapu), opened 22 December 2026: rather flat, of coral limestone."
   ]
 }

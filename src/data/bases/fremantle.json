@@ -12,6 +12,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "open",
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true

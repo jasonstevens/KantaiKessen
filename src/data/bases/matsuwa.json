@@ -12,6 +12,10 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -19,7 +23,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Matua (island)\" (https://en.wikipedia.org/wiki/Matua_(island)): 48.090, 153.200, 5 nautical miles away.",
     "Wikipedia, \"Matua (island)\" (https://en.wikipedia.org/wiki/Matua_(island)): its garrison held until August 1945.",
-    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE.",
+    "Ground: Wikipedia, \"Matua (island)\" (https://en.wikipedia.org/wiki/Matua_(island)), opened 22 December 2026: a volcanic island, Sarychev Peak filling its north-west."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

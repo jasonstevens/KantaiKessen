@@ -17,6 +17,10 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -49,7 +53,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Ambon Island\" (https://en.wikipedia.org/wiki/Ambon_Island): -3.638, 128.117, 4 nautical miles away.",
     "Wikipedia, \"Battle of Ambon\" (https://en.wikipedia.org/wiki/Battle_of_Ambon): the battle of 30 January to 3 February 1942, and four 75 mm and four 40 mm anti-aircraft guns.",
-    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Battle of Ambon\" (https://en.wikipedia.org/wiki/Battle_of_Ambon), opened 22 December 2026: fought from high ground over the bay."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The Dutch 75 mm guns are entered as the American 3-inch, the nearest on file."
 }

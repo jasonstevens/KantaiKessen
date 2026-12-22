@@ -12,6 +12,10 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -93,7 +97,8 @@
     "Naval History and Heritage Command, H-Gram 026-3 (https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-026/H-026-3.html): more than forty heavy anti-aircraft guns in February 1944.",
     "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/Sapuk/Sapuk06.html): the four 8-inch guns at Sapuk on Moen.",
     "Wikipedia, \"Operation Hailstone\" (https://en.wikipedia.org/wiki/Operation_Hailstone): five airfields and a seaplane base.",
-    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Chuuk State\" (https://en.wikipedia.org/wiki/Chuuk_State), opened 22 December 2026: mountainous islands inside a barrier reef."
   ],
   "notes": "The day in 1942 is my estimate, as is the calibre of the heavy guns added to make up the forty of 1944. The Strategic Bombing Survey's Reduction of Truk, which has the full count, could not be had, and the Army's guns are not entered."
 }

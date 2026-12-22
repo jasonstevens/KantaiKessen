@@ -12,6 +12,10 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
   "channel": [
     {
       "lat": 21.29,

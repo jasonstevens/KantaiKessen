@@ -31,10 +31,11 @@ import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
 import { carries } from './data/lift.ts'
-import type { AircraftRole, Base, CraftKind, Experience, GameData, GunRole, Navy, ShipClass, ShipType } from './data/schema.ts'
+import type { AircraftRole, Base, CraftKind, Experience, GameData, GroundKind, GunRole, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { type FieldView, basedThere, fieldRoom, fieldViews } from './land/fields.ts'
+import { hasWorks } from './land/ground.ts'
 import { generatedFlak, gunsOf } from './land/guns.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
@@ -625,6 +626,8 @@ export interface BaseView {
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
+  /** What its ground is like to fight over, and, for the side that holds it, whether its men have works prepared there (`land/ground.ts`). */
+  ground: { kind: GroundKind; works: boolean }
   /** The navy that holds it, by the record's owners on the side holding it; none where the record never has that side holding it. */
   navy: Navy | undefined
   /** What can fly from it, and for the side that holds it how badly its field is cratered, 0 to 1. */
@@ -1212,6 +1215,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         marker: { ...(record.marker ?? record.position) },
         side: base.side,
         port: record.port,
+        ground: { kind: record.ground.kind, works: base.side === side && hasWorks(record, side, state.time) },
         navy: navyAt(record, base.side, state.time),
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],

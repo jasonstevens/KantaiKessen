@@ -1,0 +1,11 @@
+{
+  "name": "2d Amphibian Tractor Battalion",
+  "navy": "unitedStates",
+  "craft": "lvt",
+  "count": 75,
+  "base": "wellington",
+  "from": "1943-10-15",
+  "sources": [
+    "P. A. Crowl and E. G. Love, Seizure of the Gilberts and Marshalls (U.S. Army in World War II, 1955), chapter 3 (https://www.ibiblio.org/hyperwar/USA/USA-P-Gilberts/USA-P-Gilberts-3.html), opened 22 December 2026: 125 tractors for Betio, fifty of them new ones that joined at Samoa just before the battalion sailed, so 75 with the division; that they lay at Wellington, where the division was, and the day are mine."
+  ]
+}
