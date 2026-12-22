@@ -1656,6 +1656,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // The main deck of USS Spearfish's booklet of general plans as corrected in 1944 (sheet 3), the bridge deck drawn
+  // over it: a line drawing on white, everything outside her hull (her bow planes, drawn rigged out, and her screws)
+  // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile (sheet 4).
+  sargo: {
+    file: 'sargo-archive-1944.png',
+    centre: 133,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   'scharnhorst-battleship': {
     // Alexpl's drawing of Scharnhorst as of 1943 (Wikimedia Commons, CC BY 2.5): shaded colour, every edge drawn in
     // black, her planking olive and her steel grey, at 15.05 pixels to the metre; read by brightness, as Fuso's is.
