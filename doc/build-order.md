@@ -70,6 +70,10 @@ the benches run again after each; the surface and carrier tuning is settled once
 
 ## Roadmapped for later
 
+- **Mines, and beaching a sinking ship** (the user, 22 December 2026, on leaving mines out: "we probably need to
+  roadmap it. Give me a more detailed design"). Designed in `doc/mines-design.md`, in five stages that each stand
+  alone; not approved for building, and its seven calls are unanswered.
+
 - **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): all
   built. On 22 December 2026 the fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's
   Fifth), with a time-in-command measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
