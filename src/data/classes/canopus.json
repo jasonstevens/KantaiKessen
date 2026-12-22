@@ -5,17 +5,17 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 5975,
-    "fullLoadTons": 7750
+    "fullLoadTons": 8000
   },
   "dimensions": {
-    "lengthM": 113.7,
+    "lengthM": 113.9,
     "beamM": 15.7,
-    "draughtM": 5
+    "draughtM": 6.5
   },
   "machinery": {
     "shaftHorsepower": 3300,
     "shafts": 1,
-    "boilers": 2,
+    "boilers": 4,
     "maxSpeedKnots": 13
   },
   "fuel": {
@@ -59,10 +59,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 314,
+  "crew": 554,
   "sources": [
-    "Wikipedia, \"USS Canopus (AS-9)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 308-311: 373 ft 9 in by 51 ft 8 in, 21 ft 5 in; 5,975 tons standard and 8,000 full; 13 knots; one shaft, four boilers; two 5 in/51 and four 3 in/50.",
+    "Wikipedia, \"USS Canopus (AS-9)\" (read 22 December 2026): 554 men in 1938, 314 as built."
   ],
-  "notes": "A submarine tender. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A submarine tender, lost at Bataan in April 1942. UNSURE, not found: the horsepower, the oil and the endurance. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. UNSURE, not found: the boiler and engine rooms."
 }

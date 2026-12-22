@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 9000,
-    "fullLoadTons": 10500
+    "fullLoadTons": 11036
   },
   "dimensions": {
     "lengthM": 158.5,
     "beamM": 20.5,
-    "draughtM": 6.3
+    "draughtM": 6.29
   },
   "machinery": {
     "shaftHorsepower": 10000,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 1500,
+    "tons": 1493,
     "enduranceNmi": 8000,
     "atKnots": 14
   },
@@ -60,10 +60,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 779,
+  "crew": 733,
   "sources": [
-    "Wikipedia, \"Japanese repair ship Akashi\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"明石 (工作艦)\", and the works it cites (read 22 December 2026): 9,000 tons standard, 11,036 full load, 158.5 m, 20.5 m beam, draught 6.29 m, two diesels, 19.2 knots, 1,493 tons of fuel, 8,000 nmi at 14 knots; two twin 12.7 cm and two twin 25 mm; 299 men and up to 434 more in the workshops.",
+    "Wikipedia, \"Japanese repair ship Akashi\", and the works it cites (read 22 December 2026): 19.2 knots, 8,000 nmi at 14 knots."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Horsepower is the old entry's 10,000 and has no source read (UNSURE). A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

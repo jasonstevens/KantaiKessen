@@ -5,12 +5,12 @@
   "asOf": "1942-02-27",
   "displacement": {
     "standardTons": 11317,
-    "fullLoadTons": 12500
+    "fullLoadTons": 13107
   },
   "dimensions": {
-    "lengthM": 192.5,
+    "lengthM": 198.5,
     "beamM": 19.7,
-    "draughtM": 7
+    "draughtM": 6.99
   },
   "machinery": {
     "shaftHorsepower": 47000,
@@ -20,8 +20,8 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 2700,
-    "enduranceNmi": 11000,
+    "tons": 1200,
+    "enduranceNmi": 8000,
     "atKnots": 16
   },
   "armour": {
@@ -82,10 +82,10 @@
     "catapults": 2,
     "floatplane": "f1m2"
   },
-  "crew": 789,
+  "crew": 633,
   "sources": [
-    "Wikipedia, \"Japanese seaplane tender Nisshin\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"日進 (水上機母艦)\", and the works it cites (read 22 December 2026): 11,317 tons standard, 13,107 full load, 198.5 m, 19.7 m waterline beam, draught 6.99 m, six diesels, 47,000 bhp, 28 knots, 1,200 tons of fuel, 8,000 nmi at 16 knots; three twin 14 cm, eight triple 25 mm; twelve seaplanes, two catapults, twelve midget submarines.",
+    "Wikipedia, \"Japanese seaplane carrier Nisshin\", and the works it cites (read 22 December 2026): complement 633 in 1943; 11,000 nmi at 18 knots, as Navypedia."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The Japanese article's endurance is followed, with the fuel it goes with. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE). Gun stations are judged from her profile."
 }

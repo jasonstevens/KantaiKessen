@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 198.7,
     "beamM": 22.5,
-    "draughtM": 8.8
+    "draughtM": 8.84
   },
   "machinery": {
     "shaftHorsepower": 26000,
@@ -52,13 +52,14 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 200,
+  "crew": 265,
   "carries": {
     "troops": 2000,
     "cargoTons": 2000
   },
   "sources": [
-    "Made from classes/japanese-transport.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia (German), \"Scharnhorst (Schiff, 1935)\" (read 22 December 2026): 18,300 gross tons, 198.7 m, 22.5 m beam, draught 8.84 m, two electric motors on two shafts fed by two turbogenerators, 26,000 hp, 23.3 knots at most, 10,500 tons deadweight, 265 to 281 crew, 296 passengers.",
+    "Wikipedia (English), \"SS Scharnhorst (1934)\" (read 22 December 2026): 26,000 shp, 21 knots."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "The liner as Japan held her before the conversion to the carrier Shinyo. The speed is the service speed. UNSURE, with no source read: displacement (18,180 is close to her gross tonnage), boilers and their rooms, fuel, endurance, the troops and cargo carried, and the two 8 cm guns."
 }

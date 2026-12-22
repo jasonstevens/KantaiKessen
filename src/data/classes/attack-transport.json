@@ -5,22 +5,22 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 8100,
-    "fullLoadTons": 16100
+    "fullLoadTons": 14247
   },
   "dimensions": {
-    "lengthM": 150,
-    "beamM": 21.2,
-    "draughtM": 8.1
+    "lengthM": 149.7,
+    "beamM": 20.0,
+    "draughtM": 7.8
   },
   "machinery": {
-    "shaftHorsepower": 8500,
+    "shaftHorsepower": 7800,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 18
+    "maxSpeedKnots": 17
   },
   "fuel": {
-    "tons": 1700,
-    "enduranceNmi": 14000,
+    "tons": 1915,
+    "enduranceNmi": 16000,
     "atKnots": 15
   },
   "armour": {
@@ -40,16 +40,23 @@
   "main": [],
   "batteries": [
     {
-      "gun": "usn-5in-38-mark-12",
-      "mounts": 2,
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 4,
       "barrels": 1,
-      "placing": "centreline",
+      "placing": "sides",
       "antiAircraft": true
     },
     {
       "gun": "usn-40mm-56-bofors",
       "mounts": 2,
       "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
     },
@@ -66,13 +73,13 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 575,
+  "crew": 534,
   "carries": {
-    "troops": 1500,
-    "cargoTons": 2700
+    "troops": 1070,
+    "cargoTons": 2300
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 234-239 (APA): Crescent City 491 ft by 65 ft 6 in, 25 ft 8 in; 14,247 tons at most; 17 knots; 7,800 shp, one shaft, two boilers; 12,925 barrels of fuel oil; four 3 in/50, two twin and two single 40 mm; 36 officers and 498 men; 1,070 troops; 2,300 tons of cargo."
   ],
-  "notes": "The navy's transports and attack transports, on the figures of the C3 hulls. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The navy's transports and attack transports, on the figures of Crescent City of 1941. The guns are 1945's. UNSURE, not found: the light tons and the 20 mm. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. INFERRED: the endurance, not found, is the earlier unsourced figure (14,000 nmi on 1,700 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

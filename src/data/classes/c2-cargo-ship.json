@@ -5,22 +5,22 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 6000,
-    "fullLoadTons": 13900
+    "fullLoadTons": 14200
   },
   "dimensions": {
-    "lengthM": 140,
+    "lengthM": 140.0,
     "beamM": 19.2,
-    "draughtM": 7.9
+    "draughtM": 8.0
   },
   "machinery": {
     "shaftHorsepower": 6000,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 15.5
+    "maxSpeedKnots": 16.5
   },
   "fuel": {
-    "tons": 1400,
-    "enduranceNmi": 13000,
+    "tons": 1631,
+    "enduranceNmi": 15000,
     "atKnots": 15
   },
   "armour": {
@@ -47,9 +47,9 @@
       "antiAircraft": true
     },
     {
-      "gun": "usn-3in-50-mark-10",
+      "gun": "usn-40mm-56-bofors",
       "mounts": 4,
-      "barrels": 1,
+      "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
     },
@@ -66,12 +66,12 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 250,
+  "crew": 404,
   "carries": {
-    "cargoTons": 8000
+    "cargoTons": 4895
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 112-117 (AKA): Andromeda 459 ft 3 in by 63 ft, 26 ft 4 in; 14,200 tons at most; 16.5 knots; 6,000 shp, one shaft, two boilers; 11,010 barrels of fuel oil; one 5 in/38, four twin 40 mm; 4,895 tons of cargo; 44 officers and 360 men."
   ],
-  "notes": "The Maritime Commission's C2 hull as a naval cargo ship or attack cargo ship. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The Maritime Commission's C2 hull as a naval cargo ship or attack cargo ship: the figures are Andromeda's of 1943. The displacement given as full is the largest allowed. UNSURE, not found: the light tons and the 20 mm. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. INFERRED: the endurance, not found, is the earlier unsourced figure (13,000 nmi on 1,400 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

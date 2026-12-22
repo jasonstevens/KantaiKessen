@@ -4,13 +4,13 @@
   "type": "battleship",
   "asOf": "1942-08-01",
   "displacement": {
-    "standardTons": 37970,
+    "standardTons": 35412,
     "fullLoadTons": 44519
   },
   "dimensions": {
     "lengthM": 207.3,
     "beamM": 33,
-    "draughtM": 10.7
+    "draughtM": 11.0
   },
   "machinery": {
     "shaftHorsepower": 130000,
@@ -19,13 +19,13 @@
     "maxSpeedKnots": 27.5
   },
   "fuel": {
-    "tons": 6959,
-    "enduranceNmi": 15000,
-    "atKnots": 15
+    "tons": 6039,
+    "enduranceNmi": 15740,
+    "atKnots": 15.3
   },
   "armour": {
     "belt": 310,
-    "deck": 146,
+    "deck": 154,
     "turretFace": 457,
     "barbette": 439,
     "conningTower": 406
@@ -42,31 +42,31 @@
       "name": "1",
       "gun": "usn-16in-45-mark-6",
       "barrels": 3,
-      "station": 0.25,
+      "station": 0.27,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 45,
-      "roundsPerGun": 110
+      "roundsPerGun": 148
     },
     {
       "name": "2",
       "gun": "usn-16in-45-mark-6",
       "barrels": 3,
-      "station": 0.33,
+      "station": 0.374,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 45,
-      "roundsPerGun": 110
+      "roundsPerGun": 148
     },
     {
       "name": "3",
       "gun": "usn-16in-45-mark-6",
       "barrels": 3,
-      "station": 0.73,
+      "station": 0.728,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 45,
-      "roundsPerGun": 110
+      "roundsPerGun": 148
     }
   ],
   "batteries": [
@@ -79,7 +79,7 @@
     },
     {
       "gun": "usn-40mm-56-bofors",
-      "mounts": 6,
+      "mounts": 7,
       "barrels": 4,
       "placing": "sides",
       "antiAircraft": true
@@ -100,8 +100,12 @@
   },
   "crew": 1793,
   "sources": [
-    "Wikipedia, \"South Dakota-class battleship (1939)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"South Dakota-class battleship (1939)\" (read 22 December 2026): 35,412 tons standard and 44,519 full in 1942; 680 ft by 108 ft 2 in, 36 ft 2 in deep; 130,000 shp, 27.5 knots; belt 12.2 in, second deck 5.75-6.05 in, turrets 18 in, barbettes to 17.3 in, conning tower 16 in; four machinery spaces, each with two boilers and a turbine set, with no longitudinal bulkheads; side protection 17.9 ft deep.",
+    "Wikipedia, \"USS Indiana (BB-58)\" (read 22 December 2026): completed with seven quadruple 40 mm and thirty-five 20 mm; peacetime crew 1,793, 2,500 in the war.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: 46,200 tons full in 1945, 27.8 knots on trial at 42,900 tons, two catapults, 114 officers and 2,240 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB58, Indiana: 15,740 nmi at 15.3 knots on 6,039 tons of oil, as steamed in the war.",
+    "U.S.S. South Dakota (BB57), Gunfire Damage, War Damage Report No. 57 (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): the machinery spaces numbered B-1 to B-4.",
+    "NavWeaps, \"USA 16\"/45 (40.6 cm) Mark 6\" (navweaps.com/Weapons/WNUS_16-45_mk6.php, read 22 December 2026), after OP 755: about 148 rounds a gun."
   ],
-  "notes": "South Dakota herself had eight twin 5-inch mounts, as a flagship. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "South Dakota herself had eight twin 5-inch mounts, as a flagship; the light guns are Indiana's as completed. The deck is its thickest part, over the magazines; it was 5.75 in elsewhere. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

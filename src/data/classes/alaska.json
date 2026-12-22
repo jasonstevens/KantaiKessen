@@ -4,12 +4,12 @@
   "type": "battlecruiser",
   "asOf": "1944-06-17",
   "displacement": {
-    "standardTons": 29779,
+    "standardTons": 29771,
     "fullLoadTons": 34253
   },
   "dimensions": {
     "lengthM": 246.4,
-    "beamM": 27.8,
+    "beamM": 27.97,
     "draughtM": 9.7
   },
   "machinery": {
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 33
   },
   "fuel": {
-    "tons": 3710,
-    "enduranceNmi": 12000,
-    "atKnots": 15
+    "tons": 4027,
+    "enduranceNmi": 9840,
+    "atKnots": 15.4
   },
   "armour": {
     "belt": 229,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-12in-50-mark-8",
       "barrels": 3,
-      "station": 0.24,
+      "station": 0.268,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 45,
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-12in-50-mark-8",
       "barrels": 3,
-      "station": 0.32,
+      "station": 0.332,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 45,
@@ -62,7 +62,7 @@
       "name": "3",
       "gun": "usn-12in-50-mark-8",
       "barrels": 3,
-      "station": 0.72,
+      "station": 0.744,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 45,
@@ -98,10 +98,12 @@
     "catapults": 2,
     "floatplane": "os2u-3"
   },
-  "crew": 1517,
+  "crew": 2251,
   "sources": [
-    "Wikipedia, \"Alaska-class cruiser\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Alaska-class cruiser\" (read 22 December 2026): 29,771 tons standard and 34,253 full; 808 ft 6 in by 91 ft 9 3/8 in, 31 ft 9 in at most; 150,000 shp, eight boilers, 33 knots; belt 9 in, armoured deck 3.8-4 in, turret faces 12.8 in, barbettes to 13 in, conning tower 10.6 in; no side protection of a battleship's kind; fourteen quadruple 40 mm and 34 single 20 mm; four aircraft.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 42-43: 34,253 tons full, 31.4 knots on trial at 35,264 tons, two catapults, 140 officers and 2,111 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CB1 class: 9,840 nmi at 15.4 knots on 4,027 tons of oil, as steamed in the war.",
+    "NavWeaps, \"USA 12\"/50 (30.5 cm) Mark 8\" (navweaps.com/Weapons/WNUS_12-50_mk8.php, read 22 December 2026): 166 rounds a gun."
   ],
-  "notes": "Rated a large cruiser by her navy; a battlecruiser here for want of a type of her own. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Rated a large cruiser by her navy; a battlecruiser here for want of a type of her own. INFERRED: four boiler rooms and two engine rooms on the unit system, the arrangement of the American cruisers of her years; no source read gives hers. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

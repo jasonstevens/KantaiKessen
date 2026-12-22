@@ -10,18 +10,18 @@
   "dimensions": {
     "lengthM": 168.6,
     "beamM": 22.9,
-    "draughtM": 9.3
+    "draughtM": 9.8
   },
   "machinery": {
     "shaftHorsepower": 13500,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 18
+    "maxSpeedKnots": 18.3
   },
   "fuel": {
     "tons": 4780,
-    "enduranceNmi": 23900,
-    "atKnots": 15
+    "enduranceNmi": 25500,
+    "atKnots": 15.0
   },
   "armour": {
     "belt": 0,
@@ -48,21 +48,14 @@
     },
     {
       "gun": "usn-40mm-56-bofors",
-      "mounts": 2,
-      "barrels": 4,
-      "placing": "sides",
-      "antiAircraft": true
-    },
-    {
-      "gun": "usn-40mm-56-bofors",
-      "mounts": 7,
+      "mounts": 4,
       "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
     },
     {
       "gun": "usn-20mm-70-oerlikon",
-      "mounts": 21,
+      "mounts": 12,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -84,8 +77,9 @@
     "oilTons": 12000
   },
   "sources": [
-    "Wikipedia, \"Sangamon-class escort carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Sangamon-class escort carrier\" (read 22 December 2026): 11,400 tons standard and 24,275 full; two 5 in/51, four twin 40 mm and twelve 20 mm at first, more later; 25 to 32 aircraft, two lifts, one catapult and a second later; 860 to 1,080 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 82-87, 98-101: 553 ft by 75 ft, 32 ft at most, 24,275 tons full, 18.3 knots on trial, 13,500 shp on two shafts, four boilers; in 1945 two 5 in/38, two quadruple and ten twin 40 mm, two catapults.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CVE26 class: 25,500 nmi at 15 knots on 4,780 tons of oil, as steamed in the war."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE, not found: one boiler and one engine room, the oil she could carry for others and the flight deck's size."
 }

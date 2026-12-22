@@ -7,7 +7,7 @@
       "timeOfFlightSeconds": 1.1,
       "angleOfFallDegrees": 0.38,
       "strikingVelocityMps": 786.8,
-      "sidePenetrationMm": 109,
+      "sidePenetrationMm": 113,
       "deckPenetrationMm": 0
     },
     {
@@ -16,7 +16,7 @@
       "timeOfFlightSeconds": 2.33,
       "angleOfFallDegrees": 0.91,
       "strikingVelocityMps": 694.8,
-      "sidePenetrationMm": 95,
+      "sidePenetrationMm": 98,
       "deckPenetrationMm": 1
     },
     {
@@ -25,7 +25,7 @@
       "timeOfFlightSeconds": 3.74,
       "angleOfFallDegrees": 1.63,
       "strikingVelocityMps": 609.1,
-      "sidePenetrationMm": 81,
+      "sidePenetrationMm": 83,
       "deckPenetrationMm": 2
     },
     {
@@ -34,7 +34,7 @@
       "timeOfFlightSeconds": 5.35,
       "angleOfFallDegrees": 2.63,
       "strikingVelocityMps": 529.2,
-      "sidePenetrationMm": 69,
+      "sidePenetrationMm": 70,
       "deckPenetrationMm": 3
     },
     {
@@ -43,7 +43,7 @@
       "timeOfFlightSeconds": 7.22,
       "angleOfFallDegrees": 4.03,
       "strikingVelocityMps": 455.3,
-      "sidePenetrationMm": 58,
+      "sidePenetrationMm": 59,
       "deckPenetrationMm": 3
     },
     {
@@ -79,7 +79,7 @@
       "timeOfFlightSeconds": 18.01,
       "angleOfFallDegrees": 16.48,
       "strikingVelocityMps": 296.7,
-      "sidePenetrationMm": 34,
+      "sidePenetrationMm": 33,
       "deckPenetrationMm": 10
     },
     {
@@ -88,7 +88,7 @@
       "timeOfFlightSeconds": 21.31,
       "angleOfFallDegrees": 20.59,
       "strikingVelocityMps": 288.1,
-      "sidePenetrationMm": 32,
+      "sidePenetrationMm": 31,
       "deckPenetrationMm": 12
     },
     {
@@ -97,7 +97,7 @@
       "timeOfFlightSeconds": 24.81,
       "angleOfFallDegrees": 24.87,
       "strikingVelocityMps": 282.2,
-      "sidePenetrationMm": 30,
+      "sidePenetrationMm": 29,
       "deckPenetrationMm": 14
     },
     {
@@ -115,7 +115,7 @@
       "timeOfFlightSeconds": 32.54,
       "angleOfFallDegrees": 33.85,
       "strikingVelocityMps": 277.9,
-      "sidePenetrationMm": 27,
+      "sidePenetrationMm": 26,
       "deckPenetrationMm": 19
     },
     {
@@ -124,7 +124,7 @@
       "timeOfFlightSeconds": 36.89,
       "angleOfFallDegrees": 38.51,
       "strikingVelocityMps": 279.3,
-      "sidePenetrationMm": 25,
+      "sidePenetrationMm": 24,
       "deckPenetrationMm": 22
     },
     {
@@ -142,7 +142,7 @@
       "timeOfFlightSeconds": 47.27,
       "angleOfFallDegrees": 48.32,
       "strikingVelocityMps": 289.6,
-      "sidePenetrationMm": 22,
+      "sidePenetrationMm": 21,
       "deckPenetrationMm": 28
     },
     {
@@ -151,7 +151,7 @@
       "timeOfFlightSeconds": 54.45,
       "angleOfFallDegrees": 54.1,
       "strikingVelocityMps": 299.7,
-      "sidePenetrationMm": 20,
+      "sidePenetrationMm": 19,
       "deckPenetrationMm": 32
     }
   ]

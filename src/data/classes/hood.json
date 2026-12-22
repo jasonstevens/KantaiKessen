@@ -42,7 +42,7 @@
       "name": "A",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.2,
+      "station": 0.211,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -52,7 +52,7 @@
       "name": "B",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.27,
+      "station": 0.266,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -62,7 +62,7 @@
       "name": "X",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.73,
+      "station": 0.781,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -72,7 +72,7 @@
       "name": "Y",
       "gun": "rn-15in-42-mark-i",
       "barrels": 2,
-      "station": 0.8,
+      "station": 0.842,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -129,5 +129,5 @@
     "H.M.S. Hood Association, \"Type 284 Gunnery Radar\" (hmshood.org.uk/ship/radar.htm, read 12 December 2026): Type 284 and Type 279M fitted in the refit at Rosyth of 16 January to 15 March 1941; three Type 282 and three Type 285 allotted her by C.A.F.O. 509 of March 1941, none fitted.",
     "H.M.S. Hood Association, \"Dimensions & Displacement\", \"Propulsion & Engineering\", \"Performance & Seakeeping\", \"Torpedoes\" and \"Anti-Aircraft Armament\" (hmshood.org.uk/ship/hoodspecs1.htm, hoodspecs3.htm, hoodspecs4.htm, torpedo.htm, aaa.htm, read 13 December 2026): in 1940 42,462 tons light (no fuel, full ammunition) and 48,360 tons deep, mean draught 33 ft 1 in deep; 24 Yarrow boilers, six in each of four boiler rooms; 4,000 tons of oil fuel at most; \"By 1941 however, once more in dire need of an overhaul, Hood could only manage about 28.8 knots\"; four above-water 21-inch tubes, Mk IV and IV* torpedoes, \"parallel with main mast\", the submerged pair removed in 1937; five UP mountings added in 1940, \"One was atop \\\"B\\\" turret\", the rest on the shelter deck."
   ],
-  "notes": "Hood as the what-if hood-survives has her after the repair of her Denmark Strait damage, done by the end of August 1941 (its notes). Her figures are her recorded ones of May 1941; the long-planned reconstruction was not done (see the what-if). The 4-inch are Mark XVI guns in twin mountings (Mark XIX), the 0.5-inch the quadruple Mark III. The five UP (rocket) mountings are left out: the fire among their ready-use rockets on her boat deck is the first damage she took at the Denmark Strait, and the projector was landed from every ship that had it in 1941 (Prince of Wales's went that summer); there is no gun entry for it. Displacement: her 1940 light figure (no fuel, full ammunition, the nearest to standard) stands for standard, her 1940 deep load for full load (the Hood Association's table), and the draught is her 1940 deep draught. Speed: 28.8 knots, the best her worn machinery gave by 1941 (the Hood Association; Taylor has 26.5 in early 1940 and about 28 at Mers-el-Kebir). Deck: the 3-inch main deck over the magazines. Oil fuel: 4,000 tons at most (the Hood Association). Four boiler rooms (the Hood Association); UNSURE, from memory and not re-read: three engine rooms (two wing and one centre, so no single centreline bulkhead); a torpedo defence 4.3 m deep, the 7.5-foot bulge with the wing spaces inboard of it. Turret stations are judged from her profile. UNSURE, generated: eight single 20 mm Oerlikons in place of the UP mountings, as Repulse carried by December 1941; Hood had none in May 1941. The four 21-inch tubes are single fixed above-water tubes, two a side abreast the mainmast, firing Mark IV and IV* torpedoes (the Hood Association)."
+  "notes": "Hood as the what-if hood-survives has her after the repair of her Denmark Strait damage, done by the end of August 1941 (its notes). Her figures are her recorded ones of May 1941; the long-planned reconstruction was not done (see the what-if). The 4-inch are Mark XVI guns in twin mountings (Mark XIX), the 0.5-inch the quadruple Mark III. The five UP (rocket) mountings are left out: the fire among their ready-use rockets on her boat deck is the first damage she took at the Denmark Strait, and the projector was landed from every ship that had it in 1941 (Prince of Wales's went that summer); there is no gun entry for it. Displacement: her 1940 light figure (no fuel, full ammunition, the nearest to standard) stands for standard, her 1940 deep load for full load (the Hood Association's table), and the draught is her 1940 deep draught. Speed: 28.8 knots, the best her worn machinery gave by 1941 (the Hood Association; Taylor has 26.5 in early 1940 and about 28 at Mers-el-Kebir). Deck: the 3-inch main deck over the magazines. Oil fuel: 4,000 tons at most (the Hood Association). Four boiler rooms (the Hood Association); UNSURE, from memory and not re-read: three engine rooms (two wing and one centre, so no single centreline bulkhead); a torpedo defence 4.3 m deep, the 7.5-foot bulge with the wing spaces inboard of it. Turret stations are measured from the plan traced for the class (art/plans/README.md). UNSURE, generated: eight single 20 mm Oerlikons in place of the UP mountings, as Repulse carried by December 1941; Hood had none in May 1941. The four 21-inch tubes are single fixed above-water tubes, two a side abreast the mainmast, firing Mark IV and IV* torpedoes (the Hood Association)."
 }

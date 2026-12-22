@@ -4,13 +4,13 @@
   "type": "oiler",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 7256,
+    "standardTons": 7500,
     "fullLoadTons": 24830
   },
   "dimensions": {
     "lengthM": 168.6,
     "beamM": 22.9,
-    "draughtM": 9.8
+    "draughtM": 9.6
   },
   "machinery": {
     "shaftHorsepower": 13500,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 18
   },
   "fuel": {
-    "tons": 2000,
-    "enduranceNmi": 14500,
+    "tons": 2222,
+    "enduranceNmi": 12100,
     "atKnots": 15
   },
   "armour": {
@@ -68,12 +68,13 @@
   },
   "crew": 304,
   "carries": {
-    "oilTons": 18300
+    "oilTons": 16500
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Cimarron-class oiler (1939)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 350-355: 553 ft by 75 ft, 31 ft 7 in; 7,500 tons standard, estimated, and 24,830 full; 18 knots; two shafts, four boilers; four 5 in/38.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 158-163: 13,500 shp; 15,000 barrels of fuel oil in the other ships of the class; four 5 in/38, four twin 40 mm; 16,500 tons of cargo.",
+    "Wikipedia, \"Cimarron-class oiler (1939)\" (read 22 December 2026): 12,100 nmi; 304 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE: the 20 mm, and the 15 knots at which the endurance is given. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. The 40 mm are 1945's; in January 1942 she had the 5 in alone, and her sisters fewer and older guns. UNSURE, not found: the boiler and engine rooms."
 }

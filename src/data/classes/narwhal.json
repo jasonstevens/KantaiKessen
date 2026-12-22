@@ -10,17 +10,17 @@
   "dimensions": {
     "lengthM": 113,
     "beamM": 10.1,
-    "draughtM": 4.8
+    "draughtM": 5.2
   },
   "machinery": {
     "shaftHorsepower": 5400,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 17,
+    "maxSpeedKnots": 17.4,
     "diesel": true
   },
   "fuel": {
-    "tons": 600,
+    "tons": 568,
     "enduranceNmi": 18000,
     "atKnots": 10
   },
@@ -76,8 +76,8 @@
     "testDepthM": 91
   },
   "sources": [
-    "Wikipedia, \"Narwhal-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"USS Narwhal (SS-167)\" (read 22 December 2026): 2,730 tons surfaced and 3,900 submerged; 371 ft by 33 ft 3 in, 16 ft 11 in; two diesels of 2,350 hp as built and two auxiliaries, four main diesels from 1942; 17.4 knots on trial and 14 in service, 8 submerged; 9,380 nmi at 10 knots, 25,000 at 5.7 with oil in the main ballast tanks, 178,460 gallons; ten hours at 5 knots submerged; 300 ft; six tubes, 24 torpedoes, two 6 in/53; 89 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 266-337: Narwhal and Nautilus 370 ft 7 in by 33 ft 4 in, 2,730 tons and 4,050 submerged, 17 knots designed, two 6 in/53."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The speed is the trial's of the boat as built. INFERRED: 18,000 nmi at 10 knots with every tank filled is Argonaut's, on nearly the same oil; the article gives Narwhal's at 5.7 knots. External tubes were added in 1942-43, not modelled. The oil is every tank filled, at 314 gallons to the ton as in FTP 218. UNSURE, not found: the engine rooms."
 }

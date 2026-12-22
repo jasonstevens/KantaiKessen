@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 189.7,
     "beamM": 21.8,
-    "draughtM": 7.4
+    "draughtM": 7.9
   },
   "machinery": {
     "shaftHorsepower": 100000,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 31.6
   },
   "fuel": {
-    "tons": 2630,
-    "enduranceNmi": 13000,
-    "atKnots": 15
+    "tons": 2694,
+    "enduranceNmi": 10200,
+    "atKnots": 15.2
   },
   "armour": {
     "belt": 127,
@@ -72,10 +72,11 @@
       "hangarDecks": 1
     }
   },
-  "crew": 1569,
+  "crew": 1461,
   "sources": [
-    "Wikipedia, \"Independence-class aircraft carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Independence-class aircraft carrier\" (read 22 December 2026): 11,000 tons standard and 15,100 full; 622 ft 6 in by 71 ft 6 in, 26 ft; 100,000 shp, four boilers, 31.5 knots; flight deck 552 ft; two quadruple and eight twin 40 mm; 140 officers and 1,321 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 78-81: the same tonnages and size, 31.6 knots on trial, two catapults.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CVL22 class: 10,200 nmi at 15.2 knots on 2,694 tons of oil, as steamed in the war."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "INFERRED from the Cleveland-class hull she was built on: four boiler rooms and two engine rooms on the unit system, and the 5 in belt and 2 in deck. UNSURE, not found: sixteen 20 mm and the flight deck's breadth."
 }

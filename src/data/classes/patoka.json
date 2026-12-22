@@ -4,13 +4,13 @@
   "type": "oiler",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 5422,
+    "standardTons": 5375,
     "fullLoadTons": 16800
   },
   "dimensions": {
-    "lengthM": 145.5,
-    "beamM": 18.3,
-    "draughtM": 8.1
+    "lengthM": 145.6,
+    "beamM": 18.4,
+    "draughtM": 8.0
   },
   "machinery": {
     "shaftHorsepower": 2800,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 10.5
   },
   "fuel": {
-    "tons": 1200,
+    "tons": 1168,
     "enduranceNmi": 9000,
     "atKnots": 10
   },
@@ -61,12 +61,12 @@
   },
   "crew": 252,
   "carries": {
-    "oilTons": 9500
+    "oilTons": 11116
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Patoka-class oiler\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 350-355: 477 ft 10 in by 60 ft 3 in, 26 ft 2 in; 5,375 tons standard and 16,800 full; 10.5 knots; one shaft, three boilers and an auxiliary one; two 5 in/51 and two 3 in; 11,116 tons of cargo oil and 1,168 of bunker oil.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 170-174: 2,800 shp."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The bunker is her own oil, apart from the cargo. By 1945 she had two 5 in/38 and four twin 40 mm. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (9,000 nmi on 1,200 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

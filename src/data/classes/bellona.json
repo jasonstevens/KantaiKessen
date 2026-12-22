@@ -42,7 +42,7 @@
       "name": "A",
       "gun": "rn-5-25in-50-mark-i",
       "barrels": 2,
-      "station": 0.14,
+      "station": 0.161,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 70
@@ -51,7 +51,7 @@
       "name": "B",
       "gun": "rn-5-25in-50-mark-i",
       "barrels": 2,
-      "station": 0.2,
+      "station": 0.218,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 70
@@ -60,7 +60,7 @@
       "name": "X",
       "gun": "rn-5-25in-50-mark-i",
       "barrels": 2,
-      "station": 0.76,
+      "station": 0.773,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 70
@@ -69,7 +69,7 @@
       "name": "Y",
       "gun": "rn-5-25in-50-mark-i",
       "barrels": 2,
-      "station": 0.83,
+      "station": 0.825,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 70
@@ -123,5 +123,5 @@
     "Navypedia, \"Bellona light cruisers (5, 1943 - 1944)\" (navypedia.org/ships/uk/brit_cr_bellona.htm, read through the Internet Archive's copy of 17 November 2025): the class's figures (5,950 t standard, 7,350-7,410 t full load, draught 5.41-5.46 m, 32 knots, 1,042-1,100 t oil, 5,100 miles at 15 knots, belt 76 mm, deck 51-25 mm, turrets 13 mm, complement 530), the armament as completed (four twin 5.25-inch, three quadruple pom-poms, six twin Oerlikons; Royalist two twin and four single) and the modernizations by date.",
     "Wikipedia, \"Dido-class cruiser\", and the works it cites: the Bellona group's deep-load draught (17 ft 9 in) and complement (530), \"The bridge of the Bellona class was lowered by one deck compared to the previous three groups\", and \"The two funnels were more upright than the raked ones of the original Dido class\"."
   ],
-  "notes": "The Bellona group of the Dido class, built with four turrets, a third quadruple pom-pom, a bridge a deck lower and upright funnels and masts: Black Prince and Royalist served in the theatre (Spartan, sunk off Anzio in January 1944, and Bellona and Diadem never did). The fit given is Black Prince's as she reached Colombo on 30 November 1944 on her way to the British Pacific Fleet: her refit of 6/1944 added two single 40 mm Bofors, two twin and ten single Oerlikons to her six twins (Navypedia). In 1945 she landed two single Oerlikons for six single Bofors (Navypedia, undated): not given. Royalist, refitted as an escort carrier squadron's flagship on completion, had two twin and four single Oerlikons and no Bofors (Navypedia): not given, the class having no per-ship differences. The full-load displacement is the top of Navypedia's range (UNSURE). No source read gives the barbettes' armour, or a conning tower: as the dido class. Gun stations are judged from the Dido class's profile, Q turret's place empty."
+  "notes": "The Bellona group of the Dido class, built with four turrets, a third quadruple pom-pom, a bridge a deck lower and upright funnels and masts: Black Prince and Royalist served in the theatre (Spartan, sunk off Anzio in January 1944, and Bellona and Diadem never did). The fit given is Black Prince's as she reached Colombo on 30 November 1944 on her way to the British Pacific Fleet: her refit of 6/1944 added two single 40 mm Bofors, two twin and ten single Oerlikons to her six twins (Navypedia). In 1945 she landed two single Oerlikons for six single Bofors (Navypedia, undated): not given. Royalist, refitted as an escort carrier squadron's flagship on completion, had two twin and four single Oerlikons and no Bofors (Navypedia): not given, the class having no per-ship differences. The full-load displacement is the top of Navypedia's range (UNSURE). No source read gives the barbettes' armour, or a conning tower: as the dido class. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }
