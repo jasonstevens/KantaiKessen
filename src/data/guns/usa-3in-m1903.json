@@ -1,0 +1,23 @@
+{
+  "name": "3-inch M1903",
+  "navy": "unitedStates",
+  "calibreMm": 76.2,
+  "barrelLengthCalibres": 55,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 6.8,
+      "muzzleVelocityMps": 853
+    }
+  ],
+  "roundsPerMinute": 12,
+  "maxRange": {
+    "yards": 11328,
+    "elevationDegrees": 16
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"3-inch gun M1903\" (https://en.wikipedia.org/wiki/3-inch_gun_M1903): 15 lb shell, 2,800 ft/s, 12 rounds a minute normally, M1903 11,328 yards at 16 degrees."
+  ],
+  "notes": "The Army's 3-inch rapid-fire gun against torpedo boats and minesweepers, on low-angle pedestals. Army coast gun on shore: no ship carried it."
+}

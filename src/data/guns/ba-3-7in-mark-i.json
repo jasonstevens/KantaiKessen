@@ -1,0 +1,24 @@
+{
+  "name": "QF 3.7 inch Mark I",
+  "navy": "britain",
+  "calibreMm": 94,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 12.7,
+      "muzzleVelocityMps": 792
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 20560,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"QF 3.7-inch AA gun\" (https://en.wikipedia.org/wiki/QF_3.7-inch_AA_gun): 28 lb shell, L/50 barrel, 2,598 to 2,670 ft/s, 10 to 20 rounds a minute.",
+    "National Army Museum of New Zealand, \"QF 3.7 inch Anti-Aircraft Gun Mk III\" (https://www.armymuseum.co.nz/hidden-treasures/anti-aircraft-gun-mk3/): 28 lb shell, 792 m/s, 20 rounds a minute, greatest horizontal range 18,800 m, greatest effective slant range 12,000 m."
+  ],
+  "notes": "The heavy anti-aircraft gun of the British and Commonwealth armies; one file stands for Marks I to III. Rate of fire is the middle of the published 10 to 20. The greatest horizontal range is entered at 45 degrees, the elevation not being given. Wikipedia's horizontal range of 3.5 miles does not fit its own slant range and was not used."
+}

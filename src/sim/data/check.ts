@@ -239,6 +239,25 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if ((base.owners[index] as Base['owners'][number]).from <= (base.owners[index - 1] as Base['owners'][number]).from) problems.push(`${at}: its owners are not in date order.`)
     }
     for (const owner of base.owners) if (sideOf(owner.navy) !== owner.side) problems.push(`${at}: an owner's navy is not on its side.`)
+    const holds = (navy: Base['owners'][number]['navy'], day: string): boolean => ownerAt(base, timeOfDate(day))?.side === sideOf(navy)
+    for (const gun of base.guns ?? []) {
+      if (!data.guns[gun.gun]) problems.push(`${at}: ${gun.battery}'s gun "${gun.gun}" is not in guns/.`)
+      if (gun.from !== undefined && gun.until !== undefined && gun.from >= gun.until) problems.push(`${at}: ${gun.battery} is gone before it is manned.`)
+      if (!holds(gun.navy, gun.from ?? WAR_OPENS)) problems.push(`${at}: ${gun.battery} is manned on ${gun.from ?? WAR_OPENS} by a side that does not hold the base.`)
+    }
+    const fields = base.airfield?.fields
+    if (fields) {
+      const landFrom = base.airfield?.landFrom
+      if (!base.airfield?.land) problems.push(`${at}: has fields for land aircraft, but none can fly from it.`)
+      if (new Set(fields.map(field => field.name)).size < fields.length) problems.push(`${at}: two of its fields share a name.`)
+      for (const field of fields) {
+        if (field.from !== undefined && field.until !== undefined && field.from >= field.until) problems.push(`${at}: ${field.name} is given up before it is in use.`)
+        if (!holds(field.navy, field.begun ?? field.from ?? WAR_OPENS)) problems.push(`${at}: ${field.name} was begun by a side that did not hold the base.`)
+      }
+      const days = fields.map(field => field.from ?? '').sort()
+      if (landFrom === undefined && days[0] !== '') problems.push(`${at}: none of its fields was in use when the war opened, but it has no landFrom.`)
+      if (landFrom !== undefined && days[0] !== landFrom) problems.push(`${at}: its first field is in use from ${days[0] || 'the opening'}, not its landFrom, ${landFrom}.`)
+    }
     if (base.marker && distanceNmi(base.marker, base.position) > 3) problems.push(`${at}: its marker is more than 3 nautical miles from its position.`)
     const names = new Set<string>()
     for (const berth of base.berths ?? []) {

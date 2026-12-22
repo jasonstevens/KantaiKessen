@@ -1,0 +1,25 @@
+{
+  "name": "BL 6 inch Mark VII",
+  "navy": "britain",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 44.9,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 45.4,
+      "burstingChargeKg": 6,
+      "muzzleVelocityMps": 784
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 14600,
+    "elevationDegrees": 20
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Britain 6\"/45 (15.2 cm) BL Mark VII\" (WNBR_6-45_mk7.php): bore 269.5 in, HE 4crh 100 lb with 13.3 lb burster, 2,573 ft/s with the light charge and 2,775 ft/s with the heavy, 5 to 7 rounds a minute, 14,600 yards at 20 degrees with the light charge.",
+    "Wikipedia, \"BL 6-inch Mk VII naval gun\" (https://en.wikipedia.org/wiki/BL_6-inch_Mk_VII_naval_gun): its use as the Empire's standard medium coast gun."
+  ],
+  "notes": "The standard medium coast gun of British and Commonwealth ports. Army coast gun on shore: the file is for its army use. The light charge is entered; with the heavy one it reached 15,800 yards at the same elevation. The later Mark XXIV on 45-degree mountings shares the file."
+}

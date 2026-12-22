@@ -16,7 +16,23 @@
     "land": false,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "Cannon Point",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Diego Garcia\" (https://en.wikipedia.org/wiki/Diego_Garcia): -7.313, 72.411, 4 nautical miles away.",
+    "Wikipedia, \"Diego Garcia\" (https://en.wikipedia.org/wiki/Diego_Garcia): two 6-inch guns at Cannon Point from 1942; a fuelling base after April 1942.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+  ],
+  "notes": "The guns are given by year only."
 }

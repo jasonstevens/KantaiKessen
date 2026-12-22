@@ -366,7 +366,9 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
   - 8 June 1942: Detroit, San Diego and Saratoga (Pearl Harbor; Saratoga sailed on the 7th at an hour not found),
     Katori (Kwajalein), Natori (Surabaya), Phoenix (Fremantle), Taiyo and Unyo (Kure).
 - **Bases:** positions from the harbours' charted anchorages to the nearest minute, moved where needed to the
-  nearest water the land mask has open to the sea; dates of capture from the standard campaign histories.
+  nearest water the land mask has open to the sea; dates of capture from the standard campaign histories. Checked
+  against sources on 22 December 2026: "Bases" at the
+  end.
 
 - **Destroyers** (239 ships of 38 classes: every destroyer of the six navies on the chart on either start date or
   between them, as far as the orders of battle I worked from go):
@@ -484,7 +486,8 @@ memory; all have since been worked through against sources (the two sections abo
   June 1942), auxiliaries at their fleets' main bases, with a short table of exceptions for the Asiatic Fleet and
   the Japanese seaplane carriers, minelayers and tenders.
 - **Bases** (183 more, `bases/`): positions, the dates they changed hands, and `airfield.landFrom` (the day a strip
-  built during the war was first fit to fly from) from memory. A position that fell on land in the land mask was
+  built during the war was first fit to fly from) were from memory; most now have a source ("Bases" at the end). A
+  position that fell on land in the land mask was
   moved to the nearest open water, and its file says how far. Thailand's ports are Japan's from 8 December 1941,
   and the French islands and Dili are entered under the navy that held them.
 - **Small craft** (`craft/`), **flotillas** (`flotillas/`) and **merchant shipping** (`merchants/`): classes and
@@ -592,7 +595,7 @@ paints named, not measured chips.
 was opened for it, with its page or address, and its notes list the fields still from memory. Ten have every
 figure sourced, 83 have some left (on half of them only the day the type entered service) and two are untouched, the
 Bf 109T and Ju 87C: no figures of those variants were found. The air groups, air units, air torpedoes, airfields
-and air warning radar below are still from memory.
+and air warning radar below were from memory; most of the bases' now have a source ("Bases" at the end).
 
 What was opened, in the order it was preferred:
 
@@ -657,7 +660,9 @@ or protected tanks, as TAIC found.
 - **Floatplanes:** each cruiser and battleship class names one type (`aircraft.floatplane`), whatever mix she
   carried.
 - **Airfields** (`airfield` on 46 bases: land, seaplanes or both) and **air warning radar** (`airWarning` on
-  Pearl Harbor, Manila, Midway, Darwin and Colombo; `airRangeNmi` on four ship sets) are from memory too.
+  Pearl Harbor, Manila, Midway, Darwin and Colombo; `airRangeNmi` on four ship sets) were from memory; the bases' own
+  now have sources where any was found ("Bases" at the
+  end), the ship sets not.
 
 ## Guns and range tables
 
@@ -673,7 +678,8 @@ or protected tanks, as TAIC found.
 ## Step 8: stocks, rebuilds and stations
 
 - **Base oil and supplies** (`oil`, `suppliesPerDay` on 53 bases): from memory, with no source open: UNSURE. They
-  are of the right order (Palembang's fields far above Tarakan's, Pearl Harbor's tank farm) and no better.
+  are still so on 22 December 2026. They are of the right order (Palembang's fields far above Tarakan's, Pearl
+  Harbor's tank farm) and no better.
 - **Rebuilds** (`rebuilds` on 17 ships, 7 December 2026): the day each is open from, the days it takes and its
   yards are from memory: UNSURE. So are the twelve class records made for them, each from the class before it
   with the rebuild's changes as remembered (`mogami-aircraft-cruiser`, `tennessee-rebuilt`,
@@ -746,7 +752,7 @@ where she had served (7 ships left out by it, among them Vestal and Black Hawk, 
 UNSURE: rules 3 and 4 are by rule, not from each ship's own passage; a ship built on the Atlantic may have come out
 another way. A ship's source line says which rule put her through.
 
-- **Balboa's defences:** its coast guns (`coastGuns`) from the Coast Defense Study Group's list of the harbour
+- **Balboa's defences:** its coast guns (`guns`) from the Coast Defense Study Group's list of the harbour
   defences of Balboa; its fighters (the 16th Pursuit Group's P-40s at Albrook Field) in both scenarios' air groups,
   December 1941's count and February 1942's for June. No count of the canal's anti-aircraft guns was found (the US
   Army's history has them short of men and ammunition in December 1941, with no number), so its fire is the war's
@@ -969,3 +975,55 @@ general rule.
   Maru; the Main Body's Naruto and Toei Maru; the Invasion Force's Sata, Tsurumi, Genyo and Kenyo Maru; TF16's
   Cimarron and Platte; Guadalupe east of Midway), several of whose ships have no file yet (Genyo, Nichiei,
   Fujisan, Nissan, Teiyo, San Clemente and Toa Maru, Kaloli).
+
+## Bases (22 December 2026)
+
+- **How to read a base's file:** each source line says what it was used for. What still has none is on one line
+  beginning "Still from memory, with no source found", which names the figures; everything the line does not name has
+  a source or is said in `notes` to be an estimate.
+- **Sources:** Bureau of Yards and Docks, *Building the Navy's Bases*; the US Army and Marine Corps official histories
+  and Craven and Cate, all on HyperWar (https://www.ibiblio.org/hyperwar/); the Australian official histories
+  (https://www.awm.gov.au/collection/C1417310 to C1417316); the despatches of Brooke-Popham, Maltby and Percival
+  (London Gazette 38183, 38215, 38216); the Coast Defense Study Group's list of American batteries
+  (https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf); Simmonds and Smith, *Echoes over the Pacific*, for
+  Australian radar; Spennemann's pages on the Marshalls; and Wikipedia where nothing better was found.
+- **Positions:** 214 were checked on 22 December 2026 against the coordinates of a Wikipedia article on the place, and
+  lie within twelve nautical miles of them; the distance is in the file. 16 have no check and stay flagged.
+- **Still from memory:** the days it changed hands at 27 bases, the airfield at 90 (its opening day at 13), the
+  seaplane station at 93, the kind of port at 166, oil at 48 and supplies at 29. No source gives a base's daily flow
+  of oil or supplies in the form the war wants.
+- **Corrected, those that matter most to a war:** Midway's radar stands from the opening (it was entered from 1 May
+  1942); Singapore, Trincomalee, Kodiak and Thursday Island have radar; Guam, Pago Pago and French Frigate Shoals can
+  fly land aircraft, from June 1944, April 1942 and March 1943; Umnak and Cold Bay only from 1 April 1942 and Sandakan
+  from December 1942, where they could from the first day; Merauke from 6 July 1943, Majuro from 15 April 1944,
+  Abemama from 15 January 1944; Eniwetok under Japan from December 1942; Coron falls on 4 May 1942, not 10 January;
+  Kieta on 30 March 1942, not 15 July; Buin on 7 April; Puerto Princesa on 8 May.
+- **Guns** (`guns`, 485 entries on 92 bases, 283 of them recorded and the rest estimated): the coast, dual-purpose and
+  anti-aircraft guns by battery and day. Nothing in the war reads them yet. Where the source gives only a total, it is
+  split by the kinds known there and marked `estimated`, with the source's words in `notes`. A source that gives years
+  only is entered from the first day of the first and until the last day of the last. A defence battalion with no
+  count of its own has the usual armament (Melson, *Condition Red*). Left out: machine guns under 12.7 mm, field guns,
+  searchlights and any battery with no number of guns.
+- **Bases with guns:** abemama, adak, adelaide, albany, ambon, amchitka, astoria, attu, auckland, balboa, balikpapan,
+  brisbane, cairns, cape-gloucester, christmas-island, cold-bay, colombo, corregidor, darwin, diego-garcia,
+  dutch-harbor, efate, emirau, eniwetok, esquimalt, fremantle, funafuti, guadalcanal, guam, hobart, hong-kong,
+  iwo-jima, jaluit, johnston-island, kaneohe, kendari, kiska, kodiak, kolombangara, kusaie, kwajalein, lyttelton,
+  majuro, maloelap, manila, melbourne, midway, mili, milne-bay, miri, munda, naha, newcastle, pago-pago, palau,
+  palembang, palmyra, pearl-harbor, penang, ponape, port-moresby, prince-rupert, puget-sound, rabaul, rendova,
+  russell-islands, saipan, san-diego, san-francisco, san-pedro, singapore, sitka, subic-bay, sydney, tarakan, tarawa,
+  thursday-island, tinian, torokina, townsville, trincomalee, truk, tulagi, umnak, vella-lavella, wake, wallis-island,
+  wellington, woleai, wotje, yap, yokosuka.
+- **No count of guns was found** for the other 144, the Japanese home ports but Yokosuka (and that for 1945 alone),
+  Palau's harbour, Kavieng, Wewak, Hollandia, Biak, Surabaya, Batavia and Bombay among them. The Strategic Bombing
+  Survey's *Reduction of Truk* could not be had: Truk has its guns of 1942 and one later battery.
+- **Airfields by name** (`airfield.fields`, on 52 bases): where a field's number of runways was not found it is given
+  one and marked `estimated`.
+- **Gun files:** twenty-eight were added for these batteries (`ba-*`, `ija-*`, `usa-*`, and
+  `ijn-15cm-40-41st-year-type`, `ijn-20cm-45-41st-year-type`, `usn-6in-50-mark-8`, `usn-7in-45-mark-2`,
+  `usn-8in-45-mark-6`), each naming its own sources; some muzzle velocities and rates of fire are marked UNSURE there.
+  Marks with no file of their own use the nearest, as each base's notes say.
+- **Not settled:** `airWarning` goes with the base, not its owner, so a captured base keeps the loser's radar
+  (Singapore's, Manila's and Midway's, if taken). Japan's radar at Rabaul (some 90 miles) and in the Marshalls (50) is
+  on record and left out for that reason. Iba's set, lost on the war's first day, stays in Manila's.
+- **Claude's calls:** the estimated entries, the split of totals, the days taken from years or months, and which older
+  marks share a gun file.

@@ -14,10 +14,48 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": false
+    "seaplanes": false,
+    "landFrom": "1942-04-01",
+    "fields": [
+      {
+        "name": "Fort Randall",
+        "navy": "unitedStates",
+        "from": "1942-04-01",
+        "runways": 1,
+        "lengthM": 1524,
+        "fix": "estimated"
+      }
+    ]
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Mortensen Point, 6-inch naval guns",
+      "navy": "unitedStates",
+      "gun": "usn-6in-50-mark-8",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Mortensen Point, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-01-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 700 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Cold Bay, Alaska\" (https://en.wikipedia.org/wiki/Cold_Bay,_Alaska): 55.209, -162.714, less than a mile away.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the 6-inch and 155 mm guns at Mortensen Point, with no years given.",
+    "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), pp. 256-258 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-10.html): its field ready about 1 April 1942.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 700 metres off, at the nearest open water. Its field had no opening day before 22 December 2026, so aircraft could use it from the war's first day. The guns' year is my estimate. No count of its anti-aircraft guns was found."
 }

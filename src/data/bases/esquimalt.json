@@ -16,7 +16,65 @@
     "land": true,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "Albert Head, 9.2-inch",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Albert Head, third 9.2-inch gun",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 1,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-03-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Mary Hill, 6-inch",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Macaulay Point, 6-inch",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Christopher Point (American railway guns)",
+      "navy": "britain",
+      "gun": "usa-8in-m1888",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "until": "1944-12-31",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Canadian Army Headquarters, Fixed Coast Artillery Defences on the Pacific Coast (Report of the Historical Section, https://www.vancouvergunners.ca/uploads/2/5/3/2/25322670/fixed_coast_artillery_defences_on_the_pacific_coast.pdf), paragraphs 14-31: the batteries of the Victoria and Esquimalt fortress.",
+    "Wikipedia, \"List of World War II-era fortifications on the British Columbia Coast\" (https://en.wikipedia.org/wiki/List_of_World_War_II-era_fortifications_on_the_British_Columbia_Coast): two American 8-inch railway guns at Christopher Point, 1941 to 1944.",
+    "Still from memory, with no source found: its position, its airfield and its seaplane station: UNSURE."
+  ],
+  "notes": "The year of the third 9.2-inch gun is hard to read in the copy opened (194_): 1942 is my estimate. No count of its anti-aircraft guns was found."
 }

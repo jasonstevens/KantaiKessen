@@ -22,7 +22,10 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Sabang, Aceh\" (https://en.wikipedia.org/wiki/Sabang,_Aceh): 5.894, 95.319, 1 nautical mile away.",
+    "Wikipedia, \"Sabang, Aceh\" (https://en.wikipedia.org/wiki/Sabang,_Aceh): occupied in 1942, with gun emplacements, not counted.",
+    "Wikipedia, \"Invasion of Sumatra\" (https://en.wikipedia.org/wiki/Invasion_of_Sumatra): taken on 12 March 1942 with the airfield at Koetaradja.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 580 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

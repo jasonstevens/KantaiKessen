@@ -35,11 +35,86 @@
     "depotTons": 150000
   },
   "suppliesPerDay": 4000,
-  "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel, through the Heads, was traced on 15 December 2026 through the water OpenStreetMap's coast draws (Port Jackson cut out of its land polygons): the path from the seaward end that keeps furthest from the shore, simplified to a few legs, each clear of the land mask's finer level, ending at its position."
+  "guns": [
+    {
+      "battery": "Banks Battery, Cape Banks",
+      "navy": "australia",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "North Battery, North Head",
+      "navy": "australia",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Hornby Battery, South Head",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Signal Battery, South Head",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Malabar Battery",
+      "navy": "australia",
+      "gun": "rn-6in-45-mark-xii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-12-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Middle Head",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "West Battery, West Head",
+      "navy": "australia",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position fell on land in GSHHG's land mask and was moved 300 metres; on OpenStreetMap's finer coast (15 December 2026) it is open water with 200 metres clear round it, so it is back at its charted position."
+  "sources": [
+    "Position checked against Wikipedia, \"Sydney Harbour defences\" (https://en.wikipedia.org/wiki/Sydney_Harbour_defences): -33.838, 151.256, less than a mile away.",
+    "Its entrance channel, through the Heads, was traced on 15 December 2026 through the water OpenStreetMap's coast draws (Port Jackson cut out of its land polygons): the path from the seaward end that keeps furthest from the shore, simplified to a few legs, each clear of the land mask's finer level, ending at its position.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"Signal Hill Battery\" (https://en.wikipedia.org/wiki/Signal_Hill_Battery): two 6-inch Mark XI guns from 1937.",
+    "Wikipedia, \"Garden Island (New South Wales)\" (https://en.wikipedia.org/wiki/Garden_Island_(New_South_Wales)): the Captain Cook Dock, first used on 2 March 1945 for HMS Illustrious.",
+    "Still from memory, with no source found: its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "Its charted position fell on land in GSHHG's land mask and was moved 300 metres; on OpenStreetMap's finer coast (15 December 2026) it is open water with 200 metres clear round it, so it is back at its charted position. Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found. Their Mark XI and Mark XXI 6-inch guns are entered as Mark VII, the nearest on file."
 }

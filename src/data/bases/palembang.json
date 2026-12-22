@@ -19,14 +19,98 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": false
+    "seaplanes": false,
+    "fields": [
+      {
+        "name": "P.I (Pangkalan Benteng)",
+        "navy": "netherlands",
+        "runways": 2,
+        "fix": "estimated"
+      },
+      {
+        "name": "P.II (Praboemoelih)",
+        "navy": "netherlands",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "perDay": 8000,
     "depotTons": 150000
   },
+  "guns": [
+    {
+      "battery": "P.I airfield, heavy anti-aircraft",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-02-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "P.I airfield, 40 mm Bofors",
+      "navy": "britain",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-02-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "P.II airfield, heavy anti-aircraft",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-02-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "P.II airfield, 40 mm Bofors",
+      "navy": "britain",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-02-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Refineries, heavy anti-aircraft",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-02-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Refineries, 40 mm Bofors",
+      "navy": "britain",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-02-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all.",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Air Vice-Marshal Sir Paul Maltby's despatch on air operations in Malaya and the Netherlands East Indies (Supplement to the London Gazette, 38216, 26 February 1948): the two fields, and the heavy guns and Bofors at each and at the refineries.",
+    "Wikipedia, \"Battle of Palembang\" (https://en.wikipedia.org/wiki/Battle_of_Palembang): 13 to 15 February 1942.",
+    "Still from memory, with no source found: its position, the kind of port it was and its oil (a round figure): UNSURE."
+  ],
+  "notes": "The day the guns came is to the fortnight, and the heavy guns are entered as 3.7-inch."
 }

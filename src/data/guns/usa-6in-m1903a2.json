@@ -1,0 +1,23 @@
+{
+  "name": "6-inch M1903A2",
+  "navy": "unitedStates",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 47.6,
+      "muzzleVelocityMps": 853
+    }
+  ],
+  "roundsPerMinute": 5,
+  "maxRange": {
+    "yards": 27500,
+    "elevationDegrees": 47
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"6-inch gun M1897\" (https://en.wikipedia.org/wiki/6-inch_gun_M1897): 105 lb shell, 50 calibres, high-angle shielded barbette carriage to 47 degrees, 27,500 yards."
+  ],
+  "notes": "The Army's 6-inch gun on the shielded long-range carriages of the 1940 programme; the new M1 gun shares the file, and the range is the M1 gun's. Its muzzle velocity was in none of the sources opened: UNSURE, 2,800 ft/s, that of the Navy's 6-inch/50 with the same weight of shell, which fits the published range. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

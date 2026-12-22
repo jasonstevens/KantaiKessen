@@ -30,9 +30,56 @@
     "perDay": 3000,
     "depotTons": 100000
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all.",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+  "guns": [
+    {
+      "battery": "12 cm coast guns",
+      "navy": "netherlands",
+      "gun": "rnln-12cm-50-no-4",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Coast guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 18,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1945-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Heavy dual-purpose guns",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 26,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1945-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Medium and light anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 78,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1945-01-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1510 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Battle of Balikpapan (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Balikpapan_(1942)): -1.246, 116.822, 1 nautical mile away.",
+    "Wikipedia, \"Battle of Balikpapan (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Balikpapan_(1942)): Dutch 12 cm guns; landed on on the night of 23 January 1942.",
+    "G. Long, The Final Campaigns (Australia in the War of 1939-1945, Army, vol. 7), chapter 21 (https://www.awm.gov.au/collection/C1417312): at least 18 coast guns, 26 heavy dual-purpose guns and 78 medium and light anti-aircraft guns in 1945; the landing of 1 July 1945.",
+    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station and its oil (a round figure): UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1510 metres off, at the nearest open water. The number of Dutch guns is my estimate. The Japanese guns' kinds are not given, nor their day: 1945 is that of the count."
 }

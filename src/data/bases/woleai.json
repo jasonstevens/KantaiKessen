@@ -17,8 +17,22 @@
     "seaplanes": false,
     "landFrom": "1944-03-01"
   },
+  "guns": [
+    {
+      "battery": "75 mm anti-aircraft unit",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-05-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate) (\"Mereyon\"): four 75 mm anti-aircraft guns, the island's force formed in May 1944.",
+    "Still from memory, with no source found: its position and the kind of port it was: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

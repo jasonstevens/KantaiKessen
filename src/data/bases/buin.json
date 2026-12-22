@@ -11,7 +11,7 @@
       "navy": "australia"
     },
     {
-      "from": "1942-03-30",
+      "from": "1942-04-07",
       "side": "japan",
       "navy": "japan"
     }
@@ -20,10 +20,30 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1942-10-20"
+    "landFrom": "1942-11-01",
+    "fields": [
+      {
+        "name": "Kahili",
+        "navy": "japan",
+        "from": "1942-11-01",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "Kara",
+        "navy": "japan",
+        "from": "1943-06-01",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Buin, Papua New Guinea\" (https://en.wikipedia.org/wiki/Buin,_Papua_New_Guinea): -6.746, 155.685, 7 nautical miles away.",
+    "Wikipedia, \"Kahili Airfield\" (https://en.wikipedia.org/wiki/Kahili_Airfield): built in November 1942.",
+    "Wikipedia, \"Buin Airport\" (https://en.wikipedia.org/wiki/Buin_Airport): Kara, built in 1943.",
+    "D. Gillison, Royal Australian Air Force 1939-1942 (Australia in the War of 1939-1945, Air, vol. 1, https://www.awm.gov.au/collection/C1417315), chapter 26: taken on 7 April 1942.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 3 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 3 nautical miles off, at the nearest open water. The days its two fields opened are to the month and the half-year."
 }

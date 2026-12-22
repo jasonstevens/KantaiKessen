@@ -1,0 +1,23 @@
+{
+  "name": "12-inch M1895",
+  "navy": "unitedStates",
+  "calibreMm": 304.8,
+  "barrelLengthCalibres": 35,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 474,
+      "muzzleVelocityMps": 686
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 18400,
+    "elevationDegrees": 15
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"12-inch gun M1895\" (https://en.wikipedia.org/wiki/12-inch_gun_M1895): 1,046 lb shell, 2,250 ft/s, 35 calibres, 18,400 yards at the disappearing carriage's 15 degrees."
+  ],
+  "notes": "The Army's 12-inch gun on the disappearing carriage M1901. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

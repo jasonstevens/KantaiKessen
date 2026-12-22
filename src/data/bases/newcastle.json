@@ -16,8 +16,44 @@
     "land": true,
     "seaplanes": false
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Wallace Battery, Stockton",
+      "navy": "australia",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Park Battery",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-12-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Scratchley Battery",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Port of Newcastle\" (https://en.wikipedia.org/wiki/Port_of_Newcastle): -32.917, 151.800, less than a mile away.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"Fort Scratchley\" (https://en.wikipedia.org/wiki/Fort_Scratchley): its two 6-inch Mark VII guns, in place since 1911, fired on the submarine I-21 on 8 June 1942.",
+    "Still from memory, with no source found: its airfield: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found."
 }

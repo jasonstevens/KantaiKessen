@@ -19,14 +19,129 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Kai Tak",
+        "navy": "britain",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 60000
   },
+  "guns": [
+    {
+      "battery": "Mount Davis",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Stanley",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Belcher's Upper, Bluff Head and Pak Sha Wan",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 5,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Bokhara, Chung Hom Kok and Collinson",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Jubilee and Stonecutters",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Belcher's Lower",
+      "navy": "britain",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Aberdeen and D'Aguilar",
+      "navy": "britain",
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3.7-inch anti-aircraft guns",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft guns",
+      "navy": "britain",
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 10,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "40 mm Bofors",
+      "navy": "britain",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong): 22.282, 114.161, less than a mile away.",
+    "The Royal Artillery 1939-45, \"Hong Kong December 1941\" (https://ra39-45.co.uk/formations-and-markings/hong-kong-december-1941): the coast and anti-aircraft batteries, their guns and their fate.",
+    "Canadian Military Headquarters, Report No. 163, Canadian Participation in the Defense of Hong Kong, December 1941, paragraphs 64-65 (https://www.ibiblio.org/hyperwar/UN/Canada/CA/163-HongKong/index.html): some thirty coast guns of 4 to 9.2 inches; twenty anti-aircraft guns, half of them 3-inch, four 3.7-inch and two 40 mm Bofors; no radar.",
+    "Major-General C. M. Maltby, Operations in Hong Kong from 8 to 25 December 1941 (Supplement to the London Gazette, 38190, 29 January 1948): the surrender on Christmas Day, and no radar.",
+    "Wikipedia, \"Kai Tak Airport\" (https://en.wikipedia.org/wiki/Kai_Tak_Airport): a concrete runway planned but not laid when the war came.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "Another list (Battle of Hong Kong order of battle) makes Bokhara a 9.2-inch battery; the Royal Artillery's list is followed. The marks of the 4.7-inch and 4-inch guns are my estimate."
 }
