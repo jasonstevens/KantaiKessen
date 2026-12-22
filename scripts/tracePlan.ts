@@ -1895,6 +1895,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  // USS Rudderow's Booklet of General Plans: her main deck, with the superstructure deck and navigating bridge laid
+  // over it by the frames.
+  rudderow: {
+    file: 'rudderow-archive-1943.png',
+    centre: 172,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   ryuho: {
     // Plate VII of the Naval Technical Mission to Japan's report S-06-1 (December 1945): a line drawing of her
     // flight deck's outline, her lifts and two sponsons, its two scanned halves joined on the drawing's own lines and

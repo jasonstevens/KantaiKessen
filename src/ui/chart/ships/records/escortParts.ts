@@ -1,4 +1,4 @@
-import type { Part, Point } from '../record.ts'
+import type { OffPlan, Part, Point } from '../record.ts'
 import { curve } from './curve.ts'
 import { fittings } from './fittings.ts'
 
@@ -75,3 +75,6 @@ export const whaleboat = (x: number, y: number, z: number, dir: number): Part[] 
   ]
 }
 
+
+/** The same parts, marked as not standing so on the plan. */
+export const offPlan = (why: OffPlan, parts: Part[]): Part[] => parts.map((part): Part => ({ ...part, offPlan: why }))
