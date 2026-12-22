@@ -720,12 +720,12 @@ const SOURCES: Record<string, Source> = {
   etorofu: {
     // The Imperial Navy's outboard profile and upper plan of the Etorofu class (ND50-1013.7), as the National Diet
     // Library's microfilm has it (CPD-1 reel R05, frames 446 and 447; public domain): its two halves evened out,
-    // joined in register and levelled on her centre line, everything outside her painted out, at 0.225 of the film's
+    // joined in register and levelled on her centre line, everything outside her painted out, at half the film's
     // size. A line drawing.
     file: 'etorofu-ndl-1943.png',
     // Her centre line, midway between her sides amidships.
-    centre: 184,
-    profile: { file: 'etorofu-ndl-1943-profile.png', waterlineLengthFt: 255, deck: 8, waterline: 682 },
+    centre: 409,
+    profile: { file: 'etorofu-ndl-1943-profile.png', waterlineLengthFt: 255, deck: 8, waterline: 1516 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
@@ -1318,8 +1318,8 @@ const SOURCES: Record<string, Source> = {
     // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
     file: 'kamikaze-ndl-1935.png',
     // Her centre line, midway between her sides amidships.
-    centre: 184,
-    profile: { file: 'kamikaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 544 },
+    centre: 367,
+    profile: { file: 'kamikaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 1088 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
@@ -1577,8 +1577,8 @@ const SOURCES: Record<string, Source> = {
     // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
     file: 'minekaze-ndl-1935.png',
     // Her centre line, midway between her sides amidships.
-    centre: 178,
-    profile: { file: 'minekaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 530 },
+    centre: 357,
+    profile: { file: 'minekaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 1060 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
@@ -2638,7 +2638,7 @@ const SOURCES: Record<string, Source> = {
   ukuru: {
     // The Imperial Navy's completion drawing of Uku, outboard profile and upper plan (1/50), as the National Diet
     // Library's microfilm has it (CPD-1 reel R05, frames 365 and 367; public domain): its two halves evened out,
-    // joined in register and levelled on her centre line, everything outside her painted out, at 0.225 of the film's
+    // joined in register and levelled on her centre line, everything outside her painted out, at half the film's
     // size. A line drawing.
     file: 'ukuru-ndl-1945.png',
     // Her centre line, midway between her sides amidships.
@@ -2679,8 +2679,8 @@ const SOURCES: Record<string, Source> = {
     // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
     file: 'wakatake-ndl-1937.png',
     // Her centre line, midway between her sides amidships.
-    centre: 158,
-    profile: { file: 'wakatake-ndl-1937-profile.png', waterlineLengthFt: 290, deck: 8, waterline: 544 },
+    centre: 316,
+    profile: { file: 'wakatake-ndl-1937-profile.png', waterlineLengthFt: 290, deck: 8, waterline: 1088 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
