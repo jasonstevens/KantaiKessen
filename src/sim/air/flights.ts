@@ -156,12 +156,19 @@ function enduranceSeconds(aircraft: Aircraft): number {
   return Math.max((aircraft.rangeNmi / aircraft.cruiseKnots) * 0.9, (2.3 * aircraft.radiusNmi) / aircraft.cruiseKnots + 0.75) * 3600
 }
 
-/** How far an aircraft over a place sees ships on the sea, in nautical miles: by the light, the visibility and the cloud. */
-export function airSightNmi(state: SimState, at: Position): number {
+/**
+ * How much further than the visibility at the sea's face a force under way is made out from the air, by its many ships and
+ * their wakes. Set by how both navies spaced their searches, 25 to 30
+ * miles to be looked over on each side of a line, and by the carriers seen 35 miles off at Santa Cruz (judgement).
+ */
+const FROM_THE_AIR = 1.35
+
+/** How far an aircraft over a place sees ships on the sea, in nautical miles: by the light, the visibility and the cloud, which hides nothing from a scout, who flies `below` it. */
+export function airSightNmi(state: SimState, at: Position, below = false): number {
   const light = lightAt(state.time, at)
   const weather = weatherAt(state.seed, state.time, at)
   if (light.level === 'night') return light.moonUp && light.moonFraction > 0.5 ? 4 : 1.5
-  const clear = Math.max(3, Math.min(weather.visibilityNmi, 30) * (1 - 0.5 * weather.cloud))
+  const clear = Math.max(3, weather.visibilityNmi * FROM_THE_AIR * (below ? 1 : 1 - 0.5 * weather.cloud))
   return light.level === 'twilight' ? clear * 0.5 : clear
 }
 
@@ -548,7 +555,7 @@ function holdContact(state: SimState, world: World, flight: Flight, shadowing: N
     return
   }
   const nmi = distanceNmi(flight.position, shadowed.position)
-  const sight = airSightNmi(state, flight.position)
+  const sight = airSightNmi(state, flight.position, true)
   if (!shadowing.closed) {
     // Until her side has her ships made out (`detect/contacts.ts`).
     if (nmi > sight * SHADOW_CLOSE) fly(flight, shadowed.position, seconds)
