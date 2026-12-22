@@ -203,8 +203,9 @@ What each step of the carrier battles (`doc/simulation/air.md`, "Carrier battles
 average. "Lost" is sunk or abandoned; in brackets, those afloat and unable to fly at the end. Aircraft are Japan's and
 the Allies'. The first two rows of each bench keep what the setup changed apart from what the model did: the old rules on
 the old bench, and the old rules on the bench as it is now. "Main" is step 4's rules after main's surface battles, long
-hangar fires and scuttling were merged; "main again" is the finished build after main's fleet level, sourced bases and
-bug fixes were. A mean over 100 seeds moves by 0.1 to 0.2 of a carrier by chance, over 30 by
+hangar fires and scuttling were merged; the last two rows are the finished build after main's
+fleet level, sourced bases and bug fixes were merged, and then its sourced units and ships. A mean over 100 seeds moves
+by 0.1 to 0.2 of a carrier by chance, over 30 by
 twice that.
 
 The benches changed so: the Coral Sea is two benches, 7 and 8 May; each side is told what it knew at dawn; and the
@@ -223,7 +224,8 @@ Eastern Solomons fleets start where the narrative has them.
 | Step 5, height | 100 | 0.91 (0.05) | 0.09 (0.05) | 24, 13 | 85%, 35% | 21% |
 | Step 6, the air action | 100 | 0.84 (0.12) | 0.06 (0.06) | 24, 12 | 88%, 75% | |
 | Steps 7 and 8 | 100 | 0.84 (0.12) | 0.09 (0.07) | 24, 13 | 88%, 74% | 18% |
-| Main again, as it stands | 100 | 0.79 (0.16) | 0.05 (0.03) | 24, 11 | 88%, 72% | 16% |
+| Fleet level, bases, bug fixes | 100 | 0.79 (0.16) | 0.05 (0.03) | 24, 11 | 88%, 72% | 16% |
+| Units and ships, as it stands | 100 | 0.87 (0.07) | 0.08 (0.04) | 24, 14 | 87%, 76% | 14% |
 
 The old bench ran 38 hours over both days and lost Japan 0.77 and the Allies 0.57.
 
@@ -240,7 +242,8 @@ The old bench ran 38 hours over both days and lost Japan 0.77 and the Allies 0.5
 | Step 5 | 30 | 0.63 (0.90) | 0.80 (0.17) | 88, 80 |
 | Step 6 | 100 | 0.85 (0.93) | 0.76 (0.05) | 92, 87 |
 | Steps 7 and 8 | 100 | 0.82 (0.93) | 0.77 (0.04) | 92, 87 |
-| Main again, as it stands | 100 | 0.83 (0.89) | 0.74 (0.11) | 91, 84 |
+| Fleet level, bases, bug fixes | 100 | 0.83 (0.89) | 0.74 (0.11) | 91, 84 |
+| Units and ships, as it stands | 100 | 0.83 (0.89) | 0.74 (0.11) | 91, 84 |
 
 **Eastern Solomons, 24 August 1942** (recorded: Ryujo lost; Enterprise hit by three bombs)
 
@@ -255,7 +258,8 @@ The old bench ran 38 hours over both days and lost Japan 0.77 and the Allies 0.5
 | Main | 100 | 0.58 (0.19) | 0 | 24, 9 | 56% |
 | Step 5 | 30 | 0.43 (0.13) | 0 | 22, 6 | 30% |
 | Step 6 | 100 | 0.39 (0.11) | 0 | 20, 6 | 35% |
-| Steps 7 and 8, and main again, as it stands | 100 | 0.39 (0.11) | 0 | 20, 6 | 35% |
+| Steps 7 and 8; the same with the fleet level, bases and bug fixes | 100 | 0.39 (0.11) | 0 | 20, 6 | 35% |
+| Units and ships, as it stands | 100 | 0.41 (0.11) | 0 | 21, 6 | 35% |
 
 **Midway, 4 June 1942** (recorded: four Japanese carriers and one American; about 12 bombs on Japan's carriers)
 
@@ -271,7 +275,8 @@ The old bench ran 38 hours over both days and lost Japan 0.77 and the Allies 0.5
 | Step 6 | 100 | 3.18 (0.47) | 0.51 (0.05) | 233, 85 | 38.8 | 34% |
 | Step 6 and strikes passing over submerged boats | 30 | 3.13 (0.53) | 0.33 (0.07) | 234, 73 | 41.5 | 12% |
 | Steps 7 and 8 | 100 | 3.36 (0.31) | 0.46 (0.02) | 234, 79 | 32.3 | 15% |
-| Main again, as it stands | 100 | 3.29 (0.43) | 0.41 (0.05) | 235, 78 | 33.1 | 14% |
+| Fleet level, bases, bug fixes | 100 | 3.29 (0.43) | 0.41 (0.05) | 235, 78 | 33.1 | 14% |
+| Units and ships, as it stands | 100 | 3.29 (0.43) | 0.44 (0.05) | 235, 80 | 33.1 | 14% |
 
 **Santa Cruz, 26 October 1942** (recorded: Hornet lost; Shokaku and Zuiho unable to fly; 99 and 81 aircraft)
 
@@ -286,21 +291,35 @@ The old bench ran 38 hours over both days and lost Japan 0.77 and the Allies 0.5
 | Main | 100 | 0.27 (0.33) | 0.85 (0.14) | 89, 113 |
 | Step 5 | 30 | 0.17 (0.27) | 1.33 (0.23) | 71, 134 |
 | Step 6 | 100 | 0.22 (0.43) | 1.19 (0.07) | 74, 116 |
-| Steps 7 and 8, and main again, as it stands | 100 | 0.19 (0.41) | 1.20 (0.06) | 74, 116 |
+| Steps 7 and 8; the same with the fleet level, bases and bug fixes | 100 | 0.19 (0.41) | 1.20 (0.06) | 74, 116 |
+| Units and ships, as it stands | 100 | 0.22 (0.28) | 1.23 (0.08) | 68, 116 |
 
 Two rules came with steps 7 and 8 that move the benches: a strike no longer makes for a submarine under water, which
 alone took Midway's American strikes that found nothing from 34% to 12%; and crews pass over a carrier alight from end to
 end, as the staff does a force lying stopped, which sent more of the day's bombs at Hiryu (lost in 81% of seeds).
 
+**Main without this work** (100 seeds, 22 December 2026, commit 8a38e6ec), on main's own benches, which run the Coral
+Sea's two days as one and open Eastern Solomons and Santa Cruz differently, so only Midway's compares directly:
+
+| Bench | Japan's carriers lost (unable to fly) | Allies' | Aircraft lost, Japan, Allies |
+| --- | --- | --- | --- |
+| Coral Sea, 7 and 8 May | 0.69 (0.05) | 0.44 (0) | 30, 38 |
+| Eastern Solomons | 0.19 (0.10) | 0.35 (0.03) | 38, 43 |
+| Midway | 2.81 (0.23) | 0.57 (0) | 203, 100 |
+| Santa Cruz | 0.67 (0.46) | 0.20 (0.01) | 92, 53 |
+
+So main has itself risen from the first "before" row's 1.97 at Midway to 2.81; which of its changes did that was not
+tried apart. This work, before any of it was merged, stood at 3.40 (step 4).
+
 **Against the ranges set before the build** (Claude's, from the record):
 
 | Bench | In range | Outside it |
 | --- | --- | --- |
-| Coral Sea, 7 May | Japan lost 0.79 (0.6 to 1.2); Allies 0.05 (at most 0.2); Neosho 88%; Task Force 17 attacked 16% (under 25%) | |
+| Coral Sea, 7 May | Japan lost 0.87 (0.6 to 1.2); Allies 0.08 (at most 0.2); Neosho 87%; Task Force 17 attacked 14% (under 25%) | |
 | Coral Sea, 8 May | Allies lost 0.74 (0.5 to 1.2) | Japan lost 0.83 (at most 0.6); lost or unable to fly 1.72 (at most 1.6) |
-| Eastern Solomons | Allies lost 0 (at most 0.4) | Japan lost 0.39 (0.5 to 1.2); no bombs on American carriers (0.5 to 6) |
-| Midway | Japan lost 3.29 (3.0 to 3.9); Allies 0.41 (0.3 to 1.2) | 33.1 bombs on Japan's carriers (8 to 24); Japan sights the Americans at 4.2 hours (2 to 4); 15% of American strikes attack no carriers, at the edge (15 to 40%) |
-| Santa Cruz | Japan lost 0.19 (at most 0.7); Allies 1.20 (0.6 to 1.2); 74 Japanese aircraft (60 to 130) | Japan lost or unable to fly 0.60 (1.0 to 2.2); 116 American aircraft (50 to 110) |
+| Eastern Solomons | Allies lost 0 (at most 0.4) | Japan lost 0.41 (0.5 to 1.2); no bombs on American carriers (0.5 to 6) |
+| Midway | Japan lost 3.29 (3.0 to 3.9); Allies 0.44 (0.3 to 1.2) | 33.1 bombs on Japan's carriers (8 to 24); Japan sights the Americans at 4.2 hours (2 to 4); 15% of American strikes attack no carriers, at the edge of 15 to 40% |
+| Santa Cruz | Japan lost 0.22 (at most 0.7); 68 Japanese aircraft (60 to 130) | Allies lost 1.23, just over (0.6 to 1.2); Japan lost or unable to fly 0.50 (1.0 to 2.2); 116 American aircraft (50 to 110) |
 
 Where each departs:
 
@@ -313,7 +332,7 @@ Where each departs:
 - **Midway.** The bombs fall on carriers that would once have been given up as lost: since hangar fires are fought for
   hours, a crippled one goes on being a target. Those lost had taken 8.6 each.
 - **Santa Cruz.** Two American carrier strikes in three go in on the vanguard's battleships and cruisers and one on the
-  carriers, as two groups of three did on the day; but Japan's then take 3.8 bombs, too few to leave two of them unable
+  carriers, as two groups of three did on the day; but Japan's then take 2.9 bombs, too few to leave two of them unable
   to fly.
 
 **The torpedo drop against four recorded attacks** (`src/sim/air/action.test.ts`). The share of torpedoes that hit, 150

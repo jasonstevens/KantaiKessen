@@ -131,6 +131,10 @@ test('a raid on ships in harbour is watched from its alert at the base it falls 
   await expect(bar).toContainText(/Raid, about \d+ aircraft/)
   await speed(page, /^1 min/).click()
   await expect(bar).toContainText(/nmi from Midway/)
+  // The carrier's second deckload comes in behind the first: a raid of its own, whose alert stops the clock again.
+  const second = page.getByRole('alert').filter({ hasText: /114 miles off/ })
+  await second.getByRole('button', { name: 'Dismiss' }).click({ timeout: 90_000 })
+  await speed(page, /^1 min/).click()
   await expect(bar).toContainText(/attacking the ships at Midway, [4-9] of \d+ sections in: \d+ hits?, \d+ shot down/, { timeout: 240_000 })
   if (!shots) return
   await page.getByRole('button', { name: 'Stop watching' }).click()
