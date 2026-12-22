@@ -31,6 +31,33 @@ export const PUMPABLE_M2 = 0.05
 const SLOP_M = 0.5
 const SLOP_HEAD_M = 0.25
 
+/** A ship caught unready has her doors shut this long after her first hit: Kako, "all portholes were open", was gone in five minutes. */
+const CLOSE_UP_SECONDS = 300
+/** What her open doors pass from each space to the next, and her scuttles and side doors from the sea to each above the waterline (judgement, both). */
+const DOORS_M2 = 0.05
+const SCUTTLES_M2 = 0.3
+
+/** Whether a ship is hit with her men not at their stations: lying in port, or in a force the enemy has surprised. */
+function caughtUnready({ state }: Context, ship: ShipState): boolean {
+  const taskForce = state.taskForces.find(each => each.id === ship.taskForceId)
+  if (!taskForce) return ship.base !== undefined
+  // A force that has seen nothing has no time set; it is surprised only in an action, and otherwise simply at sea.
+  return taskForce.readyAt === undefined ? state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) : taskForce.readyAt > state.time
+}
+
+/** At her first hit, the doors and scuttles of a ship caught unready are open. */
+export function findDoors(context: Context, ship: ShipState, model: ShipModel, damage: ShipDamage): void {
+  if (damage.doors) return
+  damage.doors = { open: caughtUnready(context, ship), until: context.state.time + CLOSE_UP_SECONDS }
+  if (damage.doors.open) for (const c of model.compartments) if (c.level === 'deck') damage.riddled[c.index] = (damage.riddled[c.index] as number) + SCUTTLES_M2
+}
+
+/** Once her crew is closed up they are shut. */
+function shutDoors(model: ShipModel, damage: ShipDamage): void {
+  if (damage.doors) damage.doors.open = false
+  for (const c of model.compartments) if (c.level === 'deck') damage.riddled[c.index] = Math.max(0, (damage.riddled[c.index] as number) - SCUTTLES_M2)
+}
+
 const radians = (degrees: number): number => (degrees * Math.PI) / 180
 
 /** How far the sea works at a ship's side where she is: 0.2 in a calm, 1 in heavy weather (judgement). */
@@ -129,6 +156,7 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
   const add = (index: number, m3: number): void => {
     damage.flood[index] = Math.min((model.compartments[index] as Compartment).floodableM3, Math.max(0, (damage.flood[index] as number) + m3))
   }
+  if (damage.doors?.open && context.state.time > damage.doors.until) shutDoors(model, damage)
   let sea: number | undefined
   const deckShare = new Map<number, number>()
   for (const c of model.compartments) {
@@ -179,7 +207,7 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
 function pass(model: ShipModel, damage: ShipDamage, a: Compartment, b: Compartment, deckShare: Map<number, number>, seconds: number): void {
   const [fullA, fullB] = [fraction(model, damage, a.index), fraction(model, damage, b.index)]
   if (fullA === 0 && fullB === 0) return
-  let area = (damage.leak[a.index] as number) + (damage.leak[b.index] as number) + (damage.torn[pair(a.index, b.index)] ?? 0)
+  let area = (damage.doors?.open ? DOORS_M2 : 0) + (damage.leak[a.index] as number) + (damage.leak[b.index] as number) + (damage.torn[pair(a.index, b.index)] ?? 0)
   if (a.level === b.level) {
     const [from, to, fullFrom, fullTo] = fullA > fullB ? [a, b, fullA, fullB] : [b, a, fullB, fullA]
     if (a.level === 'hold' && fullFrom > 0.5 && !damage.deliberate.includes(from.index) && !bounded(model, damage, from, to.index)) area += SEEP_M2

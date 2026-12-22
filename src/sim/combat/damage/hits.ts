@@ -6,9 +6,9 @@ import { type DamageControl, damageControlOf } from '../crews.ts'
 import { type Compartment, type ShipModel, deckOf, inboard, outboard } from '../shipModel.ts'
 import { burst, magazineExplosion, powderFire, shock, strikesTubes } from './fire.ts'
 import { cutGirder, wreckEnd } from './girder.ts'
-import { OPENED_BY_BOMB, OPENED_BY_TORPEDO, fixPetrol, openTanks } from './petrol.ts'
+import { KEEPS_OUT_MM, OPENED_BY_BOMB, OPENED_BY_TORPEDO, fixPetrol, openTanks } from './petrol.ts'
 import { type Context, condition, ensureDamage, modelOf, note, openToSea, refresh, roll, sinkShip } from './state.ts'
-import { tear } from './water.ts'
+import { findDoors, tear } from './water.ts'
 
 /** What strikes a ship, where it gets to, and what it does there (`doc/simulation/damage.md`). */
 
@@ -56,6 +56,7 @@ function burstKg(shell: { kind: string; weightKg: number; burstingChargeKg?: num
 function struck(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, warned = false): ShipDamage {
   const damage = ensureDamage(ship, model)
   fixPetrol(context, ship, shipClass, model, damage, warned)
+  findDoors(context, ship, model, damage)
   return damage
 }
 
@@ -223,7 +224,9 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
   } else {
     burst(context, model, damage, deckIndex, charge)
     // What bursts under a flight deck does it above the hull's freeboard, where the sea doesn't reach.
-    if (!shipClass.aircraft.flightDeck && roll(context) < SIDE_BLOWN) damage.riddled[deckIndex] = (damage.riddled[deckIndex] as number) + Math.min(SIDE_BLOWN_MOST_M2, SIDE_BLOWN_M2_PER_KG * hit.bombKg)
+    // Nor behind a belt: there it bursts over the armour, and bombs "can not do sinking damage unless they are capable of penetrating below the waterline".
+    const belted = inCitadel && shipClass.armour.belt >= KEEPS_OUT_MM
+    if (!shipClass.aircraft.flightDeck && !belted && roll(context) < SIDE_BLOWN) damage.riddled[deckIndex] = (damage.riddled[deckIndex] as number) + Math.min(SIDE_BLOWN_MOST_M2, SIDE_BLOWN_M2_PER_KG * hit.bombKg)
     if (ordnance > 0 && (model.compartments[deckIndex] as Compartment).kind === 'hangar') {
       damage.fire[deckIndex] = Math.max(damage.fire[deckIndex] as number, AIRCRAFT_FIRE + AIRCRAFT_FIRE_FULL * hit.aircraft)
       note(state, damage, 'Aircraft on fire in the hangar.')

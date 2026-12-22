@@ -150,6 +150,8 @@ export interface ShipDamage {
   leak: number[]
   /** The area of the holes in the side of each compartment above the waterline, in square metres: they pass the sea only when it reaches them. */
   riddled: number[]
+  /** Set at her first hit: whether her doors, hatches and scuttles stand open, as they do in a ship caught unready, and until when. */
+  doors?: { open: boolean; until: SimTime }
   /** What is torn between two compartments, in square metres, by their numbers as "3/7", the lower first. */
   torn: Record<string, number>
   /** The seconds a party has given to making each flooded compartment's boundaries tight. */

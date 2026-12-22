@@ -97,7 +97,7 @@ export function runCase(world: World, item: DamageCase, seed: number, watch?: (s
   if (!record) throw new Error(`${item.id}: no ship "${item.ship}" in the data.`)
   const side = record.navy === 'japan' ? 'japan' : 'allies'
   const state = createState(seed, item.time)
-  const taskForce: TaskForce = { id: state.nextId++, side, name: 'Case', position: { lat: 10, lon: 160 }, heading: 0, speedKnots: 0, shipIds: [item.ship, CONSORT[side]], outOfFuel: false, route: [], readyAt: item.time }
+  const taskForce: TaskForce = { id: state.nextId++, side, name: 'Case', position: { lat: 10, lon: 160 }, heading: 0, speedKnots: 0, shipIds: [item.ship, CONSORT[side]], outOfFuel: false, route: [], readyAt: item.before?.unready ? Infinity : item.time }
   state.taskForces.push(taskForce)
   for (const id of taskForce.shipIds) state.ships.push({ id, side, fuelTons: 1000, taskForceId: taskForce.id })
   const ship = state.ships[0] as ShipState

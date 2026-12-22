@@ -284,6 +284,24 @@ describe('the officer', () => {
   })
 })
 
+describe('a ship caught unready', () => {
+  it('floods faster than one closed up, and has her doors shut in five minutes', () => {
+    const [ready, unready] = [0, 1e9].map(later => {
+      const each = hull('kako')
+      each.state.taskForces[0]!.readyAt = each.state.time + later
+      applyTorpedoHit({ state: each.state, world }, each.ship, { along: 0.5, from: 'port', warheadKg: 237 })
+      return each
+    }) as [Hull, Hull]
+    const open = deckOf(unready.model, 1).index
+    expect(unready.damage.riddled[open]).toBeCloseTo(0.3)
+    run(ready, 280)
+    run(unready, 280)
+    expect(unready.damage.floodTons).toBeGreaterThan(ready.damage.floodTons)
+    run(unready, 60)
+    expect(unready.damage.riddled[open]).toBe(0)
+  })
+})
+
 describe('the repair bill', () => {
   /** Her days at a fleet base's yard, an hour after what was done to her. */
   const days = (each: Hull): number => {

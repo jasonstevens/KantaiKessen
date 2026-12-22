@@ -41,49 +41,61 @@ There are no hit points: a ship's state is its compartments and systems.
   the crew at sea, by a forward base (repair ship, floating dock) or only by a home yard; time comes from the
   items and the yard's capacity and queue.
 
-## As built (step 6)
+## As built (rebuilt 22 December 2026)
 
-`src/sim/combat/shipModel.ts` and `damage.ts`.
+The design is `doc/damage-design.md`: the record it rests on, each rule's ground, and in its section 13 where the build
+departs from it. The code is `src/sim/combat/shipModel.ts` (the ship), `damage.ts` (the step, and what the rest of the
+simulation uses) and `damage/`: `hits.ts`, `water.ts`, `girder.ts`, `fire.ts`, `petrol.ts`, `officer.ts`, `repair.ts` and
+`state.ts`. Every constant has its ground beside it, or says that it is judgement. How the model does against 98 ships
+that were hit is in `doc/verification.md`.
 
-- **Compartments** are generated per class from its length, beam and `layout`: 12 to 16 sections along the hull,
-  each with a hold below the waterline (port, centre and starboard in ships with a centreline or torpedo bulkhead)
-  and the hull above it; boiler and engine rooms, magazines under their turrets, fuel, steering gear, hangar,
-  quarters and stores placed from the class's data. 24 to 64 by class.
-- **Systems** sit in them: boilers, turbines, turbo-generators and emergency diesels, pumps and fire main
-  segments, steering gear, bridge, directors, radar, turrets, magazines, torpedo mounts and aviation fuel.
-  Boilers make steam; steam turns the engines and turbo-generators; power drives turrets, pumps, the fire main and
-  steering. On the diesels alone, pumps and guns have a third of their power. Switchboards and cable runs are not
-  modelled apart from the generators.
-- **Stability:** list and trim from the weight and place of the water in each space, with the free-surface loss
-  of part-flooded spaces. A ship capsizes at 35° of list, or with no righting moment left, and founders when the
-  water aboard reaches her reserve buoyancy.
-- **Flooding** comes in through holes at a rate set by their area, and spreads through bulkheads the hit has
-  strained. A shell at the waterline or a torpedo opens a space to the sea; a torpedo's charge is set against the
-  class's torpedo defence depth.
-- **Fire** starts with hits above the armour, grows with what is left to burn, spreads to neighbouring spaces,
-  heats a magazine beside it, and is fought with fire main pressure or, without it, by hand.
-- **Repair parties** (by the class's crew) go two to the worst fire or flood before any go to the next, are cut
-  down by the hit that lands on them, and patch holes and put out fires at rates that are judgement.
-- **The damage control officer** recommends counter-flooding (at 8° of list, allowing for spaces already
-  ordered flooded, and never enough to roll her the other way), flooding a magazine with fire at it, jettisoning
-  torpedoes with fire near the mounts, and abandoning ship. On a ship the player is conning each is a "Captain's
-  decision needed" alert with a deadline, after which the ship decides; on any other the ship decides at once.
-- **A large torpedo** (22 December 2026) that opens a ship's vitals springs the bulkheads two sections to either side, so
-  she goes on flooding until they are shored; shakes systems out two sections off; often sets her oil alight; and one
-  time in four, by its size, sets off a magazine it opens. One Type 93 sinks a cruiser now and then, two mostly do
-  (of eight cruisers hit once in 1942 and 1943, Java and De Ruyter sank). Chances are Claude's calls.
-- **Torpedoes on deck** go up when a shell bursts among loaded tubes (12% for oxygen torpedoes, 6% for others) or fire
-  reaches them, and open her side. Putting them over the side takes two minutes.
-- **A carrier's hangar** alight from end to end is fought for four hours with water on the fire main, an hour without,
-  before she is given up, and burns three times as long as other spaces: Akagi, hit at 10:26 with her main pump gone,
-  was cleared of most of her crew at 13:50. From July 1942 Japan's carriers drain their petrol lines, as Shokaku did at Santa
-  Cruz, and a hit feeds their hangar fires 0.4 as much. The times and shares, and that date, are Claude's calls.
-- **Losses:** a magazine reached by a hit or by fire may explode; a ship abandoned is no longer fought for.
-- **Not built:** smoke, shoring, doors left open in a surprised ship, crews' damage control by navy and date
-  (`crews/`), jettisoning depth charges or aircraft, slowing to fight fires, and the repair bill.
-- **Judgement, not record:** the rates of flooding, fire and repair, the chances a hit disables a system, and
-  the magazine risk. The classes' `layout` figures are still partly inferred; each class's notes say which
-  (`doc/data/sources.md`).
+- **Compartments** are generated per class from its length, beam and `layout`: sections along the hull, each with a hold
+  below the waterline (port, centre and starboard in a wide ship, the centre in halves where her class has a centreline
+  bulkhead) and one space above it. A carrier has bomb stowage at both ends of her machinery.
+- **Systems** sit in them. Boilers make steam; steam turns the engines and turbo-generators; power drives turrets,
+  pumps, the fire main and steering. On the diesels alone, pumps and guns have a third of their power. Switchboards and
+  cable runs are not modelled apart from the generators.
+- **Water** comes in through holes below the waterline at a rate set by their area, and through holes above it only
+  once she has sunk or heeled to them, or in a sea. It passes through what was torn, and, slowly, through what was not:
+  every space more than half full leaks to the next until a party has made the boundary tight. This is what sinks most
+  ships that live through the first minutes. A space flooded on purpose has its valves shut when it is full.
+- **Stability:** list and trim from the weight and place of the water, with the free surface of part-flooded spaces. She
+  capsizes at 35° or when no list would balance her, founders when the water reaches her reserve of buoyancy, and
+  plunges when an end goes under.
+- **Shells** at the waterline make small holes; one through the side above it leaves a hole that waits for the sea.
+- **Torpedoes and mines** open the side by the size of the charge, split bulkheads near them, open the deck above one
+  time in two, shake systems out and may light her oil. A deep enough side protection holds one. A main magazine opened by one goes up 8% of
+  the time, a carrier's bare bomb stowage half the time.
+- **The girder.** An explosion cuts into the hull's strength. Near an end it takes the end off and she goes on without
+  it. Amidships, with two thirds or more gone, she may break at once, or in the hours after, sooner in a sea or driven.
+- **Fire** grows with what there is to burn, spreads up and along, heats magazines over hours, drives the watch out of
+  machinery spaces under it, and is fought with whatever water reaches that third of the ship: the main, diesel pumps, hoses
+  from a ship alongside, portable pumps, or buckets. The water used stays in her until it is pumped out.
+- **Petrol.** A ship's petrol system is in use, secured or purged when she is hit. Tanks opened in use burn at once;
+  secured, they leak vapour that may explode hours later; purged, seldom. A cruiser's burns and makes no vapour.
+  Armed aircraft and loose weapons in a burning hangar go off one by one.
+- **Crews** differ by navy and date only in what `src/data/crews/` says they had: pumps, foam, sprinklers, a looped
+  main, a school. Japan's entries are provisional (`doc/japan-damage-control-design.md`).
+- **The damage control officer** sends two parties to the worst job before any go to the next, fires before floods, and
+  puts to the captain: counter-flooding, flooding a magazine with fire in it, jettisoning torpedoes, taking off all but a
+  salvage party, and abandoning ship. On a ship the player is conning each is an alert with a deadline, after which the
+  ship decides; any other ship decides at once.
+- **A salvage party** (the user's answer, 22 December 2026: "yes, a badly hurt ship keeps a salvage party aboard") is
+  left when she lists 15° without power, is nearly full, burns over a quarter of her spaces with only buckets, or has
+  weapons going off in her hangar, and another ship is within two miles to take her men. She stays her side's, with half her parties.
+- **She is given up** only when she is going: her deck edge under and still heeling, all but full and filling, an end
+  going under, too few men left; or when her fires have been past fighting for three hours and a magazine is heating, or
+  she is burnt out with neither power nor water, as Akagi was.
+- **A ship caught unready** (surprised, or in port) has her doors and scuttles open for five minutes from her first hit.
+- **The repair bill** (the user's answer, 22 December 2026: "yes, torpedo damage costs the recorded months in the yard")
+  is the largest piece of work and half the rest, at a fleet base's yard: 90 days for the first hold laid open, 20 for each more, 15 for a
+  section of machinery flooded, 30 for a lost end, 60 for a cut girder, 12 a bomb, 8 a space burnt out (15 for hangar), 3 a shell to 60
+  at most, 5 to 30 a system destroyed, and storm damage's own days. A harbour takes twice as long, an anchorage four times.
+- **Not built:** scuttling that can fail (the user has not decided; design, 4.14), smoke as such, oil moved from tank to
+  tank, jettisoning aircraft or depth charges, slowing to fight fires, Britain's and other navies' own practice (they
+  copy the American entry of 1941).
+- **Judgement, not record:** many of the rates; each says so where it stands. The classes' `layout` figures are still
+  partly inferred; each class's notes say which (`doc/data/sources.md`).
 
 ## Ships disabled (22 December 2026)
 
@@ -101,7 +113,7 @@ attack among them. The rules and figures are Claude's calls.
   - **Tow her.** The heaviest ship within 25 miles that could tow her takes her in tow for the nearest port: a cruiser
     or smaller, at least a fifth of her weight, able to make 12 knots, not in action or towing already. They make 8
     knots, or 5 where the tower is much the lighter. An abandoned ship can be towed only if a party can go back aboard:
-    her list under 18°, her fires burnt low, and a third of her reserve buoyancy left. The party is small.
+    her list under 18°, her fires burnt low, a third of her reserve buoyancy left, and not burnt out. The party is a salvage party.
   - **Stand by her.** The ship with her passes over hoses, pumps and power: she has a working fire main and one more
     pump. A party goes back aboard an abandoned ship as soon as one can. The question comes again after six hours.
 - **The staff** decides for the forces it runs, for the enemy, and for a player who doesn't answer. It tows a ship when a
