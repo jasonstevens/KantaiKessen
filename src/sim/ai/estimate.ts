@@ -31,8 +31,8 @@ export interface StaffEstimate {
   ashore: Record<string, BelievedGarrison>
   /** The enemy's airfields it believes in use, by base. */
   fields: Record<string, BelievedField>
-  /** The nights (each by its dusk) on which enemy ships were seen near a base of its own or in dispute, by base; the last kept. */
-  nights: Record<string, SimTime[]>
+  /** The nights (each by its dusk) on which enemy ships were seen near a base of its own or in dispute, and the worth of the heaviest force, by base; the last kept. */
+  nights: Record<string, { dusk: SimTime; worth: number }[]>
   /** The contacts seen near a base with men aboard as it judges, by base, while they can still matter. */
   goingIn: Record<string, SeenGoingIn[]>
   /** The ports it has put heavy ships last seen near them to, which it thinks he uses. */
@@ -386,7 +386,10 @@ export function hourOfEstimates(state: SimState, world: World): void {
       if ((base.side === contact.side || base.ashore) && lightAt(state.time, at).daylight < 0.5) {
         const nights = (estimate.nights[base.id] ??= [])
         const dusk = duskOf(state.time, at)
-        if (nights.at(-1) !== dusk) nights.push(dusk)
+        const worth = worthOf(types)
+        const last = nights.at(-1)
+        if (last?.dusk === dusk) last.worth = Math.max(last.worth, worth)
+        else nights.push({ dusk, worth })
         if (nights.length > NIGHTS_KEPT) nights.shift()
       }
     }

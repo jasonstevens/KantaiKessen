@@ -56,8 +56,8 @@ export const DAY_DANGER_NMI = 170
 /** Carriers count in full against a force they have this many hours of daylight to find and strike. */
 const CARRIER_DAY_HOURS = 6
 /** What a force is to be worth for each one it may meet, and the daylight hours warships will spend under a field. */
-const NEED: Record<Risk, number> = { high: 0.67, low: 1.5, medium: 1 }
-const HOURS_UNDER_AIR: Record<Risk, number> = { high: 8, low: 2, medium: 5 }
+export const NEED: Record<Risk, number> = { high: 0.67, low: 1.5, medium: 1 }
+export const HOURS_UNDER_AIR: Record<Risk, number> = { high: 8, low: 2, medium: 5 }
 /** A field with this many fighters that reach a place holds the air there as far as the staff is concerned. */
 export const OWN_COVER_FIGHTERS = 12
 const TRANSPORTS: ReadonlySet<ShipType> = new Set(['cargoShip', 'oiler', 'transport'])

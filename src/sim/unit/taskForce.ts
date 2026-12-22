@@ -75,8 +75,10 @@ export interface ForceBattle {
  * name order.
  */
 export type Mission =
+  /** Warships lying off a base by night to meet what comes, on the bearing it is expected from; `sailed` is what the force was worth at the start. */
+  | { kind: 'barrier'; base: string; home: string; until: number; bearing?: number; sailed?: number }
   /** `timed`: the staff is timing its approach to arrive by night or by day, as its admiral inclines (`doc/admirals.md`). */
-  | { kind: 'cover'; base: string; home: string; until: number; timed?: 'day' | 'night' }
+  | { kind: 'cover'; base: string; home: string; until: number; timed?: 'day' | 'night'; bearing?: number; sailed?: number }
   /** Warships on their way to join a landing force that sailed without any. */
   | { kind: 'escort'; taskForceId: number; home: string }
   /** An oiler sent to a force stopped for want of fuel, and when she sailed. */

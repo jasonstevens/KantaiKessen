@@ -147,6 +147,31 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
 - **The staff's plans** (`src/sim/ai/plans.ts`, `state.plans`). Each operation the staff holds or orders is a plan, with
   its reasons. The player reads them in "The staff's plans" and can rule on each (`RulePlan`): Hold stops it and turns
   what has sailed for home, unless its men are landing; Go has it done whatever the weighing says.
+- **A contested base** (`src/sim/ai/contest.ts`, `stations.ts`; `state.contests`; the constants in
+  `theatre-staff-design.md`, 3.4 to 3.6). A base is one for a side while men of both are on it, or it has a landing
+  ordered for it, or enemy transports are seen making for it, or enemy ships have come to it on two of the last seven
+  nights, or its men were thrown back from it in the last 60 days and it is still an aim; and for a fortnight after.
+  - *Who holds the day there*: the enemy, where he is believed to use a field within 170 miles or to have carriers
+    within 300; the side, where a dozen of its fighters reach it or its carriers are there.
+  - *The station*: for one fought over ashore, or that is the side's own, the nearest harbour with 10,000 tons of oil
+    out of his aircraft's reach is given two cruisers and four destroyers or more, enough to match the heaviest force
+    of gunships he is thought to have within 700 miles, a group a day from the nearest ports; never more than six in
+    ten of a navy's ships of a type away from its fleet bases, nor more than the port's oil would fill twice. They are
+    kept for that base: no other call on the port takes them.
+  - *The night* (`hourOfContest`, every hour). An enemy force reported within three hours, making for a base (within
+    40 degrees of its course and 400 miles), is met there by the lightest ships that are its match, from a port they
+    can come from in time (`barrier`); where his ships have come by night on two of the last seven, a force goes out
+    at noon for four days. It steams a line across the way in, five miles off.
+  - *By day where he holds the day*, a barrier or covering force is out of his aircraft's reach, 180 miles off. It goes
+    in and comes out so as to spend no more daylight under them than its risk order allows, and one too slow for that
+    (a battleship of 21 knots) stays out.
+  - *A covering force* does the same by night, and by day lies 25 miles off where the day isn't his. It goes home two
+    days after the last men are ashore, not after 16.
+  - *Pulling out* (`pullsOut`; Claude's calls). A covering or barrier force goes home before its work is done when it
+    has lost a third of the fighting worth it sailed with (a fifth on a low risk order, half on a high one), counting
+    ships that can't make half their speed; or when, weighed again every six hours with all the side has there, it is
+    worth less than two thirds of what it would want to be sent. One rule for both sides, on what the staff believes.
+    The player is told why.
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
     over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his
@@ -169,9 +194,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     and join the landing force at sea when they come within 20 miles of it; they go home if it is gone or has
     turned back first. A landing force goes home once its men and stores are ashore,
     with the fight still on: transports don't lie off a beach under the enemy's aircraft. A covering force of battleships and cruisers comes from within
-    1,000 nautical miles of the staging base and stays 16 days. Where the landing wants 3,000 men or more,
+    1,000 nautical miles of the staging base (above, "A contested base"); a relief to a base with the enemy ashore has
+    one too, and is weighed as a landing is. Where the landing wants 3,000 men or more,
     carriers from within 2,500 nautical miles raid the base first.
-  - A fresh contact (seen within six hours, classified) within 600 nautical miles of a base is gone after by
+  - A fresh contact (seen within six hours, classified), not making for a base of the side's, within 600 nautical miles of a base is gone after by
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
     a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.

@@ -41,6 +41,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     fleets: [],
     contacts: [],
     estimates: { allies: newEstimate(), japan: newEstimate() },
+    contests: [],
     plans: [],
     messages: [],
     engagements: [],

@@ -4,6 +4,7 @@ import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
 import { type StaffEstimate, newEstimate } from './ai/estimate.ts'
+import type { Contest } from './ai/contest.ts'
 import type { StaffPlan } from './ai/plans.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
@@ -398,6 +399,8 @@ export interface SimState {
   contacts: Contact[]
   /** What each side's staff believes of the enemy (`ai/estimate.ts`). */
   estimates: Record<Side, StaffEstimate>
+  /** The bases being fought over, as each side's staff sees it, by side and then base (`ai/contest.ts`). */
+  contests: Contest[]
   /** What each side's staff intends, holds back from or has ordered (`ai/plans.ts`). */
   plans: StaffPlan[]
   /** What each side has been told, the oldest first. */
@@ -451,5 +454,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }
