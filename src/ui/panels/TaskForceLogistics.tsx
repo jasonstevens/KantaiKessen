@@ -59,7 +59,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
                 const on = taskForce.bombarding?.what === what
                 const why = on ? undefined : cannotFireAt(off, side, what)
                 return (
-                  <button key={what} type="button" aria-pressed={on} disabled={why !== undefined} {...tip(SHORE_LABELS[what].name, { line: SHORE_LABELS[what].line, ...(why !== undefined && { why }) })} onClick={() => (on ? onBombard(taskForce.bombarding!.base, what, true) : off && onBombard(off.id, what))}>
+                  <button key={what} type="button" aria-pressed={on} disabled={why !== undefined} {...tip(SHORE_LABELS[what].name, { line: SHORE_LABELS[what].line, why: why })} onClick={() => (on ? onBombard(taskForce.bombarding!.base, what, true) : off && onBombard(off.id, what))}>
                     {SHORE_LABELS[what].name}
                   </button>
                 )
