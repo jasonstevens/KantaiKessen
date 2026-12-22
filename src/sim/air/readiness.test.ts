@@ -120,7 +120,8 @@ describe('the fire load', () => {
     expect(load).toBeGreaterThanOrEqual(0.9)
     const ship = state.ships.find(each => each.id === 'hiryu')!
     applyBombHit({ state, world }, ship, { bombKg: 454, along: 0.5, level: false, aircraft: load })
-    expect(Math.max(...(ship.damage?.fire ?? []))).toBeGreaterThanOrEqual(0.5)
+    // What it found there is what feeds the fire (`combat/damage/rules.test.ts` tries how that burns).
+    expect(ship.damage?.hangarLoad).toBeGreaterThanOrEqual(0.9)
     for (const flight of state.flights) flight.phase = 'outbound'
     expect(fireLoad(state, world, 'hiryu', true)).toBeLessThan(0.2)
   })

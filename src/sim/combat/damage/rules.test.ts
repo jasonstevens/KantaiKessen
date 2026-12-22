@@ -3,14 +3,17 @@ import { timeFromGmt } from '../../core/clock.ts'
 import { createState, type ShipDamage, type ShipState, type SimState } from '../../state.ts'
 import { fixWeather } from '../../world/weather.ts'
 import { loadWorld } from '../../world/testWorld.ts'
-import { applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, stability } from '../damage.ts'
+import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, stability } from '../damage.ts'
 import { type Compartment, type ShipModel, type SystemKind, deckOf } from '../shipModel.ts'
+import { damageControlOf } from '../crews.ts'
+import { openTanks } from './petrol.ts'
 import { flow } from './water.ts'
 import { work } from './girder.ts'
 
 /** The rules of `doc/simulation/damage.md`, one at a time, each on one ship at sea by herself with no enemy. */
 
 const world = loadWorld()
+const NO_PUMPS = { fixedM3: 0, portableM3: 0 }
 const TIME = timeFromGmt(1942, 11, 13)
 
 interface Hull {
@@ -48,12 +51,12 @@ describe('water', () => {
     const upright = hull('san-francisco')
     const c = deckOf(upright.model, 6)
     upright.damage.riddled[c.index] = 2
-    flow({ state: upright.state, world }, upright.ship, upright.model, upright.damage, 0, 600)
+    flow({ state: upright.state, world }, upright.ship, upright.model, upright.damage, NO_PUMPS, 600)
     const slopped = water(upright, c)
     const heeled = hull('san-francisco')
     heeled.damage.riddled[c.index] = 2
     heeled.damage.list = 20
-    flow({ state: heeled.state, world }, heeled.ship, heeled.model, heeled.damage, 0, 600)
+    flow({ state: heeled.state, world }, heeled.ship, heeled.model, heeled.damage, NO_PUMPS, 600)
     // Upright it takes a splash of a calm sea; heeled, the sea itself.
     expect(slopped).toBeLessThan(c.floodableM3 * 0.15)
     expect(water(heeled, c)).toBeGreaterThan(slopped * 3)
@@ -66,7 +69,7 @@ describe('water', () => {
       damage.breach[room.index] = m2
       let seconds = 0
       while ((damage.flood[room.index] as number) < room.floodableM3 * 0.95 && seconds < 86400) {
-        flow({ state, world }, ship, model, damage, 0, 10)
+        flow({ state, world }, ship, model, damage, NO_PUMPS, 10)
         seconds += 10
       }
       return seconds
@@ -151,12 +154,16 @@ describe('fire', () => {
     for (const system of model.systems) if (kinds.includes(system.kind)) damage.systems[system.index] = 0
   }
 
-  it('fought with hoses leaves its water in the ship', () => {
+  it('fought for two hours leaves hundreds of tons of water in the ship, faster than her portable pumps lift it off a deck', () => {
     const each = hull('san-francisco')
     const deck = deckOf(each.model, 6)
-    each.damage.fire[deck.index] = 0.5
-    run(each, 600)
-    expect(each.damage.floodTons).toBeGreaterThan(20)
+    for (let minute = 0; minute < 120; minute++) {
+      each.damage.fire[deck.index] = 0.6
+      each.damage.burnt[deck.index] = 0
+      run(each, 60)
+    }
+    expect(each.ship.sunk).toBeUndefined()
+    expect(each.damage.floodTons).toBeGreaterThan(200)
   })
 
   it('without power is fought faster by a ship with diesel fire pumps than by one with buckets', () => {
@@ -182,5 +189,52 @@ describe('fire', () => {
       run(each, 3600)
       return each.ship.sunk?.how.startsWith('Blown up') ?? false
     })).toBe(0)
+  })
+})
+
+describe('a carrier', () => {
+  const FULL = { fireLoad: 1, armed: 30, loose: 0, fuelling: false }
+  const EMPTY = { fireLoad: 0, armed: 0, loose: 0, fuelling: false }
+  /** Of 40 seeds in which one bomb bursts in the middle of her hangar, the share in which something holds a time after. */
+  const bombed = (readiness: typeof FULL, main: 0 | 1, seconds: number, holds: (each: Hull) => boolean): number => {
+    let burst = 0
+    return times(40, seed => {
+      const each = hull('enterprise', seed)
+      if (applyBombHit({ state: each.state, world }, each.ship, { bombKg: 250, along: 0.5, level: false, aircraft: readiness.fireLoad, readiness }) !== 'deck') return false
+      burst++
+      for (const system of each.model.systems) if (system.kind === 'fireMain') each.damage.systems[system.index] = main
+      run(each, seconds)
+      return holds(each)
+    }) / burst
+  }
+
+  it('with nothing in her hangar and her fire main whole has a bomb\'s fire out within half an hour', () => {
+    expect(bombed(EMPTY, 1, 1800, each => each.damage.fire.every(fire => fire <= 0.05))).toBeGreaterThan(0.9)
+  })
+
+  it('with it full of armed aircraft has it alight from end to end within half an hour', () => {
+    const alight = ({ model, damage }: Hull): boolean => model.compartments.every(c => c.kind !== 'hangar' || (damage.fire[c.index] as number) > 0.5)
+    expect(bombed(FULL, 0, 1800, alight)).toBeGreaterThan(0.6)
+  })
+
+  it('whose petrol tanks are opened burns at once with petrol in the lines, explodes hours later with it shut off, and seldom with it purged', () => {
+    const opened = (state: 'inUse' | 'purged' | 'secured'): { atOnce: number; exploded: number } => {
+      let atOnce = 0
+      const exploded = times(40, seed => {
+        const each = hull('enterprise', seed)
+        each.damage.fuel = { state, vapour: 0 }
+        const tanks = each.model.compartments[each.model.systems.find(system => system.kind === 'aviationFuel')!.compartment] as Compartment
+        openTanks({ state: each.state, world }, each.model, each.damage, damageControlOf(world.data, 'unitedStates', TIME), tanks.section, 0, 1)
+        if (each.damage.fire.some(fire => fire > 0.5)) atOnce++
+        run(each, 12 * 3600, 60)
+        return each.damage.log.some(entry => entry.text === 'Petrol vapour exploded.')
+      })
+      return { atOnce, exploded }
+    }
+    const [inUse, secured, purged] = [opened('inUse'), opened('secured'), opened('purged')]
+    expect(inUse.atOnce).toBe(40)
+    expect(secured.atOnce).toBe(0)
+    expect(secured.exploded).toBeGreaterThan(20)
+    expect(purged.exploded).toBeLessThan(16)
   })
 })

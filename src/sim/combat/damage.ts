@@ -4,6 +4,7 @@ import { damageControlOf, portablePumpsOf } from './crews.ts'
 import { burn } from './damage/fire.ts'
 import { work } from './damage/girder.ts'
 import { officer } from './damage/officer.ts'
+import { petrolAndOrdnance } from './damage/petrol.ts'
 import { type Context, condition, modelOf, refresh } from './damage/state.ts'
 import { flow, pourRisers, shore } from './damage/water.ts'
 
@@ -30,10 +31,11 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
   const now = damage.alongside ? { ...own, pumps: own.pumps + 1 } : own
 
   const portable = damage.abandoned === undefined ? portablePumpsOf(control, shipClass.type, now.power > 0) : 0
-  flow(context, ship, model, damage, (now.pumps * model.pumpM3PerSecond + portable / 60) * seconds, seconds)
+  flow(context, ship, model, damage, { fixedM3: now.pumps * model.pumpM3PerSecond * seconds, portableM3: (portable * seconds) / 60 }, seconds)
   pourRisers(context, model, damage, now.fireMain, seconds)
   if (!work(context, ship, model, damage, seconds)) return
   if (!burn(context, ship, shipClass, model, damage, own, control, seconds)) return
+  petrolAndOrdnance(context, shipClass, model, damage, seconds)
   for (const party of damage.parties) {
     if (party.task === 'flood' && party.strength > 0) shore(model, damage, party.compartment, party.strength * seconds)
     // Men are found from the rest of the crew to bring a party back to strength.
@@ -51,5 +53,5 @@ export function damageActive(ship: ShipState): boolean {
   const damage = ship.damage
   if (!damage || ship.sunk) return false
   const some = (values: readonly number[]): boolean => values.some(value => value > 0)
-  return damage.decisions.length > 0 || some(damage.fire) || some(damage.breach) || some(damage.riddled) || some(damage.leak) || damage.girder.length > 0 || some(damage.flood) || damage.deliberate.length > 0
+  return damage.decisions.length > 0 || some(damage.fire) || some(damage.breach) || some(damage.riddled) || some(damage.leak) || damage.girder.length > 0 || damage.fuel?.leakingSince !== undefined || some(damage.flood) || damage.deliberate.length > 0
 }

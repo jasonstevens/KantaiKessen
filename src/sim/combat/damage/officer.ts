@@ -77,8 +77,8 @@ export function officer(context: Context, ship: ShipState, shipClass: ShipClass,
   const floods = model.compartments.filter(c => needsShoring(model, damage, c)).sort((a, b) => (damage.flood[b.index] as number) - (damage.flood[a.index] as number))
   const work: { compartment: number; task: 'fire' | 'flood' }[] = [...fires.map(c => ({ compartment: c.index, task: 'fire' as const })), ...floods.map(c => ({ compartment: c.index, task: 'flood' as const }))]
   damage.parties.forEach((party, index) => {
-    // Two parties to the worst job before any go to the next.
-    const job = work[Math.floor(index / 2)] ?? work[index % Math.max(1, work.length)]
+    // Two parties to the worst job before any go to the next, and those left over to the fires.
+    const job = work[Math.floor(index / 2)] ?? work[index % Math.max(1, fires.length || work.length)]
     if (job) Object.assign(party, job)
     else party.task = 'idle'
   })

@@ -75,7 +75,7 @@ export function sightOn(state: SimState, battle: ShipBattle): Position {
 }
 
 /** A section's bombs fall at a ship: each about its pilot's mark, hits and near misses where her hull is now. `steady` is 1 for a trained crew nothing has spoiled the aim of. */
-export function dropBombs(state: SimState, world: World, section: AttackSection, ship: ShipState, run: SectionRun, steady: number, bombKg: number, hit: (along: number) => void): void {
+export function dropBombs(state: SimState, world: World, section: AttackSection, ship: ShipState, run: SectionRun, steady: number, bombKg: number, hit: (along: number) => void, warned: boolean): void {
   const shipClass = world.data.classes[world.data.ships[ship.id]?.class ?? '']
   const battle = ship.battle
   if (!shipClass || !battle) return
@@ -95,7 +95,7 @@ export function dropBombs(state: SimState, world: World, section: AttackSection,
       hit(where)
       run.bombHits++
     } else if (Math.hypot(past, beside) <= NEAR_MISS_M) {
-      applyNearMiss({ state, world }, ship, bombKg, where, on.across > 0 ? 'starboard' : 'port')
+      applyNearMiss({ state, world }, ship, bombKg, where, on.across > 0 ? 'starboard' : 'port', Math.hypot(past, beside), warned)
       run.nearMisses++
     }
   }

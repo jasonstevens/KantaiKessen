@@ -157,6 +157,14 @@ export interface ShipDamage {
   girder: { atM: number; loss: number; holeM: number }[]
   /** The end she has lost, and the section it is gone from. */
   ends?: { bow?: number; stern?: number }
+  /** How her petrol for aircraft stood when she was first hit; since when it has leaked from her tanks, and how full of its vapour she is, 0 to 1; and whether it has burnt or exploded. */
+  fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true }
+  /** Armed aircraft, and weapons lying loose, where a hangar fire can reach them. */
+  ordnance?: number
+  /** What there is in a carrier's hangar to burn, 0 to 1: the most any bomb found there. */
+  hangarLoad?: number
+  /** The sprinklers in her hangar have been got on. */
+  sprinklers?: true
   /** How fiercely each compartment burns, 0 to 1. */
   fire: number[]
   /** How much of what could burn in each compartment has, 0 to 1. */

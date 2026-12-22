@@ -2,6 +2,7 @@ import type { ShipClass } from '../../data/schema.ts'
 import type { ShipDamage, ShipState } from '../../state.ts'
 import { type DamageControl, portablePumpsOf, sizeOf } from '../crews.ts'
 import type { Compartment, CompartmentKind, ShipModel, ShipSystem } from '../shipModel.ts'
+import { petrolExplosion } from './petrol.ts'
 import { type Condition, type Context, fraction, note, roll, sinkShip, working } from './state.ts'
 
 /** Fire, what explodes in it, and what a burst inside a ship does (`doc/simulation/damage.md`). */
@@ -11,13 +12,22 @@ const FLAMMABILITY: Record<CompartmentKind, number> = {
   boilerRoom: 0.5,
   engineRoom: 0.5,
   fuel: 0.6,
-  hangar: 2,
+  hangar: 0.8,
   magazine: 0.3,
   quarters: 1,
   steering: 0.4,
   stores: 1,
   void: 0.1,
 }
+/** A hangar burns this much more readily when it is full of armed and fuelled aircraft. */
+const HANGAR_LOADED = 1.7
+/**
+ * Nothing divides a hangar: a full one burning takes the next stretch of it in about this many minutes, already well alight, which has it
+ * burning from end to end in some fifteen, as Princeton's was. An empty one's fire spreads as any other does.
+ */
+const HANGAR_CATCHES_A_MINUTE = 1
+const HANGAR_CATCHES_AT = 0.5
+const flammability = (kind: CompartmentKind, damage: ShipDamage): number => FLAMMABILITY[kind] + (kind === 'hangar' ? HANGAR_LOADED * (damage.hangarLoad ?? 0) : 0)
 /**
  * What one repair party at full strength knocks a fire down in a second with fire main pressure. A fire grows by 0.002
  * of itself a second in a space that burns as quarters do, so two parties hold one that hasn't yet taken the whole space.
@@ -25,6 +35,8 @@ const FLAMMABILITY: Record<CompartmentKind, number> = {
 const PARTY_FIRE = 0.0008
 /** What a party's hoses put into the space they are playing on, in cubic metres a second: it stays aboard (Franklin took 13 degrees from it). */
 const HOSE_M3_PER_S = 0.03
+/** What a hangar compartment's sprinklers pour into it: about 2,000 tons in half an hour from three of Enterprise's, 1945. */
+const SPRINKLER_M3_PER_S = 0.3
 /** What there is to burn in a space lasts this long at full blaze; in a hangar, with aircraft, bombs and petrol in it, longer. */
 const BURNS_SECONDS = 2400
 const HANGAR_BURNS_SECONDS = 7200
@@ -36,12 +48,23 @@ export function burst(context: Context, model: ShipModel, damage: ShipDamage, in
     // One shell bursting in a boiler or engine room usually puts it out of action: steam lines, not the machines.
     if (roll(context) < Math.min(0.95, 0.5 + chargeKg / 10)) damage.systems[system.index] = 0
   }
-  damage.fire[index] = Math.min(1, (damage.fire[index] as number) + (0.08 + chargeKg / 30) * Math.min(1.5, FLAMMABILITY[compartment.kind]) * (1 - (damage.burnt[index] as number)))
+  damage.fire[index] = Math.min(1, (damage.fire[index] as number) + (0.08 + chargeKg / 30) * Math.min(1.5, flammability(compartment.kind, damage)) * (1 - (damage.burnt[index] as number)))
   // Above the waterline splinters riddle the light bulkheads and the deck: how the second decks of the cruisers lost at Savo came to flood from end to end (the figure is judgement).
   if (compartment.level === 'deck') damage.leak[index] = Math.min(1, (damage.leak[index] as number) + 0.1 * Math.sqrt(chargeKg))
   else if (roll(context) < chargeKg / 25) damage.leak[index] = (damage.leak[index] as number) + 0.05 + chargeKg / 200
   damage.crewLost += Math.round(chargeKg * (1 + 3 * roll(context)))
   for (const party of damage.parties) if (party.compartment === index && roll(context) < 0.5) party.strength = Math.max(0, party.strength - 0.5)
+}
+
+/** The chance a shock puts a system out of action, in the section it came from and those next to it. */
+const SHOCK = [0.5, 0.3, 0.12] as const
+
+/** An explosion's shock breaks machinery loose and cuts power well beyond its hole. */
+export function shock(context: Context, model: ShipModel, damage: ShipDamage, section: number, strength: number): void {
+  for (const system of model.systems) {
+    const away = Math.abs((model.compartments[system.compartment] as Compartment).section - section)
+    if (away < SHOCK.length && roll(context) < (SHOCK[away] as number) * strength) damage.systems[system.index] = 0
+  }
 }
 
 /** A magazine goes up, which destroys the ship. */
@@ -129,7 +152,7 @@ const MAGAZINE_HEAT_SECONDS = 14400
 
 /** Fire grows on what there is to burn, spreads with the heat, and dies when it has burnt it or been put out; heat reaches magazines and the torpedoes on deck. Returns false if it was the end of her. */
 export function burn(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, now: Condition, control: DamageControl, seconds: number): boolean {
-  const burns = (kind: CompartmentKind): number => FLAMMABILITY[kind] * (control.stripped && (kind === 'quarters' || kind === 'stores') ? STRIPPED : 1)
+  const burns = (kind: CompartmentKind): number => flammability(kind, damage) * (control.stripped && (kind === 'quarters' || kind === 'stores') ? STRIPPED : 1)
   for (const c of model.compartments) {
     const index = c.index
     let fire = damage.fire[index] as number
@@ -142,7 +165,9 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
     if (fire > 0.6) {
       for (const n of c.neighbours) {
         const other = model.compartments[n] as Compartment
-        if ((damage.fire[n] as number) === 0 && (damage.burnt[n] as number) < 1 && roll(context) < 0.04 * burns(other.kind) * (seconds / 60)) damage.fire[n] = 0.1
+        if ((damage.fire[n] as number) > 0 || (damage.burnt[n] as number) >= 1) continue
+        const along = c.kind === 'hangar' && other.kind === 'hangar' ? (damage.hangarLoad ?? 0) : 0
+        if (roll(context) < Math.max(0.04 * burns(other.kind), HANGAR_CATCHES_A_MINUTE * along) * (seconds / 60)) damage.fire[n] = Math.max(0.1, HANGAR_CATCHES_AT * along)
       }
       for (const system of model.systems) if (system.compartment === index && system.kind !== 'magazine' && (damage.systems[system.index] as number) > 0 && roll(context) < 0.1 * (seconds / 60)) damage.systems[system.index] = 0
     }
@@ -153,11 +178,19 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
     if (party.strength <= 0 || party.task !== 'fire') continue
     const c = model.compartments[party.compartment] as Compartment
     const { rate, hoses } = water[thirdOf(model, c.section)] as { rate: number; hoses: boolean }
-    // Water alone does little for burning oil and petrol: fog and foam do.
-    const oil = c.kind === 'fuel' || c.kind === 'hangar' || model.systems.some(system => system.kind === 'aviationFuel' && system.compartment === c.index)
-    const skill = (0.6 + 0.4 * control.fireSchooled) * (oil && !control.fogAndFoam ? 0.5 : 1)
+    // Water alone does little for burning oil and petrol: fog and foam do. An empty hangar has none in it.
+    const oil = c.kind === 'hangar' ? (damage.hangarLoad ?? 0) : c.kind === 'fuel' || model.systems.some(system => system.kind === 'aviationFuel' && system.compartment === c.index) ? 1 : 0
+    const skill = (0.6 + 0.4 * control.fireSchooled) * (control.fogAndFoam ? 1 : 1 - 0.5 * oil)
     damage.fire[c.index] = Math.max(0, (damage.fire[c.index] as number) - PARTY_FIRE * party.strength * rate * skill * seconds)
     if (hoses) damage.flood[c.index] = Math.min(c.floodableM3, (damage.flood[c.index] as number) + HOSE_M3_PER_S * party.strength * seconds)
+  }
+  // Her hangar's sprinklers are as good as two parties wherever it burns, for as long as there is pressure on that third of the main.
+  if (damage.sprinklers) {
+    for (const c of model.compartments) {
+      if (c.kind !== 'hangar' || (damage.fire[c.index] as number) <= 0 || (water[thirdOf(model, c.section)] as { rate: number }).rate < 1) continue
+      damage.fire[c.index] = Math.max(0, (damage.fire[c.index] as number) - 2 * PARTY_FIRE * seconds)
+      damage.flood[c.index] = Math.min(c.floodableM3, (damage.flood[c.index] as number) + SPRINKLER_M3_PER_S * seconds)
+    }
   }
   // Heat and smoke drive the watch from the machinery under a fire.
   for (const c of model.compartments) {
@@ -167,12 +200,17 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
     if (left && above < 0.3) damage.smokedOut = damage.smokedOut.filter(index => index !== c.index)
     else if (!left && above > 0.6 && roll(context) < SMOKED_OUT * above * (seconds / 60)) damage.smokedOut.push(c.index)
   }
-  // Heat reaches magazines and the torpedoes on deck.
+  // Heat reaches magazines, petrol tanks and the torpedoes on deck.
+  const tanks = damage.fuel && !damage.fuel.spent ? model.systems.find(system => system.kind === 'aviationFuel')?.compartment : undefined
   for (const c of model.compartments) {
-    if (c.kind !== 'magazine' || damage.deliberate.includes(c.index)) continue
+    // One the sea has got into can't go up.
+    if ((c.kind !== 'magazine' && c.index !== tanks) || damage.deliberate.includes(c.index) || fraction(model, damage, c.index) > 0.6) continue
     const fire = Math.max(damage.fire[c.index] as number, ...c.neighbours.map(n => damage.fire[n] as number))
     damage.heat[c.index] = fire > 0.05 ? (damage.heat[c.index] as number) + (fire * seconds) / MAGAZINE_HEAT_SECONDS : Math.max(0, (damage.heat[c.index] as number) - seconds / MAGAZINE_HEAT_SECONDS)
-    if ((damage.heat[c.index] as number) >= 1) {
+    if ((damage.heat[c.index] as number) >= 1 && c.kind !== 'magazine') {
+      damage.heat[c.index] = 0
+      petrolExplosion(context, shipClass, model, damage)
+    } else if ((damage.heat[c.index] as number) >= 1) {
       magazineExplosion(context, ship)
       return false
     }

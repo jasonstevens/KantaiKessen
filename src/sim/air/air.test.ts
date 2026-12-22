@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { applyBombHit, modelOf } from '../combat/damage.ts'
+import { applyBombHit, damageStep, modelOf } from '../combat/damage.ts'
 import { applyCommand } from '../command.ts'
 import { timeFromGmt } from '../core/clock.ts'
 import type { Experience } from '../data/schema.ts'
@@ -179,13 +179,14 @@ describe('anti-aircraft fire', () => {
 })
 
 describe('bombs', () => {
-  it('burn a carrier far worse with fuelled and armed aircraft where they burst', () => {
+  it('burn a carrier far worse with fuelled and armed aircraft where they burst, twenty minutes on', () => {
     const fires = (aircraft: number): number => {
       let total = 0
       for (let seed = 1; seed <= 20; seed++) {
         const state = carriers(600, [], [], seed)
         const akagi = state.ships.find(ship => ship.id === 'hiryu')!
         applyBombHit({ state, world }, akagi, { bombKg: 454, along: 0.5, level: false, aircraft })
+        for (let at = 0; at < 1200; at += 10) damageStep({ state, world }, akagi, 10)
         total += akagi.damage!.fire.reduce((sum, fire) => sum + fire, 0)
       }
       return total

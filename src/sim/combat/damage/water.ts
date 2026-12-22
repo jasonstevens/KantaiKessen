@@ -125,8 +125,8 @@ export function pourRisers(context: Context, model: ShipModel, damage: ShipDamag
   }
 }
 
-/** Carries the water in a ship forward: in, from space to space, and out. `pumpM3` is what her pumps can lift in the time. */
-export function flow(context: Context, ship: ShipState, model: ShipModel, damage: ShipDamage, pumpM3: number, seconds: number): void {
+/** Carries the water in a ship forward: in, from space to space, and out. `pumps` is what hers can lift in the time. */
+export function flow(context: Context, ship: ShipState, model: ShipModel, damage: ShipDamage, pumps: { fixedM3: number; portableM3: number }, seconds: number): void {
   const add = (index: number, m3: number): void => {
     damage.flood[index] = Math.min((model.compartments[index] as Compartment).floodableM3, Math.max(0, (damage.flood[index] as number) + m3))
   }
@@ -156,16 +156,19 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
       if (n > c.index) pass(model, damage, c, model.compartments[n] as Compartment, deckShare, seconds)
     }
   }
-  let left = pumpM3
+  // The ship's own pumps draw from her holds; only portable ones can be carried to a flooded deck.
+  const left = { fixed: pumps.fixedM3, portable: pumps.portableM3 }
   for (const c of model.compartments) {
-    if (left <= 0) break
     const { index } = c
+    const lift = left.portable + (c.level === 'hold' ? left.fixed : 0)
     const water = damage.flood[index] as number
     const hole = (damage.breach[index] as number) + (c.level === 'deck' && (deckShare.get(index) as number) > 0 ? (damage.riddled[index] as number) : 0)
-    if (water <= 0 || hole > PUMPABLE_M2 || damage.deliberate.includes(index)) continue
-    const out = Math.min(water, left)
+    if (water <= 0 || lift <= 0 || hole > PUMPABLE_M2 || damage.deliberate.includes(index)) continue
+    const out = Math.min(water, lift)
     damage.flood[index] = water - out
-    left -= out
+    const fixed = c.level === 'hold' ? Math.min(out, left.fixed) : 0
+    left.fixed -= fixed
+    left.portable -= out - fixed
   }
 }
 

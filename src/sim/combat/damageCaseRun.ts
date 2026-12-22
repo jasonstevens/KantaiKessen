@@ -2,7 +2,7 @@ import { createState, type ShipState, type SimState, type World } from '../state
 import { nextRandom } from '../core/random.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { fixWeather } from '../world/weather.ts'
-import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep, modelOf } from './damage.ts'
+import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep, ensureDamage, modelOf } from './damage.ts'
 import type { CaseEvent, CaseManner, DamageCase } from './damageCases.ts'
 import { salvageable } from './disabled.ts'
 import { tableAt } from './gunnery.ts'
@@ -49,6 +49,9 @@ const torpedoOf = (world: World, id: string): number | undefined => {
 function strike(state: SimState, world: World, ship: ShipState, item: DamageCase, event: CaseEvent): void {
   const context = { state, world }
   const random = (): number => nextRandom(state.random, state.seed, 'case')
+  // How her petrol stood is the record's, where it says.
+  const model = modelOf(world.data, ship.id)?.model
+  if (item.before?.fuel && model) ensureDamage(ship, model).fuel ??= { state: item.before.fuel, vapour: 0 }
   const from = event.from ?? (random() < 0.5 ? 'port' : 'starboard')
   if (event.kind === 'shells') {
     const table = world.data.rangeTables[event.weapon]
@@ -67,7 +70,7 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
   if (bombKg === undefined) throw new Error(`${item.id}: "${event.weapon}" is no weight.`)
   const along = event.along ?? 0.05 + 0.9 * random()
   if (event.kind === 'nearMiss') {
-    applyNearMiss(context, ship, bombKg, along, from)
+    applyNearMiss(context, ship, bombKg, along, from, event.metresOff)
     return
   }
   const before = item.before ?? {}
