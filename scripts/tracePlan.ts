@@ -150,6 +150,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  'american-tanker': {
+    // The US Navy's booklet of general plans of USS Kaweah (AO-15), sheet dated March 1941 and altered since, as the
+    // Internet Archive has it (ao15bogp1941): its ground flattened, levelled, and its boat deck, bridges and gun
+    // platforms laid on the poop, upper and forecastle decks.
+    file: 'american-tanker-archive-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 281,
+    profile: { file: 'american-tanker-archive-1941-profile.png', waterlineLengthFt: 446, deck: 8, waterline: 797 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   aoba: {
     file: 'aoba-oni-41-42.jpg',
     blur: 2,
