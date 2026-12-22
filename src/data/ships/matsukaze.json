@@ -14,7 +14,8 @@
     "date": "1944-06-09"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Matsukaze (1923)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Matsukaze (1923)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_kamikaze.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: Type 22 or Type 13 in 1944 on most of the class, which ships had which not said. UNSURE: whether she had the Type 22, and its day, which is by rule (doc/data/sources.md, \"Radar\")."
 }

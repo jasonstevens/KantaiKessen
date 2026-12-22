@@ -18,7 +18,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1943-04-01"
+      "from": "1942-09-30"
     },
     {
       "sensor": "ijn-type-22",
@@ -33,7 +33,8 @@
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Maya: Tabular Record of Movement\" (maya_t.htm).",
     "Wikipedia, \"Japanese cruiser Maya\", and the works it cites.",
-    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cr_takao.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "Her radar is from her record of movement: Type 22 from the refit ended 9 April 1944 (the last day of the refit, or the day she sailed or was undocked after it). UNSURE: the record does not give the day of her Type 21, which is still by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Her radar is from her record of movement: Type 22 from the refit ended 9 April 1944 (the last day of the refit, or the day she sailed or was undocked after it). Navypedia: Type 21 in August or September 1942, for which 30 September stands."
 }

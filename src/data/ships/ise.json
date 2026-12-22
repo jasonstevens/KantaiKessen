@@ -18,7 +18,11 @@
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1942-05-01"
+      "from": "1942-05-29"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-09-05"
     }
   ],
   "fate": {
@@ -28,10 +32,7 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Ise: Tabular Record of Movement\".",
-    "Wikipedia, \"Japanese battleship Ise\", and the works it cites.",
-    "From memory: the first Type 21 set, fitted for trial in May 1942.",
-    "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE.",
-    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+    "Wikipedia, \"Japanese battleship Ise\", and the works it cites."
   ],
-  "notes": "Her radar fit is from memory of her standard histories, not re-read, and needs a source checked."
+  "notes": "From her record of movement: the trial Type 21 fitted at Kure from 25 May 1942 (she sailed on the 29th); rebuilding from 23 February 1943 until she was commissioned again on 5 September, with two Type 22 added. The record calls the rebuilding officially complete on 8 October, after she had worked as a training ship. The other yards she may be rebuilt at are a judgement."
 }

@@ -3,19 +3,15 @@
   "class": "mutsuki",
   "navy": "japan",
   "commissioned": "1927-07-25",
-  "sensors": [
-    {
-      "sensor": "ijn-type-22",
-      "from": "1944-04-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "sunk",
     "date": "1944-12-12",
     "how": "Sunk by American aircraft"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Yūzuki\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Yūzuki\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_mutsuki.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: no Type 22 for the class (Satsuki had a Type 13, against aircraft), nor do the ships' records of movement, so the one the data gave her is gone."
 }
