@@ -223,6 +223,8 @@ function linesOf(state: SimState, world: World, group: SearchGroup, contacts: re
   const practice = carrierPractice(state, world, group)
   if (!practice) return undefined
   const { search } = practice
+  const local = localDays(state.time, group.at.lon)
+  const farthest = local - Math.floor(local) >= 0.5 ? (search.afternoonRangeNmi ?? search.rangeNmi) : search.rangeNmi
   const axis = searchAxis(state, group, contacts)
   const sector = axis.report ? search.sectorWithReport : search.sectorWithout
   const wanted = Math.max(FEWEST_LINES, Math.round(sector / search.lineDegrees))
@@ -238,7 +240,7 @@ function linesOf(state: SimState, world: World, group: SearchGroup, contacts: re
   const off = (bearing: number): number => Math.abs(((bearing - axis.bearing + 540) % 360) - 180)
   const lines = bearings.toSorted((a, b) => off(a) - off(b)).map((bearing, index): Line => {
     const scout = scouts[index] as (typeof scouts)[number]
-    return { bearing, ...scout, rangeNmi: Math.min(search.rangeNmi, scout.ready.aircraft.radiusNmi) }
+    return { bearing, ...scout, rangeNmi: Math.min(farthest, scout.ready.aircraft.radiusNmi) }
   })
   return { search, from, to, apart, lines }
 }

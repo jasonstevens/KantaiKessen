@@ -2,6 +2,7 @@
   "navy": "unitedStates",
   "from": "1942-08-01",
   "search": {
+    "afternoonRangeNmi": 250,
     "flownBy": [
       "carrierScout"
     ],
@@ -33,5 +34,5 @@
     "Office of Naval Intelligence, \"Combat Narrative: The Battle of the Eastern Solomons\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-ESols/",
     "Office of Naval Intelligence, \"Combat Narrative: The Battle of Santa Cruz Islands\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-SantaCruz/"
   ],
-  "notes": "Sourced: 23 aircraft on a search (24 August 1942); pairs, sixteen aircraft over 110 degrees (26 October 1942), which is 14 degrees a pair; 140 degrees toward the last report (290 to 070 degrees, 24 August 1942); scouts that attacked what they found with a 500-pound bomb (Shokaku in August, Zuiho in October); and strikes that went a deckload at a time, each on its own way (Hornet and Enterprise, 26 October 1942). Judgement: that all this came in on 1 August 1942, between Midway and Eastern Solomons. Every other figure is carried from the entry of June 1942."
+  "notes": "Sourced: 23 aircraft on a search, to 250 miles in the afternoon where the morning's went to 200 (24 August 1942; the one afternoon search whose distance was found); pairs, sixteen aircraft over 110 degrees (26 October 1942), which is 14 degrees a pair; 140 degrees toward the last report (290 to 070 degrees, 24 August 1942); scouts that attacked what they found with a 500-pound bomb (Shokaku in August, Zuiho in October); and strikes that went a deckload at a time, each on its own way (Hornet and Enterprise, 26 October 1942). Judgement: that all this came in on 1 August 1942, between Midway and Eastern Solomons. Every other figure is carried from the entry of June 1942."
 }

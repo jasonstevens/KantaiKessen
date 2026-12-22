@@ -463,7 +463,7 @@ describe('the air war as a whole', () => {
     const seeds = 10
     const totals = { japanLost: 0, japanOut: 0, alliesLost: 0, japanAircraft: 0, alliesAircraft: 0, alliesBombs: 0, japanBombs: 0 }
     for (let seed = 1; seed <= seeds; seed++) {
-      const outcome = runAirBench(world, airBenchState(world, seed, bench), bench.hours)
+      const outcome = runAirBench(world, airBenchState(world, seed, bench), bench)
       totals.japanLost += outcome.japan.carriersSunk + outcome.japan.carriersAbandoned
       totals.japanOut += outcome.japan.carriersOut
       totals.alliesLost += outcome.allies.carriersSunk + outcome.allies.carriersAbandoned
@@ -491,7 +491,7 @@ describe('the other air benches', () => {
     const totals = { allies: { carriers: 0, aircraft: 0, hits: 0 }, japan: { carriers: 0, aircraft: 0, hits: 0 } }
     const sunkIn = new Map<string, number>()
     for (let seed = 1; seed <= seeds; seed++) {
-      const outcome = runAirBench(world, airBenchState(world, seed, bench), bench.hours)
+      const outcome = runAirBench(world, airBenchState(world, seed, bench), bench)
       for (const side of ['allies', 'japan'] as const) {
         totals[side].carriers += (outcome[side].carriersSunk + outcome[side].carriersAbandoned + outcome[side].carriersOut) / seeds
         totals[side].aircraft += outcome[side].aircraftLost / seeds

@@ -48,7 +48,7 @@ function newWatch(): SideWatch {
 export function playSeed(world: World, bench: AirBench, seed: number, watched: boolean, done?: (state: SimState) => void): SeedRecord {
   const state = airBenchState(world, seed, bench)
   if (!watched) {
-    const record = { seed, outcome: runAirBench(world, state, bench.hours) }
+    const record = { seed, outcome: runAirBench(world, state, bench) }
     done?.(state)
     return record
   }
@@ -62,7 +62,7 @@ export function playSeed(world: World, bench: AirBench, seed: number, watched: b
   const metCarriers = new Set<number>()
   const hitsBefore = new Map<string, number>()
   const loadBefore = new Map<string, number>()
-  const outcome = runAirBench(world, state, bench.hours, () => {
+  const outcome = runAirBench(world, state, bench, () => {
     // A disabled carrier left behind is a force of her own from then on (`combat/disabled.ts`).
     for (const taskForce of state.taskForces) if (!forces.has(taskForce.id)) forces.set(taskForce.id, { taskForce, carrier: taskForce.shipIds.some(id => isCarrier(world, id)) })
     for (const contact of state.contacts) {

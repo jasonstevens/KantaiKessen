@@ -545,6 +545,8 @@ export const airPracticeSchema = z.strictObject({
   /** The day this practice came in. */
   from: date,
   search: z.strictObject({
+    /** How far the second search of the day goes, after noon, where it went further than the first. */
+    afternoonRangeNmi: z.number().positive().optional(),
     /** Who flies a carrier force's search, in the order they are called on. */
     flownBy: z.array(z.enum(['carrierAttack', 'carrierScout', 'floatplane'])).min(1),
     /** Whether one carrier of a group flies all its carrier aircraft's searches. */

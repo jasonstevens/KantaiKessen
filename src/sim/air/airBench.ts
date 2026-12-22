@@ -2,7 +2,7 @@ import { newBase } from '../logistics/supply.ts'
 import { shipRecord } from '../data/ships.ts'
 import { type BenchForce, benchState } from '../combat/bench.ts'
 import { timeFromGmt } from '../core/clock.ts'
-import type { Experience } from '../data/schema.ts'
+import type { Experience, ShipType } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
@@ -32,6 +32,8 @@ export interface AirBench {
    * strike on, and what a staff points its search at.
    */
   known?: { side: Side; force: string; hoursOld: number }[]
+  /** Reports a side was given in the day by aircraft that are not in the bench: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. */
+  reports?: { side: Side; force: string; hours: number }[]
   /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
   opening: { home: Home; side: Side; squadrons: [name: string, count: number][]; target: FlightTarget }[]
 }
@@ -108,15 +110,18 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     recorded: 'Ryujo sunk; Enterprise hit by three bombs and sent home; Japan lost about 75 aircraft and the United States about 20',
     // Dawn east of the Solomons (GMT+11).
     time: timeFromGmt(1942, 8, 23, 19, 0),
-    hours: 20,
+    // Until two hours after sunset. A bench's forces hold their courses, and by midnight these would run into each other
+    // and fight with guns, which nobody did that day.
+    hours: 14,
     // Worked back to 06:00 from the Combat Narrative's fixes: Ryujo's force at 09:35 at 04°40' S, 161°15' E on course
     // 180°, 281 miles from the American carriers; their course made good of 347°; and two large carriers at 15:00
     // bearing 340°, 198 miles off. The speeds made good are judgement. Enterprise's force is run back from the
     // American carriers' own fix at 08:00 (09°06' S, 162°51' E), since it loses way here, as it did, turning into the
-    // wind for its searches: it was at 08°56' S, 163°03' E at 13:15. (Until 22 December 2026 the big carriers opened
-    // 250 miles off and closing at 35 knots, and the fleets were at point-blank by noon.)
+    // wind for its searches: it was at 08°56' S, 163°03' E at 13:15. The big carriers open where 15 knots brings them to
+    // their fix at 15:00. (Until 23 December 2026 they were 40 miles short of it; until the 22nd they opened 250 miles off
+    // and closing at 35 knots, and the fleets were at point-blank by noon.)
     forces: [
-      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -2.95, lon: 160.9 }, heading: 170, speedKnots: 15, ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -3.6, lon: 161.5 }, heading: 170, speedKnots: 15, ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
       { side: 'japan', name: 'Detached Force', position: { lat: -3.83, lon: 161.25 }, heading: 180, speedKnots: 14, ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
       { side: 'allies', name: 'Task Force 11', position: { lat: -9.73, lon: 162.77 }, heading: 347, speedKnots: 10, ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
       { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
@@ -126,6 +131,9 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Saratoga at 01:00), toward which the dawn search went, 290° to 070°. They are not in the bench: Ryujo's force,
     // on the same bearing, stands for them.
     known: [{ side: 'allies', force: 'Detached Force', hoursOld: 17 }],
+    // Two patrol planes of Air Forces, South Pacific, which are not in the bench, reported Ryujo's force: one at 09:35, and
+    // another whose report Saratoga had at 11:58 (Combat Narrative).
+    reports: [{ side: 'allies', force: 'Detached Force', hours: 3.58 }, { side: 'allies', force: 'Detached Force', hours: 5.97 }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 27, V], ['Shokaku bomber unit', 'd3a1', 27, V], ['Shokaku attack unit', 'b5n2', 18, V]] },
       { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 27, V], ['Zuikaku bomber unit', 'd3a1', 27, V], ['Zuikaku attack unit', 'b5n2', 18, V]] },
@@ -240,16 +248,38 @@ export function isCarrier(world: World, shipId: string): boolean {
   return world.data.classes[shipRecord(world.data, shipId)?.class ?? '']?.aircraft.flightDeck !== undefined
 }
 
+/** A side is given a report of a force: its ships by type, where it is, its course and its speed. */
+function report(world: World, state: SimState, side: Side, force: string): void {
+  const taskForce = state.taskForces.find(candidate => candidate.name === force)
+  // Sunk, or gone in with another.
+  if (!taskForce) return
+  const types: Partial<Record<ShipType, number>> = {}
+  for (const id of taskForce.shipIds) {
+    const type = world.data.classes[shipRecord(world.data, id)?.class ?? '']?.type
+    if (type) types[type] = (types[type] ?? 0) + 1
+  }
+  const seen = { level: 'classified' as const, by: 'aircraft' as const, lastSeen: state.time, position: { ...taskForce.position }, heading: taskForce.heading, speedKnots: taskForce.speedKnots, estimate: { count: taskForce.shipIds.length, types } }
+  const known = state.contacts.find(contact => contact.side === side && contact.taskForceId === taskForce.id)
+  if (known) Object.assign(known, seen)
+  else state.contacts.push({ id: state.nextId++, side, taskForceId: taskForce.id, firstSeen: state.time, held: false, ...seen })
+}
+
 /** Plays an air bench through and counts what became of each side. `watch` is called once a minute of the war, if given. */
-export function runAirBench(world: World, state: SimState, hours: number, watch?: () => void): Record<Side, AirOutcome> {
+export function runAirBench(world: World, state: SimState, bench: AirBench, watch?: () => void): Record<Side, AirOutcome> {
   const before: Record<Side, number> = { allies: 0, japan: 0 }
   for (const squadron of state.squadrons) before[squadron.side] += squadron.strength
-  if (watch) {
-    for (let minute = 0; minute < hours * 60; minute++) {
-      advanceSeconds(state, world, 60)
-      watch()
+  const opened = state.time
+  const due = (bench.reports ?? []).toSorted((a, b) => a.hours - b.hours)
+  const ends = opened + bench.hours * 3600
+  while (state.time < ends) {
+    for (let next = due[0]; next && opened + next.hours * 3600 <= state.time; next = due[0]) {
+      report(world, state, next.side, next.force)
+      due.shift()
     }
-  } else advanceSeconds(state, world, hours * 3600)
+    const next = due[0] ? Math.min(ends, Math.ceil((opened + due[0].hours * 3600) / 60) * 60) : ends
+    advanceSeconds(state, world, watch ? 60 : next - state.time)
+    watch?.()
+  }
   const outcome: Record<Side, AirOutcome> = { allies: noOutcome(before.allies), japan: noOutcome(before.japan) }
   for (const squadron of state.squadrons) outcome[squadron.side].aircraftLost -= squadron.strength
   for (const ship of state.ships) {

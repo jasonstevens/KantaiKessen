@@ -80,6 +80,13 @@ describe('a carrier force\'s search', () => {
     expect((gaps.at(-1) as number) - (gaps[0] as number)).toBeGreaterThan(300)
   })
 
+  it('goes to 250 miles after noon on 24 August 1942, and to 200 in the morning', () => {
+    const august = bench('easternSolomons')
+    const range = (time: number): (number | undefined)[] => planned({ ...august, time }, 'allies').searches.filter(flight => 'shipId' in flight.home).map(flight => flight.search?.rangeNmi)
+    expect(new Set(range(august.time))).toEqual(new Set([200]))
+    expect(new Set(range(august.time + 7 * 3600))).toEqual(new Set([250]))
+  })
+
   it('comes home between its line and the next on its left', () => {
     const { state } = planned(bench('coralSea8'), 'allies')
     const lines = (): Flight[] => state.flights.filter(flight => flight.side === 'allies' && flight.mission === 'search' && flight.sector && 'shipId' in flight.home)
