@@ -25,10 +25,10 @@ import type { LandMask } from './world/landMask.ts'
  * base, its runs on a field and its fighters strafing; 28: admirals travel to a new post and fly their flags ashore,
  * and a run or covering force has its arrival timed by night or day; 29: an admiral's time ashore since he was last at
  * sea, which the staff's choice of admiral weighs; 30: surface battles: what each ship sees for herself, secondary
- * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them); a save from another format is refused, not
+ * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them; 31: the side a ship last fired her side tubes on, and when she last fired torpedoes); a save from another format is refused, not
  * converted.
  */
-export const STATE_FORMAT = 30
+export const STATE_FORMAT = 31
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -71,6 +71,8 @@ export interface ShipState {
   /** Torpedoes in the tubes of each mount group and the reloads for it; unset until she first launches. */
   tubes?: number[]
   reloads?: number[]
+  /** For each mount group carried along her sides, the side it was last fired on, whose tubes are empty; gone when they are loaded again. */
+  firedSides?: ('port' | 'starboard' | null)[]
   /** Star shell left for her guns; unset until she first fires one (`combat/light.ts`). */
   starShells?: number
   /** When the tubes will have been reloaded. */
@@ -217,6 +219,8 @@ export interface ShipBattle {
   sees?: Record<string, SightKind>
   /** Her secondary guns' target, solution and when each battery can next fire (`combat/secondary.ts`). */
   secondary?: { targetId?: string; solution: number; nextFire: SimTime[] }
+  /** When she last fired torpedoes in this action. */
+  torpedoesAt?: SimTime
   /** Hurt too badly to keep her place: she steers clear of the enemy by herself. */
   fallenOut?: true
 }

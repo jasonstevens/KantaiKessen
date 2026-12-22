@@ -43,8 +43,17 @@ const CAUGHT_SHIP_SECONDS = 300
  * last. Chokai's column fired about a round a gun a minute at Savo Island from guns rated at three or four.
  */
 const ACTION_RATE = 0.4
-/** Laid and spotted by radar as a drill, they fired on without waiting on it: rapid continuous fire. */
-const RADAR_DRILL_RATE = 0.65
+/**
+ * Laid and spotted by radar as a drill, they fired on without waiting on it: rapid continuous fire. Washington fired 42
+ * rounds of 16-inch in three minutes on 14 November 1942, 1.6 a gun a minute from guns rated at two.
+ */
+const RADAR_DRILL_RATE = 0.75
+/**
+ * At point-blank the shells are there before the guns are loaded, and there is nothing to wait for: Helena fired 175
+ * rounds in about two minutes at 4,200 yards on 13 November 1942, 6 a gun a minute from guns rated at 8 to 10.
+ */
+const POINT_BLANK_RATE = 0.65
+const POINT_BLANK_YARDS = 4500
 /** Each shell that hits a ship takes this much off her own fire control solution. */
 const HIT_SHAKES_SOLUTION = 0.08
 /** A battle is over when no one has fired for this long. */
@@ -315,8 +324,9 @@ export function lookOut(state: SimState, world: World, engagement: Engagement, f
           let reach = reaches.get(shipClass.type)
           if (reach === undefined) reaches.set(shipClass.type, (reach = fireRange(sightingRanges(height, watcher.side, shipClass.type, sky.light, sky.weather))))
           if (nmi <= reach) how = 'eye'
-          else if (night && battle.searchlight !== undefined && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) how = 'eye'
           else if (night && lit.has(ship.id) && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'eye'
+          // Behind a searchlight only the light can be seen: something to fire at, and nothing to range on.
+          else if (night && battle.searchlight !== undefined && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) how = 'flash'
           else if (night && battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'flash'
         }
         if (how !== 'eye' && radarWorks) {
@@ -376,7 +386,7 @@ function fouled(ship: ShipState, target: ShipState, friends: readonly ShipState[
 function radarGunnery(state: SimState, world: World, ship: ShipState, laying: boolean): Pick<FireControl, 'radarDrill' | 'searchSet'> {
   if (!laying) return { searchSet: true }
   const navy = shipRecord(world.data, ship.id)?.navy
-  return navy && nightDoctrine(world.data, navy, state.time).radarPlot ? { radarDrill: true } : {}
+  return navy && nightDoctrine(world.data, navy, state.time, ship.id).radarPlot ? { radarDrill: true } : {}
 }
 
 /** Secondary guns fire on a target of their own (`secondary.ts`). */
@@ -417,7 +427,7 @@ function fireSecondary(state: SimState, world: World, engagement: Engagement, fo
     if (shells === 0 || !line || (ship.secondaryRounds[index] as number) < 1) continue
     // Counted by the gun across both sides: half of them fired.
     ship.secondaryRounds[index]! -= battery.placing === 'sides' ? 0.5 : 1
-    second.nextFire[index] = state.time + Math.ceil((60 / (gun.roundsPerMinute * ACTION_RATE)) * (second.solution < 0.3 ? 1.5 : 1) * (night ? 1.2 : 1))
+    second.nextFire[index] = state.time + Math.ceil((60 / (gun.roundsPerMinute * (yards < POINT_BLANK_YARDS ? POINT_BLANK_RATE : ACTION_RATE))) * (second.solution < 0.3 ? 1.5 : 1) * (night ? 1.2 : 1) / (now.crew * composed(state, force.taskForce)))
     state.salvos.push({ landsAt: state.time + Math.max(1, Math.round(line.timeOfFlightSeconds)), firerId: ship.id, targetId: target.id, gun: battery.gun, shells, rangeYards: yards, solution: second.solution, targetHeading: target.battle.heading, ...(radar && { radar: true as const }), firedAt: state.time, from: { ...battle.position } })
     battle.firedAt = state.time
     fired(state, engagement, forces, force.taskForce)
@@ -433,8 +443,10 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
   const now = condition(shipClass, found.model, ship.damage)
   const yards = rangeYards(battle.position, enemy.position)
   const radar = radarFit(world.data, ship.id, state.time)
-  const control: FireControl = { light: sky.light, radar: radar.gunnery && now.radar, ...radarGunnery(state, world, ship, radar.laying), directors: now.directors, othersFiring, crew: now.crew * composed(state, force.taskForce), ...(enemy.lit && { lit: true }), ...(battle.sees?.[target.id] === 'flash' && { flash: true }) }
+  const manned = composed(state, force.taskForce)
+  const control: FireControl = { light: sky.light, radar: radar.gunnery && now.radar, ...radarGunnery(state, world, ship, radar.laying), directors: now.directors, othersFiring, crew: now.crew * manned, ...(enemy.lit && { lit: true }), ...(battle.sees?.[target.id] === 'flash' && { flash: true }) }
   trackTarget(battle, enemy, control, yards)
+  const drill = control.radar && control.radarDrill === true
   const relative = (bearingTo(battle.position, enemy.position) - battle.heading + 360) % 360
   const night = sky.light.daylight < 0.5
   if (fouled(ship, target, friends, yards, night)) return
@@ -448,7 +460,7 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
     byGun.set(turret.gun, (byGun.get(turret.gun) ?? 0) + turret.barrels)
     ;(ship.rounds as number[])[index]! -= 1
     // Ranging salvoes go slowly until the fall of shot is found; night and a list slow the loading.
-    battle.nextFire[index] = state.time + Math.ceil((60 / (gun.roundsPerMinute * (control.radar && control.radarDrill ? RADAR_DRILL_RATE : ACTION_RATE))) * (battle.solution < 0.3 ? 1.5 : 1) * (night ? 1.2 : 1) / now.crew)
+    battle.nextFire[index] = state.time + Math.ceil((60 / (gun.roundsPerMinute * (drill ? RADAR_DRILL_RATE : yards < POINT_BLANK_YARDS ? POINT_BLANK_RATE : ACTION_RATE))) * (battle.solution < 0.3 ? 1.5 : 1) * (night && !drill ? 1.2 : 1) / (now.crew * manned))
   })
   for (const [gun, shells] of byGun) {
     const line = tableAt(world.data.rangeTables[gun] as NonNullable<(typeof world.data.rangeTables)[string]>, yards)
@@ -590,7 +602,9 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       if (!target?.battle || target.sunk) continue
       const at = target.battle.position
       // A target lit up at night is hit as often as by day.
-      const night = lightAt(state.time, at).daylight < 0.5 && !target.battle.lit
+      // One laid by radar as a drill as well in the dark as by day.
+      const drill = salvo.radar === true && firer !== undefined && radarFit(world.data, firer.id, state.time).laying && radarGunnery(state, world, firer, true).radarDrill === true
+      const night = lightAt(state.time, at).daylight < 0.5 && !target.battle.lit && !drill
       const result = landSalvo(state, world, salvo, firer, target, night)
       const calibreMm = world.data.guns[salvo.gun]?.calibreMm ?? 127
       const side = firer?.side ?? (target.side === 'japan' ? 'allies' : 'japan')

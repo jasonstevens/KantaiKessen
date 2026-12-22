@@ -70,6 +70,8 @@ const SOLUTION_SECONDS = 150
 const SOLUTION_DECAY = 0.015
 /** Turning faster than this spoils a solution, in degrees a second. */
 const STEADY_TURN = 0.3
+/** A radar plot holds a target through her turn: the solution falls at this share of the rate, and builds again the sooner. */
+const PLOTTED_DECAY = 0.4
 /** Her own turn she can allow for herself, her course being fed to the table: only a hard one loses the solution. */
 const OWN_TURN = 0.6
 
@@ -126,7 +128,7 @@ export function solutionCap(control: FireControl, yards: number): number {
 /** Carries a firing ship's solution on her target forward a second. */
 export function trackTarget(firer: Pick<ShipBattle, 'solution' | 'turnRate'>, target: Pick<ShipBattle, 'turnRate'>, control: FireControl, yards: number): void {
   if (Math.abs(firer.turnRate) > OWN_TURN || Math.abs(target.turnRate) > STEADY_TURN) {
-    firer.solution = Math.max(0.1, firer.solution - SOLUTION_DECAY)
+    firer.solution = Math.max(0.1, firer.solution - SOLUTION_DECAY * (control.radar && control.radarDrill ? PLOTTED_DECAY : 1))
     return
   }
   const night = control.light.daylight < 0.5

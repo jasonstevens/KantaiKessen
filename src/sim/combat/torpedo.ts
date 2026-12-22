@@ -21,6 +21,21 @@ const FAN_DEGREES = 1.5
 /** The share of sound torpedoes that fail anyway, and the share each recorded fault still unfixed takes. */
 const FAILS = 0.05
 const FAULT_FAILS = 0.3
+/**
+ * What the recorded faults of American torpedoes did (`doc/data/sources.md`). They ran 11 feet deeper than set in the
+ * tests of June 1942, give or take; one is set to strike this share of the target's draught above her keel, and passes
+ * under her if it runs deeper than that. The contact pistol failed on 70% of square hits in the tests of August 1943
+ * and on half as many of glancing ones; and the skippers put the magnetic exploder's early explosions at one in ten.
+ */
+const DEEP_M = 3.35
+const DEEP_SPREAD_M = 1.2
+const STRIKES_ABOVE_KEEL = 0.5
+const SQUARE_HIT_FAILS = 0.7
+const GLANCING_HIT_FAILS = 0.35
+const EARLY_FAILS = 0.1
+/** Within this range a navy that fires by mounts fires one at a time, with this long before a ship fires the next. */
+const BY_MOUNT_YARDS = 6500
+const BY_MOUNT_SECONDS = 120
 /** A torpedo's exploder arms only after this much of its run. */
 const ARMING_YARDS = 450
 /**
@@ -97,6 +112,9 @@ export function launchTorpedoes(state: SimState, world: World, ship: ShipState, 
   // Tubes fire on the beam: not within 25 degrees of the bow or the stern.
   const off = Math.abs(turnTo(0, relative))
   if (off < 25 || off > 155) return 0
+  const doctrine = nightDoctrine(world.data, shipClass.navy, state.time, ship.id)
+  const byMount = night && doctrine.torpedoesByMount === true && yards < BY_MOUNT_YARDS
+  if (byMount && own.torpedoesAt !== undefined && state.time - own.torpedoesAt < BY_MOUNT_SECONDS) return 0
   let launched = 0
   shipClass.torpedoes.forEach((group, index) => {
     const torpedo = world.data.torpedoes[group.torpedo]
@@ -104,13 +122,17 @@ export function launchTorpedoes(state: SimState, world: World, ship: ShipState, 
     if (!torpedo || loaded <= 0 || !state_.torpedoMounts[index]) return
     const setting = settingFor(torpedo, yards)
     if (!setting) return
-    // Tubes along the sides fire only to their own side: half of what is left at most.
-    const count = group.placing === 'centreline' ? loaded : Math.min(loaded, Math.ceil((group.mounts * group.tubes) / 2))
+    // Tubes along the sides fire only to their own side, half of them: those of the side last fired on are empty.
+    const beam = relative < 180 ? 'starboard' : 'port'
+    const sides = group.placing !== 'centreline'
+    if (sides && ship.firedSides?.[index] === beam) return
+    const bearing = sides ? Math.min(loaded, Math.ceil((group.mounts * group.tubes) / 2)) : loaded
+    const count = byMount ? Math.min(bearing, group.tubes) : bearing
     const random = (): number => nextRandom(state.random, state.seed, 'torpedo')
     const judged = JUDGED[night ? 'night' : 'day']
     const solution = own.targetId === target.id ? own.solution : 0.1
     // Radar halves the error only in a navy that keeps a plot by it: before that nobody turned echoes into a course and speed.
-    const plotted = state_.radar && radarFit(world.data, ship.id, state.time).gunnery && nightDoctrine(world.data, shipClass.navy, state.time).radarPlot
+    const plotted = state_.radar && radarFit(world.data, ship.id, state.time).gunnery && doctrine.radarPlot
     const share = (plotted ? 0.5 : 1) * (SNAP_SHOT - (SNAP_SHOT - 1) * Math.min(1, solution / 0.6))
     const course = leadCourse(own.position, enemy.position, enemy.heading + (random() + random() - 1) * judged.course * share, enemy.speedKnots * (1 + (random() + random() - 1) * judged.speed * share), setting.knots)
     if (course === undefined) return
@@ -128,7 +150,9 @@ export function launchTorpedoes(state: SimState, world: World, ship: ShipState, 
       })
     }
     tubes[index] = loaded - count
+    if (sides) (ship.firedSides ??= shipClass.torpedoes.map(() => null))[index] = beam
     launched += count
+    own.torpedoesAt = state.time
     if (((ship.reloads as number[])[index] as number) > 0 && ship.reloadAt === undefined) ship.reloadAt = state.time + RELOAD_SECONDS
   })
   return launched
@@ -138,6 +162,7 @@ export function launchTorpedoes(state: SimState, world: World, ship: ShipState, 
 export function reloadTubes(state: SimState, ship: ShipState, shipClass: ShipClass): void {
   if (ship.reloadAt === undefined || ship.reloadAt > state.time || !ship.tubes || !ship.reloads) return
   delete ship.reloadAt
+  delete ship.firedSides
   shipClass.torpedoes.forEach((group, index) => {
     const space = group.mounts * group.tubes - (ship.tubes as number[])[index]!
     const loaded = Math.min(space, (ship.reloads as number[])[index] as number)
@@ -151,6 +176,21 @@ export function reliability(torpedo: TorpedoData, time: number): number {
   let works = 1 - FAILS
   for (const fault of torpedo.faults) if (fault.until === undefined || timeOfDate(fault.until) > time) works *= 1 - FAULT_FAILS
   return works
+}
+
+/**
+ * Whether a torpedo that meets a hull goes off: `square` is how square on it strikes, 1 on the beam and 0 along her
+ * side, and `draughtM` how deep she lies. A fault whose effect isn't given takes its share of all hits.
+ */
+export function goesOff(torpedo: TorpedoData, time: number, square: number, draughtM: number, random: () => number): boolean {
+  if (random() < FAILS) return false
+  for (const fault of torpedo.faults) {
+    if (fault.until !== undefined && timeOfDate(fault.until) <= time) continue
+    if (fault.effect === 'deep') {
+      if (DEEP_M + (random() + random() - 1) * 2 * DEEP_SPREAD_M > STRIKES_ABOVE_KEEL * draughtM) return false
+    } else if (random() < (fault.effect === 'contactSquare' ? GLANCING_HIT_FAILS + (SQUARE_HIT_FAILS - GLANCING_HIT_FAILS) * square : fault.effect === 'early' ? EARLY_FAILS : FAULT_FAILS)) return false
+  }
+  return true
 }
 
 export interface TorpedoEvent {
@@ -191,7 +231,7 @@ export function stepTorpedoes(state: SimState, world: World, targets: ShipState[
     }
     if (struck) {
       const data = world.data.torpedoes[torpedo.torpedo]
-      const works = data !== undefined && torpedo.armsInNmi === undefined && nextRandom(state.random, state.seed, 'torpedo') < reliability(data, state.time)
+      const works = data !== undefined && torpedo.armsInNmi === undefined && goesOff(data, state.time, Math.abs(Math.sin(((torpedo.course - (struck.battle?.heading ?? 0)) * Math.PI) / 180)), classOf(world.data, struck.id)?.dimensions.draughtM ?? 5, () => nextRandom(state.random, state.seed, 'torpedo'))
       events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side })
       if (works && data) applyTorpedoHit({ state, world }, struck, { along, from: across > 0 ? 'starboard' : 'port', warheadKg: data.warheadKg })
       continue

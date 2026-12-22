@@ -1,9 +1,11 @@
 import type { SimTime } from '../core/clock.ts'
 import { type SimState, type World, createState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
+import { detect } from '../detect/contacts.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination } from '../world/geometry.ts'
 import { condition, modelOf } from './damage.ts'
+import { updateEngagements } from './engagement.ts'
 
 /**
  * The harness the historical benches run in (`doc/verification.md`): the forces of a recorded action put where
@@ -89,9 +91,19 @@ export function benchState(world: World, seed: number, time: SimTime, forces: Be
   return state
 }
 
+/**
+ * Opens a bench as the action opened: what each side has in sight is made out at once and the forces are in action,
+ * instead of steaming on into each other until the next look round, minutes later.
+ */
+export function openBench(world: World, state: SimState): void {
+  detect(state, world)
+  updateEngagements(state, world)
+}
+
 /** Plays a bench for a number of minutes and counts what happened to each side. */
 export function runBench(world: World, state: SimState, minutes: number): Record<Side, BenchOutcome> & { fire: BenchFire } {
   const outcome: Record<Side, BenchOutcome> & { fire: BenchFire } = { fire: { minutes: 0, last: 0 }, allies: { sunk: [], scuttled: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { sunk: [], scuttled: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
+  openBench(world, state)
   for (let minute = 1; minute <= minutes; minute++) {
     advanceSeconds(state, world, 60)
     if (state.salvos.length > 0) Object.assign(outcome.fire, { minutes: outcome.fire.minutes + 1, last: minute })

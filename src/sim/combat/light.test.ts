@@ -60,14 +60,27 @@ const shipOf = (state: SimState, id: string): ShipState => state.ships.find(ship
 const lightsShown = (state: SimState, side: 'allies' | 'japan'): string[] => state.ships.filter(ship => ship.side === side && ship.battle?.searchlight !== undefined).map(ship => ship.id)
 
 describe('a navy\'s doctrine at night', () => {
-  const doctrine = ({ radarPlot, searchlights, starShell, torpedoesFirst }: (typeof world.data.nightFighting)[string]) => ({ radarPlot, searchlights, starShell, torpedoesFirst })
+  const doctrine = ({ radarPlot, searchlights, starShell, torpedoesByMount, torpedoesFirst }: (typeof world.data.nightFighting)[string]) => ({ radarPlot, searchlights, starShell, torpedoesFirst, ...(torpedoesByMount && { torpedoesByMount }) })
 
   it('is its latest entry from on or before the day, and none before its first', () => {
-    for (const entry of Object.values(world.data.nightFighting)) {
+    const navies = Object.values(world.data.nightFighting).filter(entry => entry.ship === undefined)
+    for (const entry of navies) {
       const from = timeOfDate(entry.from)
       expect(nightDoctrine(world.data, entry.navy, from + 3600)).toEqual(doctrine(entry))
-      const earlier = Object.values(world.data.nightFighting).filter(other => other.navy === entry.navy && other.from < entry.from).toSorted((a, b) => b.from.localeCompare(a.from))[0]
+      const earlier = navies.filter(other => other.navy === entry.navy && other.from < entry.from).toSorted((a, b) => b.from.localeCompare(a.from))[0]
       expect(nightDoctrine(world.data, entry.navy, from - 3600)).toEqual(earlier ? doctrine(earlier) : { radarPlot: false, searchlights: 'never', starShell: 'never', torpedoesFirst: false })
+    }
+  })
+
+  it('is a ship\'s own where she has an entry, until her navy\'s next', () => {
+    const own = Object.values(world.data.nightFighting).filter(entry => entry.ship !== undefined)
+    expect(own.length).toBeGreaterThan(0)
+    for (const entry of own) {
+      const from = timeOfDate(entry.from)
+      expect(nightDoctrine(world.data, entry.navy, from + 3600, entry.ship)).toEqual(doctrine(entry))
+      expect(nightDoctrine(world.data, entry.navy, from + 3600)).toEqual(nightDoctrine(world.data, entry.navy, from - 3600))
+      const next = Object.values(world.data.nightFighting).filter(other => other.navy === entry.navy && other.ship === undefined && other.from > entry.from).toSorted((a, b) => a.from.localeCompare(b.from))[0]
+      if (next) expect(nightDoctrine(world.data, entry.navy, timeOfDate(next.from) + 3600, entry.ship)).toEqual(doctrine(next))
     }
   })
 })

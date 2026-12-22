@@ -5,8 +5,10 @@
   "searchlights": "never",
   "starShell": "withoutRadar",
   "torpedoesFirst": false,
+  "torpedoesByMount": true,
   "sources": [
+    "Wikipedia, \"Combat information center\" (read in summary, 22 December 2026): the idea dates from about the winter of 1942 to 1943, after study of the year's night actions, and was put into the fleet's ships through 1943.",
     "After Cape Esperance and the two nights off Guadalcanal, where the ships that showed a searchlight drew the enemy's fire, the US Navy's cruisers and destroyers in the Solomons fought by radar and star shell, not searchlights (Morison, vol. VI, \"Breaking the Bismarcks Barrier\", 1950, on Kula Gulf, Kolombangara, Vella Gulf and Empress Augusta Bay)."
   ],
-  "notes": "From memory; not re-read for this entry. The day is the builder's judgement: no single order dating the change has been found, and the new year after Tassafaronga (30 November 1942) stands for it. The radar plot (the combat information centre, set up through the fleet in the first months of 1943) is given from the same day, from memory."
+  "notes": "The radar plot's date rests on the source read above; the change in lights is from memory, not re-read. The day is the builder's judgement: no single order dating either has been found, and the new year after Tassafaronga (30 November 1942) stands for both."
 }

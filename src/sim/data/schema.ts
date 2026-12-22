@@ -133,6 +133,12 @@ export const aircraftSchema = z.strictObject({
   ...sourced,
 })
 
+/**
+ * What a torpedo's fault did, in name order: a contact pistol that failed on a square hit, one that ran deeper than
+ * set, one whose exploder fired early.
+ */
+export const TORPEDO_FAULTS = ['contactSquare', 'deep', 'early'] as const
+
 export const torpedoSchema = z.strictObject({
   name: z.string().min(1),
   navy,
@@ -143,7 +149,12 @@ export const torpedoSchema = z.strictObject({
   /** How plainly its track showed. */
   wake: z.enum(['faint', 'visible']),
   /** Recorded faults and when each was put right, e.g. the Mark 14's depth keeping. */
-  faults: z.array(z.strictObject({ fault: z.string().min(1), until: date.optional() })).default([]),
+  faults: z.array(z.strictObject({
+    fault: z.string().min(1),
+    /** What it did, where the simulation works that out from the hit (`combat/torpedo.ts`); unset, it takes a share of all hits. */
+    effect: z.enum(TORPEDO_FAULTS).optional(),
+    until: date.optional(),
+  })).default([]),
   ...sourced,
 })
 
@@ -473,6 +484,10 @@ export const nightFightingSchema = z.strictObject({
   starShell: z.enum(NIGHT_LIGHTS),
   /** Whether guns were held until the torpedoes had run. */
   torpedoesFirst: z.boolean(),
+  /** Whether a ship close in fired a mount of tubes at a time, keeping the rest; unset, everything that bore. */
+  torpedoesByMount: z.boolean().optional(),
+  /** The one ship it is of, where a ship fought in her own way before her navy did. */
+  ship: id.optional(),
   ...sourced,
 })
 

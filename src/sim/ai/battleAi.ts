@@ -32,9 +32,12 @@ const UNKNOWN_TONS = 4000
 const TORPEDO_WORTH = { day: 2, night: 6 }
 /** The range a force tries to fight at by night, in yards, by side: Japanese torpedo doctrine closed further. */
 const NIGHT_RANGE = { allies: 8000, japan: 5000 }
-/** With a radar plot and guns laid by radar, it fights by night at this share of their reach instead, and no nearer than this. */
+/**
+ * With a radar plot and guns laid by radar, it fights by night at this share of their reach instead, within these
+ * limits: beyond the further its fall of shot can't be seen, and Washington's battle with Kirishima was at 8,400.
+ */
 const PLOT_REACH_SHARE = 0.45
-const PLOT_YARDS = 10000
+const PLOT_YARDS = [10000, 12000] as const
 /** By day it fights at this share of its guns' reach, within these limits: closing further costs more than it gains. */
 const DAY_REACH_SHARE = 0.75
 const DAY_YARDS = [10000, 26000] as const
@@ -44,9 +47,9 @@ const POINT_BLANK_YARDS = 3000
 /**
  * Torpedoes are fired inside this range, in yards, by day and by night and by side: a destroyer attack closes to it and
  * no further. Japan's torpedoes ran further and were fired from further off: at 15,000 yards by day in the Java Sea,
- * and at 16,000 by her cruisers that night.
+ * and at 9,000 by her cruisers that night, by the American narrative of it.
  */
-const TORPEDO_YARDS = { allies: { day: 9000, night: 7500 }, japan: { day: 16000, night: 12000 } }
+const TORPEDO_YARDS = { allies: { day: 9000, night: 7500 }, japan: { day: 16000, night: 9000 } }
 /** Destroyers that have fired turn away and keep this far off, by night and by day, until their tubes are loaded again. */
 const STAND_OFF_YARDS = { day: 16000, night: 12000 }
 /** By night a force drawing off fires its guns only at an enemy nearer than this: their flashes would give it away. */
@@ -63,6 +66,20 @@ const FALLS_OUT_SPEED = 0.6
 /** Until the enemy has once been this near, a force's grip on a night action loosens at only this rate: it spars from good order. */
 const SPARRING_YARDS = 9000
 const SPARRING_RATE = 0.35
+/** A force in action holds its course until it wants to alter by this much, in degrees. */
+const STEADY_DEGREES = 15
+/** With the enemy no further than this from the beam, and the range no further than this share from what it wants, it stands on. */
+const HOLDS_ABEAM_DEGREES = 45
+const HOLDS_RANGE_SHARE = 0.3
+/**
+ * A line of battle fights by night at this share of its best speed: Callaghan's, Scott's and Wright's went in at 18 to
+ * 20 knots, Lee's at 17 to 26, and Mikawa's and Goto's at 26.
+ */
+const NIGHT_SPEED = 0.7
+/** In choosing which way to turn, a degree away from the enemy's own course counts as this much of a degree of helm. */
+const WITH_THE_ENEMY = 0.75
+/** And a degree away from the way it was going, this much: it fights along its way when it can. */
+const ON_HIS_WAY = 0.5
 /** Enemies nearer than this at night are in among the force, in yards. */
 const MELEE_YARDS = 4000
 
@@ -166,7 +183,7 @@ function torpedoCraft(world: World, ships: readonly ShipState[]): boolean {
 /** The night doctrine of a force: that of the navy of its guide. */
 function nightDoctrineOf(state: SimState, world: World, guide: ShipState): NightDoctrine | undefined {
   const navy = shipRecord(world.data, guide.id)?.navy
-  return navy && nightDoctrine(world.data, navy, state.time)
+  return navy && nightDoctrine(world.data, navy, state.time, guide.id)
 }
 
 /** Whether a ship is too badly hurt to keep her place in action: she can't keep up, or has nothing left to fight with. */
@@ -208,13 +225,19 @@ function awayFrom(from: Position, seen: readonly ShipState[], bearing: number): 
 /** Decides what a task force does in an engagement: the course and speed its guide steers, and whether its guns are free. */
 export function forceAi(state: SimState, world: World, force: ForceShips, enemies: ForceShips[], light: Light, friends: ForceShips[] = []): void {
   const { taskForce, ships } = force
-  const guide = guideOf(world, force)
-  if (!guide?.battle) return
-  const leader = guide.battle
   const previous = taskForce.battle
   const orders = taskForce.orders
   const moving = taskForce.route.length > 0 && !taskForce.outOfFuel
   const topSpeed = forceSpeed(world, ships.filter(ship => ship.damage?.abandoned === undefined))
+  // A ship too badly hurt falls out, the guide too: the next astern leads on, and the force doesn't stop with her.
+  for (const ship of ships) {
+    if (!ship.battle) continue
+    if (mustFallOut(world, ship, topSpeed)) ship.battle.fallenOut = true
+    else delete ship.battle.fallenOut
+  }
+  const guide = guideOf(world, force)
+  if (!guide?.battle) return
+  const leader = guide.battle
 
   if (!isAuto(state, taskForce)) {
     // A course ordered is steered clear of land; the route's way is clear water already.
@@ -251,7 +274,10 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const beside = friends
     .filter(friend => friend.taskForce.battle?.mode !== 'retire' && friend.ships.some(ship => ship.battle && rangeYards(from, ship.battle.position) < SUPPORT_YARDS))
     .reduce((sum, friend) => sum + friend.ships.reduce((value, ship) => value + fightingValue(world, ship), 0), 0)
-  const own = mine === 0 ? 0 : mine + beside
+  // By night he doesn't know what has become of his ships once the action is joined: he counts on those he took into
+  // it, and what is lost tells on him by the confusion it makes.
+  const counted = night && previous?.closed === true ? Math.max(mine, previous.opening ?? mine) : mine
+  const own = mine === 0 ? 0 : counted + beside
   const against = seen.length > 0 ? seen.reduce((sum, ship) => sum + (ships.some(own => own.battle?.sees?.[ship.id] !== undefined && own.battle.sees[ship.id] !== 'flash') ? fightingValue(world, ship) : Math.min(FLASH_TONS, fightingValue(world, ship))), 0) : estimatedTons(contact)
   const far = (ship: ShipState): number => rangeYards(from, (ship.battle as NonNullable<typeof ship.battle>).position)
   const nearest = seen.reduce<ShipState | undefined>((best, ship) => (!best || far(ship) < far(best) ? ship : best), undefined)
@@ -267,7 +293,8 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const lostShare = opening > 0 ? Math.max(0, 1 - mine / opening) : 0
   const hurt = doctrine.damageLimit !== undefined && mine < opening * (1 - doctrine.damageLimit)
   const drill = nightDoctrineOf(state, world, guide)
-  const plot = drill?.radarPlot === true && ships.some(ship => radarFit(world.data, ship.id, state.time).gunnery)
+  // One ship with the plot tells the rest where to go, whichever of them leads.
+  const plot = ships.some(ship => radarFit(world.data, ship.id, state.time).gunnery && nightDoctrineOf(state, world, ship)?.radarPlot === true)
   // By day the force knows where it is; by night the action goes to pieces, and a bolder commander bears more of that.
   const fighting = ships.some(ship => ship.damage !== undefined || (ship.battle?.firedAt !== undefined && state.time - ship.battle.firedAt < 300))
   const seconds = previous?.at === undefined ? 0 : Math.min(60, state.time - previous.at)
@@ -276,11 +303,6 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const holds = Math.max(0.6, Math.min(1.6, STANDARD_DOCTRINE.retireRatio / ratio))
   const lastSaw = seen.length > 0 ? state.time : (previous?.lastSaw ?? state.time)
   const lostHim = night && fighting && state.time - lastSaw > LOST_HIM_SECONDS
-  for (const ship of ships) {
-    if (!ship.battle) continue
-    if (ship !== guide && mustFallOut(world, ship, topSpeed)) ship.battle.fallenOut = true
-    else if (!mustFallOut(world, ship, topSpeed)) delete ship.battle.fallenOut
-  }
   const kept = { opening, ...(closed && { closed: true as const }), enemyBearing: bearing, confusion, at: state.time, lastSaw, ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }) }
   const away = clearOfLand(world, guide.battle.position, awayFrom(leader.position, seen, bearing))
   const coverFire = !night || (nearest !== undefined && yards < DRAWING_OFF_FIRE_YARDS)
@@ -312,6 +334,9 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     if (hasTorpedoes(ship, shipClass)) torpedoes = true
   }
 
+  // In the dark a force in line goes no faster than its ships can keep station at; destroyers alone attack at full speed.
+  const fightsAt = night && !craft ? topSpeed * NIGHT_SPEED : topSpeed
+
   // Destroyers attack with torpedoes: in to the range to fire them, then away out of gun range, and in again only once
   // the tubes are loaded. By night one attack is all there is unless they carry reloads.
   const standOff = STAND_OFF_YARDS[night ? 'night' : 'day']
@@ -331,7 +356,7 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const preferred = attacking
     ? TORPEDO_YARDS[taskForce.side][night ? 'night' : 'day'] * 0.85
     : night
-      ? plot ? Math.max(PLOT_YARDS, reach * PLOT_REACH_SHARE) : NIGHT_RANGE[taskForce.side]
+      ? plot ? Math.min(PLOT_YARDS[1], Math.max(PLOT_YARDS[0], reach * PLOT_REACH_SHARE)) : NIGHT_RANGE[taskForce.side]
       : Math.min(DAY_YARDS[1], Math.max(DAY_YARDS[0], reach * DAY_REACH_SHARE))
   let heading: number
   let mode: 'close' | 'engage'
@@ -344,8 +369,20 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     const edge = Math.max(-30, Math.min(30, ((yards - preferred) / preferred) * 90))
     const toStarboard = (bearing + 90 - edge + 360) % 360
     const toPort = (bearing - 90 + edge + 360) % 360
-    heading = Math.abs(turnTo(guide.battle.heading, toStarboard)) <= Math.abs(turnTo(guide.battle.heading, toPort)) ? toStarboard : toPort
+    // The smaller turn, but sooner the way the enemy is going than against him: on opposite courses the two are soon out of each other's reach.
+    const enemyHeading = nearest?.battle?.heading
+    const onward = moving && taskForce.route[0] ? bearingTo(from, taskForce.route[0]) : undefined
+    const cost = (course: number): number => Math.abs(turnTo(leader.heading, course)) + (enemyHeading === undefined ? 0 : Math.abs(turnTo(enemyHeading, course)) * WITH_THE_ENEMY) + (onward === undefined ? 0 : Math.abs(turnTo(onward, course)) * ON_HIS_WAY)
+    heading = cost(toStarboard) <= cost(toPort) ? toStarboard : toPort
     mode = 'engage'
+  }
+
+  // He steadies on a course, which is what his own guns' solutions want: he alters only for a large change, and not at
+  // all while his broadside bears and the range is about what he wants.
+  if (previous?.mode === mode) {
+    const abeam = Math.abs(Math.abs(turnTo(previous.heading, bearing)) - 90)
+    const holds = mode === 'engage' && abeam < HOLDS_ABEAM_DEGREES && Math.abs(yards / preferred - 1) < HOLDS_RANGE_SHARE
+    if (holds || Math.abs(turnTo(previous.heading, heading)) < STEADY_DEGREES) heading = previous.heading
   }
 
   // Night doctrine, Japan's always and the United States' from 1943: torpedoes first, and no gunfire to give the force away until they are running.
@@ -356,7 +393,7 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     const firedOn = state.salvos.some(salvo => own.has(salvo.targetId)) || ships.some(ship => ship.damage !== undefined)
     gunsFree = firedOn || yards < POINT_BLANK_YARDS || (torpedoesAt !== undefined && state.time - torpedoesAt >= TORPEDO_RUN_SECONDS) || !torpedoes
   }
-  taskForce.battle = { ...kept, heading: clearOfLand(world, guide.battle.position, heading), speedKnots: topSpeed, mode, gunsFree }
+  taskForce.battle = { ...kept, heading: clearOfLand(world, guide.battle.position, heading), speedKnots: fightsAt, mode, gunsFree }
 }
 
 /** Destroyers that have fired their torpedoes lie this far off the heavier ships' disengaged side, in nautical miles. */
@@ -426,12 +463,17 @@ export function steer(state: SimState, world: World, force: ForceShips): void {
     // Steer for a point ahead of the station, so she slides into it on her course there, looking no further for land than it.
     const aim = relativePosition(station, course, Math.max(0.3, offNmi), 0)
     battle.orderedHeading = clearOfLand(world, battle.position, bearingTo(battle.position, aim), offNmi)
-    battle.orderedSpeed = Math.max(0, guide.battle.speedKnots + Math.max(-8, Math.min(8, alongNmi * 40)))
+    // Ahead of her station she eases, and doesn't lie to and wait.
+    battle.orderedSpeed = Math.max(guide.battle.speedKnots * 0.6, guide.battle.speedKnots + Math.max(-8, Math.min(8, alongNmi * 40)))
   }
 }
 
 /** A ship combing torpedo tracks looks this far ahead for land: a minute's steaming. */
 const COMBING_LOOK_NMI = 0.7
+
+/** Fire is drawn to a ship lit up, and away from one known only by the flash of her guns: each counts as so much nearer or further. */
+const LIT_DRAWS = 0.6
+const FLASH_DRAWS = 1.5
 
 /**
  * The enemy ship a ship fires on: one her side can see and her guns reach, the nearest that others aren't already
@@ -461,7 +503,8 @@ export function chooseTarget(world: World, taskForce: TaskForce, ship: ShipState
     // The heavier ship is the greater danger and the better target: a cruiser is fired on before a destroyer several times nearer.
     const tons = modelOf(world.data, enemy.id)?.model.displacementTons ?? 10000
     const weight = objectives.length === 0 ? 1 : objectiveWeight(objectives, classOf(world.data, enemy.id)?.type)
-    const score = yards * (1 + 0.15 * others) * (mine ? 0.6 : 1) * (finished(enemy) ? 4 : 1) * (10000 / tons) * weight
+    const plain = battle.sees?.[enemy.id] === 'flash' ? FLASH_DRAWS : enemy.battle?.lit ? LIT_DRAWS : 1
+    const score = yards * plain * (1 + 0.15 * others) * (mine ? 0.6 : 1) * (finished(enemy) ? 4 : 1) * (10000 / tons) * weight
     if (score < bestScore) {
       best = enemy.id
       bestScore = score

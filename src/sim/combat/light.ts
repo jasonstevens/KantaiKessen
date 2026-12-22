@@ -108,19 +108,24 @@ export interface NightDoctrine extends NightLighting {
   radarPlot: boolean
   /** Guns are held until the torpedoes have run. */
   torpedoesFirst: boolean
+  /** Close in, a ship fires a mount of tubes at a time and keeps the rest. */
+  torpedoesByMount?: true
 }
 
 const NO_DOCTRINE: NightDoctrine = { radarPlot: false, searchlights: 'never', starShell: 'never', torpedoesFirst: false }
 const NO_LIGHTS: NightLighting = { searchlights: 'never', starShell: 'never' }
 const ALL_LIGHTS: NightLighting = { searchlights: 'always', starShell: 'always' }
 
-/** How a navy's ships fought at night on a day: its latest entry in `nightFighting/` from on or before it. */
-export function nightDoctrine(data: GameData, navy: Navy, time: SimTime): NightDoctrine {
+/**
+ * How a navy's ships fought at night on a day: its latest entry in `nightFighting/` from on or before it, or a ship's
+ * own entry where she has one and her navy has none since.
+ */
+export function nightDoctrine(data: GameData, navy: Navy, time: SimTime, shipId?: string): NightDoctrine {
   let best: { from: number; doctrine: NightDoctrine } | undefined
   for (const entry of Object.values(data.nightFighting)) {
-    if (entry.navy !== navy) continue
+    if (entry.navy !== navy || (entry.ship !== undefined && entry.ship !== shipId)) continue
     const from = timeOfDate(entry.from)
-    if (from <= time && (!best || from > best.from)) best = { from, doctrine: { radarPlot: entry.radarPlot, searchlights: entry.searchlights, starShell: entry.starShell, torpedoesFirst: entry.torpedoesFirst } }
+    if (from <= time && (!best || from > best.from)) best = { from, doctrine: { radarPlot: entry.radarPlot, searchlights: entry.searchlights, starShell: entry.starShell, torpedoesFirst: entry.torpedoesFirst, ...(entry.torpedoesByMount && { torpedoesByMount: true as const }) } }
   }
   return best?.doctrine ?? NO_DOCTRINE
 }
@@ -130,7 +135,7 @@ export function lightsOf(state: SimState, world: World, taskForce: TaskForce, sh
   if (taskForce.orders?.lights === 'dark') return NO_LIGHTS
   if (taskForce.orders?.lights === 'illuminate') return ALL_LIGHTS
   const navy = shipRecord(world.data, ship.id)?.navy
-  return navy ? nightDoctrine(world.data, navy, state.time) : NO_LIGHTS
+  return navy ? nightDoctrine(world.data, navy, state.time, ship.id) : NO_LIGHTS
 }
 
 /** Whether a doctrine has a ship light up: always, or only when no radar of hers can lay her guns. */

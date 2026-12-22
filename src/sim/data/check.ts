@@ -216,16 +216,17 @@ export function checkData(data: GameData, mask: LandMask): string[] {
 
   // Every navy with ships knows how it fights at night from the war's first day, one entry to a day.
   for (const navy of new Set(Object.values(data.ships).map(ship => ship.navy))) {
-    const entries = Object.values(data.nightFighting).filter(entry => entry.navy === navy)
+    const entries = Object.values(data.nightFighting).filter(entry => entry.navy === navy && entry.ship === undefined)
     if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`nightFighting: ${navy} has ships and no entry from ${WAR_OPENS}.`)
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`nightFighting: ${navy} has two entries from one day.`)
   }
   for (const [id, entry] of Object.entries(data.nightFighting)) {
-    // A navy's second change in one year is named for its month too.
+    // A navy's second change in one year is named for its month too, and one ship's own entry for her.
     const year = entry.from.slice(0, 4)
-    const second = Object.values(data.nightFighting).some(other => other.navy === entry.navy && other.from.startsWith(year) && other.from < entry.from)
-    const name = `${entry.navy}-${second ? entry.from.slice(0, 7) : year}`
-    if (id !== name) problems.push(`nightFighting/${id}: is named for its navy and when it holds from, "${name}".`)
+    const second = Object.values(data.nightFighting).some(other => other.navy === entry.navy && other.ship === entry.ship && other.from.startsWith(year) && other.from < entry.from)
+    const name = `${entry.navy}-${second ? entry.from.slice(0, 7) : year}${entry.ship === undefined ? '' : `-${entry.ship}`}`
+    if (entry.ship !== undefined && data.ships[entry.ship]?.navy !== entry.navy) problems.push(`nightFighting/${id}: is of "${entry.ship}", which is no ship of that navy.`)
+    if (id !== name) problems.push(`nightFighting/${id}: is named for its navy, when it holds from and its ship if it is of one, "${name}".`)
   }
 
   if (Object.values(data.bases).filter(base => base.canal).length > 1) problems.push('bases: more than one holds the Panama Canal\'s locks.')

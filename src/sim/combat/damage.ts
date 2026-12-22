@@ -260,6 +260,36 @@ function magazineExplosion(context: Context, ship: ShipState): void {
   sinkShip(context, ship, 'Blown up by a magazine explosion')
 }
 
+/** The chance a shell or bomb bursting among loaded tubes sets off what is in them, and in the oxygen torpedoes' case. */
+const TUBES_HIT = 0.06
+const OXYGEN_TUBES_HIT = 0.12
+
+function tubesLoaded(ship: ShipState, shipClass: ShipClass): boolean {
+  return (ship.tubes ?? shipClass.torpedoes.map(group => group.mounts * group.tubes)).some(count => count > 0)
+}
+
+/** The torpedoes on deck go up: the deck and what is under it are wrecked and burning, and her side is opened. */
+function tubesExplode(context: Context, ship: ShipState, model: ShipModel, damage: ShipDamage, index: number): void {
+  note(context.state, damage, 'Torpedoes exploded in their tubes.')
+  burst(context, model, damage, index, 120)
+  const below = (model.compartments[index] as Compartment).neighbours.find(n => (model.compartments[n] as Compartment).level === 'hold')
+  if (below !== undefined) {
+    burst(context, model, damage, below, 60)
+    damage.breach[below] = (damage.breach[below] as number) + 1
+  }
+  damage.jettisoned = true
+  ship.tubes = ship.tubes?.map(() => 0)
+}
+
+/** Whether something bursting in a space on deck sets off loaded torpedo tubes there (Furutaka's, at Cape Esperance). */
+function strikesTubes(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, index: number): void {
+  if (damage.jettisoned || !tubesLoaded(ship, shipClass)) return
+  const mount = model.systems.find(system => system.kind === 'torpedoMount' && system.compartment === index)
+  if (!mount) return
+  const oxygen = shipClass.torpedoes[mount.mount ?? 0]?.torpedo === 'ijn-61cm-type-93'
+  if (roll(context) < (oxygen ? OXYGEN_TUBES_HIT : TUBES_HIT)) tubesExplode(context, ship, model, damage, index)
+}
+
 export interface ShellHit {
   gun: string
   /** Where along her length it struck, 0 at the bow and 1 at the stern. */
@@ -356,6 +386,7 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
   } else {
     result = 'upperWorks'
     burst(context, model, damage, deckIndex, charge)
+    strikesTubes(context, ship, shipClass, model, damage, deckIndex)
   }
   refresh(context, ship, model, damage)
   return result
@@ -506,6 +537,18 @@ export interface TorpedoHit {
   warheadKg: number
 }
 
+/** A warhead of this size, the Type 93's, does the whole of what follows; a smaller one in proportion. */
+const FULL_WARHEAD_KG = 490
+/** The chance it sets off a magazine it opens. */
+const TORPEDO_MAGAZINE_RISK = 0.25
+/** The chance its shock puts a system out of action, in the section it struck and those next to it. */
+const SHOCK = [0.5, 0.3, 0.12] as const
+/** The chance a bulkhead near the hole is sprung, and how far it leaks. */
+const BULKHEAD_SPRUNG = 0.6
+const SPRUNG_LEAK = 0.25
+/** The chance oil from her opened bunkers takes fire. */
+const OIL_FIRE = 0.6
+
 /** A torpedo explodes against a ship's side. */
 export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoHit): void {
   const { state, world } = context
@@ -522,6 +565,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
     return
   }
   const centre = holdOf(section, 'centre') as Compartment
+  const before = damage.breach[centre.index] as number
   if (model.wide) {
     const wing = holdOf(section, hit.from) as Compartment
     damage.breach[wing.index] = (damage.breach[wing.index] as number) + 6
@@ -540,12 +584,30 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
       if (next) damage.breach[next.index] = (damage.breach[next.index] as number) + 2
     }
   }
-  // The shock breaks machinery loose and cuts power well beyond the hole.
+  // Whether her vitals are open to it: a protection system deep enough for the warhead keeps the blast out of them.
+  const opened = (damage.breach[centre.index] as number) > before
+  const size = Math.min(1, hit.warheadKg / FULL_WARHEAD_KG)
+  if (opened && centre.kind === 'magazine' && !damage.deliberate.includes(centre.index) && roll(context) < TORPEDO_MAGAZINE_RISK * size) {
+    magazineExplosion(context, ship)
+    return
+  }
+  // The shock breaks machinery loose and cuts power well beyond the hole, less where the blast was kept out.
   for (const system of model.systems) {
     const away = Math.abs((model.compartments[system.compartment] as Compartment).section - section)
-    if (away <= 1 && roll(context) < (away === 0 ? 0.5 : 0.2)) damage.systems[system.index] = 0
+    if (away < SHOCK.length && roll(context) < (SHOCK[away] as number) * (opened ? 0.5 + size : 0.5)) damage.systems[system.index] = 0
   }
-  if (centre.kind === 'fuel' || roll(context) < 0.3) damage.fire[centre.index] = Math.min(1, (damage.fire[centre.index] as number) + 0.3)
+  if (opened) {
+    // Bulkheads to either side are sprung, and the water works through them until they are shored.
+    for (const beside of [section - 2, section - 1, section, section + 1, section + 2]) {
+      const next = holdOf(beside, 'centre')
+      if (next && roll(context) < BULKHEAD_SPRUNG) damage.leak[next.index] = (damage.leak[next.index] as number) + SPRUNG_LEAK * size * (0.5 + roll(context))
+    }
+    // Oil from her opened bunkers burns, and the fire goes up through the hole with it.
+    if (roll(context) < OIL_FIRE) {
+      const deck = model.compartments.find(c => c.section === section && c.level === 'deck') as Compartment
+      for (const index of [centre.index, deck.index]) damage.fire[index] = Math.min(1, (damage.fire[index] as number) + 0.3 + 0.4 * size)
+    }
+  } else if (roll(context) < 0.3) damage.fire[centre.index] = Math.min(1, (damage.fire[centre.index] as number) + 0.3)
   damage.crewLost += Math.round(10 + 30 * roll(context))
   note(state, damage, `Torpedo hit to ${hit.from}, frame ${Math.round(hit.along * 100)}.`)
   refresh(context, ship, model, damage)
@@ -665,13 +727,14 @@ function officer(context: Context, ship: ShipState, shipClass: ShipClass, model:
 
   // A ship no one is conning decides as her officer recommends; a conned one's decision waits for its deadline.
   for (const decision of [...damage.decisions]) {
-    if (!ship.conned || decision.deadline <= state.time) decide(context, ship, decision.id, true)
+    // Getting torpedoes over the side takes the time it takes.
+    if ((!ship.conned && decision.kind !== 'jettisonTorpedoes') || decision.deadline <= state.time) decide(context, ship, decision.id, true)
   }
 }
 
 /** Carries a ship's flooding, fires and damage control forward by a number of seconds. */
 export function damageStep(context: Context, ship: ShipState, seconds: number): void {
-  const { state, world } = context
+  const { world } = context
   const found = modelOf(world.data, ship.id)
   const damage = ship.damage
   if (!found || !damage || ship.sunk) return
@@ -759,17 +822,12 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
     }
   }
   if (!damage.jettisoned) {
-    const aboard = (ship.tubes ?? shipClass.torpedoes.map(group => group.mounts * group.tubes)).some(count => count > 0)
+    const aboard = tubesLoaded(ship, shipClass)
     for (const mount of model.systems) {
       if (mount.kind !== 'torpedoMount' || !aboard || (damage.fire[mount.compartment] as number) < 0.5) continue
       const oxygen = shipClass.torpedoes[mount.mount ?? 0]?.torpedo === 'ijn-61cm-type-93'
       if (roll(context) < (oxygen ? 0.1 : 0.05) * (seconds / 60)) {
-        note(state, damage, 'Torpedoes exploded in their tubes.')
-        burst(context, model, damage, mount.compartment, 120)
-        const below = (model.compartments[mount.compartment] as Compartment).neighbours.find(n => (model.compartments[n] as Compartment).level === 'hold')
-        if (below !== undefined) burst(context, model, damage, below, 60)
-        damage.jettisoned = true
-        ship.tubes = ship.tubes?.map(() => 0)
+        tubesExplode(context, ship, model, damage, mount.compartment)
         break
       }
     }
