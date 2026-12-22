@@ -14,6 +14,7 @@ import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
+import { sightedAgain } from './claims.ts'
 import { type Estimate, tell } from './messages.ts'
 import { BASE_LOOKOUT_M, type ContactLevel, LEVEL_RANK, lookoutHeightM, radarRangeNmi, sightingRanges } from './sighting.ts'
 
@@ -239,6 +240,7 @@ export function detect(state: SimState, world: World): void {
         }
         contact.estimate = estimateOf(state, world, target, sighting.level, sighting.by === 'aircraft' ? contact.id : undefined)
         state.contacts.push(contact)
+        if (contact.level === 'identified') sightedAgain(state, world, contact)
         tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
       } else {
         const better = LEVEL_RANK[sighting.level] > LEVEL_RANK[contact.level]
@@ -250,6 +252,7 @@ export function detect(state: SimState, world: World): void {
         // What is seen now replaces what was known, where it is seen at least as well: ships may have joined or left.
         if (better || LEVEL_RANK[sighting.level] === LEVEL_RANK[contact.level]) {
           if (sighting.level !== 'detected' || better) contact.estimate = estimateOf(state, world, target, contact.level, contact.by === 'aircraft' ? contact.id : undefined)
+          if (contact.level === 'identified') sightedAgain(state, world, contact)
         }
         plotTrack(contact, reported, state.time)
         contact.held = true

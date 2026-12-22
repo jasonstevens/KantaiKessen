@@ -1,8 +1,8 @@
 import type { Readiness } from '../air/readiness.ts'
-import { shipRecord } from '../data/ships.ts'
 import { timeFromGmt } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import type { GameData, ShipClass } from '../data/schema.ts'
+import { claim } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { Decision, DecisionKind, ShipDamage, ShipState, SimState, World } from '../state.ts'
@@ -232,12 +232,11 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   const position = { ...(shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position) ?? { lat: 0, lon: 0 }) }
   ship.sunk = { time: state.time, position, how }
   const taskForce = state.taskForces.find(candidate => candidate.id === ship.taskForceId)
-  const record = shipRecord(world.data, ship.id)
   tell(state, { side: ship.side, kind: 'shipSunk', shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })
   // The enemy is told if it has her task force in sight, and by name only if it had made her out.
   const contact = taskForce && state.contacts.find(candidate => candidate.taskForceId === taskForce.id && candidate.side !== ship.side && candidate.held)
   if (contact) ship.sunk.seen = true
-  if (contact) tell(state, { side: contact.side, kind: 'enemyShipSunk', contactId: contact.id, position, detail: contact.level === 'identified' && record ? record.name : `A ship of contact ${contact.id}` })
+  if (contact) claim(state, world, contact.side, ship, { by: state.airActions.some(action => action.taskForceId === taskForce.id) || (contact.by === 'aircraft' && !state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) ? 'aircraft' : 'ships', grounds: 'seen', position }, contact)
   shipLost(state, world, ship, taskForce, contact?.level === 'identified')
   if (taskForce) {
     taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)

@@ -1935,6 +1935,53 @@ button.front-go:disabled {
   cursor: pointer;
 }
 
+/* The enemy's fleet as the staff believes it, and the claims it rests on. */
+.enemy-fleet,
+.claim-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.enemy-fleet li,
+.claim-line {
+  display: grid;
+  gap: 0 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.enemy-type,
+.claim-what {
+  font-weight: 600;
+}
+
+.enemy-places,
+.claim-how {
+  color: var(--ink-dim);
+}
+
+.claim-line {
+  grid-template-columns: 1fr 6.5rem;
+}
+
+.claim-how {
+  grid-column: 1;
+}
+
+/* The same room for either word, whatever the claim's standing. */
+.claim-judge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 6.5rem;
+}
+
+.claim-struck .claim-what {
+  text-decoration: line-through;
+  color: var(--ink-dim);
+}
+
 .contact-name {
   font-weight: 600;
   color: #ff8f7a;

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
+import { contactAge } from '../chart/draw.ts'
 import { formatNmi } from '../format.ts'
 import { CRAFT_KIND_LABELS, SHIP_TYPE_LABELS } from '../labels.ts'
 import { whyTip } from '../help/tip.ts'
@@ -15,11 +16,18 @@ interface BaseStocksProps {
   /** The side's flotillas lying there, and its bases, to send one to another. */
   flotillas: readonly FlotillaView[]
   bases: readonly BaseView[]
+  time: number
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
 }
 
 const tons = (amount: number): string => `${Math.round(amount).toLocaleString('en-GB')} tons`
 const men = (count: number): string => `${count.toLocaleString('en-GB')} men`
+
+/** How the staff comes by a figure for the enemy's men, and how old it is. */
+function learnt({ from, asOf }: { from: 'fought' | 'landingSeen' | 'record'; asOf: number }, time: number): string {
+  if (from === 'record') return ' (from the lists as the war opened)'
+  return ` (${from === 'fought' ? 'from the fighting' : 'from what was seen to go in'}, ${contactAge(time - asOf)} ago)`
+}
 
 /** One flotilla lying at a base, with the order to send it to another. */
 function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView; base: BaseView; bases: readonly BaseView[]; onMove: (baseId: string, suppliesTons: number) => void }) {
@@ -67,7 +75,7 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
 }
 
 /** What a base holds: oil and supplies, its garrison, the merchant ships and small craft lying there, and any fight ashore. */
-export function BaseStocks({ part, base, side, flotillas, bases, onMoveFlotilla }: BaseStocksProps) {
+export function BaseStocks({ part, base, side, flotillas, bases, time, onMoveFlotilla }: BaseStocksProps) {
   const own = base.side === side
   const ashore = base.ashore
   return (
@@ -75,7 +83,9 @@ export function BaseStocks({ part, base, side, flotillas, bases, onMoveFlotilla 
       <section aria-label="Garrison">
         {ashore && ashore.side !== side && <p className="warning">The enemy is ashore here, and the garrison is fighting.</p>}
         {ashore?.side === side && <p className="hint">Our troops are ashore here: {men(ashore.men ?? 0)}.</p>}
-        {!own && !ashore && <p className="hint">Held by the enemy: what it holds is not known.</p>}
+        {base.believed.ashore && <p>The staff believes he has {men(base.believed.ashore.men)} ashore{learnt(base.believed.ashore, time)}.</p>}
+        {!own && base.believed.garrison && <p>Garrison believed {men(base.believed.garrison.men)}{learnt(base.believed.garrison, time)}.</p>}
+        {!own && base.airfield && <p>{base.believed.field ? `Airfield believed in use: ${base.believed.field.aircraft} aircraft or more (${contactAge(time - base.believed.field.asOf)} ago).` : 'Airfield believed empty: nothing has been seen to fly from it lately.'}</p>}
         {own && base.garrison.length === 0 && <p className="hint">No troops here.</p>}
         {own && (
           <ul className="plain-list">

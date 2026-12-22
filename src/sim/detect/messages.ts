@@ -93,6 +93,8 @@ export interface Message {
   aircraft?: number
   /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them. */
   flightId?: number
+  /** Of an enemy ship sunk: claimed on the hits made and not seen, or a claim that has been struck out. */
+  claim?: 'made' | 'struck'
   /** A few words more, where the kind needs them: what hit a ship, what a decision is. */
   detail?: string
   /** About a force the staff runs: it takes the alert setting for those. */

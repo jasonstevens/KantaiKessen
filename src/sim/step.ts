@@ -1,5 +1,6 @@
 import { dayOfWar } from './war/score.ts'
 import { dayOfTheatre, staffRunsOperations, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
+import { dayOfEstimates, hourOfEstimates } from './ai/estimate.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
@@ -80,6 +81,7 @@ function theatre(state: SimState, world: World): void {
     hourOfConvoys(state, world)
     hourOfSubmarines(state, world)
     hourOfPatrols(state, world)
+    hourOfEstimates(state, world)
     hourOfLandings(state, world)
     hourOfFlotillas(state, world)
     hourOfAdmirals(state, world)
@@ -95,6 +97,7 @@ function theatre(state: SimState, world: World): void {
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
       dayOfLand(state, world)
+      dayOfEstimates(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)
       dayOfRebuilds(state, world)
@@ -115,6 +118,7 @@ function theatre(state: SimState, world: World): void {
 function openingDay(state: SimState, world: World): void {
   // A force at sea with its orders is its staff's; the player's carries its orders out too, until they give it others.
   for (const taskForce of state.taskForces) if (taskForce.mission && staffRunsOperations(state, taskForce.side)) taskForce.staff = true
+  dayOfEstimates(state, world, false)
   dayOfConvoys(state, world)
   dayOfPatrols(state, world)
   dayOfAdmirals(state, world)

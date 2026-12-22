@@ -2,6 +2,7 @@ import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
+import { claim, claimOnHits } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, knotsMade, shipsById } from '../logistics/fuel.ts'
@@ -241,6 +242,10 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
     position: { ...target.position },
     detail: hits > 0 ? `${name} torpedoed${hits > 1 ? ` ${hits} times` : ''}.` : duds > 0 ? `a torpedo struck ${name} and failed to explode.` : 'torpedo tracks sighted, and no ship hit.',
   })
+  // Seen to go down, by the boat that hit her.
+  const seen = best.ship.sunk?.seen && state.estimates[boat.side].claims.findLast(each => each.time === state.time)
+  if (seen) seen.by = 'submarine'
+  claimOnHits(state, world, boat.side, best.ship, 'submarine', { torpedoes: hits, bombs: 0 }, target.position)
   boats.attackedAt = state.time
   boats.submerged = true
   target.submarineAlert = state.time
@@ -262,7 +267,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
       delete told.detail
     }
     // Told already as she sank where they held a contact on her.
-    if (!boat.sunk?.seen) tell(state, { side: target.side, kind: 'enemyShipSunk', position: { ...target.position }, detail: `${target.name}'s escorts: a submarine` })
+    if (!boat.sunk?.seen) claim(state, world, target.side, boat, { by: 'ships', grounds: 'seen', position: target.position }, undefined, `${target.name}'s escorts: a submarine`)
   }
 }
 

@@ -5,6 +5,8 @@ import { reliability } from '../combat/torpedo.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
+import { fieldUsed, raidedFrom } from '../ai/estimate.ts'
+import { claimFromAir } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { hitLocks } from '../logistics/canal.ts'
 import { classOf, knotsMade } from '../logistics/fuel.ts'
@@ -564,10 +566,12 @@ export function meetRaid(state: SimState, world: World, raid: Flight, over: Posi
 
 /** Both sides' reports of a strike on a task force, once its last section has gone in. */
 export function reportAttack(state: SimState, world: World, raid: Flight, taskForce: TaskForce, result: AttackResult, claimed: { bombs: number; torpedoes: number }, before: number, met: StrikeMeeting | undefined): void {
+  raidedFrom(state, world, taskForce.side, raid, before, taskForce.position)
   const lost = before - flightCount(raid)
   raid.report = claimText(claimed.bombs, claimed.torpedoes, lost)
   const contact = state.contacts.find(candidate => candidate.side === raid.side && candidate.taskForceId === taskForce.id)
   tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...(contact && { contactId: contact.id }), ...homeFields(raid.home) })
+  claimFromAir(state, world, raid.side, raid.attack?.sections ?? [], contact)
   tell(state, { side: taskForce.side, kind: 'airAttack', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` })
 }
 
@@ -653,6 +657,8 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
   const base = state.bases.find(candidate => candidate.id === baseId)
   const record = world.data.bases[baseId]
   if (!base || !record) return
+  raidedFrom(state, world, base.side, raid, before, record.position)
+  fieldUsed(state, raid.side, baseId, met?.engaged ?? 0)
   const lost = before - flightCount(raid)
   const runs = sections.flatMap(section => section.run ?? [])
   const sum = (of: (run: SectionRun) => number): number => runs.reduce((total, run) => total + of(run), 0)
@@ -661,6 +667,7 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
     const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
     for (const run of runs) addRun(result, run)
     const torpedoes = sum(run => run.claimedTorpedoes ?? 0)
+    claimFromAir(state, world, raid.side, sections, undefined)
     raid.report = claimText(sum(run => run.claimed) - torpedoes, torpedoes, lost)
     detail = `ships in harbour attacked by ${before} aircraft: ${suffered(world, result)}`
   } else if (what === 'locks') {

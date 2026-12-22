@@ -1,3 +1,4 @@
+import { landingSeen, newEstimate, openEstimates } from '../ai/estimate.ts'
 import { openingMission, suppliesFor } from '../ai/theatre.ts'
 import { PATROL_RADIUS_NMI, markSubmarines, openSubmerged } from '../combat/submarine.ts'
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
@@ -39,6 +40,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     admirals: [],
     fleets: [],
     contacts: [],
+    estimates: { allies: newEstimate(), japan: newEstimate() },
     messages: [],
     engagements: [],
     brokenOff: {},
@@ -184,6 +186,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   addFloatplanes(state, data)
   for (const squadron of state.squadrons) squadron.establishment = squadron.strength
   openAdmirals(state, world)
+  openEstimates(state, world)
   openOrders(state, world, scenario.forces)
   return state
 }
@@ -203,6 +206,7 @@ function openOrders(state: SimState, world: World, forces: GameData['scenarios']
     const troops = troopsOf(world.data, force.ashore?.troops)
     base.ashore = { side: force.side, troops, since: state.time, suppliesTons: suppliesFor(menOf(troops)) }
     base.landedOn = state.time
+    landingSeen(state, base, 'ashore')
     tell(state, { side: force.side, kind: 'landingBegun', baseId: base.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...position }, detail: `${menOf(troops).toLocaleString('en-GB')} men have gone ashore from ${taskForce.name}.` })
     tell(state, { side: base.side, kind: 'landingBegun', baseId: base.id, position: { ...position }, detail: 'the enemy has landed.' })
   }

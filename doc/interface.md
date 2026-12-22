@@ -242,6 +242,12 @@
   seen", "Reported at", "Local time", "Course", "Speed", "First seen", and its ships once identified.
 - **"Intelligence"** in the top bar, with the number of contacts in sight: every contact, the latest seen first;
   choosing one goes to it.
+  - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat, and for
+    the heavy types where the staff places them and on what ground.
+  - "Ships claimed sunk", the latest first: the day, who claims her, what she was taken for, and "seen to sink" or
+    "claimed". "Strike out" has the staff stop believing one; "Restore" has it believed whatever the count says.
+- **An enemy base's panel** gives what the staff believes: "Garrison believed 10,000 men (from the fighting, 3 d ago)."
+  and whether its airfield is believed in use. A base of the player's with the enemy ashore gives his men the same way.
 - **"Messages"** under the chart: sightings, contacts lost, arrivals, ships fit to sail, task forces out of fuel.
   "Show" narrows it to "Contacts", "Movement" or "Ships"; "Hide" folds it away; a message goes to its place and
   selects what it speaks of.

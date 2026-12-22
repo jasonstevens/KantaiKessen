@@ -1,5 +1,7 @@
 import { sinkShip } from '../combat/damage.ts'
 import { PATROL_RADIUS_NMI, staffRunsSubmarines } from '../combat/submarine.ts'
+import { baseFell, landingSeen, thrownBack } from '../ai/estimate.ts'
+import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import type { ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -98,6 +100,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.
   base.oilTons = Math.round(base.oilTons / 2)
   base.suppliesTons = Math.round(base.suppliesTons / 2) + (base.ashore?.suppliesTons ?? 0)
+  baseFell(state, base, to)
   delete base.ashore
   delete base.landedOn
   delete base.building
@@ -153,7 +156,10 @@ export function hourOfLandings(state: SimState, world: World): void {
       continue
     }
     if (base.ashore && base.ashore.side !== taskForce.side) continue
-    base.ashore ??= { side: taskForce.side, troops: [], since: state.time, suppliesTons: 0 }
+    if (!base.ashore) {
+      base.ashore = { side: taskForce.side, troops: [], since: state.time, suppliesTons: 0 }
+      landingSeen(state, base, 'ashore')
+    }
     base.landedOn = state.time
     const already = menOf(base.ashore.troops)
     const lost = menOf(wave) * Math.min(WORST_WAVE_LOSS, (0.03 * defenders) / Math.max(1, already + menOf(wave))) * (0.5 + nextRandom(state.random, state.seed, 'land'))
@@ -215,6 +221,7 @@ export function dayOfLand(state: SimState, world: World): void {
     }
     if (menOf(ashore.troops) <= 0) {
       delete base.ashore
+      if (state.time - ashore.since <= SECONDS_PER_DAY) thrownBack(state, world, base, ashore.side, attackers)
       const why = (side: Side): string => factorsOf(state, world, base, ashore.side, fed, side)
       tell(state, { side: base.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has been thrown back into the sea. ${why(base.side)}` })
       tell(state, { side: ashore.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has failed, and no one is left ashore. ${why(ashore.side)}` })

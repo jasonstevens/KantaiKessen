@@ -1,6 +1,7 @@
 import { runOn } from '../air/aim.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
+import { MEN_FOR_EACH, believedStrength } from './estimate.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
@@ -41,7 +42,6 @@ const LEAD_SECONDS = 12 * SECONDS_PER_DAY
  * It lands this many men for each it thinks is there, and never fewer than the fewest: the better odds while the
  * base is not long overdue, since a landing at long odds wins with far fewer lost, and the lesser once it is.
  */
-const MEN_FOR_EACH = 2.5
 const MEN_FOR_EACH_OVERDUE = 1.5
 const OVERDUE_SECONDS = 30 * SECONDS_PER_DAY
 const FEWEST_MEN = 800
@@ -198,22 +198,6 @@ export function fitShips(state: SimState, data: GameData, baseId: string, side: 
 /** So many of the fit ships of some types, the first found. */
 export function take(fit: { ship: ShipState; type: ShipType }[], types: ReadonlySet<ShipType> | ShipType, count: number): ShipState[] {
   return fit.filter(each => (typeof types === 'string' ? each.type === types : types.has(each.type))).slice(0, count).map(each => each.ship)
-}
-
-/**
- * The strength a side thinks holds an enemy base: the formations on record as there, by their quality, whatever
- * has happened to them since. It knows the enemy's order of battle and not the state of his garrisons.
- */
-export function garrisonEstimate(data: GameData, baseId: string, holder: Side, startTime: number, time: number): number {
-  let strength = 0
-  for (const unit of Object.values(data.groundUnits)) {
-    if ((unit.navy === 'japan') !== (holder === 'japan')) continue
-    // Where the war found it, or where it came into the theatre since: formations move only as they are shipped.
-    const first = unit.stations[0]
-    const at = unit.stations.findLast(station => timeOfDate(station.from) <= startTime) ?? (first && timeOfDate(first.from) <= time ? first : undefined)
-    if (at?.base === baseId) strength += unit.men * (unit.quality ?? 1)
-  }
-  return strength
 }
 
 /**
@@ -608,7 +592,7 @@ export function drawOut(state: SimState, world: World, missions: Mission[]): voi
   wanted.sort((a, b) => a.cost - b.cost || a.base.id.localeCompare(b.base.id))
   for (const { base } of wanted.slice(0, 6)) {
     const to = nameOf(world, base.id)
-    const need = Math.max(FEWEST_MEN, Math.ceil(garrisonEstimate(data, base.id, base.side, state.startTime, state.time) * MEN_FOR_EACH))
+    const need = Math.max(FEWEST_MEN, Math.ceil(believedStrength(state, world, 'japan', base.id) * MEN_FOR_EACH))
     if (!launch(state, world, 'japan', base, need, 'invade')) continue
     carrierForce(state, world, 'japan', base, `${to} carrier striking force`, `to bring the enemy's carriers to battle off ${to}`, DRAW_OUT_STAY_SECONDS)
     const known = nextRandom(state.random, state.seed, 'signals') < (state.time >= WARNING_FROM ? WARNING_CHANCE : WARNING_CHANCE_BEFORE)
@@ -796,7 +780,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
       if (landings >= INVASIONS_AT_ONCE || begun >= INVASIONS_A_DAY) break
       if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id) || base.ashore?.side === side) continue
       const odds = state.time > due + OVERDUE_SECONDS ? MEN_FOR_EACH_OVERDUE : MEN_FOR_EACH
-      const need = Math.max(FEWEST_MEN, Math.ceil(garrisonEstimate(data, base.id, base.side, state.startTime, state.time) * odds))
+      const need = Math.max(FEWEST_MEN, Math.ceil(believedStrength(state, world, side, base.id) * odds))
       if (!launch(state, world, side, base, need, 'invade')) continue
       landings++
       begun++

@@ -572,6 +572,13 @@ claims is not the answer (8.3).
 - A raid of 27 bombers sets the nearest field within their radius to 27; 14 days later it is gone.
 - Change every enemy ship's place in the state without a contact changing: `groups` is unchanged.
 
+**As built (22 December 2026).** As above, with these differences. The type is `StaffEstimate`, since `Estimate` is a
+contact's. A garrison keeps its `quality` beside its men, so the odds are worked in men of the first quality as
+`garrisonEstimate` had them. A base with no figure of its own is read from the lists when asked, not copied into the
+save. Raids on ships in harbour claim as those at sea do. A contact whose types were never made out gives the ship's own
+type, the men in action being near enough to tell. Merchant ships and auxiliaries, which no list counts, make no claim.
+A raid on an enemy field counts the fighters that met it. `dangers` waits for 3.11.
+
 ### 3.2 Weighing an operation
 
 File: `src/sim/ai/risk.ts`, with tests.

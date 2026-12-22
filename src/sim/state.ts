@@ -3,6 +3,7 @@ import type { RandomState } from './core/random.ts'
 import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
+import { type StaffEstimate, newEstimate } from './ai/estimate.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import type { AdmiralState } from './unit/admiral.ts'
@@ -31,9 +32,9 @@ import type { LandMask } from './world/landMask.ts'
  * has been alight; 32: fleets, and the one each task force is in; 33: the hits a ship had already taken when she went
  * into action; 34: carrier battles as `doc/simulation/air.md` has them: the track a contact has made good, a strike's
  * navigation, deckloads and waves, strikes held armed and their loads, patrols' heights, air actions, scouts' lines and
- * what they hold in sight); a save from another format is refused, not converted.
+ * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 34
+export const STATE_FORMAT = 35
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -228,6 +229,8 @@ export interface ShipBattle {
   sees?: Record<string, SightKind>
   /** Her secondary guns' target, solution and when each battery can next fire (`combat/secondary.ts`). */
   secondary?: { targetId?: string; solution: number; nextFire: SimTime[] }
+  /** The last enemy ship she hit, where, and whether she was burning or stopped when last in sight (`detect/claims.ts`). */
+  struck?: { shipId: string; contactId?: number; position: Position; doneFor: boolean }
   /** When she last fired torpedoes in this action. */
   torpedoesAt?: SimTime
   /** Hurt too badly to keep her place: she steers clear of the enemy by herself. */
@@ -392,6 +395,8 @@ export interface SimState {
   fleets: FleetState[]
   /** What each side knows of the other's task forces. */
   contacts: Contact[]
+  /** What each side's staff believes of the enemy (`ai/estimate.ts`). */
+  estimates: Record<Side, StaffEstimate>
   /** What each side has been told, the oldest first. */
   messages: Message[]
   /** Set when the war is over, with the side beaten outright if one was. The clock stops there. */
@@ -443,5 +448,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

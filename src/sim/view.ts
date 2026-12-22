@@ -2,6 +2,8 @@ import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.t
 import { type SearchView, WEATHER_SECONDS, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
 import { radarFit } from './detect/contacts.ts'
 
+import { type BelievedBase, type EnemyFleetView, believedBase, enemyFleetView } from './staffView.ts'
+
 export type { SearchView, WeatherChart } from './chartView.ts'
 import { type AdmiralView, admiralViews } from './admiralView.ts'
 export type { AdmiralStatus, AdmiralView } from './admiralView.ts'
@@ -641,6 +643,8 @@ export interface BaseView {
   canal?: { shutUntil?: number }
   /** Its berths, fairways and wrecks, where the record has any, for laying out the ships lying there (`src/ui/chart/berths.ts`). */
   harbour?: HarbourView
+  /** What the side's staff believes of an enemy's base, or of the enemy ashore here. */
+  believed: BelievedBase
 }
 
 /** What the record has of a base's harbour: the same for both sides. */
@@ -687,6 +691,8 @@ export interface SideView {
   expected: ExpectedShip[]
   /** What the side knows of the enemy's task forces, the latest seen first. */
   contacts: ContactView[]
+  /** The enemy's fleet as the side's staff believes it. */
+  enemyFleet: EnemyFleetView
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
   battle: BattleView
@@ -1191,10 +1197,12 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
         ...(record.canal && { canal: base.side === side && base.canalShut ? { shutUntil: base.canalShut.until } : {} }),
         ...harbourView(state, world, record),
+        believed: believedBase(state, world, side, base),
       }]
     }),
     expected,
     contacts: state.contacts.filter(contact => contact.side === side).map(contact => contactView(world, contact)).sort((a, b) => b.lastSeen - a.lastSeen || a.id - b.id),
+    enemyFleet: enemyFleetView(state, world, side),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
     battle: {
       marks,

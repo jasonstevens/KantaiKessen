@@ -115,10 +115,25 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   that never fell in history. A base history saw it lose and never retake was passed by, and is no aim. So the
   plan starts from history and moves with events: a base that falls late is still wanted, and one the enemy
   takes out of turn is wanted back.
-- **The estimate.** It thinks an enemy base is held by the formations on record as there when the war opened or
-  as having come into the theatre there since (`garrisonEstimate`), each counted by its quality. It knows the
-  order of battle, not what has happened to a garrison since. An estimate of the enemy's fleet from contacts and
-  claimed sinkings is not built: it goes after a contact on what the contact report says.
+- **The staff's picture** (`src/sim/ai/estimate.ts`, `src/sim/detect/claims.ts`; the reasons and the sources in
+  `theatre-staff-design.md`, 2.2 and 3.1). Each side has one, in the save (`state.estimates`), and its staff plans on
+  it, right or wrong; no code of the staff's reads the enemy's side of the war.
+  - *How many he has.* The enemy's list as the war opens and each new ship from 60 days after she joined (`listed`,
+    from the data alone), less the claims standing. A claim is made at the moment of the action from what the men
+    there saw: a ship seen to sink, taken for what her contact was thought to hold; one hit by enough claimed bombs
+    and torpedoes (`SINKS`), true or false; or one last seen burning or stopped by the ship that hit her, so in a night
+    action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
+    it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
+  - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
+    last seen before that; where signals intelligence puts them; and the rest shared among his fleet bases, by the
+    ports he has been seen to use in the last 60 days.
+  - *What holds a base*: the formations the data has there on the day the war opened, men of a formation made from
+    another counted once; 1,000 men a transport seen going in; and once the side's men are fighting there, a quarter
+    of the way to the truth each day. What comes unseen is not counted. The enemy ashore on a base of the side's own
+    is judged the same way.
+  - *His fields in use*: those the scenario has aircraft at, by no known number, then those his raids are put down
+    to (the nearest he could have flown from), each forgotten after 14 days without one.
+  - The player sees it all in "Intelligence" and on a base's panel (`interface.md`).
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
     over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his
@@ -225,8 +240,7 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   within 400 miles of it, has the carriers of the nearest base within 1,500 miles sent to stand 150 miles off
   it on the side towards their home, for six days from when they get there. They don't go against carriers they would not seek battle
   with (those reported within 600 miles of the base in the last 72 hours), nor where that station is
-  within 300 miles of an enemy airfield with aircraft on it (the staff knows where his air groups are based, as
-  it knows his order of battle; an empty strip is no danger). Carriers sighted meanwhile are hunted as above, and the force goes home
+  within 300 miles of an enemy airfield the staff believes in use (its picture, above; an empty strip is no danger). Carriers sighted meanwhile are hunted as above, and the force goes home
   once the base is lost.
   - Carriers lying in the base itself put to sea: they stand off it towards the nearest port they can fall back
     on (not an anchorage, not under attack, 800 miles clear of his airfields, 300 or more from the base), and

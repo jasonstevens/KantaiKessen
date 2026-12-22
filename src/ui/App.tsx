@@ -592,6 +592,7 @@ export function App() {
               {...(baseOnAir?.id === selectedBase.id && { openOn: 'air' as const })}
               side={view.side}
               suggestedName={suggestedName}
+              time={view.time}
               aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               onClose={() => select(undefined, undefined)}
               air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} name={selectedBase.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
@@ -638,6 +639,8 @@ export function App() {
             <IntelligencePanel
               enemy={view.side === 'japan' ? 'allies' : 'japan'}
               contacts={view.contacts}
+              fleet={view.enemyFleet}
+              onJudge={(claimId, believed) => sim.send({ type: 'JudgeClaim', claimId, believed })}
               lost={view.lost}
               time={view.time}
               onContact={id => {

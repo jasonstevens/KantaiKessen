@@ -11,7 +11,8 @@ import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { aims, comingInTo, dayOfTheatre, fitShips, garrisonEstimate, hourOfMissions, outfit, staffRunsOperations, strikingForce } from './theatre.ts'
+import { believedStrength } from './estimate.ts'
+import { aims, comingInTo, dayOfTheatre, fitShips, hourOfMissions, outfit, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -19,6 +20,7 @@ const world = loadWorld()
 function war(human?: 'allies' | 'japan'): SimState {
   const state = createWar(world, '1941-12-08', 4)
   state.squadrons = []
+  for (const side of ['allies', 'japan'] as const) state.estimates[side].fields = {}
   if (human) state.human = human
   return state
 }
@@ -45,14 +47,16 @@ describe('the staff\'s aims', () => {
   })
 
   it('count a garrison from the formations on record there, each by its quality', () => {
-    const start = timeOfDate('1941-12-08')
     const state = war()
+    // The lists don't know who had sailed as the war opened: men aboard then still count where they were stationed.
+    const sailed = state.taskForces.flatMap(taskForce => taskForce.cargo?.troops ?? []).concat(state.bases.flatMap(base => base.ashore?.troops ?? []))
     for (const base of state.bases) {
-      const estimate = garrisonEstimate(world.data, base.id, base.side, start, start)
-      expect(estimate).toBeLessThanOrEqual(menOf(base.garrison))
+      const estimate = believedStrength(state, world, base.side === 'japan' ? 'allies' : 'japan', base.id)
+      const away = sailed.filter(each => world.data.groundUnits[each.unitId]!.stations.findLast(station => timeOfDate(station.from) <= state.startTime)?.base === base.id)
+      expect(estimate).toBeLessThanOrEqual(menOf(base.garrison) + menOf(away))
     }
     const manila = state.bases.find(base => base.id === 'manila')!
-    const estimate = garrisonEstimate(world.data, 'manila', 'allies', start, start)
+    const estimate = believedStrength(state, world, 'japan', 'manila')
     expect(estimate).toBeGreaterThan(0)
     expect(estimate).toBeLessThan(menOf(manila.garrison))
   })
@@ -71,7 +75,8 @@ describe('the staff\'s operations', () => {
     const state = war('allies')
     const before = state.taskForces.filter(taskForce => taskForce.side === 'allies').map(taskForce => ({ id: taskForce.id, route: taskForce.route.length }))
     dayOfTheatre(state, world)
-    const landings = missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade')
+    // Those already under way as the war opened are marked the staff's by its first tick.
+    const landings = missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade' && !taskForce.opening)
     expect(landings.length).toBeGreaterThan(0)
     for (const taskForce of landings) {
       expect(menOf(taskForce.cargo?.troops ?? [])).toBeGreaterThan(0)
@@ -85,16 +90,15 @@ describe('the staff\'s operations', () => {
 
   it('send no more men than a base can spare, and enough for what each landing is thought to meet', () => {
     const state = war('allies')
-    const start = state.startTime
     const held = new Map(state.bases.map(base => [base.id, menOf(base.garrison)]))
     dayOfTheatre(state, world)
     const bound = new Map<string, number>()
     for (const taskForce of missionsOf(state, 'japan')) {
-      if (taskForce.mission!.kind !== 'invade') continue
+      if (taskForce.mission!.kind !== 'invade' || taskForce.opening) continue
       const base = (taskForce.mission as { base: string }).base
       bound.set(base, (bound.get(base) ?? 0) + menOf(taskForce.cargo?.troops ?? []))
     }
-    for (const [base, men] of bound) expect(men).toBeGreaterThanOrEqual(Math.max(800, garrisonEstimate(world.data, base, 'allies', start, start)))
+    for (const [base, men] of bound) expect(men).toBeGreaterThanOrEqual(Math.max(800, believedStrength(state, world, 'japan', base)))
     for (const base of state.bases) expect(menOf(base.garrison)).toBeLessThanOrEqual(held.get(base.id)!)
   })
 
@@ -104,10 +108,16 @@ describe('the staff\'s operations', () => {
     // more than any one base near it can send.
     state.time = timeOfDate('1942-02-01')
     for (const { base } of aims(state, world, 'japan')) if (base.id !== 'hong-kong') base.side = 'japan'
+    // Nor is there a fight under way at Kota Bharu, which would have Hainan's men first.
+    const samah = state.bases.find(base => base.id === 'samah')!
+    samah.garrison.push(...state.bases.find(base => base.id === 'kota-bharu')!.ashore!.troops)
+    for (const base of state.bases) delete base.ashore
     // Only Formosa and Hainan have troops, and Formosa one division: neither has enough alone.
     for (const base of state.bases) if (base.side === 'japan' && base.id !== 'takao' && base.id !== 'samah') base.garrison = []
     const takao = state.bases.find(base => base.id === 'takao')!
     takao.garrison = takao.garrison.filter(each => each.unitId === 'ija-48th-division')
+    // The whole division, with the men it has at sea as the war opens.
+    takao.garrison[0]!.men = world.data.groundUnits['ija-48th-division']!.men
     dayOfTheatre(state, world)
     const forces = missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade' && (taskForce.mission as { base: string }).base === 'hong-kong')
     expect(forces.length).toBeGreaterThan(0)
@@ -310,7 +320,8 @@ describe('the staff\'s care of its ships', () => {
       const state = war('allies')
       if (taken) for (const base of state.bases) if (base.side === 'japan') base.taken = state.time - SECONDS_PER_DAY
       dayOfTheatre(state, world)
-      return missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade').length
+      // Not counting the landings under way as the war opened.
+      return missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade' && !taskForce.opening).length
     }
     expect(mounted(false)).toBeGreaterThan(0)
     expect(mounted(true)).toBe(0)

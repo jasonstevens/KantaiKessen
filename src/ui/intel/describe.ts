@@ -56,7 +56,7 @@ export function describeMessage(message: MessageView): string {
     case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
     case 'convoyArrived': return `${message.taskForceName} has unloaded at ${message.baseName ?? 'its port'}${message.detail ? `: ${message.detail}` : ''}.`
     case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
-    case 'enemyShipSunk': return `${message.detail ?? 'An enemy ship'} has sunk.`
+    case 'enemyShipSunk': return message.claim === 'struck' ? `${message.detail}` : message.claim === 'made' ? `${message.detail ?? 'An enemy ship'} is claimed sunk.` : `${message.detail ?? 'An enemy ship'} has sunk.`
     case 'flightLost': return `${home}: ${message.detail}`
     case 'flightOperations': return message.detail === 'resumed' ? `${message.taskForceName} has taken up its route again after flight operations.` : message.detail === 'done' ? `${message.taskForceName} has finished flight operations.` : `${message.taskForceName} has turned into the wind for flight operations: ${message.detail}.`
     case 'flotillaAttacked': return `${message.detail}`

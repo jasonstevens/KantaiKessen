@@ -51,6 +51,7 @@ export type Command =
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
   | { type: 'HoldStrike'; squadrons: FlightPart[]; load: Load }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
+  | { type: 'JudgeClaim'; claimId: number; believed: boolean }
   | { type: 'KeepShip'; shipId: string; keep: boolean }
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
@@ -270,6 +271,18 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const cannot = cannotJoin(state, taskForce, into)
       if (cannot) return refuse(cannot)
       joinTaskForces(state, world, taskForce, into)
+      return { ok: true }
+    }
+    case 'JudgeClaim': {
+      const claim = state.estimates[side].claims.find(each => each.id === command.claimId)
+      if (!claim) return refuse('No such claim.')
+      if (command.believed) {
+        delete claim.struck
+        claim.held = true
+      } else {
+        claim.struck = 'player'
+        delete claim.held
+      }
       return { ok: true }
     }
     case 'KeepShip': {

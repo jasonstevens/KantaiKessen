@@ -1,5 +1,6 @@
 import { type ForceShips, chooseTarget, forceAi, guideOf, steer, torpedoTarget } from '../ai/battleAi.ts'
 import { radarFit } from '../detect/contacts.ts'
+import { claimAfterAction, struckInAction, watchStruck } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sighting.ts'
 import type { ShipClass, ShipType } from '../data/schema.ts'
@@ -232,11 +233,14 @@ export function updateEngagements(state: SimState, world: World): void {
     }
   }
   for (const engagement of state.engagements) {
-    if (!kept.includes(engagement) && engagement.lastFire !== undefined) endBattle(state, engagement)
+    if (!kept.includes(engagement) && engagement.lastFire !== undefined) endBattle(state, world, engagement, ships)
   }
   // A force under air attack keeps its ships' places (`air/action.ts`).
   for (const action of state.airActions) engaged.add(action.taskForceId)
-  for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) leaveBattle(world, taskForce, shipsIn(taskForce))
+  for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) {
+    claimAfterAction(state, world, shipsIn(taskForce))
+    leaveBattle(world, taskForce, shipsIn(taskForce))
+  }
   state.engagements = kept
   // The war steps by the second while anything is fired or in flight, or any ship has an enemy she could fire on.
   for (const engagement of kept) {
@@ -250,7 +254,8 @@ export function updateEngagements(state: SimState, world: World): void {
   else delete state.hot
 }
 
-function endBattle(state: SimState, engagement: Engagement): void {
+function endBattle(state: SimState, world: World, engagement: Engagement, ships: ReadonlyMap<string, ShipState>): void {
+  claimAfterAction(state, world, state.taskForces.flatMap(taskForce => (engagement.taskForceIds.includes(taskForce.id) ? taskForce.shipIds.flatMap(id => ships.get(id) ?? []) : [])))
   actionEnds(state, engagement)
   for (const taskForce of state.taskForces) {
     if (engagement.taskForceIds.includes(taskForce.id)) tell(state, { side: taskForce.side, kind: 'battleEnds', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
@@ -570,6 +575,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     if (seconds > 1 || state.time % 5 === 0) {
       for (const force of illuminate(state, world, forces, lighting)) fired(state, engagement, forces, force.taskForce)
       lookOut(state, world, engagement, forces, sky)
+      for (const force of forces) watchStruck(force.ships, ships)
     }
     for (const force of forces) closeUp(state, force, forces.filter(other => other.taskForce.side !== force.taskForce.side))
     laySmoke(state, world, forces, sky.weather, seconds)
@@ -640,7 +646,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         force.taskForce.heading = guide.battle.heading
       }
     }
-    if (engagement.lastFire !== undefined && state.time - engagement.lastFire > QUIET_SECONDS) endBattle(state, engagement)
+    if (engagement.lastFire !== undefined && state.time - engagement.lastFire > QUIET_SECONDS) endBattle(state, world, engagement, ships)
   }
   moveUnderAirAttack(state, world, seconds, ships, inBattle)
 
@@ -664,6 +670,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       const calibreMm = world.data.guns[salvo.gun]?.calibreMm ?? 127
       const side = firer?.side ?? (target.side === 'japan' ? 'allies' : 'japan')
       if (result.hits > 0) {
+        struckInAction(state, firer, target)
         // Hits shake a ship's own shooting: smoke, shock and men down at the directors and guns.
         // A searchlight is shot out, or put out under fire.
         if (target.battle) {
@@ -685,6 +692,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     for (const event of stepTorpedoes(state, world, inBattle, seconds)) {
       const struck = ships.get(event.shipId)
       if (event.kind === 'hit') {
+        if (struck && event.firerId !== undefined) struckInAction(state, ships.get(event.firerId), struck)
         if (event.air) countAirHit(state, event.air, event.position)
         state.effects.push({ time: state.time, kind: 'torpedoHit', position: event.position, side: event.side })
         if (struck) report(state, world, struck, 'by a torpedo')

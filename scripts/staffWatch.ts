@@ -207,6 +207,8 @@ interface Action {
   engagement: Engagement
   light: Light['level']
   last: number
+  /** Whether anyone has fired in it: the war forgets once it is over. */
+  fired: boolean
   forces: Map<number, { force: Watched; ships: string[]; about: string }>
 }
 const actions = new Map<number, Action>()
@@ -215,10 +217,11 @@ function watchActions(): void {
   for (const engagement of state.engagements) {
     let action = actions.get(engagement.id)
     if (!action) {
-      action = { engagement, light: lightAt(engagement.opened, engagement.at).level, last: state.time, forces: new Map() }
+      action = { engagement, light: lightAt(engagement.opened, engagement.at).level, last: state.time, fired: false, forces: new Map() }
       actions.set(engagement.id, action)
     }
     action.last = state.time
+    if (engagement.lastFire !== undefined) action.fired = true
     for (const id of engagement.taskForceIds) {
       const force = watched.get(id)
       if (force && !action.forces.has(id)) action.forces.set(id, { force, ships: [...force.shipIds], about: force.about })
@@ -281,8 +284,8 @@ const pair = (count: (side: Side) => number): string => `Allied ${count('allies'
 const carried = (ships: readonly string[], types: ReadonlySet<ShipType>): number => ships.filter(id => types.has(typeOf(id))).length
 
 console.log(`\nWatched ${days} days from ${scenario}, seed ${seed}, in ${((performance.now() - began) / 1000).toFixed(0)} s, to ${formatTime(state.time)}.`)
-const fired = [...actions.values()].filter(action => action.engagement.lastFire !== undefined)
-const quiet = [...actions.values()].filter(action => action.engagement.lastFire === undefined)
+const fired = [...actions.values()].filter(action => action.fired)
+const quiet = [...actions.values()].filter(action => !action.fired)
 console.log(`\nEngagements with fire: ${fired.length} of ${actions.size}`)
 for (const action of fired) {
   const near = nearestBase(action.engagement.at)

@@ -3,6 +3,8 @@ import type { ContactView, LostShip } from '../../sim/view.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS } from '../labels.ts'
 import { contactAge } from '../chart/draw.ts'
 import { LEVEL_LABELS, describeContact } from '../intel/describe.ts'
+import type { EnemyFleetView } from '../../sim/staffView.ts'
+import { EnemyFleet } from './EnemyFleet.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
@@ -11,15 +13,18 @@ interface IntelligencePanelProps {
   /** The enemy's side, whose flag the panel flies. */
   enemy: Side
   contacts: readonly ContactView[]
+  /** The enemy's fleet as the staff believes it. */
+  fleet: EnemyFleetView
   /** The side's own ships lost. */
   lost: readonly LostShip[]
   time: number
   onContact: (id: number) => void
+  onJudge: (claimId: number, believed: boolean) => void
   onClose: () => void
 }
 
 /** Every contact the side holds, the latest seen first. */
-export function IntelligencePanel({ enemy, contacts, lost, time, onContact, onClose }: IntelligencePanelProps) {
+export function IntelligencePanel({ enemy, contacts, fleet, lost, time, onContact, onJudge, onClose }: IntelligencePanelProps) {
   return (
     <PanelFrame
       help="intelligence"
@@ -46,6 +51,7 @@ export function IntelligencePanel({ enemy, contacts, lost, time, onContact, onCl
           </li>
         ))}
       </ul>
+      <EnemyFleet fleet={fleet} time={time} onJudge={onJudge} />
       {lost.length > 0 && (
         <>
           <h3>Ships lost</h3>

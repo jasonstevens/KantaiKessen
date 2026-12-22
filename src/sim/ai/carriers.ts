@@ -1,3 +1,4 @@
+import { fieldsInUse } from './estimate.ts'
 import { runOn } from '../air/aim.ts'
 import { navyAt } from '../data/check.ts'
 import type { Navy, ShipType } from '../data/schema.ts'
@@ -107,13 +108,9 @@ const PORTS_OF: Record<Navy, readonly Navy[]> = {
 /** Carriers move forward no further than this in one passage. */
 const PASSAGE_NMI = 4500
 
-/**
- * The enemy's airfields that have aircraft on them. The staff knows where his air groups are based, as it knows
- * his order of battle; an empty strip is no danger to a carrier.
- */
+/** The enemy's airfields the staff believes in use (`estimate.ts`): an empty strip is no danger to a carrier. */
 export function airfields(state: SimState, world: World, side: Side): Position[] {
-  const manned = new Set(state.squadrons.flatMap(squadron => (squadron.side !== side && 'baseId' in squadron.home && squadron.strength > 0 ? [squadron.home.baseId] : [])))
-  return state.bases.flatMap(base => (base.side !== side && manned.has(base.id) && world.data.bases[base.id] ? [world.data.bases[base.id]!.position] : []))
+  return fieldsInUse(state, side).flatMap(({ base }) => world.data.bases[base.id]?.position ?? [])
 }
 
 /** Tells whether a place is out of the enemy's reach: far from every airfield he has aircraft on and from his fleet bases, where his own fleet lies, whatever aircraft are known to be on them. */
