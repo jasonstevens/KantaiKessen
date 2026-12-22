@@ -23,11 +23,12 @@
   ],
   "fate": {
     "kind": "sunk",
-    "date": "1944-02-15"
+    "date": "1944-02-17",
+    "how": "Torpedoed by USS Skate north of Truk on 16 February; sank early the next morning"
   },
   "sources": [
     "Wikipedia, \"Japanese cruiser Agano\", and the works it cites: commissioning and fate from the article's summary box.",
-    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Agano: Tabular Record of Movement\" (agano_t.htm): her refits and radar."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Agano: Tabular Record of Movement\" (agano_t.htm): her refits, radar and loss."
   ],
-  "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. Her refit at Kure from 3 June to 2 July 1943 (her record of movement) takes her to the agano-1943 fit, with a Type 21 radar. No source used gives her a Type 22."
+  "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. Her refit at Kure from 3 June to 2 July 1943 (her record of movement) takes her to the agano-1943 fit, with a Type 21 radar. No source used gives her a Type 22. Her record of movement has her leave Truk on 15 February 1944, torpedoed at 1644 on the 16th and sunk on the 17th; the data had the 15th."
 }
