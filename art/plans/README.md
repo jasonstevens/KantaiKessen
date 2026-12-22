@@ -8,7 +8,7 @@ coordinates to it; run `npm run build:plans` after changing a source or its sett
 rewrites `traced/<name>.js`. `trace.html`, opened from the dev server (`npm run dev`, then `/art/plans/trace.html`),
 shows a plan, its side view, what was traced and the ship's record over one another. A ship's record is the chart's
 own (`src/ui/chart/ships/records/`, one file a class). `sheets/` holds the whole recognition sheets the plans were
-cut from. The ship gallery (`src/ui/gallery/register.ts`) reads the table below: each row's "(plan)" file is
+cut from; the full-size originals are in a private S3 bucket (`doc/data/archive.md`). The ship gallery (`src/ui/gallery/register.ts`) reads the table below: each row's "(plan)" file is
 shown beside the class drawn from it, with the row's source as its caption, so a new plan needs its row here.
 
 | Ship | Files | Source |
