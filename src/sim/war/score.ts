@@ -136,11 +136,11 @@ export function resultOf(score: number): Result {
 /**
  * How a side stands against history. While the war goes on it counts only the enemy losses it saw; once it is
  * over, all of them. A side beaten outright has a decisive defeat whatever its score, and its enemy a decisive
- * victory.
+ * victory. `all`: every loss counts while it goes on too, for the tools that measure a war; never for a player's view.
  */
-export function standing(state: SimState, world: World, side: Side): Standing {
+export function standing(state: SimState, world: World, side: Side, all = false): Standing {
   const enemy = other(side)
-  const now = ledgersNow(state, world, state.ended ? undefined : side)
+  const now = ledgersNow(state, world, all || state.ended ? undefined : side)
   const then = historyAt(world.data, state.startTime, state.time)
   const basesScore = now.ledgers[side].basePoints - then[side].basePoints
   const shipsScore = then[side].lost.points - now.ledgers[side].lost.points + (now.ledgers[enemy].lost.points - then[enemy].lost.points)

@@ -87,6 +87,26 @@ describe('fast runs', () => {
     expect(state.ships.filter(ship => run.shipIds.includes(ship.id)).every(ship => ship.base === 'shortland')).toBe(true)
   })
 
+  it('sail the night before where the way takes most of a day, and are not turned back for the dawn between', () => {
+    // From Rabaul, 561 miles off: twenty hours at a run's speed, so it is dark when they sail and dark when they arrive.
+    const state = fight()
+    for (const base of state.bases) if (base.side === 'japan') base.oilTons = 0
+    const rabaul = baseOf(state, 'rabaul')
+    Object.assign(rabaul, { side: 'japan', oilTons: 20_000, suppliesTons: 5000, garrison: [{ unitId: unit, men: 5000 }] })
+    for (const ship of state.ships) if (ship.base === 'shortland') ship.base = 'rabaul'
+    dayOfRuns(state, world, 'japan')
+    expect(state.contests.find(each => each.side === 'japan')!.staging).toBe('rabaul')
+    for (let each = 0; each < 30 && runs(state).length === 0; each++) hour(state)
+    const run = runs(state)[0]!
+    expect(nightAt(state.time, GUADALCANAL).dusk).toBeLessThanOrEqual(state.time)
+    let nearest = Infinity
+    for (let each = 0; each < 30 && state.taskForces.includes(run); each++) {
+      hour(state)
+      nearest = Math.min(nearest, distanceNmi(run.position, GUADALCANAL))
+    }
+    expect(nearest).toBeLessThanOrEqual(10)
+  })
+
   it('are not made where the enemy does not hold the day, nor without ships for them', () => {
     const quiet = fight(2000, 12_000, false)
     expect(quiet.contests.find(each => each.side === 'japan')?.runs).toBeUndefined()

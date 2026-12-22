@@ -1,14 +1,15 @@
 /**
  * Watches what the two staffs do in a war without a browser (`doc/theatre-staff-design.md`, step 0):
  *
- *   node scripts/staffWatch.ts [days] [scenario] [seed] [--summary]
+ *   node scripts/staffWatch.ts [days] [scenario] [seed] [--summary] [--hold=guadalcanal,rabaul]
  *
  * It prints, as they happen: each force the staff forms (its mission, ships by type, men, from and to); each ship sunk
  * (how, her hits, the force and mission she was in, the nearest base and how far, and whether in action or in what
  * light); each fight ashore as it begins and ends (the men on each side, the days, who held). Every 60 days it prints
  * where each side's carriers, battleships, cruisers and destroyers lie: by port, laid up, or at sea by mission. At the
  * end come the engagements with fire, those without by light, the forces formed by mission, and the measures of the
- * design's section 8.1. `--summary` prints only what comes at the end.
+ * design's section 8.1. `--summary` prints only what comes at the end, which has for every 30 days how Japan stands
+ * against history on all losses (and on those it saw), the destroyers lost, and who holds the bases named by `--hold`.
  *
  * It reads the whole truth of the state and changes nothing, so a war it watches is the war `headless.ts` plays.
  */
@@ -21,6 +22,7 @@ import { tick } from '../src/sim/step.ts'
 import type { Side, TaskForce } from '../src/sim/unit/taskForce.ts'
 import { SIDES } from '../src/sim/unit/taskForce.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
+import { standing } from '../src/sim/war/score.ts'
 import { type Position, distanceNmi } from '../src/sim/world/geometry.ts'
 import { type Light, lightAt } from '../src/sim/world/sky.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
@@ -30,6 +32,7 @@ const days = Number(given[0] ?? 150)
 const scenario = given[1] ?? '1942-06-08'
 const seed = Number(given[2] ?? 1)
 const summary = process.argv.includes('--summary')
+const holds = (process.argv.find(argument => argument.startsWith('--hold='))?.slice('--hold='.length) ?? 'guadalcanal').split(',')
 
 const world = loadWorld()
 const { data } = world
@@ -262,6 +265,22 @@ function whereTheyLie(): void {
   line('')
 }
 
+/** For every 30 days: how Japan stands, the destroyers lost since the war opened, and who holds the bases asked for. */
+const months: string[] = []
+function month(): void {
+  const all = standing(state, world, 'japan', true)
+  const seen = standing(state, world, 'japan')
+  const destroyers = (side: Side): number => lost.filter(loss => loss.ship.side === side && loss.type === 'destroyer').length
+  const held = holds.map(id => {
+    const base = state.bases.find(each => each.id === id)
+    return base ? `${baseName(id)} ${base.side}${base.ashore ? ` (${menOf(base.garrison)} men, ${menOf(base.ashore.troops)} ashore against them)` : ''}` : id
+  })
+  months.push(`Day ${Math.round((state.time - opened) / SECONDS_PER_DAY)}: Japan against history ${all.score} on all losses (bases ${all.basesScore}, ships ${all.shipsScore}), ${seen.score} on those it saw; destroyers lost: Allied ${destroyers('allies')}, Japanese ${destroyers('japan')}; ${held.join('; ')}`)
+}
+
+/** The runs that sailed, and those of them that got there. */
+const arrivedRuns = new Set<number>()
+
 const began = performance.now()
 watchForces(true)
 watchLand()
@@ -275,6 +294,8 @@ while (state.time < until && !state.ended) {
   watchForces()
   watchActions()
   if (state.time % 3600 === 0) watchLand()
+  for (const { id, mission } of state.taskForces) if (mission?.kind === 'run' && mission.there !== undefined) arrivedRuns.add(id)
+  if ((state.time - opened) % (30 * SECONDS_PER_DAY) === 0) month()
   if (state.time % SECONDS_PER_DAY === 0) watchContests()
   if ((state.time - opened) % (60 * SECONDS_PER_DAY) === 0) whereTheyLie()
 }
@@ -326,10 +347,12 @@ const lasting = [...contested].filter(([, each]) => each.days >= CONTEST_DAYS)
 console.log(`  Bases contested for ${CONTEST_DAYS} days or more, with the cruisers lying fit within ${STATION_NMI} miles on an average day and the aircraft based there on the ${CONTEST_DAYS}th: ${lasting.map(([id, each]) => `${baseName(id)} ${each.days} days, Allied ${(each.cruisers.allies / each.days).toFixed(1)}, Japanese ${(each.cruisers.japan / each.days).toFixed(1)}, ${each.aircraft[CONTEST_DAYS - 1] ?? 0} aircraft`).join('; ') || 'none'}`)
 console.log(`  Engagements with fire between warships alone: ${warshipsOnly.length}; by night, warships on both sides, within ${OFF_CONTEST_NMI} miles of a contested base: ${nights.length}`)
 console.log(`  Longest spell with men of both sides on one base: ${long ? `${long.days.toFixed(1)} days (${baseName(long.base)})` : 'none'}`)
-console.log(`  Forces sailed on a run: ${count('run')}; bombardments: ${count('bombard')}`)
+console.log(`  Forces sailed on a run: ${count('run')}, of which got there ${arrivedRuns.size}; bombardments: ${count('bombard')}`)
 console.log(`  Allied merchant ships sunk within ${HOME_NMI} miles of Japan's home islands: ${lost.filter(loss => loss.ship.side === 'allies' && MERCHANTS.has(loss.type) && loss.homeNmi <= HOME_NMI).length}`)
 console.log(`  Merchant ships sunk: ${pair(side => sideLost(side).filter(loss => MERCHANTS.has(loss.type)).length)}`)
 const changed = state.bases.filter(base => base.taken !== undefined)
 console.log(`  Bases that changed hands and are held at the end by: ${SIDES.map(side => `${side} ${changed.filter(base => base.side === side).map(base => baseName(base.id)).join(', ') || 'none'}`).join('; ')}`)
 const shown = [...ashoreFirst].sort((a, b) => a[1].time - b[1].time).slice(0, 12)
 console.log(`  First men ashore: ${shown.map(([id, each]) => `${baseName(id)} ${formatTime(each.time)}`).join('; ') || 'none'}`)
+console.log(`  Bases taken, by the day: ${changed.map(base => ({ base, day: Math.round((base.taken! - opened) / SECONDS_PER_DAY) })).sort((a, b) => a.day - b.day).map(({ base, day }) => `${baseName(base.id)} ${day}`).join('; ') || 'none'}`)
+console.log(`\nEvery 30 days:\n${months.map(each => `  ${each}`).join('\n')}`)

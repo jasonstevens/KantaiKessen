@@ -103,8 +103,9 @@ function month(): void {
     console.log(`  ${side} lost: ${describe(lost[side])}`)
     console.log(`    in history: ${describe(was.lost[side])}`)
   }
-  const japan = standing(state, world, 'japan')
-  console.log(`  Japan against history: ${japan.score} (bases ${japan.basesScore}, ships ${japan.shipsScore}); merchant ships lost: allies ${japan.enemyMerchantsLost}, japan ${japan.merchantsLost}`)
+  const japan = standing(state, world, 'japan', true)
+  const seen = standing(state, world, 'japan')
+  console.log(`  Japan against history, on all losses: ${japan.score} (bases ${japan.basesScore}, ships ${japan.shipsScore}); on those it saw: ${seen.score} (ships ${seen.shipsScore}); merchant ships lost: allies ${japan.enemyMerchantsLost}, japan ${japan.merchantsLost}`)
   monthFrom = state.time
   taken = []
   lost = { allies: [], japan: [] }

@@ -10,6 +10,7 @@ import type { BaseState, SimState, Troops, World } from '../state.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { facing } from './ashore.ts'
+import { lightAt } from '../world/sky.ts'
 import { type Contest, contestFor, dayAir, goTo, nightAt, nightHours, pullsOut, tellPullingOut, wayBySea } from './contest.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
@@ -158,8 +159,9 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
   if (!mission.back) {
     const why = pullsOut(state, world, taskForce, mission)
     // Not in the daylight it was timed to miss, nor to a base that is no longer to be fought for.
-    const late = nightAt(state.time, at)
-    const hopeless = distanceNmi(taskForce.position, at) > OFF_BASE_NMI && state.time + (distanceNmi(taskForce.position, at) / knots) * 3600 > late.dawn && state.time >= late.dusk
+    // It is the light at the hour it would get there that counts: a long run is a night at sea before the one it is timed for.
+    const nmi = distanceNmi(taskForce.position, at)
+    const hopeless = nmi > OFF_BASE_NMI && lightAt(state.time + (nmi / knots) * 3600, at).daylight >= 0.5
     if (why !== undefined || hopeless) {
       if (why !== undefined) tellPullingOut(state, world, taskForce, mission.base, why)
       turnBack()
