@@ -50,7 +50,7 @@ They are a check on the model: nothing in it was set by them.
   before), and Haruna and Kirishima at Midway in about a third (13% and 20%). None was lost there. A fault that made it 77% was found and mended
   (`doc/damage-design.md`, section 13); seven bombs alone now sink one in 3%. What is left has not been looked into.
 - **Eastern Solomons' Allied aircraft:** 7 a seed before and after. Its test asks for more than 10 over five seeds, which
-  main met by chance and this branch doesn't (9.4).
+  main met by chance and this branch doesn't (exactly 10).
 - **The helm test** (`air/action.test.ts`) asks that holding a course cost 1.4 times the hits of dodging. At 300 trials it is 1.38 on
   main and 1.37 here; its own 60 trials passed on main and give 1.38 here. Neither test was changed.
 
