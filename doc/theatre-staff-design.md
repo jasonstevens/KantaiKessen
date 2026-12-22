@@ -743,6 +743,42 @@ Rennell Island", read 23 December 2026; the last three measured from the data's 
   Guadalcanal in a week ("almost 5,000", 29 August to 4 September 1942, "Guadalcanal campaign"); at the odds of 1.5 his staff
   would want. It is looked for in the 12 days before the landing's day; from that day the men to take it will do.
 
+**Carriers off a base (23 December 2026; Claude's calls).** More carriers were lost on raids after the mends above. Traced hit by hit, in
+the first 80 and 95 days of two June wars every American carrier hit was hit by a submarine, and none by aircraft: a force on station lay stopped, off
+Guadalcanal for two days on a Japanese submarine station, and a boat that is not passed by has another try each hour. The Japanese
+carriers lost off Midway and Singapore were lost to aircraft. So there were two causes, and a third in how long carriers stayed.
+
+- *A force on station keeps under way* (`keepWay`): carriers on a raid or off a landing, and covering forces and barriers waiting out of
+  reach, steam up and down a line of 24 miles at 15 knots or what their oil allows. The submarines' rules are as they were.
+- *What defends against what strikes.* A carrier force was covered if it had as many aircraft of any kind as were believed ashore. Now the
+  half of its fighters that don't go with its strikes stop one aircraft each of those believed able to sink ships, each field's
+  counted by how much of a day's strikes comes so far (`strikesAt`); of a field none of whose kinds has been seen, any may be one.
+  An hour is covered where fewer than a dozen are left. What is left counts against the force as the enemy's carrier aircraft do
+  (10 for 45), so the odds of its risk order hold for them too. One fighter for one bomber is a judgement. The guns are not counted by
+  themselves, only as the worth of the ships that carry them.
+- *What a raid is for.* A raid goes only where something is believed to be, and not where what is left of his aircraft is worth more than
+  the aircraft and heavy ships believed there. The canal is worth any raid.
+- *Fleet carriers with a landing, and for how long.* The record:
+
+  | Landing | Fleet carriers | Stay |
+  | --- | --- | --- |
+  | Wake, 23 December 1941 | Soryu and Hiryu | strikes from the 21st or 22nd to the 23rd |
+  | Rabaul, 23 January 1942 | Akagi, Kaga, Shokaku, Zuikaku | strikes on the 20th and 22nd |
+  | Guadalcanal, 7 August 1942 | Saratoga, Enterprise, Wasp | left on the evening of the 8th, with 78 fighters of 99, for fear of "enemy torpedo and bombing planes" and for want of fuel |
+  | Leyte, 20 October 1944 | Task Force 38 | by noon on the 23rd three groups were 260 miles north-east of Samar, and the fourth on its way to Ulithi |
+
+  (Wikipedia, "Battle of Rabaul (1942)", "Hiryū", "USS Wasp (CV-7)", "USS Saratoga (CV-3)"; "The Landing in the Solomons" and "Beans,
+  Bullets, and Black Oil", chapter 21, both on HyperWar; read 23 December 2026. For Port Moresby, where the carriers were sent to meet the
+  enemy's and the landing was called off, no source was read.)
+
+  So they do go, for days and not weeks. They go with a large landing where the side's own fighters ashore don't hold the day; they wait 450 miles
+  off until the day before it, stay at most two days after, and leave sooner once the men are ashore or have turned back. Before,
+  they sailed at their own speed, and could be there and gone before the landing came.
+- *A raid pulls out like any other force*: for its losses, or where what is now believed there is too strong (`pullsOut`).
+
+Not mended: carriers are weighed along a straight line to their station, not the way they go. Two light carriers coming home from Sabang
+were lost 23 to 114 miles from Singapore, which the weighing had not counted.
+
 ### 3.3 First repairs
 
 Small changes to `ai/theatre.ts` and `ai/carriers.ts` that need no new state. They come first in the build (step 1)
@@ -1137,6 +1173,14 @@ loaded with 900 men, arrive between two and four hours after dusk, land them and
 noon, having never been in port at Guadalcanal; where the day is the side's own, no run is formed and transports go;
 a run met twice goes with drums the third time and a fifth of its stores are landed; a loaded destroyer has no
 torpedo reloads until she is back in port; `off` brings men away.
+
+**Mended (23 December 2026; Claude's calls).** Most runs in December 1941 were turned back, many in the hour they sailed. Two faults:
+
+- *Turned back for the light at the hour they would get there, as the crow flies.* From Singapore or Port Swettenham round to Kota Bharu the
+  way is much longer, so a run that would come in by night seemed to come in before dark. It is now reckoned by the way it goes.
+- *Weighed again as if it were to stay a day.* A run lies off for three hours, and was weighed for that when it was sent; weighed again
+  at sea it was turned back for ships that could be there only long after it had gone. A run or a bombardment is now weighed
+  again for three hours, from when it will be there.
 
 **As built (step 6, 22 December 2026; the changes are Claude's calls).** `runs.ts` and `redeploy.ts`, for 3.7 and 3.9.
 
@@ -1956,6 +2000,22 @@ changed. The choices:
 - **b. Count what the staff believes sunk**, its claims, right or wrong, and the truth at the end. (Recommended: it gives nothing away,
   it is the picture the player already has in Intelligence, and it can be wrong as the real ones were.)
 - **c. Count every loss as it happens.** True, but it tells the player what they haven't seen.
+
+### 9.4 Open: the ships nobody has seen
+
+`placeGroups` (3.1) puts the enemy's unseen heavy ships at his fleet bases by how often ships have been seen to go to each. If ships have
+been seen going to one only, all are there: "seven carriers, four light carriers, 11 battleships" at Truk, where two fleet and
+three light carriers lay. Plans near it are then held for months. Scouting of harbours (`intelligence-play-design.md`, 6.1) is the full
+answer, and is the user's to decide. A small mend that is fair without it:
+
+- **Share them over every port of his that can take them.** Each such port starts with an equal part, and each sighting adds to
+  one port's part. One sighting then leans the guess; it doesn't settle it.
+- **Let certainty fade.** A sighting counts in full on the day and for less each day after, until the ships are spread evenly again.
+- **Hold a plan for what is known, not for the guess, once the guess is old.** Ships nobody has seen for some weeks count for less in
+  the weighing the longer it is, so that they make a staff careful but can't stop it for good.
+
+It would use only what the staff has already seen, the same for both sides. The player would read "thought to be" with the age
+of the last sighting. It is not built.
 
 ## 10. Not done, and where it will still depart from history
 

@@ -25,8 +25,8 @@ export interface Proposal {
   ships: Types
   speedKnots: number
   risk: Risk
-  /** Aircraft aboard carriers that go with it or are ordered there. */
-  carrierAircraft?: number
+  /** Fighters aboard carriers that go with it or are ordered there. */
+  carrierFighters?: number
   /** The way it goes, where that is not straight; and with it, that it stays where it is going, and has no way back to weigh. */
   way?: Position[]
 }
@@ -47,6 +47,8 @@ export interface Weighing {
   why: string
   /** The worth, in `ours`, of its side's own strike aircraft ashore that reach the place. */
   ourAir?: number
+  /** For a force with carriers, the worth of the ship-killers ashore in its reach that its fighters are too few to stop: part of `theirs`. */
+  ashore?: number
   /** It is held for want of ships: what it may meet is worth more. */
   wantsShips?: true
   /** It is held for want of cover against aircraft, which carriers could give. */
@@ -79,6 +81,13 @@ export const OWN_COVER_FIGHTERS = 12
 const COVER_FOR_EACH = 0.25
 /** And fields with fewer aircraft than this between them, by what he has been seen to have, don't hold the day over a place. */
 export const HOLDS_THE_DAY = 12
+/**
+ * Of a carrier's fighters, as many go with her strikes as stay to defend her (`theatre.ts`, `strike`), and each that stays is
+ * reckoned to stop one of what comes (judgement: off Bougainville on 20 February 1942 the Lexington's fewer than twenty stopped
+ * seventeen, and with 78 left of 99 Fletcher took his three carriers from Guadalcanal for fear of what Rabaul could still send).
+ */
+const FIGHTERS_STAY = 0.5
+const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
 const TRANSPORTS: ReadonlySet<ShipType> = new Set(['cargoShip', 'oiler', 'transport'])
 
 /** The next step up: a staff with an army starving ashore takes chances it would not take otherwise. */
@@ -191,6 +200,9 @@ export function describeTypes(types: Types): string {
 const round = (value: number): number => Math.round(value * 10) / 10
 const plainName = (world: World, baseId: string): string => (world.data.bases[baseId]?.name ?? baseId).replace(/ \(.*/, '')
 
+/** What aircraft ashore are worth against ships, or as something to be destroyed. */
+export const worthAshore = (aircraft: number): number => aircraft * STRIKE_WORTH
+
 /** Weighs an operation by the staff's picture alone: no enemy ship or aircraft is looked at. */
 export function weigh(state: SimState, world: World, proposal: Proposal): Weighing {
   const { at, arrive, from, side, leave, risk } = proposal
@@ -212,25 +224,38 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   // Those of them with no cover from the air: close by a field, and further off within reach of its ship-killers.
   const bare = { close: 0, far: 0 }
   const most = new Map<string, number>()
-  const carried = proposal.carrierAircraft ?? 0
+  const stay = (proposal.carrierFighters ?? 0) * FIGHTERS_STAY
+  const withCarriers = (Object.keys(proposal.ships) as ShipType[]).some(type => CARRIERS.has(type) && (proposal.ships[type] as number) > 0)
+  // For a force with carriers: the most that its fighters would not stop in a day, and the hours it would be open to them.
+  let past = 0
+  let open = 0
   for (let time = Math.max(state.time, arrive - legHours * 3600); time <= leave + (way ? 0 : legHours * 3600); time += 3600) {
     const position = positionAt(time)
     const off = fields.map(field => ({ field, nmi: distanceNmi(field.position, position) }))
     const searched = off.some(({ nmi }) => nmi <= SEARCH_NMI)
     let share = 0
     let there = 0
+    let killers = 0
     for (const { field, nmi } of off) {
       const sends = strikesAt(nmi, field.strikers?.reachNmi ?? 0)
       if (sends <= 0) continue
       const count = sends >= 1 ? field.aircraft : (field.strikers?.aircraft ?? 0)
       share = Math.max(share, sends)
       there += count
+      // Of a field none of whose kinds has been seen, any may be one that sinks ships.
+      killers += (field.strikers?.aircraft ?? field.aircraft) * sends
       most.set(field.base.id, Math.max(most.get(field.base.id) ?? 0, count))
     }
     if ((!searched && share === 0) || lightAt(time, position).daylight < 0.5) continue
     if (searched) firstSeen = Math.min(firstSeen, time)
     daylightHours += share
-    if (share === 0 || there < HOLDS_THE_DAY || carried >= there || coveredByFighters(state, world, side, position, Infinity, there)) continue
+    if (share === 0 || there < HOLDS_THE_DAY || coveredByFighters(state, world, side, position, Infinity, there)) continue
+    if (withCarriers && killers > stay) {
+      past = Math.max(past, killers - stay)
+      open++
+    }
+    // Its own fighters are cover where they leave too few to hold the day.
+    if (stay > 0 && killers - stay < HOLDS_THE_DAY) continue
     if (share >= 1) bare.close++
     else bare.far += share
   }
@@ -254,10 +279,12 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   // Merchantmen don't fight, however many go: they count as one.
   const ships = worthOf(Object.fromEntries(Object.entries(proposal.ships).map(([type, count]) => [type, TRANSPORTS.has(type as ShipType) ? Math.min(1, count) : count])))
   const ours = ships + ourAir
-  const theirs = meeting.reduce((sum, each) => sum + each.worth, 0)
+  // Carriers are a prize for what flies ashore as for his own carriers, and it is measured as theirs is.
+  const ashore = (past * STRIKE_WORTH * Math.min(open, CARRIER_DAY_HOURS)) / CARRIER_DAY_HOURS
+  const theirs = meeting.reduce((sum, each) => sum + each.worth, 0) + ashore
   const aircraft = [...most.values()].reduce((sum, count) => sum + count, 0)
   const enough = ours >= theirs * NEED[risk]
-  const covered = aircraft < HOLDS_THE_DAY || (proposal.carrierAircraft ?? 0) >= aircraft || coveredByFighters(state, world, side, at, Infinity, aircraft)
+  const covered = aircraft < HOLDS_THE_DAY || coveredByFighters(state, world, side, at, Infinity, aircraft)
   const lift = (Object.keys(proposal.ships) as ShipType[]).some(type => TRANSPORTS.has(type) && (proposal.ships[type] as number) > 0)
   // Cover over the place is cover close by; what lies further off along the way must have its own.
   if (covered) bare.close = 0
@@ -274,10 +301,11 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
     })
     parts.push(`the enemy is believed to have ${join(places)}${meeting.length > 2 ? ', and more beyond' : ''} (worth ${round(theirs)} in all)`)
   }
+  if (ashore > 0) parts.push(`${Math.round(past)} of his aircraft ashore that may sink ships are more than its carriers' fighters would stop (worth ${round(ashore)})`)
   const force = describeTypes(proposal.ships)
   parts.push(`the force has ${force || 'no fighting ship'} (worth ${round(ships)})${strikers > 0 ? `, and ${strikers} of its side's aircraft ashore can strike ships there (worth ${round(ourAir)})` : ''}${enough ? '' : `${strikers > 0 ? '; it' : ', and'} needs to be worth ${round(theirs * NEED[risk])}`}`)
   if (aircraft > 0) parts.push(`it would spend ${daylightHours} ${daylightHours === 1 ? 'hour' : 'hours'} of daylight in reach of ${aircraft} aircraft or more${aircraft < HOLDS_THE_DAY ? ', too few to stop it' : bareHours === 0 ? ', with cover of its own' : underAir ? '' : lift && bare.close > 0 ? ', and transports go nowhere near a field without cover by day' : `, and ${HOURS_UNDER_AIR[risk]} without cover is the most it should`}`)
   const all = parts.join('; ')
   const why = `${all.charAt(0).toUpperCase()}${all.slice(1)}.`
-  return { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(ourAir > 0 && { ourAir: round(ourAir) }), ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!enough && { wantsShips: true as const }), ...(!underAir && { wantsAir: true as const }) }
+  return { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(ourAir > 0 && { ourAir: round(ourAir) }), ...(ashore > 0 && { ashore: round(ashore) }), ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!enough && { wantsShips: true as const }), ...(!underAir && { wantsAir: true as const }) }
 }

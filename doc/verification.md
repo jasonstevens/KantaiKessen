@@ -1367,7 +1367,7 @@ Three seeds show faults, not balance.
 - **Destroyers**: the Allies lose 136 in the three December wars where they lost 166, and 81 where they lost 105 from June
   1942: fewer in four wars of six.
 - **Runs**: from June 1942, 38 of 50 get there where 18 of 103 did. In December 94 of 163 do where 139 of 200 did, and two of
-  the three wars have hardly any: what turned those back was not looked into.
+  the three wars have hardly any: what turned those back is in the next section.
 - **It is not a side that never sails.** Japan has 117 bases by day 90 in the three wars where it had 109; the Allied reliefs
   are 135 where they were 152 in December, and 303 where they were 108 from June. Before main was merged in, eight seeds of 40
   days had Manila fall in four before and after, and Penang in five and three. Kavieng, taken by day 39 in all eight, was so in
@@ -1385,6 +1385,33 @@ Three seeds show faults, not balance.
   larger landings take fleet carriers with them, which may be why there are more.
 - **Cost**: four days of December take 33 to 35 s of processor time where main takes 28 to 31. Most of that is a gun action
   main's war does not have; the staff's work as a whole costs no more than it did, and weighing its passages is 0.8 s of it.
+
+### Carriers off a base, and runs turned back (23 December 2026)
+
+The mends of `theatre-staff-design.md` 3.2 ("Carriers off a base") and 3.7 ("Mended"). "Before" is `3f88f605`; "after" is the same with
+them. Both have main's carrier battles merged in, so "before" is not the "after" of the section above. Seeds 1, 2 and 3; three seeds show
+faults, not balance.
+
+| | December 1941, 180 days: before | After | June 1942, 300 days: before | After |
+| --- | --- | --- | --- | --- |
+| Fleet and light carriers lost on raids | 3, 3, 2 | 1, 0, 0 | 2, 3, 2 | 0, 0, 2 |
+| Fleet and light carriers lost in all | 6, 4, 5 | 3, 3, 4 | 4, 5, 4 | 3, 3, 3 |
+| Raids with them | 16, 10, 22 | 9, 14, 15 | 10, 10, 12 | 9, 6, 5 |
+| Runs sailed, and got there | 36 and 4, 28 and 12, 50 and 24 | 27 and 20, 15 and 13, 109 and 95 | 6 and 5, 10 and 5, 11 and 7 | 0 and 0, 8 and 6, 6 and 6 |
+| Bases taken by Japan by day 90 | 40, 34, 47 | 33, 36, 44 | | |
+| Manila falls, day | 29, 19, 42 | not, not, 19 | | |
+| Standing at the end | -92, -109, -8 | -91, -57, -12 | 11, 21, 55 | 29, 47, -2 |
+
+- **Raids**: 3 carriers lost on 58 raids, where it was 15 on 80. The three left were lost to bombs: Akagi, and Junyo and Hosho off
+  Midway, where the staff believed nothing was flying until it was struck.
+- **Submarines still sink most carriers.** Of the 19 lost after the mends 16 were hit by torpedoes alone, most on passage and within
+  200 miles of Pearl Harbor or Nouméa. That is the submarines' rules and not the staff's raids, and was left alone.
+- **Runs in December**: 128 of 151 get there, where 40 of 114 did. How many sail still differs much from war to war, and that is not a fault in
+  itself: before the mends, in seed 2, the long siege was Penang, for 166 days, where both sides had fighters and so neither held the day.
+- **Manila is not attacked in two of three December wars.** All of Japan's bases near enough together had about 58,000 men to
+  send on day 13, where 55,600 were wanted; before, 65,000. The day passes, the men go elsewhere, and in 180 days it is not tried
+  again. It was as fine a margin before (Manila did not fall in one war of the section above). It is not mended.
+- **Cost**: four days of December take 27.1 s of processor time before and after.
 
 ### Bases (22 December 2026)
 

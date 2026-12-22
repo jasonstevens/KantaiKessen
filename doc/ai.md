@@ -147,9 +147,11 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   low risk order, as much on medium, two thirds on high; the order is its fleet's, and a step bolder where the side's
   men on the base starve or are losing. Warships spend two, five or eight hours of daylight in reach of a field in
   use: within 170 miles of any, and as far as its ship-killers go where some have been seen, where an hour counts for less the further
-  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters don't count. Transports spend no bare hour within 170 miles
-  and beyond it no more than warships, but where a dozen of the side's own fighters reach the place, or carriers go with as
-  many aircraft as he is believed to have; fewer than a dozen of his stop nobody. A landing held for want of cover from
+  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters don't count.
+  For carriers, half their fighters stay and each stops one of the aircraft believed able to sink ships; an hour with fewer than a dozen left is covered,
+  and those left count as his carriers' aircraft would (`theatre-staff-design.md`, 3.2, "Carriers off a base"). Transports spend no bare hour within 170 miles
+  and beyond it no more than warships, but where a dozen of the side's own fighters reach the place, or carriers go with fighters
+  enough; fewer than a dozen of his stop nobody. A landing held for want of cover from
   the air takes the carriers along, if that is enough, and fighters are moved up for it. One held for want of ships takes
   up to three covering forces, from as far as 2,000 miles if they can be there within 12 hours of it; if that is not
   enough, battleships and heavy cruisers are brought to the port nearest it.
@@ -271,14 +273,16 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     with the fight still on: transports don't lie off a beach under the enemy's aircraft. A covering force of battleships and cruisers comes from within
     1,000 nautical miles of the staging base (above, "A contested base"); a relief to a base with the enemy ashore has
     one too, and is weighed as a landing is. Where the landing wants 3,000 men or more,
-    carriers from within 2,500 nautical miles raid the base first; a smaller one takes no fleet carrier with it.
+    and the side's own fighters ashore don't hold the day, carriers from within 2,500 nautical miles raid the base from the day before
+    it and cover it, for three days at most, and leave once the men are ashore; until then they wait 450 miles off. A smaller one takes no fleet
+    carrier with it.
   - A fresh contact (seen within six hours, classified), not making for a base of the side's, within 600 nautical miles of a base is gone after by
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
     a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.
   - Builders are sent, one party a day. They go after the landings and sorties, with what ships are left (22 December 2026).
-  - Every 14 days, carriers in port raid the enemy base nearest them that has ships or an airfield, standing
-    170 nautical miles off for two days. The Panama Canal's locks are weighed among them as an airfield four times
+  - Every 14 days, carriers in port raid the enemy airfield nearest them where something is believed to be, standing
+    170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
     (`doc/simulation/canal.md`).
 - **Each hour** (`hourOfMissions`): a force makes for its place, does its work (lands, lies off, launches a strike

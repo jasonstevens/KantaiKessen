@@ -148,6 +148,29 @@ describe('weighing an operation', () => {
     for (let index = 2; index < shares.length; index++) expect(shares[index]).toBeLessThan(shares[index - 1]!)
   })
 
+  it('sets a carrier force\'s fighters against what ashore can sink ships, for either side', () => {
+    for (const side of ['allies', 'japan'] as const) {
+      const state = quiet()
+      state.estimates.japan.groups = []
+      const field = side === 'allies' ? 'tulagi' : 'suva'
+      const place = destination(at(field), 180, 100)
+      if (side === 'japan') state.estimates.japan.fields = {}
+      const day = (killers: number | undefined, fighters: number, aircraft = 60): ReturnType<typeof weigh> => {
+        state.estimates[side].fields = { [field]: { aircraft, asOf: state.time, ...(killers !== undefined && { strikers: { aircraft: killers, asOf: state.time, reachNmi: 500 } }) } }
+        return weigh(state, world, proposal(48, { side, at: place, from: destination(place, 180, 200), ships: { fleetCarrier: 2, heavyCruiser: 2, destroyer: 6 }, carrierFighters: fighters }))
+      }
+      // Fighters ashore sink nothing, however many; those that can sink ships are stopped by the half of its fighters that stay.
+      expect(day(30, 60, 300)).toMatchObject({ go: true, theirs: 0 })
+      expect(day(60, 60)).toMatchObject({ go: false, wantsAir: true })
+      expect(day(60, 60).ashore).toBeGreaterThan(0)
+      expect(day(60, 120).ashore).toBeUndefined()
+      // Enough of them outweigh the force itself, as as many aboard his carriers would.
+      expect(day(300, 60, 300)).toMatchObject({ go: false, wantsShips: true })
+      // Where no kind has been seen, any may be one that sinks ships.
+      expect(day(undefined, 60, 60).ashore).toEqual(day(60, 60).ashore)
+    }
+  })
+
   it('weighs a way into port for the way alone', () => {
     const state = quiet()
     // Four cruisers a day and a half off would be there in the two days a landing lies off, and not before ships are in.

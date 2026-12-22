@@ -349,6 +349,38 @@ describe('the way a force goes', () => {
   })
 })
 
+describe('a force on station', () => {
+  /** Japanese destroyers alone at sea off Wake, on a mission from Kwajalein, for so many hours; the speed they made and how far off they were each hour. */
+  const lie = (mission: NonNullable<TaskForce['mission']>, nmi: number, hours: number, each?: (state: SimState, taskForce: TaskForce, hour: number) => void): { knots: number[]; off: number[]; force: TaskForce } => {
+    const state = war()
+    const [wake, kwajalein] = [world.data.bases.wake!.position, world.data.bases.kwajalein!.position]
+    const force = state.taskForces.find(taskForce => taskForce.side === 'japan' && taskForce.shipIds.length > 1 && taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'destroyer'))
+      ?? state.taskForces.find(taskForce => taskForce.side === 'japan' && taskForce.shipIds.some(id => classOf(world.data, id)?.type === 'destroyer'))!
+    Object.assign(force, { position: destination(wake, bearingDegrees(wake, kwajalein), nmi), route: [], mission, staff: true })
+    delete force.cargo
+    for (const id of force.shipIds) state.ships.find(ship => ship.id === id)!.fuelTons = classOf(world.data, id)!.fuel.tons
+    state.taskForces = [force]
+    const [knots, off]: [number[], number[]] = [[], []]
+    for (let hour = 0; hour < hours; hour++) {
+      each?.(state, force, hour)
+      hourOfMissions(state, world)
+      for (let minute = 0; minute < 60; minute++) {
+        advanceSeconds(state, world, 60)
+        knots.push(force.route.length > 0 ? force.speedKnots : 0)
+      }
+      off.push(distanceNmi(force.position, wake))
+    }
+    return { knots, off, force }
+  }
+
+  it('is never stopped, and keeps to its distance', () => {
+    const { knots, off, force } = lie({ kind: 'raid', base: 'wake', home: 'kwajalein' }, 170, 24)
+    expect(force.mission?.kind).toBe('raid')
+    expect(Math.min(...knots)).toBeGreaterThanOrEqual(10)
+    for (const nmi of off) expect(Math.abs(nmi - 170)).toBeLessThan(16)
+  })
+})
+
 describe('troopships', () => {
   /** Efate wants men to build its strip; the only men are a division at one port, and the only troopships at another. */
   function building(): SimState {
