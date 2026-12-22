@@ -305,7 +305,7 @@ whom, what was dropped and what hit (`src/sim/air/airBench.ts`;
 ### Carrier battles put right (23 December 2026)
 
 100 seeds each: before (9750daaa, the damage model rebuilt) and after. "Lost" is sunk or abandoned, in brackets those afloat
-and unable to fly at the end; aircraft are Japan's, then the Allies'. Eastern Solomons ran 20 hours before and 14 after.
+and unable to fly at the end; aircraft are Japan's, then the Allies'. Eastern Solomons ran 20 hours before and 14 after. Both columns count ships sunk by guns: see "The benches made honest" below.
 
 | Bench | Recorded | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -340,17 +340,57 @@ cost more, and less than twice; over 300 trials the test's Enterprise takes 0.16
 times. Its bracket on the hits themselves (0.15 to 0.33) gave way to the thirteen attacks together, within
 a quarter of the record.
 
+#### The benches made honest (23 December 2026)
+
+In the table above the forces steamed straight on from dawn, into each other, and part of what it counts was sunk by guns: a
+surface action in nearly every seed of both Coral Sea days and of Midway, and none was fought. Two causes, both mended:
+
+1. **The game.** Nothing kept a carrier force away from enemy surface ships, and within 50 miles it closed and fought. It now
+   keeps clear of them (`doc/ai.md`, "Carriers keep clear").
+2. **The benches.** Each force now goes by the fixes and turns the sources give, noted beside it in `airBench.ts`, with the
+   speeds between them judgement. That moved some openings: at Santa Cruz the Japanese carriers had steered at the
+   Americans all day, where Nagumo went north; on 7 May Shoho's force opened where two of its cruisers were seen.
+   At Santa Cruz Japan is told what Yamamoto's notice of the night before told it.
+
+Eastern Solomons is back to 20 hours. **Yorktown's scouts of 7 May** were given 250 miles, so until August 1942 a
+search toward a report goes that far. The bench prints what carriers were lost to (`causeOf` in `airBench.ts`): a shell or a ship's
+torpedo counts before anything else. The figures, 100 seeds each, with the damage model of `damage-build` merged; "without
+it" is the same code on the older damage model. Order and brackets as above, the Allies' aircraft second.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Bombs on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | now | 0.66 (0.32) | 0.03 (0.09) | 24, 10 | 9.2 | 0.5 |
+| | without it | 0.75 (0.22) | 0.03 (0.04) | 23, 9 | 7.9 | 0.3 |
+| Coral Sea, 8 May | now | 0.07 (1.14) | 0.94 (0.03) | 60, 73 | 4.6 | 5.7 |
+| | without it | 0.09 (1.16) | 0.93 (0.01) | 60, 80 | 4.3 | 5.6 |
+| Eastern Solomons | now | 0.78 (0.22) | 0.42 (0.13) | 42, 48 | 6.3 | 5.2 |
+| | without it | 0.90 (0.10) | 0.47 (0.09) | 42, 51 | 5.8 | 5.3 |
+| Midway | now | 1.69 (1.92) | 0.42 (0.02) | 203, 86 | 20.7 | 2.4 |
+| | without it | 1.83 (1.72) | 0.50 (0.01) | 202, 84 | 19.8 | 2.4 |
+| Santa Cruz | now | 0.03 (0.28) | 0.53 (0.02) | 34, 54 | 0.5 | 4.4 |
+| | without it | 0.01 (0.28) | 0.66 (0.00) | 35, 57 | 0.6 | 4.3 |
+
+CAUSES
+The two damage models differ by no more than chance in most of these. The exceptions are Ryujo, lost in 78% of seeds from 90%, and Hiei at Santa Cruz, 28% from 46%.
+
+**A test that fails, and says so.** Santa Cruz's test asked for more than 60 Japanese aircraft. It was met with the Japanese
+carriers steering at the Americans. It is kept, marked as failing (`it.fails`), and turns red when the figure is mended.
+
 What is still wrong:
 
-- **Eastern Solomons: the Allies lose too much**, 0.51 carriers and 51 aircraft, where none and about 20 were. Japan's first
-  strikes carry torpedo planes; on the day both waves were dive bombers and fighters alone, and the second found nothing. No
-  rule was found that would hold at Santa Cruz too, so none was written. Saratoga is lost in 37% of seeds.
-- **8 May: 8.2 bombs on Japan's carriers** against 3. Zuikaku lay under a squall and most of Lexington's dive bombers never
-  found their target in cloud; a force has one weather here.
-- **Midway: 160 dive bombers drop at carriers**, about twice the day's, partly on ones already stopped. Japan strikes back in 45%.
-- **Forces in the benches run into each other and fight with guns**, for they hold the course they had at dawn: at 2.8 hours on
-  7 May and about 9 on 8 May in eight seeds of eight, and at Midway after 8 hours in seven of eight. None did. It adds to the ships lost there, before and
-  after alike. Turning them away at 60 miles was tried and spoiled 7 May (Shoho lost in 33% of 30 seeds), so it was left.
+- **Santa Cruz: the Americans seldom find the Japanese carriers**, in 67% of seeds and at 8.8 hours, where they were found at 2.8.
+  They lie just past the end of the scouts' 200 miles. On the day one pair saw them from 35 miles off, about 210 from their own
+  ships. The Vanguard is found, and takes 81% of the strikes: Hiei is lost in 28% of seeds. It is why Japan loses 34 aircraft of 99 and
+  Shokaku and Zuiho are seldom put out. 39% of Japan's own strikes find nothing: the scout is lost and the report grows old.
+- **Midway: 1.7 Japanese carriers lost of 4**, with 1.9 more unable to fly. They are hit as often as the record has it (20.7 bombs);
+  fewer are burnt out. That is the damage model's, or how full their hangars are.
+- **8 May: 0.94 American carriers lost** of one, but Yorktown as often as Lexington, nearly all by torpedoes (4.6 hits for 2).
+  American searches find the enemy at 3.8 hours, later than the 2.3 of the day: 250 miles is the 7th's search and the 8th's was 200, all round.
+- **Eastern Solomons: the Allies lose too much**, 0.42 carriers and 48 aircraft, where none and about 20 were, all of the carriers to torpedoes.
+  Japan's first strikes carry torpedo planes; on the day both waves were dive bombers and fighters alone. They were held for a follow-up,
+  because of the losses at Midway (`doc/simulation/carrier-battles-record.md`, "Strikes"), but the first strike at Santa Cruz carried them and
+  no source opened says what had changed. A rule from the first alone would serve one battle, so none was written.
+- **The speeds and the ways between fixes** in the benches are judgement, and the results lean on them.
 
 ### Carrier battles, step by step (22 December 2026)
 
