@@ -1,0 +1,23 @@
+{
+  "name": "S-43",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1924-12-31",
+  "joins": {
+    "date": "1942-01-09",
+    "base": "balboa",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1942-01-09"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-43 (SS-154)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS S-43 (SS-154)\")."
+  ],
+  "notes": "She passed the canal on 9 January 1942 (Wikipedia, \"USS S-43 (SS-154)\")."
+}

@@ -1,0 +1,75 @@
+{
+  "name": "River (submarine)",
+  "navy": "britain",
+  "type": "submarine",
+  "asOf": "1944-06-10",
+  "displacement": {
+    "standardTons": 2206,
+    "fullLoadTons": 2723
+  },
+  "dimensions": {
+    "lengthM": 105.2,
+    "beamM": 8.6,
+    "draughtM": 4.85
+  },
+  "machinery": {
+    "shaftHorsepower": 10000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 22,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 224,
+    "enduranceNmi": 12000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4in-40-mark-xii",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "submerged",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 61,
+  "submerged": {
+    "maxSpeedKnots": 10,
+    "enduranceNmi": 100,
+    "atKnots": 4,
+    "testDepthM": 91
+  },
+  "sources": [
+    "Wikipedia, \"River-class submarine\" (read 23 December 2026): 2,206 tons surfaced and 2,723 submerged; 345 ft by 28 ft 3 in, 15 ft 11 in; two supercharged diesels, 10,000 hp, 22 knots, 10 submerged; 12,000 nmi at 12 knots; six bow tubes, one 4 in; 300 ft; 61 men."
+  ],
+  "notes": "Clyde and Severn, the last of the fast fleet submarines. UNSURE, not found and so estimated: the oil, 224 tons, the submerged endurance, the reloads and the engine rooms."
+}

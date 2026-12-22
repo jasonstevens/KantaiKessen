@@ -1,0 +1,20 @@
+{
+  "name": "Steele",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-05-04",
+  "joins": {
+    "date": "1943-08-10",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Steele (DE-8)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Steele (DE-8)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Nouméa on 10 August 1943 (Wikipedia, \"USS Steele (DE-8)\")."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Gillette",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-27",
+  "joins": {
+    "date": "1944-01-10",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gillette (DE-681)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Gillette (DE-681)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Balboa on 10 January 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Gillette (DE-681)\")."
+}

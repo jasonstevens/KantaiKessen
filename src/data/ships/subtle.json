@@ -1,0 +1,20 @@
+{
+  "name": "Subtle",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1944-04-16",
+  "joins": {
+    "date": "1944-09-30",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Subtle (P251)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 30 and patrolgram 29, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 30 September 1944, an estimate. Hezlet has her sail on her first patrol there between 2 and 7 October 1944; the day she came is not found, and the last of September stands. UNSURE."
+}

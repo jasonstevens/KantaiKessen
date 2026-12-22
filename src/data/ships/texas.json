@@ -1,0 +1,35 @@
+{
+  "name": "Texas",
+  "class": "new-york",
+  "navy": "unitedStates",
+  "commissioned": "1914-03-12",
+  "joins": {
+    "date": "1944-12-01",
+    "base": "san-pedro",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sg",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-01-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Texas (BB-35)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Texas (BB-35)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_york.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She is given San Pedro (Los Angeles) on 1 December 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Texas (BB-35)\"). Her article has her leave Maine in November 1944, call at Long Beach and spend Christmas at Pearl Harbor. Navypedia: SG, SK and Mark 3 early in 1942, before she came to the theatre, for which 1 March stands; the SK from the day the set first went to sea."
+}

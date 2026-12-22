@@ -304,6 +304,21 @@
       ],
       "fix": "estimated",
       "notes": "Left Cavite on 3 December for the coast north of Manila and was off Cape Bolinao; she heard on patrol that war had come (Wikipedia, \"USS S-36 (SS-141)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Plunger, off Diamond Head",
+      "side": "allies",
+      "position": {
+        "lat": 21.2,
+        "lon": -157.83
+      },
+      "speedKnots": 8,
+      "ships": [
+        "plunger"
+      ],
+      "fix": "estimated",
+      "notes": "Off Diamond Head when the attack came (Wikipedia, \"USS Plunger (SS-179)\"); how far she had moved by early afternoon is not on record. Placed about three miles south of it. The speed is assumed.",
+      "patrolFrom": "pearl-harbor"
     }
   ],
   "ports": [
@@ -575,6 +590,41 @@
         "sabine"
       ],
       "notes": "Running oil between California and Pearl Harbor in 1941; not among the ships present on the 7th. San Francisco is taken as her port. UNSURE: no record read gives her place on the day (Wikipedia, \"USS Sabine (AO-25)\")."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "narwhal"
+      ],
+      "notes": "At berth S-9 of the Submarine Base, by her commanding officer's action report of 12 December 1941 (ibiblio.org/hyperwar/USN/ships/logs/SS/ss167-Pearl.html, read 23 December 2026); in overhaul (Wikipedia, \"USS Narwhal (SS-167)\").",
+      "berths": {
+        "narwhal": {
+          "berth": "S-9",
+          "fix": "recorded"
+        }
+      }
+    },
+    {
+      "base": "manila",
+      "ships": [
+        "shark-porpoise",
+        "s-37",
+        "s-38",
+        "s-39",
+        "s-40",
+        "s-41"
+      ],
+      "notes": "S-40 off Sangley Point beside Canopus, S-37 and S-41 in Manila Bay; S-38 sailed on the 8th and Shark on the 9th (Wikipedia, \"USS S-40 (SS-145)\", \"USS S-37 (SS-142)\", \"USS S-41 (SS-146)\", \"USS S-38 (SS-143)\", \"USS Shark (SS-174)\"). UNSURE: S-39's whereabouts on the day are not in her article; she is put with her division."
+    },
+    {
+      "base": "san-diego",
+      "ships": [
+        "s-18",
+        "s-23",
+        "s-28",
+        "s-34"
+      ],
+      "notes": "Off the west coast with their division before they went north to Dutch Harbor from January 1942 (Wikipedia, \"USS S-18 (SS-123)\", \"USS S-23 (SS-128)\", \"USS S-28 (SS-133)\", \"USS S-34 (SS-139)\"). UNSURE: their articles do not give the port on the day."
     }
   ],
   "laidUp": [
@@ -807,6 +857,18 @@
         "berth": "B-13",
         "fix": "recorded"
       }
+    },
+    {
+      "ship": "nautilus",
+      "base": "san-francisco",
+      "until": "1942-04-21",
+      "why": "At Mare Island being modernised, from July 1941 until she sailed for Pearl Harbor on 21 April 1942 (Wikipedia, \"USS Nautilus (SS-168)\")."
+    },
+    {
+      "ship": "s-27",
+      "base": "san-francisco",
+      "until": "1942-01-23",
+      "why": "Under overhaul at Mare Island; she left San Francisco Bay on 23 January 1942 (Wikipedia, \"USS S-27 (SS-132)\")."
     }
   ],
   "elsewhere": [
@@ -1143,35 +1205,11 @@
       }
     },
     {
-      "ship": "sangamon",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1943-01-15",
-        "base": "efate"
-      }
-    },
-    {
-      "ship": "santee",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1944-02-28",
-        "base": "san-diego"
-      }
-    },
-    {
       "ship": "chemung",
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1945-08-10",
         "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "chenango",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1943-01-18",
-        "base": "noumea"
       }
     },
     {
@@ -1343,14 +1381,6 @@
       }
     },
     {
-      "ship": "suwannee",
-      "where": "Atlantic: at the Norfolk Navy Yard after a run from Argentia; converted to an escort carrier in 1942 (Wikipedia, \"USS Suwannee (CVE-27)\").",
-      "arrives": {
-        "date": "1943-01-04",
-        "base": "noumea"
-      }
-    },
-    {
       "ship": "gar",
       "where": "On passage from Panama to San Diego: she passed the canal on 3 December (Wikipedia, \"USS Gar (SS-206)\").",
       "arrives": {
@@ -1380,6 +1410,198 @@
       "arrives": {
         "date": "1942-04-15",
         "base": "brisbane"
+      }
+    },
+    {
+      "ship": "s-31",
+      "where": "Atlantic: under overhaul, back at New London in January 1942 and at Coco Solo in mid-February, no day given (the 15th taken) (Wikipedia, \"USS S-31 (SS-136)\").",
+      "arrives": {
+        "date": "1942-02-15",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-32",
+      "where": "Atlantic: at New London; ordered to the Canal Zone early in 1942, the middle of February taken (Wikipedia, \"USS S-32 (SS-137)\").",
+      "arrives": {
+        "date": "1942-02-15",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-33",
+      "where": "Atlantic: at New London, then overhauled at Philadelphia; she had made two patrols off the canal by the end of May 1942 (Wikipedia, \"USS S-33 (SS-138)\").",
+      "arrives": {
+        "date": "1942-04-01",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-43",
+      "where": "Atlantic: at New London or on her way south; she reached the Canal Zone on 27 December and passed the canal on 9 January (Wikipedia, \"USS S-43 (SS-154)\").",
+      "arrives": {
+        "date": "1942-01-09",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-45",
+      "where": "Atlantic: training at Bermuda; back in the Canal Zone after war broke out, no day given (the end of the month taken) (Wikipedia, \"USS S-45 (SS-156)\").",
+      "arrives": {
+        "date": "1941-12-31",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-46",
+      "where": "Atlantic: training at Bermuda; back in the Canal Zone in December, no day given (the end of the month taken) (Wikipedia, \"USS S-46 (SS-157)\").",
+      "arrives": {
+        "date": "1941-12-31",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "arkansas",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-11-29",
+        "base": "san-pedro"
+      }
+    },
+    {
+      "ship": "ellyson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "emmons",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "gleaves",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-08-04",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "mayrant",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-21",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "mcdougal",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-31",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "new-york",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-12-06",
+        "base": "san-pedro"
+      }
+    },
+    {
+      "ship": "niblack",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-12",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "rhind",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-30",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "roe",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-03-12",
+        "base": "buna"
+      }
+    },
+    {
+      "ship": "sampson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-01-17",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "texas",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-12-01",
+        "base": "san-pedro"
+      }
+    },
+    {
+      "ship": "trippe",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-16",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "tuscaloosa",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-12-15",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "wainwright",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-10",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "warrington",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-01-17",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "wichita",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-01-15",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "woolsey",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-18",
+        "base": "san-diego"
       }
     }
   ],

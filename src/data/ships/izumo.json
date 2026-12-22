@@ -1,0 +1,16 @@
+{
+  "name": "Izumo",
+  "class": "izumo",
+  "navy": "japan",
+  "commissioned": "1900-09-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-28",
+    "how": "Near-missed by carrier aircraft and capsized off Etajima"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Izumo\", and the works it cites: completion and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Izumo: Tabular Record of Movement\", https://www.combinedfleet.com/Izumo_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "Flagship in China at the outbreak. The article's summary box has her sunk on 24 July; its text and her record have the 28th, which is followed. No radar was found."
+}

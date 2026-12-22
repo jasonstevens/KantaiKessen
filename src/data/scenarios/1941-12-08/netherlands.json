@@ -51,6 +51,7 @@
       "ships": [
         "k-xiv",
         "k-xv",
+        "k-xvi",
         "k-xii",
         "k-xiii",
         "k-x",
@@ -58,7 +59,7 @@
         "o-20",
         "k-xi"
       ],
-      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE."
+      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE. K XVI was off Tarakan with K XIV and K XV (dutchsubmarines.com). K XVI was off Tarakan with K XIV and K XV (dutchsubmarines.com). K XVI was off Tarakan with K XIV and K XV (dutchsubmarines.com)."
     },
     {
       "base": "singapore",
@@ -81,6 +82,24 @@
       "base": "surabaya",
       "until": "1942-01-04",
       "why": "Refitting at Surabaya; the refit ended on 4 January 1942 (uboat.net)"
+    },
+    {
+      "ship": "k-ix",
+      "base": "surabaya",
+      "until": "1942-03-01",
+      "why": "Under repair at Surabaya from about the day the war began, and off the active list; her crew went to K X. She was manned again from January 1942 and back in service on 1 March (dutchsubmarines.com)."
+    },
+    {
+      "ship": "k-viii",
+      "base": "surabaya",
+      "until": "1942-01-06",
+      "why": "In reserve at Surabaya; back in service, with most of K XIII's crew, on 6 January 1942 (dutchsubmarines.com)."
+    },
+    {
+      "ship": "k-vii",
+      "base": "surabaya",
+      "until": "1942-02-18",
+      "why": "In reserve at Surabaya, where she was sunk on 18 February 1942 without having been brought back into service (Wikipedia, \"HNLMS K VII\")."
     }
   ],
   "elsewhere": [
@@ -105,6 +124,22 @@
       "where": "The Mediterranean, on patrol near Ustica; refitted at Dundee in 1942 and sent east round the Cape.",
       "arrives": {
         "date": "1942-10-03",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "o-21",
+      "where": "On passage home from Gibraltar to refit; she reached Milford Haven on the 23rd or 24th (dutchsubmarines.com).",
+      "arrives": {
+        "date": "1943-02-21",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "o-23",
+      "where": "In Britain, refitting since September (dutchsubmarines.com).",
+      "arrives": {
+        "date": "1942-05-12",
         "base": "colombo"
       }
     }

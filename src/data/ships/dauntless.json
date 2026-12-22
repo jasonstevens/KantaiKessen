@@ -1,0 +1,29 @@
+{
+  "name": "Dauntless",
+  "class": "danae",
+  "navy": "britain",
+  "commissioned": "1918-11-22",
+  "joins": {
+    "date": "1943-03-09",
+    "base": "bombay",
+    "fix": "recorded"
+  },
+  "leaves": "1943-05-04",
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1942-02-28"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Dauntless (D45)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_danae.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, April to June 1942 and 1943, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS DAUNTLESS\", read 23 December 2026."
+  ],
+  "notes": "She joins at Bombay on 9 March 1943, the day she arrived (the Eastern Fleet's war diary). She leaves on 4 May 1943: she reached Aden that day from the Persian Gulf and went on to Kilindini, Durban and home (the same). She had left the China Station in November 1941 to refit at Portsmouth (Mason), and worked off East Africa and Madagascar before this, outside the chart. Radar, from Navypedia: Type 271 in February 1942."
+}

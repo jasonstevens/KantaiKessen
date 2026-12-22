@@ -1,0 +1,13 @@
+{
+  "name": "S-23",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1923-10-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-23 (SS-128)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

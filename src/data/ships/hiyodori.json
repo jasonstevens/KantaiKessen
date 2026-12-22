@@ -2,13 +2,15 @@
   "name": "Hiyodori",
   "class": "otori",
   "navy": "japan",
-  "commissioned": "1935-10-25",
+  "commissioned": "1936-12-20",
   "fate": {
     "kind": "sunk",
-    "date": "1945-01-10",
+    "date": "1944-11-17",
     "how": "Torpedoed and sunk by USS Gunnel"
   },
   "sources": [
+    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 23 December 2026): completion and fate from its table of the class.",
     "Wikipedia, \"Japanese torpedo boat Hiyodori\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+  ],
+  "notes": "The data had the day she was launched for the day she was completed, and the day she left the navy list for the day she was sunk."
 }

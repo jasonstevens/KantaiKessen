@@ -1,0 +1,74 @@
+{
+  "name": "Tokiwa",
+  "navy": "japan",
+  "type": "minelayer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 9667,
+    "fullLoadTons": 10476
+  },
+  "dimensions": {
+    "lengthM": 134.72,
+    "beamM": 20.48,
+    "draughtM": 7.43
+  },
+  "machinery": {
+    "shaftHorsepower": 7000,
+    "shafts": 2,
+    "boilers": 8,
+    "maxSpeedKnots": 16
+  },
+  "fuel": {
+    "tons": 1410,
+    "enduranceNmi": 10000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 178,
+    "deck": 51,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 356
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 676,
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Tokiwa\" and \"Asama-class cruiser\" (read 23 December 2026): 9,667 to 9,710 tonnes; 134.72 by 20.48 m, 7.4 to 7.43 m; eight Kampon boilers from 1938, 16 knots; 1,410 t of coal, 10,000 nmi at 10 knots; belt 89 to 178 mm, deck 51, conning tower 356; after turret and the main-deck 6 in gone in 1922-24, the fore turret and four 6 in in 1940; twenty 25 mm in twins; 200 to 300 mines; 676 men."
+  ],
+  "notes": "An armoured cruiser turned minelayer. The two single 40 mm of 1940 and the ten single 25 mm added during the war are not given. UNSURE: the horsepower, which is the Izumos' after they were reboilered; the full load; and the endurance, the design's with the old boilers. UNSURE: the machinery rooms."
+}

@@ -1,0 +1,75 @@
+{
+  "name": "I-201",
+  "navy": "japan",
+  "type": "submarine",
+  "asOf": "1945-02-02",
+  "displacement": {
+    "standardTons": 1291,
+    "fullLoadTons": 1450
+  },
+  "dimensions": {
+    "lengthM": 79,
+    "beamM": 5.8,
+    "draughtM": 5.46
+  },
+  "machinery": {
+    "shaftHorsepower": 2750,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 15.75,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 146,
+    "enduranceNmi": 5800,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-type-95",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 50,
+  "submerged": {
+    "maxSpeedKnots": 19,
+    "enduranceNmi": 135,
+    "atKnots": 3,
+    "testDepthM": 110
+  },
+  "sources": [
+    "Wikipedia, \"I-201-class submarine\" (read 23 December 2026): 1,291 tons surfaced and 1,450 submerged; 79 by 5.8 m; 2,750 hp, 15.75 knots, 19 submerged on 5,000 hp; 5,800 nmi at 14 knots, 135 at 3 submerged; 110 m; four bow tubes, ten torpedoes, two 25 mm; about 50 men."
+  ],
+  "notes": "The fast boats. UNSURE, not found and so estimated: the draught, the oil and the engine rooms."
+}

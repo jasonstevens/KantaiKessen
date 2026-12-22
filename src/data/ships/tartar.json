@@ -1,0 +1,28 @@
+{
+  "name": "Tartar",
+  "class": "tribal-class",
+  "navy": "britain",
+  "commissioned": "1939-03-10",
+  "joins": {
+    "date": "1945-04-20",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1941-12-31"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tartar (F43)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Tartar\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_tribal.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 20 April 1945, an estimate. She was at Aden on 12 April (Mason), joined the station that month and was at sea with Force 63 on the 27th (the war diary); eight days are allowed for the passage. UNSURE. Radar, from Navypedia: Type 271 on almost all the class in 1941-42. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\"). A DATA LIMIT: the tribal-class is the Australian ships', near enough her 1945 self."
+}

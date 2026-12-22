@@ -1,0 +1,84 @@
+{
+  "name": "Crosley",
+  "navy": "unitedStates",
+  "type": "escort",
+  "asOf": "1944-10-22",
+  "displacement": {
+    "standardTons": 1450,
+    "fullLoadTons": 1810
+  },
+  "dimensions": {
+    "lengthM": 93.3,
+    "beamM": 11.3,
+    "draughtM": 4.2
+  },
+  "machinery": {
+    "shaftHorsepower": 12000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 23.6
+  },
+  "fuel": {
+    "tons": 361,
+    "enduranceNmi": 4940,
+    "atKnots": 15.3
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 3,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 204,
+  "carries": {
+    "troops": 162,
+    "cargoTons": 40
+  },
+  "sources": [
+    "Wikipedia, \"Crosley-class high speed transport\" (read 23 December 2026): converted from Rudderow-class destroyer escorts while building; one 5\"/38, three twin 40 mm, six 20 mm; 23.5 knots; 12 officers and 192 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 234-235: the TEV type (Rudderow) 306 ft by 37 ft, 13 ft 9 in at most; 1,450 tons standard and 1,810 full; 23.6 knots, 12,000 shp turbo-electric, two boilers; the hull and machinery only.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DE51 class (Buckley, the same machinery): 4,940 nmi at 15.3 knots on 361 tons of oil, as steamed in the war.",
+    "Wikipedia, \"Charles Lawrence-class high speed transport\" (read 23 December 2026): the sister class from the Buckley hull, accommodation for 162 troops; an APD could carry about 40 tons of cargo."
+  ],
+  "notes": "The Rudderows finished as fast transports. The hull, the displacement and the rooms are the rudderow class's: the conversion's own weight is not found. UNSURE, not found: the engine and boiler rooms, given as two and two on the unit system. The turret station is the rudderow class's."
+}

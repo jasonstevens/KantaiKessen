@@ -1,0 +1,28 @@
+{
+  "name": "Hiyo",
+  "class": "hiyo",
+  "navy": "japan",
+  "commissioned": "1942-07-31",
+  "joins": {
+    "date": "1942-07-31",
+    "base": "kobe",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1942-12-29"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-06-20",
+    "how": "Aerial torpedoes and petrol explosions, Battle of the Philippine Sea"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Hiyō\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Hiyo: Tabular Record of Movement\", https://www.combinedfleet.com/hiyo.htm, read 23 December 2026: her movements and her fate.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cv_junyo.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed. Radar: her record gives a second Type 21 in her docking of 26 February to 4 March 1943 but not the day of the first, which Navypedia puts late in 1942; it is taken from the end of her repairs at Kure on 29 December 1942 (UNSURE: her sister had hers in July). Fire in her generator room off Guadalcanal on 21 October 1942 had kept her from Santa Cruz."
+}

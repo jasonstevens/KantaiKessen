@@ -1,0 +1,13 @@
+{
+  "name": "Narwhal",
+  "class": "narwhal",
+  "navy": "unitedStates",
+  "commissioned": "1930-05-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up"
+  },
+  "sources": [
+    "Wikipedia, \"USS Narwhal (SS-167)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Dido class (five turrets, 1945)",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1944-12-14",
+  "displacement": {
+    "standardTons": 5600,
+    "fullLoadTons": 7515
+  },
+  "dimensions": {
+    "lengthM": 156.1,
+    "beamM": 15.4,
+    "draughtM": 5.54
+  },
+  "machinery": {
+    "shaftHorsepower": 62000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.25
+  },
+  "fuel": {
+    "tons": 1100,
+    "enduranceNmi": 5560,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 13,
+    "barbette": 13,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.161,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "B",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.218,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Q",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.268,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "X",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.773,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Y",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.825,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 7,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 7,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 530,
+  "sources": [
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (navypedia.org/ships/uk/brit_cr_dido.htm, read through the Internet Archive's copy of 10 November 2026, the site answering with a server error on 12 December 2026): the class's figures (5,600 t standard, 6,850 t full load as built, deep draught 5.11 m, 62,000 shp, 1,042-1,100 t oil, 5,560 miles at 15 knots; belt 76 mm, deck 51-25 mm, turrets up to 13 mm; complement 480-530), each ship's armament as completed and the modernizations by date.",
+    "Wikipedia, \"Dido-class cruiser\", and the works it cites (Raven and Roberts, British Cruisers of World War Two, 1980; Conway's; Friedman, British Cruisers, 2010): 32.25 knots, the complement of 487 and the deep-load draught of 16 ft 10 in (5.1 m) from the article's summary box, which gives the range as 4,850 miles at 11 knots."
+  ],
+  "notes": "Argonaut as she came east: five twin 5.25-inch, two quadruple pom-poms, seven twin Oerlikons from her American repair of 1943, and seven single (Navypedia: six added late in 1944 to the one left of five). Her Q turret came out in August 1945, too late for the war. Everything else as the dido-four-turret class, with its caveats."
+}

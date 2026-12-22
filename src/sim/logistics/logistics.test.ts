@@ -53,6 +53,15 @@ describe('what a war opens with', () => {
     const group = state.squadrons.filter(squadron => 'shipId' in squadron.home && squadron.home.shipId === 'essex')
     expect(group.reduce((sum, squadron) => sum + squadron.strength, 0)).toBeGreaterThan(80)
   })
+
+  it('brings out a carrier that only ferried aircraft with no squadron of her own', () => {
+    const state = war('1942-06-08', 'allies')
+    const activity = state.ships.find(ship => ship.id === 'activity')!
+    state.time = activity.elsewhere!.arrives!.time
+    updateShips(state, world.data)
+    expect(activity.base).toBe('trincomalee')
+    expect(state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === 'activity')).toBe(false)
+  })
 })
 
 describe('a formation made from others', () => {

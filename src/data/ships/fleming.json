@@ -1,0 +1,19 @@
+{
+  "name": "Fleming",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-18",
+  "joins": {
+    "date": "1943-12-10",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Fleming (DE-32)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She is given Pearl Harbor on 10 December 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Fleming (DE-32)\")."
+}

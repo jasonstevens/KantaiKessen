@@ -10,7 +10,7 @@ import type { Engagement, ShipBattle, ShipState, SightKind, SimState, World } fr
 import { actionEnds, actionGoesOn, doctrineOf } from '../unit/admiral.ts'
 import { type TaskForce, rejoinRoute } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
-import { isLand, segmentIsClear } from '../world/landMask.ts'
+import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type Weather, weatherAt } from '../world/weather.ts'
 import { condition, damageActive, damageStep, modelOf } from './damage.ts'
@@ -336,15 +336,15 @@ export function lookOut(state: SimState, world: World, engagement: Engagement, f
         if (!shipClass) continue
         const nmi = rangeYards(battle.position, watcher.battle.position) / YARDS_PER_NMI
         let how: SightKind | undefined
-        if (!screen.blocks(watcher.battle.position, battle.position)) {
-          let reach = reaches.get(shipClass.type)
-          if (reach === undefined) reaches.set(shipClass.type, (reach = fireRange(sightingRanges(height, watcher.side, shipClass.type, sky.light, sky.weather))))
-          if (nmi <= reach) how = 'eye'
-          else if (night && lit.has(ship.id) && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'eye'
-          // Behind a searchlight only the light can be seen: something to fire at, and nothing to range on.
-          else if (night && battle.searchlight !== undefined && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) how = 'flash'
-          else if (night && battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'flash'
-        }
+        let reach = reaches.get(shipClass.type)
+        if (reach === undefined) reaches.set(shipClass.type, (reach = fireRange(sightingRanges(height, watcher.side, shipClass.type, sky.light, sky.weather))))
+        if (nmi <= reach) how = 'eye'
+        else if (night && lit.has(ship.id) && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'eye'
+        // Behind a searchlight only the light can be seen: something to fire at, and nothing to range on.
+        else if (night && battle.searchlight !== undefined && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) how = 'flash'
+        else if (night && battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) how = 'flash'
+        // Smoke hides her: asked last, of the few near enough to be seen at all.
+        if (how && screen.blocks(watcher.battle.position, battle.position)) how = undefined
         if (how !== 'eye' && radarWorks) {
           const reach = Math.min(15, radarRangeNmi(radar.rangeNmi, shipClass.type))
           if (nmi <= reach && (nmi <= reach * LAND_BLINDS || !landBehind(world, watcher.battle.position, battle.position))) how = 'radar'
@@ -535,7 +535,7 @@ function moveUnderAirAttack(state: SimState, world: World, seconds: number, ship
       const now = condition(found.shipClass, found.model, ship.damage)
       const before = battle.position
       moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
-      if (battle.position !== before && !segmentIsClear(world.mask, before, battle.position)) {
+      if (battle.position !== before && distanceNmi(before, battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, battle.position)) {
         battle.position = before
         battle.speedKnots = 0
       }
@@ -602,7 +602,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         const before = battle.position
         moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
         // She would run aground: she is stopped short of the land, where she was.
-        if (battle.position !== before && !segmentIsClear(world.mask, before, battle.position)) {
+        if (battle.position !== before && distanceNmi(before, battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, battle.position)) {
           battle.position = before
           battle.speedKnots = 0
         }

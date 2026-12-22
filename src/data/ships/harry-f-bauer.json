@@ -1,0 +1,21 @@
+{
+  "name": "Harry F. Bauer",
+  "class": "robert-h-smith",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-22",
+  "joins": {
+    "date": "1944-12-12",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Harry F. Bauer (DD-738)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Harry F. Bauer (DD-738)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at San Diego on 12 December 1944 (Wikipedia, \"USS Harry F. Bauer (DD-738)\")."
+}

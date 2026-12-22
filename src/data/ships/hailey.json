@@ -1,0 +1,33 @@
+{
+  "name": "Hailey",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-30",
+  "joins": {
+    "date": "1943-12-20",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1943-09-30"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-09-30"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1943-09-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hailey (DD-556)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_fletcher.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She is given Pearl Harbor on 20 December 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Hailey (DD-556)\"). She left Seattle, where she was built, for Pearl Harbor on 13 December 1943. Navypedia: SC, SG and Mark 4 or Mark 12 as built."
+}

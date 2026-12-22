@@ -1,0 +1,40 @@
+{
+  "name": "Tuscaloosa",
+  "class": "tuscaloosa",
+  "navy": "unitedStates",
+  "commissioned": "1934-08-17",
+  "joins": {
+    "date": "1944-12-15",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1944-02-28"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-02-28"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1944-02-28"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1944-02-28"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tuscaloosa (CA-37)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Tuscaloosa (CA-37)\"); the day she passed it is worked back from her arrival.",
+    "Dictionary of American Naval Fighting Ships, \"Tuscaloosa (CA-37)\" (hyperwar copy, ibiblio.org/hyperwar/USN/ships/dafs/, read 23 December 2026)."
+  ],
+  "notes": "She is given San Diego on 15 December 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Tuscaloosa (CA-37)\"). She refitted at Philadelphia from September 1944, was there on 10 November, called briefly at San Diego and was at Ulithi in January 1945. UNSURE. Her radar is given as her sisters had it by 1944, from the end of her refit at New York in February 1944: by rule, not from her own record. UNSURE."
+}

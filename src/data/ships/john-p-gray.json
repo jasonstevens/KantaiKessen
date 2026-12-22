@@ -1,0 +1,21 @@
+{
+  "name": "John P. Gray",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-15",
+  "joins": {
+    "date": "1945-06-19",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS John P. Gray (DE-673)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS John P. Gray (DE-673)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at San Diego on 19 June 1945 (Wikipedia, \"USS John P. Gray (DE-673)\")."
+}

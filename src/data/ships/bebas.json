@@ -1,0 +1,23 @@
+{
+  "name": "Bebas",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-05-15",
+  "joins": {
+    "date": "1943-09-22",
+    "base": "espiritu-santo",
+    "fix": "estimated"
+  },
+  "canal": {
+    "date": "1943-09-01"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bebas (DE-10)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bebas (DE-10)\")."
+  ],
+  "notes": "She is given Espiritu Santo (Segond Channel) on 22 September 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Bebas (DE-10)\")."
+}

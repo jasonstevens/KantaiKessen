@@ -1,0 +1,21 @@
+{
+  "name": "Grady",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-11",
+  "joins": {
+    "date": "1944-12-04",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grady (DE-445)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Grady (DE-445)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at San Diego on 4 December 1944 (Wikipedia, \"USS Grady (DE-445)\")."
+}

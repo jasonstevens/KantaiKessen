@@ -1,0 +1,32 @@
+{
+  "name": "Langley",
+  "class": "independence",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-31",
+  "joins": {
+    "date": "1943-12-28",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1943-08-31"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-08-31"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to French Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Langley (CVL-27)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Langley (CVL-27)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Pearl Harbor on 28 December 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Langley (CVL-27)\"). She left Philadelphia for Pearl Harbor on 6 December 1943; Cowpens took 21 days over the same passage."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Trumpeter",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-08-04",
+  "joins": {
+    "date": "1945-07-30",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1943-08-04"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-08-04"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Returned to the US Navy; sold into merchant service"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Trumpeter (D09)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Trumpeter\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Colombo on 30 July 1945, the day she arrived (Mason). Radar, from Navypedia: SK and SG as built."
+}

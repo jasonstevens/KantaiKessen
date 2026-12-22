@@ -1,0 +1,89 @@
+{
+  "name": "K V",
+  "navy": "netherlands",
+  "type": "submarine",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 569,
+    "fullLoadTons": 649
+  },
+  "dimensions": {
+    "lengthM": 57.31,
+    "beamM": 5.6,
+    "draughtM": 3.82
+  },
+  "machinery": {
+    "shaftHorsepower": 1200,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 13.5,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 60,
+    "enduranceNmi": 3500,
+    "atKnots": 11
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rnln-8-8cm-45-no-2",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rnln-53cm-v-53",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 2
+    },
+    {
+      "torpedo": "rnln-53cm-v-53",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 2
+    },
+    {
+      "torpedo": "rnln-53cm-v-53",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 31,
+  "submerged": {
+    "maxSpeedKnots": 8,
+    "enduranceNmi": 25,
+    "atKnots": 8,
+    "testDepthM": 40
+  },
+  "sources": [
+    "Wikipedia, \"K V-class submarine\" (read 23 December 2026): 569 tons surfaced and 649 submerged; 57.31 by 5.60 m, 3.82 m; 1,200 hp, 13.5 knots, 8 submerged; 3,500 nmi at 11 knots, 25 at 8 submerged; 40 m; six 45 cm tubes, two forward, two aft and two outside, one 75 mm; 31 men."
+  ],
+  "notes": "K VII, the last in commission. A DATA LIMIT, as for the k-viii class: her tubes were 45 cm, and the 53 cm torpedo stands for the Dutch 45 cm one; and the 88 mm gun stands for her 75 mm. UNSURE, not found and so estimated: the oil, the reloads and the engine rooms."
+}

@@ -1,0 +1,106 @@
+{
+  "name": "Somers",
+  "navy": "unitedStates",
+  "type": "destroyer",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 2047,
+    "fullLoadTons": 2767
+  },
+  "dimensions": {
+    "lengthM": 116.1,
+    "beamM": 11.3,
+    "draughtM": 3.78
+  },
+  "machinery": {
+    "shaftHorsepower": 52000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 37
+  },
+  "fuel": {
+    "tons": 627,
+    "enduranceNmi": 7500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    },
+    {
+      "name": "2",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 35
+    },
+    {
+      "name": "3",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 35
+    },
+    {
+      "name": "4",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 3,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 294,
+  "sources": [
+    "Navypedia, \"SOMERS destroyer leaders\", https://www.navypedia.org/ships/usa/us_dd_somers.htm (read through the Internet Archive, 22 December 2026): 2,047 tons standard and 2,767 full; 116.1 m overall by 11.3 m, 3.78 m; two shafts, four boilers, 52,000 hp, 37 knots; 627 tons of oil, 7,500 nmi at 15 knots; four twin 5-inch, two quadruple 1.1-inch, three quadruple torpedo tubes on the centreline and no spare torpedoes; 294 men.",
+    "Wikipedia, \"Somers-class destroyer\" (read 23 December 2026), which has 1,840 tons standard and 7,020 nmi at 12 knots."
+  ],
+  "notes": "Warrington and Sampson, the leaders that followed the porter class with a third bank of tubes and no reloads. As built: the Oerlikons and twin 40 mm of 1942, and the 5-inch mount and bank of tubes given up for them, are not modelled. The mounts' stations, their greatest elevation and the engine and boiler rooms are the porter class's. UNSURE."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Visigoth",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-03-09",
+  "joins": {
+    "date": "1945-04-01",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Visigoth (P76)\", and the works it cites: fate from the article's summary box.",
+    "Wikipedia, \"List of submarines of World War II\": her commissioning.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 27, read 23 December 2026.",
+    "Royal Navy Research Archive, \"East Indies Fleet: Warships\" (royalnavyresearcharchive.org.uk/BPF-EIF/EIF_Ships.htm): her place in the fleet, read 23 December 2026."
+  ],
+  "notes": "She is given Colombo on 1 April 1945, an estimate. She was under repair at Malta in November 1944 when her sisters were sent east (Hezlet), and is listed in the East Indies Fleet (the Royal Navy Research Archive), with no day. UNSURE: four months are allowed for the repair and the passage."
+}

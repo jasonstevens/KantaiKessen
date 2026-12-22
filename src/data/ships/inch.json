@@ -1,0 +1,23 @@
+{
+  "name": "Inch",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-08",
+  "joins": {
+    "date": "1945-07-31",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "canal": {
+    "date": "1945-07-23"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Inch (DE-146)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Inch (DE-146)\")."
+  ],
+  "notes": "She is given San Diego on 31 July 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Inch (DE-146)\")."
+}

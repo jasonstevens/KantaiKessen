@@ -35,7 +35,7 @@
       "angleOfFallDegrees": 1.96,
       "strikingVelocityMps": 705.4,
       "sidePenetrationMm": 744,
-      "deckPenetrationMm": 14
+      "deckPenetrationMm": 15
     },
     {
       "rangeYards": 5000,
@@ -62,7 +62,7 @@
       "angleOfFallDegrees": 3.72,
       "strikingVelocityMps": 665.1,
       "sidePenetrationMm": 692,
-      "deckPenetrationMm": 27
+      "deckPenetrationMm": 28
     },
     {
       "rangeYards": 8000,
@@ -151,7 +151,7 @@
       "timeOfFlightSeconds": 24.48,
       "angleOfFallDegrees": 11.96,
       "strikingVelocityMps": 548.6,
-      "sidePenetrationMm": 536,
+      "sidePenetrationMm": 537,
       "deckPenetrationMm": 80
     },
     {
@@ -350,7 +350,7 @@
       "angleOfFallDegrees": 44.34,
       "strikingVelocityMps": 476.3,
       "sidePenetrationMm": 311,
-      "deckPenetrationMm": 261
+      "deckPenetrationMm": 260
     },
     {
       "rangeYards": 40000,
@@ -368,7 +368,7 @@
       "angleOfFallDegrees": 48.64,
       "strikingVelocityMps": 489.9,
       "sidePenetrationMm": 292,
-      "deckPenetrationMm": 291
+      "deckPenetrationMm": 290
     },
     {
       "rangeYards": 42000,

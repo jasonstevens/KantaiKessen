@@ -1,0 +1,23 @@
+{
+  "name": "Billfish",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-20",
+  "joins": {
+    "date": "1943-08-01",
+    "base": "brisbane",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1943-07-06"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Billfish (SS-286)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Billfish (SS-286)\")."
+  ],
+  "notes": "She was at Brisbane on 1 August 1943 (Wikipedia, \"USS Billfish (SS-286)\")."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Yasoshima",
+  "class": "yasoshima",
+  "navy": "japan",
+  "commissioned": "1944-06-10",
+  "joins": {
+    "date": "1944-06-10",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-25",
+    "how": "Aircraft from Ticonderoga and Langley west of Luzon"
+  },
+  "sources": [
+    "Wikipedia, \"Chinese cruiser Ping Hai\", and the works it cites: her commissioning as an escort from its text, and fate from its summary box."
+  ],
+  "notes": "The Chinese cruiser Ping Hai, raised in 1938 and rebuilt as an escort by June 1944; she put to sea for operations on 25 September 1944. UNSURE: the yard is not in the sources read, and Kure stands for it. Both ships had search radar by the class's article, which names no set, so none is given."
+}

@@ -1,5 +1,5 @@
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon } from './extent.ts'
-import { type Position, distanceNmi, interpolate } from './geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi } from './geometry.ts'
 
 /**
  * The land mask the simulation routes and grounds by, in two levels. The chart is cut into blocks of 1/12° (about
@@ -393,6 +393,21 @@ export function isLand(mask: LandMask, lat: number, lon: number): boolean {
   return fineCellIsLand(mask, fineCol(lon), fineRow(lat))
 }
 
+/** The grids a line is walked on: blocks, any with a coast in it counting as land; cells, whole cells of land only; fine cells. */
+type Grid = 'blocks' | 'cells' | 'fine'
+
+/** Whether the line last walked on the grid of cells entered a cut cell. */
+let enteredCut = false
+
+function touchesAt(mask: LandMask, grid: Grid, col: number, row: number): boolean {
+  if (grid === 'blocks') return blockAt(mask, col, row) !== SEA_BLOCK
+  if (grid === 'fine') return fineCellIsLand(mask, col, row)
+  if (!cellIsLand(mask, col, row)) return false
+  if (!cellIsCut(mask, col, row)) return true
+  enteredCut = true
+  return false
+}
+
 /** A line crossing within this much of a grid corner (in squares) is taken to pass through the corner itself. */
 const CORNER = 1e-9
 
@@ -401,7 +416,7 @@ const CORNER = 1e-9
  * square of the grid the line enters is checked. A line through a corner counts both squares beside it, so it can't
  * slip between two squares of land that meet only at their corners.
  */
-function lineTouches(x0: number, y0: number, x1: number, y1: number, landAt: (col: number, row: number) => boolean): boolean {
+function lineTouches(mask: LandMask, grid: Grid, x0: number, y0: number, x1: number, y1: number): boolean {
   let col = Math.floor(x0)
   let row = Math.floor(y0)
   const endCol = Math.floor(x1)
@@ -416,12 +431,12 @@ function lineTouches(x0: number, y0: number, x1: number, y1: number, landAt: (co
   let nextRow = dy === 0 ? Infinity : (dy > 0 ? row + 1 - y0 : y0 - row) * perRow
   // Each pass enters one more square; a chord is some tens of them at most.
   for (let guard = 0; guard < 10000; guard++) {
-    if (landAt(col, row)) return true
+    if (touchesAt(mask, grid, col, row)) return true
     if (col === endCol && row === endRow) return false
     if (Math.min(nextCol, nextRow) > 1) return false
     if (Math.abs(nextCol - nextRow) < CORNER) {
       // Through a corner: both squares beside it, then the one across it.
-      if (landAt(col + stepCol, row) || landAt(col, row + stepRow)) return true
+      if (touchesAt(mask, grid, col + stepCol, row) || touchesAt(mask, grid, col, row + stepRow)) return true
       col += stepCol
       row += stepRow
       nextCol += perCol
@@ -458,39 +473,84 @@ function gridY(position: Position): number {
  * cells first, and only if the piece enters a cut cell, the whole piece again on the grid of fine cells.
  */
 function pieceTouches(mask: LandMask, x0: number, y0: number, x1: number, y1: number): boolean {
-  let cut = false
-  const land = lineTouches(x0, y0, x1, y1, (col, row) => {
-    if (!cellIsLand(mask, col, row)) return false
-    if (cellIsCut(mask, col, row)) {
-      cut = true
-      return false
-    }
-    return true
-  })
-  if (land) return true
-  if (!cut) return false
-  return lineTouches(x0 * FINE_PER_CELL, y0 * FINE_PER_CELL, x1 * FINE_PER_CELL, y1 * FINE_PER_CELL, (col, row) => fineCellIsLand(mask, col, row))
+  enteredCut = false
+  if (lineTouches(mask, 'cells', x0, y0, x1, y1)) return true
+  if (!enteredCut) return false
+  return lineTouches(mask, 'fine', x0 * FINE_PER_CELL, y0 * FINE_PER_CELL, x1 * FINE_PER_CELL, y1 * FINE_PER_CELL)
 }
 
 /** Whether the great circle between two positions stays on water. */
 export function segmentIsClear(mask: LandMask, from: Position, to: Position): boolean {
   const nmi = distanceNmi(from, to)
   const steps = Math.max(1, Math.ceil(nmi / CHORD_NMI))
+  // As `interpolate`, the way there worked out once.
+  const bearing = nmi < 1e-9 ? 0 : bearingDegrees(from, to)
+  const partWay = (fraction: number): Position => (nmi < 1e-9 ? to : destination(from, bearing, nmi * fraction))
   let previous = from
   for (let step = 1; step <= steps; step++) {
-    const point = step === steps ? to : interpolate(from, to, step / steps)
+    const point = step === steps ? to : partWay(step / steps)
     // Blocks first: a chord over nothing but open sea needs no look at cells, and most chords are that.
-    const nearLand = lineTouches(gridX(previous) / CELLS_PER_BLOCK, gridY(previous) / CELLS_PER_BLOCK, gridX(point) / CELLS_PER_BLOCK, gridY(point) / CELLS_PER_BLOCK, (col, row) => blockAt(mask, col, row) !== SEA_BLOCK)
+    const nearLand = lineTouches(mask, 'blocks', gridX(previous) / CELLS_PER_BLOCK, gridY(previous) / CELLS_PER_BLOCK, gridX(point) / CELLS_PER_BLOCK, gridY(point) / CELLS_PER_BLOCK)
     if (nearLand) {
       const fine = Math.max(1, Math.ceil(nmi / steps / COAST_CHORD_NMI))
       let near = previous
       for (let part = 1; part <= fine; part++) {
-        const next = part === fine ? point : interpolate(from, to, (step - 1 + part / fine) / steps)
+        const next = part === fine ? point : partWay((step - 1 + part / fine) / steps)
         if (pieceTouches(mask, gridX(near), gridY(near), gridX(next), gridY(next))) return false
         near = next
       }
     }
     previous = point
+  }
+  return true
+}
+
+/** Whether any of the blocks from one column and row to another, both counted, has sea in it. */
+export function anySea(mask: LandMask, firstCol: number, firstRow: number, lastCol: number, lastRow: number): boolean {
+  for (let row = Math.max(0, firstRow); row <= Math.min(BLOCK_ROWS - 1, lastRow); row++) {
+    for (let col = Math.max(0, firstCol); col <= Math.min(BLOCK_COLS - 1, lastCol); col++) if (mask.blocks[row * BLOCK_COLS + col] !== LAND_BLOCK) return true
+  }
+  return false
+}
+
+/** Open water is looked for this many cells out from a place, no further. */
+const SEA_ROUND_CELLS = 16
+/** Kept for so many cells, each in the one place its number falls to. */
+const SEA_ROUNDS = 1 << 12
+interface SeaRound {
+  /** The cell each entry is for, plus one. */
+  cell: Int32Array
+  out: Uint8Array
+}
+const seaRounds = new WeakMap<LandMask, SeaRound>()
+
+/**
+ * How many miles round a place are certainly all water, up to about four, and nought close to land: for ships in action
+ * to tell cheaply, second after second, that no land is near enough to matter. A cell the coast cuts counts as land, so
+ * it never says water where `isLand` or `segmentIsClear` would find land.
+ */
+export function seaRoundNmi(mask: LandMask, at: Position): number {
+  const col = cellCol(at.lon)
+  const row = cellRow(at.lat)
+  if (col < SEA_ROUND_CELLS || col >= CELL_COLS - SEA_ROUND_CELLS || row < SEA_ROUND_CELLS || row >= CELL_ROWS - SEA_ROUND_CELLS) return 0
+  let known = seaRounds.get(mask)
+  if (!known) seaRounds.set(mask, (known = { cell: new Int32Array(SEA_ROUNDS), out: new Uint8Array(SEA_ROUNDS) }))
+  const cell = row * CELL_COLS + col
+  const place = cell % SEA_ROUNDS
+  if (known.cell[place] !== cell + 1) {
+    let out = 0
+    while (out <= SEA_ROUND_CELLS && ringIsSea(mask, col, row, out)) out++
+    known.cell[place] = cell + 1
+    known.out[place] = Math.max(0, out - 1)
+  }
+  // From anywhere in the middle cell, whole cells of water every way; a cell is narrower east and west away from the equator.
+  return (known.out[place] as number) * (60 / CELLS_PER_DEGREE) * Math.cos((Math.min(89, Math.abs(at.lat) + 0.1) * Math.PI) / 180) * 0.98
+}
+
+/** Whether the cells so many out from one, all round it, are whole cells of water. */
+function ringIsSea(mask: LandMask, col: number, row: number, out: number): boolean {
+  for (let along = -out; along <= out; along++) {
+    if (cellIsLand(mask, col + along, row - out) || cellIsLand(mask, col + along, row + out) || cellIsLand(mask, col - out, row + along) || cellIsLand(mask, col + out, row + along)) return false
   }
   return true
 }

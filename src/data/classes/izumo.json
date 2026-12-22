@@ -1,0 +1,86 @@
+{
+  "name": "Izumo",
+  "navy": "japan",
+  "type": "escort",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 9503,
+    "fullLoadTons": 10305
+  },
+  "dimensions": {
+    "lengthM": 132.28,
+    "beamM": 20.94,
+    "draughtM": 7.26
+  },
+  "machinery": {
+    "shaftHorsepower": 7000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 16
+  },
+  "fuel": {
+    "tons": 1551,
+    "enduranceNmi": 7000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 178,
+    "deck": 63,
+    "turretFace": 160,
+    "barbette": 152,
+    "conningTower": 356
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "Fore",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "After",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 672,
+  "sources": [
+    "Wikipedia, \"Izumo-class cruiser\" (read 23 December 2026): 9,423 to 9,503 tonnes; 132.28 by 20.94 m, 7.21 to 7.26 m; 1,551 t of coal; belt 89 to 178 mm, deck 63, turrets 160, barbettes 152, conning tower 356; two twin 8 in; the tubes and main-deck 6 in guns gone in 1930-31; new boilers in 1930-35, 7,000 ihp and 16 knots; 672 men."
+  ],
+  "notes": "Izumo and Iwate, the Russian war's armoured cruisers. She is an escort in the data, not a heavy cruiser: her rating in December 1941 was coast defence ship (kaibokan), the word the later escorts took, and at 16 knots she could not have kept company with the fleet a cruiser joins (Claude's call). Eight of the fourteen 6-inch guns were on the upper deck and are taken as left; the four 3-inch guns are counted with the 8 cm. The two twin 12.7 cm that replaced the 8-inch in the spring of 1945 are not given. UNSURE, estimated: the full load, and the endurance, which is the design's with the old boilers. UNSURE: the machinery rooms. Gun stations are judged from her profile, not measured from plans."
+}

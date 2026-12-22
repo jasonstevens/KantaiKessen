@@ -1,0 +1,29 @@
+{
+  "name": "Pathfinder",
+  "class": "p-class",
+  "navy": "britain",
+  "commissioned": "1942-04-13",
+  "joins": {
+    "date": "1944-01-28",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1942-04-13"
+    }
+  ],
+  "fate": {
+    "kind": "constructiveLoss",
+    "date": "1945-02-11",
+    "how": "Near miss by aircraft off Akyab; not repaired"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Pathfinder (G10)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Pathfinder\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_o_p.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, December 1943 to April 1944, read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 28 January 1944, the day she arrived (the Eastern Fleet's war diary, with Illustrious and the battleships). Radar, from Navypedia: Type 271 as built on some of the class, \"presumably\". UNSURE: whether she was one of them."
+}

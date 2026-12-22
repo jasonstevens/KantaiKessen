@@ -4,8 +4,9 @@ import { sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy, ShippingPractice } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../world/extent.ts'
 import { type Position, distanceNmi, interpolate } from '../world/geometry.ts'
-import type { LandMask } from '../world/landMask.ts'
+import { BLOCKS_PER_DEGREE, BLOCK_COLS, BLOCK_ROWS, LAND_BLOCK, type LandMask, anySea } from '../world/landMask.ts'
 import { findRoute } from '../world/pathfinding.ts'
 
 /**
@@ -182,6 +183,9 @@ interface Day {
   prices: Map<string, Priced | null>
   guesses: Map<string, number>
   squares: Map<number, number>
+  /** The waters merchant ships may come to each place through, by its position, and what they were worked out from. */
+  approaches: Map<string, ReadonlySet<number> | null>
+  waters: Map<number, 'land' | 'open' | 'shut'>
 }
 
 /** By the picture they were made from: a new picture each day, and so new prices. */
@@ -227,10 +231,14 @@ function netOf(state: SimState, world: World, side: Side, from: Position, to: Po
     const at = world.data.bases[base.id]?.position
     if (at && base.side === side && !base.ashore && base.id !== fromId && base.id !== toId && distanceNmi(from, at) + distanceNmi(at, to) <= most) nodes.push({ id: base.id, at })
   }
+  return { nodes, straight: nodes.map(a => nodes.map(b => (a === b ? Infinity : distanceNmi(a.at, b.at)))), day: dayOf(state, side), byLosses }
+}
+
+function dayOf(state: SimState, side: Side): Day {
   const { dangers } = state.estimates[side]
-  const day: Day = days.get(dangers) ?? { prices: new Map(), guesses: new Map(), squares: new Map() }
+  const day: Day = days.get(dangers) ?? { prices: new Map(), guesses: new Map(), squares: new Map(), approaches: new Map(), waters: new Map() }
   days.set(dangers, day)
-  return { nodes, straight: nodes.map(a => nodes.map(b => (a === b ? Infinity : distanceNmi(a.at, b.at)))), day, byLosses }
+  return day
 }
 
 const isPassing = (a: Node, b: Node): boolean => a.id === '<' || b.id === '>'
@@ -334,6 +342,155 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
   }
   const route = best && passingOff(world, from, best)
   return route ? { route, nmi: lengthOf(from, route), ...along(state, side, from, route, to, byLosses, ownEnd) } : straightOn
+}
+
+/** The approaches to a place are followed over squares of the chart this many a degree across, which is so many blocks. */
+const WATERS_PER_DEGREE = 4
+const WATER_BLOCKS = 3
+const WATER_COLS = (CHART_EAST - CHART_WEST) * WATERS_PER_DEGREE
+const WATER_ROWS = (CHART_NORTH - CHART_SOUTH) * WATERS_PER_DEGREE
+const WATER_NMI = 15
+/** From the middle of such a square no place in it is further off than this. */
+const WATER_HALF_NMI = 11
+/** Past so many squares the approaches are taken to be open: the ways are looked for one by one. */
+const APPROACHES_MOST = 6000
+
+/**
+ * Whether every way by sea from one place to another is sure to be `refused`: the enemy's fields shut its approaches off
+ * all round. It costs next to nothing beside finding the ways to tell so. It errs only one way: false says nothing.
+ */
+export function isShutOff(state: SimState, world: World, side: Side, from: Position, to: Position): boolean {
+  const day = dayOf(state, side)
+  const key = `${to.lat},${to.lon}`
+  let near = day.approaches.get(key)
+  if (near === undefined) day.approaches.set(key, (near = approachesTo(state, world, side, day, to)))
+  if (near === null) return false
+  const start = waterAt(from)
+  if (near.has(start)) return false
+  for (const water of near) if (inOneStride(world, water, start)) return false
+  return true
+}
+
+const waterAt = (at: Position): number => {
+  const col = Math.floor((chartLon(at.lon) - CHART_WEST) * WATERS_PER_DEGREE)
+  return Math.floor((CHART_NORTH - at.lat) * WATERS_PER_DEGREE) * WATER_COLS + col
+}
+
+const middleOf = (water: number): Position => ({
+  lat: CHART_NORTH - (Math.floor(water / WATER_COLS) + 0.5) / WATERS_PER_DEGREE,
+  lon: fromChartLon(CHART_WEST + ((water % WATER_COLS) + 0.5) / WATERS_PER_DEGREE),
+})
+
+/**
+ * Whether a ship might go straight by sea from somewhere in one square to somewhere in another with the danger not asked
+ * for between: near enough, and with sea in or beside each square the line between their middles crosses.
+ */
+function inOneStride(world: World, a: number, b: number): boolean {
+  const [ax, ay] = [a % WATER_COLS, Math.floor(a / WATER_COLS)]
+  const [bx, by] = [b % WATER_COLS, Math.floor(b / WATER_COLS)]
+  if (Math.abs(ay - by) * WATER_NMI > SAMPLE_NMI + 2 * WATER_HALF_NMI || distanceNmi(middleOf(a), middleOf(b)) > SAMPLE_NMI + 2 * WATER_HALF_NMI) return false
+  const steps = Math.max(Math.abs(ax - bx), Math.abs(ay - by))
+  for (let step = 1; step < steps; step++) {
+    const x = Math.round(ax + ((bx - ax) * step) / steps)
+    const y = Math.round(ay + ((by - ay) * step) / steps)
+    // The line itself lies within a square of the one between the middles.
+    if (!anySea(world.mask, (x - 1) * WATER_BLOCKS, (y - 1) * WATER_BLOCKS, (x + 2) * WATER_BLOCKS - 1, (y + 2) * WATER_BLOCKS - 1)) return false
+  }
+  return joinedNear(world, a).has(b)
+}
+
+/** For each mask, the squares joined by sea to each square asked about within one stride of it. */
+const joinedWaters = new WeakMap<LandMask, Map<number, ReadonlySet<number>>>()
+
+/** Told by the mask's blocks, so that the two coasts of an isthmus aren't taken for one water. Always the same for a mask, so kept. */
+function joinedNear(world: World, water: number): ReadonlySet<number> {
+  let all = joinedWaters.get(world.mask)
+  if (!all) joinedWaters.set(world.mask, (all = new Map()))
+  let joined = all.get(water)
+  if (joined) return joined
+  const { blocks } = world.mask
+  const [left, top] = [(water % WATER_COLS) * WATER_BLOCKS, Math.floor(water / WATER_COLS) * WATER_BLOCKS]
+  const down = Math.ceil((SAMPLE_NMI * BLOCKS_PER_DEGREE) / 60) + 1
+  const across = Math.ceil(down / Math.max(0.2, Math.cos(((Math.abs(middleOf(water).lat) + 2) * Math.PI) / 180)))
+  const [west, east] = [Math.max(0, left - across), Math.min(BLOCK_COLS - 1, left + WATER_BLOCKS - 1 + across)]
+  const [north, south] = [Math.max(0, top - down), Math.min(BLOCK_ROWS - 1, top + WATER_BLOCKS - 1 + down)]
+  const width = east - west + 1
+  const seen = new Uint8Array(width * (south - north + 1))
+  const found = new Set<number>()
+  const queue: number[] = []
+  const visit = (col: number, row: number): void => {
+    const place = (row - north) * width + col - west
+    if (seen[place] === 1 || blocks[row * BLOCK_COLS + col] === LAND_BLOCK) return
+    seen[place] = 1
+    queue.push(place)
+    found.add(Math.floor(row / WATER_BLOCKS) * WATER_COLS + Math.floor(col / WATER_BLOCKS))
+  }
+  for (let row = top; row < top + WATER_BLOCKS; row++) for (let col = left; col < left + WATER_BLOCKS; col++) visit(col, row)
+  while (queue.length > 0) {
+    const place = queue.pop() as number
+    const col = (place % width) + west
+    const row = Math.floor(place / width) + north
+    for (let y = Math.max(north, row - 1); y <= Math.min(south, row + 1); y++) for (let x = Math.max(west, col - 1); x <= Math.min(east, col + 1); x++) visit(x, y)
+  }
+  joined = found
+  all.set(water, joined)
+  return joined
+}
+
+/**
+ * The squares a way to a place that isn't refused may be in when the danger along it is asked for, or null where they
+ * are too many to follow. It is asked for every `SAMPLE_NMI` at the most, and wherever the way turns (`along`), so
+ * between one asking and the next a way may go straight across water that is shut.
+ */
+function approachesTo(state: SimState, world: World, side: Side, day: Day, to: Position): ReadonlySet<number> | null {
+  const fields = state.estimates[side].dangers.filter(danger => danger.kind === 'field')
+  // Without the end's own leave, whether any place in a square may be passed.
+  const kindOf = (water: number): 'land' | 'open' | 'shut' => {
+    let kind = day.waters.get(water)
+    if (kind) return kind
+    const col = (water % WATER_COLS) * WATER_BLOCKS
+    const row = Math.floor(water / WATER_COLS) * WATER_BLOCKS
+    if (!anySea(world.mask, col, row, col + WATER_BLOCKS - 1, row + WATER_BLOCKS - 1)) kind = 'land'
+    else {
+      const middle = middleOf(water)
+      let least = 0
+      for (const { at, reachNmi, size } of fields) least += size * Math.max(0, 1 - (distanceNmi(at, middle) + WATER_HALF_NMI) / reachNmi)
+      kind = least < NO_GO + 1e-6 ? 'open' : 'shut'
+    }
+    day.waters.set(water, kind)
+    return kind
+  }
+  const isOpen = (water: number): boolean => kindOf(water) === 'open' || distanceNmi(middleOf(water), to) <= OWN_END_NMI + WATER_HALF_NMI
+  const open = new Set([waterAt(to)])
+  const down = Math.floor((SAMPLE_NMI + 2 * WATER_HALF_NMI) / WATER_NMI)
+  // A set gives back what is added to it as it is gone through.
+  for (const water of open) {
+    if (open.size > APPROACHES_MOST) return null
+    const beside = besideWater(water).filter(next => kindOf(next) !== 'land')
+    for (const next of beside) if (isOpen(next)) open.add(next)
+    // With open water all round it, whatever is further off is reached from there.
+    if (beside.every(isOpen)) continue
+    const [col, row] = [water % WATER_COLS, Math.floor(water / WATER_COLS)]
+    const across = Math.ceil(down / Math.max(0.2, Math.cos(((Math.abs(middleOf(water).lat) + 2) * Math.PI) / 180)))
+    for (let y = Math.max(0, row - down); y <= Math.min(WATER_ROWS - 1, row + down); y++) {
+      for (let x = Math.max(0, col - across); x <= Math.min(WATER_COLS - 1, col + across); x++) {
+        const next = y * WATER_COLS + x
+        if (!open.has(next) && kindOf(next) !== 'land' && isOpen(next) && inOneStride(world, water, next)) open.add(next)
+      }
+    }
+  }
+  return open
+}
+
+/** The squares touching one, side or corner, on the chart. */
+function besideWater(water: number): number[] {
+  const col = water % WATER_COLS
+  const row = (water - col) / WATER_COLS
+  const beside: number[] = []
+  for (let y = Math.max(0, row - 1); y <= Math.min(WATER_ROWS - 1, row + 1); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(WATER_COLS - 1, col + 1); x++) if (x !== col || y !== row) beside.push(y * WATER_COLS + x)
+  }
+  return beside
 }
 
 /** The way along a chain of legs, each base turned at passed off: from a point on the way to it to a point on the way from it. */

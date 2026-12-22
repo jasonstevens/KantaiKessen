@@ -188,6 +188,17 @@ describe('the simulation', () => {
     advance(restored, world, 3000)
     expect(JSON.stringify(restored)).toBe(JSON.stringify(original))
   })
+
+  it('plays on identically from a save where nothing has been worked out yet', () => {
+    // Over the staffs' day, when they look for most of their ways.
+    const original = play(7, 2820)
+    const restored = JSON.parse(JSON.stringify(original)) as SimState
+    // What routes are found by is kept by mask: this one's is still to be worked out, as in a game just loaded.
+    const cold = { ...world, mask: { ...world.mask } }
+    advance(original, world, 120)
+    advance(restored, cold, 120)
+    expect(JSON.stringify(restored)).toBe(JSON.stringify(original))
+  }, 120_000)
 })
 
 describe('fuel', () => {
