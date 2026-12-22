@@ -255,9 +255,9 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
 2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Ark Royal (from FM 30-51's black plan of 1941, at under two pixels to the foot: her flight deck, sponsons, guns and the island's outline are the plan's, her lifts added from a photograph and her heights the side view's corrected to a broadside photograph, short of a full tracing as the print draws no levels within the island and nothing on her deck), Asashio (Kagero, Yugumo),
-   Alaska, Allen M. Sumner (Gearing, the Sumners' record lengthened 14 feet amidships, having no plan of her own), Atlanta, Australia (from John Brown's 1928 as-fitted plans, brought to 1942 by her refits), Balao (Gato, Tench, each with her own deck gun; Sand Lance's booklet of 1943, her hull measured off the plan's outline by hand), Baltimore, Barnegat (from her booklet of general plans of 1943, with the three 5-inch guns it draws), Bathurst (from Goulburn's general arrangement as fitted, with her 20 mm of 1944), Benson (Gleaves), Bogue (Ruler, the same hull built for the Royal Navy, drawn as Bogue without her longer flight deck), Buckley (Cannon, Edsall), Canberra (Australia's record with her own 1942 differences, having no plan of her own), Casablanca (from Thetis Bay's booklet of general plans of 1945, its light guns of 1944-45 drawn for the whole war), Chitose, Clemson (Wickes, the same flush-decker; from FM 30-50's line plan of the "Flush Deck Class", her hull measured off the plan's outline by hand, drawn in her destroyer fit of 1941 all war: her sisters converted to fast transports and auxiliaries are not drawn as converted), Cimarron (Suamico, Kennebec, each at her own length and beam with her own guns; from Cimarron's general arrangement of 1939, her four 5-inch drawn and the light guns of 1942-45 not), Cleveland (and the class's first ships as completed in 1942-43, with the later 40 mm taken off), Essex, Evarts, Farragut, Fubuki, Furutaka, Graf Zeppelin (as the 1942 design would have completed her: ONI 204's estimated card of September 1942, its island moved forward and its lifts replaced by those of her overhead photograph of February 1942, the 1942 additions and the guns the card doesn't place put on from her written record, all marked), Gridley (Bagley, Benham,
+   Alaska, Allen M. Sumner (Gearing, the Sumners' record lengthened 14 feet amidships, having no plan of her own), Atlanta, Australia (from John Brown's 1928 as-fitted plans, brought to 1942 by her refits), Balao (Gato, Tench, each with her own deck gun; Sand Lance's booklet of 1943, her hull measured off the plan's outline by hand), Baltimore, Barnegat (from her booklet of general plans of 1943, with the three 5-inch guns it draws), Bathurst (from Goulburn's general arrangement as fitted, with her 20 mm of 1944), Benson (Gleaves), Bogue (Ruler, the same hull built for the Royal Navy, drawn as Bogue without her longer flight deck), Buckley, Canberra (Australia's record with her own 1942 differences, having no plan of her own), Casablanca (from Thetis Bay's booklet of general plans of 1945, its light guns of 1944-45 drawn for the whole war), Chitose, Clemson (Wickes, the same flush-decker; from FM 30-50's line plan of the "Flush Deck Class", her hull measured off the plan's outline by hand, drawn in her destroyer fit of 1941 all war: her sisters converted to fast transports and auxiliaries are not drawn as converted), Cimarron (Suamico, Kennebec, each at her own length and beam with her own guns; from Cimarron's general arrangement of 1939, her four 5-inch drawn and the light guns of 1942-45 not), Cleveland (and the class's first ships as completed in 1942-43, with the later 40 mm taken off), Essex, Evarts, Farragut, Fubuki, Furutaka, Graf Zeppelin (as the 1942 design would have completed her: ONI 204's estimated card of September 1942, its island moved forward and its lifts replaced by those of her overhead photograph of February 1942, the 1942 additions and the guns the card doesn't place put on from her written record, all marked), Gridley (Bagley, Benham,
    Sims), Hatsuharu, Hobart (Perth's record with her own differences of 1941 and 1942, having no plan of her own), Illustrious (Indomitable), Independence, Iowa, Kaga (her flight deck traced from a corrected overhead photograph of about 1936, the rest still from her written record), Kaichu and Kaidai (each type drawn as ONI 222-J's plan of one of them, its breadths narrowed to the recorded beam), Ise as a hybrid carrier, Kent, Leander, Liberty ship (the Maritime Commission's capacity plan of 1941; her guns from its battery table, her upper house tiers' breadths and boats judged), London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma),
-   New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Prinz Eugen (from ONI 204's halftone sheet of August 1942, too coarse to show her light guns), Revenge, Rudderow (John C. Butler; the Buckleys' record with their 5-inch guns and lower bridge, having no plan of their own),
+   New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Prinz Eugen (from ONI 204's halftone sheet of August 1942, too coarse to show her light guns), Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shinano (everything her Imperial Navy general arrangement draws, the island checked against her trials photograph; no source found draws her guns, so none are drawn), Shiratsuyu, Soryu (her flight deck traced from a corrected Midway B-17 photograph, shared with Hiryu; the Unryu class's hull; her island and funnels from her trials photograph), Tacoma (from Pocatello's booklet of general plans of 1944, two deck plates joined), Taiho, Tennessee as rebuilt (California), Tenryu, Type B (the B2 and B3 drawn as the B1; breadths narrowed as Kaidai's),
    Type C escort (ONI 222-J's sheet of June 1945; her depth charge throwers, boats and radar left out), Type D escort (her own ONI 222-J sheet, its heights read at the drawing's proportions to her true length, not its ruled feet), Type IXC (Ro-500; the Type IXC/40, its own record on the same hull; their towers from U-177's plan), Type IXD2 (the Type IXD1 as a transport; her tower and platforms from her own plan, her hull the Type IXC's lengthened and widened), Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944, Gato as in 1942 (Balao's record with her whole fairwater and gun aft, from the written record) and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
@@ -271,6 +271,11 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    so her flight deck's sides amidships, her island's upper levels and all her heights are marked `offPlan`. West Virginia and Nevada as
    rebuilt are from the Bureau of Ships' camouflage designs of 1944, their outlines measured off the sheets by
    hand where the paint broke the tracer's; West Virginia's superstructure levels are her sister Tennessee's. Buckley and Evarts are from the Bureau's camouflage designs for the destroyer escorts (13 December 2026), their light guns' tubs drawn but not the guns.
+   The Allied round of 21-22 December 2026, tier 2 with their guns, light guns, boats and fittings drawn: Admiralen, Cachalot, Cannon,
+   Colossus, Commencement Bay, Currituck, Dixie, Edsall, Fulton, Grimsby, J, K and N (one record), John C. Butler,
+   K VIII, K XI, K XIV, Kanawha, Kanimbla, Lapwing, O 19, Patoka, Porpoise, Robert H. Smith, Rudderow, S class (US),
+   Salmon, Sargo, Scott, T class, Tribal, V and W, Vestal, Vulcan and War Emergency (one record for Q to W). "The Allied round" below
+   says what was judged in them.
 3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Fletcher (and the class's first ships as completed in 1942, with the light guns of 1943 taken off), Type XB (her hull read off Krupp's horizontal section, three photographs joined; her tower U-177's).
@@ -290,6 +295,31 @@ record of her at another date is a fit (`FITS` in `src/ui/chart/ships/records/in
 (`'<class>-<year>'` in `scripts/tracePlan.ts`), with the dates it holds for. The chart draws a ship from her class's
 fit at the chart's time, or from the class's own record when none holds; the gallery shows each fit by its plan
 (the "Fit" choice), `planCheck.ts` checks one by its tracing's name, and `shipShot.ts --fit` photographs one.
+
+## The Allied round
+
+Thirty-three records drawn on 21-22 December 2026, each from the plan in its row above. Where the plan, or the ship it draws,
+didn't settle something, Claude decided it, and each is the user's to change:
+
+- **One ship for her class.** Quality for every war emergency destroyer (Q to W); Nepal in 1942 for J, K and N; Haida in
+  1943 for the Tribals, at 11.5 feet of draught; Turpin for every T class submarine, her waterline taken 14 feet above
+  her keel; S-21 for every US S boat; Vampire for the V and W class; Yarra of 1936 for the Grimsbys; Banckert for all
+  seven Admiralen, the second group's light guns and her aircraft platform (no seaplane) included; Manoora for the
+  Kanimbla class, Westralia's own plan showing her somewhat different; Majestic class Sydney for Colossus, her heights
+  and upper island judged and five of six pom-poms drawn; Pine Island for Currituck; Orion's late plan for Fulton in 1944.
+- **One date for the whole war.** The fleet boats in their fits of 1943 and after; Lapwing as a seaplane tender;
+  Commencement Bay as in 1946, without 20 mm; Patoka in 1945 and Kanawha in 1944; Dixie in Yosemite's fit of July 1944,
+  her after guns from photographs and her bridge Prairie's; Vulcan as in 1941 with the light guns of 1943, the after 40 mm
+  judged; Currituck's light guns of 1944 from photographs, the fantail's quadruple mount judged; Vestal as in 1936, one
+  boat's place across her judged; the Dutch submarines as completed (K XIV's 40 mm shut in their wells, O 19's raised).
+- **Refits undone.** V and W and Scott are drawn as inked, with both sets of torpedo tubes, their 2-pounders left out.
+  Cannon's and Edsall's booklets show them with a pair of twin 40 mm where the torpedo tubes were: the tubes are put back
+  from John C. Butler's and Buckley's plans, and Edsall's eight 20 mm from Cannon's. Rudderow's tubes and 20 mm are Butler's.
+- **Shared drawing.** Fittings that look alike from above are drawn by shared helpers (`fittings.ts`, `submarineParts.ts`,
+  `escortParts.ts`, `dieselEscort.ts`), placed by each ship's own plan. The destroyer escorts' sheer is drawn in two levels.
+- **Put right on the way.** Sumner's and Gearing's records were mirrored port for starboard.
+- **Fits.** Nelson from June 1943 is her 1942 record without the 0.5-inch guns, and Rodney from March 1944 hers without the
+  catapult and Walrus, from the written record; neither's added Oerlikons are placed by any source found.
 
 ## Writing a full tracing
 
@@ -488,6 +518,16 @@ U-1059 draws her only as a sketch from a prisoner's description; she is still a 
 plan found of the Italian boats taken over as transports in 1943, Comandante Cappellini (UIT-24), the Liuzzi class
 (UIT-22, UIT-23) or Torelli (UIT-25): nothing on Commons, in the wartime recognition manuals (FM 30-50 and ONI
 220-M have no sheet of them), or in a public archive found; they are still likenesses of their type.
+
+No usable overhead plan was found (21-22 December 2026; the Internet Archive's ship drawings, the National Archives of
+Australia, the Nationaal Archief, Wikimedia Commons) of these Allied classes, still likenesses of their type: Tambor; the
+British S class submarine (the Royal Museums Greenwich catalogue lists plans of her, with no picture); the British S class
+destroyer; Altair (an inboard profile and midship section only); Tangier (an oblique photograph only); Dobbin (her bridge deck
+and above only); Hermes (a profile of 1918 only); Langley as a seaplane tender (sheets of her as a carrier only); the A, D,
+E, F, G, H and P class destroyers (a side view of Hardy only); O 16 and O 21 (side views and construction sheets only);
+Curtiss, Griffin, Implacable, Gerard Callenburgh, Abdiel, Capetown, Enterprise (British), Medusa, Terror, Black Hawk, Canopus, Long Island,
+Dolphin, Holland and Monowai. Part found and left, single ships: Argonaut (her booklet's deck sheets), Sampson (details)
+and the River class (Barcoo's upper decks at low resolution; no sheet of her wartime forecastle).
 
 A sheet's side view is cut to the same width as its plan, with the ruled height lines and the frame's top edge in
 it: the script finds the waterline and the scale from those lines.

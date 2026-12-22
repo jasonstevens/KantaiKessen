@@ -221,6 +221,11 @@ the benches run again after each; the surface and carrier tuning is settled once
     of Australia), Kaichu, Kaidai and the B type submarines (ONI 222-J), and Cimarron (Suamico and Kennebec on
     her), with fleet oilers given their own likeness, Tambor's and Sargo's deck gun aft and Gato's 1942 fit. Not done:
     Casablanca's 1943 light guns (no source placed them).
+  - **The Allied round (21-22 December 2026).** Tier 2, each from one plan: 33 records drawing 34 Allied classes, 30 of them likenesses until
+    then and 4 drawn before from a relation's record (Cannon, Edsall, Rudderow, John C. Butler), with Nelson's fit of 1943
+    and Rodney's of 1944. Of 1,591 ships not Japanese, 1,501 now have a drawing of their own or a sister's (1,335 before). What was
+    judged is in `art/plans/README.md`, "The Allied round"; the classes with no plan found, under its "No plan". The
+    counts in the next item for these classes are done with.
   - **Next by the ships each would draw** (untraced classes, ships in `src/data/ships/` on 13 December 2026):
     the British war emergency destroyers 30; Ukuru 20; RO-100 18; the British S class 16; Etorofu 14, Hiburi 9 and
     Mikura 8; type D submarine 13; Minekaze 12 and Kamikaze 9; Tambor 12 and Sargo 11 (as likenesses with their gun
@@ -235,16 +240,15 @@ the benches run again after each; the surface and carrier tuning is settled once
       a boat's deck gun stands where her class's battery `stations` put it, Tambor's and Sargo's abaft the conning
       tower.)
     - Gato is drawn in her cut-down 1943 fit from 1943 only (her 1942 fit, whole fairwater and gun aft, put together
-      from the written record on 21 December 2026, no plan of it being found); Cannon and Edsall with the Buckleys' stack and bridge,
-      not their own lower ones; Rudderow's 5-inch guns at estimated stations; the Liberty ship's guns placed
+      from the written record on 21 December 2026, no plan of it being found); Buckley is still a first tracing without
+      her 20 mm guns, plainer than the other destroyer escorts; the Liberty ship's guns placed
       from the battery table, not a plan.
     - Casablanca has her 1945 light guns all war (the 1943 ships had fewer: no plan or record placing their fit was
       found on 21 December 2026; Shipley Bay's general arrangement on the Internet Archive draws the full fit), her plan 483 feet against 512 overall
       (`planLengthFt` set to the plan), and her hull under the flight deck approximate. Bogue's 40 mm and 20 mm
       tubs are told apart by reading (the sheet has no key), her hull under the flight deck is her waterline beam;
       Ruler is drawn as Bogue, without her longer flight deck or British light guns.
-    - Fits between two records reuse the nearer: Nelson in 1943 still shows her 0.5-inch guns, Rodney in 1944 her
-      catapult.
+    - Nelson's and Rodney's Oerlikons of 1943 and 1944 are not drawn: no source found places them.
     - The budget round's records are tier 2; bringing them to tier 1 is "Writing a full tracing".
     - Warspite waits on the user's book of her plans (Step 12 above).
   - **Sources not reached:** a search of the Lloyd's Register catalogue (for the raiders' and supply ships' plans)

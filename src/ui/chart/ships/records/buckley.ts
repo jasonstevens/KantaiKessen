@@ -11,8 +11,8 @@ import type { Part, ShipRecord } from '../record.ts'
  * the after deckhouse, the 40 mm (at first 1.1-inch) tub at the after end of the house with its director forward of
  * it, the turbo-electric plant's single tall stack, and the 20 mm tubs abreast the house and the bridge. The 20 mm
  * guns themselves, the boat's davits, the rails and pipes along the house's centre line and the depth charge
- * throwers are left out. Cannon and Edsall, of the same hull with diesel plants and a lower stack and bridge, are
- * drawn from this record (`records/index.ts`).
+ * throwers are left out. Cannon and Edsall, of the same hull with diesel plants and a lower stack, and Rudderow and
+ * John C. Butler have records of their own.
  */
 
 /** A 3-inch/50 open mount, its shield round its trunnions, trained as drawn. */

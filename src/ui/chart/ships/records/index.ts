@@ -116,6 +116,7 @@ import { nagato } from './nagato.ts'
 import { nagato1942 } from './nagato-1942.ts'
 import { nelson } from './nelson.ts'
 import { nelson1942 } from './nelson-1942.ts'
+import { nelson1943 } from './nelson-1943.ts'
 import { nelson1945 } from './nelson-1945.ts'
 import { nevada } from './nevada.ts'
 import { nevadaRebuilt } from './nevada-rebuilt.ts'
@@ -141,6 +142,7 @@ import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
 import { robertHSmith } from './robert-h-smith.ts'
 import { rodney } from './rodney.ts'
+import { rodney1944 } from './rodney-1944.ts'
 import { rudderow } from './rudderow.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
@@ -329,7 +331,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   nagara,
   nagato,
   nelson,
-  'nelson-1943': nelson1942,
+  'nelson-1943': nelson1943,
   'nelson-1945': nelson1945,
   'nelson-late-1942': nelson1942,
   nevada,
@@ -360,7 +362,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'robert-h-smith': robertHSmith,
   rodney,
   'rodney-1943': rodney,
-  'rodney-1944': rodney,
+  'rodney-1944': rodney1944,
   'rodney-late-1942': rodney,
   'ro-500': typeIxc,
   rudderow,
