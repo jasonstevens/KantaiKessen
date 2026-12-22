@@ -1238,23 +1238,40 @@ The day a base falls to Japan, each war from 8 December 1941:
 | Rabaul | 8 June | 28 January | 18 February | 2 February | 23 January |
 | Singapore, Java | not taken | not in 210 days | not taken | not taken | 15 February, March |
 
-"After" above is as first built. The opening was gone over again on 23 December 2026, 150 days a seed:
+"After" above is as first built. The opening was gone over again on 23 December 2026, and then the theatre staff's mended
+weighing, reliefs and troopships were joined in; 150 days a seed. "Joined" is the two together at `a122dbc7`, before the new
+ship damage and the bombers' hits at sea; "final" has those too (`2ad97ac8`), one seed.
 
-| Base | Seed 1 | Seed 2 | Seed 3 | History |
-| --- | --- | --- | --- | --- |
-| Hong Kong | 16 December | 15 December | 15 December | 25 December |
-| Kota Bharu | 20 December | 22 December | not taken | 9 December |
-| Lingayen | 14 December | 22 December | 19 December | 22 December |
-| Manila | 24 December | 26 December | 1 January | 2 January |
-| Penang | 8 January | 20 February | not taken | 19 December |
-| Rabaul | 13 February | not by 7 May | 21 January | 23 January |
-| Wake | 30 December | 30 December | 29 December | 23 December |
+| Base | Alone, seeds 1, 2, 3 | Joined, seed 1 | Joined, seed 2 | Joined, seed 3 | Final, seed 1 | History |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hong Kong | 16, 15, 15 December | 15 December | 16 December | 15 December | 15 December | 25 December |
+| Kota Bharu | 20 December, 22 December, not taken | 11 December | 11 December | 11 December | 11 December | 9 December |
+| Lingayen | 14, 22, 19 December | 12 December | 12 December | 12 December | 12 December | 22 December |
+| Manila | 24 December, 26 December, 1 January | 25 December | 26 December | 10 January | 28 December | 2 January |
+| Penang | 8 January, 20 February, not taken | 17 December | 17 December | 28 December | 20 December | 19 December |
+| Rabaul | 13 February, not by 7 May, 21 January | 19 January | 29 January | 28 February | 25 January | 23 January |
+| Wake | 30, 30, 29 December | 19 December | 31 December | 18 December | 19 December | 23 December |
+| Balikpapan | not listed | 15 January | 15 January | 14 January | 14 January | 24 January |
+| Batavia | not listed | 24 February | 31 March | not taken | not taken | 5 March |
+| Surabaya | not listed | 12 April | 1 March | not taken | not taken | 8 March |
+| Singapore | not taken | not taken | not taken | not taken | not taken | 15 February |
+| Rangoon | not listed | not taken | not taken | not taken | not taken | 8 March |
 
 | Japan's bases against history's, each 30 days | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
 | The staff alone, seed 1 | -37 | -56 | -129 | -170 | -212 |
 | As first built, seeds 1 and 2 | -19, -17 | -41, -47 | -104, -111 | -140, -155 | -182, -146 |
-| Now, seeds 1, 2 and 3 | -2, -2, -11 | -14, -41, -37 | -68, -102, -101 | -76, -139, -135 | -102, -158, -154 |
+| The bases alone, seeds 1, 2 and 3 | -2, -2, -11 | -14, -41, -37 | -68, -102, -101 | -76, -139, -135 | -102, -158, -154 |
+| Joined, seeds 1, 2 and 3 | 16, 16, -1 | 4, 4, -6 | -35, -23, -59 | -35, -30, -66 | -48, -40, -91 |
+| Final, seed 1 | 16 | -8 | -57 | -93 | -93 |
+
+**The Allies' reliefs and troopships** on the joined code, from 8 December 1941, beside the staff's own figures above:
+
+| | Seed 1 | Seed 2 | Seed 3 |
+| --- | --- | --- | --- |
+| Forces that sailed with men in 180 days (the staff's own branch) | 30 (50) | 37 (44) | 80 (34) |
+| of them turned back with men aboard | 10 | 9 | 32 |
+| Troopships sunk by day 60, of 134 (the staff's own branch) | 38 (31) | 27 (35) | 63 (60) |
 
 What was found and put right on the way:
 
@@ -1270,7 +1287,7 @@ What was found and put right on the way:
   its beaten garrison was inland (23 December 2026). None was sunk, and unloading was not the brake. Set up by hand, 12,000
   Americans with 6,000 beaten men inland and 3,200 tons, over three seeds: stores ran down to about 1,260 tons by the 45th
   day and rose again to 2,300 to 3,700 with the rule mended. In play it is not proved: in 300 days from June 1942 no
-  squadron was grounded in any of three seeds, but in none did the Allies keep Guadalcanal.
+  squadron was grounded in any of three seeds, but in none did the Allies keep Guadalcanal (below).
 - **Half of every landing on Manila was sunk by Corregidor** (23 December 2026). Of the men sent, 41 to 47% got ashore in
   three seeds, against 68 to 81% with the staff alone; coast guns sank 23 transports in one December and none before. Played
   on its own, the fight is won in 3 days by 56,000 men and never by 31,000 or 19,000, on open or broken ground, with works
@@ -1279,25 +1296,27 @@ What was found and put right on the way:
 - **Lingayen's army stood still for a month**, hunting beaten men inland, because any enemy ashore made a base a battlefield
   to the staff (`foughtFor`, `simulation/land.md`). Most of Kota Bharu's 182 days were such men too: it had fallen on day 12.
 
+- **The Allies never kept Guadalcanal, nor did they before this work** (23 December 2026). On main at `63288de9` it changed
+  hands twelve times by the new year in one war of two, and in the other they had it for a day and a half. Two of the causes were the staff's rules. The
+  formations that took it went home by their own plan a fortnight after: of 28,500 men there on 8 September in one war,
+  16,000 had been shipped to Efate, Townsville and Suva by 1 October. And when Japan came back, a relief of 5,800 men sailed
+  every other day and turned back within 18 hours, since an hour's difference in when it was due brought another evening
+  within the enemy's search and the fleet at Truk into the weighing. Men now stay 120 days at a base they took in another's
+  place, and no relief turns back for the hour alone (`doc/ai.md`). With both mended, in 300 days from June 1942 the
+  Allies hold it from 8 September to 23 February in seed 1, when 44,000 men land on it; from 10 January to the end in
+  seed 2; and in seed 3 from 22 August to 11 September and 4 December to 25 January. On the final code, seed 1, it is from 19 August to 16 November. They still land too few at first:
+  3,300 men and fewer, sized to the believed garrison, as the 1st Marine Division has no station there in the data.
+
 What still departs from the record:
 
-- **Kota Bharu takes eleven days or more, and in one seed of three it and Penang never fall.** Alone, Kota Bharu's fight is
-  won in 9 days on its broken ground (5 on open); the 11,700 men the Allied staff ships in on the second day make it one
-  Japan loses unless it sends as many. In seeds 1 and 2 the garrison ran out of stores and lost the base; in seed 3 all
-  11,700 arrived, and Allied convoys, which now go to a base being fought for, fed them, while Japan sent its men and stores
-  only by night in destroyers, since it believes the enemy's aircraft hold the day there. At Penang in seed 3 the 19,516 men
-  of the main landing never got ashore, and the thousand who did were destroyed. Garrisons that gave up or marched away aren't modelled, nor are armies that
-  come overland.
+- **Singapore and Rangoon never fall, and Java does in two of the joined wars and not in the final one.** They want armies that come overland
+  (`doc/overland-design.md`). Hong Kong and Lingayen fall ten days early.
 - **Japan's advance stops in March 1942**, as it does with the staff alone: the staff holds the landings for fear of the
   battleships it believes to be at Singapore and Surabaya.
 - **Allied relief forces stop**: none sails after September 1942 in the long war, nor after June with the staff alone, so 20 of
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
-- **The Eastern Solomons bench** now loses the Allies 9.4 aircraft over its 5 seeds, where its test asks for more than 10. Over
-  60 seeds they lose 6 a battle, as they did before; Japan loses 19 where it lost 22 (the record is about 20 and 75). The
-  test sat on chance, and is left failing for whoever next tunes that battle.
-
 ### Earlier findings
 
 From the run of seed 1 before these changes:
