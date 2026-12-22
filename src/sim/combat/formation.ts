@@ -142,6 +142,14 @@ export function fittedStations(data: GameData, mask: LandMask, taskForce: TaskFo
   const fits = (station: Station): boolean => {
     if (station.ahead === 0 && station.right === 0) return true
     if (Math.hypot(station.ahead, station.right) + HULL_ROOM_NMI < clear) return true
+    if (station.right !== 0) return hasWater(station)
+    let known = inLine.get(station.ahead)
+    if (known === undefined) inLine.set(station.ahead, (known = hasWater(station)))
+    return known
+  }
+  // Narrowing moves no ship in line with the guide: each of those is looked at once.
+  const inLine = new Map<number, boolean>()
+  const hasWater = (station: Station): boolean => {
     const at = relativePosition(guide, heading, station.ahead, station.right)
     // Water round both ends that meets between them is water all the way.
     const there = seaRoundNmi(mask, at)
