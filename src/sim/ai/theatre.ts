@@ -612,7 +612,7 @@ function weighLanding(state: SimState, world: World, side: Side, target: BaseSta
     return {
       side, at: data.bases[target.id]?.position ?? from, from, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS,
       ships: addTypes({ transport: 1 }, typesOfShips(world, [...escorts, ...could.slice(0, covers).flatMap(each => each.ships), ...already, ...others])),
-      risk: riskAt(state, world, side, target, 'landing'), carrierAircraft: aircraftAboard(state, [...already, ...others]),
+      risk: alone ? 'medium' : riskAt(state, world, side, target, 'landing'), carrierAircraft: aircraftAboard(state, [...already, ...others]),
     }
   }
   let go = carriers !== undefined && (given || need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE)
@@ -644,14 +644,12 @@ function reliefStopped(state: SimState, world: World, taskForce: TaskForce, miss
   const nmi = wayLeft(taskForce, at)
   const target = state.bases.find(base => base.id === mission.base)
   // One the player has ordered goes on, and so does one timed on a bombardment, which has its own rule (`turnsBack`).
-  if (!target || mission.dawn !== undefined || distanceNmi(taskForce.position, at) <= DAY_DANGER_NMI || planFor(state, side, 'convoy', target.id)?.ruling === 'go') return undefined
-  const move = planFor(state, side, 'troopMove', target.id)
-  if (move?.ruling === 'go') return undefined
+  if (!target || mission.dawn !== undefined || distanceNmi(taskForce.position, at) <= (LANDING_KNOTS * RELIEF_WEIGHED_SECONDS) / 3600 || (['convoy', 'troopMove'] as const).some(kind => planFor(state, side, kind, target.id)?.ruling === 'go')) return undefined
   const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
   const there = [taskForce, ...outAt(state, side, target.id).filter(each => each !== taskForce)].flatMap(each => each.shipIds.map(id => ({ id })))
   const weighing = weigh(state, world, {
     side, at, from: taskForce.position, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS,
-    ships: typesOfShips(world, there), risk: move?.taskForceIds.includes(taskForce.id) ? 'medium' : riskAt(state, world, side, target, 'landing'), carrierAircraft: aircraftAboard(state, there),
+    ships: typesOfShips(world, there), risk: target.ashore ? riskAt(state, world, side, target, 'landing') : 'medium', carrierAircraft: aircraftAboard(state, there),
   })
   return weighing.go ? undefined : `${weighing.why.charAt(0).toLowerCase()}${weighing.why.slice(1, -1)}`
 }

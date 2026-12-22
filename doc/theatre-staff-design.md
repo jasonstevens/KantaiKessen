@@ -1123,9 +1123,10 @@ Kota Bharu ordered on the opening day and 18 sent empty to Subic Bay under Japan
 (Claude's calls):
 
 - Empty troopships are weighed as a troop movement without escort is, and stay where they are if it is not a go.
-- Builders for a base nobody fights for are weighed too, with their escort alone; they went unweighed before.
-- Men on their way to a base of the side's are weighed again every six hours until they are within 170 miles of it, by what
-  is then believed and with the force as it is, and turn back if it is no longer a go (`reliefStopped`). One the player has
+- Builders for a base nobody fights for, and men gathered at the staging base of a run, are weighed too, as a troop
+  movement with their escort alone; they went unweighed before.
+- Men on their way to a base of the side's are weighed again every six hours until they are six hours from it, by what is
+  then believed and with the force as it is, and turn back if it is no longer a go (`reliefStopped`). One the player has
   ordered goes on. Landings are not weighed again: they sail with their covering forces for a place the enemy holds.
 - Merchantmen count as one in a force's worth, however many go: 39 steamers had stood for 23.
 - A dozen fighters were cover against any number of aircraft. Now there must also be one for each four the enemy is
