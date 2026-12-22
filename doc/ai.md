@@ -201,7 +201,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   within 170 miles that is not believed out, the staff sends heavy ships of 26 knots or more from within 1,300 miles, if
   men wait to go in, or ships of its own have been sunk by bombs near that field in the last week.
   - The fewest ships, heaviest first, whose rounds would keep the field out through the next day; or all there, if they
-    would do it real harm. Screened, or not sent. Weighed as any operation, and pulled out as a covering force is.
+    would do it real harm. Never past another base's coast guns as heavy as their own that lie across the way in
+    (`passesGuns`), which holds for a force sent to meet the enemy by night too. Screened, or not sent. Weighed as any operation, and pulled out as a covering force is.
   - It waits 200 miles off, goes in to be there three hours after dusk, and is out of his aircraft's reach at the speed it
     came in.
   - Up to two fast battleships are moved to the nearest harbour within 1,300 miles with 30,000 tons of oil for it.

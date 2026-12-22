@@ -734,6 +734,9 @@ Rennell Island", read 23 December 2026; the last three measured from the data's 
   empty troopships are weighed for the way there. Going into a port of their own, they are weighed only until they are in it
   (`weighPassage`): a ferry was held for a fleet 65 hours off.
 - *A barrier that would lie off by day within reach, with no cover, is out for one night, not four.*
+- *No night force or bombardment passes under coast guns as heavy as its own on its way in* (`passesGuns`): guns of another base within
+  30 miles of where it is bound. Corregidor's lie across the way in to Manila, and in the wars before this Japan lost from 6 to
+  16 destroyers a war to them, most sent to Manila as if they weren't there.
 - *What a landing must hold.* The Allies landed 900 men on Guadalcanal and lost it in six days to 3,500. A landing now has
   men enough to hold against what he could bring back in a week: three quarters of what is believed at the strongest of his bases
   within 1,440 miles, or within 600 where the side's own bombers would sink a convoy, and never more than 5,000, the most that got ashore on
