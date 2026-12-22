@@ -26,12 +26,14 @@
     }
   ],
   "fate": {
-    "kind": "survived",
-    "how": "Sunk by aircraft, salvaged and scrapped, 1947–1948"
+    "kind": "sunk",
+    "date": "1945-07-28",
+    "how": "Capsized at Etajima after the carrier raids"
   },
   "sources": [
     "Wikipedia, \"Japanese cruiser Ōyodo\", and the works it cites: commissioning and fate from the article's summary box.",
-    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Oyodo: Tabular Record of Movement\" (oyodo_t.htm): completed at Kure; her refit at Yokosuka of 6 to 31 March 1944; a Type 21 radar fitted at Kure in April 1943 and a Type 22 in the refit of 1944."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Oyodo: Tabular Record of Movement\" (oyodo_t.htm): completed at Kure; her refit at Yokosuka of 6 to 31 March 1944; a Type 21 radar fitted at Kure in April 1943 and a Type 22 in the refit of 1944.",
+    "combinedfleet.com, tabular record of movement of Oyodo (oyodo_t.htm)."
   ],
   "notes": "She joins on the day she was completed, at Kure, where her record of movement has her completed. Her refit at Yokosuka from 6 to 31 March 1944 takes her to the oyodo-1944 fit. A Type 21 radar from April 1943 (her record of movement; taken as its last day; the Japanese article has it on her general arrangement as completed) and a Type 22 from her refit of 1944 (two, Lacroix and Wells p. 632); the Type 13 of October 1944 is not in the data."
 }

@@ -290,7 +290,6 @@
     {
       "base": "fremantle",
       "ships": [
-        "langley",
         "heron",
         "holland",
         "trinity"

@@ -4,8 +4,9 @@
   "navy": "britain",
   "commissioned": "1939-12-20",
   "fate": {
-    "kind": "survived",
-    "how": "Sunk by air attack *Refloated and scrapped"
+    "kind": "sunk",
+    "date": "1942-04-05",
+    "how": "Bombed at Colombo in the carrier raid; refloated and scrapped in 1946"
   },
   "sources": [
     "Wikipedia, \"HMS Hector (F45)\", and the works it cites: commissioning and fate from the article's summary box."

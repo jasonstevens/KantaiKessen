@@ -4,9 +4,13 @@
   "navy": "japan",
   "commissioned": "1928-12-20",
   "fate": {
-    "kind": "survived"
+    "kind": "sunk",
+    "date": "1939-02-02",
+    "how": "Rammed by I-60 off the Bungo Channel; raised and scrapped in 1940"
   },
   "sources": [
-    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
-  ]
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, tabular record of movement of I-60 (I-60.htm): the collision and its day."
+  ],
+  "notes": "The Kaidai type article's table has 20 February 1939; I-60's record, which tells of it hour by hour, has the 2nd."
 }

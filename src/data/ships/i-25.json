@@ -1,0 +1,15 @@
+{
+  "name": "I-25",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1941-10-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-08-25",
+    "how": "Probably sunk by USS Patterson off the New Hebrides"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Submarine I-25: Tabular Record of Movement\" (I-25.htm)."
+  ],
+  "notes": "Her last signal was on 24 August 1943; the record calls Patterson's attack of the 25th, at 13-10S, 165-27E, the probable end of her."
+}

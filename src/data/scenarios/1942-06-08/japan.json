@@ -226,6 +226,518 @@
       ],
       "fix": "estimated",
       "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Kinu (Cruiser Division 16) left Kure on 5 June, her overhaul complete, and reached Tarakan in Borneo on 11 June to refuel on her way to Surabaya. Her tabular record gives no route or position. The position is about half-way along a track of some 2,100 nautical miles from the Bungo Strait east of the Ryukyus and the Philippines to the Celebes Sea, three days out of six; the route is an assumption. Speed is the average that implies."
+    },
+    {
+      "name": "I-9, south of the Alaska Peninsula",
+      "side": "japan",
+      "position": {
+        "lat": 53.8,
+        "lon": -159.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "yokosuka",
+      "ships": [
+        "i-9"
+      ],
+      "fix": "estimated",
+      "notes": "She joined a patrol line off the Aleutians on the 6th, which was shifted to the Kodiak area on the 8th. No fix for the hour. Placed between the two. combinedfleet.com, tabular record of movement (I-9.htm)."
+    },
+    {
+      "name": "I-10, Mozambique Channel",
+      "side": "japan",
+      "position": {
+        "lat": -20.0,
+        "lon": 41.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "penang",
+      "ships": [
+        "i-10"
+      ],
+      "fix": "recorded",
+      "notes": "She torpedoed the King Lud 350 miles east of Beira at 09:53 on 8 June, Tokyo time, an hour after the opening. combinedfleet.com, tabular record of movement (I-10.htm)."
+    },
+    {
+      "name": "I-11, for Kwajalein",
+      "side": "japan",
+      "position": {
+        "lat": 30.8,
+        "lon": 134.6
+      },
+      "speedKnots": 12,
+      "boundFor": "kwajalein",
+      "ships": [
+        "i-11"
+      ],
+      "fix": "estimated",
+      "notes": "She left Kure on the 7th and reached Kwajalein on the 16th. Placed a day out, south of Shikoku. combinedfleet.com, tabular record of movement (I-11.htm)."
+    },
+    {
+      "name": "I-15, off Kiska",
+      "side": "japan",
+      "position": {
+        "lat": 52.2,
+        "lon": 178.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "yokosuka",
+      "ships": [
+        "i-15"
+      ],
+      "fix": "estimated",
+      "notes": "She looked into Kiska early on the 7th, before the landing, and was attacked by a flying boat that day. No fix for the hour. Placed east of the island. combinedfleet.com, tabular record of movement (I-15.htm)."
+    },
+    {
+      "name": "I-16, Mozambique Channel",
+      "side": "japan",
+      "position": {
+        "lat": -16.2,
+        "lon": 41.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "penang",
+      "ships": [
+        "i-16"
+      ],
+      "fix": "recorded",
+      "notes": "She sank the Aghios Georgios IV at 16-12S, 41-00E on 8 June. combinedfleet.com, tabular record of movement (I-16.htm)."
+    },
+    {
+      "name": "I-17, south of the Fox Islands",
+      "side": "japan",
+      "position": {
+        "lat": 52.4,
+        "lon": -170.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "yokosuka",
+      "ships": [
+        "i-17"
+      ],
+      "fix": "estimated",
+      "notes": "On the Aleutian patrol with the Second Carrier Striking Force; on the 11th she was making for Unimak Island. No fix for the hour.  combinedfleet.com, tabular record of movement (I-17.htm)."
+    },
+    {
+      "name": "I-18, Mozambique Channel",
+      "side": "japan",
+      "position": {
+        "lat": -20.33,
+        "lon": 36.78
+      },
+      "speedKnots": 5,
+      "patrolFrom": "penang",
+      "ships": [
+        "i-18"
+      ],
+      "fix": "recorded",
+      "notes": "She sank the Wilford at 20-20S, 36-47E on 8 June. combinedfleet.com, tabular record of movement (I-18.htm)."
+    },
+    {
+      "name": "I-19, off Unalaska",
+      "side": "japan",
+      "position": {
+        "lat": 54.1,
+        "lon": -167.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "yokosuka",
+      "ships": [
+        "i-19"
+      ],
+      "fix": "estimated",
+      "notes": "In the Unalaska and Umnak area from 30 May, and off Makushin Bay on 18 June. No fix for the hour.  combinedfleet.com, tabular record of movement (I-19.htm)."
+    },
+    {
+      "name": "I-20, off Zanzibar",
+      "side": "japan",
+      "position": {
+        "lat": -5.08,
+        "lon": 40.88
+      },
+      "speedKnots": 5,
+      "patrolFrom": "penang",
+      "ships": [
+        "i-20"
+      ],
+      "fix": "recorded",
+      "notes": "She sank the Christos Markettos at 05-05S, 40-53E on 8 June. combinedfleet.com, tabular record of movement (I-20.htm)."
+    },
+    {
+      "name": "I-21, off Newcastle",
+      "side": "japan",
+      "position": {
+        "lat": -32.95,
+        "lon": 152.1
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-21"
+      ],
+      "fix": "recorded",
+      "notes": "She shelled Newcastle at 02:15 on 8 June, local time, eight hours before the opening. Placed about 15 miles off. combinedfleet.com, tabular record of movement (I-21.htm)."
+    },
+    {
+      "name": "I-22, off Wellington",
+      "side": "japan",
+      "position": {
+        "lat": -41.6,
+        "lon": 174.7
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-22"
+      ],
+      "fix": "recorded",
+      "notes": "She looked into Wellington by periscope on 8 and 9 June. combinedfleet.com, tabular record of movement (I-22.htm)."
+    },
+    {
+      "name": "I-24, off Sydney",
+      "side": "japan",
+      "position": {
+        "lat": -34.0,
+        "lon": 151.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-24"
+      ],
+      "fix": "recorded",
+      "notes": "She shelled Sydney from off the harbour after midnight on 8 June, local time, and was south-east of Jervis Bay on the 9th. Placed about 15 miles off. combinedfleet.com, tabular record of movement (I-24.htm)."
+    },
+    {
+      "name": "I-25, off Seattle",
+      "side": "japan",
+      "position": {
+        "lat": 47.6,
+        "lon": -126.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-25"
+      ],
+      "fix": "estimated",
+      "notes": "Off Seattle from 2 June, where she attacked a transport on the 5th; off Oregon on the 14th. No fix for the hour.  combinedfleet.com, tabular record of movement (I-25.htm)."
+    },
+    {
+      "name": "I-26, off Cape Flattery",
+      "side": "japan",
+      "position": {
+        "lat": 48.0,
+        "lon": -125.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-26"
+      ],
+      "fix": "recorded",
+      "notes": "She torpedoed the Coast Trader 35 miles south-west of Cape Flattery at 14:10 on 7 June, local time, two hours before the opening. combinedfleet.com, tabular record of movement (I-26.htm)."
+    },
+    {
+      "name": "I-27, off Gabo Island",
+      "side": "japan",
+      "position": {
+        "lat": -38.4,
+        "lon": 149.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-27"
+      ],
+      "fix": "estimated",
+      "notes": "Assigned to Bass Strait on the 3rd, she attacked the Barwon and sank the Iron Crown south-south-west of Gabo Island on the 4th. No fix for the hour.  combinedfleet.com, tabular record of movement (I-27.htm)."
+    },
+    {
+      "name": "I-29, off Moreton Island",
+      "side": "japan",
+      "position": {
+        "lat": -27.0,
+        "lon": 154.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-29"
+      ],
+      "fix": "estimated",
+      "notes": "Seen off Moreton Island on the 4th; she left her patrol area on the 10th. No fix for the hour.  combinedfleet.com, tabular record of movement (I-29.htm)."
+    },
+    {
+      "name": "I-30, east of Madagascar",
+      "side": "japan",
+      "position": {
+        "lat": -17.0,
+        "lon": 52.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "penang",
+      "ships": [
+        "i-30"
+      ],
+      "fix": "estimated",
+      "notes": "East of Madagascar in June, patrolling after the attack on Diego Suarez, and fuelled off Madagascar on the 18th before going on to France. No fix for the hour.  combinedfleet.com, tabular record of movement (I-30.htm)."
+    },
+    {
+      "name": "I-121, west of Lisianski",
+      "side": "japan",
+      "position": {
+        "lat": 25.2,
+        "lon": -176.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-121"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. South-west of Lisianski Island on the 5th, under orders to go west; back at Kwajalein on the 25th. No fix for the hour.  combinedfleet.com, tabular record of movement (I-121.htm)."
+    },
+    {
+      "name": "I-122, off Laysan",
+      "side": "japan",
+      "position": {
+        "lat": 25.4,
+        "lon": -171.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-122"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. She reached her patrol station on the 5th, the record not saying where, and was back at Kwajalein with I-121 and I-123 on the 25th. Placed between them. combinedfleet.com, tabular record of movement (I-122.htm)."
+    },
+    {
+      "name": "I-123, west of French Frigate Shoals",
+      "side": "japan",
+      "position": {
+        "lat": 24.4,
+        "lon": -170.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-123"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. Off French Frigate Shoals from 29 May, ordered west on the 4th; back at Kwajalein on the 25th. No fix for the hour.  combinedfleet.com, tabular record of movement (I-123.htm)."
+    },
+    {
+      "name": "I-156, north-east of Midway",
+      "side": "japan",
+      "position": {
+        "lat": 31.6,
+        "lon": -171.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-156"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure. She was 550 miles east of Midway on the 5th. combinedfleet.com, tabular record of movement (I-156.htm)."
+    },
+    {
+      "name": "I-157, north-east of Midway",
+      "side": "japan",
+      "position": {
+        "lat": 31.3,
+        "lon": -172.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-157"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure.  combinedfleet.com, tabular record of movement (I-157.htm)."
+    },
+    {
+      "name": "I-158, north of Midway",
+      "side": "japan",
+      "position": {
+        "lat": 31.0,
+        "lon": -173.7
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-158"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure.  combinedfleet.com, tabular record of movement (I-158.htm)."
+    },
+    {
+      "name": "I-159, north of Midway",
+      "side": "japan",
+      "position": {
+        "lat": 30.7,
+        "lon": -174.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-159"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure.  combinedfleet.com, tabular record of movement (I-159.htm)."
+    },
+    {
+      "name": "I-162, north of Midway",
+      "side": "japan",
+      "position": {
+        "lat": 30.4,
+        "lon": -175.9
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-162"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure.  combinedfleet.com, tabular record of movement (I-162.htm)."
+    },
+    {
+      "name": "I-165, north of Kure",
+      "side": "japan",
+      "position": {
+        "lat": 29.8,
+        "lon": -178.3
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-165"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure. Her own record has her line north of Kure Island. combinedfleet.com, tabular record of movement (I-165.htm)."
+    },
+    {
+      "name": "I-166, north of Midway",
+      "side": "japan",
+      "position": {
+        "lat": 30.1,
+        "lon": -177.1
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-166"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 5's line between Midway and Hawaii, ordered west on the 4th and on the 5th to put itself between the retiring fleet and the American carriers, working north-north-west at 3 to 14 knots (I-156's record). No fix for the hour. The line is set across the way between them, north of Midway and Kure.  combinedfleet.com, tabular record of movement (I-166.htm)."
+    },
+    {
+      "name": "I-168, for Yokosuka",
+      "side": "japan",
+      "position": {
+        "lat": 31.2,
+        "lon": -178.0
+      },
+      "speedKnots": 12,
+      "boundFor": "yokosuka",
+      "ships": [
+        "i-168"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. She torpedoed Yorktown and Hammann at 13:31 on the 6th, about 150 miles north-north-east of Midway, was hunted into the night, and reached Yokosuka on the 19th. Placed a day west of the attack. combinedfleet.com, tabular record of movement (I-168.htm)."
+    },
+    {
+      "name": "I-169, west of the Hawaiian chain",
+      "side": "japan",
+      "position": {
+        "lat": 22.8,
+        "lon": -168.9
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-169"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 3's line along 166-20W from 20N to 23-30N, ordered west on the 4th; back at Kwajalein on the 20th. No fix for the hour. Placed about 150 miles west of the line.  combinedfleet.com, tabular record of movement (I-169.htm)."
+    },
+    {
+      "name": "I-171, west of the Hawaiian chain",
+      "side": "japan",
+      "position": {
+        "lat": 22.0,
+        "lon": -169.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-171"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 3's line along 166-20W from 20N to 23-30N, ordered west on the 4th; back at Kwajalein on the 20th. No fix for the hour. Placed about 150 miles west of the line. She had been the radio beacon east of French Frigate Shoals. combinedfleet.com, tabular record of movement (I-171.htm)."
+    },
+    {
+      "name": "I-174, west of the Hawaiian chain",
+      "side": "japan",
+      "position": {
+        "lat": 21.1,
+        "lon": -169.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-174"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 3's line along 166-20W from 20N to 23-30N, ordered west on the 4th; back at Kwajalein on the 20th. No fix for the hour. Placed about 150 miles west of the line. She had been on lifeguard duty off Oahu. combinedfleet.com, tabular record of movement (I-174.htm)."
+    },
+    {
+      "name": "I-175, west of the Hawaiian chain",
+      "side": "japan",
+      "position": {
+        "lat": 20.2,
+        "lon": -169.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-175"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is noon on 7 June at Midway and 09:00 on 8 June in Tokyo. One of Submarine Squadron 3's line along 166-20W from 20N to 23-30N, ordered west on the 4th; back at Kwajalein on the 20th. No fix for the hour. Placed about 150 miles west of the line. She had been on patrol south-west of Oahu. combinedfleet.com, tabular record of movement (I-175.htm)."
+    },
+    {
+      "name": "RO-61 and RO-62, for Truk",
+      "side": "japan",
+      "position": {
+        "lat": 13.2,
+        "lon": 146.9
+      },
+      "speedKnots": 8,
+      "boundFor": "truk",
+      "ships": [
+        "ro-61",
+        "ro-62"
+      ],
+      "fix": "estimated",
+      "notes": "The two left Saipan for Truk on the 7th and arrived on the 10th. Placed about a day out. combinedfleet.com, tabular records of movement (RO-61.htm, RO-62.htm)."
+    },
+    {
+      "name": "RO-63 and RO-68, for Saipan",
+      "side": "japan",
+      "position": {
+        "lat": 30.9,
+        "lon": 133.0
+      },
+      "speedKnots": 8,
+      "boundFor": "saipan",
+      "ships": [
+        "ro-63",
+        "ro-68"
+      ],
+      "fix": "estimated",
+      "notes": "Both left Maizuru for Saipan on the 5th and arrived on the 13th. Placed south of the Bungo Channel, three days out. combinedfleet.com, tabular records of movement (RO-63.htm, RO-68.htm)."
     }
   ],
   "ports": [
@@ -388,42 +900,12 @@
     {
       "base": "kwajalein",
       "ships": [
-        "i-30",
         "tender-jingei",
         "tender-chogei",
         "hokoku-maru",
         "aikoku-maru"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "kwajalein",
-      "ships": [
-        "i-5",
-        "i-8",
-        "i-9",
-        "i-10",
-        "i-11",
-        "i-15",
-        "i-17",
-        "i-19",
-        "i-21",
-        "i-26",
-        "i-27",
-        "i-29",
-        "i-31",
-        "i-32",
-        "i-16",
-        "i-18",
-        "i-20",
-        "i-22",
-        "i-24",
-        "i-168",
-        "i-121",
-        "i-122",
-        "i-123"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
       "base": "truk",
@@ -447,9 +929,7 @@
         "ro-29",
         "ro-30",
         "ro-31",
-        "ro-32",
-        "ro-33",
-        "ro-34"
+        "ro-32"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
@@ -472,34 +952,6 @@
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
-      "base": "kwajalein",
-      "ships": [
-        "i-153",
-        "i-154",
-        "i-155",
-        "i-156",
-        "i-157",
-        "i-158",
-        "i-159",
-        "i-63",
-        "i-162",
-        "i-165",
-        "i-166",
-        "i-169",
-        "i-171",
-        "i-172",
-        "i-174",
-        "i-175",
-        "i-6",
-        "i-7",
-        "i-1",
-        "i-2",
-        "i-3",
-        "i-4"
-      ],
-      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
       "base": "mako",
       "ships": [
         "chidori",
@@ -513,14 +965,7 @@
       "ships": [
         "ro-57",
         "ro-58",
-        "ro-59",
-        "ro-61",
-        "ro-62",
-        "ro-63",
-        "ro-64",
-        "ro-65",
-        "ro-67",
-        "ro-68"
+        "ro-59"
       ],
       "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
@@ -530,6 +975,39 @@
         "argentina-maru"
       ],
       "notes": "Argentina Maru, back from carrying troops for the Midway landing. UNSURE: placed at Yokosuka from memory."
+    },
+    {
+      "base": "yokosuka",
+      "ships": [
+        "i-1",
+        "i-2",
+        "i-3",
+        "i-4",
+        "i-5",
+        "i-6",
+        "i-7",
+        "ro-64"
+      ],
+      "notes": "Submarine Squadron 2 was at Yokosuka from 1 May, refitting, and sailed for the Aleutians from 11 June (I-5 and I-6 on the 17th and 20th); I-1 was trying a kite balloon in Tokyo Bay on the 7th. RO-64 reached Maizuru on 7 April and was \"later transferred to Yokosuka\": her last known port. combinedfleet.com, tabular records of movement (I-1.htm, I-2.htm, I-3.htm, I-4.htm, I-5.htm, I-6.htm, I-7.htm, RO-64.htm)."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "i-31",
+        "i-32",
+        "i-153",
+        "i-154",
+        "i-155"
+      ],
+      "notes": "I-31 and I-32 had completed on 30 May and 26 April and were at Kure, I-32 sailing for Truk on 16 June. I-153, I-154 and I-155 were training boats of the Kure Naval District. combinedfleet.com, tabular records of movement (I-31.htm, I-32.htm, I-153.htm, I-154.htm, I-155.htm)."
+    },
+    {
+      "base": "sasebo",
+      "ships": [
+        "ro-65",
+        "ro-67"
+      ],
+      "notes": "At Sasebo since 2 April; their next movement is with the Fifth Fleet in July. combinedfleet.com, tabular records of movement (RO-65.htm, RO-67.htm)."
     }
   ],
   "laidUp": [
@@ -617,6 +1095,30 @@
       "until": "1942-11-30",
       "why": "At Yokosuka Navy Yard being rebuilt as the light carrier Ryuho, and hit there in the raid of 18 April",
       "rebuilding": "ryuho"
+    },
+    {
+      "ship": "i-8",
+      "base": "kure",
+      "until": "1942-07-14",
+      "why": "Bombed in error by Japanese aircraft off Kwajalein on 6 May and unable to dive; at Kure for repairs from 16 May. The day they ended is not on record: 14 July, when she was given her next duty, stands for it (combinedfleet.com, I-8.htm)."
+    },
+    {
+      "ship": "i-172",
+      "base": "kure",
+      "until": "1942-06-30",
+      "why": "Upkeep and repairs at Kure from 12 May. The day they ended is not on record: 30 June, when her new captain took her over, stands for it (combinedfleet.com, I-172.htm)."
+    },
+    {
+      "ship": "ro-33",
+      "base": "sasebo",
+      "until": "1942-07-09",
+      "why": "Overhauling at Sasebo from 30 May; the day given is the day she sailed (combinedfleet.com, RO-33.htm)."
+    },
+    {
+      "ship": "ro-34",
+      "base": "sasebo",
+      "until": "1942-07-09",
+      "why": "Overhauling at Sasebo from 30 May; the day given is the day she sailed (combinedfleet.com, RO-34.htm)."
     }
   ],
   "elsewhere": [
