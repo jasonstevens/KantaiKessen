@@ -1241,6 +1241,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  'kawasaki-tanker': {
+    // ONI 208-J's plan of the Genyo Maru class, cut from the Internet Archive's page scan (leaf 322), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out. The page prints the plan as a
+    // mirror image, by its own photographs, and it is turned back.
+    file: 'kawasaki-tanker-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 229,
+    profile: { file: 'kawasaki-tanker-oni-208-j-1945-profile.png', waterlineLengthFt: 525, deck: 8, waterline: 564 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kent: {
     file: 'kent-fm-30-50-1943.jpg',
     blur: 1,

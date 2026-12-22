@@ -90,6 +90,7 @@ import { kaichu } from './kaichu.ts'
 import { kaidai } from './kaidai.ts'
 import { kamikaze } from './kamikaze.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
+import { kawasakiTanker } from './kawasaki-tanker.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
 import { kingGeorgeV1944 } from './king-george-v-1944.ts'
@@ -303,6 +304,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'katori-escort': katoriEscort,
   'katori-escort-1944': katoriEscort,
   'katori-escort-1945': katoriEscort,
+  'kawasaki-tanker': kawasakiTanker,
   kennebec,
   kent,
   'king-george-v': kingGeorgeV,
