@@ -24,12 +24,14 @@ const MAKING_GOOD_KNOTS = 25
 
 /** The share of its time a force's flights now up will have it into the wind: its busiest carrier's, as they turn together. */
 function shareTurned(state: SimState, data: GameData, taskForce: TaskForce): number {
+  const decks = taskForce.shipIds.filter(id => classOf(data, id)?.aircraft.flightDeck)
+  if (decks.length === 0) return 0
   const work = new Map<string, number>()
   const turns = new Set<string>()
   for (const flight of state.flights) {
     if (flight.side !== taskForce.side || !('shipId' in flight.home) || !isAirborne(flight)) continue
     const id = flight.home.shipId
-    if (!taskForce.shipIds.includes(id) || !classOf(data, id)?.aircraft.flightDeck) continue
+    if (!decks.includes(id)) continue
     // A search goes up together and is a flight for each of its lines: one turn for all.
     const turn = `${id} ${flight.mission}`
     work.set(id, (work.get(id) ?? 0) + flightCount(flight) * EACH_SECONDS + (turns.has(turn) ? 0 : TURN_BEFORE_SECONDS + 2 * WIND_HOLD_SECONDS))

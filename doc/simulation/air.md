@@ -190,6 +190,7 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   an hour, and a strike doesn't see a force under one until it is a mile off. One hid Task Force 17 on 7 May, a Japanese
   carrier made for one on the 8th, and "several small rain squalls passed over" at Santa Cruz. That they did is sourced;
   how many, how large and how long is judgement, UNSURE. They are not drawn on the chart, and scouts are not hindered.
+  The benches fly under their day's recorded weather (`sky` in `airBench.ts`); a war has its seed's.
 - A strike sent for carriers passes a force it can tell has none, and goes back for it if it finds nothing better
   within 40 miles of it. It never makes for a submarine under water.
 - The day's last strike goes if it gets there before sunset. It may come home in the dark, and loses aircraft landing.
@@ -317,7 +318,8 @@ Code in `src/sim/air/wind.ts`; the order is `SetFlightOpsCourse` in `src/sim/com
   report of its speed.
 - **Making good its advance** (23 December 2026, `advance.ts`; Claude's call). With aircraft of its own up, a force steams its
   route between turns faster than ordered, to be where it was ordered to be in the end. It keeps no reckoning of the ground
-  lost, since the saved state has no field for it: it goes by the share of its time its flights now up will hold it to the
+  lost (a field for it was tried on 23 December and made good no more: what is still lost goes in air actions, in keeping clear
+  of the enemy and at the 25 knots): it goes by the share of its time its flights now up will hold it to the
   wind (70 seconds an aircraft and six minutes a flight, over four hours away), up to 60%, at no more than 25 knots or its slowest
   ship. The fuel, the enemy's report and a submarine's chance go by the speed it makes. One that holds its course, tows or is
   ordered 25 knots or more does not. So a force ordered 15 knots may be seen making 20. The five battles' forces lost from

@@ -592,7 +592,50 @@ What is still wrong, in place of the lists above where they differ:
 - **Eastern Solomons: Japan's strike reaches the American carriers in 30% of seeds**, where it did on the day.
 - **Santa Cruz**: Japan loses 66 aircraft for 99, and Enterprise is still the carrier lost.
 - **7 May**: Task Force 17 is 163 to 170 miles from the Main Force at the launch, for 160, and its torpedo planes go in some seeds only.
-- What the change does to the long wars was not run.
+#### The weather of the day (23 December 2026)
+
+**8 May.** Shokaku and Zuikaku took 7.2 bombs between them for a recorded 3, and one was lost in up to 59% of seeds. A bomb hit about as often as
+it did in the recorded attacks (15 in 100); too many were dropped. On the day Lexington's 18 dive bombers found nothing, and about 28 American
+ones attacked. Here 48 dropped, 17% of strikes finding nothing. The strikes found the ships because the front was not there: the bench flew
+under its seed's weather, and a squall lay over the Japanese 3 times in 100. On the day they were in "the frontal area", with "intermittent
+squalls" and thick cloud, and Task Force 17 was in the clear.
+
+So a bench now has its day's sky, wind and visibility, for both sides, where the Combat Narrative gives them (`sky` in `airBench.ts`, each with its
+words; a figure for words is judgement). On 8 May a squall now lies over the Japanese force about a quarter of the time. Visibility outside
+one is taken at 12 miles, as the front had it the day before; at 8, the middle of the "2 to 15" recorded, most seeds' strikes
+found nothing. Lexington's all-round search is flown too: the staff's own lines missed the carriers under the front.
+As the weather of 24 August no longer varies, a line of Nagumo's search passed just out of sight of the
+Americans in every seed looked at; Chikuma's report of 14:25 is given him, as those of Ryujo were to the Americans.
+
+100 seeds each, "before" being "after" of the last table.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Sunk, by share of seeds |
+| --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | before | 0.87 (0.13) | 0.02 (0.04) | 21, 10 | Shoho 87% |
+| | after | 0.91 (0.08) | 0.00 (0.02) | 19, 8 | Shoho 87% |
+| Coral Sea, 8 May | before | 0.60 (1.10) | 0.41 (0.02) | 88, 56 | Lexington 22%, Yorktown 19%, Shokaku 32%, Zuikaku 27% |
+| | after | 0.32 (1.07) | 0.36 (0.20) | 75, 65 | Lexington 19%, Yorktown 16%, Shokaku 19%, Zuikaku 13% |
+| Eastern Solomons | before | 0.76 (0.47) | 0.14 (0.12) | 52, 28 | Ryujo 44%, Shokaku 20%, Zuikaku 12%, Enterprise 8%, Saratoga 6% |
+| | after | 0.79 (0.22) | 0.00 (0.89) | 37, 41 | Ryujo 78% |
+| Midway | before | 2.95 (0.96) | 0.34 (0.01) | 233, 96 | Kaga 90%, Akagi 76%, Soryu 74%, Hiryu 55%, Yorktown 23% |
+| | after | 3.07 (0.92) | 0.22 (0.02) | 241, 98 | Kaga 91%, Akagi 78%, Soryu 74%, Hiryu 64%, Yorktown 19% |
+| Santa Cruz | before | 0.10 (1.22) | 0.42 (0.02) | 66, 68 | Enterprise 34%, Hornet 8% |
+| | after | 0.07 (1.69) | 0.66 (0.03) | 77, 75 | Enterprise 58%, Hornet 8% |
+
+On 8 May 31 dive bombers now drop at the Japanese carriers and hit with 3.9, and a third of strikes find nothing. On 24 August Ryujo is sunk
+and an American carrier is put out in most seeds and none lost, as it went.
+
+What is still wrong, besides the list above:
+
+- **8 May: both Japanese carriers are hit in half of the seeds in which either is** (14 of 28). On the day they were "6 or 8 miles apart", and one made for a
+  squall while the other was attacked. Here two carriers of one force keep 600 yards apart, so one squall hides both or
+  neither, and no ship steers for one.
+- **8 May: 0.32 of a Japanese carrier is still lost** for none, and Lexington is in only 19%.
+- **24 August: Saratoga is hit, not Enterprise**, and too often: 9.4 bombs for 3. All of Japan's strikes find the Americans, where on the day
+  the second wave missed them. Japan loses 37 aircraft for about 75.
+- **Santa Cruz: Enterprise is lost in 58% of seeds and Hornet in 8%**, further the wrong way round than before.
+- **Fogged sights.** "The fogging of bombsights and windshields handicapped our SBD planes" on 8 May. It isn't modelled: no source opened says how much
+  it cost or when it was cured, and the bombs here hit about as often as theirs did.
 
 ### Carrier battles, step by step (22 December 2026)
 
