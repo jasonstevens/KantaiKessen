@@ -2018,6 +2018,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  't2-tanker': {
+    // The Marinship Corporation's general arrangement of the T2-SE-A2 tankers M.C. hulls 1822 to 1829 (July 1944), as
+    // the Internet Archive has it (mc1822ga1944): levelled, its height brought to its length's scale, and its separate
+    // deck plans laid on the upper deck at their frames.
+    file: 't2-tanker-archive-1944.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 309,
+    profile: { file: 't2-tanker-archive-1944-profile.png', waterlineLengthFt: 523.5, deck: 8, waterline: 744 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   tachibana: {
     // SnowCloudInSummer's drawing of Tachibana as of January 1945 (Wikimedia Commons, CC BY-SA 3.0), in flat colours
     // outlined in black: the steel's grey, the brown linoleum, the light tan of rafts and gun tops, the dark grey fittings.

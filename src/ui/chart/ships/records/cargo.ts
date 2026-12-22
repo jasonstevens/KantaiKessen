@@ -70,3 +70,20 @@ export const TANK_LIDS: OffPlan = {
   what: 'tank lids',
   source: 'ONI 208-J (Revised), printed page 277: the photograph from overhead of a tanker of the Genyo Maru class, whose tanks have their lids in a row down either side of the flying bridge; their number and places on this ship are not shown and are judged',
 }
+
+/** A 20 mm Oerlikon in a splinter-walled tub `r` in radius, standing on `z0`, its fellow to port drawn too. */
+export function oerlikon(x: number, y: number, z0: number, r = 0.95): Part[] {
+  return [
+    { kind: 'tub', x, y, r, z0, z: z0 + 3.5, mirror: true },
+    { kind: 'gun', x, y, r: 0.24, dir: y > 0 ? 90 : 270, length: 1.05, z: z0 + 4.4, mirror: true },
+  ]
+}
+
+/** Mooring bitts: a pair of bollards on one bed, at each point and its fellow to port. */
+export function bitts(at: readonly Point[], deck: number, half = 0.6): Part[] {
+  return at.flatMap(([x, y]): Part[] => [
+    { kind: 'block', capsule: [x - half, x + half, y - 0.2, y + 0.2], z0: deck, z: deck + 0.6, colour: 'upper', mirror: true },
+    { kind: 'block', circle: [x - half * 0.6, y, 0.15], z0: deck + 0.6, z: deck + 2.6, colour: 'upperLight', mirror: true },
+    { kind: 'block', circle: [x + half * 0.6, y, 0.15], z0: deck + 0.6, z: deck + 2.6, colour: 'upperLight', mirror: true },
+  ])
+}

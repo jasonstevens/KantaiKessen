@@ -146,6 +146,7 @@ import { southampton } from './southampton.ts'
 import { standardCargoShip2A } from './standard-cargo-ship-2a.ts'
 import { standardTanker2TL } from './standard-tanker-2tl.ts'
 import { sumatra } from './sumatra.ts'
+import { t2Tanker } from './t2-tanker.ts'
 import { tachibana } from './tachibana.ts'
 import { tacoma } from './tacoma.ts'
 import { taiho } from './taiho.ts'
@@ -365,6 +366,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'standard-tanker-2tl': standardTanker2TL,
   suamico,
   sumatra,
+  't2-tanker': t2Tanker,
   tachibana,
   tacoma,
   taiho,
