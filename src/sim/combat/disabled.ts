@@ -47,6 +47,15 @@ const ENEMY_SEEN_SECONDS = 3 * 3600
 /** The staff won't tow a ship further than this to port, nor one within this distance of an enemy airfield further than to a port as near. */
 const TOW_FURTHEST_NMI = 900
 const ENEMY_AIR_NMI = 250
+/**
+ * With a carrier of her own side near to cover her, and none of the enemy's known of within his aircraft's reach in the
+ * last day, she is towed from under his airfields and this far: Franklin was from off Japan, and Houston and Canberra
+ * from off Formosa. No carrier of Nagumo's could have been covered so at Midway.
+ */
+const COVERED_TOW_NMI = 1400
+const COVER_NMI = 100
+const ENEMY_CARRIER_NMI = 300
+const ENEMY_CARRIER_SEEN_SECONDS = 24 * 3600
 
 const TOO_FAR_GONE = 'She is still burning or settling: no one can go aboard her to take a tow.'
 const NO_TOWER = 'No ship near enough can tow her.'
@@ -77,6 +86,14 @@ export function salvageable(world: World, ship: ShipState): boolean {
   const damage = ship.damage
   if (!found || !damage) return false
   return Math.abs(damage.list) < 18 && damage.floodTons < found.model.reserveTons * 0.65 && damage.fire.every(fire => fire < 0.4) && !gutted(found.model, damage)
+}
+
+/** Whether a ship's own people could never get her under way again: her fires are down, and they or the hits have destroyed every boiler or every engine she had. What is only flooded or smoked out may come back. */
+function machineryGone(world: World, ship: ShipState): boolean {
+  const found = modelOf(world.data, ship.id)
+  const damage = ship.damage
+  if (!found || !damage || damage.fire.some(fire => fire >= 0.4)) return false
+  return (['boiler', 'turbine'] as const).some(kind => found.model.systems.every(system => system.kind !== kind || (damage.systems[system.index] as number) < 0.5))
 }
 
 /** A salvage party goes back aboard: two parties, the pumps and hoses of the ships alongside. */
@@ -140,6 +157,14 @@ function enemyNear(state: SimState, side: Side, force: TaskForce): boolean {
   return state.contacts.some(contact => contact.side === side && state.time - contact.lastSeen < ENEMY_SEEN_SECONDS && distanceNmi(contact.position, force.position) < ENEMY_NEAR_NMI)
 }
 
+/** Whether a carrier of a force's side that can still fly is near enough to cover it, and the enemy has none known of that could reach it. */
+function coveredFromAir(state: SimState, world: World, force: TaskForce): boolean {
+  const known = state.contacts.some(({ side, lastSeen, position, estimate }) => side === force.side && state.time - lastSeen < ENEMY_CARRIER_SEEN_SECONDS && ((estimate.types?.fleetCarrier ?? 0) + (estimate.types?.lightCarrier ?? 0) > 0) && distanceNmi(position, force.position) < ENEMY_CARRIER_NMI)
+  if (known) return false
+  const near = new Set(state.taskForces.filter(other => other.side === force.side && distanceNmi(other.position, force.position) <= COVER_NMI).map(other => other.id))
+  return state.ships.some(ship => ship.taskForceId !== undefined && near.has(ship.taskForceId) && !ship.sunk && classOf(world.data, ship.id)?.aircraft.flightDeck !== undefined && (ship.damage?.deckOutUntil ?? -Infinity) <= state.time && !isDisabled(world, ship))
+}
+
 /** The nearest port of a force's side that could take a ship in, and how far. */
 function portFor(state: SimState, world: World, force: TaskForce): { id: string; nmi: number } | undefined {
   let best: { id: string; nmi: number } | undefined
@@ -162,7 +187,8 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
     const record = world.data.bases[base.id]
     return base.side !== force.side && record?.airfield ? Math.min(least, distanceNmi(record.position, force.position)) : least
   }, Infinity)
-  const reachable = port !== undefined && port.nmi <= TOW_FURTHEST_NMI && !near && !(enemyAir < ENEMY_AIR_NMI && port.nmi > enemyAir)
+  const underAirfields = enemyAir < ENEMY_AIR_NMI && port !== undefined && port.nmi > enemyAir
+  const reachable = port !== undefined && !near && ((port.nmi <= TOW_FURTHEST_NMI && !underAirfields) || (port.nmi <= COVERED_TOW_NMI && coveredFromAir(state, world, force)))
   const small = (modelOf(world.data, hull.id)?.model.displacementTons ?? 0) < 4000
   const tower = towerNear(state, world, force, hull)
   if (damage.abandoned !== undefined) {
@@ -176,7 +202,9 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
     return 'scuttle'
   }
   if (reachable && tower) return 'tow'
-  // Still manned: her own people may get steam up again, and she is given up only when they have not.
+  // Still manned: her own people may get steam up again, and she is given up only when they have not. With no machinery
+  // left and no tow there is nothing to wait for, and she isn't left for the enemy: Akagi, burnt out, was sunk by her own destroyers within the day.
+  if (machineryGone(world, hull) && waited >= (near ? STAFF_WAITS_NEAR_SECONDS : STAFF_WAITS_SECONDS)) return 'scuttle'
   if (waited < (near ? 3 : 24) * 3600) return 'standBy'
   return 'scuttle'
 }
