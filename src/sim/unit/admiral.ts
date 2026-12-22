@@ -7,6 +7,7 @@ import { tell } from '../detect/messages.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipState, SimState, World } from '../state.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
+import { type FleetOrders, fleetHeldBy, fleetOrdersFor, fliesFleetFlag } from './fleet.ts'
 import type { Side, TaskForce } from './taskForce.ts'
 
 /**
@@ -200,7 +201,7 @@ const EASE_ON_LEAVE = 0.025
 const STRAIN_OF_ACTION = 0.03
 const STRAIN_OF_LOSS = { capital: 0.08, cruiser: 0.04, warship: 0.015, merchant: 0.005 }
 /** The staff rests its own admirals at this strain, and the player is told when one of theirs reaches the second. */
-const STAFF_RESTS_AT = 0.6
+export const STAFF_RESTS_AT = 0.6
 const WARN_AT = 0.7
 
 const CAPITAL: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'escortCarrier', 'fleetCarrier', 'lightCarrier'])
@@ -218,10 +219,10 @@ const OBJECTIVE_WEIGHTS = [0.25, 0.5, 0.75]
  * The staff gives a flag officer to a force it sends out on these: the real commands. A run of men and supplies to
  * a base is routine and has none, but for the one kind history led with an admiral ("RUN_UNDER_FLAG").
  */
-const FLAG_MISSIONS: ReadonlySet<string> = new Set(['cover', 'hunt', 'intercept', 'invade', 'raid'])
+export const FLAG_MISSIONS: ReadonlySet<string> = new Set(['cover', 'hunt', 'intercept', 'invade', 'raid'])
 /** The ships of a force whose number and kind decide the grade the staff wants for it: its carriers and battleships. */
 const CAPITAL_SHIPS: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'fleetCarrier', 'lightCarrier'])
-const CARRIER_TYPES: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+export const CARRIER_TYPES: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
 /** A force with this many carriers and battleships together wants a vice admiral; fewer, a rear admiral (judgement: Task Force 58's groups of four carriers had rear admirals, Nagumo's six carriers a vice admiral). */
 const VICE_ADMIRAL_CAPITAL_SHIPS = 5
 /**
@@ -260,14 +261,14 @@ export function titleOf(world: World, admiral: AdmiralState): string {
 }
 
 /** Whether `a` is senior to `b`: the higher grade, or the same grade taken first. */
-function compareSeniority(a: AdmiralState, b: AdmiralState): number {
+export function compareSeniority(a: AdmiralState, b: AdmiralState): number {
   return ADMIRAL_RANKS.indexOf(b.rank) - ADMIRAL_RANKS.indexOf(a.rank) || a.rankSince - b.rankSince || a.id.localeCompare(b.id)
 }
 
-/** The flag officers whose flags fly in a task force, the senior first. */
+/** The flag officers whose flags fly in a task force, the senior first; one whose flag flies there over a fleet last, since the force's own flag officer commands it. */
 export function flagsIn(state: SimState, taskForce: TaskForce): AdmiralState[] {
   if (state.admirals.length === 0) return []
-  return state.admirals.filter(admiral => admiral.flagship !== undefined && admiral.killed === undefined && taskForce.shipIds.includes(admiral.flagship)).sort(compareSeniority)
+  return state.admirals.filter(admiral => admiral.flagship !== undefined && admiral.killed === undefined && taskForce.shipIds.includes(admiral.flagship)).sort((a, b) => Number(fliesFleetFlag(state, a.id)) - Number(fliesFleetFlag(state, b.id)) || compareSeniority(a, b))
 }
 
 /** The admiral commanding a task force: the senior of those whose flags fly in it, if any. */
@@ -283,7 +284,7 @@ export function forceOf(state: SimState, admiral: AdmiralState): TaskForce | und
 }
 
 /** What an admiral's traits and directive make of the standard doctrine (`doc/admirals.md`, "Doctrine"). */
-export function doctrineFor(admiral: Admiral, state: Pick<AdmiralState, 'directive' | 'strain'>): Doctrine {
+export function doctrineFor(admiral: Pick<Admiral, 'aviator' | 'traits'>, state: Pick<AdmiralState, 'directive' | 'strain'>): Doctrine {
   const { aggression, prudence } = admiral.traits
   const { directive, strain } = state
   const boldness = AGGRESSION_STEP ** (aggression - 3)
@@ -302,11 +303,24 @@ export function doctrineFor(admiral: Admiral, state: Pick<AdmiralState, 'directi
   }
 }
 
-/** The doctrine a task force fights and sails by: its commander's, or the staff's standard one with none. */
+/** An admiral's directive with his fleet's orders over it: his posture, risk and objectives are the fleet's while they stand, his standing orders his own. */
+export function directiveUnder(orders: FleetOrders | undefined, directive: Directive): Directive {
+  return orders ? { ...directive, posture: orders.posture, risk: orders.risk, objectives: orders.objectives } : directive
+}
+
+/** A man of the middle in every trait, whose doctrine is the staff's standard one: it carries out a fleet's orders in a force with no flag officer. */
+const MIDDLING = { aviator: false, traits: { aggression: 3, nerve: 3, prudence: 3 } }
+
+/**
+ * The doctrine a task force fights and sails by: its commander's, or the staff's standard one with none, under the
+ * orders of its fleet's commander where it is in a fleet that has one.
+ */
 export function doctrineOf(state: SimState, world: World, taskForce: TaskForce): Doctrine {
   const commander = commanderOf(state, taskForce)
   const record = commander && world.data.admirals[commander.id]
-  return commander && record ? doctrineFor(record, commander) : STANDARD_DOCTRINE
+  const orders = fleetOrdersFor(state, taskForce)
+  if (commander && record) return doctrineFor(record, { directive: directiveUnder(orders, commander.directive), strain: commander.strain })
+  return orders ? doctrineFor(MIDDLING, { directive: directiveUnder(orders, DEFAULT_DIRECTIVE), strain: 0 }) : STANDARD_DOCTRINE
 }
 
 /**
@@ -403,7 +417,7 @@ export function openAdmirals(state: SimState, world: World): void {
 }
 
 /** A ship's displacement as an admiral chooses his flagship by: the biggest ship in the force. */
-function tonsOf(world: World, shipId: string): number {
+export function tonsOf(world: World, shipId: string): number {
   return classOf(world.data, shipId)?.displacement.standardTons ?? 0
 }
 
@@ -426,7 +440,7 @@ export function flagshipFor(state: SimState, world: World, taskForce: TaskForce,
   return best
 }
 
-function inAction(state: SimState, taskForce: TaskForce | undefined): boolean {
+export function inAction(state: SimState, taskForce: TaskForce | undefined): boolean {
   return taskForce !== undefined && state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))
 }
 
@@ -436,7 +450,7 @@ function staffRuns(state: SimState, side: Side): boolean {
 }
 
 /** The navy a force belongs to: its heaviest ship's. */
-function navyOf(world: World, taskForce: TaskForce): Navy | undefined {
+export function navyOf(world: World, taskForce: TaskForce): Navy | undefined {
   let best: string | undefined
   for (const id of taskForce.shipIds) if (best === undefined || tonsOf(world, id) > tonsOf(world, best)) best = id
   return best === undefined ? undefined : shipRecord(world.data, best)?.navy
@@ -449,6 +463,8 @@ export function cannotCommand(state: SimState, world: World, admiral: AdmiralSta
   const shore = shoreCommand(world.data.admirals[admiral.id], state.time)
   if (shore) return `He holds a command ashore: ${shore.command}.`
   if (admiral.relieved !== undefined && state.time - admiral.relieved < RELIEVED_SECONDS) return 'He was relieved of his last command less than 60 days ago.'
+  const fleet = fleetHeldBy(state, admiral.id)
+  if (fleet) return fleet.incoming === admiral.id ? `He is to take over ${fleet.name}.` : `He commands ${fleet.name}.`
   if (admiral.travel) return 'He is on his way to his new post.'
   return undefined
 }
@@ -461,7 +477,7 @@ export function travelSeconds(nmi: number): number {
 }
 
 /** The nearest base of a side to a place where an admiral can be ashore: a harbour or fleet base, not under attack. */
-function nearestHarbour(state: SimState, world: World, side: Side, at: Position): string | undefined {
+export function nearestHarbour(state: SimState, world: World, side: Side, at: Position): string | undefined {
   let best: { id: string; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
@@ -473,7 +489,7 @@ function nearestHarbour(state: SimState, world: World, side: Side, at: Position)
 }
 
 /** Whether a base is one an admiral of a side can fly his flag ashore at: its own harbour or fleet base, with no enemy ashore. */
-function harbourOf(state: SimState, world: World, side: Side, baseId: string): boolean {
+export function harbourOf(state: SimState, world: World, side: Side, baseId: string): boolean {
   const base = state.bases.find(candidate => candidate.id === baseId)
   return base !== undefined && base.side === side && !base.ashore && world.data.bases[baseId] !== undefined && world.data.bases[baseId]?.port !== 'anchorage'
 }
@@ -518,7 +534,7 @@ export function whereIs(state: SimState, world: World, admiral: AdmiralState): P
 }
 
 /** He hauls down his flag at sea and is put ashore at the nearest port of his side to where it flew. */
-function comeAshore(state: SimState, world: World, admiral: AdmiralState): void {
+export function comeAshore(state: SimState, world: World, admiral: AdmiralState): void {
   const at = admiral.flagship === undefined ? undefined : shipAt(state, world, admiral.flagship)
   delete admiral.flagship
   const base = at && nearestHarbour(state, world, admiral.side, at)
@@ -526,13 +542,13 @@ function comeAshore(state: SimState, world: World, admiral: AdmiralState): void 
   else delete admiral.ashore
 }
 
-/** The admirals on their way to hoist their flags in a force's ships. */
+/** The admirals on their way to hoist their flags in a force's ships and command it: not one who will fly a fleet's flag there. */
 export function travellingTo(state: SimState, taskForce: TaskForce): AdmiralState[] {
-  return state.admirals.filter(admiral => admiral.travel && 'flagship' in admiral.travel && !admiral.killed && taskForce.shipIds.includes(admiral.travel.flagship))
+  return state.admirals.filter(admiral => admiral.travel && 'flagship' in admiral.travel && !admiral.killed && taskForce.shipIds.includes(admiral.travel.flagship) && !fliesFleetFlag(state, admiral.id))
 }
 
 /** Sends an admiral from where he is to a new post: he leaves his flagship, or the base he is ashore at, now, and gets there after his journey. Returns how long it takes. */
-function sendOff(state: SimState, world: World, admiral: AdmiralState, to: Position | undefined, travel: { flagship: string; taskForceId: number } | { base: string }): number {
+export function sendOff(state: SimState, world: World, admiral: AdmiralState, to: Position | undefined, travel: { flagship: string; taskForceId: number } | { base: string }): number {
   const from = whereIs(state, world, admiral)
   const seconds = travelSeconds(from && to ? distanceNmi(from, to) : 0)
   delete admiral.flagship
@@ -548,7 +564,7 @@ function journey(seconds: number): string {
 }
 
 /** Whether a man is a carrier admiral: an aviator, or one history gave a carrier for his flagship. */
-function carrierAdmiral(world: World, record: Admiral): boolean {
+export function carrierAdmiral(world: World, record: Admiral): boolean {
   return record.aviator || record.commands.some(command => command.flagship !== undefined && CARRIER_TYPES.has(classOf(world.data, command.flagship)?.type as ShipType))
 }
 
@@ -567,7 +583,7 @@ function runUnderFlag(state: SimState, world: World, taskForce: TaskForce): bool
 }
 
 /** Whether a force is big enough to be an admiral's command: a cruiser or heavier in it, or enough warships. */
-function flagCommand(world: World, taskForce: TaskForce): boolean {
+export function flagCommand(world: World, taskForce: TaskForce): boolean {
   const types = taskForce.shipIds.map(id => classOf(world.data, id)?.type)
   if (types.some(type => type !== undefined && FLAG_SHIPS.has(type))) return true
   return types.filter(type => type !== undefined && type !== 'submarine' && WARSHIPS.has(type)).length >= FEWEST_WARSHIPS_FOR_A_FLAG
@@ -691,8 +707,9 @@ export function dayOfAdmirals(state: SimState, world: World): void {
       addStrain(state, world, admiral, STRAIN_AT_SEA * nerveFactor(world, admiral))
     } else {
       addStrain(state, world, admiral, -EASE_ASHORE)
-      // The staff sends its own worn admirals home to rest, once they have got where they were going.
-      if (staffRuns(state, admiral.side) && admiral.strain >= STAFF_RESTS_AT && !admiral.travel) {
+      // The staff sends its own worn admirals home to rest, once they have got where they were going; never the
+      // commander of a fleet of the player's, who is the player's to relieve.
+      if (staffRuns(state, admiral.side) && admiral.strain >= STAFF_RESTS_AT && !admiral.travel && !(admiral.side === state.human && fleetHeldBy(state, admiral.id))) {
         delete admiral.flagship
         delete admiral.ashore
         admiral.leave = { until: state.time + REST_SECONDS, why: 'Sent home by the staff to rest' }
@@ -791,7 +808,7 @@ export function shipLost(state: SimState, world: World, ship: ShipState, taskFor
   }
 }
 
-function findAdmiral(state: SimState, side: Side, id: string): AdmiralState | undefined {
+export function findAdmiral(state: SimState, side: Side, id: string): AdmiralState | undefined {
   return state.admirals.find(admiral => admiral.id === id && admiral.side === side)
 }
 
@@ -809,7 +826,9 @@ export function assignAdmiral(state: SimState, world: World, side: Side, admiral
   const taskForce = state.taskForces.find(candidate => candidate.id === taskForceId && candidate.side === side)
   if (!taskForce) return 'No such task force.'
   if (taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'submarine')) return 'Submarines have no flag officer at sea.'
-  const previous = commanderOf(state, taskForce)
+  // A fleet's flag flying in the force stays, and the new man commands the force under it.
+  const flags = flagsIn(state, taskForce).filter(other => !fliesFleetFlag(state, other.id))
+  const previous = flags[0]
   if (previous === admiral) return 'He already commands it.'
   if (inAction(state, taskForce)) return 'It is in action.'
   if (inAction(state, forceOf(state, admiral))) return 'His own force is in action.'
@@ -818,7 +837,7 @@ export function assignAdmiral(state: SimState, world: World, side: Side, admiral
   const own = admiral.flagship !== undefined && taskForce.shipIds.includes(admiral.flagship) ? admiral.flagship : undefined
   const flagship = own ?? previous?.flagship ?? flagshipFor(state, world, taskForce)
   if (flagship === undefined) return 'It has no warship that doesn\'t already fly a flag.'
-  for (const other of flagsIn(state, taskForce)) {
+  for (const other of flags) {
     if (other !== admiral && (other === previous || compareSeniority(other, admiral) < 0)) comeAshore(state, world, other)
   }
   delete admiral.relieved
@@ -873,7 +892,9 @@ export function hourOfAdmirals(state: SimState, world: World): void {
     admiral.flagship = flagship
     const at = taskForce ? { taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } } : {}
     const commands = taskForce && commanderOf(state, taskForce) === admiral
-    if (told) tell(state, { side: admiral.side, kind: 'admiral', ...at, detail: `${titleOf(world, admiral)} has hoisted his flag in ${shipRecord(world.data, flagship)?.name ?? flagship}${taskForce ? (commands ? `, in command of ${taskForce.name}` : `, second in ${taskForce.name}`) : ', in port'}.` })
+    const overFleet = fliesFleetFlag(state, admiral.id) ? fleetHeldBy(state, admiral.id) : undefined
+    const role = !taskForce ? ', in port' : overFleet ? `, over ${overFleet.name}` : commands ? `, in command of ${taskForce.name}` : `, second in ${taskForce.name}`
+    if (told) tell(state, { side: admiral.side, kind: 'admiral', ...at, detail: `${titleOf(world, admiral)} has hoisted his flag in ${shipRecord(world.data, flagship)?.name ?? flagship}${role}.` })
   }
 }
 

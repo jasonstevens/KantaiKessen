@@ -148,13 +148,19 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await expect(page.getByRole('button', { name: /^Continue/ })).toContainText('Off Sydney')
   await page.getByRole('tab', { name: 'Saved games' }).click()
   const saved = page.getByRole('tabpanel', { name: 'Saved games' })
-  await saved.getByRole('button', { name: 'Load', exact: true }).click()
+  // The war as it had gone on was autosaved as the save was loaded over it, and is listed beside it.
+  await expect(saved.getByRole('row').filter({ hasText: 'Autosave of Off Sydney' })).toHaveCount(1)
+  await saved.getByRole('row').filter({ hasNotText: 'Autosave' }).getByRole('button', { name: 'Load', exact: true }).click()
   await expect(clock).toHaveText(savedClock!)
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ })).toBeVisible()
   await page.screenshot({ path: process.env.SCREENSHOT_DIR ? `${process.env.SCREENSHOT_DIR}/loaded.png` : 'test-results/loaded.png' })
 
   await page.getByRole('button', { name: 'Load game' }).click()
-  await loadDialog.getByRole('button', { name: 'Delete' }).click()
+  const remove = loadDialog.getByRole('button', { name: 'Delete' })
+  await expect(remove).toHaveCount(2)
+  await remove.first().click()
+  await expect(remove).toHaveCount(1)
+  await remove.click()
   await expect(loadDialog).toContainText('No saved games yet.')
 })
 

@@ -63,7 +63,14 @@ export type FromWorker =
   | { type: 'autosaveFailed'; reason: string }
   | { type: 'done'; requestId: number; answer?: Answer }
   | { type: 'failed'; requestId: number; reason: string }
+  /** The new war asked for could not be opened. A war in progress is as it was. */
+  | { type: 'newWarFailed' }
+  /** The game's data could not be made ready, so no war can be started or loaded. */
+  | { type: 'notReady' }
   | { type: 'refused'; reason: string }
   | { type: 'scenarios'; scenarios: ScenarioChoice[]; whatIfs: WhatIfChoice[] }
-  | { type: 'view'; view: SideView; paused: boolean; compression: number }
+  /** `stopped`: the war stopped on an error (`warStopped`), and this is the last that can be shown of it. */
+  | { type: 'view'; view: SideView; paused: boolean; compression: number; stopped: boolean }
   | { type: 'warned'; reason: string }
+  /** An error in the simulation has stopped the war in progress, which can't go on or be saved as it is. */
+  | { type: 'warStopped' }

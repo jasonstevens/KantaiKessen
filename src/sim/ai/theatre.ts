@@ -11,7 +11,7 @@ import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
-import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
@@ -218,7 +218,7 @@ export function order(state: SimState, world: World, taskForce: TaskForce, missi
   if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail, staff: true })
   // Carriers under the staff fly under the staff.
   if (taskForce.side !== state.human) return
-  for (const id of taskForce.shipIds) if (CARRIERS.has(classOf(world.data, id)?.type as ShipType)) applyCommand(state, world, taskForce.side, { type: 'SetAirOrders', home: { shipId: id }, staff: true })
+  for (const id of taskForce.shipIds) if (CARRIERS.has(classOf(world.data, id)?.type as ShipType)) applyCommand(state, world, taskForce.side, { type: 'SetAirOrders', home: { shipId: id }, staff: true }, 'staff')
 }
 
 /**
@@ -724,7 +724,7 @@ function strike(state: SimState, world: World, taskForce: TaskForce, baseId: str
         strikers += ready
       } else if (aircraft.role === 'fighter') parts.push({ squadronId: squadron.id, count: Math.floor(ready / 2) })
     }
-    if (strikers >= 6) applyCommand(state, world, taskForce.side, { type: 'OrderBaseAttack', squadrons: parts.filter(part => part.count > 0), baseId, what: world.data.bases[baseId]?.canal ? 'locks' : 'airfield' })
+    if (strikers >= 6) applyCommand(state, world, taskForce.side, { type: 'OrderBaseAttack', squadrons: parts.filter(part => part.count > 0), baseId, what: world.data.bases[baseId]?.canal ? 'locks' : 'airfield' }, 'staff')
   }
 }
 
@@ -763,7 +763,7 @@ export function hourOfStaffFuel(state: SimState, world: World): void {
     const proposal = proposeOil(state, world, taskForce)
     const meet = proposal && (proposal.withId !== undefined || fastest === undefined || fastest < SLOWEST_USEFUL_KNOTS)
     if (proposal && meet) {
-      const result = applyCommand(state, world, taskForce.side, { type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }), staff: true })
+      const result = applyCommand(state, world, taskForce.side, { type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }), staff: true }, 'staff')
       if (result.ok) {
         // It goes to the meeting as fast as it can be sure of getting there.
         const meeting = (taskForce as TaskForce).rendezvous?.at
@@ -900,7 +900,7 @@ export function hourOfMissions(state: SimState, world: World): void {
       const other = state.taskForces.find(candidate => candidate.id === mission.taskForceId && candidate.side === side)
       // Its charge is gone, has landed its men and turned for home, or is too far for the oil left.
       if (!other || low || (other.mission?.kind !== 'invade' && other.mission?.kind !== 'reinforce')) goHome(mission.home)
-      else if (distanceNmi(taskForce.position, other.position) <= ESCORT_JOINS_NMI) joinTaskForces(state, world, taskForce, other)
+      else if (distanceNmi(taskForce.position, other.position) <= ESCORT_JOINS_NMI && !cannotJoin(state, taskForce, other)) joinTaskForces(state, world, taskForce, other)
       else if (taskForce.route.length === 0 || state.time % 7200 === 0) {
         if (!sailTo(world, taskForce, other.position)) goHome(mission.home)
         else taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, other.position) + toHome) * 1.2, 24)

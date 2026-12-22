@@ -684,6 +684,8 @@ The user took up both this and saves as files from the list of suggestions. What
 - **When it fails** (no room left, or a browser set to store nothing) an alert, "Autosave failed", says why, once,
   until one has been stored again. The clock runs on, and the saves already there are untouched, the oldest autosave
   included: it goes only as the new one is stored. The next is tried in its turn.
+- **Before another war:** the war in progress is autosaved as a save is loaded or a new war begun, if it has changed,
+  and "Load game" and "New war" say so. With autosave off they say to save it first.
 - **"Autosave" in Settings** turns it off. It is on as installed, and kept in the browser for every war, like "Hints".
 
 ## Saves as files (22 December 2026)
@@ -839,6 +841,14 @@ left."
   clock. One whose kind stops the clock is edged in brass.
 - **An order refused** ("Order refused" and the reason) is the last card of the same stack, in place of the banner
   at the top centre (my call: it was the other notice there).
+- **The war has stopped** (22 December 2026; Claude's calls). An error in the simulation stops the war it happened in,
+  as it may be half way through a tick. A card at the foot of the stack says so, with "Load game"; it has no
+  "Dismiss", and stays until another war is loaded or begun. The clock's strip and "Save game" are dimmed in their
+  places with the reason, orders are refused with it, and nothing of that war is saved from then on. The error itself
+  is in the browser's console.
+- **The game that can't be loaded:** where the land or the game's data doesn't arrive, a page says so in place of
+  "Loading the chart…", with "Try again". A new war that can't be set up says so too, and the war in progress is as
+  it was.
 
 ## Damage control as rebuilt (11 December 2026)
 
@@ -1401,6 +1411,27 @@ of the bar's war buttons (`doc/admirals.md`).
 - **A task force's card** has a line under its tiles, always there: "Commanded by" and his grade and name, which
   opens him in the Admirals panel, or "No flag officer"; while an admiral is on his way to it, "No flag officer
   until" his grade and name (which opens him) "arrives" and when, GMT.
+
+### Fleets (22 December 2026)
+
+`src/ui/panels/FleetsPanel.tsx`; the rules are in `doc/admirals.md`, "Fleets".
+
+- **The list:** the Admirals panel has two tabs, "Flag officers" and "Fleets". "Fleets" lists the side's fleets by name,
+  each with its task forces counted, its commander and his days in command, and "Relief due" when his turn is up. Under it
+  "Form a fleet": a name, typed or taken from three offered.
+- **A fleet:** "← Fleets" back; tiles for the days in command, with the day relief is due under them, its task forces
+  and its ships at sea and in port; three tabs. *Orders:* posture, risk and three objectives in order, the same fields as an
+  admiral's (`OrdersFields.tsx`). *Command:* its commander and where his flag flies; an admiral and a place for his flag, "Give him
+  the fleet" and "Shift the flag there"; the man next in turn and the fleet's name in his turn, "Make him next", "Nobody
+  next" and "Hand over to him"; its name, "Rename it" and "Disband the fleet". *Task forces:* every task force at sea that could be in it, by
+  name, ticked where it is, each row the same size ticked or not.
+- **An admiral's directive** while his force is in a fleet with a commander shows the fleet's posture, risk and objectives,
+  dimmed with the reason, under a line that names the fleet, opens it, and gives his own orders in words. The
+  line is always there. His own line says the fleet he commands, is to take over, is next for, or is in.
+- **A task force's card** has a second line, always there: the fleet it is in, which opens it, or "In no fleet". The
+  forces list's search finds a fleet's task forces by its name.
+- **The prompt:** the alert "Fleet commander due to be relieved" (as installed, shows only) has "Open" and the fleet's
+  name.
 
 ## The night action (12 December 2026)
 

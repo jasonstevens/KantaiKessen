@@ -33,6 +33,7 @@ export const MESSAGE_KINDS = [
   'outOfFuel',
   'reinforcementArrived',
   'rendezvous',
+  'rotationDue',
   'shipArrived',
   'shipCrippled',
   'shipDisabled',
@@ -78,6 +79,8 @@ export interface Message {
   kind: MessageKind
   /** Where it happened, for the chart to go to. */
   position?: Position
+  /** The fleet it is about, whose commander's turn is up (`unit/fleet.ts`). */
+  fleetId?: number
   taskForceId?: number
   /** The task force's name as it was, since the task force may be gone when the message is read. */
   taskForceName?: string
