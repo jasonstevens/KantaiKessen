@@ -1,0 +1,23 @@
+{
+  "name": "90 mm M1",
+  "navy": "unitedStates",
+  "calibreMm": 90,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 10.56,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 20825,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"90 mm gun M1/M2/M3\" (https://en.wikipedia.org/wiki/90_mm_gun_M1/M2/M3): 23.29 lb high-explosive shell at 2,700 ft/s, 10 rounds a minute, 19,042 m horizontally and 43,500 feet upward."
+  ],
+  "notes": "The Army's and marines' heavy anti-aircraft gun from 1942, also in fixed batteries against motor torpedo boats. The horizontal range is entered at 45 degrees, the elevation not being given."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "37 mm M1",
+  "navy": "unitedStates",
+  "calibreMm": 37,
+  "barrelLengthCalibres": 54,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.61,
+      "muzzleVelocityMps": 792
+    }
+  ],
+  "roundsPerMinute": 120,
+  "maxRange": {
+    "yards": 9049,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"37 mm gun M1\" (https://en.wikipedia.org/wiki/37_mm_gun_M1): 0.61 kg shell, 792 m/s, 54 calibres, 120 rounds a minute, 8,275 m greatest range and 3,200 m effective."
+  ],
+  "notes": "The Army's light anti-aircraft gun until the 40 mm Bofors took over. The greatest range is entered at 45 degrees, the elevation not being given."
+}

@@ -23,7 +23,10 @@
     "landFrom": "1943-06-01"
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Sorong\" (https://en.wikipedia.org/wiki/Sorong): -0.867, 131.250, 1 nautical mile away.",
+    "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 2: taken by a naval force that worked along Dutch New Guinea between 1 and 20 April 1942.",
+    "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 14: its airfield working by April 1944.",
+    "Still from memory, with no source found: the kind of port it was and its airfield and the day it was usable: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day in April 1942 is not given. The day its strip opened was not found."
 }

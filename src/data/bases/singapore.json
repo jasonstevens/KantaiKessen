@@ -45,15 +45,156 @@
   ],
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Kallang",
+        "navy": "britain",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      },
+      {
+        "name": "Seletar",
+        "navy": "britain",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      },
+      {
+        "name": "Sembawang",
+        "navy": "britain",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      },
+      {
+        "name": "Tengah",
+        "navy": "britain",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 500000
   },
+  "airWarning": {
+    "from": "1941-12-01",
+    "rangeNmi": 115
+  },
+  "guns": [
+    {
+      "battery": "Johore Battery",
+      "navy": "britain",
+      "gun": "rn-15in-42-mark-i",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Buona Vista Battery",
+      "navy": "britain",
+      "gun": "rn-15in-42-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Connaught Battery",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Tekong Battery",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Beting Kusah, Changi and Pengerang Batteries",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Sphinx Battery",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Labrador and Pasir Laba Batteries",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Serapong, Silingsing and Siloso Batteries",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3.7-inch anti-aircraft guns",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 40,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft guns",
+      "navy": "britain",
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 20,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel, up the Johor Strait to the naval base at Sembawang, was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
-  ]
+    "Position checked against Wikipedia, \"Sembawang Air Base\" (https://en.wikipedia.org/wiki/Sembawang_Air_Base): 1.425, 103.813, 3 nautical miles away.",
+    "Its entrance channel, up the Johor Strait to the naval base at Sembawang, was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "Fort Siloso, \"The Guns of Singapore\" (http://fortsiloso.com/history/1919/fixed/fixed.htm): the thirteen coast batteries that fought in February 1942, their guns, ranges and shells.",
+    "Wikipedia, \"Johore Battery\" (https://en.wikipedia.org/wiki/Johore_Battery): its three 15-inch guns, and two at Buona Vista.",
+    "Air Chief Marshal Sir Robert Brooke-Popham and Air Vice-Marshal Sir Paul Maltby's despatch on air operations in Malaya and the Netherlands East Indies, 1941-42 (Supplement to the London Gazette, 38216, 26 February 1948), paragraphs 82 and 304 and the appendices: four radar stations working when the war opened, the raid of 8 December picked up 130 to 140 miles off, forty 3.7-inch guns, and 3-inch guns a third of the heavy anti-aircraft.",
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), pp. 1251-1257: four heavy anti-aircraft regiments and a light one, and the coast guns' two fire commands.",
+    "Wikipedia, \"Fall of Singapore\" (https://en.wikipedia.org/wiki/Fall_of_Singapore): the surrender on 15 February 1942.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "Its light anti-aircraft guns (one regiment, less a battery) are not counted in the despatches and are left out. The Sphinx Battery's Mark XXIV guns are entered as Mark VII, though they reached 24,500 yards. How the fields were surfaced was not found: grass, as estimated."
 }

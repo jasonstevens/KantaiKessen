@@ -1,0 +1,24 @@
+{
+  "name": "20 mm Type 98",
+  "navy": "japan",
+  "calibreMm": 20,
+  "barrelLengthCalibres": 70,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.14,
+      "muzzleVelocityMps": 830
+    }
+  ],
+  "roundsPerMinute": 120,
+  "maxRange": {
+    "yards": 5450,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "United States War Department, Handbook on Japanese Military Forces, TM-E 30-480 (1944), chapter 9 (https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html): 5,450 yards horizontally and 12,000 feet upward, 2,720 ft/s, 120 rounds a minute from 20-round magazines.",
+    "Wikipedia, \"Type 98 20 mm AA machine cannon\" (https://en.wikipedia.org/wiki/Type_98_20_mm_AA_machine_cannon): 0.14 kg shell, 830 m/s, L/70, 300 rounds a minute cyclic."
+  ],
+  "notes": "The Japanese Army's light anti-aircraft gun, which also fired at tanks. Rate of fire is the practical one. The horizontal range is entered at 45 degrees, the elevation not being given."
+}

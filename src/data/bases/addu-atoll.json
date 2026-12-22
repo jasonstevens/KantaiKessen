@@ -20,8 +20,9 @@
     "depotTons": 30000
   },
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"Seenu Atoll\" (https://en.wikipedia.org/wiki/Seenu_Atoll): -0.650, 73.160, 1 nautical mile away.",
+    "Wikipedia, \"RAF Gan\" (https://en.wikipedia.org/wiki/RAF_Gan): airstrips on Gan begun in August 1941, to be ready by mid-May 1942.",
+    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE."
+  ],
+  "notes": "Its strip on Gan is on record only as planned, so it stays a seaplane base here."
 }

@@ -16,8 +16,32 @@
     "land": true,
     "seaplanes": false
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Godley Head",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Battery Point",
+      "navy": "newZealand",
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Lyttelton, New Zealand\" (https://en.wikipedia.org/wiki/Lyttelton,_New_Zealand): -43.600, 172.720, 2 nautical miles away.",
+    "Wikipedia, \"Coastal fortifications of New Zealand\" (https://en.wikipedia.org/wiki/Coastal_fortifications_of_New_Zealand): the batteries of the Second World War, with their guns and years. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Still from memory, with no source found: its airfield: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Its Mark XXIV 6-inch guns are entered as Mark VII and the 4-inch Mark VII as Mark V, the nearest on file. No count of its anti-aircraft guns was found."
 }

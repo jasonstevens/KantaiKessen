@@ -1,0 +1,23 @@
+{
+  "name": "20 cm/45 41st Year Type",
+  "navy": "japan",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 45.4,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 113.4,
+      "muzzleVelocityMps": 760
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 19700,
+    "elevationDegrees": 30
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 20.3 cm/45 (8\") 41st Year Type\" (WNJAP_8-45_EOC.php): bore 363 in, 250 lb shell, 2,493 ft/s in the Second World War, about 2 rounds a minute, 19,700 yards at 30 degrees; coast mountings to 24 or 30 degrees."
+  ],
+  "notes": "The old Elswick 8-inch gun of the Russo-Japanese War's cruisers, landed when they were disarmed and set up in coast batteries at home and in the islands (Wake, Tarawa)."
+}

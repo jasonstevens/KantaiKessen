@@ -22,7 +22,10 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Faisi\" (https://en.wikipedia.org/wiki/Faisi): -7.072, 155.869, less than a mile away.",
+    "Wikipedia, \"Shortland Islands\" (https://en.wikipedia.org/wiki/Shortland_Islands): the landing of 30 March 1942.",
+    "D. Gillison, Royal Australian Air Force 1939-1942 (Australia in the War of 1939-1945, Air, vol. 1, https://www.awm.gov.au/collection/C1417315), chapter 26: Faisi taken straight after Kieta, which fell on 30 March 1942.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 500 metres off, at the nearest open water."
 }

@@ -11,7 +11,7 @@
       "navy": "unitedStates"
     },
     {
-      "from": "1942-01-10",
+      "from": "1942-05-04",
       "side": "japan",
       "navy": "japan"
     },
@@ -27,7 +27,9 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Coron, Palawan\" (https://en.wikipedia.org/wiki/Coron,_Palawan): 11.999, 120.205, 1 nautical mile away.",
+    "Wikipedia, \"Coron, Palawan\" (https://en.wikipedia.org/wiki/Coron,_Palawan): Japanese troops arrived on 4 May 1942.",
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands and its seaplane station: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 400 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 400 metres off, at the nearest open water. It was entered as Japan's from 10 January 1942 before 22 December 2026."
 }

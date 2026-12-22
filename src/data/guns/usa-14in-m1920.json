@@ -1,0 +1,23 @@
+{
+  "name": "14-inch M1920",
+  "navy": "unitedStates",
+  "calibreMm": 355.6,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 753,
+      "muzzleVelocityMps": 808
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 48220,
+    "elevationDegrees": 50
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"14-inch M1920 railway gun\" (https://en.wikipedia.org/wiki/14-inch_M1920_railway_gun): 2,650 ft/s, 48,220 yards, 50 degrees from a fixed position, one round a minute."
+  ],
+  "notes": "The Army's 14-inch railway gun, two of which served Panama. The shell's weight is that of the Army's other 14-inch guns and the barrel length is not in the source: UNSURE. Army coast gun on shore: no ship carried it."
+}

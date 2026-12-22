@@ -1,0 +1,52 @@
+{
+  "name": "6\"/50 Mark 8",
+  "navy": "unitedStates",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 49,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 47.7,
+      "burstingChargeKg": 3.2,
+      "muzzleVelocityMps": 853
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 17000,
+    "elevationDegrees": 16.03
+  },
+  "published": [
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 2.92,
+      "timeOfFlightSeconds": 8.14,
+      "angleOfFallDegrees": 3.97
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 6.26,
+      "timeOfFlightSeconds": 16.14,
+      "angleOfFallDegrees": 10.4,
+      "strikingVelocityMps": 459
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 14.37,
+      "timeOfFlightSeconds": 32.31,
+      "angleOfFallDegrees": 26.95,
+      "strikingVelocityMps": 330
+    },
+    {
+      "rangeYards": 17000,
+      "elevationDegrees": 16.03,
+      "timeOfFlightSeconds": 35.32,
+      "angleOfFallDegrees": 29.95,
+      "strikingVelocityMps": 330
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 6\"/50 (15.2 cm) Marks 6 and 8\" (WNUS_6-50_mk8.php): Common Mark 20 105 lb with 7.08 lb burster, 2,800 ft/s, about 6 rounds a minute, range table from BuOrd OP 1188."
+  ],
+  "notes": "The old armoured cruisers' and battleships' secondary gun, landed for coast defence in Samoa and Alaska. Its ship mountings stopped at 15 degrees."
+}

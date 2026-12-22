@@ -1,0 +1,25 @@
+{
+  "name": "BL 9.2 inch Mark X",
+  "navy": "britain",
+  "calibreMm": 233.7,
+  "barrelLengthCalibres": 46.7,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 172.4,
+      "burstingChargeKg": 15,
+      "muzzleVelocityMps": 838
+    }
+  ],
+  "roundsPerMinute": 3,
+  "maxRange": {
+    "yards": 22000,
+    "elevationDegrees": 30
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Britain 9.2\"/47 (23.4 cm) Mark X\" (WNBR_92-47_mk10.php): bore 46.66 calibres, 380 lb shells (HE 4crh burster 33 lb), 2,748 ft/s with the standard charge, 3 to 4 rounds a minute, 22,000 yards at 30 degrees with that shell.",
+    "Wikipedia, \"BL 9.2-inch Mk IX–X naval gun\" (https://en.wikipedia.org/wiki/BL_9.2-inch_Mk_IX–X_naval_gun): 29,200 yards from the later coast mountings."
+  ],
+  "notes": "The heavy coast gun of British ports (Singapore, Hong Kong, Trincomalee, Sydney, Fremantle). The range is the 380 lb 4crh shell's at 30 degrees; the 35-degree Mark VII mounting with a longer shell reached 29,200 yards, which is not entered because the sources opened do not say which shell or elevation gave it."
+}

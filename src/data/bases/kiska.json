@@ -11,7 +11,7 @@
       "navy": "unitedStates"
     },
     {
-      "from": "1942-06-07",
+      "from": "1942-06-06",
       "side": "japan",
       "navy": "japan"
     },
@@ -26,7 +26,50 @@
     "land": false,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "Coast guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 16,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "until": "1943-07-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Heavy anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 34,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-01",
+      "until": "1943-07-28",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Light anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 35,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-01",
+      "until": "1943-07-28",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Kiska Army Airfield\" (https://en.wikipedia.org/wiki/Kiska_Army_Airfield): 51.972, 177.521, 2 nautical miles away.",
+    "E. N. Thompson, National Historic Landmark nomination, Japanese Occupation Site, Kiska Island (National Park Service, https://npgallery.nps.gov/NRHP/GetAsset/NHLS/85002732_text): what was found there in August 1943: sixteen coast guns and sixty-nine anti-aircraft weapons, some forty floatplanes wrecked and three hangars, a radar.",
+    "Wikipedia, \"Japanese occupation of Attu\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Attu): Kiska taken on 6 June 1942, the day before Attu.",
+    "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), pp. 297-298 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-11.html): the garrison gone on 28 July 1943, the Americans ashore on 15 August.",
+    "Still from memory, with no source found: its seaplane station: UNSURE."
+  ],
+  "notes": "The source gives its guns as two totals; their kinds and the split are my estimate, as is the start of 1943. Japan left on 28 July 1943, though the island is entered as hers until the landing of 15 August."
 }

@@ -20,9 +20,21 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1943-01-15"
+    "landFrom": "1943-01-15",
+    "fields": [
+      {
+        "name": "Nauru",
+        "navy": "japan",
+        "from": "1943-01-15",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Nauru International Airport\" (https://en.wikipedia.org/wiki/Nauru_International_Airport): -0.547, 166.919, 1 nautical mile away.",
+    "Wikipedia, \"Japanese occupation of Nauru\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Nauru): occupied on 26 August 1942 (another article has the 25th), the airfield working in January 1943, and 15.2 cm guns round the coast, with no number.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
+  ],
+  "notes": "Its guns are left out for want of a number."
 }

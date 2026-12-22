@@ -4,16 +4,24 @@ import { adelaide1942 } from './adelaide-1942.ts'
 import { admiralen } from './admiralen.ts'
 import { agano, agano1943, aganoEarly1944, aganoMid1944, yahagi } from './agano.ts'
 import { akagi } from './akagi.ts'
+import { akashi } from './akashi.ts'
 import { akatsuki } from './akatsuki.ts'
+import { akitsushima } from './akitsushima.ts'
 import { akizuki } from './akizuki.ts'
 import { alaska } from './alaska.ts'
 import { allenMSumner } from './allen-m-sumner.ts'
+import { americanTanker } from './american-tanker.ts'
 import { aoba } from './aoba.ts'
+import { argentinaMaru } from './argentina-maru.ts'
 import { arkRoyal } from './ark-royal.ts'
 import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
+import { attackTransport } from './attack-transport.ts'
 import { australia } from './australia.ts'
 import { australia1941 } from './australia-1941.ts'
+import { britishTanker } from './british-tanker.ts'
+import { britishTroopship } from './british-troopship.ts'
+import { c2CargoShip } from './c2-cargo-ship.ts'
 import { cachalot } from './cachalot.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
@@ -30,6 +38,7 @@ import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
 import { cannon } from './cannon.ts'
 import { casablanca } from './casablanca.ts'
+import { chidori } from './chidori.ts'
 import { chitose } from './chitose.ts'
 import { cimarron, kennebec, suamico } from './cimarron.ts'
 import { clemson } from './clemson.ts'
@@ -47,7 +56,9 @@ import { dixie } from './dixie.ts'
 import { edinburgh } from './edinburgh.ts'
 import { edsall } from './edsall.ts'
 import { emerald } from './emerald.ts'
+import { empireCargoShip } from './empire-cargo-ship.ts'
 import { essex } from './essex.ts'
+import { etorofu } from './etorofu.ts'
 import { evarts } from './evarts.ts'
 import { farragut } from './farragut.ts'
 import { fiji } from './fiji.ts'
@@ -64,21 +75,31 @@ import { grafZeppelin } from './graf-zeppelin.ts'
 import { gridley } from './gridley.ts'
 import { grimsby } from './grimsby.ts'
 import { hatsuharu } from './hatsuharu.ts'
+import { hatsutaka } from './hatsutaka.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
 import { hobart } from './hobart.ts'
 import { hobart1941 } from './hobart-1941.ts'
 import { hobart1945 } from './hobart-1945.ts'
+import { hogIslander } from './hog-islander.ts'
+import { hokokuMaru } from './hokoku-maru.ts'
 import { hood } from './hood.ts'
 import { hosho } from './hosho.ts'
+import { i400 } from './i-400.ts'
 import { illustrious } from './illustrious.ts'
 import { independence } from './independence.ts'
 import { iowa } from './iowa.ts'
 import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
 import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
+import { japaneseCargoLiner } from './japanese-cargo-liner.ts'
+import { japaneseFreighter } from './japanese-freighter.ts'
+import { japaneseSmallFreighter } from './japanese-small-freighter.ts'
+import { japaneseTanker } from './japanese-tanker.ts'
+import { japaneseTransport } from './japanese-transport.ts'
 import { java } from './java.ts'
 import { johnCButler } from './john-c-butler.ts'
+import { junsen } from './junsen.ts'
 import { kViii } from './k-viii.ts'
 import { kXi } from './k-xi.ts'
 import { kXiv } from './k-xiv.ts'
@@ -86,15 +107,20 @@ import { kaga } from './kaga.ts'
 import { kagero, kagero1943, kagero1944 } from './kagero.ts'
 import { kaichu } from './kaichu.ts'
 import { kaidai } from './kaidai.ts'
+import { kamikawaMaru } from './kamikawa-maru.ts'
+import { kamikaze } from './kamikaze.ts'
 import { kanawha } from './kanawha.ts'
 import { kanimbla } from './kanimbla.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
+import { kawasakiTanker } from './kawasaki-tanker.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
 import { kingGeorgeV1944 } from './king-george-v-1944.ts'
+import { kiraisen } from './kiraisen.ts'
 import { kitakami, kitakamiKaiten, kitakamiTransport } from './kitakami.ts'
 import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
+import { kongoMaru } from './kongo-maru.ts'
 import { kuma } from './kuma.ts'
 import { lapwing } from './lapwing.ts'
 import { leander } from './leander.ts'
@@ -105,6 +131,7 @@ import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
 import { maya } from './maya.ts'
 import { mayaAntiAircraft } from './maya-anti-aircraft.ts'
+import { minekaze } from './minekaze.ts'
 import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
 import { mogamiAircraftCruiser } from './mogami-aircraft-cruiser.ts'
@@ -125,8 +152,10 @@ import { newOrleans } from './new-orleans.ts'
 import { northCarolina } from './north-carolina.ts'
 import { northampton } from './northampton.ts'
 import { o19 } from './o-19.ts'
+import { okinoshima } from './okinoshima.ts'
 import { omaha } from './omaha.ts'
 import { omahaTenGun } from './omaha-ten-gun.ts'
+import { otori } from './otori.ts'
 import { oyodo, oyodo1944 } from './oyodo.ts'
 import { patoka } from './patoka.ts'
 import { pennsylvania } from './pennsylvania.ts'
@@ -140,6 +169,7 @@ import { prinzEugen } from './prinz-eugen.ts'
 import { ranger } from './ranger.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
+import { ro100 } from './ro-100.ts'
 import { robertHSmith } from './robert-h-smith.ts'
 import { rodney } from './rodney.ts'
 import { rodney1944 } from './rodney-1944.ts'
@@ -153,6 +183,7 @@ import { sargo } from './sargo.ts'
 import { scharnhorst } from './scharnhorst.ts'
 import { scottClass } from './scott-class.ts'
 import { sendai } from './sendai.ts'
+import { shimakaze } from './shimakaze.ts'
 import { shinano } from './shinano.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
 import { shokaku } from './shokaku.ts'
@@ -160,11 +191,15 @@ import { shokaku1941 } from './shokaku-1941.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
 import { southampton } from './southampton.ts'
+import { standardCargoShip2A } from './standard-cargo-ship-2a.ts'
+import { standardTanker2TL } from './standard-tanker-2tl.ts'
 import { sumatra } from './sumatra.ts'
 import { tClassSubmarine } from './t-class-submarine.ts'
+import { t2Tanker } from './t2-tanker.ts'
 import { tachibana } from './tachibana.ts'
 import { tacoma } from './tacoma.ts'
 import { taiho } from './taiho.ts'
+import { taiyo } from './taiyo.ts'
 import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
 import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
@@ -178,11 +213,14 @@ import { typeCEscort } from './type-c-escort.ts'
 import { typeDEscort } from './type-d-escort.ts'
 import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
+import { typeL } from './type-l.ts'
 import { typeXb } from './type-xb.ts'
+import { hiburi, ukuru } from './ukuru.ts'
 import { unryu } from './unryu.ts'
 import { vAndWClass } from './v-and-w-class.ts'
 import { vestal } from './vestal.ts'
 import { vulcan } from './vulcan.ts'
+import { wakatake } from './wakatake.ts'
 import { warEmergencyDestroyer } from './war-emergency-destroyer.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
@@ -207,14 +245,19 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'agano-early-1944': aganoEarly1944,
   'agano-mid-1944': aganoMid1944,
   akagi,
+  akashi,
   akatsuki,
+  akitsushima,
   akizuki,
   alaska,
   'allen-m-sumner': allenMSumner,
+  'american-tanker': americanTanker,
   aoba,
+  'argentina-maru': argentinaMaru,
   'ark-royal': arkRoyal,
   asashio,
   atlanta,
+  'attack-transport': attackTransport,
   australia,
   'australia-1941': australia1941,
   bagley: gridley,
@@ -227,14 +270,18 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   benson,
   bismarck,
   bogue,
+  'british-tanker': britishTanker,
+  'british-troopship': britishTroopship,
   brooklyn,
   buckley,
+  'c2-cargo-ship': c2CargoShip,
   cachalot,
   caledon,
   canberra,
   'canberra-1941': canberra1941,
   cannon,
   casablanca,
+  chidori,
   chitose,
   cimarron,
   clemson,
@@ -252,7 +299,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   edinburgh,
   edsall,
   emerald,
+  'empire-cargo-ship': empireCargoShip,
   essex,
+  etorofu,
   evarts,
   farragut,
   fiji,
@@ -270,13 +319,18 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   gridley,
   grimsby,
   hatsuharu,
+  hatsutaka,
+  hiburi,
   hiryu,
   hiyo,
   hobart,
   'hobart-1941': hobart1941,
   'hobart-1945': hobart1945,
+  'hog-islander': hogIslander,
+  'hokoku-maru': hokokuMaru,
   hood,
   hosho,
+  'i-400': i400,
   illustrious,
   independence,
   indomitable: illustrious,
@@ -285,9 +339,15 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'ise-hybrid': iseHybrid,
   'j-class': nClass,
   'jacob-van-heemskerck': jacobVanHeemskerck,
+  'japanese-cargo-liner': japaneseCargoLiner,
+  'japanese-freighter': japaneseFreighter,
+  'japanese-small-freighter': japaneseSmallFreighter,
+  'japanese-tanker': japaneseTanker,
+  'japanese-transport': japaneseTransport,
   java,
   jintsu: sendai,
   'john-c-butler': johnCButler,
+  junsen,
   'k-viii': kViii,
   'k-xi': kXi,
   'k-xiv': kXiv,
@@ -297,6 +357,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'kagero-1944': kagero1944,
   kaichu,
   kaidai,
+  'kamikawa-maru': kamikawaMaru,
+  kamikaze,
   kanawha,
   kanimbla,
   katori,
@@ -304,14 +366,17 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'katori-escort': katoriEscort,
   'katori-escort-1944': katoriEscort,
   'katori-escort-1945': katoriEscort,
+  'kawasaki-tanker': kawasakiTanker,
   kennebec,
   kent,
   'king-george-v': kingGeorgeV,
   'king-george-v-1944': kingGeorgeV1944,
+  kiraisen,
   kitakami,
   'kitakami-kaiten': kitakamiKaiten,
   'kitakami-transport': kitakamiTransport,
   kongo,
+  'kongo-maru': kongoMaru,
   kuma,
   lapwing,
   leander,
@@ -322,9 +387,14 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   matsu,
   maya,
   'maya-anti-aircraft': mayaAntiAircraft,
+  // The Mikura class: the same size, guns and depth charge gear as the Hiburi, which was her design made simpler to build.
+  mikura: hiburi,
+  minekaze,
   mizuho,
   mogami,
   'mogami-aircraft-cruiser': mogamiAircraftCruiser,
+  // The Momi class, whose design the Wakatakes repeat with a little more beam.
+  momi: wakatake,
   mutsuki,
   myoko,
   'n-class': nClass,
@@ -343,8 +413,10 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'north-carolina': northCarolina,
   northampton,
   'o-19': o19,
+  okinoshima,
   omaha,
   'omaha-ten-gun': omahaTenGun,
+  otori,
   oyodo,
   'oyodo-1944': oyodo1944,
   patoka,
@@ -359,6 +431,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   renown,
   repulse: renown,
   revenge,
+  'ro-100': ro100,
   'robert-h-smith': robertHSmith,
   rodney,
   'rodney-1943': rodney,
@@ -376,6 +449,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'scharnhorst-battleship': scharnhorst,
   'scott-class': scottClass,
   sendai,
+  shimakaze,
+  // The Shimushu class: the Etorofus were her design with the bow and rudder simplified, the same from overhead but for more depth charges.
+  shimushu: etorofu,
   shinano,
   shiratsuyu,
   shokaku,
@@ -384,12 +460,16 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'south-dakota': southDakota,
   southampton,
   'st-louis': brooklyn,
+  'standard-cargo-ship-2a': standardCargoShip2A,
+  'standard-tanker-2tl': standardTanker2TL,
   suamico,
   sumatra,
   't-class-submarine': tClassSubmarine,
+  't2-tanker': t2Tanker,
   tachibana,
   tacoma,
   taiho,
+  taiyo,
   takao,
   tench,
   tennessee,
@@ -407,11 +487,14 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-ixc-40': typeIxc40,
   'type-ixd1-transport': typeIxd1Transport,
   'type-ixd2': typeIxd2,
+  'type-l': typeL,
   'type-xb': typeXb,
+  ukuru,
   unryu,
   'v-and-w-class': vAndWClass,
   vestal,
   vulcan,
+  wakatake,
   'war-emergency-destroyer': warEmergencyDestroyer,
   warspite,
   wasp,

@@ -1,0 +1,23 @@
+{
+  "name": "6-inch M1908",
+  "navy": "unitedStates",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 47.6,
+      "muzzleVelocityMps": 740
+    }
+  ],
+  "roundsPerMinute": 4,
+  "maxRange": {
+    "yards": 14600,
+    "elevationDegrees": 15
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"6-inch gun M1897\" (https://en.wikipedia.org/wiki/6-inch_gun_M1897): 105 lb shell, M1908 45 calibres, disappearing carriage to 15 degrees, 14,600 yards."
+  ],
+  "notes": "One file stands for the M1903, M1905 and M1908 guns on their disappearing carriages. Its muzzle velocity was in none of the sources opened: UNSURE, worked out as the one that gives the published greatest range with the drag fitted to the Army's 12-inch gun of the same age, whose velocity, range and elevation are all on record. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

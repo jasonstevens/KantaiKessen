@@ -14,9 +14,90 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Wotje",
+        "navy": "japan",
+        "runways": 2,
+        "lengthM": 1524,
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "15 cm coast guns",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "12 cm coast guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "12.7 cm twin dual-purpose mounts",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "25 mm twin mounts",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 3,
+      "barrels": 2,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "20 mm anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 26,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "13.2 mm twin mounts",
+      "navy": "japan",
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 17,
+      "barrels": 2,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Wotje Airport\" (https://en.wikipedia.org/wiki/Wotje_Airport): 9.458, 170.239, less than a mile away.",
+    "D. H. R. Spennemann, Marshalls: Digital Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/WWII/Wotje.html): six 15 cm and two 12 cm coast guns, six twin 12.7 cm mounts, about ninety anti-aircraft guns, two runways, the longer 5,000 feet, and a radar set seeing 50 miles; the base begun late in 1939.",
+    "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): its guns by kind.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+  ],
+  "notes": "The days its guns were in place were not found: the start of 1943 is my estimate. Machine guns under 12.7 mm and field guns are left out. The 12.7 cm guns are taken as so many twin mounts, as the table heads them; if it counts barrels, they are half as many."
 }

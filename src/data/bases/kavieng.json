@@ -22,7 +22,9 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Kavieng\" (https://en.wikipedia.org/wiki/Kavieng): -2.567, 150.800, 1 nautical mile away.",
+    "G. H. Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, Navy, vol. 1, https://www.awm.gov.au/collection/C1417313), chapter 15: landed on at dawn on 23 January 1942 without opposition.",
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 620 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 620 metres off, at the nearest open water. No count of its guns was found."
 }

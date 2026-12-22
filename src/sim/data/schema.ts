@@ -491,6 +491,41 @@ export const nightFightingSchema = z.strictObject({
   ...sourced,
 })
 
+/** How a base's gun was emplaced. One per line, in name order. */
+export const EMPLACEMENTS = [
+  /** Under concrete or rock, firing through an embrasure: a cave gun, a casemated battery. */
+  'casemate',
+  /** A mobile gun in a pit or behind sandbags: nearly every anti-aircraft gun, field and tractor-drawn guns. */
+  'field',
+  /** A fixed mount in an open pit or on a barbette, with or without a shield: most coast guns, mortar pits. */
+  'open',
+  /** An armoured turret ashore (Fort Drum; the turrets landed from ships). */
+  'turret',
+] as const
+
+/** What a base's gun could fire on. One per line, in name order. */
+export const GUN_ROLES = [
+  /** Aircraft only. */
+  'antiAircraft',
+  /** Ships and landing craft only. */
+  'coast',
+  /** Both: a high-angle mount sited to bear on the sea. */
+  'dualPurpose',
+] as const
+
+/** What a field's runways were made of. One per line, in name order. */
+export const FIELD_SURFACES = [
+  /** Crushed and rolled coral. */
+  'coral',
+  /** Graded earth, gravel or clay: soft after rain. */
+  'earth',
+  'grass',
+  /** Concrete or asphalt. */
+  'paved',
+  /** Pierced steel planking (Marston mat) laid on a graded strip. */
+  'steelMat',
+] as const
+
 export const baseSchema = z.strictObject({
   name: z.string().min(1),
   /** Where ships lie: a point on water open to the sea in the land mask. */
@@ -521,6 +556,31 @@ export const baseSchema = z.strictObject({
     seaplanes: z.boolean(),
     /** When its strip was first fit to fly from, where that was after the war opened: until then it is a site to build on. */
     landFrom: date.optional(),
+    /**
+     * Its fields for land aircraft, one entry a field. Left out, the war gives it one generated field. Work done on a
+     * field stays with the place: whoever takes the base has what was built and can finish what was begun.
+     */
+    fields: z.array(z.strictObject({
+      /** As the record names it. */
+      name: z.string().min(1),
+      /** Whose engineers began it. */
+      navy,
+      /** The day work on it began, where on record. */
+      begun: date.optional(),
+      /** The day it was first fit to fly from, where that was after 8 December 1941; left out, it was in use when the war opened. */
+      from: date.optional(),
+      /** The day it was given up while its side still held the base. */
+      until: date.optional(),
+      /** How many runways it had. */
+      runways: z.number().int().positive(),
+      /** Its longest runway, in metres, as first opened. */
+      lengthM: z.number().positive().optional(),
+      surface: z.enum(FIELD_SURFACES).optional(),
+      /** The aircraft it was laid out to hold: its revetments, hardstands or dispersals where a source counts them. */
+      aircraft: z.number().int().positive().optional(),
+      /** "recorded" where a source gives the field and its date; "estimated" where worked out. */
+      fix: z.enum(['estimated', 'recorded']),
+    })).min(1).optional(),
   }).optional(),
   /**
    * Its oil: what its fields give, or what reaches it from outside the theatre, in tons a day; and what its tanks
@@ -529,15 +589,40 @@ export const baseSchema = z.strictObject({
   oil: z.strictObject({ perDay: z.number().positive().optional(), depotTons: z.number().positive().optional() }).optional(),
   /** The supplies (ammunition, stores, food) its hinterland or the world outside the theatre sends it, in tons a day. */
   suppliesPerDay: z.number().positive().optional(),
+  /** What its dumps held when the war opened, in tons of supplies (ammunition, aviation fuel, stores and food), where on record. */
+  suppliesDepotTons: z.number().positive().optional(),
   /** Its air warning radar: when it began to work and how far it found aircraft. */
   airWarning: z.strictObject({ from: date, rangeNmi: z.number().positive() }).optional(),
   /** It holds the Panama Canal's locks, a target that shuts the canal (`doc/simulation/canal.md`). One base at most. */
   canal: z.literal(true).optional(),
   /**
-   * Its coast defence guns, battery by battery, each from and until the day it was manned where that was during the
-   * war. On record only: no ship bombards a base yet.
+   * A coral reef lies off its landing beaches that boats could not count on crossing: assault troops cross it in
+   * tracked landing vehicles, or wade from its edge (Betio, 20 November 1943).
    */
-  coastGuns: z.array(z.strictObject({ battery: z.string().min(1), guns: z.number().int().positive(), calibreMm: z.number().positive(), from: date.optional(), until: date.optional() })).min(1).optional(),
+  reef: z.literal(true).optional(),
+  /**
+   * The guns of its defence, battery by battery: coast guns, anti-aircraft guns and those that were both. Each is
+   * there for the side that manned it, from its day, while that side holds the base (`doc/bases-design.md`).
+   */
+  guns: z.array(z.strictObject({
+    /** The battery as the record names it ("Battery Wheeler", "Peacock Point"), or what it was ("25 mm machine cannon"). */
+    battery: z.string().min(1),
+    /** Whose garrison manned it. */
+    navy,
+    /** Its gun, a file of `guns/`. */
+    gun: id,
+    /** The number of mounts and the barrels in each, as in a class's `batteries`. */
+    mounts: z.number().int().positive(),
+    barrels: z.number().int().min(1).max(8),
+    role: z.enum(GUN_ROLES),
+    emplacement: z.enum(EMPLACEMENTS),
+    /** The day it was first manned, where that was after 8 December 1941; left out, it was there when the war opened. */
+    from: date.optional(),
+    /** The day it was taken away or struck off while its own side still held the base. Never the day the base fell. */
+    until: date.optional(),
+    /** "recorded" where a source gives this gun and this number here; "estimated" where either was worked out. */
+    fix: z.enum(['estimated', 'recorded']),
+  })).min(1).optional(),
   /** Its named berths and moorings, where the record has them. Ships it has no berth for lie at moorings in its open water. */
   berths: z.array(berth).min(1).optional(),
   /**

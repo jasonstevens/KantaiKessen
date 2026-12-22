@@ -20,9 +20,55 @@
     "depotTons": 40000
   },
   "suppliesPerDay": 1000,
+  "guns": [
+    {
+      "battery": "Bribie Battery",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Cowan Battery, Moreton Island",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Lytton Battery",
+      "navy": "australia",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "mounts": 1,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Rous and Skirmish Batteries",
+      "navy": "australia",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1942-12-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"Fort Lytton\" (https://en.wikipedia.org/wiki/Fort_Lytton): -27.410, 153.151, 6 nautical miles away.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"Bribie Island Second World War Fortifications\" (https://en.wikipedia.org/wiki/Bribie_Island_Second_World_War_Fortifications): the 155 mm batteries of Skirmish Point and Rous, built in 1942-43.",
+    "Wikipedia, \"Cowan Cowan Battery\" (https://en.wikipedia.org/wiki/Cowan_Cowan_Battery): its two 6-inch Mark XI guns.",
+    "Still from memory, with no source found: its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found. Their Mark XI and Mark XXI 6-inch guns are entered as Mark VII, the nearest on file."
 }
