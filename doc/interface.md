@@ -875,9 +875,21 @@ have data to do that well".
 - **"As it happened":** her log, the latest first.
 - **A decision waiting** is pinned under the ship panel's tiles whichever tab is open, in a brass-edged box: the
   reason, the time left, "Not now" and the order itself.
+- **What the rebuilt damage adds** (22 December 2026, `damage-design.md` section 7, step 9): a space holed above the
+  waterline is edged with yellow dashes, and the legend names it "Holed above the water". Under the figures are
+  "Hull" ("Sound", "Strained", "Bow lost", "Stern lost"), "Petrol system" for a ship that carries it ("Sound" till
+  she is hit, then "In use", "Secured", "Purged" or "Burnt out", with "petrol vapour in the ship"), "Fire-fighting
+  water" (all that has been put into her, not what is left) and "Aboard" ("Her company", "Salvage party", "No one").
+  Each is always there, so none moves the rest. There is no "Hull broken", as the design had it: a ship whose hull
+  breaks has sunk. The new decision's button is "Take off all but a salvage party". An enemy's ship shows nothing
+  more than before. The larger view has them as a second row of tiles.
+- **Messages:** a lost end, a petrol explosion and a salvage party left aboard are told to her own side as "Ship
+  badly damaged" (`damageReport`), urgent like a hit.
 - **"Larger view"** opens a sheet over the chart (my call, over a full screen: the chart and her panel stay in
-  sight): all seven figures as tiles, the two plans large with each space's kind written in it, her log, and the
-  decisions, systems and parties in a column at the right. "Close" shuts it.
+  sight): all seven figures as tiles, the two plans the sheet's whole width with each space's kind written in it where
+  her side leaves room, then her log beside her systems and parties. On a wide screen (a sheet of 1,100 px) the systems
+  go beside the plans; on a narrow one (640 px, as at 1100 by 680) all is one column with the plans first. A decision
+  waiting stays at the foot of the sheet however far it is scrolled, so it moves nothing. "Close" shuts it.
 
 ## Sheets, air operations and the message log as rebuilt (11 December 2026)
 

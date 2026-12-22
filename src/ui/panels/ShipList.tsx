@@ -97,6 +97,7 @@ export function damageNote(ship: ShipView): string | undefined {
   if (!damage) return undefined
   if (damage.abandoned) return 'Abandoned'
   const parts = [
+    damage.salvageParty ? 'salvage party aboard' : '',
     damage.fires > 0 ? 'on fire' : '',
     damage.flooding > 0.05 ? `flooding (${Math.round(damage.flooding * 100)}%)` : '',
     Math.abs(damage.list) >= 3 ? `listing ${Math.abs(damage.list).toFixed(0)}°` : '',

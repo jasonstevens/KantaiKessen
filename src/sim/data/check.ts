@@ -214,6 +214,20 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     }
   }
 
+  // Every navy with ships has its crews' damage control from the war's first day, one entry to a day.
+  for (const navy of new Set(Object.values(data.ships).map(ship => ship.navy))) {
+    const entries = Object.values(data.crews).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`crews: ${navy} has ships and no entry from ${WAR_OPENS}.`)
+    if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`crews: ${navy} has two entries from one day.`)
+  }
+  for (const [id, entry] of Object.entries(data.crews)) {
+    const { electricPumps, portablePumps } = entry.damageControl
+    for (const size of ['capital', 'cruiser', 'destroyer'] as const) if (electricPumps[size] > portablePumps[size]) problems.push(`crews/${id}: has more electric portable pumps than portable pumps for a ${size}.`)
+    const year = entry.from.slice(0, 4)
+    const second = Object.values(data.crews).some(other => other.navy === entry.navy && other.from.startsWith(year) && other.from < entry.from)
+    const name = `${entry.navy}-${second ? entry.from.slice(0, 7) : year}`
+    if (id !== name) problems.push(`crews/${id}: is named for its navy and when it holds from, "${name}".`)
+  }
   // Every navy with ships knows how it fights at night from the war's first day, one entry to a day.
   for (const navy of new Set(Object.values(data.ships).map(ship => ship.navy))) {
     const entries = Object.values(data.nightFighting).filter(entry => entry.navy === navy && entry.ship === undefined)

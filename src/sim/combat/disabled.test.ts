@@ -9,7 +9,7 @@ import { buildView } from '../view.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { benchState } from './bench.ts'
 import { ensureDamage, modelOf } from './damage.ts'
-import { disabledShips } from './disabled.ts'
+import { disabledShips, staffChoice } from './disabled.ts'
 
 const world = loadWorld()
 /** North of the Solomons, a day's tow from Rabaul. */
@@ -117,6 +117,47 @@ describe('a disabled ship', () => {
     state.contacts.push({ id: 99, side: 'japan', taskForceId: 12345, position: AT, lastSeen: state.time, held: false, estimate: { count: 4 } } as unknown as SimState['contacts'][number])
     wait(55)
     expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled/)
+  })
+
+  describe('still manned, with no machinery left', () => {
+    /** Every boiler she has is destroyed; her fires are out. */
+    const wreck = (id: string): void => {
+      const { model } = modelOf(world.data, id)!
+      const damage = ensureDamage(ship(id), model)
+      for (const system of model.systems) if (system.kind === 'boiler') damage.systems[system.index] = 0
+    }
+    beforeEach(() => {
+      state.human = 'allies'
+      state.bases = []
+    })
+
+    it('is given up after an hour where no tow could bring her in', () => {
+      wreck('zuiho')
+      wait(50)
+      expect(ship('zuiho').damage!.abandoned).toBeUndefined()
+      wait(60)
+      expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled by /)
+    })
+
+    it('is stood by while what is only smoked out may come back', () => {
+      const { model } = modelOf(world.data, 'zuiho')!
+      const damage = ensureDamage(ship('zuiho'), model)
+      damage.smokedOut = model.systems.filter(system => system.kind === 'boiler').map(system => system.compartment)
+      wait(180)
+      expect(ship('zuiho').sunk).toBeUndefined()
+      expect(damage.abandoned).toBeUndefined()
+    })
+
+    it('is towed from under enemy airfields with a carrier of her own side to cover her, but not with the enemy\'s about', () => {
+      state.bases.push({ id: 'rabaul', side: 'japan', oilTons: 0, suppliesTons: 0, shipping: {}, garrison: [] } as unknown as SimState['bases'][number], { id: 'buin', side: 'allies', oilTons: 0, suppliesTons: 0, shipping: {}, garrison: [] } as unknown as SimState['bases'][number])
+      wreck('zuiho')
+      wait(10)
+      const left = state.taskForces.find(each => each.shipIds.includes('zuiho'))!
+      const hull = ship('zuiho')
+      expect(staffChoice(state, world, left, hull, left.disabled!)).toBe('tow')
+      state.contacts.push({ id: 999, side: 'japan', taskForceId: 998, level: 'identified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: false, position: { lat: AT.lat - 3, lon: AT.lon + 2 }, estimate: { count: 3, types: { fleetCarrier: 1 } } } as SimState['contacts'][number])
+      expect(staffChoice(state, world, left, hull, left.disabled!)).toBe('standBy')
+    })
   })
 
   it('is let go once she can steam again', () => {

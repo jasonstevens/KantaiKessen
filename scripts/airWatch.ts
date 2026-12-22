@@ -1,4 +1,4 @@
-import { type AirBench, airBenchState, isCarrier, runAirBench, type AirOutcome } from '../src/sim/air/airBench.ts'
+import { LOSS_CAUSES, type AirBench, airBenchState, isCarrier, runAirBench, type AirOutcome } from '../src/sim/air/airBench.ts'
 import { fireLoad } from '../src/sim/air/readiness.ts'
 import type { Flight } from '../src/sim/air/types.ts'
 import type { SimState, World } from '../src/sim/state.ts'
@@ -48,7 +48,7 @@ function newWatch(): SideWatch {
 export function playSeed(world: World, bench: AirBench, seed: number, watched: boolean, done?: (state: SimState) => void): SeedRecord {
   const state = airBenchState(world, seed, bench)
   if (!watched) {
-    const record = { seed, outcome: runAirBench(world, state, bench.hours) }
+    const record = { seed, outcome: runAirBench(world, state, bench) }
     done?.(state)
     return record
   }
@@ -62,7 +62,7 @@ export function playSeed(world: World, bench: AirBench, seed: number, watched: b
   const metCarriers = new Set<number>()
   const hitsBefore = new Map<string, number>()
   const loadBefore = new Map<string, number>()
-  const outcome = runAirBench(world, state, bench.hours, () => {
+  const outcome = runAirBench(world, state, bench, () => {
     // A disabled carrier left behind is a force of her own from then on (`combat/disabled.ts`).
     for (const taskForce of state.taskForces) if (!forces.has(taskForce.id)) forces.set(taskForce.id, { taskForce, carrier: taskForce.shipIds.some(id => isCarrier(world, id)) })
     for (const contact of state.contacts) {
@@ -137,6 +137,7 @@ export function summary(bench: AirBench, records: SeedRecord[]): string[] {
     const of = (key: 'carriersSunk' | 'carriersAbandoned' | 'carriersOut' | 'bombHits' | 'torpedoHits' | 'carrierBombHits' | 'carrierTorpedoHits' | 'aircraftLost'): number => mean(records.map(record => record.outcome[side][key]))
     for (const record of records) for (const id of record.outcome[side].sunk) sunkCount.set(id, (sunkCount.get(id) ?? 0) + 1)
     lines.push(`  ${side}: a seed lost ${(of('carriersSunk') + of('carriersAbandoned')).toFixed(2)} carriers (${of('carriersSunk').toFixed(2)} sunk, ${of('carriersAbandoned').toFixed(2)} abandoned), with ${of('carriersOut').toFixed(2)} more unable to fly, and ${Math.round(of('aircraftLost'))} aircraft; took ${of('bombHits').toFixed(1)} bomb hits and ${of('torpedoHits').toFixed(2)} torpedo hits, ${of('carrierBombHits').toFixed(1)} and ${of('carrierTorpedoHits').toFixed(2)} of them on carriers`)
+    lines.push(`    carriers lost to: ${LOSS_CAUSES.map(cause => `${cause} ${mean(records.map(record => record.outcome[side].lostTo[cause])).toFixed(2)}`).join(', ')}`)
   }
   lines.push(`  sunk, by share of seeds: ${[...sunkCount].sort((a, b) => b[1] - a[1]).map(([id, count]) => `${id} ${percent(count / seeds)}`).join(', ')}`)
   const watched = records.flatMap(record => record.watch ?? [])

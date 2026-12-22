@@ -118,8 +118,9 @@ export function holdsCourse(state: SimState, world: World, taskForce: TaskForce,
   return undefined
 }
 
-/** The course a force's orders give it, out of the wind: towards its next waypoint, or the one it lies on. */
+/** The course a force would steer but for the wind: clear of the enemy (`ai/keepClear.ts`), towards its next waypoint, or the one it lies on. */
 function orderedHeading(taskForce: TaskForce): number {
+  if (taskForce.keepingClear) return taskForce.keepingClear.heading
   const next = taskForce.route[0]
   return next && distanceNmi(taskForce.position, next) > 1e-6 ? bearingDegrees(taskForce.position, next) : taskForce.heading
 }
@@ -256,7 +257,7 @@ export function turnIntoWind(state: SimState, world: World, seconds: number): vo
       return shipClass?.aircraft.flightDeck ? deckWindKnots(shipClass, need) : 0
     }))
     const weather = weatherAt(state.seed, state.time, taskForce.position)
-    const natural = windOverDeck(taskForce.route.length > 0 && !taskForce.outOfFuel ? taskForce.speedKnots : 0, orderedHeading(taskForce), weather)
+    const natural = windOverDeck(taskForce.keepingClear && !taskForce.outOfFuel ? taskForce.keepingClear.speedKnots : taskForce.route.length > 0 && !taskForce.outOfFuel ? taskForce.speedKnots : 0, orderedHeading(taskForce), weather)
     // A force making the wind on its own course keeps it. Otherwise into the wind, or as near it as clear water allows,
     // looked at again each tick so a force nearing land takes the next best course; but not for nothing: a course that
     // wouldn't get its decks working at all is not taken.
@@ -277,9 +278,9 @@ export function turnIntoWind(state: SimState, world: World, seconds: number): vo
   }
 }
 
-/** Sails a force into the wind for so many seconds, along the course and at the speed it was turned to. */
-export function sailIntoWind(taskForce: TaskForce, seconds: number): void {
-  const run = taskForce.intoWind
+/** Sails a force off its route for so many seconds, along the course and at the speed it was turned to: into the wind, or clear of the enemy. */
+export function sailOffRoute(taskForce: TaskForce, seconds: number): void {
+  const run = taskForce.intoWind ?? taskForce.keepingClear
   if (!run) return
   taskForce.heading = run.heading
   taskForce.position = destination(taskForce.position, run.heading, (run.speedKnots * seconds) / 3600)

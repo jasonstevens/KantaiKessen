@@ -79,6 +79,11 @@ describe('a carrier\'s deckload', () => {
       [{ squadronId: 3, count: 2 }, { squadronId: 2, count: 14 }, { squadronId: 1, count: 5 }],
     ])
   })
+
+  it('leaves behind the fighters over a full deck, and sends none off alone', () => {
+    const loads = cutDeckloads([{ squadronId: 1, count: 6, role: 'fighter' }, { squadronId: 2, count: 13, role: 'torpedoBomber' }, { squadronId: 3, count: 32, role: 'diveBomber' }], 50)
+    expect(loads).toEqual([[{ squadronId: 3, count: 32 }, { squadronId: 2, count: 13 }, { squadronId: 1, count: 3 }]])
+  })
 })
 
 describe('a carrier\'s strike', () => {
@@ -127,6 +132,33 @@ describe('Japan\'s carriers', () => {
     const leaders = [of('hiryu', 0), of('soryu', 0)]
     for (let minute = 0; minute < 240 && leaders.some(flight => flight.departed === undefined); minute++) advanceSeconds(state, world, 60)
     expect(leaders[0]?.departed?.time).toBe(leaders[1]?.departed?.time)
+  })
+})
+
+describe('a strike not yet gone', () => {
+  /** The staff's strike at two battleships and their screen, and a second force reported 20 minutes later, 25 miles beyond. */
+  function retargeted(second: string[], types: Contact['estimate']['types']): { first: Contact; later: Contact; strike: Flight } {
+    const { state, contact: first } = setup('allies', ENTERPRISE, { carriers: ['enterprise'], enemy: ['hiei', 'kirishima', 'tone', 'chikuma', 'kazagumo', 'yugumo'] })
+    state.airOrders = [{ home: { shipId: 'enterprise' }, cap: 0, staff: true }]
+    first.estimate = { count: 6, types: { battleship: 2, heavyCruiser: 2, destroyer: 2 } }
+    advanceSeconds(state, world, 1200)
+    const strike = strikes(state).find(flight => flight.target?.taskForceId === first.taskForceId) as Flight
+    expect(strike).toBeDefined()
+    expect(['arming', 'spotting', 'ready', 'launching']).toContain(strike.phase)
+    const later: Contact = { ...first, id: state.nextId++, taskForceId: 9999, firstSeen: state.time, lastSeen: state.time, held: false, position: destination(first.position, 0, 25), estimate: { count: second.length, types } }
+    state.contacts.push(later)
+    advanceSeconds(state, world, 660)
+    return { first, later, strike }
+  }
+
+  it('is sent at the carriers when they are reported after the battleships', () => {
+    const { later, strike } = retargeted(['shokaku', 'zuikaku'], { fleetCarrier: 2 })
+    expect(strike.target).toMatchObject({ taskForceId: later.taskForceId, carriers: true })
+  })
+
+  it('keeps its target for a force worth no more', () => {
+    const { first, strike } = retargeted(['haruna', 'kongo'], { battleship: 2 })
+    expect(strike.target?.taskForceId).toBe(first.taskForceId)
   })
 })
 

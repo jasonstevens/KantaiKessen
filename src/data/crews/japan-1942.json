@@ -1,0 +1,38 @@
+{
+  "navy": "japan",
+  "from": "1942-09-01",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 1,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "electricPumps": {
+      "capital": 0,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "fireSchooled": 0,
+    "flightDeckHours": null,
+    "fogAndFoam": false,
+    "hangarSprinklers": true,
+    "loopedFireMain": false,
+    "portablePumps": {
+      "capital": 1.0,
+      "cruiser": 0.9,
+      "destroyer": 0.45
+    },
+    "stripped": false,
+    "tanksProtected": false
+  },
+  "sources": [
+    "U.S. Naval Technical Mission to Japan, report S-84(N), \"Japanese Damage Control\" (February 1946; fischer-tropsch.org, read 22 December 2026): four to six hand pumps of 12 tons an hour in a battleship or large carrier; fire-fighting shown to those sent on courses and taught by word, with no school for whole companies.",
+    "U.S. Naval Technical Mission to Japan, report S-01-3, \"Surface Warship Hull Design\" (fischer-tropsch.org, read 22 December 2026): the fire main a single line in small ships and at the ends of all, looped only in battleships and the last carriers, with too few valves to cut a length out; no fog nozzle at any date.",
+    "U.S. Naval Technical Mission to Japan, report S-06-1, \"Reports of Damage to Japanese Warships, Article 1\" (fischer-tropsch.org, read 22 December 2026): wooden furniture in every ship in 1945.",
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): no portable submersible pumps; \"wooden furniture, wood deck boards in crews spaces, wooden sheathing… and untreated beddings were common\".",
+    "U.S. Strategic Bombing Survey, \"Interrogations of Japanese Officials\", Nav. No. 16, Cdr Okumiya (ibiblio.org/hyperwar, read 22 December 2026): after her hits at Santa Cruz aircraft \"couldn't land on board\" Shokaku.",
+    "U.S. Naval Technical Mission to Japan, report S-01-3, \"Surface Warship Hull Design\" (fischer-tropsch.org, read 22 December 2026): a foam system in hangars in place of carbon dioxide; pumps outside the machinery spaces \"either electric or diesel-driven\", undated.",
+    "Japanese Wikipedia, \"翔鶴 (空母)\", \"翔鶴型航空母艦\" and \"雲龍型航空母艦\" (ja.wikipedia.org, read 22 December 2026), second hand from the Sasebo Naval District war diary, Senshi Sosho 49 and the memoir of Shokaku's damage control officer: the Navy Minister's order of 25 July 1942 to add fire-fighting gear to carriers, Shokaku's added pumps, foam in hangars after Midway."
+  ],
+  "notes": "PROVISIONAL: the user has not yet answered on Japan's damage control (22 December 2026). From doc/japan-damage-control-design.md, section 6.3, whose reading of the sources this is. Second hand: the carriers' added fire pumps and foam after Midway. Judgement: the day; that the fleet's carriers had them by it; that battleships had the same pumps and smaller ships none. The rest is as in 1941."
+}

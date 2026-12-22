@@ -1,10 +1,11 @@
 import { dayOfWar } from './war/score.ts'
+import { keepClear } from './ai/keepClear.ts'
 import { dayOfTheatre, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
-import { sailIntoWind, turnIntoWind } from './air/wind.ts'
+import { sailOffRoute, turnIntoWind } from './air/wind.ts'
 import { dayOfReplacements } from './air/replacements.ts'
 import { DISABLED_EVERY_SECONDS, disabledShips } from './combat/disabled.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
@@ -44,18 +45,19 @@ export function tickSeconds(state: SimState): number {
 }
 
 /**
- * What happens once a theatre tick: carriers' forces turn into the wind or back, task forces out of action sail on,
+ * What happens once a theatre tick: carriers' forces turn from enemy warships, into the wind or back, task forces out of action sail on,
  * sightings, fuel, and who is in action with whom.
  */
 function theatre(state: SimState, world: World): void {
+  keepClear(state, world)
   turnIntoWind(state, world, THEATRE_TICK_SECONDS)
   // Those under air attack are moved ship by ship too (`air/action.ts`).
   const engaged = new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...underAirAttack(state)])
   for (const taskForce of state.taskForces) {
     if (engaged.has(taskForce.id) || taskForce.outOfFuel) continue
-    // Into the wind for its carriers: its route waits (`air/wind.ts`).
-    if (taskForce.intoWind) {
-      sailIntoWind(taskForce, THEATRE_TICK_SECONDS)
+    // Into the wind for its carriers (`air/wind.ts`), or clear of enemy warships (`ai/keepClear.ts`): its route waits.
+    if (taskForce.intoWind || taskForce.keepingClear) {
+      sailOffRoute(taskForce, THEATRE_TICK_SECONDS)
       continue
     }
     if (taskForce.route.length === 0) continue

@@ -80,6 +80,8 @@ Shore-based search:
   still found Enterprise two hours later (its dive bombers began at 16:29) [Wk-ES]. At Coral Sea a flying boat "had
   been shadowing our ships from a distance of 20 or 25 miles" before a fighter found it [CS].
 - From 1,200 feet at Santa Cruz scouts saw carriers 35 miles off [SC].
+- The lines were laid to be looked over: 14° apart at 200 miles is 49 miles, and Japan's 23° at 300 is 120, halved by the way
+  home between them. That is 25 to 30 miles on each side. (The arithmetic is this document's.)
 - Kinkaid, on a first report: he "considered it unwise to dispatch an attack group without securing" the enemy's
   course, speed and composition [SC].
 
@@ -112,6 +114,13 @@ About a third of strikes failed to attack a carrier force. Why, where the narrat
   between them: at Eastern Solomons Nagumo "ordered his strike force launched from Shōkaku and Zuikaku" [Wk-ES]; at
   Santa Cruz one strike of 64 aircraft went first (21 dive bombers, 20 torpedo planes, 21 fighters and 2 contact
   aircraft) [Wk-SC].
+- What Japan's strikes carried. On 24 August "Torpedo armed planes are to be held in reserve till follow-up strikes", and
+  both waves were dive bombers and fighters [CF-S]. The reason given is losses: Japan "now intended to hold all their
+  torpedo bombers in reserve" until dive bombers had softened up the targets, after what the torpedo planes that reached
+  Yorktown at Midway had lost [RR]. At Santa Cruz the first strike had both kinds, and Shokaku's second dive bombers
+  alone and Zuikaku's torpedo planes [Wk-SC]. "Nagumo decided to split the strike, bearing the lessons of Midway in mind"
+  [CF-S] is why there were two; no source opened says why the torpedo planes were no longer held.
+- How carrier commanders met surface forces: `doc/ai.md`, "Carriers keep clear".
 
 ### Height
 
@@ -197,6 +206,34 @@ About a third of strikes failed to attack a carrier force. Why, where the narrat
 - The torpedoes: the Type 91 ran at 42 knots for 2,000 m [Wk-91]; the Mark 13 at 33.5 knots for 6,300 yards [Wk-13].
   Of nine American torpedoes at Shokaku "Three were seen to make erratic runs" [CS].
 
+### Dive bombing, attack by attack
+
+What the pilots' errors in `drop.ts` are set by (22 December 2026). "Went in" is those that attacked, less those known to
+have been shot down or broken off first. Where counts of hits differ, the middle.
+
+| Attack | Went in | Hit | From |
+| --- | --- | --- | --- |
+| Lexington, 8 May | 19 | 2 | [Wk-CS] |
+| Yorktown, 8 May | 14 | 1 | [Wk-CS] |
+| Shokaku, 8 May: Yorktown's 24, two of Lexington's | 26 | 3 | [Wk-CS] |
+| Akagi, 4 June | 3 | 1 | [Wk-MI] |
+| Kaga, 4 June | 25 | 3 to 5 | Wikipedia, "Japanese aircraft carrier Kaga" |
+| Soryu, 4 June | 13 | 3 | Wikipedia, "Japanese aircraft carrier Sōryū" |
+| Hiryu, 4 June | 24 | 4 | [Wk-MI] |
+| Yorktown, 4 June | 8 | 3 | [MI] |
+| Enterprise, 24 August | 27 | 3 | [ES, Wk-ES] |
+| Hornet, 26 October | 21 | 3 | [SC, Wk-SC] |
+| Enterprise, 26 October: Shokaku's | 17 | 2 | [Wk-SC] |
+| Enterprise, 26 October: Junyo's | 17 | none, one near miss | [Wk-SC] |
+| Shokaku, 26 October | 15 | 3 to 6 | [Wk-SC] |
+
+Together 33 or 34 of 229, or 15 in 100. Ryujo's on 24 August are left out: American accounts claim ten hits, and no count
+from Japan's side was found.
+
+What a ship saves by manoeuvring is not recorded as a share. In HMS Glorious's trials of 1939 the mean error was 49 yards
+at a ship lying still (let go at 1,300 feet, 70 degrees) and 44 at one manoeuvring (1,800 feet, 60 degrees): Peter C. Smith,
+Dive Bomber! (1982), p. 66, as Wikipedia, "Dive bomber", quotes it; the book was not opened.
+
 ### Decks and hangars
 
 - Japan's carriers kept and readied their aircraft below, "relying instead on the hangar deck to store and prepare
@@ -233,6 +270,9 @@ Opened for this document between 21 and 22 December 2026. A key in square bracke
 - [SC] Office of Naval Intelligence, Combat Narrative: The Battle of Santa Cruz Islands (1943).
   `https://www.ibiblio.org/hyperwar/USN/USN-CN-SantaCruz/` (`index.html` and pages `USN-CN-SantaCruz-2.html` to
   `-10.html`).
+  Its clock is an hour ahead of the islands' (GMT+11), and its hours are quoted here as it prints them: it has Hornet's first
+  wave leave at 08:30 and the dive on Shokaku at 10:40, where [Wk-SC] has about 07:30 to 08:00 and 09:27; and a
+  patrol plane's 04:10 report, in Kinkaid's hands at 06:12, where [Wk-SC] has 03:10 and 05:12.
 - [N] "The Japanese Story of the Battle of Midway", Office of Naval Intelligence's translation of Nagumo's report
   (1947). `https://www.ibiblio.org/hyperwar/Japan/IJN/rep/Midway/Nagumo/index.html`.
 - [W] Thomas Wildenberg, "Midway: Sheer Luck or Better Doctrine?".
@@ -240,6 +280,10 @@ Opened for this document between 21 and 22 December 2026. A key in square bracke
 - [PT] A reader's chapter summaries of J. Parshall and A. Tully, Shattered Sword, on
   `https://drmanhattan16.substack.com/`. The book itself was not opened: what is taken from it is at second hand and
   marked.
+- [CF-S] combinedfleet.com, "Imperial Flattops", Shokaku's record of movement (its hours are two behind the islands').
+  `https://www.combinedfleet.com/shokaku.htm`. Ryujo's, Shoho's and Zuikaku's are beside it.
+- [RR] Rebellion Research, "Battle of the Eastern Solomons: 23-25 August 1942".
+  `https://www.rebellionresearch.com/battle-of-the-eastern-solomons`. A retelling at second hand, its sources not named.
 - [Wk-CS], [Wk-MI], [Wk-ES], [Wk-SC] Wikipedia, "Battle of the Coral Sea", "Battle of Midway", "Battle of the Eastern
   Solomons", "Battle of the Santa Cruz Islands". `https://en.wikipedia.org/wiki/`.
 - [Wk-T], [Wk-A] Wikipedia, "Japanese cruiser Tone", "Japanese aircraft carrier Akagi".
