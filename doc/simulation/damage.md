@@ -51,19 +51,20 @@ that were hit is in `doc/verification.md`.
 
 - **Compartments** are generated per class from its length, beam and `layout`: sections along the hull, each with a hold
   below the waterline (port, centre and starboard in a wide ship, the centre in halves where her class has a centreline
-  bulkhead) and one space above it. A carrier has bomb stowage at both ends of her machinery.
+  bulkhead) and one space above it: 13 m long, or 10 m, one machinery space, in destroyers and escorts. A carrier has bomb stowage at both
+  ends of her machinery, and a fleet carrier her petrol too.
 - **Systems** sit in them. Boilers make steam; steam turns the engines and turbo-generators; power drives turrets,
   pumps, the fire main and steering. On the diesels alone, pumps and guns have a third of their power. Switchboards and
   cable runs are not modelled apart from the generators.
 - **Water** comes in through holes below the waterline at a rate set by their area, and through holes above it only
-  once she has sunk or heeled to them, or in a sea. It passes through what was torn, and, slowly, through what was not:
+  once she has sunk, trimmed or heeled to them on that side, or in a sea. It passes through what was torn, and, slowly, through what was not:
   every space more than half full leaks to the next until a party has made the boundary tight. This is what sinks most
   ships that live through the first minutes. A space flooded on purpose has its valves shut when it is full.
 - **Stability:** list and trim from the weight and place of the water, with the free surface of part-flooded spaces. She
-  capsizes at 35° or when no list would balance her, founders when the water reaches her reserve of buoyancy, and
+  capsizes at 35° or when no list would balance her, founders when the water reaches her reserve of buoyancy (0.48 of a warship's hull above the waterline), and
   plunges when an end goes under.
 - **Shells** at the waterline make small holes; one through the side above it leaves a hole that waits for the sea.
-- **Torpedoes and mines** open the side by the size of the charge, split bulkheads near them, open the deck above one
+- **Torpedoes and mines** open the side by the size of the charge, split bulkheads near them, may throw a shaft and tear a further one, open the deck above one
   time in two, shake systems out and may light her oil. A deep enough side protection holds one. A main magazine opened by one goes up 8% of
   the time, a carrier's bare bomb stowage half the time.
 - **The girder.** An explosion cuts into the hull's strength. Near an end it takes the end off and she goes on without
@@ -71,7 +72,7 @@ that were hit is in `doc/verification.md`.
 - **Fire** grows with what there is to burn, spreads up and along, heats magazines over hours, drives the watch out of
   machinery spaces under it, and is fought with whatever water reaches that third of the ship: the main, diesel pumps, hoses
   from a ship alongside, portable pumps, or buckets. The water used stays in her until it is pumped out.
-- **Petrol.** A ship's petrol system is in use, secured or purged when she is hit. Tanks opened in use burn at once;
+- **Petrol.** A ship's petrol system is in use, secured or purged when she is hit. Tanks opened in use burn at once and explode in minutes;
   secured, they leak vapour that may explode hours later; purged, seldom. A cruiser's burns and makes no vapour.
   Armed aircraft and loose weapons in a burning hangar go off one by one.
 - **Crews** differ by navy and date only in what `src/data/crews/` says they had: pumps, foam, sprinklers, a looped

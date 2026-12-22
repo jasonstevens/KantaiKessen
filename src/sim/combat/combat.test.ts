@@ -499,7 +499,8 @@ describe('the other surface benches', () => {
   }, 90000)
 
   it('Java Sea: the Allied force loses the more ships', () => {
-    const { allies, japan } = spread('javaSea', 4)
+    // Twelve seeds: thirty lose the Allies 1.9 ships to 0.7, and yet four of them can come out level.
+    const { allies, japan } = spread('javaSea', 12)
     expect(allies.lost).toBeGreaterThan(japan.lost)
     expect(allies.lost).toBeGreaterThan(1)
   }, 90000)
