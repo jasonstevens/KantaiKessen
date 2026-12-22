@@ -203,6 +203,17 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   at another of its bases twelve days from now (`stations` in the data) are taken there, each whole. Two moves a day a
   side. The formations planned for an enemy base go first in the landing on it, from wherever they lie. None leaves a
   base with nobody in it, or one being fought for, and none goes to a base with the enemy ashore by its plan.
+- **Squadrons forward** (`src/sim/ai/squadrons.ts`; design 3.10). Each day the staff wants 80 aircraft at an airfield of
+  the side's own at or within 170 miles of a base being fought for, and 40 at one within 600 miles of an enemy harbour or
+  of an airfield of his it believes in use, half of them fighters. The nearest squadrons at fields that matter less go,
+  whole, with the player's own transfer order: 1.8 times their radius in a day, by way of the side's other fields where
+  it is further. Three start a day a side.
+  - None goes to a strip out of use, with no supplies or men, or where the enemy ashore is believed the stronger:
+    squadrons there fly out to the nearest field.
+  - A harbour behind the front keeps 12 fighters. Squadrons with aircraft out, seaplanes, those aboard ships and those at
+    a base whose aircraft the player has taken stay where they are.
+  - An American naval fighter can't ferry the 557 miles from Espiritu Santo to Guadalcanal by this rule, though 24
+    of Saratoga's did on 4 September 1942.
 - **The fight ashore** (`src/sim/ai/ashore.ts`, and `simulation/land.md`). Before each day's fighting the staff has its
   men on a base attack or hold. They attack with half as many men again as they believe they face, and on the day they
   land whatever they believe; they break off when a quarter of those the attack began with are lost. Those who have
@@ -267,7 +278,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   sent from a base, else makes for the nearest base with oil it can reach. A ship running dry is decided at once,
   by the same rule for both sides (`staffChoice` in `src/sim/logistics/dryShip.ts`): fuel her, else tow her
   where the tower can reach oil, else leave her with an escort.
-- **The player's side.** With "Fleet operations" ticked the staff uses any fit ship in port, any troops and any
+- **The player's side.** "Air units' moves" and "Troop moves" under "Left to the staff" hand over those two alone, and are
+  off as a war opens. With "Fleet operations" ticked the staff uses any fit ship in port, any troops and any
   merchant ships, and tells the player each order ("Order from the staff"). In a task force's panel, "Mission"
   hands that one force to the staff ("Return to base", or "Intercept" a contact) whether or not the box is
   ticked, and "Take command" takes any staff force back. Giving a staff force a route or a patrol takes it back
@@ -355,6 +367,6 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
     it when the transports are sighted.
   - The numbers here are the builder's: the dates, the chances, the distances and the count of carriers.
 
-Not built: moving squadrons forward to new bases. Every rate above is this project's call, not a recorded figure.
+Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.

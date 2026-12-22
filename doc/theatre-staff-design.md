@@ -1268,6 +1268,16 @@ weight within reach; a squadron 2,000 miles back comes up in hops; no squadron i
 with the enemy winning ashore; the rear fleet base keeps 12 fighters; with the switch off on the player's side
 nothing of his moves.
 
+**As built (step 10, 22 December 2026; the changes are Claude's calls).** `ai/squadrons.ts`, a file of its own beside
+`redeploy.ts`.
+
+- A plan of the kind `airMove` names the squadrons on their way (`squadrons`), so that one stopping at a harbour on the
+  way is not kept there or sent elsewhere.
+- No squadron goes to a base with nobody to hold it.
+- Squadrons flown out of a field being lost are not counted in the three moves a day.
+- By the ferry range of `planFlight` no single-engined American fighter of 1942 can fly from Espiritu Santo to
+  Guadalcanal, as 24 of Saratoga's did on 4 September 1942 (2.3). The range is the air job's and is left alone.
+
 ### 3.11 Convoys routed by danger
 
 Files: `src/sim/logistics/routing.ts` with tests; `logistics/convoy.ts`; `ai/theatre.ts` (`rescue`, `sail`); a new

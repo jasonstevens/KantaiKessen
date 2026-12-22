@@ -4,8 +4,9 @@ import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, tellPullingOut } from './contest.ts'
 import { hourOfBombard, turnsBack } from './bombardment.ts'
-import { dayOfMoves, dueToLeave, plannedFor } from './redeploy.ts'
+import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
+import { dayOfSquadrons, staffMovesAir } from './squadrons.ts'
 import { dayOfHeavies, dayOfStations, keptFor } from './stations.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan } from './plans.ts'
@@ -922,7 +923,11 @@ export function dayOfTheatre(state: SimState, world: World): void {
   dayOfContests(state, world)
   for (const side of ['allies', 'japan'] as const) {
     if (staffRunsConvoys(state, side)) rescue(state, world, side)
-    if (!staffRunsOperations(state, side)) continue
+    if (staffMovesAir(state, side)) dayOfSquadrons(state, world, side)
+    if (!staffRunsOperations(state, side)) {
+      if (staffMovesTroops(state, side)) dayOfMoves(state, world, side)
+      continue
+    }
     ferryLift(state, world, side)
     const missions = state.taskForces.filter(taskForce => taskForce.side === side && taskForce.mission).map(taskForce => taskForce.mission as Mission)
 
@@ -983,7 +988,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
       begun++
     }
 
-    dayOfMoves(state, world, side)
+    if (staffMovesTroops(state, side)) dayOfMoves(state, world, side)
 
     // A force for each sighted enemy that a port nearby can beat.
     let sorties = 0

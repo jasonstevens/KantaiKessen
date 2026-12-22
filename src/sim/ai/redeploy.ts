@@ -21,6 +21,11 @@ const TROOP_MOVES_A_DAY = 2
 /** Fewer than this are not worth a convoy. */
 const FEWEST_GATHERED = 500
 
+/** Whether the staff moves a side's troops from base to base: the other side's always, the player's where they have left it to them. */
+export function staffMovesTroops(state: SimState, side: Side): boolean {
+  return state.human !== side || state.staff.troopMoves
+}
+
 /** Where a formation is to be by the side's own plan, twelve days from now. */
 function plannedBase(state: SimState, world: World, unitId: string): string | undefined {
   return world.data.groundUnits[unitId]?.stations.findLast(station => timeOfDate(station.from) <= state.time + PLAN_LEAD_SECONDS)?.base
