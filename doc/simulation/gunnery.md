@@ -58,5 +58,9 @@ All figures are Claude's calls.
   the target's still do above 0.3°.
 - **Radar by what it was made for.** A fire control set caps the night solution at 0.75; a surface search set, which
   gives a range and a rough bearing, at 0.65. In a navy that fights from a radar plot (`radarPlot`, the United States
-  from 1943) the fire control set caps it at 0.85, is not confused by others' splashes, and the guns fire at 65% of
-  their nominal rate and not 40%, as they need not wait to spot by eye.
+  from 1943) the fire control set caps it at 0.85, is not confused by others' splashes, and the guns fire at 75% of
+  their nominal rate and not 40%, by night as by day, as they need not wait to spot by eye (Washington's 42 rounds in three minutes). It holds a target
+  through a turn: the solution falls at 0.4 of the usual rate. Washington has all this from September 1942.
+- **Point-blank**, inside 4,500 yards, any ship fires at 65%: the shells land before the guns are loaded.
+- **What draws fire.** In choosing a target a ship lit up counts as 0.6 of her distance, and one known only by her gun
+  flashes as 1.5 times it.

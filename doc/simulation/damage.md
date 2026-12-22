@@ -68,6 +68,16 @@ There are no hit points: a ship's state is its compartments and systems.
   ordered flooded, and never enough to roll her the other way), flooding a magazine with fire at it, jettisoning
   torpedoes with fire near the mounts, and abandoning ship. On a ship the player is conning each is a "Captain's
   decision needed" alert with a deadline, after which the ship decides; on any other the ship decides at once.
+- **A large torpedo** (22 December 2026) that opens a ship's vitals springs the bulkheads two sections to either side, so
+  she goes on flooding until they are shored; shakes systems out two sections off; often sets her oil alight; and one
+  time in four, by its size, sets off a magazine it opens. One Type 93 sinks a cruiser now and then, two mostly do
+  (of eight cruisers hit once in 1942 and 1943, Java and De Ruyter sank). Chances are Claude's calls.
+- **Torpedoes on deck** go up when a shell bursts among loaded tubes (12% for oxygen torpedoes, 6% for others) or fire
+  reaches them, and open her side. Putting them over the side takes two minutes.
+- **A carrier's hangar** alight from end to end is fought for four hours with water on the fire main, an hour without,
+  before she is given up, and burns three times as long as other spaces: Akagi, hit at 10:26 with her main pump gone,
+  was cleared of most of her crew at 13:50. From July 1942 Japan's carriers drain their petrol lines, as Shokaku did at Santa
+  Cruz, and a hit feeds their hangar fires 0.4 as much. The times and shares, and that date, are Claude's calls.
 - **Losses:** a magazine reached by a hit or by fire may explode; a ship abandoned is no longer fought for.
 - **Not built:** smoke, shoring, doors left open in a surprised ship, crews' damage control by navy and date
   (`crews/`), jettisoning depth charges or aircraft, slowing to fight fires, and the repair bill.
@@ -97,7 +107,9 @@ attack among them. The rules and figures are Claude's calls.
 - **The staff** decides for the forces it runs, for the enemy, and for a player who doesn't answer. It tows a ship when a
   port is within 900 miles, none of the enemy's ships has been seen within 60 miles in three hours, and she isn't
   nearer an enemy airfield (inside 250 miles) than her own port. Otherwise it sinks an abandoned ship after an hour, or
-  a quarter of an hour with the enemy near, and an abandoned destroyer always. A ship still manned it stands by for
+  a quarter of an hour with the enemy near, and an abandoned destroyer always. A large ship
+  afloat that could be towed but is still burning it waits on for up to twelve hours, unless she is alight from end to end or
+  settling. A ship still manned it stands by for
   a day first, three hours with the enemy near.
 - **She steams again** if her people get her machinery going, and the force with her is free.
 - **Not built:** taking off a crew as men who are saved or lost, a tow parting in heavy weather, and the enemy boarding

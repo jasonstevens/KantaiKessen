@@ -57,18 +57,24 @@ Claude's calls. Where they differ from the list above, these hold.
   a third as fast until the enemy has once been within 9,000 yards,
   and sooner with ships out of touch of their guide, ships lost, the guide hit, or the enemy within 4,000 yards, and two
   and a half times as slowly with a radar plot. Then it breaks off. A bolder commander (one who retires at longer
-  odds) bears up to 1.6 times as much, a cautious one 0.6. It also lets the enemy go after eight minutes of seeing
+  odds) bears up to 1.6 times as much, a cautious one 0.6. It doesn't know which of its ships are gone, so once the enemy
+  has been within 9,000 yards it weighs the odds by those it went in with. It also lets the enemy go after eight minutes of seeing
   nothing of him. By day none of this applies.
 - **Range.** By day it holds 75% of its guns' reach, from 10,000 to 26,000 yards. By night 8,000 yards for the Allies and
-  5,000 for Japan, and 45% of its reach but no less than 10,000 yards with a radar plot.
+  5,000 for Japan, and with a radar plot aboard any of its ships 45% of its reach,
+  between 10,000 and 12,000 yards. By night a force with ships larger than destroyers fights at 70% of its best speed.
+- **Steady on.** It keeps its course while the enemy is within 45° of the beam and the range within 30% of what it wants,
+  and otherwise alters only for 15° or more. Choosing a side, it prefers the smaller turn, then the enemy's way and its
+  own route.
 - **A destroyer attack.** Destroyers with torpedoes, with or without a light cruiser leading, go in to fire them (the
-  Allies at 9,000 yards by day and 7,500 by night, Japan at 16,000 and 12,000), then turn away out of gun range, and
+  Allies at 9,000 yards by day and 7,500 by night, Japan at 16,000 and 9,000), then turn away out of gun range, and
   come in again only when their tubes are reloaded. By night those with no reloads go home. Their torpedoes count for
   six times their guns by night, twice by day, in weighing whether to go in.
 - **Torpedoes are kept for large ships** while one is in sight not much out of range. A destroyer in company with
   cruisers that has fired hers goes to their disengaged side.
 - **Falling out.** A ship that can't make 60% of her force's speed, or has nothing left to fight with, leaves the line
-  and steers clear by herself.
+  and steers clear by herself, the guide too: the next astern leads on. A ship ahead of her station eases to no less than
+  60% of the guide's speed.
 - **Drawing off by night** it holds its gunfire unless the enemy is within 5,000 yards, as the flashes give it away.
 
 Added 21 December 2026 (`doc/admirals.md`): an aviator's carriers seek battle at shorter odds, stand off further and

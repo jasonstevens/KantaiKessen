@@ -14,8 +14,9 @@
 - A ship fires a spread from each mount that works, at the fastest setting that reaches 1.2 times the range, on
   the course that meets a target holding her course and speed, fanned 1.5° between torpedoes.
 - Each torpedo runs its course at its setting's speed until its run is out, tested against every enemy hull's
-  outline along its path, 6 metres at a time. It fails at the hull 5% of the time, and 30% more often for each
-  recorded fault still standing on the date (`faults` in its data).
+  outline along its path, 6 metres at a time. It fails at the hull 5% of the time, and more often for each
+  recorded fault still standing on the date (`faults` in its data): 30%, unless the data says what the fault did
+  (`effect`, below).
 - A track is sighted at 1,500 yards by day (400 for a faint wake), 35% of that at night. A ship not conned by the
   player turns to comb a sighted track.
 - Ships that carry reloads have them in the tubes 20 minutes after firing.
@@ -25,4 +26,11 @@
   35% and 30° at night, half that where a radar plot gives them (the United States from 1943), and up to 2.5 times
   that in a snap shot at a ship the firer has no solution on. Each torpedo wanders up to 1° more. A torpedo that meets
   a hull in the first 450 yards of its run has not armed, and is a dud. Claude's calls.
+- **What the American faults did** (22 December 2026; `goesOff`). Deep running: the Mark 15 ran 11 feet deeper than set, give or
+  take, so it passes under a destroyer and often a cruiser. The contact pistol failed on 70% of square hits and half as
+  many glancing ones. The magnetic exploder fired early in one of ten. The first two are from sources
+  (`doc/data/sources.md`); the spread, the depth set and that the three are independent are Claude's calls.
+- **Tubes along the sides** fire to their own side only, once until reloaded.
+- **A mount at a time.** A navy that fired so (`torpedoesByMount`, the United States until August 1943) does inside
+  6,500 yards by night, two minutes apart; further off a ship fires all that bear. The range and the wait are Claude's.
 - **Not built:** hits on a side's own ships, and depth settings.

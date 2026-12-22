@@ -51,9 +51,10 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
 - **Action stations and surprise.** A force goes to action stations when its side first holds a contact on an enemy
   force near it, and its guns are ready 180 seconds after. A force that never had one is caught: it sails on as it was
   until a ship of it is hit. That ship fires 300 seconds later, as her own crew closes up, and the rest 900 seconds
-  after the first hit. Meanwhile the force turns away from the enemy at its best speed. For
-  forty minutes from that first hit its fire control is as good as a crew of 30% would make it: stations half manned and
-  nobody sure who is friend or enemy. This holds in the war, not
+  after the first hit. Meanwhile the force turns away from the enemy at its best speed: by day at once, by night at once when
+  its own guide is hit, and otherwise 300 seconds after the first hit, as at Savo, where the searchlights came on at
+  01:55 and Vincennes began her turn at 02:00. For forty minutes from that first hit its fire control is as good as a
+  crew of 30% would make it, and its guns are served as slowly: stations half manned and nobody sure who is friend or enemy. This holds in the war, not
   only in the benches, for either side.
 - **Friends in the way.** A ship holds her fire, guns and torpedoes, while a ship of her own side lies along the line
   of flat fire, or at night within 900 yards of her target.
@@ -93,12 +94,14 @@ Built in `src/sim/combat/light.ts`, worked every five seconds of the battle tick
   | Japan | 1941 | always | always | Trained to it before the war: searchlights and star shell at Savo, the first night off Guadalcanal, Kolombangara (Jintsu) |
   | United States | 1941 | without radar | without radar | Ships with a fire control set fought dark (Helena and Boise at Cape Esperance, Washington); those without lit up |
   | United States | 1943 | never | without radar | The searchlight given up after the Guadalcanal nights; star shell kept where radar couldn't lay the guns. The date is judgement |
-  | Britain, Australia, New Zealand, Netherlands | 1941 | always | always | The Royal Navy's night practice (Matapan); the Dominions and the Dutch taken to follow it, the Dutch as judgement |
+  | Britain, Australia, New Zealand | 1941 | always | always | The Royal Navy's night practice (Matapan); the Dominions taken to follow it |
+  | Netherlands | 1941 | always | always | De Ruyter's and Java's searchlights in Badung Strait |
   | Germany | 1941 | always | always | Judgement |
 
   Two more habits stand beside them since 22 December 2026: `torpedoesFirst` (no gunfire until the torpedoes are
   running: Japan's always, and the United States' destroyers' from August 1943, as at Vella Gulf) and `radarPlot` (the
   action fought from a plot kept by radar, the guns laid and spotted on its screen: the United States' from 1943).
+  A ship may have an entry of her own where she fought otherwise than her navy: Washington's from September 1942.
 
 - **Searchlights.** A battleship, cruiser, destroyer or escort with her power at half or more, closed up and free to
   fire, trains hers on her target when the doctrine has her and the target is seen within 4 miles (the visibility
