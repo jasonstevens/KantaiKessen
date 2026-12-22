@@ -981,6 +981,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // K XIV, K XV and K XVI's builder's plan from above, joined from the archive's three photographs by the lines they
+  // share, in register by four points on its centre line, which bends a little in the scans. Heights are read by
+  // hand off the side view.
+  'k-xiv': {
+    file: 'k-xiv-nlna-1932.png',
+    centre: 134,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   kaichu: {
     // ONI 222-J's "RO-35 class" page (printed page 90) (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan, its paper's tone
     // stretched to white, enlarged twofold and turned 0.05 degrees so her centre line lies level. Bow to the right.
