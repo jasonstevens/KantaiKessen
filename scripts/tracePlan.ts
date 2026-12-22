@@ -1850,6 +1850,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HM Submarines Turpin and Thermopylae's as-fitted plan of the outer hull, superstructure and bridge (Chatham, 3
+  // November 1944), her casing and bridge, drawn above her hull on the same stations, laid on it: a tinted line
+  // drawing, everything outside her hull (the forward hydroplanes, the stern planes' guards) painted out and her
+  // hull's line drawn over. Heights are read by hand off the starboard profile.
+  't-class-submarine': {
+    file: 't-class-submarine-archive-1944.png',
+    centre: 145,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   tachibana: {
     // SnowCloudInSummer's drawing of Tachibana as of January 1945 (Wikimedia Commons, CC BY-SA 3.0), in flat colours
     // outlined in black: the steel's grey, the brown linoleum, the light tan of rafts and gun tops, the dark grey fittings.
