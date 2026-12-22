@@ -111,12 +111,12 @@ describe('a file that is refused', () => {
 
   it('is one that reaches for an object’s own machinery', async () => {
     const json = gunzipSync(await (await writeSaveFile(war)).arrayBuffer()).toString()
-    const file = new Blob([gzipSync(json.replace('"brokenOff":{', '"brokenOff":{"__proto__":{"x":1},'))])
-    await expect(readSaveFile(file)).rejects.toThrow('damaged or incomplete')
-    const endless = new Blob([gzipSync(json.replace('"brokenOff":{', `"brokenOff":{"a":${'['.repeat(5000)}${']'.repeat(5000)},`))])
-    await expect(readSaveFile(endless)).rejects.toThrow('damaged or incomplete')
-    const infinite = new Blob([gzipSync(json.replace('"brokenOff":{', '"brokenOff":{"a":1e999,'))])
-    await expect(readSaveFile(infinite)).rejects.toThrow('damaged or incomplete')
+    const holding = (value: string): Blob => new Blob([gzipSync(json.replace('"brokenOff":{', `"added":{${value}},"brokenOff":{`))])
+    // The way it is added is sound of itself.
+    await expect(readSaveFile(holding('"a":1'))).resolves.toBeDefined()
+    for (const value of ['"__proto__":{"x":1}', `"a":${'['.repeat(5000)}${']'.repeat(5000)}`, '"a":1e999']) {
+      await expect(readSaveFile(holding(value))).rejects.toThrow('damaged or incomplete')
+    }
   })
 
   it('gives a name that is one plain line', async () => {
