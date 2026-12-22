@@ -40,7 +40,7 @@ export function shieldGun(x: number, dir: 0 | 180, z0: number, ft: number, y = 0
 }
 
 /** A bank of torpedo tubes on its turntable, from breech to muzzle, their mouths forward (`dir` 0) or aft (180). */
-export function torpedoTubes(breech: number, muzzle: number, tubes: 2 | 3 | 4, z0: number, ft: number, { shield = false }: { shield?: boolean } = {}): Part[] {
+export function torpedoTubes(breech: number, muzzle: number, tubes: 2 | 3 | 4 | 5, z0: number, ft: number, { shield = false }: { shield?: boolean } = {}): Part[] {
   const long = muzzle - breech
   const pitch = 250 / ft
   const middle = breech + long * 0.46

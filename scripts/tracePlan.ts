@@ -2037,6 +2037,25 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  shimakaze: {
+    // The Navy Technical Department's general arrangement of ship No. 125, Shimakaze (1/200), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 251; public domain): turned dark on white, levelled, the
+    // forecastle deck and the upper works, drawn in their own row on the sheet, laid over the upper deck at the same
+    // stations, the plan and the profile cut out in the same columns, everything outside her painted out. A line
+    // drawing.
+    file: 'shimakaze-ndl-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 348,
+    profile: { file: 'shimakaze-ndl-1941-profile.png', waterlineLengthFt: 423.3, deck: 8, waterline: 812 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   shiratsuyu: {
     file: 'shiratsuyu-oni-41-42.jpg',
     blur: 2,

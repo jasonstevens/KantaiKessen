@@ -146,6 +146,7 @@ import { ryujo } from './ryujo.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
 import { scharnhorst } from './scharnhorst.ts'
 import { sendai } from './sendai.ts'
+import { shimakaze } from './shimakaze.ts'
 import { shinano } from './shinano.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
 import { shokaku } from './shokaku.ts'
@@ -372,6 +373,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'saratoga-rebuilt': saratogaRebuilt,
   'scharnhorst-battleship': scharnhorst,
   sendai,
+  shimakaze,
   // The Shimushu class: the Etorofus were her design with the bow and rudder simplified, the same from overhead but for more depth charges.
   shimushu: etorofu,
   shinano,
