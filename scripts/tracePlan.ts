@@ -529,6 +529,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
+  // USS Pine Island's general plans, 1945 corrected to 1962: her main deck, with the upper, superstructure and boat
+  // decks, the navigating bridge and the pilot house's top laid over it in register by their frame numbers. Heights
+  // are read by hand off her outboard profile. The light guns of 1944 are put back from photographs of USS
+  // Currituck.
+  currituck: {
+    file: 'currituck-archive-1962.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // The D class in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in
   // white lines, enlarged threefold, and the page's side view of the Danae group (no trawler bow) at the plan's
   // scale, with no ruled heights; its scale is her 472 feet over all.
@@ -789,6 +805,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // HMAS Yarra as fitted, February 1936: her upper deck, with the forecastle deck, signal deck and bridge laid over
+  // it by her ends and the house under them.
+  grimsby: {
+    file: 'grimsby-naa-1936.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   hatsuharu: {
     file: 'hatsuharu-oni-41-42.jpg',
     blur: 2,
@@ -1025,6 +1055,20 @@ const SOURCES: Record<string, Source> = {
   kanawha: {
     file: 'kanawha-archive-1944.png',
     centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // HMAS Manoora's conversion to an armed merchant cruiser: her shelter deck, with the decks above it laid over one
+  // another by her ends and the houses and hatches they share.
+  kanimbla: {
+    file: 'kanimbla-naa-1938.png',
+    centre: 216,
     blur: 1,
     paper: 190,
     tolerance: 0.6,
@@ -2158,6 +2202,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // HMCS Haida as fitted, October 1943: her upper deck, with her forecastle deck, after deckhouse top, signal deck,
+  // bridge and light guns' platforms laid over it by the guns' centres and the break of the forecastle. Her profile
+  // draws no waterline: she is floated at eleven and a half feet.
+  'tribal-class': {
+    file: 'tribal-class-archive-1943.png',
+    centre: 168,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   tromp: {
     // The Nederlandsche Vereenigde Scheepsbouw-Bureaux's "Bak- en tentdek en hooger gelegen dekken", 1:50 (drawing
     // Z116, August 1939; Nationaal Archief 4.MST inv. 3577, public domain), its two photographs joined in register,
@@ -2261,6 +2320,34 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // HMS Vampire as fitted: her upper deck, with the forecastle deck, both bridges and the gun and searchlight
+  // platforms laid over it by the guns' supports, her ends and the side view.
+  'v-and-w-class': {
+    file: 'v-and-w-class-naa-1917.png',
+    centre: 144,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // The Historic American Engineering Record's USS Vulcan of 1941: her main deck, with the upper deck,
+  // superstructure deck, bridge and top of house laid over it by her ends, the deck's joints and the side view.
+  vulcan: {
+    file: 'vulcan-archive-1941.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // HMS Quality's general arrangement as fitted (NAA MP611/1, 199/D2): the upper deck plan's hull, with the

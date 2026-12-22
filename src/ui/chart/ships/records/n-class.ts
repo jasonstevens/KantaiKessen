@@ -15,8 +15,7 @@ import { fittings } from './fittings.ts'
  * Ladders, davits, shell racks, vents and rails, too small to draw, are left out.
  */
 const FT = 356.5
-const u = 100 / FT
-const { bitts, boat, float, light, multiple, tubes } = fittings(FT)
+const { bitts, boat, float, light, multiple, tubes, twin47 } = fittings(FT)
 
 /** Her upper deck, forecastle deck and signal deck, the compass platform and the after gun's platform, feet above the waterline. */
 const UPPER = 9.8
@@ -24,23 +23,6 @@ const FORECASTLE = 17
 const SIGNAL = 24.3
 const BRIDGE = 32.5
 const AFTER = 17
-
-/** A twin 4.7-inch mounting in its open-backed shield, by its pivot, with the loading platform behind it. */
-function twin47(x: number, z: number, dir: 0 | 180): Part[] {
-  const way = dir === 0 ? 1 : -1
-  const at = (points: Point[]): Point[] => {
-    const placed = points.map(([a, y]): Point => [x + way * a, y])
-    return way === 1 ? placed : placed.reverse()
-  }
-  const [from, to] = way === 1 ? [x - 2.05, x - 0.95] : [x + 0.95, x + 2.05]
-  return [
-    { kind: 'block', rect: [from!, to!, -0.88, 0.88], z0: z + 1.5, z: z + 4.5, colour: 'steel', receives: true, wall: 1 },
-    {
-      kind: 'turret', dir, half: at([[-1, 0], [-1, 1.88], [0, 1.88], [1.4, 1.62], [1.4, 0.72], [1.4, 0]]), barbette: [x, 1.07], barrels: [-0.44, 0.44], muzzle: x + way * 4.2,
-      z0: z, barbetteZ: z + 1.5, z: z + 9, barrelZ: z + 5.4, barrelWidth: 0.9 * u, hoods: [],
-    },
-  ]
-}
 
 export const nClass: ShipRecord = {
   name: 'J, K and N classes',

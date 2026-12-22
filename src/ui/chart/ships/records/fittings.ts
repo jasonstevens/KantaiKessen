@@ -28,6 +28,8 @@ export interface Fittings {
   winch: (x: number, y: number, z: number, alongFt: number, acrossFt: number, options?: { mirror?: boolean; fore?: boolean }) => Part[]
   /** A bank of torpedo tubes on the centre line, `count` abreast, from x to x, their mouths at the end `dir` points to. */
   tubes: (x0: number, x1: number, z: number, count: number, dir: 0 | 180, options?: { y?: number; pivot?: number; mirror?: boolean }) => Part[]
+  /** The Royal Navy's twin 4.7-inch destroyer mounting (CP Mark XIX) in its open-backed shield, by its pivot, with the loading platform behind it. */
+  twin47: (x: number, z: number, dir: 0 | 180) => Part[]
 }
 
 export function fittings(planLengthFt: number): Fittings {
@@ -136,6 +138,18 @@ export function fittings(planLengthFt: number): Fittings {
       parts.push({ kind: 'block', rect: [seat - 1.6 * u, seat + 1.6 * u, y - (middle * pitch + r), y + middle * pitch + r], z0: z + 4.6, z: z + 5.6, colour: 'upper', mirror })
       parts.push({ kind: 'block', circle: [seat, y, 1.7 * u], z0: z + 5.6, z: z + 8, colour: 'upperLight', mirror })
       return parts
+    },
+    twin47(x, z, dir) {
+      const way = dir === 0 ? 1 : -1
+      const shape = ([[-3.6, 0], [-3.6, 6.7], [0, 6.7], [5, 5.8], [5, 0]] as Point[]).map(([along, across]): Point => [x + way * along * u, across * u])
+      const [from, to] = way === 1 ? [-7.3, -3.4] : [3.4, 7.3]
+      return [
+        { kind: 'block', rect: [x + from! * u, x + to! * u, -3.1 * u, 3.1 * u], z0: z + 1.5, z: z + 4.5, colour: 'steel', receives: true, wall: 1 },
+        {
+          kind: 'turret', dir, half: way === 1 ? shape : shape.reverse(), barbette: [x, 3.8 * u], barrels: [-1.55 * u, 1.55 * u], muzzle: x + way * 15 * u,
+          z0: z, barbetteZ: z + 1.5, z: z + 9, barrelZ: z + 5.4, barrelWidth: 0.9 * u, hoods: [],
+        },
+      ]
     },
   }
 }

@@ -36,6 +36,7 @@ import { cleveland1942 } from './cleveland-1942.ts'
 import { colorado } from './colorado.ts'
 import { colossus } from './colossus.ts'
 import { commencementBay } from './commencement-bay.ts'
+import { currituck } from './currituck.ts'
 import { danae } from './danae.ts'
 import { deRuyter } from './de-ruyter.ts'
 import { dido } from './dido.ts'
@@ -58,6 +59,7 @@ import { fuso } from './fuso.ts'
 import { fuso1942 } from './fuso-1942.ts'
 import { grafZeppelin } from './graf-zeppelin.ts'
 import { gridley } from './gridley.ts'
+import { grimsby } from './grimsby.ts'
 import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
@@ -78,6 +80,7 @@ import { kagero, kagero1943, kagero1944 } from './kagero.ts'
 import { kaichu } from './kaichu.ts'
 import { kaidai } from './kaidai.ts'
 import { kanawha } from './kanawha.ts'
+import { kanimbla } from './kanimbla.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
@@ -157,6 +160,7 @@ import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
 import { tenryu } from './tenryu.ts'
 import { tirpitz } from './tirpitz.ts'
 import { tone } from './tone.ts'
+import { tribalClass } from './tribal-class.ts'
 import { tromp } from './tromp.ts'
 import { typeB } from './type-b.ts'
 import { typeCEscort } from './type-c-escort.ts'
@@ -165,6 +169,8 @@ import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
 import { unryu } from './unryu.ts'
+import { vAndWClass } from './v-and-w-class.ts'
+import { vulcan } from './vulcan.ts'
 import { warEmergencyDestroyer } from './war-emergency-destroyer.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
@@ -225,6 +231,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   colorado,
   colossus,
   'commencement-bay': commencementBay,
+  currituck,
   danae,
   'de-ruyter': deRuyter,
   dido,
@@ -249,6 +256,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   gleaves: benson,
   'graf-zeppelin': grafZeppelin,
   gridley,
+  grimsby,
   hatsuharu,
   hiryu,
   hiyo,
@@ -275,6 +283,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kaichu,
   kaidai,
   kanawha,
+  kanimbla,
   katori,
   'katori-1942': katori1942,
   'katori-escort': katoriEscort,
@@ -371,6 +380,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tenryu,
   tirpitz,
   tone,
+  'tribal-class': tribalClass,
   tromp,
   tuscaloosa: newOrleans,
   'type-b': typeB,
@@ -382,6 +392,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-ixd2': typeIxd2,
   'type-xb': typeXb,
   unryu,
+  'v-and-w-class': vAndWClass,
+  vulcan,
   'war-emergency-destroyer': warEmergencyDestroyer,
   warspite,
   wasp,
