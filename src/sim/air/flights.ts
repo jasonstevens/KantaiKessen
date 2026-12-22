@@ -209,7 +209,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     home = squadron.home
     info ??= homeInfo(state, world, home)
     if (!info) return 'Its ship or base is not in the theatre.'
-    const why = cannotOperate(state, world, info, aircraft)
+    const why = cannotOperate(state, world, info, aircraft, false, false, to !== undefined)
     if (why) return why
     if (!Number.isInteger(part.count) || part.count > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
     if (plan.mission === 'cap' && aircraft.role !== 'fighter' && !(plan.low && aircraft.role === 'diveBomber')) return 'Only fighters fly a combat air patrol.'
@@ -575,7 +575,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   const landing = isAirborne(flight) || flight.phase === 'landing'
   const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp' && flight.phase !== 'attacking'
   const types = working ? partsOf(state, world, flight).map(part => part.aircraft) : []
-  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing, flight.phase === 'launching')).find(why => why !== undefined) : 'gone'
+  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing, flight.phase === 'launching', flight.transferTo !== undefined)).find(why => why !== undefined) : 'gone'
 
   if (!isAirborne(flight) && flight.phase !== 'landing') {
     // Still aboard or on the field: nothing moves while the home can't work aircraft.

@@ -171,9 +171,10 @@ const DECK_LIST_DEGREES = 8
 
 /**
  * Why a home can't fly an aircraft of a type just now, or undefined if it can. With `landing`, why it can't take one
- * coming down: a cratered field still can, between the holes. `drawn`: its fuel and bombs have been drawn already.
+ * coming down: a cratered field still can, between the holes. `drawn`: its fuel and bombs have been drawn already;
+ * `leaving`: it goes to another home.
  */
-export function cannotOperate(state: SimState, world: World, info: HomeInfo, aircraft: Aircraft, landing = false, drawn = false): string | undefined {
+export function cannotOperate(state: SimState, world: World, info: HomeInfo, aircraft: Aircraft, landing = false, drawn = false, leaving = false): string | undefined {
   if (!landing) {
     const weather = weatherAt(state.seed, state.time, info.position)
     if (!flyingWeather(weather)) return weather.typhoon === undefined ? 'The wind there is at storm force: nothing can fly.' : 'A typhoon\'s gales are blowing there: nothing can fly.'
@@ -185,7 +186,8 @@ export function cannotOperate(state: SimState, world: World, info: HomeInfo, air
     if (fromWater(aircraft)) return info.record.airfield?.seaplanes ? empty : 'Seaplanes can\'t work from there without a tender.'
     if (!info.record.airfield) return 'There is no airfield there.'
     if (!hasStrip(info.base)) return 'There is no airfield for land aircraft there.'
-    if (!landing && pressed(world.data, info.base)) return 'The enemy is on the field.'
+    // Those flying out for good get away under fire; nothing else takes off.
+    if (!landing && !leaving && pressed(world.data, info.base)) return 'The enemy is on the field.'
     return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : empty
   }
   if (!info.taskForce) return 'She is in port.'

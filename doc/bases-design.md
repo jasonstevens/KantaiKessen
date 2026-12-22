@@ -788,7 +788,8 @@ each), and are not a beaten garrison that only holds out inland (`foughtFor`, 23
 `base.ashore` to stop the base working asks `pressed` in its place: `air/arrivals.ts:22`,
 `air/replacements.ts:85`, `logistics/atSea.ts:103`, `logistics/refit.ts:55`, `logistics/rebuild.ts:66`,
 `logistics/rendezvous.ts:52`, `logistics/supply.ts:276` (now 4.7), and `convoy.ts:85`. And a pressed base's field
-is under fire: no take-off (`cannotOperate`: "The enemy is on the field"). So a base with a battalion of the
+is under fire: no take-off (`cannotOperate`: "The enemy is on the field"), but for squadrons flying out to another base,
+as the staff sends those at a field being lost (`src/sim/ai/squadrons.ts`). So a base with a battalion of the
 enemy's in the hills is still a base, and a base whose garrison is outmatched is a battlefield. The staff's own
 tests of `base.ashore` in `src/sim/ai/` ask `foughtFor`, since Lingayen's army sat out January 1942 hunting beaten men
 while Manila waited for it.

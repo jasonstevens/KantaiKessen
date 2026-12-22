@@ -310,7 +310,8 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   const log = page.getByRole('region', { name: 'Messages' })
   const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
   const contact = page.getByRole('complementary', { name: 'Contact' })
-  await expect(log.getByText('Nothing yet.')).toBeVisible()
+  // The war opens with the landing at Kota Bharu under way, and nothing else to tell.
+  await expect(log.getByText(/Kota Bharu/)).toBeVisible()
   // The whole log is lifted over the chart, where the strip has only the latest message.
   await log.getByRole('button', { name: 'All messages' }).click()
 

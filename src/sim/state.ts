@@ -404,6 +404,8 @@ export interface BaseState {
   firedOn?: Record<number, SimTime>
   /** When each side last lost it: the guns it had there went with it. */
   lostAt?: Partial<Record<Side, SimTime>>
+  /** Since when a convoy for it has waited for an escort (`logistics/convoy.ts`). */
+  convoyWaits?: SimTime
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
   /** When its airfield was last bombed; unset until it first is. */
@@ -466,7 +468,7 @@ export interface SimState {
   smoke: SmokePuff[]
   flotillas: FlotillaState[]
   /** What the human side's staff runs for it; the other side's staff runs everything. */
-  staff: { convoys: boolean; operations: boolean; submarines: boolean }
+  staff: { airMoves: boolean; convoys: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** Aircraft with crews each side has waiting to join its squadrons. */
   airPool: Record<Side, number>
   /** When each side's staff last sent its carriers on a raid. */
@@ -500,5 +502,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

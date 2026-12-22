@@ -1,6 +1,8 @@
+import { fitShips, sparing } from '../ai/theatre.ts'
 import { strikeBelow } from '../air/flights.ts'
 import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
-import type { Base, ShipClass, ShipType } from '../data/schema.ts'
+import { holderNavy } from '../data/ports.ts'
+import type { Base, ShipClass, ShipType, ShippingPractice } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
@@ -10,6 +12,7 @@ import { type Position, bearingDegrees, distanceNmi, interpolate } from '../worl
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
+import { type Way, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
 import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { shipRecord } from '../data/ships.ts'
@@ -279,13 +282,20 @@ const SPARE_ABOVE = 0.8
 /** The staff starts no more convoys than this for a side in a day, of each kind, and puts no more ships than this in one. */
 const CONVOYS_A_DAY = 2
 const SHIPS_IN_CONVOY = 6
-/** No convoy is sent further than this in a straight line. */
+/** No convoy is sent further than this. */
 const CONVOY_REACH_NMI = 6500
 /** A convoy sails at this speed, unless its slowest ship can't make it (`FORMING_SPEED_KNOTS`). */
 const CONVOY_KNOTS = FORMING_SPEED_KNOTS
-/** A leg by sea is taken as a fifth longer than the straight line, and an escort goes only with a fifth more range than that. */
-const LEG_BY_SEA = 1.2
+/** An escort goes only with a fifth more range than the way wants. */
 const ESCORT_MARGIN = 1.2
+/** An escort for each so many merchant ships, and more where the way's danger is this at its worst. */
+const SHIPS_AN_ESCORT = 3
+const ESCORT_MORE_AT = 0.3
+const ESCORTS_MORE = 2
+/** With no escort to be had it waits so long, where the danger is this much all along, unless its port has less than this share of what it wants. */
+const WAIT_AT = 0.2
+const WAIT_SECONDS = 3 * 86_400
+const URGENT_SHARE = 0.2
 
 type Kind = 'oil' | 'supplies'
 
@@ -325,13 +335,13 @@ export function dayOfConvoys(state: SimState, world: World): void {
         if (sent >= CONVOYS_A_DAY) break
         const toRecord = world.data.bases[to.id]
         if (!toRecord) continue
-        let best: { from: BaseState; nmi: number; classId: string; ships: number; each: number } | undefined
+        const sources: { from: BaseState; off: number; classId: string; ships: number; each: number }[] = []
         for (const from of bases) {
           const fromRecord = world.data.bases[from.id]
           if (from === to || !fromRecord) continue
           const spare = stockOf(from, kind) - wanted(state, world, from, kind) * SPARE_ABOVE
-          const nmi = distanceNmi(fromRecord.position, toRecord.position)
-          if (spare <= 0 || nmi > CONVOY_REACH_NMI || (best && nmi >= best.nmi)) continue
+          const off = distanceNmi(fromRecord.position, toRecord.position)
+          if (spare <= 0 || off > CONVOY_REACH_NMI) continue
           // The biggest ships of the right kind lying there.
           let pick: { classId: string; each: number; count: number } | undefined
           for (const [classId, count] of Object.entries(from.shipping)) {
@@ -342,18 +352,35 @@ export function dayOfConvoys(state: SimState, world: World): void {
           }
           if (!pick || spare < pick.each * 0.5) continue
           const ships = Math.max(1, Math.min(pick.count, SHIPS_IN_CONVOY, Math.ceil((want - have) / pick.each), Math.floor(spare / pick.each)))
-          best = { from, nmi, classId: pick.classId, ships, each: pick.each }
+          sources.push({ from, off, classId: pick.classId, ships, each: pick.each })
+        }
+        // The source whose way is cheapest, its danger counted; none by a way under the enemy's airfields.
+        let best: ((typeof sources)[number] & { way: Way; cost: number; practice: ShippingPractice }) | undefined
+        const ranked = sources.map(source => {
+          const at = world.data.bases[source.from.id] as Base
+          const practice = shippingPracticeFor(world, holderNavy(at, state.time) ?? (side === 'japan' ? 'japan' : 'unitedStates'), state.time)
+          return { ...source, at: at.position, practice, about: wayAbout(state, world, side, at.position, toRecord.position, practice.routesByLosses) }
+        }).sort((a, b) => a.about - b.about || a.from.id.localeCompare(b.from.id))
+        for (const source of ranked) {
+          if (best && source.about >= best.cost) break
+          const way = safestWay(state, world, side, source.at, toRecord.position, source.practice.routesByLosses, undefined, CONVOY_REACH_NMI)
+          if (!way || way.refused || way.nmi > CONVOY_REACH_NMI) continue
+          const cost = way.nmi * (1 + 2 * way.mean)
+          if (!best || cost < best.cost) best = { ...source, way, cost }
         }
         if (!best) continue
         // Escorts that can make the leg at the convoy's speed, and the way back too where its port has no oil to give them.
         const knots = Math.min(CONVOY_KNOTS, world.data.classes[best.classId]?.machinery.maxSpeedKnots ?? CONVOY_KNOTS)
-        const leg = best.nmi * LEG_BY_SEA * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)
-        const escorts = state.ships
-          .filter(ship => {
-            const shipClass = classOf(world.data, ship.id)
-            return ship.base === best.from.id && ship.side === side && !ship.laidUp && !ship.sunk && !ship.elsewhere && shipClass?.type === 'escort' && rangeNmi(shipClass, ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
-          })
-          .slice(0, 2)
+        const leg = best.way.nmi * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)
+        const most = Math.min(best.practice.escortsMost, Math.ceil(best.ships / SHIPS_AN_ESCORT) + (best.way.peak >= ESCORT_MORE_AT ? ESCORTS_MORE : 0))
+        // Ships built for it first, then destroyers over what is kept there for a base being fought for or for carriers.
+        const fit = sparing(fitShips(state, world.data, best.from.id, side))
+        const escorts = (['escort', 'destroyer'] as const).flatMap(type => fit.filter(each => {
+          const shipClass = classOf(world.data, each.ship.id)
+          return each.type === type && shipClass !== undefined && rangeNmi(shipClass, each.ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
+        })).slice(0, most).map(each => each.ship)
+        // With none to be had and danger on the way it waits, but not for long, nor where the want is great.
+        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < WAIT_SECONDS) continue
         const amount = best.ships * best.each
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {
           merchants: { [best.classId]: best.ships },
@@ -362,10 +389,8 @@ export function dayOfConvoys(state: SimState, world: World): void {
         if (typeof taskForce === 'string') continue
         taskForce.convoy = { from: best.from.id, to: to.id }
         taskForce.staff = true
-        if (!sailTo(world, taskForce, toRecord.position)) {
-          berth(state, world, taskForce, best.from)
-          continue
-        }
+        taskForce.route = best.way.route.map(point => ({ ...point }))
+        delete to.convoyWaits
         sent++
       }
     }
@@ -410,6 +435,13 @@ function topUp(state: SimState, world: World, taskForce: TaskForce, base: BaseSt
   return more
 }
 
+/** Sends a convoy home by the safest way, whatever its danger. */
+function sailHome(state: SimState, world: World, taskForce: TaskForce, to: Position): boolean {
+  const navy = taskForce.shipIds.map(id => shipRecord(world.data, id)?.navy).find(each => each !== undefined) ?? (taskForce.side === 'japan' ? 'japan' : 'unitedStates')
+  const way = sailSafely(state, world, taskForce, to, shippingPracticeFor(world, navy, state.time).routesByLosses)
+  return way !== undefined
+}
+
 /** Convoys that have come to the end of a leg: unload, fuel where the port has oil, and turn back; or enter port at home. */
 export function hourOfConvoys(state: SimState, world: World): void {
   for (const taskForce of [...state.taskForces]) {
@@ -423,7 +455,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
       delete convoy.topUp
       convoy.back = true
       const home = world.data.bases[convoy.from]
-      if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+      if (!home || !sailHome(state, world, taskForce, home.position)) delete taskForce.convoy
       continue
     }
     const boundFor = convoy.back ? convoy.from : convoy.to
@@ -439,7 +471,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
       else {
         convoy.back = true
         const home = world.data.bases[convoy.from]
-        if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+        if (!home || !sailHome(state, world, taskForce, home.position)) delete taskForce.convoy
       }
       continue
     }
@@ -466,7 +498,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
     }
     convoy.back = true
     const home = world.data.bases[convoy.from]
-    if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+    if (!home || !sailHome(state, world, taskForce, home.position)) delete taskForce.convoy
   }
 }
 

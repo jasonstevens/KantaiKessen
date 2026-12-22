@@ -747,7 +747,7 @@ export interface SideView {
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
   /** What the side's staff runs for it. */
-  staff: { convoys: boolean; operations: boolean; submarines: boolean }
+  staff: { airMoves: boolean; convoys: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
   /** The side's air searches, ordered or being flown. */

@@ -20,14 +20,14 @@ test("the staff's plans are listed with their reasons, and holding one moves nei
   await staff.getByLabel('Fleet operations').click()
   await expect(staff.getByLabel('Fleet operations')).toBeChecked()
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: /^8 hr/ }).click()
-  const plan = panel.getByRole('listitem').filter({ hasText: /Landing [\d,]+ men/ }).first()
+  const plan = panel.getByRole('listitem').filter({ hasText: /Holding the landing on/ }).first()
   await expect(plan).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Stop' }).click()
   await expect(plan).toContainText('worth')
 
   const hold = plan.getByRole('button', { name: 'Hold' })
   const go = plan.getByRole('button', { name: 'Go' })
-  const text = (await plan.locator('p').innerText()).slice(0, 30)
+  const text = (await plan.locator('p').innerText()).match(/the landing on [^.]+\./)![0]
   // The plan may be below the fold: a click would scroll it into view.
   await hold.scrollIntoViewIfNeeded()
   const before = [await hold.boundingBox(), await go.boundingBox()]

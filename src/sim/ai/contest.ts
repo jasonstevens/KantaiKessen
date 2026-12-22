@@ -20,7 +20,7 @@ import { duskOf, fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { bombardTonight, convoyForDawn } from './bombardment.ts'
 import { runTonight } from './runs.ts'
-import { DAY_DANGER_NMI, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, typesOfShips, weigh } from './risk.ts'
+import { DAY_DANGER_NMI, HOLDS_THE_DAY, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, typesOfShips, weigh } from './risk.ts'
 import { GUNSHIPS, aims, cruise, fitShips, holdsCapitalShip, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat } from './theatre.ts'
 
 /**
@@ -156,10 +156,10 @@ export function dayOfContests(state: SimState, world: World): void {
 export function dayAir(state: SimState, world: World, side: Side, baseId: string): 'both' | 'neither' | 'ours' | 'theirs' {
   const at = world.data.bases[baseId]?.position
   if (!at) return 'neither'
-  const theirs = fieldsInUse(state, side).some(({ base }) => {
+  const theirs = fieldsInUse(state, side).reduce((sum, { base, aircraft }) => {
     const field = world.data.bases[base.id]?.position
-    return field !== undefined && distanceNmi(field, at) <= DAY_DANGER_NMI
-  }) || state.estimates[side].groups.some(group => group.from !== 'list' && state.time - group.asOf <= CARRIERS_PLACED_SECONDS && [...CARRIERS].some(type => (group.types[type] ?? 0) >= 0.5) && distanceNmi(group.at, at) <= CARRIER_REACH_NMI)
+    return field !== undefined && distanceNmi(field, at) <= DAY_DANGER_NMI ? sum + aircraft : sum
+  }, 0) >= HOLDS_THE_DAY || state.estimates[side].groups.some(group => group.from !== 'list' && state.time - group.asOf <= CARRIERS_PLACED_SECONDS && [...CARRIERS].some(type => (group.types[type] ?? 0) >= 0.5) && distanceNmi(group.at, at) <= CARRIER_REACH_NMI)
   const ours = coveredByFighters(state, world, side, at, DAY_DANGER_NMI) || state.taskForces.some(taskForce =>
     taskForce.side === side && taskForce.mission !== undefined && taskForce.mission.kind !== 'retire' && 'base' in taskForce.mission && taskForce.mission.base === baseId && taskForce.shipIds.some(id => CARRIERS.has(classOf(world.data, id)?.type as ShipType)))
   return theirs ? (ours ? 'both' : 'theirs') : ours ? 'ours' : 'neither'

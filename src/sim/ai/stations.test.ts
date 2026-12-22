@@ -6,7 +6,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfContests } from './contest.ts'
-import { dayOfStations, stationFor } from './stations.ts'
+import { dayOfStations, gatherHeavies, stationFor } from './stations.ts'
 import { fitShips } from './theatre.ts'
 
 const world = loadWorld()
@@ -102,5 +102,30 @@ describe('the station of a base being fought for', () => {
       return [state.contests.filter(each => each.side === 'japan'), sent(state, 'japan').map(ship => ship.id)]
     }
     expect(run(true)).toEqual(run(false))
+  })
+})
+
+describe('a landing held for want of ships', () => {
+  it('has heavy ships brought up to the port its cover would come from, one force at a time and never all a navy has', () => {
+    const state = fighting()
+    for (const ship of state.ships) {
+      const type = typeOf(ship.id)
+      if (ship.side !== 'japan' || ship.sunk || ship.laidUp || ship.elsewhere || (type !== 'battleship' && type !== 'heavyCruiser' && type !== 'destroyer')) continue
+      for (const taskForce of state.taskForces) taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)
+      delete ship.taskForceId
+      ship.base = 'hashirajima'
+      ship.fuelTons = classOf(world.data, ship.id)!.fuel.tons
+    }
+    state.taskForces = state.taskForces.filter(taskForce => taskForce.shipIds.length > 0)
+    const [target, staging] = ['port-moresby', 'rabaul'].map(id => state.bases.find(each => each.id === id)!)
+    const going = (): SimState['taskForces'] => state.taskForces.filter(taskForce => taskForce.side === 'japan' && taskForce.name.endsWith('heavy force'))
+    gatherHeavies(state, world, 'japan', target!, staging!)
+    expect(going().map(taskForce => taskForce.mission)).toEqual([{ kind: 'retire', base: 'rabaul' }])
+    const types = going()[0]!.shipIds.map(typeOf)
+    expect(types.filter(type => type === 'battleship')).toHaveLength(2)
+    expect(types).toContain('heavyCruiser')
+    expect(types).toContain('destroyer')
+    gatherHeavies(state, world, 'japan', target!, staging!)
+    expect(going()).toHaveLength(1)
   })
 })

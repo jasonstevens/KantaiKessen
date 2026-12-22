@@ -8,7 +8,7 @@ import { SIDES, type Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfMoves, plannedFor } from './redeploy.ts'
-import { aims, hourOfMissions } from './theatre.ts'
+import { aims, dayOfTheatre, hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
 const baseOf = (state: SimState, id: string) => state.bases.find(base => base.id === id)!
@@ -16,6 +16,24 @@ const war = (scenario = '1942-06-08'): SimState => createWar(world, scenario, 6)
 /** A class of a navy's that carries men. */
 const troopship = (navy: string): string => Object.keys(world.data.classes).find(id => world.data.classes[id]!.navy === navy && !['destroyer', 'lightCruiser'].includes(world.data.classes[id]!.type) && (world.data.classes[id]!.carries?.troops ?? 0) > 500)!
 const reinforcing = (state: SimState, side: Side) => state.taskForces.filter(each => each.side === side && each.mission?.kind === 'reinforce')
+
+describe('troops the player moves', () => {
+  it('stay where they are until the staff is given them, with or without the fleet', () => {
+    const state = war('1941-12-08')
+    state.human = 'allies'
+    for (const side of SIDES) Object.assign(state.estimates[side], { groups: [], fields: {} })
+    for (const base of state.bases) if (base.side === 'allies') base.shipping[troopship('unitedStates')] = 60
+    expect(state.staff.troopMoves).toBe(false)
+    dayOfTheatre(state, world)
+    expect(reinforcing(state, 'allies')).toEqual([])
+    state.staff.troopMoves = true
+    for (let day = 0; day < 40 && reinforcing(state, 'allies').length === 0; day++) {
+      dayOfTheatre(state, world)
+      state.time += SECONDS_PER_DAY
+    }
+    expect(reinforcing(state, 'allies').length).toBeGreaterThan(0)
+  })
+})
 
 describe('a formation\'s next station', () => {
   it('makes it the landing force for a base the enemy holds and its side means to take', () => {

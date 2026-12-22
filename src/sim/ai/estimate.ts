@@ -3,6 +3,7 @@ import { squadronOf } from '../air/squadrons.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
+import { type Danger, dangersOf } from '../logistics/routing.ts'
 import { FAST_TROOPS } from '../data/lift.ts'
 import { PORTS_OF, holderNavy } from '../data/ports.ts'
 import type { GameData, Navy, ShipType } from '../data/schema.ts'
@@ -13,6 +14,7 @@ import type { BaseState, SimState, Troops, World } from '../state.ts'
 import { SIDES, type Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
+import { HOLDS_THE_DAY, strikeAircraftNear } from './risk.ts'
 
 /**
  * The staff's picture of the enemy (`doc/ai.md`, "The staff's picture"): what it thinks he has afloat, where, how many
@@ -21,6 +23,9 @@ import { lightAt } from '../world/sky.ts'
  * functions called at the moment of an action, and the fighting ashore (`ASHORE_LEARN`).
  */
 export interface StaffEstimate {
+  /** Its own fields with aircraft enough to keep submarines down round them, and what it has to fear at sea, made afresh each day (`logistics/routing.ts`). */
+  covers: Position[]
+  dangers: Danger[]
   /** Its claims of enemy ships sunk, in the order made. */
   claims: Claim[]
   /** Where it places the enemy's heavy ships; made afresh each day. */
@@ -101,7 +106,7 @@ export const HEAVY_TYPES: readonly ShipType[] = ['battlecruiser', 'battleship', 
 const other = (side: Side): Side => (side === 'japan' ? 'allies' : 'japan')
 
 export function newEstimate(): StaffEstimate {
-  return { claims: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [] }
+  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [] }
 }
 
 /** As the war opens: his fields the scenario has aircraft at are known to be used, not by how many. */
@@ -241,6 +246,8 @@ function placeGroups(state: SimState, world: World, side: Side): void {
   // The rest lie at fleet bases, each navy's at those its ships use: as often as they have been seen to go to each.
   const fleetBases = ports.filter(({ record }) => record.port === 'fleetBase').map(({ id, record }) => ({
     id, record, navy: holderNavy(record, state.time), habit: estimate.habits.reduce((sum, each) => sum + (each.baseId === id ? each.ships : 0), 0), types: {} as PlacedGroup['types'],
+    // One the side's own bombers can reach in strength is no anchorage for a fleet, as its own staff would not lie at such a one.
+    bombed: strikeAircraftNear(state, world, side, record.position) >= HOLDS_THE_DAY,
   }))
   const byNavy = Object.entries(listedByNavy(world.data, state.scenario, side, state.time)) as [Navy, Partial<Record<ShipType, number>>][]
   for (const [type, count] of Object.entries(left) as [ShipType, number][]) {
@@ -249,7 +256,8 @@ function placeGroups(state: SimState, world: World, side: Side): void {
       const ships = total > 0 ? (count * (types[type] ?? 0)) / total : 0
       if (ships <= 0) continue
       const own = fleetBases.filter(each => each.navy !== undefined && PORTS_OF[navy].includes(each.navy))
-      const bases = own.length > 0 ? own : fleetBases
+      const open = own.filter(each => !each.bombed)
+      const bases = open.length > 0 ? open : own.length > 0 ? own : fleetBases
       const all = bases.reduce((sum, each) => sum + each.habit, 0)
       for (const base of bases) {
         const share = ships * (all > 0 ? base.habit / all : 1 / bases.length)
@@ -316,16 +324,21 @@ export function thrownBack(state: SimState, world: World, base: BaseState, side:
   if (believed.men < men * MEN_FOR_EACH) state.estimates[side].garrisons[base.id] = { ...believed, men: Math.round(men * MEN_FOR_EACH), asOf: state.time, from: 'fought' }
 }
 
-/** A raid by aircraft flying from the shore: the side raided puts it down to the enemy's nearest field they could have come from. */
+/**
+ * A raid by aircraft flying from the shore: the side raided puts it down to the enemy's nearest field they could have
+ * come from of those it already believes in use, and to the nearest of any only where none of those would do.
+ */
 export function raidedFrom(state: SimState, world: World, side: Side, raid: Flight, aircraft: number, at: Position): void {
   if ('shipId' in raid.home) return
   const reach = Math.max(0, ...raid.parts.map(part => world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.radiusNmi ?? 0))
-  let nearest: { id: string; nmi: number } | undefined
+  const used = new Set(fieldsInUse(state, side).map(({ base }) => base.id))
+  let nearest: { id: string; nmi: number; used: boolean } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
     if (base.side === side || !record?.airfield) continue
     const nmi = distanceNmi(at, record.position)
-    if (nmi <= reach && (!nearest || nmi < nearest.nmi)) nearest = { id: base.id, nmi }
+    const known = used.has(base.id)
+    if (nmi <= reach && (!nearest || (known && !nearest.used) || (known === nearest.used && nmi < nearest.nmi))) nearest = { id: base.id, nmi, used: known }
   }
   if (nearest) fieldUsed(state, side, nearest.id, aircraft)
 }
@@ -429,6 +442,7 @@ export function dayOfEstimates(state: SimState, world: World, fought = true): vo
     }
     strikeByCount(state, world, side)
     placeGroups(state, world, side)
+    Object.assign(estimate, dangersOf(state, world, side))
   }
 }
 

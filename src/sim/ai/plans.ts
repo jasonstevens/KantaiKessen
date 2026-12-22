@@ -31,6 +31,8 @@ export interface StaffPlan {
   why: string
   weighing?: Weighing
   taskForceIds: number[]
+  /** The squadrons on their way there, by name, stops on the way counted. */
+  squadrons?: string[]
   /** The player's word: `hold` stops it, `go` has it done against the staff's judgement. */
   ruling?: 'go' | 'hold'
   since: SimTime
@@ -92,7 +94,7 @@ export function dayOfPlans(state: SimState): void {
       const mission = at.get(id)?.mission
       return mission !== undefined && (mission.kind !== 'retire' || mission.base === plan.base) && !(mission.kind === 'run' && mission.back) && !(mission.kind === 'bombard' && mission.fired)
     })
-    if (plan.standing === 'ordered' && plan.taskForceIds.length === 0) {
+    if (plan.standing === 'ordered' && plan.taskForceIds.length === 0 && !((plan.squadrons?.length ?? 0) > 0)) {
       plan.standing = 'done'
       plan.since = state.time
     }
@@ -121,7 +123,7 @@ export function rulePlan(state: SimState, side: Side, planId: number, ruling: 'g
     taskForce.route = []
   }
   plan.taskForceIds = plan.taskForceIds.filter(id => state.taskForces.some(taskForce => taskForce.id === id && taskForce.landing))
-  if (plan.standing === 'ordered' && plan.taskForceIds.length === 0) {
+  if (plan.standing === 'ordered' && plan.taskForceIds.length === 0 && !((plan.squadrons?.length ?? 0) > 0)) {
     plan.standing = 'held'
     plan.since = state.time
   }

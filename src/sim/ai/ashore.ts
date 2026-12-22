@@ -10,8 +10,7 @@ import { MEN_FOR_EACH_OVERDUE, believedGarrison } from './estimate.ts'
  * One rule for the force ashore and the garrison, of either side; the player can give the order himself.
  */
 
-/** A side attacks with this many times what it believes it faces, and breaks off having lost this share of what it began with. */
-const ATTACK_FOR_EACH = MEN_FOR_EACH_OVERDUE
+/** A side attacks with `MEN_FOR_EACH_OVERDUE` times what it believes it faces, and breaks off having lost this share of what it began with. */
 const BREAK_OFF = 0.12
 /** Men ashore who have held this long, out of supplies and with less than this share of what they believe they face, are to be taken off. */
 const GIVE_UP_SECONDS = 21 * SECONDS_PER_DAY
@@ -27,7 +26,7 @@ export function facing(state: SimState, world: World, side: Side, base: BaseStat
 function decide(state: SimState, force: LandForce, men: number, strength: number, faced: number, fresh: boolean): void {
   const attacked = force.attacks === true
   // An attack once begun goes on until it has cost too much, and is then broken off for a day at the least.
-  const attack = force.ordered ?? (attacked ? men >= (force.began ?? men) * (1 - BREAK_OFF) : fresh || strength >= faced * ATTACK_FOR_EACH)
+  const attack = force.ordered ?? (attacked ? men >= (force.began ?? men) * (1 - BREAK_OFF) : fresh || strength >= faced * MEN_FOR_EACH_OVERDUE)
   if (attack) {
     if (!attacked) force.began = men
     // Reinforced, it is a larger attack.

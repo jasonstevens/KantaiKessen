@@ -54,8 +54,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   A ship sunk takes her share with her. Entering one of the side's ports puts it ashore, at the port's rate
   ("Unloading" below).
 - **Staff convoys.** Once a day each side's staff sends up to two oil and two supply convoys: to the bases furthest
-  below half of what a port their size should hold, from the nearest base with more than four fifths of its own,
-  in up to six of the largest suitable ships lying there, with up to two escorts if any are in port. A convoy
+  below half of what a port their size should hold, from the base with more than four fifths of its own whose way
+  there is cheapest ("Routed by danger"), in up to six of the largest suitable ships lying there. A convoy
   unloads, comes home and is counted back in. The player's staff does this unless "Convoys" is unticked under "Left
   to the staff"; the enemy's always does. A route from the player takes a convoy out of the staff's hands. A base being
   fought for is sent them too (23 December 2026), though none loads there: not while the enemy ashore is as strong as its
@@ -132,8 +132,24 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   their tanks and goes home (`rescue` in `src/sim/ai/theatre.ts`); she gives up when her cargo is gone, after 21
   days, or once the force is under way with the fuel to reach a base with oil. A force with a rendezvous or an
   oiler of its own is not sent one.
-- **Convoys and fuel (13 December 2026).** A convoy's escorts are taken only if they can steam the leg (by sea,
-  1.2 times the great circle) with a fifth over, or there and back where the destination has less than 2,000
+- **Routed by danger (22 December 2026, `src/sim/logistics/routing.ts`; design 3.11).** Each day each side's staff
+  lists what it has to fear at sea, from what it knows only: the enemy's airfields it believes in use (1, falling to
+  nothing at 600 miles), his harbours (0.5, 300 miles), its own ships sunk in the last 60 days other than by gunfire
+  (0.3 each and 1.5 together at the most, 150 miles) and submarines seen in the last 14 days (0.2, 100 miles). The last
+  two count half within 300 miles of an airfield of its own with 12 aircraft.
+  - The way it sends its shipping is the chain of its own bases that comes cheapest, each mile dearer by twice the
+    danger on it, passing each base 30 miles off, and never more than 1.6 times the shortest way.
+  - Convoys, transports, oilers, forces moving from port to port, carriers on a raid and covering forces go so. Forces
+    sent after a contact, or to be off a base by a set hour, go the shortest way.
+  - No convoy or oiler is sent by a way where the enemy's airfields alone make the danger 0.6, but for a convoy's last
+    300 miles.
+  - A convoy wants an escort for each three ships, and two more where the danger on its way is 0.3 anywhere: escorts
+    first, then destroyers over what is kept for a base being fought for or for carriers. With none to be had, and a
+    danger of 0.2 all along, it waits up to three days, unless the base has less than a fifth of what it wants.
+  - The most escorts a convoy has, and whether its navy keeps off waters where ships were lost, is the navy's practice
+    of the day (`src/data/shippingPractice/`): one, and no, for Japan until 15 November 1943. The user agreed to that on
+    22 December 2026. Every other number here is judgement (Claude's calls).
+- **Convoys and fuel (13 December 2026).** A convoy's escorts are taken only if they can steam the way with a fifth over, or there and back where the destination has less than 2,000
   tons of oil. A convoy that has unloaded at a base with oil fuels there (300 tons an hour a ship) before it turns
   back. An oil convoy slows to 14 knots to fuel an escort below 70% from its cargo, and takes up its speed again
   once none is.

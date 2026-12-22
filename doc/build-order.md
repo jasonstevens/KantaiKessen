@@ -615,6 +615,11 @@ this list when it is fixed.
   carrier staff and the theatre staff through their existing numbers; strain and a service record; the staff giving
   its forces flag officers and resting its own; the Admirals panel and the commander's line on a task force's card.
   Next is under "Roadmapped for later".
+- **The theatre staff:** in (22 December 2026; `doc/theatre-staff-design.md`, "As built" under each part; `doc/ai.md`):
+  each side's own picture of the enemy, right or wrong; operations weighed; bases fought for, with ships near them, met by
+  night, and cover that pulls out; attack or hold ashore; runs by night, bombardments of an airfield, formations and
+  squadrons moved forward; shipping routed by danger; the staff's plans, which the player can read and overrule; and the
+  landings of 8 December 1941 under way. What the wars then do, and where they depart, is in `doc/verification.md`.
 - **Ship gallery:** in, from the setup screen (`doc/interface.md`, "Ship gallery"): every class and kind of small
   craft with its figures, ships and fates, and each class's plan beside the game's overhead of her. Step 12's
   gallery for checking tracings is in part its "Wipe"; a page of every class at one scale is still to come.

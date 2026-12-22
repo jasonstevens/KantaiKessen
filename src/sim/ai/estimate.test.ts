@@ -103,6 +103,23 @@ describe('where the staff places the enemy\'s heavy ships', () => {
     expect(total(state, 'fleetCarrier')).toBeCloseTo(all)
   })
 
+  it('is no fleet base the side\'s own bombers reach in strength, while he has another for them', () => {
+    const state = war('1941-12-08')
+    state.squadrons = state.squadrons.filter(each => each.side === 'japan').slice(0, 1)
+    const [squadron] = state.squadrons
+    Object.assign(squadron!, { aircraft: 'g4m1', strength: 12, home: { baseId: 'saigon' } })
+    const heavies = (baseId: string): number => (state.estimates.japan.groups.find(group => group.from === 'list' && group.baseId === baseId)?.types.battleship ?? 0)
+    const all = (): number => state.estimates.japan.groups.reduce((sum, group) => sum + (group.types.battleship ?? 0), 0)
+    squadron!.strength = 11
+    dayOfEstimates(state, world, false)
+    const before = all()
+    expect(heavies('singapore')).toBeGreaterThan(0)
+    squadron!.strength = 12
+    dayOfEstimates(state, world, false)
+    expect(heavies('singapore')).toBe(0)
+    expect(all()).toBeCloseTo(before)
+  })
+
   it('does not change when his ships move unseen', () => {
     const state = war()
     dayOfEstimates(state, world, false)
@@ -192,6 +209,11 @@ describe('the enemy\'s fields the staff believes in use', () => {
     state.time += 14 * SECONDS_PER_DAY
     dayOfEstimates(state, world, false)
     expect(fieldsInUse(state, 'allies')).toEqual([])
+    // One already believed in use is taken to have sent them, before an empty strip that is nearer.
+    state.estimates.allies.fields = { saigon: { aircraft: 24, asOf: state.time } }
+    const reach = world.data.aircraft[squadron.aircraft]!.radiusNmi
+    raidedFrom(state, world, 'allies', raid, 27, destination(at('saigon'), 60, reach * 0.9))
+    expect(fieldsInUse(state, 'allies')).toMatchObject([{ base: { id: 'saigon' }, aircraft: 27 }])
   })
 })
 

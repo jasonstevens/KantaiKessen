@@ -2,18 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
+import { carries } from '../data/lift.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { BUILDERS } from '../land/fields.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { dangersOf } from '../logistics/routing.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds, tick } from '../step.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
-import { distanceNmi } from '../world/geometry.ts'
+import { distanceNmi, samplePath } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength, dayOfEstimates } from './estimate.ts'
-import { aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
+import { aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -26,6 +28,7 @@ function war(human?: 'allies' | 'japan'): SimState {
   return state
 }
 
+const baseOf = (state: SimState, id: string) => state.bases.find(base => base.id === id)!
 const missionsOf = (state: SimState, side: string): TaskForce[] => state.taskForces.filter(taskForce => taskForce.side === side && taskForce.mission !== undefined)
 
 describe('the staff\'s aims', () => {
@@ -253,6 +256,124 @@ describe('the men who took a base', () => {
     // Fewer than can be spared with nobody in the hills.
     delete base.ashore
     expect(spareMen(state, world, base)).toBeGreaterThan(spare)
+  })
+})
+
+describe('a landing\'s covering forces', () => {
+  it('are more than one where the first is not enough for what the landing may meet', () => {
+    const covers = (battleships: number): number => {
+      const state = war('allies')
+      state.estimates.japan.groups = battleships === 0 ? [] : [{ at: { ...world.data.bases.singapore!.position }, baseId: 'singapore', types: { battleship: battleships }, asOf: state.time, from: 'list' }]
+      // Cruisers in two ports within reach of Kota Bharu, and nothing heavier.
+      const cruisers = state.ships.filter(ship => ship.side === 'japan' && !ship.elsewhere && !ship.sunk && classOf(world.data, ship.id)?.type === 'heavyCruiser').slice(0, 8)
+      const destroyers = state.ships.filter(ship => ship.side === 'japan' && !ship.elsewhere && !ship.sunk && classOf(world.data, ship.id)?.type === 'destroyer').slice(0, 30)
+      for (const taskForce of state.taskForces) if (taskForce.side === 'japan') taskForce.shipIds = []
+      state.taskForces = state.taskForces.filter(taskForce => taskForce.side !== 'japan')
+      for (const ship of state.ships) if (ship.side === 'japan') {
+        delete ship.taskForceId
+        delete ship.base
+      }
+      for (const [index, ship] of [...cruisers, ...destroyers].entries()) Object.assign(ship, { base: index % 2 === 0 ? 'cam-ranh-bay' : 'saigon', fuelTons: classOf(world.data, ship.id)!.fuel.tons })
+      dayOfTheatre(state, world)
+      return missionsOf(state, 'japan').filter(each => each.mission!.kind === 'cover' && (each.mission as { base: string }).base === 'kota-bharu').length
+    }
+    expect(covers(0)).toBe(1)
+    expect(covers(4)).toBe(2)
+  })
+})
+
+describe('the way a force goes', () => {
+  it('is round the enemy\'s fields for carriers on a raid and for a covering force, and the shortest for one after a contact', () => {
+    const state = war()
+    state.estimates.japan.fields = { manila: { aircraft: 35, asOf: state.time } }
+    state.estimates.japan.dangers = dangersOf(state, world, 'japan').dangers
+    state.estimates.japan.covers = []
+    const [manila, kure, kuching] = (['manila', 'kure', 'kuching'] as const).map(id => world.data.bases[id]!.position)
+    const nearest = (mission: TaskForce['mission']): number => {
+      const taskForce = { ...structuredClone(state.taskForces.find(each => each.side === 'japan')!), position: { ...kure! }, route: [], mission: mission! }
+      expect(sail(state, world, taskForce, kuching!, 'kure', 18)).toBe(true)
+      return Math.min(...taskForce.route.flatMap((point, index) => samplePath(taskForce.route[index - 1] ?? kure!, point, 20)).map(point => distanceNmi(point, manila!)))
+    }
+    const straight = nearest({ kind: 'intercept', contactId: 1, home: 'kure' })
+    expect(straight).toBeLessThan(200)
+    for (const kind of ['cover', 'raid'] as const) expect(nearest({ kind, base: 'kuching', home: 'kure', until: state.time + SECONDS_PER_DAY })).toBeGreaterThan(straight + 200)
+  })
+})
+
+describe('troopships', () => {
+  /** Efate wants men to build its strip; the only men are a division at one port, and the only troopships at another. */
+  function building(): SimState {
+    const state = createWar(world, '1942-06-08', 4)
+    state.taskForces = []
+    state.contests = []
+    state.estimates.allies.groups = []
+    state.estimates.allies.fields = {}
+    for (const base of state.bases) {
+      if (base.side !== 'allies') continue
+      base.shipping = {}
+      base.garrison = []
+      for (const field of base.fields ?? []) field.open = true
+      delete base.landedOn
+      delete base.taken
+      delete base.ashore
+    }
+    for (const field of baseOf(state, 'efate').fields!) field.open = false
+    baseOf(state, 'noumea').garrison = [{ unitId: 'us-1st-marine-division', men: 14_000 }]
+    baseOf(state, 'auckland').shipping = { 'attack-transport': 4 }
+    return state
+  }
+
+  it('are brought to where a party of builders would come from', () => {
+    const state = building()
+    dayOfTheatre(state, world)
+    expect(state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Nouméa').map(each => each.mission)).toEqual([{ kind: 'retire', base: 'noumea' }])
+  })
+
+  it('stay where they are while heavy enemy ships are believed off where they would go', () => {
+    const state = building()
+    state.estimates.allies.groups = [{ at: { ...world.data.bases.noumea!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
+    dayOfTheatre(state, world)
+    expect(state.taskForces.filter(each => each.side === 'allies' && each.name.startsWith('Transports for'))).toEqual([])
+  })
+
+  it('turn back with men aboard when what is believed off the base has changed', () => {
+    const state = building()
+    baseOf(state, 'noumea').shipping = { 'attack-transport': 4 }
+    dayOfTheatre(state, world)
+    const [party] = missionsOf(state, 'allies').filter(each => each.mission!.kind === 'reinforce')
+    hourOfMissions(state, world)
+    expect(party!.mission!.kind).toBe('reinforce')
+    state.estimates.allies.groups = [{ at: { ...world.data.bases.efate!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
+    hourOfMissions(state, world)
+    expect(party!.mission).toEqual({ kind: 'retire', base: 'noumea' })
+  })
+
+  it('take as many of a division as there are ships for, if they are enough', () => {
+    const state = building()
+    const port = baseOf(state, 'noumea')
+    port.shipping = { 'attack-transport': 3 }
+    const lift = carries(world.data.classes['attack-transport']!).troops * 3
+    const going = (need: number, planned?: string): number | undefined => {
+      const found = expedition(state, world, port, 'efate', need, 'invade', false, new Set(planned ? [planned] : []))
+      if (found) expect(menOf(found.units) + menOf(found.stay)).toBe(14_000)
+      return found && menOf(found.units)
+    }
+    expect(lift).toBeLessThan(13_000)
+    expect(going(1000)).toBe(lift)
+    expect(going(lift + 1)).toBeUndefined()
+    // A formation moved to where the side's plan has it goes whole or not at all.
+    expect(going(0, 'us-1st-marine-division')).toBeUndefined()
+  })
+
+  it('take a party to build, not the whole of a division', () => {
+    const state = building()
+    baseOf(state, 'noumea').shipping = { 'attack-transport': 4 }
+    dayOfTheatre(state, world)
+    const [party] = missionsOf(state, 'allies').filter(each => each.mission!.kind === 'reinforce')
+    expect(party?.mission).toMatchObject({ base: 'efate' })
+    expect(menOf(party!.cargo!.troops)).toBeGreaterThanOrEqual(500)
+    expect(menOf(party!.cargo!.troops)).toBeLessThan(2000)
+    expect(menOf(baseOf(state, 'noumea').garrison)).toBeGreaterThan(12_000)
   })
 })
 

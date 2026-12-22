@@ -86,7 +86,7 @@ export type Command =
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
-  | { type: 'SetStaff'; what: 'convoys' | 'operations' | 'submarines'; on: boolean }
+  | { type: 'SetStaff'; what: keyof SimState['staff']; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
   | { type: 'SetTaskForceFleet'; taskForceId: number; fleetId: number | null }
   | { type: 'TakeConn'; shipId: string }

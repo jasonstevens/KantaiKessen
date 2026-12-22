@@ -1,5 +1,4 @@
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
-import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
@@ -30,9 +29,8 @@ const RUN_FEWEST = 2
 /** Stores go where the men there have less than this many days of them. */
 const STORES_DAYS = 7
 const TONS_PER_MAN_DAY = 0.004
-/** A first landing of no more men than this goes in by runs, tried for so long. */
+/** A first landing of no more men than this goes in by runs, where it can't go by day. */
 const FIRST_RUN_MEN = 1800
-const FIRST_RUN_TRIED_SECONDS = 14 * SECONDS_PER_DAY
 const RUN_KNOTS = 28
 const ARRIVE_AFTER_DUSK_SECONDS = 3 * 3600
 const ON_THE_SPOT_SECONDS = 3 * 3600
@@ -249,8 +247,6 @@ export function landsByRun(state: SimState, world: World, side: Side, base: Base
   const staging = stagingFor(state, world, side, base.id)?.id
   if (staging === undefined) return false
   let contest = contestFor(state, side, base.id)
-  // Tried for a fortnight with no ships or men to do it with: by transport, then, if it can be.
-  if (contest?.first !== undefined && contest.lastRun === undefined && state.time - contest.since > FIRST_RUN_TRIED_SECONDS) return false
   if (!contest) {
     contest = { side, base: base.id, since: state.time, role: 'attack', live: state.time }
     state.contests.push(contest)
