@@ -18,6 +18,8 @@ export interface Alert {
 const ALERTS_KEY = 'kantai-kessen.alerts'
 /** No more alerts than this wait to be dismissed; the oldest go. */
 const ALERTS_KEPT = 30
+/** How long leaving the page is held up for the war to be saved. */
+const LEAVING_MS = 60
 
 function storedAlertSettings(): AlertSettings {
   try {
@@ -150,19 +152,31 @@ export function useSim(): Sim {
 
   const autosave = useAutosave()
   useEffect(() => post({ type: 'autosaveSetting', on: autosave }), [autosave, post])
-  // As the page is hidden, which it also is as it closes, though a browser may not wait for the save then.
+  // The war is saved as the page is hidden, and as it closes or is left. A browser ends the worker with the page and
+  // waits for neither, so leaving is held up for the few milliseconds the worker needs to hand the war over.
+  const inWar = view !== undefined
   useEffect(() => {
+    if (!inWar || !autosave) return
+    let left = -Infinity
     const onHide = (): void => {
       if (document.visibilityState === 'hidden') post({ type: 'autosave' })
     }
-    const onLeave = (): void => post({ type: 'autosave' })
+    const onLeave = (): void => {
+      post({ type: 'autosave' })
+      // Once, though a browser tells of it twice.
+      if (performance.now() - left < 1000) return
+      left = performance.now()
+      while (performance.now() - left < LEAVING_MS);
+    }
     document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('beforeunload', onLeave)
     window.addEventListener('pagehide', onLeave)
     return () => {
       document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('beforeunload', onLeave)
       window.removeEventListener('pagehide', onLeave)
     }
-  }, [post])
+  }, [autosave, inWar, post])
 
   const send = useCallback((command: Command) => post({ type: 'command', command }), [post])
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
