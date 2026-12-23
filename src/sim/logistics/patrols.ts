@@ -12,7 +12,7 @@ import { cutOff, daysOfSupplies } from '../land/cutOff.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Patrol, Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi, samplePath } from '../world/geometry.ts'
 import { isLand, segmentIsClear } from '../world/landMask.ts'
 import { findRoute, routeLengthNmi } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
@@ -137,8 +137,8 @@ function lineOf(state: SimState, world: World, side: Side, centre: Position, rad
   const at = isLand(world.mask, middle.lat, middle.lon) ? centre : middle
   const end = (bearing: number): Position => {
     for (let nmi = radiusNmi; nmi > 5; nmi *= 0.7) {
-      const to = clear(destination(at, bearing, nmi))
-      if (!isLand(world.mask, to.lat, to.lon) && segmentIsClear(world.mask, at, to)) return to
+      const to = destination(at, bearing, nmi)
+      if (!isLand(world.mask, to.lat, to.lon) && segmentIsClear(world.mask, at, to) && !samplePath(at, to, 5).some(point => enemy.some(base => distanceNmi(base, point) < OFF_GUNS_NMI))) return to
     }
     return at
   }

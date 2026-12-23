@@ -13,7 +13,7 @@ import type { ShipState, SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
-import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { type Position, destination, distanceNmi, samplePath } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { modelOf } from './damage.ts'
@@ -341,6 +341,15 @@ describe('what a side\'s staff does with its submarines', () => {
     const fleet = sent.filter(each => each.patrol!.task === 'fleet').length / sent.length
     expect(fleet).toBeGreaterThan(0.6)
     expect(fleet).toBeLessThan(0.95)
+  })
+
+  it('keeps their lines out of reach of the enemy\'s bases, all along them', () => {
+    const state = createWar(world, '1942-06-08', 1)
+    for (let day = 0; day < 6; day++) dayOfPatrols(state, world)
+    const lines = state.taskForces.flatMap(boats => (boats.patrol?.line ? [{ side: boats.side, line: boats.patrol.line, name: boats.name }] : []))
+    expect(new Set(lines.map(each => each.side)).size).toBe(2)
+    const near = lines.flatMap(({ side, line, name }) => state.bases.filter(base => base.side !== side && samplePath(line[0], line[1], 2).some(point => distanceNmi(point, data.bases[base.id]!.position) < 10)).map(base => `${name} by ${base.id}`))
+    expect(near).toEqual([])
   })
 
   it('brings a boat home while she has the oil for the way', () => {
