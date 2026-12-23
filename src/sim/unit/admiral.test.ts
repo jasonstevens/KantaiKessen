@@ -14,7 +14,7 @@ import { newBase } from '../logistics/supply.ts'
 import { destination } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { type AdmiralState, DEFAULT_DIRECTIVE, type Directive, STANDARD_DOCTRINE, ashoreBase, commanderOf, dayOfAdmirals, doctrineFor, doctrineOf, flagsIn, hourOfAdmirals, objectiveWeight, reportedObjectiveWeight, travelSeconds, travellingTo } from './admiral.ts'
+import { type AdmiralState, DEFAULT_DIRECTIVE, type Directive, STANDARD_DOCTRINE, ashoreBase, commanderOf, dayOfAdmirals, doctrineFor, doctrineOf, flagsIn, hourOfAdmirals, objectiveWeight, reportedObjectiveWeight, struckFromAir, travelSeconds, travellingTo } from './admiral.ts'
 import type { TaskForce } from './taskForce.ts'
 
 const world = loadWorld()
@@ -654,4 +654,25 @@ describe('a war with admirals travelling and timing their runs', () => {
     }
     expect(play()).toBe(play())
   }, 300_000)
+})
+
+describe('strain from the air', () => {
+  it('comes once a day when ships of his force are struck, and once more for his own flagship', () => {
+    const state = war()
+    const force = state.taskForces.find(each => each.shipIds.length > 1 && each.side === 'japan')!
+    state.admirals = []
+    const admiral = flag(state, Object.entries(world.data.admirals).find(([, each]) => each.navy === 'japan')![0], force.shipIds[0]!)
+    struckFromAir(state, world, force, new Set())
+    expect(admiral.strain).toBe(0)
+    struckFromAir(state, world, force, new Set([force.shipIds[1]!]))
+    const once = admiral.strain
+    expect(once).toBeGreaterThan(0)
+    struckFromAir(state, world, force, new Set([force.shipIds[1]!]))
+    expect(admiral.strain).toBe(once)
+    struckFromAir(state, world, force, new Set([force.shipIds[0]!]))
+    expect(admiral.strain).toBeCloseTo(2 * once)
+    state.time += SECONDS_PER_DAY
+    struckFromAir(state, world, force, new Set([force.shipIds[1]!]))
+    expect(admiral.strain).toBeCloseTo(3 * once)
+  })
 })

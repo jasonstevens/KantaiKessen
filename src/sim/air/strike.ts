@@ -1,5 +1,6 @@
 import type { SimTime } from '../core/clock.ts'
 import type { BaseState, SimState, World } from '../state.ts'
+import { struckFromAir } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
@@ -259,6 +260,7 @@ function finishAttack(state: SimState, world: World, flight: Flight, taskForce: 
     claimed.bombs += section.run.bombHits + (section.kind === 'torpedo' ? 0 : falsely)
     claimed.torpedoes += section.run.torpedoHits + (section.kind === 'torpedo' ? falsely : 0)
   }
+  if (taskForce) struckFromAir(state, world, taskForce, new Set(attack.sections.flatMap(({ run }) => (run?.shipId !== undefined && run.bombHits + run.torpedoHits + run.nearMisses + (run.crashed ?? 0) > 0 ? [run.shipId] : []))))
   if (taskForce) reportAttack(state, world, flight, taskForce, result, claimed, attack.before, flight.met)
   else flight.report = 'The ships it went for were gone.'
 }
