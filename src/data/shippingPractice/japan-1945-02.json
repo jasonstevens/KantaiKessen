@@ -1,0 +1,19 @@
+{
+  "navy": "japan",
+  "from": "1945-02-01",
+  "escortsMost": 4,
+  "routesByLosses": true,
+  "shipsPerSailing": {
+    "least": 1,
+    "most": 3
+  },
+  "tradeShare": {
+    "oil": 0.5,
+    "supplies": 0.5
+  },
+  "sources": [
+    "United States Strategic Bombing Survey, Interrogations of Japanese Officials, Nav No. 11, Captain Atsushi Oi (https://www.ibiblio.org/hyperwar/AAF/USSBS/IJO/IJO-11.html): the Combined Escort Fleet was organised on 15 November 1943; its convoys were moved between routes as losses were met on them. Convoys between Japan and the south were given up in February 1945 for single sailings.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit): by then the three fleets had been worked as one, and what coal still crossed from Hokkaido and Kyushu went more and more by rail."
+  ],
+  "notes": "Four escorts to a convoy is a judgement: the source gives no number. Half the ships is a judgement."
+}

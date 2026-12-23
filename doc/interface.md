@@ -741,6 +741,8 @@ From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spe
 - **Stocks** gives "Supplies last" (at the last week's flying) and "Unloading" (tons a day, and over what). A flotilla that
   can carry men has "Troops (men)" beside "Supplies (tons)", and "Land on …" among its places when an enemy base is within
   half its endurance.
+  A home port has "The country uses" (tons of oil and supplies a day, counted in "Supplies last"), and a resource port "For the home islands" (tons a
+  day). Merchant ships in port between voyages are counted under the rest (23 December 2026).
 - **Garrison** has the table of guns and the ground; **Air operations** the fields in use and being built, and the
   room on them.
 - **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
@@ -1043,11 +1045,14 @@ apart (`src/ui/shell/ForcesTree.tsx`, the grouping in `src/ui/shell/forceGroups.
 
 - The task forces at sea are in groups, in this order, each a list that can be closed, with its count, open as the
   war opens, and left out when it has nothing in it: "Carrier forces", "Surface forces", "Convoys and escorts",
-  "Submarines". Then "Air groups", "Ships in port" and "Outside the theatre" (closed until wanted, as before).
+  "Submarines", "Home trade". Then "Air groups", "Ships in port" and "Outside the theatre" (closed until wanted, as before).
   - "Carrier forces": a task force with an aircraft carrier of any size (fleet, light or escort; a seaplane carrier
     doesn't count, my call).
   - "Submarines": a force of submarines only.
   - "Convoys and escorts": a convoy the staff runs, or a force with transports, cargo ships or tankers in it.
+  - "Home trade" (23 December 2026, my call): voyages of the home islands' trade, 70 or more of them for Japan. It is last, and closed as the
+    war opens, so that they don't bury the convoys.
+  - A convoy sheltering from a typhoon says so in its panel's Cargo section: "Sheltering: Lying at Shanghai till a typhoon has passed".
   - "Surface forces": every other.
   - A force that fits more than one goes to the first it fits of carriers, submarines only, convoys and escorts,
     surface (my call): a carrier escorting a convoy is a carrier force.

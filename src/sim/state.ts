@@ -41,7 +41,9 @@ import type { LandMask } from './world/landMask.ts'
  * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
  * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
  * its water and its hunger, and the men each side has had taken prisoner; 47: a hulk sunk by torpedoes, guns or sea valves that
- * may not sink her, or left adrift); a save from another format is refused,
+ * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
+ * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 50: what a field's aircraft are armed with for
+ * ships, and the torpedoes flown off it); a save from another format is refused,
  * not converted.
  */
 export const STATE_FORMAT = 50
@@ -441,6 +443,10 @@ export interface BaseState {
   suppliesTons: number
   /** Merchant ships lying there, by class: a count, until a convoy takes them to sea. */
   shipping: Record<string, number>
+  /** Those of the home trade lying in port after a voyage, and when each lot can sail again (`logistics/trade.ts`). */
+  turning?: { classId: string; count: number; until: SimTime }[]
+  /** At a port whose country uses supplies: the tons its forces have drawn there that aren't yet counted in what the country uses (`logistics/supply.ts`). */
+  drawn?: number
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
   ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true; /** They came by road, from this base, which feeds them and which they go back to. */ byRoad?: string }

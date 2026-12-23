@@ -49,6 +49,8 @@
   "oil": {
     "depotTons": 40000
   },
+  "suppliesPerDay": 890,
+  "suppliesFromTheGround": true,
   "reef": true,
   "guns": [
     {
@@ -68,7 +70,8 @@
     "F. O. Hough, The Assault on Peleliu (USMC, 1950), pp. 11-64 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Peleliu/USMC-M-Peleliu-2.html): Peleliu's field \"long in operation\", the strip building on Ngesebus, the reef, and four 5-inch guns with lighter dual-purpose guns.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 328 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): Peleliu's two runways in an X, a new strip on Ngesebus, and American flying day and night from Peleliu by the end of September 1944.",
     "Still from memory, with no source found: its airfield, its seaplane station and its oil (a round figure): UNSURE.",
-    "Ground: Wikipedia, \"Battle of Peleliu\" (https://en.wikipedia.org/wiki/Battle_of_Peleliu), opened 22 December 2026: a \"honeycomb\" of some 500 limestone caves, bunkers and tunnels (counted from August 1944: mine)."
+    "Ground: Wikipedia, \"Battle of Peleliu\" (https://en.wikipedia.org/wiki/Battle_of_Peleliu), opened 22 December 2026: a \"honeycomb\" of some 500 limestone caves, bunkers and tunnels (counted from August 1944: mine).",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: Palau sent 94,000 tons of bauxite and the Pacific islands 231,000 of phosphate in 1942, all of it taken as from here."
   ],
   "notes": "The guns are those of Peleliu only; what defended the harbour at Koror was not found."
 }

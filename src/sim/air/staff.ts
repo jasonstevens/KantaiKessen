@@ -6,6 +6,7 @@ import type { SimState, World } from '../state.ts'
 import { objectivesOfShip, reportedObjectiveWeight } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
+import { nearbyOf } from '../world/nearby.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { COUNTS_SHARE } from './attack.ts'
@@ -58,12 +59,12 @@ const SHIP_WORTH: Record<ShipType, number> = {
 
 /** Each side finds the other's aircraft: by radar where it has it, else when lookouts see them. */
 export function detectFlights(state: SimState, world: World): void {
-  const watchers = allWatchers(state, world)
+  const watching = nearbyOf(allWatchers(state, world), 2.5, () => 5)
   for (const flight of [...state.flights]) {
     if (!isAirborne(flight) || flight.phase === 'formingUp' || flight.mission === 'cap') continue
     const count = flightCount(flight)
     const night = lightAt(state.time, flight.position).level === 'night'
-    for (const watcher of watchers) {
+    for (const watcher of watching(flight.position)) {
       if (watcher.side === flight.side || Math.abs(watcher.position.lat - flight.position.lat) > 2.5) continue
       const east = Math.abs(watcher.position.lon - flight.position.lon)
       if (Math.min(east, 360 - east) > 5) continue

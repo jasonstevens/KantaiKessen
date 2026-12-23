@@ -315,6 +315,10 @@ export const shippingPracticeSchema = z.strictObject({
   escortsMost: z.number().int().min(0),
   /** Whether its routing staff moved convoys off waters where ships had been lost. */
   routesByLosses: z.boolean(),
+  /** The fewest and the most merchant ships it sailed together. A cargo waits for the fewest, within reason. */
+  shipsPerSailing: z.strictObject({ least: z.number().int().positive(), most: z.number().int().positive() }),
+  /** The share of its cargo ships, and of its tankers, left to bring its country what it lives on; the forces had the rest. Left out for one whose country is not on the chart. */
+  tradeShare: z.strictObject({ oil: z.number().min(0).max(1), supplies: z.number().min(0).max(1) }).optional(),
   ...sourced,
 })
 
@@ -727,8 +731,8 @@ export const baseSchema = z.strictObject({
   unloading: z.strictObject({
     over: z.enum(UNLOADING_OVER),
     tonsPerDay: z.number().positive(),
-    /** "recorded" where an opened source gives the rate; "generated" from the port's kind (`scripts/buildGround.ts`). */
-    fix: z.enum(['generated', 'recorded']),
+    /** "recorded" where an opened source gives the rate; "estimated" where worked out from one; "generated" from the port's kind (`scripts/buildGround.ts`). */
+    fix: z.enum(['estimated', 'generated', 'recorded']),
   }),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
   dockTons: z.number().positive().optional(),
@@ -790,6 +794,10 @@ export const baseSchema = z.strictObject({
   oil: z.strictObject({ perDay: z.number().positive().optional(), depotTons: z.number().positive().optional() }).optional(),
   /** The supplies (ammunition, stores, food) its hinterland or the world outside the theatre sends it, in tons a day. */
   suppliesPerDay: z.number().positive().optional(),
+  /** Those supplies come out of the ground there (ore, coal, rice, bauxite): they go to whoever holds it, and are of use only at his home ports (`logistics/trade.ts`). */
+  suppliesFromTheGround: z.literal(true).optional(),
+  /** What the country behind a home port uses each day, in tons, before its forces have any. */
+  home: z.strictObject({ oilPerDay: z.number().positive().optional(), suppliesPerDay: z.number().positive().optional() }).optional(),
   /** What its dumps held when the war opened, in tons of supplies (ammunition, aviation fuel, stores and food), where on record. */
   suppliesDepotTons: z.number().positive().optional(),
   /** Its air warning radar: when it began to work and how far it found aircraft. */

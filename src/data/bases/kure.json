@@ -28,9 +28,8 @@
   "oil": {
     "depotTons": 1200000
   },
-  "suppliesPerDay": 2000,
   "sources": [
     "Position checked against Wikipedia, \"Attacks on Kure and the Seto Inland Sea\" (https://en.wikipedia.org/wiki/Attacks_on_Kure_and_the_Seto_Inland_Sea): 34.230, 132.550, 1 nautical mile away.",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil is a round figure from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
   ]
 }

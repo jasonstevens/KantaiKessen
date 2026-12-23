@@ -997,7 +997,25 @@ function search(mask: LandMask, open: Uint8Array, start: number, goal: number, c
 export function findRoute(mask: LandMask, from: Position, to: Position): Position[] | undefined {
   if (isLand(mask, from.lat, from.lon) || isLand(mask, to.lat, to.lon)) return undefined
   if (segmentIsClear(mask, from, to)) return [{ ...to }]
+  let known = recent.get(mask)
+  if (!known) recent.set(mask, (known = new Map()))
+  const key = `${from.lat},${from.lon},${to.lat},${to.lon}`
+  let route = known.get(key)
+  if (route === undefined) {
+    route = searchedRoute(mask, from, to) ?? null
+    // The oldest goes to make room.
+    if (known.size >= ROUTES_KEPT) known.delete(known.keys().next().value as string)
+    known.set(key, route)
+  }
+  // Whoever asked has it for its own, to sail along.
+  return route?.map(point => ({ ...point }))
+}
 
+/** The last ways searched for, by their two ends: patrols, convoys and searches for a way ask for the same ones over and over. */
+const recent = new WeakMap<LandMask, Map<string, Position[] | null>>()
+const ROUTES_KEPT = 2000
+
+function searchedRoute(mask: LandMask, from: Position, to: Position): Position[] | undefined {
   const open = openSquaresOf(mask)
   const start = nodeAt(mask, open, fineCol(from.lon), fineRow(from.lat))
   const goal = nodeAt(mask, open, fineCol(to.lon), fineRow(to.lat))
