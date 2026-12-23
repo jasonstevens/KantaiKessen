@@ -2532,6 +2532,11 @@ gave the same picture, 144 lost of 2,548):
 - **Nothing wears its air arm but the enemy.** Of some 50,000 aircraft Japan lost, under 40 in 100 were in combat, and of 27,000 American, 8,700 (USSBS). In the model a flight by day loses
   none to weather, engines or landing. So Japan's squadrons stay stronger and older than they did, which bears on the rule's new crews too.
 
+**A war played anew** (from 8 June 1942, seed 2, with the light guns and main's changes of 24 December; one seed, so the difference isn't all theirs). In the half year to 25 October 1944
+Japan sent 8,369 and lost 1,251, 15 in 100 where it was 10 (19 in the half year to April). Merchants in ones to threes were still the most gone for (2,765 aircraft, 20 in 100 lost), carriers cost
+23 in 100. Over 30 days from 25 April 1944 fighters took 284 of the 309 lost and guns 25. **The Allies sent 56,515 in the half year to April and lost 246, and 31,654 for 180 in the next.** Over ten days
+from 25 April, 764 of their 1,636 went at ships in Shortland's harbour with no hit, and 380 at one freighter and her escort.
+
 **It is not one small fault, so nothing was built.** It changes the whole war for both sides (in six days the Allies sent 1,197 at ships and lost none, 725 of them at one
 starved harbour). Recommended, in this order, each measured by itself:
 
@@ -2548,28 +2553,40 @@ bring the rule to pass in late 1944 can't be said without building them. The rul
 
 ### What follows, in a late war (24 December 2026)
 
-Since no war came to it, the second war was saved on 25 October 1944, the day after Leyte fell, special attack was authorised by hand, though the war's
-state did not call for it, and it was played on for 100 days, to 2 February 1945. It ran without an error.
+Since no war came to it, the second war was saved on 25 October 1944, when Leyte had fallen, special attack was authorised by hand, though the war's
+state did not call for it, and it was played on for 100 days, to 2 February 1945. Twice: as first built, and again from a war played anew with the light guns, the
+crews that turn aside and the gunnery of 1945 (which comes in on the 99th day, so it hardly bore on this).
 
-| | 100 days | Record, October 1944 to August 1945 |
-| --- | --- | --- |
-| Aircraft sent | 1,818 | 2,550 |
-| Went in on ships / came back / lost on the way | 1,207 / 121 / 490 | |
-| Struck | 611 | 314 |
-| Fell close aboard | 253 | 160 |
-| Did damage, of those sent | 48 in 100 | 18.6 |
-| Ships sunk within three days of being struck | 84 | 46 |
-| Claimed by Japan | 185 | |
+| | As first built | After the changes | Record, October 1944 to August 1945 |
+| --- | --- | --- | --- |
+| Aircraft sent | 1,818 | 1,510 | 2,550 |
+| Went in on ships / came back / lost on the way | 1,207 / 121 / 490 | 1,025 / 67 / 418 | |
+| Struck | 611 | 535 | 314 |
+| Fell close aboard | 253 | 197 | 160 |
+| Did damage, of those sent | 48 in 100 | 48 in 100 | 18.6 |
+| Ships sunk within three days of being struck | 84 | 75 | 46 |
+| Claimed by Japan | 185 | 294 | |
 
-- **It does far too much**: over twice the damage the record gives for each aircraft sent, and more ships sunk in a third of the time. Two in three reach the guns and
-  half of those strike. Of the 93 ships struck that were gone by the end, 57 were cargo ships, oilers and transports and 29 destroyers. The likely causes, not
-  tested one by one: most of the ships gone for have no fighters over them (the tally above), merchant ships have few guns, and destroyers have only those of their files.
-- **The claims are fewer than the hits**, since a flight none of whose aircraft or escorts comes back reports nothing.
-- **Massed raids** were gathered against Leyte for the first month, until the new crews left in reach were under 60.
-- **The answers came**: fighters over Japan's fields from the 50th day or soon after, on 32 days of 100. Pickets were few, three at once at most, for few
+- **It still does far too much, and the changes that mended the bench did not mend the war.** The first 60 days of the second run, by what they went at:
+
+  | Target | Sent | Lost to fighters | Reached the guns | Struck | Close aboard | Stopped by guns |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Force with a carrier | 232 | 107 | 145 | 48 | 26 | 60 |
+  | More than three warships | 60 | 1 | 59 | 22 | 15 | 16 |
+  | One to three warships | 173 | 18 | 154 | 72 | 36 | 18 |
+  | No warship at all | 423 | 66 | 361 | 214 | 70 | 15 |
+  | Never attacked | 261 | 108 | | | | |
+  | All | 1,149 | 300 | 719 | 356 | 147 | 109 |
+
+  **The cause is the targets.** Half of those that reached a ship went at merchants and transports with no warship by them, where the guns stopped 4 in 100 and 59 struck;
+  at carrier forces the guns stopped 41 and 33 struck, near the record. And 816 of the 1,149 met no fighter: 57 in 100 of those did damage, against 12 in 100 of
+  the 333 that met any. It is the same want of escort and cover as in "Why it never comes", above, and has the same remedy.
+- **A flight with no survivors reports nothing**, so its hits are not claimed.
+- **Massed raids** were gathered against Leyte for the first month, until the new crews left in reach were under 60 (in the second run, under three weeks).
+- **The answers came**: fighters over Japan's fields from the 50th day or soon after, on 32 days of 100 (46 in the second run). Pickets were few, three at once at most (one), for few
   forces have eight destroyers. Nothing after 150 days was seen in a whole war.
 - **A player who is Japan.** From the same save, with the three conditions made true by hand: the staff proposed it, nothing was formed, and the war ran
-  its five days. The log keeps 400 messages, so in a busy war the proposal can be gone from it within days.
+  its five days. The log keeps 400 messages, but the proposal stays in it until it is answered.
 - **Processor time**: 27.3 and 26.8 s for four days of December 1941 and six of June 1942, against 28.7 and 29.5 before, on a less busy machine: no
   increase to be seen.
 
