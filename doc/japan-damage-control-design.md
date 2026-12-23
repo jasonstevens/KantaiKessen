@@ -1,6 +1,7 @@
 # Japan's damage control: the record tested, and how to model it
 
-Research and design, 22 December 2026. No code is changed by this document. It answers one question left open by
+Research and design, 22 December 2026; approved by the user on 23 December 2026 and built (section 11): weaknesses that are
+named, dated and improve over time, and no general penalty for being Japanese. It answers one question left open by
 `doc/damage-design.md` (its call 4 and section 4.12): how well Japanese crews saved their ships, how that can be
 established from more than one American report of 1946, and what the game should do about it.
 
@@ -68,7 +69,7 @@ Japanese (sections 6 and 10).
 
 ## 2. Calls that need your answer
 
-Each has a recommendation, and the build can go on without any of them.
+The user approved the design on 23 December 2026, so each stands as recommended.
 
 1. **No general handicap on Japanese damage control.** The record supports the particular shortfalls of section
    5 and no more. A Japanese heavy cruiser hit by one torpedo in the game should come home about as often as an
@@ -548,3 +549,48 @@ In `src/data/crews/`, and in the table of the damage design's section 4.12 when 
 7. Only if call 4 is accepted, and after the build's scores are in: the field `seaValveCounterFlooding` with
    rule W8 as section 6.4 words it, and the party rule of section 6.4.
 8. Passed to the carrier battles job, not built here: section 6.5.
+
+## 11. As built (23 December 2026)
+
+Items 1 to 5 of section 10 were already in `src/data/crews/`. They were checked against sections 6.3 and 10 and nothing differed.
+The ledger is `src/sim/combat/damageLedger.ts`, run by `scripts/damageLedger.ts [seeds] [--events] [--jobs N]`. Its results are in
+`doc/verification.md` ("The ledger of both navies"). What follows is Claude's calls.
+
+**Counter-flooding by sea valve: in.** It does what its source says (tested in `damage/rules.test.ts`) and does no harm, but it
+changes almost nothing: over 30 seeds no Japanese event of the ledger, none of the 98 cases and none of the five carrier
+benches came out differently. Two reasons. A ship that has lost her steam keeps a third of her power on her emergency diesels, so she rarely
+needs the valves; and the officer takes the largest spaces first, which are machinery rooms where the class has a centreline bulkhead.
+
+**The lost party made good: out.** As worded it replaces a rule by which every navy's parties regain 0.6 of their strength an hour, and
+since nine of the eleven entries have `fireSchooled` 0 (Japan's three, and the United States' of 1941) their parties would never regain any. The ledger moves
+by a point at most, and the two carrier battles it touches come a little nearer (Midway 3.2 to 3.47 Japanese carriers lost). Hiei goes from 68% lost
+to 92% (60 seeds) and Hiryu from 78% to 90%, both nearer the record. But San Francisco, whom her crew saved in November 1942, goes from 41% lost to 55% (200 seeds each),
+which the record contradicts. "Never regains any" is more than the sources say of an unschooled crew. A rule with a slow rate for the unschooled
+would need a figure nobody has given.
+
+**Petrol in the Taiyo class: mended.** The model put a converted carrier's petrol forward only, so Taiyo and Unyo could not be lost as they were. Their movement
+records place it at both ends: Unyo hit in January 1944 "in the forward gasoline tanks (under the bridge)", and Taiyo's "aft av-gas tank…
+erupted violently" on 18 August 1944. `layout.aviationFuel` says so for that class alone.
+What the ledger then gives is in `doc/verification.md`. It is not all gain: Taiyo's hit of September 1942, which she
+survived, now loses her more often than not.
+
+**What is still out, and why nothing was moved.**
+
+- *Japan's small cruisers* (A3). In the model they are lost by breaking in two at once or not at all. In the record most went slowly, by the stern,
+  after hits aft: Tatsuta in 12 hours, a bulkhead between engine rooms going; Oi in six; Yubari by the bow in 24. The link that is out is water spreading
+  past the struck rooms. In the model it stops with 1,000 to 2,600 tons aboard, short of a reserve of 2,700 to 3,900, and is pumped out by morning.
+  Three causes were tried and none is it. Taking away their emergency diesels, which no source gives or denies, moves only Natori much (75% to 100%, 20 seeds).
+  Letting seepage go on for ever moves only Yubari and Natori. Their true freeboard, about 3 metres where the model has 4.9 (hull 8.84 m deep in the yard's own table,
+  as quoted by the Japanese articles on the Kuma, Nagara and Sendai classes; 5.8 m of draught at full load), moves nothing once
+  the rule for breaking in two is left as it was fitted. What is left is bulkheads that give way hours later as she settles and works. No source opened gives a rate.
+- *The freeboard is wrong for both navies.* In the five Japanese classes whose tables, as the Japanese articles quote them, give hull depth and full-load draught (Asashio, Fubuki, Kagero, Oyodo, Yubari), freeboard is 0.58 to 0.79 of the
+  draught; the model's is 1 to 2 metres more. Bureau of Ships figures agree: La Vallette had "about 6 feet" left with three spaces flooded.
+  With 0.62 put in for every cruiser and destroyer (12 seeds), and the girder rule following, most of the bounds are met (A3 40%, E 57%, all destroyers 58%) and the held-out cases improve (0.167 to
+  0.114), but Hambleton, La Vallette and Akizuki, who were saved, break in two (93%, 47% and 60%). That is tuning by another name, because the girder's one constant was fitted
+  with the old freeboard. It was not kept. Setting both together, from hull depths for American classes too, is a job of its own.
+- *American destroyers* (C). The 69 to 77% counts attacks by several weapons, scuttling, ramming and one ship that broke up weeks later. By one torpedo alone it is 9 of 23.
+  The model gives 28%. The shortfall is amidships: Buck, Bristol, Beatty and Lansdale were lost and the model loses 20 to 33% of them. The Bureau lays Hambleton's survival and
+  Bristol's loss, the same hit on the same class, to whether a third machinery space filled.
+- *Hiyo* (20 June 1944) is still never lost to one aircraft torpedo in an engine room. Japanese Wikipedia, citing her action report, has a second torpedo, from a submarine, near the after
+  petrol tank, which was the fatal one. Run with it, she is lost in 45% of 20 seeds. The ledger keeps the one hit until the action report itself is read.
+- *The larger American cruisers* (A2): the model loses 2% where the record is 2 of 18. Northampton and Juneau, the two, are never lost.

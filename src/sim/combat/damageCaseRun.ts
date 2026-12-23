@@ -9,7 +9,7 @@ import { tableAt } from './gunnery.ts'
 import { tntKg } from './torpedo.ts'
 
 /**
- * Runs a recorded case (`damageCases.ts`): one ship at sea in fair weather with a destroyer by her, the recorded hits
+ * Runs a recorded case (`damageCases.ts`): one ship at sea in fair weather (or a heavy sea, where the record has one) with a destroyer by her, the recorded hits
  * put on her by the functions that put hits on her in the war, and damage and damage control carried forward for the
  * hours the case asks for. There is no battle and no staff: nobody tows or scuttles her. Used by the test and by
  * `scripts/damageCases.ts` only.
@@ -29,6 +29,8 @@ export interface CaseRun {
 
 const CONSORT = { allies: 'farenholt', japan: 'yukikaze' }
 const FAIR = { cloud: 0.2, kind: 'cumulus', visibilityNmi: 20, rain: false, fog: false, windKnots: 10, seaState: 3 } as const
+/** The sea that `seaAt` counts as working at a ship's side as hard as it can (`damage/water.ts`). */
+const HEAVY = { ...FAIR, cloud: 0.9, windKnots: 35, seaState: 7 } as const
 
 /** The hits of a case, each at its second, in order. */
 function hitsOf(events: readonly CaseEvent[]): { at: number; event: CaseEvent }[] {
@@ -51,7 +53,7 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
   const random = (): number => nextRandom(state.random, state.seed, 'case')
   // How her petrol stood is the record's, where it says.
   const model = modelOf(world.data, ship.id)?.model
-  if (item.before?.fuel && model) ensureDamage(ship, model).fuel ??= { state: item.before.fuel, vapour: 0 }
+  if (item.before?.fuel && model) ensureDamage(ship, model).fuel ??= item.before.fuel === 'empty' ? { state: 'secured', vapour: 0, spent: true } : { state: item.before.fuel, vapour: 0 }
   const from = event.from ?? (random() < 0.5 ? 'port' : 'starboard')
   const before = item.before ?? {}
   const readiness = { fireLoad: before.fireLoad ?? 0, armed: before.armed ?? 0, loose: 0, fuelling: before.fuel === 'inUse' }
@@ -101,7 +103,7 @@ export function runCase(world: World, item: DamageCase, seed: number, watch?: (s
   state.taskForces.push(taskForce)
   for (const id of taskForce.shipIds) state.ships.push({ id, side, fuelTons: 1000, taskForceId: taskForce.id })
   const ship = state.ships[0] as ShipState
-  fixWeather({ ...FAIR })
+  fixWeather({ ...(item.before?.heavySea ? HEAVY : FAIR) })
   try {
     const hits = hitsOf(item.events)
     const run: CaseRun = { lost: false, abandoned: false }

@@ -31,6 +31,13 @@ export const PUMPABLE_M2 = 0.05
 const SLOP_M = 0.5
 const SLOP_HEAD_M = 0.25
 
+/**
+ * A wing space let in from the sea on a ship's high side fills no further than the sea stands against it: at 16 degrees "only to about 55 per
+ * cent" (Yamato and Shinano, S-06-2), "an important factor in the capsizing of both".
+ */
+const VOID_LIST = 16
+const VOID_SHARE = 0.55
+
 /** A ship caught unready has her doors shut this long after her first hit: Kako, "all portholes were open", was gone in five minutes. */
 const CLOSE_UP_SECONDS = 300
 /** What her open doors pass from each space to the next, and her scuttles and side doors from the sea to each above the waterline (judgement, both). */
@@ -188,7 +195,10 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
       if ((damage.breach[index] as number) > 0) add(index, INFLOW * (damage.breach[index] as number) * seconds)
       // Its valves are shut once it is full: what leaks from it after that is not made good from the sea.
       if (damage.deliberate.includes(index) && !damage.shut.includes(index)) {
-        add(index, (c.floodableM3 / 300) * seconds)
+        const wing = c.side === 'port' || c.side === 'starboard'
+        const most = c.floodableM3 * (wing && Math.abs(damage.list) >= VOID_LIST ? VOID_SHARE : 1)
+        const water = damage.flood[index] as number
+        if (water < most) add(index, Math.min(most - water, (c.floodableM3 / 300) * seconds))
         if (fraction(model, damage, index) >= 0.99) damage.shut.push(index)
       }
       continue

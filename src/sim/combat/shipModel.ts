@@ -326,12 +326,14 @@ function build(shipClass: ShipClass, calibreOf: (gun: string) => number): ShipMo
   }
   // A cruiser's petrol for her floatplanes is well aft (Houston's at frame 145 of 150).
   // A fleet carrier has them at both ends of her machinery: Franklin's "forward gasoline system" and "after gasoline system", Yorktown's "forward gasoline stowage".
-  // (Wasp's were all forward, which isn't told apart here.) A small carrier's are forward (an escort's between storeroom and engines), as far as the reports read say.
-  if (shipClass.type === 'fleetCarrier') {
-    put('aviationFuel', 'Forward aviation fuel tanks', hold(Math.max(1, citadel[0] - 1)))
-    put('aviationFuel', 'After aviation fuel tanks', hold(Math.min(sections - 2, citadel[1] + 1)))
-  } else if (isCarrier(shipClass.type)) put('aviationFuel', 'Aviation fuel tanks', hold(Math.max(1, citadel[0] - 1)))
-  else if (shipClass.aircraft.carried > 0 && shipClass.type !== 'submarine') put('aviationFuel', 'Aviation fuel tanks', hold(sections - 3))
+  // (Wasp's were all forward, which isn't told apart here.) A small carrier's are forward (an escort's between storeroom and engines), as far as the reports read say,
+  // unless her class's data has them elsewhere: the Taiyo class had them at both ends.
+  if (isCarrier(shipClass.type)) {
+    const places = shipClass.layout.aviationFuel ?? (shipClass.type === 'fleetCarrier' ? ['aft', 'forward'] : ['forward'])
+    const both = places.length > 1
+    if (places.includes('forward')) put('aviationFuel', both ? 'Forward aviation fuel tanks' : 'Aviation fuel tanks', hold(Math.max(1, citadel[0] - 1)))
+    if (places.includes('aft')) put('aviationFuel', both ? 'After aviation fuel tanks' : 'Aviation fuel tanks', hold(Math.min(sections - 2, citadel[1] + 1)))
+  } else if (shipClass.aircraft.carried > 0 && shipClass.type !== 'submarine') put('aviationFuel', 'Aviation fuel tanks', hold(sections - 3))
 
   return {
     sections,
