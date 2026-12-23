@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Four small fixes for a new player: mockups</title>
+    <style>
+      /* The page's own look. The game's screens are in frames, each with the game's own stylesheet. */
+      :root { --accent: #d9a441; --pressed-ink: #f3d089; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: #14181b; color: #d5dde3; font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { max-width: 1480px; margin: 0 auto; padding: 24px 20px 90px; }
+      h1 { font-size: 25px; margin: 0 0 6px; }
+      h2 { font-size: 21px; margin: 70px 0 6px; padding-top: 16px; border-top: 1px solid #2c343a; scroll-margin-top: 50px; }
+      h2 .num { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%; background: #2b3239; color: var(--pressed-ink); font-size: 16px; vertical-align: 1px; }
+      h3 { font-size: 15.5px; margin: 26px 0 4px; color: #e6ebee; }
+      .prose { max-width: 900px; color: #a9b6c0; }
+      .prose p { margin: 4px 0 12px; }
+      .prose ul, .prose ol { margin: 4px 0 14px; padding-left: 22px; }
+      li { margin: 4px 0; }
+      main b, main strong { color: #d5dde3; font-weight: 600; }
+      .lede { font-size: 16px; color: #bcc7cf; max-width: 900px; }
+      q { color: #d5dde3; quotes: '“' '”'; }
+      .note { max-width: 900px; margin: 14px 0; padding: 10px 14px 10px 16px; background: #1d2327; border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0; color: #b6c1c9; }
+      .note > b:first-child { color: var(--pressed-ink); }
+      .note p { margin: 0 0 8px; }
+      .note p:last-child { margin-bottom: 0; }
+      .note ul, .note ol { margin: 0; padding-left: 20px; }
+      .choice { border-left-color: #7fb6e2; }
+      .choice > b:first-child { color: #a9d3f3; }
+      .recommended { color: var(--pressed-ink); font-weight: 600; }
+      table { border-collapse: collapse; margin: 8px 0 16px; font-size: 14px; max-width: 1100px; }
+      th, td { padding: 6px 12px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #262d33; }
+      th { color: #8d9aa4; font-weight: 500; }
+      td:first-child { color: #8d9aa4; white-space: nowrap; }
+      td.words { color: #e6ebee; }
+
+      /* The page's own controls, which are not the game's: plain and blue, so they are never taken for part of a mockup. */
+      .page-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 12px -20px 0; padding: 9px 20px; background: rgba(20, 24, 27, 0.95); border-bottom: 1px solid #2c343a; font-size: 13px; color: #8d9aa4; }
+      .page-bar nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+      .page-bar a { color: #9fc4e2; text-decoration: none; }
+      .page-bar a:hover { text-decoration: underline; }
+      .viewer { margin: 18px 0 8px; }
+      .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 10px; font-size: 13px; color: #8d9aa4; }
+      .pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .pick button { font: 13px system-ui, sans-serif; padding: 3px 11px; color: #c7d6e2; background: #1c2a36; border: 1px solid #35506a; border-radius: 13px; cursor: pointer; }
+      .pick button:hover:enabled { border-color: #6fa5d0; }
+      .pick button[aria-pressed='true'] { background: #2b5378; border-color: #7fb6e2; color: #fff; }
+      .pick button:disabled { opacity: 0.35; cursor: default; }
+      .pick.shows button[aria-pressed='true'] { background: #7a5a1c; border-color: var(--accent); }
+      .open-alone { margin-left: auto; color: #9fc4e2; font-size: 13px; }
+      /* The game's window, at its own size, scaled to the page's width. */
+      .stage { position: relative; overflow: hidden; background: #0b0e10; border: 1px solid #39424a; border-radius: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+      .stage iframe { display: block; border: 0; transform-origin: 0 0; background: #0b0e10; }
+      .caption { margin: 9px 0 0; max-width: 1000px; font-size: 13.5px; color: #a9b6c0; min-height: 3em; }
+      .caption b { color: var(--pressed-ink); }
+      .scale-note { color: #6f7c86; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Four small fixes for a new player</h1>
+      <p class="lede">
+        Mockups to approve, 24 December 2026. Nothing here is built. The aim is the user's own: <q>Just want it all to be very natural and
+        easy to figure out how to play</q>, without being pushy. Each fix is shown on the game's real screen, as it is now and as proposed, at
+        1440 by 900 and 1100 by 680, on the globe, and on the flat chart where the chart is touched.
+      </p>
+      <div class="note">
+        <b>How these are made.</b> Each screen below is the game's own, frozen from the running game (main at <code>0d9b520e</code>): its own
+        markup and its own stylesheet, with the chart as a picture taken from it. <b>Now</b> is that screen untouched. <b>Proposed</b> adds the
+        new parts to it in the game's own styles and icons. Buttons work where the behaviour is the point, and each caption says which; the rest
+        of the screen is still. The blue controls above each screen are this page's, not the game's.
+      </div>
+
+      <div class="page-bar">
+        <nav>
+          <a href="#fleet">1 Who runs the fleet</a>
+          <a href="#dest">2 Set destination</a>
+          <a href="#clock">3 The clock</a>
+          <a href="#await">4 Awaiting orders</a>
+          <a href="#words">Words on screen</a>
+          <a href="#choices">Choices</a>
+          <a href="#design">What the design had wrong</a>
+        </nav>
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="fleet"><span class="num">1</span>Who runs the fleet: you or the staff</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> Whether your staff sends the fleet out is one switch, “Fleet operations”, in “Left to the staff” at the very foot of the
+          forces list. In the Allies' December war that list is 4,033 pixels long and a 900-pixel window shows 815 of it. The switch is off as
+          a war opens, so warships stay in port until you form a task force yourself, and nothing on the screen says so.
+        </p>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li>
+            <b>As a war begins,</b> “New war” asks it as a third row, in the form's own keys: <b>Fleet</b>: “You run it” or “The staff runs
+            it”. “You run it” is chosen to start with, which is how every war opens today, so nothing changes for a player who goes straight
+            to “Start”.
+          </li>
+          <li>
+            <b>During the war,</b> the same two keys sit at the foot of the forces list and don't scroll away, with a line under them saying
+            what the choice means. When the list is folded they are at the foot of the rail.
+          </li>
+          <li>
+            “Fleet operations” stays where it is in “Left to the staff”. It and the keys are one setting: switch either and the other follows.
+            The other five switches and what they open as are untouched.
+          </li>
+        </ul>
+      </div>
+      <div class="viewer" data-fix="fleet"></div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="dest"><span class="num">2</span>“Set destination” on a task force's card</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> A task force is sent somewhere by a right-click on the chart, which on a trackpad is a two-finger click. The only words
+          for it are the grey line on the card of a force that has no destination, and a hint inside “Orders”.
+        </p>
+        <p>
+          <b>Proposed.</b> A button, “Set destination”, on the card: always there, whether or not the force has a destination, so nothing
+          moves. Pressed, it stays lit, the pointer over the chart becomes a cross, and the line that says where the force is bound says
+          what to do. The next click on the chart is the destination (on a base's marker, the base itself) and the button goes out. Esc, or
+          the button again, gives it up. The right-click works as it does today, and the button's tooltip says so.
+        </p>
+        <p>
+          That line keeps two lines' room in every state, so the card is one height with no destination, while one is being chosen, and
+          with one set. On a task force's card it is the line under the name. A ship that is a task force by herself has her own card, with
+          her class under her name and where she is bound in her “Orders” tab, which is the tab open: she gets the same button, and the line
+          in “Orders” changes in the same way. Nineteen of the twenty-five forces at sea as the Allies' December war opens are such ships.
+        </p>
+        <p>
+          The button's row is where “Enter port at …” and “Join …” appear today. That row comes and goes now; with the button always in it,
+          it stays.
+        </p>
+      </div>
+      <div class="viewer" data-fix="dest"></div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="clock"><span class="num">3</span>The clock says it is stopped, and every alert that stops it offers to go on</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> A war opens with the clock stopped. “Stop” is lit red in the top bar, and nothing says the war is waiting for you or how
+          to set it going. When an alert stops the clock, only “Enemy force sighted” has “Resume”. After any other kind you have to find the
+          clock's strip, or Space, again. The alert shown is real: air raids coming in on Pearl Harbor at 02:10 on 8 December, four cards, each
+          with “Clock paused” and no way on. In the first four hours of that war alerts stopped or slowed the clock about a dozen times.
+        </p>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li>
+            <b>Until the clock first runs</b> in a war just begun or just loaded, the strip at the foot says: “The clock is stopped. Choose a
+            speed in the top bar, or press Space, to start it.” It is a note like the staff's, in the same place. It goes when the clock
+            starts and doesn't come back, and the latest message is in the strip again.
+          </li>
+          <li><b>Every alert that stopped the clock</b> has “Resume”, where a sighting has it today. It puts that alert away and sets the clock going at the speed it had.</li>
+        </ul>
+        <p>An alert put away with its cross leaves the clock stopped, as it does now.</p>
+      </div>
+      <div class="viewer" data-fix="clock"></div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="await"><span class="num">4</span>“Awaiting orders”</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> Nothing marks a force of yours that has nothing to do. On the chart its only sign is that its diamond has no course
+          line; in the list there is none. The Allies' December war opens with two such forces: Task Force 1, 27 ships lying off Oahu, and USS
+          Indianapolis. The June war opens with four, and Japan's December war with about a dozen.
+        </p>
+        <p><b>Proposed.</b> One mark for it everywhere: the force's own diamond, filled amber.</p>
+        <ul>
+          <li><b>On the chart,</b> its diamond is amber in place of blue. Nothing is added round it.</li>
+          <li><b>In the list,</b> the mark is at the right of its name, in room every row keeps.</li>
+          <li><b>At the list's head,</b> “Awaiting orders 2” is the count. Pressed, it narrows the list to those forces; pressed again, the list is whole. With the list folded the count is on the rail.</li>
+          <li><b>On its card,</b> the mark and “Awaiting orders” are beside “Set destination”, the button that ends it: the same place on a task force's card and a lone ship's.</li>
+        </ul>
+        <p>
+          A force counts while it is yours, at sea, out of action, and has no destination, mission, patrol, landing or other task. It stops
+          counting the moment it is given one.
+        </p>
+      </div>
+      <div class="note choice">
+        <b>The one real choice.</b> A force you mean to leave where it is (a guardship, a blockade) stays marked and counted for good.
+        <ul>
+          <li><span class="recommended">A, recommended:</span> leave that be. It is the small fix: the interface alone, nothing in the simulation or the saves.</li>
+          <li>
+            <b>B:</b> add “Stay here” beside “Set destination”. A force told to stay isn't marked or counted until it is given a destination. It
+            needs a new order in the simulation, and saved games from before it would no longer load.
+          </li>
+        </ul>
+        Why A: it can be built today, and play will show whether the count sticks often enough to be worth B.
+      </div>
+      <div class="viewer" data-fix="await"></div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="words">Words on screen</h2>
+      <div class="prose"><p>Every new word, for approval with the pictures. Nothing else on screen changes its words.</p></div>
+      <table>
+        <tr><th>Fix</th><th>Where</th><th>Words</th></tr>
+        <tr><td>1</td><td>New war, third row</td><td class="words">Fleet · “You run it” <i>Ships wait in port</i> · “The staff runs it” <i>Sends the fleet out</i></td></tr>
+        <tr><td>1</td><td>Foot of the forces list</td><td class="words">Who runs the fleet · “You” · “The staff”</td></tr>
+        <tr><td>1</td><td>The line under those keys</td><td class="words">Warships in port wait for your orders. / The staff sends the fleet out. You can take command of any force.</td></tr>
+        <tr><td>1</td><td>Foot of the rail</td><td class="words">Fleet · “You” · “Staff”</td></tr>
+        <tr><td>2</td><td>Card, button</td><td class="words">Set destination</td></tr>
+        <tr><td>2</td><td>Its tooltip</td><td class="words">Then click the chart where it is to go, or a base. A right-click on the chart does the same.</td></tr>
+        <tr><td>2</td><td>Card, the line that says where it is bound</td><td class="words">No destination yet. / Click the chart where it is to go, or a base on it. Esc cancels.</td></tr>
+        <tr><td>2</td><td>The same, for a ship alone</td><td class="words">“she” for “it”, as her card speaks of her now</td></tr>
+        <tr><td>3</td><td>Strip, until the clock first runs</td><td class="words">The clock is stopped. Choose a speed in the top bar, or press Space, to start it.</td></tr>
+        <tr><td>3</td><td>Alert that stopped the clock</td><td class="words">Resume</td></tr>
+        <tr><td>4</td><td>List's head, card, tooltips</td><td class="words">Awaiting orders</td></tr>
+        <tr><td>4</td><td>Rail</td><td class="words">waiting</td></tr>
+        <tr><td>4, option B</td><td>Card</td><td class="words">Stay here · Staying here, as ordered.</td></tr>
+        <tr><td>All</td><td>Tooltips of the new controls</td><td class="words">Hover each in the screens above; they are listed in <code>doc/new-player-fixes.md</code>.</td></tr>
+      </table>
+
+      <h2 id="choices">Choices for you</h2>
+      <div class="prose">
+        <ol>
+          <li>
+            <b>Fix 4, forces left where they are on purpose.</b> A: they stay marked (interface only). B: a new order, “Stay here”, takes them
+            out of the count (a change to the simulation and to saved games). <span class="recommended">Recommended: A.</span>
+          </li>
+          <li>
+            <b>Fix 1, “You run it” chosen to start with.</b> This keeps every war opening as it does today. The other way is to have the form
+            wait for an answer before “Start” can be pressed. <span class="recommended">Recommended: chosen to start with</span>; making a new
+            player answer before they have seen the game is the pushy way.
+          </li>
+          <li>
+            <b>Fix 3, alerts that only slow the clock.</b> Not in what was approved, and not drawn: an alert that slowed the clock to 1× could
+            offer to go back to the speed it had, in the same place as “Resume”. Several of the dozen or so in the war's first four hours were of this kind. <span class="recommended">Recommended: add it in the same job</span>, since it is the same lost moment.
+          </li>
+        </ol>
+      </div>
+
+      <h2 id="design">What the design had wrong</h2>
+      <div class="prose">
+        <p>The design (<code>doc/guided-orders-design.md</code>, sections 3 and 7) was written on 23 December from the code, with nothing run. Against the running game:</p>
+        <ul>
+          <li>
+            <b>“Left to the staff” has six switches and a button, not three</b>, and is 265 pixels tall. The design would have put all of it on
+            the New war form and pinned all of it; at 1100 by 680 that is nearly half the list. Only the fleet's question is asked and pinned.
+          </li>
+          <li>
+            <b>The strip is not empty as the December wars open.</b> It already holds “Kota Bharu: the enemy has landed.” Only the June wars
+            open on “Nothing yet.” So the clock's sentence takes the strip's place whatever is in it, as a staff note does.
+          </li>
+          <li>
+            <b>Forces await orders from the first second</b>: two in the Allies' December war, four in June, about a dozen for Japan in
+            December. The design said the forces at sea as a war opens are all bound somewhere.
+          </li>
+          <li><b>It had no answer for a force left where it is on purpose</b>, which is the choice under fix 4.</li>
+          <li>
+            <b>It put “Set destination” beside the line that says where a force is bound.</b> That line is in the card's head, which has no
+            room, and a lone ship's card has no such line there. The button is in the row below, the same on both cards.
+          </li>
+        </ul>
+        <h3>Found on the way, and not among the four</h3>
+        <ul>
+          <li>
+            <b>The top bar is wider than the window.</b> It needs 1,477 pixels: at 1440 by 900 “Settings” is off the right edge, and at 1100
+            by 680 the whole window scrolls sideways. Nothing was added to the bar for that reason. Worth its own job.
+          </li>
+          <li>
+            <b>At 1100 by 680 the front page runs below the window as it is</b>: it stacks at that width and “Start” is under the fold. The
+            new row adds 54 pixels to that.
+          </li>
+          <li><b>A lone ship's card</b> reads “Danae (D) class class light cruiser” under HMS Danae's name: “class” twice.</li>
+          <li>
+            <b>Alerts that came together each say “Clock paused”</b>: with four air raids at once, “Resume” on one starts the clock while three
+            cards still say it is paused. That is how sightings behave today; the mockup keeps it.
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <script>
+      // What each viewer can show. `frame` is the frozen screen in frames/, without its size.
+      const SIZES = { big: { label: '1440 × 900', width: 1440, height: 900 }, small: { label: '1100 × 680', width: 1100, height: 680 } }
+      const VIEWERS = {
+        fleet: {
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'front', label: 'New war, front page', frame: 'front', captions: {
+              now: 'The form asks a start date and a side, and nothing of who runs the fleet.',
+              a: '<b>Works:</b> the keys. A third row in the form\'s own keys, “You run it” pressed in as the form opens. The plate is one row taller for each of its tabs. At 1100 × 680 the front page runs below the window, as it does now: scroll inside the screen to reach “Start”.' } },
+            { id: 'newwar', label: 'New war, top bar', frame: 'newwar', captions: {
+              now: 'The same two rows in the game\'s own look.',
+              a: '<b>Works:</b> the keys. The same third row.' } },
+            { id: 'open', label: 'In the war', frame: 'open', captions: {
+              now: 'A war as it opens. The fleet\'s switch is 3,844 pixels down this list.',
+              a: '<b>Works:</b> the two keys, and the list\'s scrolling: the keys stay at its foot. The line under them keeps two lines\' room, so they never move.' } },
+            { id: 'foot', label: 'The list at its foot', frame: 'open', view: 'foot', captions: {
+              now: 'The list scrolled to its end: “Fleet operations”, third of six, off.',
+              a: '<b>Works:</b> the keys and “Fleet operations”. They are one setting: switch either and the other follows.' } },
+            { id: 'rail', label: 'The list folded', frame: 'tf1', captions: {
+              now: 'With something chosen on the chart the list is a rail, and the staff\'s switches are out of sight.',
+              a: '<b>Works:</b> the two small keys at the rail\'s foot. Hover says what each means.' } },
+          ],
+        },
+        dest: {
+          options: { now: 'Now', a: 'Proposed' },
+          flat: true,
+          screens: [
+            { id: 'card', label: 'Task Force 1, off Oahu', frame: 'tf1', captions: {
+              now: 'A real force with no destination. The grey line under its name is all that says how to give it one.',
+              a: '<b>Try it:</b> press “Set destination” (it lights, the pointer is a cross over the chart); press Esc or the button again to give it up; press it and click the chart to set one; press it and click Hilo\'s star to go to the base. A right-click on the chart sets one at once, as now. <span class="scale-note">The route and figures after a click are drawn by this page along the great circle; in the game the chart draws them and routes go round land.</span>' } },
+            { id: 'lone', label: 'A ship alone', frame: 'lone', globeOnly: true, captions: {
+              now: 'USS Indianapolis, a task force of one ship: her card is the ship\'s. The hint at the foot of “Orders” is all that says how to send her anywhere.',
+              a: '<b>Try it:</b> “Set destination”, then the chart. The line in “Orders” says what to do, then becomes the destination as the game lists it today, with “Clear route”. <span class="scale-note">This screen was frozen on the globe only.</span>' } },
+          ],
+        },
+        clock: {
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'open', label: 'As a war opens', frame: 'open', captions: {
+              now: 'The clock is stopped: “Stop” is red in the top bar. Nothing says the war is waiting.',
+              a: '<b>Try it:</b> choose any speed in the top bar, or click the screen and press Space. The note goes and the first message is back. “Stop” afterwards doesn\'t bring it back.' } },
+            { id: 'alert', label: 'An alert that stopped it', frame: 'alert', captions: {
+              now: 'Four air raids detected at 02:10, each “Clock paused”, with “Go to” and “Watch” and no way on.',
+              a: '<b>Try it:</b> “Resume” on any card. That card goes and the clock runs at the speed it had (“1 hr a second” lights in the top bar).' } },
+          ],
+        },
+        await: {
+          options: { now: 'Now', a: 'Proposed (A)', b: 'Option B: “Stay here”' },
+          flat: true,
+          screens: [
+            { id: 'open', label: 'The whole theatre', frame: 'open', captions: {
+              now: 'Two forces here have no orders. Nothing says which.',
+              a: '<b>Try it:</b> “Awaiting orders 2” at the head of the list. On the chart, Task Force 1 and USS Indianapolis are amber: they are at the right edge, by Hawaii, and plainer in “Close in”.',
+              b: 'As A on this screen: “Stay here” is on a force\'s card. See “Close in”.' } },
+            { id: 'close', label: 'Close in', frame: 'tf1', captions: {
+              now: 'Task Force 1 selected. Its diamond has no course line; that is the only sign.',
+              a: '<b>Try it:</b> give Task Force 1 a destination with the card\'s button (fix 2). Its diamond goes back to blue, “Awaiting orders” leaves the card and the rail\'s count drops to 1. USS Indianapolis, to the south-west, stays amber.',
+              b: '<b>Try it:</b> “Stay here”. The force is no longer marked or counted, and its card says so. Press it again, or set a destination, to end it.' } },
+            { id: 'lone', label: 'A ship alone', frame: 'lone', globeOnly: true, captions: {
+              now: 'USS Indianapolis, alone and with no orders. Nothing on her card or the chart says so.',
+              a: '<b>Try it:</b> “Set destination”, then the chart: her diamond goes back to blue, “Awaiting orders” leaves her card and the rail counts 1. <span class="scale-note">This screen was frozen on the globe only.</span>',
+              b: '<b>Try it:</b> “Stay here”: the same, and her “Orders” say she is staying.' } },
+          ],
+        },
+      }
+
+      for (const viewer of document.querySelectorAll('.viewer')) {
+        const fix = viewer.dataset.fix
+        const spec = VIEWERS[fix]
+        const state = { screen: spec.screens[0].id, v: Object.keys(spec.options)[1], size: 'big', flat: false }
+        viewer.innerHTML = `
+          <div class="picks">
+            ${spec.screens.length > 1 ? `<span class="pick" data-pick="screen"><span>Screen</span>${spec.screens.map(screen => `<button type="button" value="${screen.id}">${screen.label}</button>`).join('')}</span>` : ''}
+            <span class="pick shows" data-pick="v"><span>Show</span>${Object.entries(spec.options).map(([id, label]) => `<button type="button" value="${id}">${label}</button>`).join('')}</span>
+            <span class="pick" data-pick="size"><span>Window</span>${Object.entries(SIZES).map(([id, size]) => `<button type="button" value="${id}">${size.label}</button>`).join('')}</span>
+            ${spec.flat ? '<span class="pick" data-pick="flat"><span>Chart</span><button type="button" value="false">Globe</button><button type="button" value="true">Flat chart</button></span>' : ''}
+            <a class="open-alone" target="_blank" rel="noopener">Open this screen by itself ↗</a>
+          </div>
+          <div class="stage"><iframe title="${fix}" loading="lazy"></iframe></div>
+          <p class="caption"></p>`
+        const frame = viewer.querySelector('iframe')
+        const stage = viewer.querySelector('.stage')
+        let loaded = ''
+
+        function fit() {
+          const size = SIZES[state.size]
+          const scale = Math.min(1, viewer.clientWidth / (size.width + 2))
+          frame.style.width = `${size.width}px`
+          frame.style.height = `${size.height}px`
+          frame.style.transform = `scale(${scale})`
+          stage.style.width = `${Math.round(size.width * scale) + 2}px`
+          stage.style.height = `${Math.round(size.height * scale) + 2}px`
+          return scale
+        }
+        function show() {
+          const screen = spec.screens.find(each => each.id === state.screen)
+          const flat = spec.flat && state.flat && !screen.globeOnly
+          const name = `${screen.frame}${flat ? '-flat' : ''}-${state.size}`
+          const asked = { fix, v: state.v, view: screen.view ?? '' }
+          const url = `frames/${name}.html?fix=${fix}&v=${state.v}&view=${asked.view}`
+          for (const pick of viewer.querySelectorAll('.pick')) {
+            for (const button of pick.querySelectorAll('button')) {
+              const value = pick.dataset.pick === 'flat' ? String(flat) : String(state[pick.dataset.pick])
+              button.setAttribute('aria-pressed', String(button.value === value))
+              // A switch that has nothing to show is dimmed in its place.
+              button.disabled = pick.dataset.pick === 'flat' && Boolean(screen.globeOnly) && button.value === 'true'
+            }
+          }
+          viewer.querySelector('.open-alone').href = url
+          const scale = fit()
+          viewer.querySelector('.caption').innerHTML = `${screen.captions[state.v] ?? ''}${scale < 0.995 ? ` <span class="scale-note">Shown at ${Math.round(scale * 100)}% to fit this page.</span>` : ''}`
+          // The same screen: the frame is asked to change in place, so "now" and "proposed" can be flipped without a flash.
+          if (loaded === name) frame.contentWindow.postMessage({ np: asked }, '*')
+          else {
+            loaded = name
+            frame.src = url
+          }
+        }
+        viewer.addEventListener('click', event => {
+          const button = event.target.closest('.pick button')
+          if (!button) return
+          const pick = button.closest('.pick').dataset.pick
+          state[pick] = pick === 'flat' ? button.value === 'true' : button.value
+          show()
+        })
+        addEventListener('resize', fit)
+        show()
+      }
+    </script>
+  </body>
+</html>

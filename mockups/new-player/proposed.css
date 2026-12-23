@@ -1,0 +1,211 @@
+/*
+ * What the four fixes add to the game's stylesheet, for mockups/new-player. `app.css` beside this file is the game's
+ * own (`src/ui/app.css` as it stood at main 0d9b520e), untouched; everything here is new, and uses its variables.
+ * A builder can take these rules as a start; the `np-` names are the mockup's, not names to keep.
+ */
+
+/* The frame, not the game: a frozen screen keeps the size it was taken at, in whatever window it is opened. */
+html.np-locked,
+html.np-locked body {
+  overflow: hidden;
+}
+html.np-locked #root {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   1. Who runs the fleet.
+   On the New war form it is one more row of the form's own keys (`.war-keys`), so it needs no rule of its own.
+   In the war it is pinned to the foot of the forces list, and to the foot of the rail when the list is folded. */
+.forces:has(> .np-fleet) {
+  padding-bottom: 0;
+}
+.np-fleet {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 8px 8px 10px;
+  background-color: var(--surface);
+  background-image: var(--grain);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -5px 9px rgba(0, 0, 0, 0.35);
+}
+.np-fleet-legend {
+  display: block;
+  margin: 0 4px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+.np-fleet .war-keys-row {
+  gap: 6px;
+}
+.np-fleet .war-key {
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 2px 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.np-fleet .war-key b {
+  font-weight: 600;
+}
+/* The staff's mark on its key is dim until the staff has the fleet, as on the staff's switches. */
+.np-fleet .war-key .staff-mark,
+.np-fleet-rail .war-key .staff-mark {
+  display: inline-flex;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.np-fleet .war-key:has(input:checked) .staff-mark,
+.np-fleet-rail .war-key:has(input:checked) .staff-mark {
+  filter: none;
+  opacity: 1;
+}
+/* What the choice means: two lines' room whichever is chosen, so the keys above never move. */
+.np-fleet-line {
+  margin: 7px 4px 0;
+  min-height: 2lh;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-dim);
+}
+
+/* On the rail: the same two keys, small, at its foot. */
+.np-fleet-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+.np-fleet-rail > span {
+  color: var(--ink-dim);
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+.np-fleet-rail .war-key {
+  justify-content: center;
+  width: 38px;
+  min-height: 22px;
+  padding: 0;
+  font-size: 11px;
+}
+.np-fleet-rail .war-key b {
+  font-weight: 600;
+}
+
+/* On the front page the plate is one row of keys taller, for all three of its tabs. */
+.front-slot:has(.np-fleet-keys) {
+  height: 268px;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   2. "Set destination" on a task force's card. The button is one of the game's own; its row is always there. */
+.np-orders-row {
+  margin: 10px 0 12px;
+}
+/* The line under the force's name keeps two lines' room, so the card is one height with no destination, while one
+   is being chosen, and with one set. */
+.panel-sub.np-two-lines,
+.panel-orders p.hint.np-two-lines {
+  min-height: 2lh;
+}
+/* While a destination is being chosen the pointer is a cross over the chart, as it is for the ruler. */
+canvas.chart-canvas.np-aiming {
+  cursor: crosshair;
+}
+/* What the mockup draws over the chart's picture: in the game the chart draws these itself. */
+.np-chart-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   3. The clock. The line in the strip is a note like the staff's (`.log-note`); "Resume" is the game's own button. */
+.np-clock-note > span {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   4. Awaiting orders. The mark is the force's own diamond from the chart, filled amber (the chart's amber). */
+.np-await {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #e3b64a;
+  border: 1.5px solid #fff;
+}
+/* In the list the mark is at the right of the name's line. Every name keeps its room, so a row is one size with the
+   mark or without; the line of ship pictures under the name keeps its full width. */
+html[data-np-fix='await']:not([data-np-v='now']) .forces li button {
+  position: relative;
+}
+html[data-np-fix='await']:not([data-np-v='now']) .forces li .forces-name {
+  padding-right: 22px;
+}
+.forces li button > .np-await {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+}
+/* The count at the list's head, which narrows the list to them. */
+.np-await-key {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: calc(100% - 16px);
+  height: 28px;
+  margin: 0 8px 8px;
+  padding: 0 10px 0 11px;
+  font-size: 12.5px;
+  font-weight: 400;
+  text-align: left;
+}
+.np-await-key .count {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.np-await-key.none {
+  color: var(--ink-dim);
+}
+.np-await-key.none .np-await {
+  opacity: 0.35;
+}
+.forces.np-filtered li:not(.np-idle),
+.forces.np-filtered details:not(:has(li.np-idle)) {
+  display: none;
+}
+/* On the rail, with the other counts. */
+.rail-count.np-await-count {
+  gap: 1px;
+}
+.rail-count.np-await-count .np-await {
+  margin-bottom: 4px;
+}
+.rail-count.np-await-count.none .np-await {
+  opacity: 0.35;
+}
+/* On the card, beside "Set destination": there while the force awaits orders, its room the row's own. */
+.np-await-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.np-await-label.off {
+  visibility: hidden;
+}

@@ -1,0 +1,5606 @@
+:root {
+  /* Deck grey: the charcoal of painted steel, with brass for what is pressed or chosen (`doc/interface.md`). */
+  --ink: #e9ecee;
+  --ink-dim: #a3acb3;
+  --surface: #2d3236;
+  --surface-raised: #444c52;
+  --panel: #343a3f;
+  --well: #262b2f;
+  --line: #5b646d;
+  --accent: #d9a441;
+  --pressed: #4a4230;
+  --pressed-ink: #f3d089;
+  /* The light and dark edges that raise a surface, and the grain of paint over steel laid on every surface. */
+  --edge-light: rgba(255, 255, 255, 0.13);
+  --edge-dark: rgba(0, 0, 0, 0.55);
+  --raise: inset 1px 1px 0 var(--edge-light), inset -1px -1px 0 var(--edge-dark);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.272 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.374 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.374 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* A rivet at each corner of a panel over the chart. */
+  --rivets: radial-gradient(circle at 8px 8px, rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at calc(100% - 8px) 8px, rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at 8px calc(100% - 8px), rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px);
+  --sheen: linear-gradient(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.1));
+  --warn: #ffd27a;
+  /* An order button's brass plate. */
+  --plate: #dcab4a;
+  --plate-edge: #f0cb7c;
+  --plate-ink: #1d2023;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #1f2326;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: var(--surface-raised);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.14)), var(--grain);
+  box-shadow: var(--raise);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button[aria-pressed='true'] {
+  background: var(--pressed);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.04)), var(--grain);
+  color: var(--pressed-ink);
+  border-color: var(--accent);
+}
+
+/*
+ * A button that gives an order is a solid brass plate with dark lettering (the user's call, 12 December 2026, from
+ * `mockups/strike-target`: "For the buttons go with brass plate"), so it is never read as a switch that is on: a
+ * switch on is dark brass with gold lettering, and no switch is ever solid.
+ */
+button.primary {
+  background: var(--plate);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.1)), var(--grain);
+  border-color: var(--plate-edge);
+  color: var(--plate-ink);
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+button.primary:hover:not(:disabled) {
+  border-color: var(--plate-edge);
+  filter: brightness(1.08);
+}
+button.primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button.primary:disabled {
+  opacity: 0.4;
+}
+
+input {
+  background: var(--well);
+  box-shadow: inset 1px 1px 0 var(--edge-dark);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.loading {
+  padding: 24px;
+  color: var(--ink-dim);
+}
+
+.trouble {
+  max-width: 460px;
+  padding: 24px;
+}
+.trouble h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.trouble p {
+  margin: 0 0 14px;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 45px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+/* The name's face: Saira Extra Condensed (SIL Open Font Licence), kept with the app so it asks no other site for it. */
+@font-face {
+  font-family: 'Saira Extra Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../src/ui/fonts/saira-extra-condensed-700.woff2') format('woff2');
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.top-bar .logo {
+  gap: 9px;
+  margin-right: 8px;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+}
+
+.top-bar .logo img {
+  width: 36px;
+  height: 36px;
+}
+
+.clock {
+  min-width: 13.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The clock's control: a strip like an engine-order telegraph, set into the bar. */
+.telegraph {
+  display: flex;
+  padding: 2px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: inset 1px 1px 0 var(--edge-dark), inset -1px -1px 0 var(--edge-light);
+}
+
+.top-bar button {
+  white-space: nowrap;
+}
+
+.telegraph button {
+  padding: 2px 8px;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--ink-dim);
+  font-size: 13px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.telegraph button small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.telegraph button:hover {
+  color: var(--ink);
+}
+
+/* The speed last in force, while the clock is stopped. */
+.telegraph button:disabled,
+.bar-button:disabled {
+  opacity: 0.4;
+}
+.telegraph button[aria-current='true'] {
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+.telegraph button[aria-pressed='true'] {
+  background: var(--pressed);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.2)), var(--grain);
+  box-shadow: var(--raise), 0 0 0 1px var(--accent);
+  color: var(--pressed-ink);
+}
+
+.telegraph .telegraph-stop[aria-pressed='true'] {
+  background-color: #5a2f2a;
+  box-shadow: var(--raise), 0 0 0 1px #ff8a7a;
+  color: #ffc9c0;
+}
+
+/* The bar's icon buttons, in two groups with a rule between: this war's, and the saved wars'. */
+.bar-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.bar-buttons + .bar-buttons {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.bar-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 34px;
+  padding: 0;
+}
+
+.bar-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #1f2326;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  text-shadow: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* The forces tree and the chart side by side, and the messages strip under both, the window's whole width. */
+.body {
+  display: grid;
+  grid-template-columns: var(--forces-width, 250px) 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.main {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+
+.chart {
+  position: absolute;
+  inset: 0;
+}
+
+.chart-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.chart-readout {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 8px;
+  background: rgba(45, 50, 54, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.chart-no-webgl {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 420px;
+  margin: 0;
+  padding: 10px 14px;
+  transform: translate(-50%, -50%);
+  background: rgba(45, 50, 54, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 300px;
+  padding: 12px 14px;
+  background: rgba(52, 58, 63, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.panel h2,
+.dialog h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+}
+
+dt {
+  color: var(--ink-dim);
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.field span {
+  white-space: nowrap;
+  color: var(--ink-dim);
+}
+
+.field input[type='number'] {
+  width: 6em;
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+.warning {
+  margin: 0 0 10px;
+  color: var(--warn);
+}
+
+.banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 12px;
+  background: rgba(52, 58, 63, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.banner.refusal {
+  top: 56px;
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  background: rgba(8, 9, 10, 0.6);
+}
+
+.dialog {
+  width: 360px;
+  max-width: calc(100% - 32px);
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.dialog.saves-dialog {
+  width: 1040px;
+}
+
+.dialog.alerts-dialog {
+  width: 520px;
+}
+
+.dialog .field input {
+  flex: 1;
+}
+
+.dialog-buttons,
+.row-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.saves-box {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 4px;
+}
+/* A file held over the list, to be dropped. */
+.saves-box.over {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+.saves-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.saves-dialog .saves-scroll {
+  min-height: 120px;
+  max-height: 55vh;
+}
+/* "Load from a file", and beside it what came of the last thing asked: its room, two lines of it, is always kept. */
+.saves-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.saves-foot button {
+  flex: none;
+}
+.saves-said {
+  display: grid;
+  align-content: center;
+  min-height: 2.6em;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--ink-dim);
+}
+.saves-said.warning {
+  color: var(--warn);
+}
+
+.saves {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.saves th,
+.saves td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.saves .save-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.saves .autosave .save-name {
+  font-style: italic;
+}
+
+.saves th {
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+/* The chart's controls, at its top left: a button each, an icon on it. */
+.chart-projection,
+.chart-layers {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+}
+
+.chart-layers {
+  left: 98px;
+  gap: 6px;
+}
+
+.chart-projection button,
+.chart-layers button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 34px;
+  padding: 0;
+  background: rgba(52, 58, 63, 0.92);
+  color: var(--ink-dim);
+}
+
+.chart-layers button {
+  width: auto;
+  min-width: 38px;
+  padding: 0 5px;
+}
+
+.chart-projection button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.chart-projection button:last-child {
+  margin-left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+
+.chart-projection button[aria-pressed='true'],
+.chart-layers button[aria-pressed='true'] {
+  position: relative;
+  background: rgba(52, 58, 63, 0.92);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chart-layers button[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* "Layers": its panel lies over the chart under its button, so opening it moves nothing. */
+.layers-menu {
+  position: relative;
+}
+
+.layers-panel {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 5;
+  width: 220px;
+  padding: 8px 0;
+  background: var(--panel);
+  background-image: var(--grain);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.layers-panel h2 {
+  margin: 2px 12px 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* A layer's switch: a track and knob and its name, a row of the panel, lit while the layer shows. */
+.chart-layers .layer-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 12px;
+  background: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  color: var(--ink-dim);
+  font-size: 13px;
+  text-align: left;
+}
+
+.chart-layers .layer-slider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 26px;
+  padding: 0 12px 0 45px;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.chart-layers .layer-slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.chart-layers .layer-slider:has(input:disabled) {
+  opacity: 0.4;
+}
+
+.chart-layers .layer-switch:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chart-layers .layer-switch[aria-checked='true'] {
+  color: var(--ink);
+}
+
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--well);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-dim);
+  transition: left 0.12s;
+}
+
+.layer-switch[aria-checked='true'] .switch-track {
+  background: var(--accent);
+}
+
+.layer-switch[aria-checked='true'] .switch-knob {
+  left: 13px;
+  background: #22262a;
+}
+
+/* Measuring: a drag draws the ruler instead of moving the chart. */
+.chart-canvas.measuring {
+  cursor: crosshair;
+}
+
+/* The ruler's reading, at the middle of the line it measures. */
+.chart-ruler {
+  position: absolute;
+  padding: 4px 9px;
+  transform: translateX(-50%);
+  background: rgba(34, 38, 42, 0.94);
+  border: 1px solid #5a646c;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.function-icon {
+  display: block;
+}
+
+.panel {
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+}
+
+.ship-group h3 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+.ship-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ship-group li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  padding: 2px 0;
+}
+
+.ship-class {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.ship-group li:has(input) .ship-class,
+.ship-group li:has(input) .ship-laid-up {
+  padding-left: 22px;
+}
+
+.ship-laid-up {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.ship-rebuild {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A refit's put-off switch and a recall's keep switch: both labels one over the other, so each is the same size either way. */
+.refit-defer,
+.recall-keep {
+  display: inline-grid;
+}
+.refit-defer > span,
+.recall-keep > span {
+  grid-area: 1 / 1;
+}
+.refit-defer > span[aria-hidden],
+.recall-keep > span[aria-hidden] {
+  visibility: hidden;
+}
+
+.dialog .field select {
+  width: 100%;
+}
+
+.chart-scale {
+  position: absolute;
+  right: 12px;
+  bottom: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px rgba(12, 36, 54, 0.9), 0 0 3px rgba(12, 36, 54, 0.9);
+  pointer-events: none;
+}
+
+.chart-scale-bar {
+  position: relative;
+  box-sizing: content-box;
+  height: 6px;
+  border: 2px solid #ffffff;
+  border-top: 0;
+  box-shadow: 0 1px 2px rgba(12, 36, 54, 0.8);
+}
+
+/* A kilometre along the bar: a tick rising from its base, named beneath it. */
+.chart-scale-mark {
+  position: absolute;
+  top: 0;
+  height: 6px;
+  margin-left: -1px;
+  border-left: 2px solid #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  text-indent: -12px;
+  padding-top: 9px;
+}
+
+.chart-scale:has(.chart-scale-mark) {
+  bottom: 54px;
+}
+
+.ship-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ship-fuel {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+
+.ship-fuel.low,
+.forces-note.low {
+  color: var(--warn);
+}
+
+.panel-form {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.panel-form .field input {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-form .hint {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+/* The forces tree, down the chart's left side. */
+.forces {
+  overflow-y: auto;
+  padding: 8px 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.forces summary {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.forces .count {
+  font-weight: 400;
+}
+
+.forces ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The search over the forces tree: it narrows every list to what it finds. */
+.forces-search {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 0 8px 8px;
+}
+
+.forces-note.found {
+  color: var(--pressed-ink);
+}
+
+.forces li button,
+.forces-expected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  padding: 4px 12px 4px 24px;
+  text-align: left;
+}
+
+.forces li button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.forces li button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.forces li button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.forces-note {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* An air group's count of a role never breaks across lines. */
+.forces-air-role {
+  white-space: nowrap;
+}
+
+.forces .hint {
+  padding: 0 12px 8px 24px;
+  font-size: 12px;
+}
+
+/* The front page (`src/ui/setup/SetupScreen.tsx`, `doc/interface.md`, "The front page"): period photographs behind
+   the whole screen, printed like a silver-gelatin print (grey with a little sepia, grain, a dark edge and a dark
+   scrim from the left), the logo in their sky, a menu at the lower left over one slot of fixed size, and the
+   photo's archive caption at the lower right in a box that never changes size. */
+.front {
+  --front-ink: #ece6da;
+  --front-dim: #b8b0a2;
+  --front-line: rgba(236, 230, 218, 0.28);
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  background: #111;
+}
+.front-stage {
+  position: relative;
+  min-height: max(100%, 700px);
+  overflow: hidden;
+}
+.front-photos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.front-print {
+  position: absolute;
+  inset: -3%;
+  transition: opacity 1.6s ease;
+  animation: front-push 30s ease-in-out infinite alternate;
+}
+.front-print.out {
+  opacity: 0;
+}
+.front-print i {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: grayscale(1) sepia(0.28) contrast(1.1) brightness(0.92);
+}
+@keyframes front-push {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+  to {
+    transform: scale(1.07) translate(-1%, -0.6%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .front-print {
+    animation: none;
+    transition: none;
+  }
+}
+.front-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.front-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 60% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(90deg, rgba(10, 12, 14, 0.78) 0, rgba(10, 12, 14, 0.45) 30%, transparent 55%);
+}
+
+.front-head {
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  top: clamp(20px, 5vh, 52px);
+}
+.front .logo {
+  gap: 18px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: var(--front-ink);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.front .logo img {
+  width: clamp(64px, 8vw, 96px);
+  height: auto;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+}
+.front-lead {
+  margin: 10px 0 0;
+  color: var(--front-dim);
+  font: 700 19px/1.2 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.front-menu {
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  bottom: clamp(24px, 7vh, 72px);
+  display: grid;
+  /* As wide as this whatever "Continue" names beside it. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  width: min(440px, calc(100% - 32px));
+}
+.front-menu [role='tablist'] {
+  display: grid;
+  gap: 2px;
+}
+button.front-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  cursor: pointer;
+  font: 700 34px/1 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--front-ink);
+  opacity: 0.72;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+button.front-item small {
+  overflow: hidden;
+  font: 400 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0;
+  color: var(--front-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* A brass rule before the item that is chosen or under the pointer; its room is always kept. */
+button.front-item::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+button.front-item:enabled:hover,
+button.front-item:focus-visible,
+button.front-item[aria-selected='true'] {
+  opacity: 1;
+}
+button.front-item:enabled:hover::before,
+button.front-item[aria-selected='true']::before {
+  transform: none;
+}
+button.front-item[aria-selected='true'] {
+  color: var(--accent);
+}
+button.front-item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.front-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* One slot, the same size whatever the menu shows in it: a plate of brushed gunmetal, lightly worn, held by four
+   slotted screws (the user's choice, 12 December 2026, from a study of plates after Great Naval Battles' front-screen
+   boxes: "I like Gunmetal", with the wear kept light: "grubbier than I wanted. The text is really hard to read"). */
+.front-slot {
+  --front-type: 'Courier New', Courier, ui-monospace, monospace;
+  --brass-hi: #f0d488;
+  --brass: #c99a45;
+  position: relative;
+  isolation: isolate;
+  height: 214px;
+  margin-top: 12px;
+  padding: 22px 26px 16px;
+  overflow: hidden;
+  color: #e2dccb;
+  font-family: var(--front-type);
+  border-radius: 2px;
+  background:
+    radial-gradient(18% 22% at 86% 86%, rgba(10, 8, 6, 0.16), transparent 70%),
+    radial-gradient(12% 16% at 12% 84%, rgba(10, 8, 6, 0.14), transparent 70%),
+    radial-gradient(22% 14% at 50% 4%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(130% 60% at 50% 120%, rgba(20, 16, 10, 0.28), transparent 60%),
+    radial-gradient(30% 40% at 0 0, rgba(20, 16, 10, 0.16), transparent 70%),
+    radial-gradient(30% 40% at 100% 0, rgba(20, 16, 10, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px, rgba(0, 0, 0, 0.05) 3px 4px),
+    linear-gradient(100deg, #383c3f, #4b5054 40%, #363a3d 60%, #44494c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 0 0 1px #121416, 0 0 0 4px #272a2c, 0 0 0 5px #0d0f10, 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+/* Mottled dirt, then a few fine scratches, over the metal and under what is on it. */
+.front-slot::before,
+.front-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 100% 100%;
+  opacity: 0.3;
+}
+.front-slot::before {
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='214'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .22 0 0 0 -2.2 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.front-slot::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='214' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23d8dde0' stroke-opacity='.28' stroke-width='.6'%3E%3Cpath d='M38 150l64-9'/%3E%3Cpath d='M60 160l38-6'/%3E%3Cpath d='M300 30l70 14'/%3E%3Cpath d='M318 24l40 9'/%3E%3Cpath d='M200 190l46-3'/%3E%3Cpath d='M412 120l-14 40'/%3E%3Cpath d='M150 12q30 4 52 1'/%3E%3Cpath d='M20 60l6 34'/%3E%3C/g%3E%3Cg stroke='%23000' stroke-opacity='.35' stroke-width='.6'%3E%3Cpath d='M38.5 150.8l64-9'/%3E%3Cpath d='M300 30.8l70 14'/%3E%3Cpath d='M200 190.8l46-3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.front-screw {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #cfd2d0 0, #8d9291 35%, #4a4e50 80%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.7), inset 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(92, 54, 24, 0.2), 0 0 4px 2px rgba(70, 40, 15, 0.15);
+}
+.front-screw::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1.5px;
+  left: 1.5px;
+  height: 1.6px;
+  margin-top: -0.8px;
+  background: #2a2620;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: rotate(var(--turn));
+}
+.front-screw.at-0 { top: 8px; left: 8px; }
+.front-screw.at-1 { top: 8px; right: 8px; }
+.front-screw.at-2 { bottom: 8px; left: 8px; }
+.front-screw.at-3 { right: 8px; bottom: 8px; }
+.front-slot > [role='tabpanel'] {
+  position: relative;
+  z-index: 1;
+}
+.front-slot > [role='tabpanel']:not([hidden]) {
+  height: 100%;
+}
+.front-new {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.front-new-choice {
+  flex: 1;
+  min-height: 0;
+}
+/* Labels engraved and filled with pale paint. */
+.front-slot .war-keys legend,
+.front-slot button.what-if-toggle {
+  font: 700 12px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d9d3c4;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.front-slot .war-keys {
+  grid-template-columns: 62px minmax(0, 1fr);
+  margin-bottom: 10px;
+}
+/* A key to each choice; the chosen one is pressed into the plate, its words in brass over a lit brass line. */
+.front-slot .war-key {
+  min-height: 44px;
+  padding: 5px 10px;
+  font: 12px/1.2 var(--front-type);
+  color: #e2dccb;
+  background: linear-gradient(180deg, #4b5053, #34383a);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px #141617, 0 2px 0 #141617, 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+.front-slot .war-key small {
+  color: #b3ab9b;
+}
+.front-slot .war-key:hover {
+  color: #fff6e0;
+}
+.front-slot .war-key:has(input:checked) {
+  color: var(--brass-hi);
+  background: linear-gradient(180deg, #25282a, #2e3234);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(2px);
+}
+.front-slot .war-key:has(input:checked) small {
+  color: #d4ae63;
+}
+.front-slot .war-key:has(input:checked)::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 4px;
+  left: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--brass);
+  box-shadow: 0 0 6px rgba(240, 190, 90, 0.6);
+}
+.front-new-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.front-slot button.what-if-toggle {
+  min-height: 42px;
+  padding: 0 14px 0 10px;
+  background: linear-gradient(180deg, #4b5053, #34383a);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px #141617, 0 2px 0 #141617, 0 3px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
+  color: #e2dccb;
+}
+.front-slot button.what-if-toggle:enabled:hover {
+  color: #fff6e0;
+  background: linear-gradient(180deg, #53595c, #3a3e41);
+}
+.front-slot button.what-if-toggle:enabled:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.7);
+  transform: translateY(2px);
+}
+.front-slot button.what-if-toggle .what-if-box {
+  width: 18px;
+  height: 18px;
+  background: #151719;
+  border: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.front-slot button.what-if-toggle.chosen {
+  color: var(--brass-hi);
+}
+.front-slot button.what-if-toggle.chosen .what-if-box {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--brass), 0 0 8px rgba(240, 190, 90, 0.45);
+}
+/* The brass nameplate for Start, screwed on at both ends and tarnished at them. */
+button.front-go {
+  position: relative;
+  min-height: 42px;
+  padding: 0 34px;
+  font: 700 20px/1 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #3a2808;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5), 0 -1px 0 rgba(0, 0, 0, 0.25);
+  background:
+    radial-gradient(40% 120% at 0 50%, rgba(60, 50, 20, 0.45), transparent 70%),
+    radial-gradient(40% 120% at 100% 50%, rgba(60, 50, 20, 0.4), transparent 70%),
+    linear-gradient(180deg, #e6c979 0, #c0913f 38%, #9f722a 62%, #bc8e3f 100%);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.65), inset 0 -1px 0 rgba(70, 45, 10, 0.6), inset 0 0 0 1px rgba(90, 60, 15, 0.6), 0 2px 0 rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+button.front-go::before,
+button.front-go::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #efdca4 0, #b88d45 40%, #5a3e12 100%);
+  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.3), inset 0 0 0 0.5px rgba(0, 0, 0, 0.4);
+}
+button.front-go::before {
+  left: 11px;
+}
+button.front-go::after {
+  right: 11px;
+}
+button.front-go:enabled:hover {
+  filter: brightness(1.08);
+}
+button.front-go:enabled:active {
+  transform: translateY(1px);
+}
+button.front-go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.front-slot button:focus-visible,
+.front-slot .war-key:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* The saved games, each in a well cut into the plate. */
+.front-saves .saves-box {
+  height: 100%;
+}
+.front-saves .saves-foot {
+  padding: 8px 0 0;
+  font-size: 13px;
+}
+.front-saves .saves-said {
+  color: #d9d3c4;
+}
+.front-saves .saves-said.warning {
+  color: var(--warn);
+}
+.front-saves .row-buttons {
+  gap: 6px;
+}
+.front-saves .row-buttons button {
+  padding: 3px 7px;
+}
+/* Each save is two lines here: its name, then its side and dates with the buttons beside them. */
+.front-saves .saves,
+.front-saves .saves tbody {
+  display: block;
+}
+.front-saves .saves tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.front-saves .saves td {
+  padding: 0;
+  border: 0;
+}
+.front-saves .saves .save-name {
+  grid-column: 1 / -1;
+}
+.front-saves .saves .save-dates {
+  white-space: normal;
+  color: #c4beaf;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.front-saves .saves .save-dates span {
+  display: block;
+}
+.front-saves .saves {
+  font: 13px var(--front-type);
+  color: #e2dccb;
+}
+.front-slot button.setup-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 18px 20px;
+  width: 100%;
+  height: 100%;
+  padding: 18px 22px;
+  text-align: left;
+  color: #e2dccb;
+  background: linear-gradient(180deg, #25282a, #2e3234);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-shadow: none;
+}
+.front-slot button.setup-gallery:hover {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px var(--brass), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* The photo's caption, typed like the back of an archive print, and a date for each photo: the current one fills as
+   it plays (and stops while the pointer holds it), and a click goes to it. */
+.front-reel {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vh, 28px);
+  display: grid;
+  gap: 4px;
+  width: min(460px, calc(100% - 32px));
+  padding: 8px 12px 6px;
+  background: rgba(14, 14, 12, 0.62);
+  border-left: 2px solid var(--accent);
+}
+.front-caption {
+  height: calc(4 * 1.45em);
+  margin: 0;
+  overflow: hidden;
+  font: 13px/1.45 'Courier New', Courier, ui-monospace, monospace;
+  color: #e9e2d2;
+}
+.front-caption b {
+  font-weight: 400;
+  color: #fff;
+}
+.front-ticks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.front-ticks button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  gap: 5px;
+  min-height: 30px;
+  padding: 6px 0 2px;
+  cursor: pointer;
+  font: 12px/1 'Courier New', Courier, ui-monospace, monospace;
+  color: var(--front-dim);
+  text-align: center;
+}
+.front-ticks button::before {
+  content: '';
+  height: 2px;
+  background-color: rgba(236, 230, 218, 0.3);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+}
+.front-ticks button.seen::before {
+  background-size: 100% 100%;
+}
+.front-ticks button[aria-current='true'] {
+  color: var(--front-ink);
+}
+.front-ticks button[aria-current='true']::before {
+  animation: front-tick var(--front-dwell) linear forwards;
+}
+.front-ticks.held button[aria-current='true']::before {
+  animation-play-state: paused;
+}
+.front-ticks button:hover {
+  color: var(--front-ink);
+}
+.front-ticks button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+@keyframes front-tick {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* A narrow window stacks the logo, the menu and the caption down the photo, and scrolls. */
+@media (max-width: 1100px) {
+  .front-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 24px 16px;
+  }
+  .front-head,
+  .front-menu,
+  .front-reel {
+    position: relative;
+    inset: auto;
+  }
+}
+
+/* Ship type silhouettes. */
+.ship-symbol {
+  flex: none;
+  display: block;
+  color: var(--ink);
+}
+
+.ship-group h3 {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.forces-types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 3px 8px;
+  margin: 2px 0;
+}
+
+.forces-type {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-dim);
+}
+
+.forces-type .ship-symbol {
+  opacity: 0.85;
+}
+
+/* The chart with the message log under it. */
+/* The chart and the messages are placed by the body's own grid. */
+.centre {
+  display: contents;
+}
+
+/* Messages: a strip under the chart, and the whole log lifted over the chart from it. */
+.log {
+  position: relative;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.log-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+}
+
+.log-strip > .log-line,
+.log-strip > .hint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.log-strip > .log-line span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.log-count {
+  padding: 1px 9px;
+  border-radius: 10px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.log-count b,
+.log-groups b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.log-count.hot {
+  border-color: #ff8a7a;
+}
+
+.log-count.hot b {
+  color: #ff8a7a;
+}
+
+.log-drawer {
+  position: absolute;
+  left: var(--forces-width, 250px);
+  right: 0;
+  bottom: 100%;
+  z-index: 2;
+  max-height: 45vh;
+  padding: 8px 12px;
+  overflow-y: auto;
+  background: rgba(52, 58, 63, 0.96);
+  border-top: 1px solid var(--line);
+}
+
+.log-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.log-groups button {
+  padding: 1px 9px;
+  border-radius: 10px;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-day {
+  margin: 8px 0 2px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.log-line {
+  display: grid;
+  grid-template-columns: 8px auto 1fr;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 1px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.log-line:disabled {
+  cursor: default;
+}
+
+.log-line:hover:not(:disabled) span {
+  text-decoration: underline;
+}
+
+.log-line time {
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A message's weight: urgent, notable or routine. */
+.log-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7c858d;
+}
+
+.log-line.urgent .log-mark {
+  background: #ff8a7a;
+}
+
+.log-line.notable .log-mark {
+  background: var(--warn);
+}
+
+.log-line.staff {
+  opacity: 0.6;
+}
+
+/* A task force's card, and the sheet a function of it opens across the foot of the chart. */
+.function-panel {
+  display: contents;
+}
+
+.card-facts {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.card-facts span {
+  white-space: nowrap;
+}
+
+.card-facts b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-functions {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.card-functions button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0;
+}
+
+.card-functions svg {
+  max-width: calc(100% - 8px);
+}
+
+.card-functions button:disabled {
+  border-color: var(--line);
+  opacity: 0.3;
+  cursor: default;
+}
+
+.card-functions button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.card-ships {
+  margin: 0 -14px -14px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.card-ship {
+  display: grid;
+  grid-template-columns: 1fr auto 3em 10px;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.card-ship > :first-child {
+  overflow: hidden;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-ship span {
+  color: var(--ink-dim);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-ships summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.card-ships summary b::before {
+  content: '▸ ';
+}
+
+.card-ships details[open] summary b::before {
+  content: '▾ ';
+}
+
+.card-ships details > .card-ship:not(summary) {
+  padding-left: 14px;
+}
+
+.state {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fd4a0;
+}
+
+.state.hurt {
+  background: var(--warn);
+}
+
+.sheet {
+  position: absolute;
+  left: 12px;
+  right: 404px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: min(360px, calc(100% - 70px));
+  background: rgba(52, 58, 63, 0.97);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.sheet > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 0;
+}
+
+.sheet > header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* A sheet is wide and short: its sections run side by side, each scrolling the sheet as one. */
+.sheet-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 28px;
+  padding: 8px 12px 12px;
+  overflow-y: auto;
+}
+
+.sheet-body > * {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 460px;
+}
+
+/* "Air operations" on a sheet: the ships across the top, one's squadrons at the left, the orders at the right; on a wide sheet the ships go down the left. */
+.sheet {
+  container-type: inline-size;
+}
+.sheet-body .air-operations {
+  display: grid;
+  flex: 1 1 100%;
+  /* The orders' column is wide enough for a Japanese squadron's name beside its type in the Strike tab. */
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: 10px 20px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sheet-body .air-operations > h3 {
+  display: none;
+}
+.sheet-body .air-homes {
+  grid-column: 1 / -1;
+}
+@container (min-width: 900px) {
+  .sheet-body .air-operations:has(.air-homes) {
+    grid-template-columns: 180px minmax(0, 1fr) 380px;
+  }
+  .sheet-body .air-homes {
+    grid-column: auto;
+    flex-direction: column;
+  }
+}
+@container (max-width: 640px) {
+  .sheet-body .air-operations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A carrier on the "Flight deck" sheet: her deck drawn at the left, the counts beside it. */
+/* Tall enough for a hangar of four types listed one to a line, so the sheet is one height whichever carrier is shown. */
+.sheet-body > .sheet-carrier {
+  flex: 1 1 620px;
+  max-width: none;
+  min-height: 240px;
+}
+
+.sheet-carrier .flight-deck {
+  display: grid;
+  grid-template-columns: 352px max-content minmax(200px, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sheet-carrier .flight-deck > h3 {
+  display: none;
+}
+
+.sheet-carrier .flight-deck > .warning {
+  grid-column: 1 / -1;
+}
+
+.sheet-carrier .flight-deck > .deck-drawing {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+}
+
+.sheet-carrier .deck-in-hangar {
+  grid-column: 2;
+  grid-row: 2 / span 4;
+  width: auto;
+}
+
+.sheet-carrier .deck-cycle {
+  grid-column: 3;
+  grid-row: 2 / span 4;
+  width: auto;
+  justify-self: start;
+}
+
+.sheet-carrier .deck-cycle td:last-child {
+  padding-left: 6px;
+}
+
+.sheet-carrier .deck-loads {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.sheet-carrier .deck-burns {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.sheet-carrier .flight-deck > .hint {
+  grid-column: 1;
+  grid-row: 5;
+  margin: 6px 0 0;
+}
+
+.sheet-body h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.contact-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  width: 100%;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The enemy's fleet as the staff believes it, and the claims it rests on. */
+.enemy-fleet,
+.claim-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.enemy-fleet li,
+.claim-line {
+  display: grid;
+  gap: 0 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.enemy-type,
+.claim-what {
+  font-weight: 600;
+}
+
+.enemy-places,
+.claim-how {
+  color: var(--ink-dim);
+}
+
+.claim-line {
+  grid-template-columns: 1fr 6.5rem;
+}
+
+.claim-how {
+  grid-column: 1;
+}
+
+.enemy-fleet .enemy-place {
+  grid-template-columns: 1fr 6.5rem;
+}
+
+.enemy-place > span {
+  grid-column: 1;
+}
+
+.enemy-place > .claim-judge {
+  grid-row: 1 / span 3;
+}
+
+.enemy-unseen {
+  margin: 0 0 4px;
+}
+
+/* A port nobody has seen them in: one short line. */
+.enemy-fleet .enemy-guess {
+  grid-template-columns: 1fr auto 6.5rem;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.enemy-guess > .enemy-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.enemy-guess > .enemy-count {
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.enemy-guess > .claim-judge {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.look-order p {
+  margin: 0 0 6px;
+}
+
+/* The order for a look: the same shape whether or not an aircraft can go. */
+.look-form {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem;
+  gap: 6px 8px;
+}
+
+.look-form .field {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  gap: 2px;
+  min-width: 0;
+}
+
+.look-form select {
+  width: 100%;
+  min-width: 0;
+}
+
+.look-form button {
+  grid-column: 1 / -1;
+}
+
+.claim-judge:disabled,
+.staff-plan-ruling button:disabled {
+  opacity: 0.45;
+}
+
+.look-order .look-note {
+  min-height: 3.9em;
+  margin-top: 6px;
+}
+
+.base-looked-at {
+  margin: 0 0 8px;
+}
+
+/* The same room for either word, whatever the claim's standing. */
+.claim-judge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 6.5rem;
+}
+
+.claim-struck .claim-what {
+  text-decoration: line-through;
+  color: var(--ink-dim);
+}
+
+.contact-name {
+  font-weight: 600;
+  color: #ff8f7a;
+}
+
+.contact-age,
+.contact-level {
+  color: var(--ink-dim);
+}
+
+.contact-ships {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alerts {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+  width: 340px;
+  overflow-y: auto;
+}
+.alert {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(52, 58, 63, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.alert.stopping {
+  border-color: var(--accent);
+}
+.alert p {
+  margin: 0;
+}
+.alert-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.alert-head .log-mark {
+  flex: none;
+}
+.alert-head .log-mark.urgent {
+  background: #ff8a7a;
+}
+.alert-head .log-mark.notable {
+  background: var(--warn);
+}
+.alert-head time {
+  flex: 1;
+  color: var(--ink-dim);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.alert-head strong + button {
+  margin-left: auto;
+}
+.alert-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+.alert-buttons,
+.alert-all {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.alert-all {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  font-size: 12.5px;
+}
+/* The cards pass under it where they scroll. */
+.alert-all span {
+  padding: 2px 8px;
+  background: rgba(52, 58, 63, 0.96);
+  border-radius: 6px;
+}
+/* Answers to a question (a ship running dry): one to a line, as long as their words. */
+.alert-choices {
+  flex-direction: column;
+  align-items: stretch;
+}
+.fuel-decision .panel-buttons,
+.fuel-rendezvous {
+  flex-direction: column;
+  align-items: stretch;
+}
+/* A disabled ship: the four choices stand still whatever can be chosen, so every line has its room kept. */
+.disabled-ship .warning {
+  min-height: 4.5em;
+}
+.disabled-ship .disabled-enemy {
+  min-height: 3em;
+}
+.disabled-choices {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.disabled-choices li {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.disabled-choices button:disabled {
+  opacity: 0.4;
+}
+.disabled-choices .hint {
+  min-height: 4.2em;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.fuel-meet {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.alert-clock {
+  margin-right: auto;
+  padding: 1px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: var(--pressed-ink);
+  font-size: 12px;
+}
+.alert-for {
+  margin-right: auto;
+  color: var(--ink-dim);
+  font-size: 12.5px;
+}
+
+/* What these alerts do, the one in force lit, as the time strip is. */
+.alert-pick {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.alert-pick button {
+  padding: 2px 8px;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--ink-dim);
+  font-size: 12.5px;
+}
+
+.alert-pick button[aria-pressed='true'] {
+  background: var(--pressed);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--pressed-ink);
+}
+
+.alert-settings {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.alert-settings fieldset {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.alert-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8.5em 8.5em;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.alert-setting select {
+  width: 100%;
+}
+
+.alert-setting-heads {
+  color: var(--ink-dim);
+  font-size: 0.85em;
+}
+
+/* Ships, battle orders and the conn */
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ship-damage {
+  grid-column: 1 / -1;
+  color: #ffb38a;
+  font-size: 0.8rem;
+}
+
+.battle-orders,
+.conn {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 220, 94, 0.5);
+  border-radius: 6px;
+}
+
+.battle-orders h3,
+.conn h3 {
+  margin: 0 0 0.4rem;
+  color: #ffdc5e;
+  font-size: 0.9rem;
+}
+
+.conn-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.conn-fields .field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+}
+
+.conn-fields .field span {
+  white-space: normal;
+}
+
+.conn-fields .field input[type='number'] {
+  width: 100%;
+}
+
+.battle-orders .field select,
+.conn .field select {
+  min-width: 0;
+  flex: 1;
+}
+
+.check {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.35rem 0;
+}
+
+.armament,
+.lost-list,
+.armament-none {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.armament li,
+.lost-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+}
+
+.armament li.out {
+  color: #ff9d8a;
+}
+
+/* Damage control */
+.damage-control h4 {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 0.82rem;
+}
+
+/* Damage control: her spaces inside her outline, bow to the right, port uppermost. */
+.dc-plan {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.dc-plan-label {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+.dc-hull {
+  fill: #2a3035;
+}
+.dc-hull-line {
+  fill: none;
+  stroke: #dfe5ea;
+  stroke-width: 0.45;
+}
+.dc-number {
+  fill: var(--ink-dim);
+  font-size: 2.2px;
+  text-anchor: middle;
+}
+.dc-kind {
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.dc-cell {
+  fill: #4d565e;
+  stroke: #1c2023;
+  stroke-width: 0.25;
+}
+.dc-cell.dc-boilerRoom,
+.dc-cell.dc-engineRoom {
+  fill: #5d6b78;
+}
+.dc-cell.dc-magazine {
+  fill: #7d7440;
+}
+.dc-cell.dc-fuel {
+  fill: #5e4c3c;
+}
+.dc-cell.dc-hangar {
+  fill: #57705a;
+}
+.dc-cell.dc-deliberate {
+  stroke-dasharray: 0.8 0.5;
+  stroke: #9ccbf5;
+}
+.dc-water {
+  fill: #4696e6;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.dc-flame {
+  fill: #f08a2c;
+  pointer-events: none;
+}
+.dc-breached {
+  fill: none;
+  stroke: #ff5c4a;
+  stroke-width: 0.6;
+  pointer-events: none;
+}
+.dc-breached.dc-riddled {
+  stroke: #f0c14a;
+  stroke-dasharray: 1.2 0.8;
+}
+.dc-topside {
+  fill: none;
+  stroke: rgba(233, 236, 238, 0.7);
+  stroke-width: 0.3;
+  pointer-events: none;
+}
+.dc-under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+.dc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dc-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dc-key.water {
+  background: #4696e6;
+}
+.dc-key.fire {
+  background: #f08a2c;
+}
+.dc-key.open {
+  border: 2px solid #ff5c4a;
+}
+.dc-key.riddled {
+  border: 2px dashed #f0c14a;
+}
+.damage-control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.damage-control > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.panel-body .damage-control > h3 {
+  display: flex;
+  margin: 6px -14px 2px;
+}
+.damage-control > .panel-tiles {
+  margin: -14px -14px 0;
+  border-bottom: 0;
+}
+.damage-control > .panel-tiles + h3 {
+  margin-top: -10px;
+}
+.dc-decisions {
+  display: grid;
+  gap: 8px;
+}
+.dc-decision {
+  padding: 9px 10px;
+  background: #3d3829;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+}
+.dc-decision h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--pressed-ink);
+  font-size: 13px;
+}
+.dc-decision h4 .hint {
+  font-size: 12px;
+  font-weight: 400;
+}
+.dc-decision p {
+  margin: 0 0 6px;
+}
+.dc-decision .panel-buttons {
+  justify-content: flex-end;
+  margin: 0;
+}
+.dc-systems {
+  display: grid;
+  gap: 6px;
+}
+.dc-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dc-group-label {
+  color: var(--ink-dim);
+}
+.dc-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-system {
+  min-width: 24px;
+  padding: 1px 5px;
+  background: #2f5a3c;
+  border: 1px solid #5fae78;
+  border-radius: 3px;
+  color: #d6f2de;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.dc-system.dc-out {
+  background: #5a4a22;
+  border-color: #ffb347;
+  color: #ffd9a0;
+}
+.dc-system.dc-destroyed {
+  background: #5c2a26;
+  border-color: #ff5c4a;
+  color: #ffb0a6;
+  text-decoration: line-through;
+}
+.dc-parties {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+}
+.dc-parties dt {
+  white-space: nowrap;
+}
+.dc-parties dd {
+  text-align: right;
+}
+.dc-parties > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dc-log {
+  max-height: 9rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.dc-log time {
+  margin-right: 6px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+/* The larger view: a sheet over the chart, as tall as it needs, with every space named. */
+.sheet.dc-large {
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+}
+.sheet.dc-large > header {
+  padding: 10px 14px;
+}
+.sheet.dc-large > .panel-tiles {
+  border-top: 1px solid var(--well);
+}
+.sheet.dc-large > .warning {
+  margin: 10px 14px 0;
+}
+.dc-tiles-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dc-tiles-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dc-tiles-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+/* A decision is waiting on the captain: it stays in sight at the foot of the sheet however far that is scrolled, and moves nothing. */
+.dc-large > .dc-decisions {
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  padding: 8px 14px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--well);
+}
+/* The plan of her spaces has the sheet's whole width, with what is told of her in two columns under it. */
+.dc-columns {
+  display: grid;
+  grid-template: 'spaces spaces' auto 'told side' 1fr / minmax(0, 1fr) 320px;
+}
+.dc-spaces {
+  grid-area: spaces;
+}
+.dc-side {
+  grid-area: side;
+  border-left: 1px solid var(--well);
+}
+.dc-told {
+  grid-area: told;
+}
+.dc-side,
+.dc-spaces,
+.dc-told {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 14px 14px;
+}
+/* On a wide screen the plan would be taller than the sheet: the systems go beside it. */
+@container (min-width: 1100px) {
+  .dc-columns {
+    grid-template: 'spaces side' auto 'told side' 1fr / minmax(0, 1fr) 320px;
+  }
+}
+/* Too narrow for two columns, or for seven figures in a row: one column, the plan at the top of it. */
+@container (max-width: 640px) {
+  .dc-columns {
+    display: contents;
+  }
+  .dc-large > .panel-tiles {
+    flex: none;
+    order: 1;
+  }
+  .dc-side {
+    order: 2;
+    border-left: 0;
+  }
+  .dc-told {
+    order: 3;
+  }
+  .dc-large > .dc-decisions {
+    order: 4;
+  }
+  .dc-large .panel-tile {
+    padding: 7px 10px 8px;
+  }
+  .dc-large .dc-tiles-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dc-large .dc-tiles-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dc-large .dc-tiles-7 > :last-child {
+    grid-column: span 2;
+  }
+}
+.dc-columns h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0 -14px;
+  padding: 6px 14px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+.dc-columns h4 .hint {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.dc-columns .dc-decision h4 {
+  margin: 0 0 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.dc-columns .dc-log {
+  max-height: 11rem;
+}
+
+
+/* Air operations and the flight deck, in a task force's, a base's and a carrier's panels. */
+.air-operations,
+.flight-deck {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.air-operations h4,
+.flight-deck h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+.air-squadrons,
+.deck-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.air-squadrons th,
+.air-squadrons td,
+.deck-table th,
+.deck-table td {
+  padding: 2px 4px 2px 0;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.air-squadrons thead th {
+  opacity: 0.75;
+}
+
+.air-squadrons .number,
+.deck-table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.air-squadrons input[type='number'] {
+  width: 56px;
+}
+
+.air-flights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.air-flights li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.flight-deck > svg {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.role-symbol {
+  flex: none;
+}
+
+.deck-in-hangar {
+  margin-bottom: 6px;
+}
+
+/* Room for two deckloads and a strike held is kept whether there are any or not, so nothing under them moves. */
+.deck-loads {
+  min-height: 60px;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 20px;
+  list-style: none;
+}
+
+.deck-loads .none {
+  color: var(--ink-dim);
+}
+
+.deck-burns {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.deck-in-hangar thead th {
+  font-weight: 600;
+}
+
+.deck-plan {
+  fill: #6b5b3e;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 0.6;
+}
+
+.deck-hangar {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.6;
+  stroke-dasharray: 3 2;
+}
+
+.deck-lift {
+  fill: rgba(0, 0, 0, 0.25);
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 0.5;
+}
+
+.deck-note {
+  fill: rgba(255, 255, 255, 0.6);
+  font-size: 6px;
+}
+
+.deck-plane {
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 0.5;
+}
+
+.deck-plane.armed {
+  stroke: #ff5a4a;
+  stroke-width: 0.9;
+}
+
+.deck-table th {
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+.deck-table tr.none {
+  opacity: 0.45;
+}
+
+.deck-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.check {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+.plain-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-list li {
+  margin: 0 0 4px;
+}
+
+.loading,
+.staff-settings {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.loading legend,
+.staff-settings legend {
+  padding: 0 4px;
+  color: var(--ink-dim);
+}
+
+.staff-settings {
+  margin: 12px 8px;
+}
+
+/* "War" and the war's end: this war beside history. The two columns of figures keep one width from table to table. */
+.war-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.war-table th {
+  padding: 10px 0 4px;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.war-table th:first-child,
+.war-table td:first-child {
+  width: 44%;
+  text-align: left;
+}
+
+.war-table td {
+  padding: 2px 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide enough for a date on one line in each column of figures. */
+.dialog.war-end {
+  width: 440px;
+}
+
+.war-end .hint {
+  margin: 12px 0;
+}
+
+/* Named figures in two columns, the figures at the right. */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.figure-list dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deck grey's surfaces: every bar and panel carries the grain, and those over the chart are raised and riveted. */
+.top-bar,
+.forces,
+.log,
+.log-drawer,
+.dialog,
+.alert,
+.banner {
+  background-image: var(--grain);
+}
+
+.top-bar,
+.log {
+  box-shadow: inset 0 1px 0 var(--edge-light), inset 0 -1px 0 var(--edge-dark);
+}
+
+.forces {
+  box-shadow: inset -1px 0 0 var(--edge-dark), inset 1px 0 0 var(--edge-light);
+}
+
+.panel,
+.sheet,
+.dialog,
+.alert {
+  box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.panel,
+.sheet {
+  background-image: var(--rivets), var(--sheen), var(--grain);
+  border-radius: 3px;
+}
+
+.panel h2,
+.sheet > header h3 {
+  padding-left: 10px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Controls that are not raised buttons keep a flat face. */
+button.link,
+.log-line,
+.forces button,
+summary {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* What has the keyboard is ringed in brass, not the browser's blue. */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The ship gallery (`src/ui/gallery/`): an index of classes down the left, the open entry on the right, each
+   scrolling on its own. The plan lies on its paper, the game's drawing on the sea. */
+.gallery {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.gallery-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  background: var(--surface);
+  background-image: var(--grain);
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--edge-light), inset 0 -1px 0 var(--edge-dark);
+}
+
+.gallery-bar h1 {
+  margin: 0 8px 0 0;
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* The bar's controls stand one height, so the navies, the type and "Close" read as one row. */
+.gallery-bar button,
+.gallery-select {
+  height: 30px;
+  padding: 0 12px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+/* The navies as one joined strip: one choice of several. */
+.gallery-segments {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gallery-segments button {
+  margin-left: -1px;
+  border-radius: 0;
+}
+
+.gallery-segments button:first-child {
+  margin-left: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.gallery-segments button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* The chosen navy's brass edge and a hovered one's sit over their neighbours'. */
+.gallery-segments button[aria-pressed='true'],
+.gallery-segments button:hover {
+  position: relative;
+}
+
+/* The type: a raised control like the buttons beside it, with its own caret, wide enough for its longest choice. */
+.gallery-select {
+  min-width: 13em;
+  padding-right: 30px;
+  font: inherit;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  appearance: none;
+  background-color: var(--surface-raised);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e9ecee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.14)), var(--grain);
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+  background-position: right 11px center, 0 0, 0 0, 0 0, 0 0;
+  background-size: 10px 6px, auto, auto, auto, auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise);
+}
+
+.gallery-select:hover {
+  border-color: var(--accent);
+}
+
+.gallery-select option {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+/* The count is set to its widest, so the bar doesn't shift as the filters change it. */
+.gallery-count {
+  width: 15em;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-count b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.gallery-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.gallery-index {
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--panel);
+  background-image: var(--grain);
+  border-right: 1px solid var(--line);
+  box-shadow: inset -1px 0 0 var(--edge-dark);
+}
+
+.gallery-index input {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.gallery-index h2 {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 14px 4px 6px;
+  line-height: 1;
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.gallery-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  text-align: left;
+  background: var(--surface);
+}
+
+.gallery-row .overhead {
+  grid-row: span 2;
+  width: 96px;
+}
+
+.gallery-row b {
+  font-weight: 600;
+}
+
+.gallery-row small {
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.gallery-row[aria-current='true'] {
+  background: var(--pressed);
+  border-color: var(--accent);
+}
+
+.gallery-row[aria-current='true'] b,
+.gallery-hit {
+  color: var(--pressed-ink);
+}
+
+.gallery-hit {
+  display: block;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.gallery-empty,
+.gallery-note {
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+
+/* Where a class departs from her plan, numbered as her picture marks them in the same colour. */
+.gallery-departures {
+  margin: 8px 0 0;
+  padding-left: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gallery-departures li::marker {
+  color: #e0569b;
+  font-weight: 700;
+}
+
+.gallery-entry {
+  overflow-y: auto;
+  padding: 20px 24px 60px;
+}
+
+.gallery-entry article {
+  max-width: 1240px;
+}
+
+.gallery-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 16px;
+  margin: 0 0 6px;
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 46px;
+  line-height: 1.05;
+}
+
+.gallery-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 14px;
+  color: var(--ink-dim);
+}
+
+.gallery-facts b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.gallery-views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gallery-views > div {
+  display: flex;
+  gap: 6px;
+}
+
+.gallery-pictures {
+  display: grid;
+  gap: 12px;
+}
+
+.gallery-picture {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise);
+}
+
+.gallery-picture img,
+.gallery-picture .overhead {
+  display: block;
+  width: 100%;
+}
+
+.gallery-picture.plan {
+  background: #ece6d6;
+}
+
+.gallery-picture.plan img {
+  padding: 12px 16px;
+  mix-blend-mode: multiply;
+}
+
+.gallery-picture.render {
+  background: radial-gradient(ellipse at 40% 30%, #2e5262, #24404d 70%);
+}
+
+.gallery-picture figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--ink-dim);
+  background: var(--well);
+}
+
+.gallery-picture figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.gallery-none {
+  padding: 28px 18px;
+  text-align: center;
+  color: #4b4535;
+  background: repeating-linear-gradient(135deg, #d9d2bf 0 12px, #e3ddcb 12px 24px);
+}
+
+.badge {
+  padding: 1px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--pressed-ink);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+}
+
+.gallery-wipe {
+  position: relative;
+  touch-action: none;
+}
+
+.gallery-wipe input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.gallery-entry section {
+  margin-top: 26px;
+}
+
+.gallery-entry h3 {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gallery-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.gallery-card {
+  padding: 10px 14px;
+  background: var(--panel);
+  background-image: var(--sheen), var(--grain);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise);
+}
+
+.gallery-card h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gallery-card dl {
+  margin: 0;
+}
+
+.gallery-card dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-armour {
+  margin-top: 12px;
+}
+
+.gallery-plate {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 64px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.gallery-plate span:first-child {
+  color: var(--ink-dim);
+}
+
+.gallery-plate span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-plate i {
+  height: 8px;
+  overflow: hidden;
+  background: var(--well);
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 var(--edge-dark);
+}
+
+.gallery-plate u {
+  display: block;
+  height: 100%;
+  background: linear-gradient(var(--pressed-ink), var(--accent));
+}
+
+.gallery-table {
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.gallery-table.tall {
+  max-height: 420px;
+}
+
+.gallery-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gallery-table th {
+  position: sticky;
+  top: 0;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-dim);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.gallery-table td {
+  padding: 6px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid #3b4247;
+}
+
+.gallery-table .number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fate-sunk,
+.fate-scuttled,
+.fate-constructiveLoss {
+  color: #e08a6c;
+}
+
+.fate-survived {
+  color: #9cc59a;
+}
+
+.gallery-history p {
+  max-width: 72ch;
+  margin: 0 0 10px;
+}
+
+.gallery-sources {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+@media (max-width: 860px) {
+  .gallery {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .gallery-body {
+    display: block;
+  }
+
+  .gallery-index {
+    max-height: 300px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gallery-entry {
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .gallery-title {
+    font-size: 36px;
+  }
+}
+
+.gallery-views button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--line);
+}
+
+.gallery-index h2 .ship-symbol {
+  color: var(--accent);
+}
+
+/* A heading with the staff mark in its corner (`symbols/StaffMark.tsx`). */
+.marked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.staff-mark {
+  display: inline-flex;
+  flex: none;
+}
+
+/* The frame every panel over the chart shares (`PanelFrame`): header, readouts, tabs, a body that scrolls, a foot. */
+.panel.framed {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  padding: 0;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 18px 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--well);
+}
+.panel-title {
+  flex: 1;
+  min-width: 0;
+}
+.panel-title > button.link {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.panel.framed h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-left: 0;
+  font-size: 16px;
+}
+.panel-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.panel-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+.panel-picture {
+  display: grid;
+  place-items: center;
+  padding: 4px 0;
+  background: #24404d;
+  border-bottom: 1px solid var(--well);
+}
+.ship-picture {
+  display: block;
+}
+.panel-tiles {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--well);
+  border-bottom: 1px solid var(--well);
+}
+.panel-tile {
+  min-width: 0;
+  padding: 9px 14px 10px;
+  background: var(--panel);
+}
+.panel-tile dt {
+  font-size: 12px;
+}
+.panel-tile dd {
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-tile dd.panel-tile-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+.panel-pinned {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--well);
+}
+.panel-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.panel-tabs button {
+  margin-bottom: -1px;
+  padding: 5px 9px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+  color: var(--ink-dim);
+  text-shadow: none;
+}
+.panel-tabs button:hover {
+  color: var(--ink);
+}
+.panel-tabs button[aria-selected='true'] {
+  background: var(--panel);
+  border-color: var(--line);
+  border-bottom-color: var(--panel);
+  color: var(--pressed-ink);
+}
+.panel-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  overflow-y: auto;
+}
+.panel-body > * {
+  flex: none;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.panel-body:empty {
+  display: none;
+}
+/* A heading in a panel's body is a band from edge to edge, so one section ends and the next begins in plain sight. */
+.panel-body h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px -14px 12px;
+  padding: 6px 14px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.panel-body > h3,
+.panel-body > section > h3:first-child {
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+.panel-body > h3:first-child,
+.panel-body > section:first-child > h3:first-child {
+  margin-top: -14px;
+}
+.panel-body > section > h3:first-child {
+  margin-bottom: 12px;
+}
+.panel-body .panel-buttons {
+  align-items: center;
+  margin: 0;
+}
+.panel-body .panel-buttons > .hint {
+  flex: 1;
+  min-width: 0;
+}
+.panel-body dl {
+  margin-bottom: 0;
+}
+.panel-foot {
+  padding: 10px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--well);
+}
+.panel-foot-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-foot-form .field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.panel-foot-form .field input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Under a tab that names it, a section's own heading says nothing new. */
+.panel-body > .flight-deck > h3,
+.panel-body > .air-operations > h3 {
+  display: none;
+}
+.panel-body .air-operations h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px -14px 10px;
+  padding: 5px 14px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+.panel-body > .air-operations > .air-home:first-of-type > h4:first-child {
+  margin-top: -14px;
+}
+.ship-laid-up summary {
+  color: var(--warn);
+  cursor: pointer;
+}
+/* The selected tab is the same steel as the body it opens on, and so are the tiles. */
+.panel-tabs button[aria-selected='true'],
+.panel-tile {
+  background-image: var(--grain);
+}
+.panel-body > .air-operations,
+.panel-body > .flight-deck {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Air operations: which ship or airfield, its squadrons and what is ready, and one order at a time. */
+.air-homes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.air-homes button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  text-align: left;
+}
+.air-homes button > span:first-child {
+  flex: 1;
+}
+.air-home-count {
+  color: var(--ink-dim);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.air-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.role-symbol {
+  flex: none;
+}
+.air-ready {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 3px;
+  margin: 8px 0;
+}
+.air-standing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.air-standing .field {
+  margin: 0;
+}
+.air-order-tabs {
+  display: inline-flex;
+  margin: 0 0 10px;
+  padding: 2px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.air-order-tabs button {
+  padding: 3px 12px;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--ink-dim);
+}
+.air-order-tabs button[aria-selected='true'] {
+  background: var(--pressed);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--pressed-ink);
+}
+.air-orders .panel-buttons {
+  justify-content: flex-end;
+}
+.panel-body .air-operations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 0;
+}
+.panel-body .air-operations > .air-home > h4:first-child {
+  margin-top: 0;
+}
+.panel-body .air-operations:not(:has(.air-homes)) > .air-home > h4:first-child {
+  margin-top: -14px;
+}
+/* A sheet's header is a band like a panel's, naming the function and the force. */
+.sheet > header {
+  padding: 9px 14px 8px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--well);
+}
+.sheet > header h3 {
+  padding-left: 0;
+}
+.sheet-of {
+  color: var(--ink-dim);
+  font-weight: 400;
+}
+.sheet-body {
+  padding-top: 12px;
+}
+.sheet-body h4 {
+  margin-top: 0;
+}
+
+/* The forces list folds to a rail while something is selected, unless it is kept open. */
+/* The chart is the same size and in the same place whether the list is open or folded: the rail has the only
+   room set aside, and the open list lies over the chart's left edge. What stands at that edge moves clear of it. */
+.app {
+  --forces-width: 46px;
+  --forces-over: 204px;
+}
+.app.forces-folded {
+  --forces-over: 0px;
+}
+.forces:not(.rail) {
+  position: relative;
+  z-index: 4;
+  width: calc(var(--forces-width) + var(--forces-over));
+}
+.chart-projection {
+  left: calc(12px + var(--forces-over));
+}
+.chart-layers {
+  left: calc(98px + var(--forces-over));
+}
+.alerts,
+.sheet {
+  left: calc(12px + var(--forces-over));
+}
+.log-drawer {
+  left: calc(var(--forces-width) + var(--forces-over));
+}
+.forces-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 8px 8px;
+}
+.forces-bar .forces-search {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+.forces-fold {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+.forces.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+.rail-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink-dim);
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+.rail-count b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.air-orders .field select {
+  flex: 1;
+  min-width: 0;
+}
+.sheet {
+  max-height: min(440px, calc(100% - 70px));
+}
+
+/* The open message log: a panel across the foot of the chart, with its own header, the days as bands. */
+.log-drawer {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background-image: var(--grain);
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.4);
+}
+.log-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--well);
+}
+.log-head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.log-head .log-groups {
+  flex: 1;
+}
+.log-groups button[aria-pressed='true'] {
+  color: var(--pressed-ink);
+}
+.log-scroll {
+  min-height: 0;
+  padding: 0 12px 8px;
+  overflow-y: auto;
+}
+.log-day {
+  margin: 0 -12px 4px;
+  padding: 5px 12px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+.log-list li + li > .log-day {
+  margin-top: 8px;
+}
+.log-line {
+  grid-template-columns: 8px auto 1fr auto;
+  padding: 2px 0;
+}
+.log-line.staff {
+  opacity: 1;
+}
+.log-line.staff > span,
+.log-line.staff > time {
+  opacity: 0.6;
+}
+.sheet-body h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+/* The staff mark beside a name in the forces list, the message log and an alert. */
+.forces-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.log-line .staff-mark {
+  align-self: center;
+}
+/* The flight deck drawn on the carrier's own picture: sea round her, her hangar opened out below. */
+.deck-drawing {
+  position: relative;
+  max-width: 100%;
+  margin: 6px 0;
+  overflow: hidden;
+  background: #24404d;
+  border: 1px solid var(--well);
+  border-radius: 4px;
+}
+.deck-ship,
+.deck-drawing > svg {
+  position: absolute;
+  left: 0;
+}
+.deck-drawing > svg {
+  top: 0;
+}
+.deck-note {
+  fill: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+}
+.deck-hangar {
+  fill: rgba(20, 26, 30, 0.72);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2;
+}
+.deck-hangar-lead {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+.deck-plane {
+  stroke: rgba(0, 0, 0, 0.7);
+  stroke-width: 0.6;
+}
+
+/* A carrier's picture with nothing on her deck, dimmed as if by night. */
+.deck-ship {
+  transition: filter 0.4s, opacity 0.4s;
+}
+.deck-ship.clear {
+  filter: brightness(0.5) saturate(0.6);
+  opacity: 0.75;
+}
+/* The staff switch: the same size on or off, so nothing beside it moves. */
+.staff-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  height: 28px;
+  padding: 0 9px 0 5px;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.staff-toggle .staff-mark {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.staff-toggle[aria-checked='true'] {
+  background-color: var(--pressed);
+  border-color: var(--accent);
+  color: var(--pressed-ink);
+}
+.staff-toggle[aria-checked='true'] .staff-mark {
+  filter: none;
+  opacity: 1;
+}
+.staff-settings .staff-toggle {
+  display: flex;
+  width: 100%;
+  margin-top: 5px;
+}
+/* A ship's place for the mark is kept whether she wears it or not. */
+.air-home-mark.none {
+  visibility: hidden;
+}
+/* The standing fighter patrol, the first line under "Flights". */
+.air-cap {
+  margin: 0 0 8px;
+}
+.air-cap input[type='number'] {
+  flex: none;
+  width: 5em;
+}
+.air-flights-none {
+  font-size: 12px;
+}
+.air-flights li + li,
+.air-cap + .air-flights li:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.air-flights li {
+  min-height: 30px;
+  padding: 4px 0;
+}
+.air-flights button {
+  flex: none;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.air-ready {
+  margin: 10px 0 4px;
+}
+/* A sheet is wide: a squadron's name, aircraft and crews go on one line, and its orders column needs no heading over
+   its tabs. */
+.sheet-body .air-roster-name {
+  display: inline;
+  margin-right: 12px;
+}
+.sheet-body .air-roster-sub {
+  display: inline-flex;
+}
+.sheet-body .air-roster td {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.sheet-body .air-orders > h4 {
+  display: none;
+}
+.panel-body .air-orders > h4 {
+  margin-top: 4px;
+}
+/* Under its tabs an order needs no rule of its own. */
+.air-orders .panel-form {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.air-operations h4.marked {
+  min-height: 28px;
+}
+
+/* The orders, one over another in the same place: the box takes the largest's size, whichever is shown. */
+.air-order-stack {
+  display: grid;
+}
+.air-order {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.air-order[inert] {
+  visibility: hidden;
+}
+
+/* The ship gallery opened over a war: a window over the chart, which stays as it was beneath. */
+.gallery-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  padding: 56px 28px 28px;
+  background: rgba(8, 11, 13, 0.62);
+}
+.gallery-window {
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #6a747d;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Air operations is the same from ship to ship: her buttons one width, the table's columns set, and the sheet one
+   height however many squadrons she has. */
+.air-homes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-content: start;
+}
+.air-homes button > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.air-homes .staff-toggle {
+  justify-content: flex-start;
+  height: auto;
+  padding: 5px 9px 5px 5px;
+}
+.air-homes .staff-toggle > span:last-child {
+  flex: 1;
+  text-align: left;
+}
+/* A squadron is two lines: her name, then her aircraft and crews; the counts in set columns at the right. Nothing is
+   cut short: a long name wraps. */
+.air-roster {
+  table-layout: fixed;
+}
+.air-roster th:nth-child(2),
+.air-roster th:nth-child(3) { width: 3.6em; }
+.air-roster th:nth-child(4) { width: 4.8em; }
+.air-squadrons.air-roster td,
+.air-squadrons.air-send td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+}
+.air-squadrons thead th {
+  padding-bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.air-squadrons th.number,
+.air-squadrons td.number {
+  padding-right: 0;
+  padding-left: 6px;
+}
+.air-roster-name {
+  display: block;
+  color: var(--ink);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.air-roster-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin-top: 1px;
+  color: var(--ink-dim);
+  font-size: 11.5px;
+}
+/* The order's own tables: the squadron takes what is left, the figures and the box to type in their own width. */
+.air-send th:not(:first-child),
+.air-send td:not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+.sheet-body .air-operations {
+  min-height: 330px;
+}
+@container (min-width: 900px) {
+  .sheet-body .air-homes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The front page's way into the ship gallery: one large button in its slot, a line of ships over its name. */
+.setup-gallery-line {
+  grid-column: 1 / -1;
+  width: 100%;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.setup-gallery-words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.setup-gallery-words strong {
+  color: var(--pressed-ink);
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.setup-gallery-words span {
+  color: var(--ink-dim);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: normal;
+}
+.setup-gallery-go {
+  width: 12px;
+  height: 20px;
+  color: var(--pressed-ink);
+}
+button.setup-gallery:hover .setup-gallery-line {
+  opacity: 1;
+}
+
+/* Flags, and where they fly. */
+.flag {
+  flex: none;
+  display: block;
+  border-radius: 1px;
+}
+.field > .flag {
+  margin-left: auto;
+}
+/* In a panel's header, level with its "Close". */
+.panel-head > .flag {
+  margin-top: 4px;
+}
+.gallery-row {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+.gallery-row small {
+  grid-column: 2 / -1;
+}
+.gallery-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* How many ships a class has, where it has more than one. */
+.gallery-ships {
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+/* A gallery row is one line: her picture, her flag, her name and how many of her there are. */
+.gallery-row {
+  grid-template-columns: 96px auto minmax(0, 1fr) auto;
+  gap: 2px 8px;
+}
+.gallery-row .overhead {
+  grid-row: auto;
+}
+.gallery-row b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery-row small.gallery-hit {
+  grid-column: 2 / -1;
+}
+
+/* The list a little wider and her picture a little narrower, so few names are cut. */
+.gallery-body {
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+.gallery-row {
+  grid-template-columns: 84px auto minmax(0, 1fr) auto;
+}
+.gallery-row .overhead {
+  width: 84px;
+}
+
+/* A navy's filter wears its flag before its name. */
+.gallery-segments button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* With the flags in, the bar's controls sit a little closer so it stays one row at 1440 wide. */
+.gallery-segments button {
+  gap: 6px;
+  padding-left: 9px;
+  padding-right: 9px;
+}
+.gallery-select {
+  min-width: 11em;
+}
+.gallery-bar {
+  gap: 8px 10px;
+}
+
+/* A task force of one ship: the force's actions and functions under her tiles, and her orders as a tab. */
+.panel-lone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+.panel-lone .card-functions {
+  margin: 0;
+}
+.panel-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.panel-orders .field select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Help (`doc/help.md`): the tooltip, game words, the Field Manual, and the pulse on a control it shows. */
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--well);
+  color: var(--ink);
+  font: 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  max-width: 280px;
+  padding: 6px 9px 7px;
+  background: rgba(38, 43, 47, 0.97);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  font-size: 12.5px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tooltip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tooltip p {
+  margin: 3px 0 0;
+  color: var(--ink-dim);
+}
+
+.tooltip p.tooltip-why {
+  color: var(--warn);
+}
+
+.tooltip p.tooltip-more {
+  margin-top: 5px;
+  font-size: 11.5px;
+}
+
+/* A disabled control that says why lets the pointer through, so the tooltip can find it (`TooltipLayer.tsx`). */
+[data-tip-why]:disabled,
+[data-tip-why] input:disabled {
+  pointer-events: none;
+}
+
+.term {
+  text-decoration: underline dotted var(--ink-dim);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.term:hover,
+.term:focus-visible {
+  text-decoration-color: var(--accent);
+  outline: none;
+}
+
+@keyframes guide-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(217, 164, 65, 0); }
+  50% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 8px rgba(217, 164, 65, 0.35); }
+}
+
+[data-guide-highlight] {
+  animation: guide-pulse 1.2s ease-in-out 3;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-guide-highlight] {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+
+.sheet > header .panel-help {
+  margin: 0 6px 0 auto;
+}
+
+.panel-help {
+  color: var(--ink-dim);
+}
+
+.panel-help:hover {
+  color: var(--ink);
+}
+
+.manual {
+  position: fixed;
+  z-index: 4;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  width: min(860px, calc(100vw - 32px));
+  height: min(640px, calc(100vh - 96px));
+  background: var(--surface);
+  background-image: var(--sheen), var(--grain);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+.manual:focus {
+  outline: none;
+}
+
+.manual-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 18px;
+  border-bottom: 1px solid var(--well);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.manual-head h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.manual-search {
+  flex: 1;
+  max-width: 260px;
+  margin-left: auto;
+}
+
+.manual-columns {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+.manual-index {
+  overflow-y: auto;
+  padding: 8px 0 12px;
+  border-right: 1px solid var(--well);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.manual-index h3 {
+  margin: 10px 16px 4px;
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-index .hint {
+  padding: 8px 16px;
+}
+
+button.manual-entry {
+  display: block;
+  width: 100%;
+  padding: 4px 16px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font-size: 13px;
+}
+
+button.manual-entry:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+button.manual-entry[aria-current='page'] {
+  border-left-color: var(--accent);
+  background: var(--pressed);
+  color: var(--pressed-ink);
+}
+
+button.manual-entry.to-come {
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.manual-page {
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+  line-height: 1.5;
+}
+
+.manual-page article {
+  max-width: 600px;
+}
+
+.manual-group {
+  margin: 0;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-page h2 {
+  margin: 2px 0 6px;
+  font-size: 19px;
+}
+
+.manual-summary {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.manual-points p,
+.manual-points ul {
+  margin: 0 0 10px;
+}
+
+.manual-points ul {
+  padding-left: 18px;
+}
+
+.manual-points li {
+  margin-bottom: 5px;
+}
+
+.manual-page section h3 {
+  margin: 18px 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-diagrams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+
+.diagram {
+  margin: 0;
+  padding: 8px 8px 6px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram figcaption {
+  margin-top: 4px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.diagram .label {
+  fill: var(--ink);
+  font-size: 11px;
+}
+
+.diagram .label.dim {
+  fill: var(--ink-dim);
+  font-size: 10px;
+}
+
+.diagram .ring {
+  fill: rgba(217, 164, 65, 0.06);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.diagram .ring.outer {
+  stroke-dasharray: 3 3;
+}
+
+.diagram .leader {
+  stroke: var(--line);
+  fill: none;
+}
+
+.diagram .flow {
+  stroke: var(--ink-dim);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.diagram .leg {
+  fill: rgba(233, 236, 238, 0.04);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.diagram .leg.hunt {
+  fill: none;
+  stroke-dasharray: 4 3;
+}
+
+.diagram .contact {
+  stroke: #e06c5a;
+  stroke-width: 1.6;
+}
+
+.diagram .contact.held {
+  fill: #e06c5a;
+}
+
+.diagram .contact.lost {
+  fill: none;
+  stroke-dasharray: 3 2;
+}
+
+.diagram .fill-ink {
+  fill: var(--ink-dim);
+}
+
+.diagram .fill-accent {
+  fill: var(--accent);
+}
+
+.diagram .stroke-accent {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.diagram .stroke-dim {
+  stroke: var(--ink-dim);
+  stroke-width: 1.6;
+}
+
+.manual-numbers,
+.manual-glossary {
+  display: block;
+  margin: 0;
+}
+
+.manual-numbers > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(91, 100, 109, 0.35);
+}
+
+.manual-numbers dd {
+  text-align: right;
+}
+
+.manual-glossary > div {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(91, 100, 109, 0.35);
+}
+
+.manual-glossary dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.manual-glossary dd {
+  color: var(--ink-dim);
+}
+
+.manual-show {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.manual-missing {
+  min-height: 1.5em;
+  margin-top: 6px;
+}
+
+.manual-related {
+  margin: 18px 0 0;
+  color: var(--ink-dim);
+}
+
+.manual-tab {
+  position: fixed;
+  z-index: 4;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 4px 14px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.manual-tab .panel-close {
+  width: 20px;
+  height: 20px;
+}
+
+.dialog.settings-dialog {
+  width: 440px;
+}
+
+.settings-row {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.settings-row .layer-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  padding: 4px 10px;
+}
+
+@media (max-width: 640px) {
+  .manual-columns {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .manual-index {
+    max-height: 150px;
+    border-right: 0;
+    border-bottom: 1px solid var(--well);
+  }
+}
+
+.keys-table {
+  display: block;
+  margin: 0;
+}
+
+.keys-table > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(91, 100, 109, 0.35);
+}
+
+.keys-table dd {
+  color: var(--ink-dim);
+}
+
+.keys-card {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 32px));
+  padding: 14px 18px 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.keys-card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.keys-card .hint {
+  margin-top: 10px;
+}
+
+.log-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  padding: 2px 8px;
+  border-left: 2px solid var(--accent);
+  background: rgba(217, 164, 65, 0.08);
+  color: var(--pressed-ink);
+  font-size: 13px;
+}
+
+.log-note > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-list .log-note > span {
+  white-space: normal;
+}
+
+.log-note .link {
+  flex: none;
+}
+
+.settings-action {
+  justify-self: start;
+}
+
+/* The what-ifs, chosen in a dialog over the setup: the setup's own line says what is chosen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dialog-buttons-gap {
+  flex: 1;
+}
+/* A choice of war (start date, side) as a row of keys, one to a choice, the chosen one pressed in; and "What if …",
+   a key with a box in it, ticked in brass when any what-if is chosen. The front page's plate dresses them in gunmetal. */
+.war-keys {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+.war-keys legend {
+  float: left;
+  padding: 0;
+  color: var(--ink-dim);
+}
+.war-keys-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+.war-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 10px;
+  cursor: pointer;
+  background: var(--surface-raised);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.14)), var(--grain);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise);
+}
+/* The radio button itself lies unseen over its whole key, so a click anywhere on the key is a click on it. */
+.war-key-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.war-key small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+.war-key:has(input:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.05)), var(--grain);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+.war-key:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.new-war-dialog {
+  width: 460px;
+}
+.new-war-dialog > .hint {
+  margin: 4px 0 12px;
+}
+button.what-if-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+button.what-if-toggle .what-if-box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.what-if-dots {
+  letter-spacing: 0;
+}
+button.what-if-toggle.chosen {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.what-if-backdrop {
+  z-index: 6;
+}
+.what-if-dialog {
+  width: 440px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+.what-if-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.what-if-dialog > .hint {
+  margin: 0 0 10px;
+}
+.what-if-side h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+/* One line each (a box to tick, its ships' ensign, its name, the day its first ship arrives), with a toggle that opens
+   what went otherwise beneath it. */
+.what-if {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.what-if-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 3px 0;
+}
+.what-if-line .hint {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.what-if-more {
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 5px;
+  border: none;
+  background: none;
+  color: var(--ink-dim);
+}
+.what-if-more svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.what-if-about {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 6px 20px;
+  font-size: 12px;
+}
+.what-if-dialog .dialog-buttons {
+  margin-top: 12px;
+}
+
+/* The Strike tab round its target (`doc/interface.md`, "Choosing a strike's target"). */
+.strike-target {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 56px;
+  margin: 0 0 8px;
+  padding: 5px 7px 6px 9px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: inset 1px 1px 0 var(--edge-dark);
+}
+.strike-target > svg {
+  grid-area: 1 / 1;
+}
+.strike-target-what {
+  grid-area: 1 / 2 / 2 / 4;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.strike-target-what b {
+  font-weight: 600;
+}
+.strike-target-where {
+  grid-area: 2 / 2;
+  font-size: 12px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.strike-target > button {
+  grid-area: 2 / 3;
+  padding: 1px 9px;
+  font-size: 12.5px;
+}
+.strike-target.none {
+  border-style: dashed;
+}
+.strike-target.none .strike-target-what {
+  grid-area: 1 / 2;
+  color: var(--ink-dim);
+}
+.strike-target.none > button {
+  grid-area: 1 / 3 / 3 / 4;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.strike-squadrons {
+  max-height: 190px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.strike-squadrons thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+.strike-squadrons input[type='number'] {
+  width: 46px;
+  padding: 0 5px;
+  text-align: right;
+}
+.strike-squadrons tr.short td,
+.strike-squadrons tr.short .air-roster-name,
+.strike-squadrons tr.short .air-roster-sub {
+  color: rgba(233, 236, 238, 0.4);
+}
+.strike-squadrons tr.short .role-symbol {
+  opacity: 0.4;
+}
+.strike-squadrons td.shortfall {
+  color: var(--warn);
+}
+.strike-squadrons input:disabled {
+  opacity: 0.4;
+}
+.strike-escort {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  /* Two lines kept for it whatever it says, so the buttons under it never move. */
+  height: 34px;
+  line-height: 17px;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+.strike-escort.warn {
+  color: var(--warn);
+}
+.strike-escort.good {
+  color: var(--ink);
+}
+.strike-escort i {
+  flex: none;
+  margin-top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* The plot a strike's target is chosen on: a plotting board beside the order, every target listed under it. */
+.target-plot {
+  position: fixed;
+  overflow: hidden;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: rgba(52, 58, 63, 0.985);
+  background-image: var(--rivets), var(--sheen), var(--grain);
+  border: 1px solid #77828b;
+  border-radius: 3px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6);
+}
+.target-plot > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 7px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--well);
+}
+.target-plot > header h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+}
+.target-plot > header h3 span {
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+.target-plot > header .close {
+  padding: 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.plot-board {
+  position: relative;
+  flex: none;
+  margin: 10px 12px 0;
+  aspect-ratio: 528 / 430;
+  max-height: 430px;
+  background: #1c2226;
+  border: 1px solid var(--well);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 var(--edge-dark);
+  overflow: hidden;
+}
+.plot-board > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plot-board text {
+  paint-order: stroke;
+  stroke: rgba(12, 36, 54, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.plot-board text.plain {
+  stroke: none;
+}
+.plot-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.plot-hit.no {
+  cursor: not-allowed;
+}
+.plot-ring-note {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+  max-width: 150px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-dim);
+  text-align: right;
+  pointer-events: none;
+}
+.plot-ring-note b {
+  display: block;
+  color: #e3b64a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.plot-key {
+  position: absolute;
+  left: 9px;
+  bottom: 6px;
+  display: grid;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--ink-dim);
+  pointer-events: none;
+}
+.plot-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plot-choice {
+  position: absolute;
+  z-index: 2;
+  width: 200px;
+  padding: 6px 0 5px;
+  transform: translate(16px, -50%);
+  background: var(--panel);
+  background-image: var(--grain);
+  border: 1px solid #77828b;
+  border-radius: 4px;
+  box-shadow: var(--raise), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.plot-choice h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 2px 12px 5px;
+  font-size: 13px;
+}
+.plot-choice h4 span {
+  font-weight: 400;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+.plot-choice button {
+  display: block;
+  width: 100%;
+  padding: 4px 12px 5px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+.plot-choice button:hover {
+  background: rgba(217, 164, 65, 0.16);
+}
+.plot-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 6px 12px 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+.plot-list li {
+  display: grid;
+  grid-template-columns: 18px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 7px;
+  min-height: 23px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.plot-list li.ok:hover {
+  background: rgba(217, 164, 65, 0.14);
+}
+.plot-list li.no {
+  color: rgba(233, 236, 238, 0.5);
+}
+.plot-list li.no > svg {
+  opacity: 0.5;
+}
+.plot-list .plot-row {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+}
+.plot-list b {
+  font-weight: 600;
+}
+.plot-list .plot-row span,
+.plot-list .plot-name span {
+  color: var(--ink-dim);
+}
+.plot-list li.no .plot-name span {
+  color: inherit;
+}
+.plot-where {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+.plot-list li.no .plot-where {
+  color: #cdb27a;
+}
+.plot-where button {
+  height: 20px;
+  margin-left: 4px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* The strike being watched, across the top of the chart. It lies over the chart, so it moves nothing as it comes and goes. */
+.strike-watch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 380px;
+  max-width: calc(100% - 24px);
+  padding: 6px 8px 6px 12px;
+  transform: translateX(-50%);
+  background: rgba(52, 58, 63, 0.94);
+  background-image: var(--grain);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.strike-watch-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.strike-watch-text span {
+  overflow: hidden;
+  color: var(--ink-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strike-watch button {
+  flex: none;
+}
+
+/* The Admirals panel (`panels/AdmiralsPanel.tsx`), and the flag line on a task force's card. */
+.admiral-name {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.admiral-worn {
+  color: var(--warn);
+}
+
+.admiral-sources {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.flag-line {
+  margin: 0 0 8px;
+  min-height: 1.4em;
+}
+
+/* The fleets in the Admirals panel (`panels/FleetsPanel.tsx`): lines that say more or less keep room for three, and a task force's row is the same size in a fleet or out of it. */
+.fleet-orders-line,
+.fleet-commander-line {
+  min-height: 3.9em;
+  margin: 0 0 10px;
+}
+
+.fleet-command button:disabled:not(.primary) {
+  opacity: 0.4;
+}
+
+.fleet-command .panel-buttons {
+  margin: 10px 0;
+}
+
+/* A list of admirals or of what each will accept is longer than the panel is wide. */
+.panel-body .field select {
+  min-width: 0;
+}
+
+.fleet-force {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fleet-force label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fleet-force-name,
+.fleet-force-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-force-note {
+  grid-column: 1 / -1;
+  padding-left: 22px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* A task force's order to turn into the wind for its carriers, and the wind over their decks: the line is always there, so nothing below moves. */
+.air-wind {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+.air-wind .layer-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  padding: 4px 10px 4px 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+.air-wind .layer-switch[aria-checked='true'] {
+  color: var(--ink);
+}
+.air-wind-line {
+  margin: 0;
+  min-height: 2.6em;
+  font-size: 12px;
+}
+
+/* The staff's plans: a line a plan, its two buttons always there and the same size whichever is pressed. */
+.staff-plans-button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 28px;
+  margin-top: 5px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.staff-plans-button span {
+  min-width: 3ch;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.staff-plans {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.staff-plan {
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.staff-plan p {
+  margin: 2px 0 6px;
+}
+.staff-plan-standing {
+  color: var(--ink-dim);
+  font-size: 12.5px;
+}
+.staff-plan-ruling {
+  display: flex;
+  gap: 6px;
+}
+.staff-plan-ruling button {
+  width: 72px;
+}
+.staff-plan-ruling .staff-plan-look {
+  width: 84px;
+  margin-left: auto;
+}
+
+/* The orders to men ashore: three buttons, always there and each its own size whichever is pressed. */
+.bombard-targets,
+.land-orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.land-orders button:disabled,
+.by-land-road > button:disabled {
+  opacity: 0.4;
+}
+
+/* A garrison's three siege lines and the roads out of its base (`src/ui/panels/ByLand.tsx`): each line keeps its room when it is blank. */
+.siege-line {
+  min-height: 1.35em;
+  color: var(--warn);
+}
+
+.by-land-road {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.by-land-road.cannot .by-land-name,
+.by-land-road.cannot .by-land-sub {
+  opacity: 0.55;
+}
+
+.by-land-name {
+  font-weight: 600;
+}
+
+.by-land-sub {
+  grid-column: 1;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.by-land-road > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 92px;
+}
+
+.by-land-left {
+  min-height: 2.7em;
+}
