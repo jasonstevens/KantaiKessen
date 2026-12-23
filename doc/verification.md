@@ -1452,6 +1452,20 @@ each; the days are those the base fell on, before and after. Six seeds show faul
   cause found, and seeds 4 to 9 were not run past day 120.
 - **Cost**: 14 days of December take 67.7 s of processor time, where it was 76.8.
 
+### The two joined (23 December 2026)
+
+The landings weighed by the way they go and the submarines against the record, together (`3310f696`). Three of these June seeds ended at 84.9, 71.8
+and 57.7 on day 300 with the first alone; that was the open question above.
+
+| June 1942 seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standing on day 300, all losses | 25.8 | -1.3 | 13.9 | 28 | 13.3 | 17.2 | -33.7 |
+| Destroyers lost, Allied and Japanese | 23, 12 | 20, 20 | 26, 20 | 23, 18 | 8, 20 | 24, 23 | 38, 37 |
+
+The mean is 9. So most of the rise was submarines sinking too much. Guadalcanal is Allied on day 300 in four of the seven. In three wars from 8 December
+1941, seeds 1 to 3, Manila fell on days 17 to 20, Surabaya on 82, 83 and 81, Batavia not by day 100, on 94 and on 88, and Penang on 64, 33 and
+not by day 100; the standing on day 90 was -43, -16.4 and -23.
+
 ### Submarines against fast forces (23 December 2026)
 
 In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart
