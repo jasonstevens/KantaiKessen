@@ -2152,9 +2152,52 @@ and never torpedoes against ships under way. That was an experiment and isn't in
 instead of 17 and 16. Allied destroyers and escorts lost in the first month were 13 and 12. Torpedoes against everything are the largest single cause found. The rest is still
 several times history's, and comes from where the ships are sent and kept: 17 of those 58 were scuttled in a port as it fell.
 
-**Recommended, not built:** torpedoes for land bombers by the stock at their field and the worth of the target, with bombs otherwise; the way there and
-the run home weighed with a night force's hours off the base, out to where the bombers are believed to reach; ships ordered out of a port before it falls;
-convoys weighed again at sea; opening forces and escorts weighed as others are.
+**Built since (24 December 2026):** torpedoes for land bombers by the stock at their field and the worth of the target (`simulation/air.md`, "Torpedoes ashore"), and
+the way out and the run home weighed with a night force's hours off the base (`theatre-staff-design.md`, 3.6). Neither was tuned to the losses.
+
+Allied and Japanese warships lost, before (main with Japan's home trade, f7e72afe) and after (that, with this section's mends too):
+
+| War | Before | After |
+| --- | --- | --- |
+| December, seed 1, 70 days | 37 and 16 | 25 and 23 |
+| December, seed 2 | 57 and 15 | 24 and 35 |
+| December, seed 3 | 43 and 19 | 23 and 11 |
+| December, seed 4 | 41 and 16 | 32 and 7 |
+| December, seed 5 | 54 and 14 | 22 and 19 |
+| December, seed 6 | 44 and 22 | 24 and 12 |
+| **December, all six** | **276 and 102** | **150 and 107** |
+| June 1942, seed 1, 100 days | 11 and 9 | 3 and 6 |
+| June 1942, seed 2 | 10 and 6 | 7 and 7 |
+| June 1942, seed 3 | 15 and 15 | 1 and 13 |
+| **June, all three** | **36 and 30** | **11 and 26** |
+
+- Allied destroyers and escorts lost in the first month: 21 a war before, 10 after. The Asiatic Fleet lost none in it.
+- Torpedoes dropped at ships by Japan's aircraft ashore in the six December wars: 12,064 before (1,789 hits), 756 after (159). By the Allies', 736 and 116.
+- Japan's bombers from height now hit with 712 of 40,642 aircraft-attacks, one in 57; in the recorded attacks it was 4 of 225, one in 56.
+- Night forces lost: 83 before, 54 after, of which 42 and 26 retiring.
+
+**What still sinks the small ships.** The 108 destroyers and escorts of the six December wars after:
+
+| How | Before | After |
+| --- | --- | --- |
+| Under repair in a port as it fell | 6 | 35 |
+| At sea from a port that had fallen | 24 | 17 |
+| Standing by another ship that was crippled | 29 | 14 |
+| Crippled, and lost afterwards | 15 | 8 |
+| Night forces | 42 | 9 |
+| Convoys and escorts | 50 | 7 |
+| Off Pearl Harbor on day 0 | 5 | 5 |
+| Other | 32 | 13 |
+
+- *Scuttled as a port fell.* All 38 warships (35 of them small) were laid up "Under repair" with full oil: 27 at Manila or Subic Bay. `dock` (`logistics/supply.ts`) takes any damaged ship in hand at whatever port she reaches
+  until all of it is made good, 1 to 359 days, and `capture` (`land/invasion.ts`) scuttles whoever is laid up. More of them now, since bombs cripple where torpedoes sank.
+- *Off Pearl Harbor.* Ten minutes into the war Kido Butai's staff orders its whole strike, some 300 aircraft from 250 miles, at Task Force 1's destroyers and cruisers
+  seen south of Oahu. They find what is nearest the aim: Thresher and Litchfield, coming in. Nagumo flew no such strike, but had turned for home (from memory).
+- *Standing by.* The consorts of a manned ship that can't be towed wait up to 24 hours (3 with enemy ships near) and are not told of aircraft: `staffChoice` (`combat/disabled.ts`) looks for ships alone.
+
+**Recommended, not built:** a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
+where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
+convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her).
 
 ### Earlier findings
 

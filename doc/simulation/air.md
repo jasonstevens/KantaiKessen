@@ -343,8 +343,8 @@ arm had no torpedo aircraft (*Proceedings*, 1950). The 22nd Bombardment Group's 
   torpedoes on where ships worth them have been reported in reach since the day before.
 - **Who gets them**: the largest squadrons first, by sections of three; the rest of the strike goes with bombs, as at Force Z.
 
-A strike of 85 from Saigon on Force Z, thirty times over: 9.1 torpedo hits (12.1 when all took torpedoes; 8 on the day). Repulse is sunk in 70% (80% before) and
-Prince of Wales in 10% (27% before). She was left afloat after four to six hits as often as not before this too: that is the damage model's, not the strike's.
+A strike of 85 from Saigon on Force Z, thirty times over: 8.6 torpedo hits (12.1 when all took torpedoes; 8 on the day). Repulse is sunk in 70% (80% before) and
+Prince of Wales in 13% (27% before). She was left afloat after four to six hits as often as not before this too: that is the damage model's, not the strike's.
 
 **Bombs from height** needed no change: the attacks on ships at sea in `carrier-battles-record.md` make 4 hits by 225 aircraft where the model expects 4.6.
 
