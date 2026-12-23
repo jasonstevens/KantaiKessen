@@ -35,6 +35,7 @@ import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { BUILDERS, nextFieldWork } from '../land/fields.ts'
 import { type BaseTarget, foughtFor } from '../land/targets.ts'
+import { shipStopped } from '../land/roads.ts'
 import { OFF_BASE_NMI, addTroops, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { type Risk, doctrineOf, staffAppoints } from '../unit/admiral.ts'
@@ -1751,12 +1752,16 @@ export function hourOfMissions(state: SimState, world: World): void {
     }
     if ((mission.kind === 'invade' || mission.kind === 'reinforce') && turnsBack(state, world, side, mission)) {
       tellPullingOut(state, world, taskForce, target.id, 'the enemy\'s airfield is not believed out of use')
+      if (mission.kind === 'reinforce') shipStopped(state, target.id, side, 'turnedBack')
       goHome(mission.home)
       continue
     }
     if (mission.kind === 'reinforce') {
       const against = reliefStopped(state, world, taskForce, mission, record.position)
-      if (against !== undefined) tellPullingOut(state, world, taskForce, target.id, against)
+      if (against !== undefined) {
+        tellPullingOut(state, world, taskForce, target.id, against)
+        shipStopped(state, target.id, side, 'turnedBack')
+      }
       if (target.side !== side || low || against !== undefined) goHome(mission.home)
       else if (foughtFor(target)) {
         // At a base being fought for it lies off, puts its men ashore and comes away with its escort.

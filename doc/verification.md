@@ -1993,6 +1993,87 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### When a garrison is cut off (24 December 2026)
+
+The rule the user changed on 23 December 2026 (`overland-design.md`, 4.7): only where ships can't get through or supplies are running out,
+and not merely because no ship has called. `scripts/fallsWatch.ts`, before (`5b962396`) and after (`146a97cd`); 150 days from 8 December
+1941, seeds 1 to 6. The day each place fell to Japan, – where it stood.
+
+| | History | Before | After |
+| --- | --- | --- | --- |
+| Port Swettenham | 34 | 54, 55, 56, 51, 54, 26 | 56, 59, 55, –, 56, 24 |
+| Singapore | 69 | 83, 86, 85, 80, 83, 87 | 85, 88, 84, –, 86, 89 |
+| Hong Kong | 17 | 13 in all six | 13 in all six |
+| Manila | 25 | 37, 36, 36, 60, 37, 37 | 37, 36, 36, 37, 37, 37 |
+| Bataan | 122 | 122, –, 123, 67, 123, 124 | –, 124, 126, –, 117, 124 |
+| Corregidor | 149 | 138 in all six | 142, 138, 138, –, 138, 138 |
+| Moulmein | 54 | 66, 65, 68, 65, 67, 71 | 66, 67, 65, 68, 68, 69 |
+| Rangoon | 90 | –, 102, 88, 130, 88, 88 | 99, 103, –, –, 101, 102 |
+| Batavia | 87 | 78, 78, 98, 81, 79, 97 | 90, 90, 85, –, 77, 79 |
+| Surabaya | 90 | 111, 111, 96, 85, 112, 91 | 87, 99, 118, 85, 110, 115 |
+| Japan's bases against history's, mean of six, days 30, 60, 90, 120, 150 | 0 | -3, 1, -16, 12, -4 | -3, -3, -24, 5, -18 |
+| The same without seed 4 | 0 | -3, 1, -20, 11, -4 | -3, 0, -20, 16, -4 |
+
+The wars took 611 seconds of processor time each before and 613 after.
+
+**Seed 4 after went badly for Japan, and by chance.** Between days 37 and 48 it lost some 30 transports, tankers and cargo ships, and by day 50 most of its landings
+were waiting for men; Port Swettenham, Singapore, Bataan, Corregidor and Batavia all stood. No surrender was refused there: nobody besieged them, or the
+fight at Port Swettenham went the other way. As a control, the same war was begun again with every ship's tanks one, two and three
+thousandths emptier, to day 125: under the new rule Singapore fell in all three, on days 80, 83 and 76; under the old it fell on days 84 and 83 in two, and in the
+third Port Swettenham and Singapore stood.
+
+**Bataan stood in seed 1** because no Japanese came to it: on day 130 it was cut off by both causes, with no supplies, and no enemy ashore to give up to. In seed 2 before
+it stood too.
+
+Garrisons that gave up, the day and the men, – where none did:
+
+| | Before | After |
+| --- | --- | --- |
+| Wake | 9: 178, 19: 240, 9: 155, 19: 181, 9: 122, 9: 115 | 9: 178, 20: 14, 9: 155, –, 9: 122, – |
+| Hong Kong | 13,134 to 13,281 in all six | 13,142 to 13,281 in all six |
+| Singapore | 47,501, 48,469, 45,351, 49,161, 50,529, 50,718 | 41,855, 44,939, 47,007, –, 48,619, 48,984 |
+| Bataan | 46,982, –, 47,582, 20,724, 46,765, 46,665 | –, 46,996, 47,057, –, 47,520, 46,236 |
+| Corregidor | 3,473 to 3,549 in all six | 3,451, 3,593, 3,560, –, 3,538, 3,516 |
+| Java, at the bases or on the road | all six | five of six (not seed 4) |
+| Kuching | 10, 9, 18, –, 12, 9 | –, –, 18, 17, –, 9 |
+| Bali | 62, 62, 62, 75, 62, 66 | –, 62, 66, 72, 69, 67 |
+| Tulagi, June seeds 1 to 3 | 182: 4,190, –, 89: 6,824 | 115: 4,412, –, 90: 7,345 |
+| Guadalcanal, June seeds 1 to 3 | – | 114: 3,399, –, – |
+| Johnston Island, June seeds 1 to 3 | 60: 117, 60: 111, 60: 120 | 61: 46, 61: 33, 61: 49 |
+
+Where Wake shows –, it was taken by assault, on days 22 and 10. Of the surrenders after, 131 say that no ship could get through and 9 that supplies or water were
+out; 35 were armies on the road.
+
+With main's home trade and scuttling merged in, December seeds 1 to 3 again, main alone (`f7e72afe`) before and with the rule (`78631cea`) after. The other tables here stand on the older code.
+
+| | Before | After |
+| --- | --- | --- |
+| Port Swettenham | 55, 57, 55 | 55 in all three |
+| Singapore | 84, 86, 84 | 84 in all three |
+| Hong Kong | 13 in all three | 13 in all three |
+| Manila | 37, 32, 36 | 37, 37, 36 |
+| Bataan | 123, 115, – | –, 123, 123 |
+| Corregidor | 138, 138, 141 | 138 in all three |
+| Moulmein | 68, 72, 65 | 65, 69, 67 |
+| Rangoon | 149, –, – | –, 102, 144 |
+| Batavia | 108, 83, 105 | 86, 77, 78 |
+| Surabaya | 83, 84, 89 | 83, 110, – |
+| Japan's bases, mean of three, days 30, 60, 90, 120, 150 | -2, -2, -13, 5, -8 | -2, 3, -9, 7, -10 |
+
+Three wars from 8 June 1942 of 200 days: Japan's bases against history's on days 30, 60, 90, 120, 150 and 180 were 0, 6, 4, 0, 0, 0; 0, 6, 4, 0, 0, -2;
+and 0, 6, 8, 2, 0, 0 before, and 0, 4, 6, 4, 6, 0; 0, 4, 2, 0, 0, -4; and 0, 4, 6, 2, 2, 2 after.
+
+Garrisons followed day by day:
+
+- **Tulagi, the case that raised the question** (June seed 3, on the code that had it: day 94, 3,049 tons, 113 days' worth, no ship for 18 days). Its air was the Allies' own, and their staff's weighing
+  would have let a convoy go on every day of it: not cut off. With the new rule put into that code it didn't give up then. That war took another course, and Tulagi fell on day 101
+  after losing two thirds of its men, its last 1,420 giving up with no ship able to get through.
+- **Tulagi in today's June wars** still gives up in two of three, with months of stores, for the other cause: the Japanese fleet lay an hour or so away and its convoy was
+  sunk (seed 3), or a relief force was turned back the evening before (seed 1).
+- **Guadalcanal** (June seed 1): convoys sunk or turned back on days 89, 91 and 94, supplies falling from 13 days to none, and 3,399 men gave up on day 114.
+- **Midway** (June seed 2, on the code that had it: day 134, 652 men). No ship had called for 44 days, and 9 days of supplies were left. The staff would have held a new convoy, believing
+  twelve carriers near, but one was still on its way: by the new rule it isn't cut off until that is lost or turned back, or less than a week's supplies are left. On today's code it gives up under neither rule.
+
 ### By road: the staff's faults mended (23 December 2026)
 
 What the measurements below ("By road") found wrong with the staffs, traced and mended for both sides (`doc/ai.md`, "Overland").
@@ -2034,8 +2115,8 @@ What still departs from the record:
 - **Cut-off garrisons in the Solomons** gave up in some June wars, before and after. Two were followed ship by ship. On Guadalcanal (the war
   of day 98 below) supply convoys of 9,500 tons sailed from Brisbane and Sydney and were sunk or turned back off the island, and the garrison had been without
   stores for nine days: cut off indeed. On Tulagi (day 94, seed 3, after) 4,740 men had 3,000 tons and no ship had called for 18
-  days, as they wanted none; 10,000 enemy came, and they gave up within two days. The rule (no ship for a week, and beaten) did as designed. It can't tell a
-  garrison nobody could reach from one nobody needed to.
+  days, as they wanted none; 10,000 enemy came, and they gave up within two days. The rule (no ship for a week, and beaten) did as designed. It couldn't tell a
+  garrison nobody could reach from one nobody needed to; the user has since changed it (above).
 
 ### By road (23 December 2026)
 
@@ -2111,6 +2192,126 @@ sources (334.5 miles, 96 of it track) than the design had it. `scripts/fightBenc
 
 Processor time for `scripts/headless.ts`, seed 1, the mean of three each: 4 days from December 1941 29.4 seconds before and 27.9 after; 6 days from
 June 1942 29.7 and 30.0. The 150-day wars took 613 to 661 seconds before and 601 to 645 after. The marches cost nothing that shows.
+### Small warships lost early (23 December 2026)
+
+In wars from 8 December 1941 the Allies lose 15 to 28 destroyers and escorts in the first month. History's ledger has six warships of every kind to
+8 January. Every Allied warship lost in the first 70 days of seeds 1 to 4 was looked at: what sank it, on what errand, and what the staff believed.
+A watcher outside the repository took the figures, played on main at 298376c8 and on this branch.
+
+**The ledger is right.** It was read against Wikipedia's lists of shipwrecks for December 1941 (to the 19th), January (to about the 18th) and
+February 1942 (to the 16th). No destroyer, cruiser or submarine is missing. Those lists also have gunboats, minesweepers, sloops and minelayers (Penguin, Bittern, Peterel,
+Prins van Oranje and others), which the game has on neither side and so doesn't count as lost on either.
+
+**What the ships were doing, and what sank them** (before; 169 ships in four wars):
+
+| Errand | Lost | From the air | By submarine | Other |
+| --- | --- | --- | --- | --- |
+| Night force off a contested base | 51 | 43 | 3 | 5 scuttled in a fallen port |
+| Escort to a supply convoy, to the Philippines or Malaya | 35 | 32 | 3 | |
+| Moved to a station, sent after a contact, or standing by a cripple | 22 | 16 | 6 | |
+| Fled a port as it fell | 20 | 19 | | 1 by gunfire |
+| On passage as the war opened | 18 | 14 | 3 | 1 foundered |
+| Joining a landing or a relief | 12 | 7 | 3 | 2 scuttled in a fallen port |
+| Submarines on patrol | 6 | 1 | | 5 depth-charged |
+| A supply run by night, or an interception | 5 | 3 | 2 | |
+
+Aircraft sank 135 of the 169, 125 of them with torpedoes, and nearly all by day. Guns sank one. The aircraft came from Formosa, Saigon and the
+fields Japan had just taken (Miri, Legaspi, Aparri, Lingayen, Davao). 41 of the 169 were in a force led by a crippled ship.
+
+**The rules behind them:**
+
+- *Land bombers always take torpedoes.* `weaponOf` (`air/height.ts`) gives a level bomber that can carry a torpedo one against any ship under way, and
+  the air staff sends all it has at a lone destroyer. In seeds 3 and 4 Japan's land aircraft dropped 4,662 torpedoes at ships and hit with 643. The attacks in
+  `simulation/carrier-battles-record.md` on Tenedos, Marblehead and Houston, Exeter's force, Crace and Langley were made with bombs, and
+  the first, third and fourth hit nothing.
+- *The run home from a night's work isn't weighed.* `sendBarrier` (`ai/contest.ts`) weighs a night force for the hours it lies off the base, to dawn.
+  `nightHours` and `dayAir` allow for fields within 170 miles, while bombers are believed to reach 400 to 700. 32 of the 51 were lost retiring.
+- *Convoys sail for ports about to fall and aren't turned back* (`logistics/convoy.ts`): a convoy from Sydney for Lingayen, and one from Puget Sound for Cagayan.
+- *Ships stay in a port until it falls* (`ai/stations.ts`), then sail at once, by day, for the nearest other (`capture`, `land/invasion.ts`).
+- *Forces at sea as the war opens, and escorts joining a landing, aren't weighed* (`ai/theatre.ts`).
+
+**What those ships did.** The Asiatic Fleet's destroyers were mostly in the Indies from the first day, on picket and escort work, and lost none before Peary on 19 February.
+Scout and Thanet left Hong Kong on 8 December and were at Singapore on the 13th. Express and Dragon escorted convoys to Singapore through January and
+survived it. (Wikipedia, the page of each.)
+
+**Mended**, both Claude's calls:
+
+- *Fighters nobody sent.* The weighing took any dozen fighters ashore whose radius reached a place as cover for warships there. The air staff flies
+  patrols over its own fields and over landings and reliefs, never over warships by themselves. They now have that cover only within 25 miles of the
+  fighters' field (`ai/risk.ts`). Landings are weighed as before, and both sides alike.
+- *The Pensacola convoy* was bound for Manila, and was lost in all four wars. It was ordered to Suva on the news of Pearl Harbor (Wikipedia, "Pensacola Convoy"), and now makes for it.
+
+Putting Scout and Thanet at sea as the war opened was tried and taken out: they were still in port then, and were sunk off the harbour within the day.
+
+**Before and after** (Allied and Japanese warships lost):
+
+| War | Before | After |
+| --- | --- | --- |
+| December, seed 1, 70 days | 42 and 16 | 42 and 17 |
+| December, seed 2 | 39 and 8 | 48 and 16 |
+| December, seed 3 | 49 and 13 | 52 and 13 |
+| December, seed 4 | 39 and 19 | 39 and 16 |
+| June 1942, seed 1, 100 days | 8 and 4 | 6 and 3 |
+| June 1942, seed 2 | 13 and 6 | 8 and 9 |
+
+**The mends don't bring the losses down**: 169 before, 181 after. Pensacola is saved in all four wars. Night forces lost otherwise than retiring went from 19 to 15, and
+retiring from 32 to 35. A force that no longer lies off by day goes home by day under the same bombers.
+
+**What the torpedoes are worth.** Seeds 1 and 2 were played once more, on this branch, with every land-based level bomber of both sides carrying bombs
+and never torpedoes against ships under way. That was an experiment and isn't in the game. The Allies lost 34 and 24 warships instead of 42 and 48, and Japan 24 and 14
+instead of 17 and 16. Allied destroyers and escorts lost in the first month were 13 and 12. Torpedoes against everything are the largest single cause found. The rest is still
+several times history's, and comes from where the ships are sent and kept: 17 of those 58 were scuttled in a port as it fell.
+
+**Built since (24 December 2026):** torpedoes for land bombers by the stock at their field and the worth of the target (`simulation/air.md`, "Torpedoes ashore"), and
+the way out and the run home weighed with a night force's hours off the base (`theatre-staff-design.md`, 3.6). Neither was tuned to the losses.
+
+Allied and Japanese warships lost, before (main with Japan's home trade, f7e72afe) and after (that, with this section's mends too):
+
+| War | Before | After |
+| --- | --- | --- |
+| December, seed 1, 70 days | 37 and 16 | 25 and 23 |
+| December, seed 2 | 57 and 15 | 24 and 35 |
+| December, seed 3 | 43 and 19 | 23 and 11 |
+| December, seed 4 | 41 and 16 | 32 and 7 |
+| December, seed 5 | 54 and 14 | 22 and 19 |
+| December, seed 6 | 44 and 22 | 24 and 12 |
+| **December, all six** | **276 and 102** | **150 and 107** |
+| June 1942, seed 1, 100 days | 11 and 9 | 3 and 6 |
+| June 1942, seed 2 | 10 and 6 | 7 and 7 |
+| June 1942, seed 3 | 15 and 15 | 1 and 13 |
+| **June, all three** | **36 and 30** | **11 and 26** |
+
+- Allied destroyers and escorts lost in the first month: 21 a war before, 10 after. The Asiatic Fleet lost none in it.
+- Torpedoes dropped at ships by Japan's aircraft ashore in the six December wars: 12,064 before (1,789 hits), 756 after (159). By the Allies', 736 and 116.
+- Japan's bombers from height now hit with 712 of 40,642 aircraft-attacks, one in 57; in the recorded attacks it was 4 of 225, one in 56.
+- Night forces lost: 83 before, 54 after, of which 42 and 26 retiring.
+
+- The air benches, 30 seeds: only the two with torpedo-carrying land aircraft move. At Midway Japan loses 2.97 carriers a seed (3.23) and the United States 0.40 (0.30);
+  the first build, which kept Midway's dive bombers waiting two hours for the B-26s' torpedoes, had 2.13 and 0.97. Coral Sea, 8 May: 0.57 American (0.47) and 0.10 Japanese (0.10). Java Sea is the same to the shell.
+
+**What still sinks the small ships.** The 108 destroyers and escorts of the six December wars after:
+
+| How | Before | After |
+| --- | --- | --- |
+| Under repair in a port as it fell | 6 | 35 |
+| At sea from a port that had fallen | 24 | 17 |
+| Standing by another ship that was crippled | 29 | 14 |
+| Crippled, and lost afterwards | 15 | 8 |
+| Night forces | 42 | 9 |
+| Convoys and escorts | 50 | 7 |
+| Off Pearl Harbor on day 0 | 5 | 5 |
+| Other | 32 | 13 |
+
+- *Scuttled as a port fell.* All 38 warships (35 of them small) were laid up "Under repair" with full oil: 27 at Manila or Subic Bay. `dock` (`logistics/supply.ts`) takes any damaged ship in hand at whatever port she reaches
+  until all of it is made good, 1 to 359 days, and `capture` (`land/invasion.ts`) scuttles whoever is laid up. More of them now, since bombs cripple where torpedoes sank.
+- *Off Pearl Harbor.* Ten minutes into the war Kido Butai's staff orders its whole strike, some 300 aircraft from 250 miles, at Task Force 1's destroyers and cruisers
+  seen south of Oahu. They find what is nearest the aim: Thresher and Litchfield, coming in. Nagumo flew no such strike, but had turned for home (from memory).
+- *Standing by.* The consorts of a manned ship that can't be towed wait up to 24 hours (3 with enemy ships near) and are not told of aircraft: `staffChoice` (`combat/disabled.ts`) looks for ships alone.
+
+**Recommended, not built:** a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
+where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
+convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her).
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:

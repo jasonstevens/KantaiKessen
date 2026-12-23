@@ -33,6 +33,14 @@
         "surface": "paved",
         "fix": "recorded"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "unitedStates",
+        "from": "1942-06-01",
+        "count": 10,
+        "fix": "recorded"
+      }
     ]
   },
   "oil": {
@@ -135,7 +143,8 @@
     "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 156 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): Eastern Island's three runways, 3,250, 4,500 and 5,300 feet, paved.",
     "Still from memory, with no source found: its oil (a round figure): UNSURE.",
-    "Ground: Wikipedia, \"Midway Atoll\" (https://en.wikipedia.org/wiki/Midway_Atoll), opened 22 December 2026: an atoll of 2.4 square miles."
+    "Ground: Wikipedia, \"Midway Atoll\" (https://en.wikipedia.org/wiki/Midway_Atoll), opened 22 December 2026: an atoll of 2.4 square miles.",
+    "Wikipedia, \"Martin B-26 Marauder\" (https://en.wikipedia.org/wiki/Martin_B-26_Marauder): four with torpedoes from Midway on 4 June 1942, and two torpedo squadrons in the Aleutians."
   ],
-  "notes": "The radar's range is the longest contact on record there in June 1942 (100 statute miles). The days its guns came in late December 1941 and late May 1942 are to the week. The 3d Defense Battalion's guns stayed only for the battle; when they left was not found."
+  "notes": "The radar's range is the longest contact on record there in June 1942 (100 statute miles). The days its guns came in late December 1941 and late May 1942 are to the week. The 3d Defense Battalion's guns stayed only for the battle; when they left was not found. Its torpedoes are those of the six Avengers and four Marauders of 4 June 1942."
 }

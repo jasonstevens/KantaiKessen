@@ -3,7 +3,7 @@ import type { Aircraft, Torpedo } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { practiceFor } from './practice.ts'
 import { flightCount, partsOf } from './squadrons.ts'
-import type { AttackKind, Flight } from './types.ts'
+import type { AttackKind, Flight, FlightPart } from './types.ts'
 
 /**
  * The heights aircraft fly at, and what follows from them: which of a raid's aircraft a patrol sees, which it can
@@ -40,8 +40,8 @@ export interface Level {
 }
 
 /** The bomb or torpedo a section carries, and how it attacks with it. */
-export function weaponOf(world: World, aircraft: Aircraft, stationary: boolean): { kind: AttackKind; torpedo: Torpedo | undefined } {
-  const torpedo = !stationary && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
+export function weaponOf(world: World, aircraft: Aircraft, stationary: boolean, arms?: FlightPart['arms']): { kind: AttackKind; torpedo: Torpedo | undefined } {
+  const torpedo = !stationary && arms !== 'bombs' && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
   return { kind: torpedo ? 'torpedo' : aircraft.role === 'diveBomber' ? 'dive' : 'level', torpedo }
 }
 
@@ -58,7 +58,7 @@ export function levelsOf(state: SimState, world: World, flight: Flight): Level[]
       escorts += part.count
       continue
     }
-    const { kind } = weaponOf(world, part.aircraft, flight.mission === 'baseAttack')
+    const { kind } = weaponOf(world, part.aircraft, flight.mission === 'baseAttack', part.arms)
     const level = levels.get(kind) ?? { altitudeFt: heights[kind], kind, parts: [], bombers: 0, escorts: 0 }
     level.parts.push(part.index)
     level.bombers += part.count

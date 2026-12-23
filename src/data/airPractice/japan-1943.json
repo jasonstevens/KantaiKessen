@@ -30,9 +30,14 @@
     "directed": false,
     "inner": 0
   },
+  "ashore": {
+    "torpedoes": 26,
+    "since": "1941-12-08"
+  },
   "fuelPurged": false,
   "sources": [
-    "A reader's chapter summaries of J. Parshall and A. Tully, \"Shattered Sword\", on https://drmanhattan16.substack.com/ (the book itself was not opened)"
+    "A reader's chapter summaries of J. Parshall and A. Tully, \"Shattered Sword\", on https://drmanhattan16.substack.com/ (the book itself was not opened)",
+    "Wikipedia, \"4th Air Group\": https://en.wikipedia.org/wiki/4th_Air_Group"
   ],
-  "notes": "Sourced at second hand: the Combined Fleet took two-phase searches, a second aircraft down each line later to see what the first passed in the dark, into its planning in May 1943; the day of the month is judgement. Every other figure is carried from the entry of 1941, whose notes say which are sourced."
+  "notes": "Sourced at second hand: the Combined Fleet took two-phase searches, a second aircraft down each line later to see what the first passed in the dark, into its planning in May 1943; the day of the month is judgement. Every other figure is carried from the entry of 1941, whose notes say which are sourced. Torpedoes ashore (doc/simulation/air.md, \"Torpedoes ashore\"): 26, the most Rabaul sent out in 1942 (8 August), taken for any forward field: judgement."
 }

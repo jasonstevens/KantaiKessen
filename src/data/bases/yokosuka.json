@@ -23,7 +23,15 @@
   },
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "torpedoes": [
+      {
+        "navy": "japan",
+        "from": "1941-12-01",
+        "count": 61,
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 1000000
@@ -65,5 +73,5 @@
     "United States Strategic Bombing Survey, Report 53, \"The Effects of Strategic Bombing on Japan's War Economy\" (https://archive.org/details/effectsofstrateg53unit): 2.6 million tons of iron ore in store in the home islands in December 1941. United States Strategic Bombing Survey, \"Coals and Metals in Japan's War Economy\" (https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Coals%20and%20Metals%20in%20Japan's%20War%20Economy.pdf): 1,473,000 tons of coal in store as 1941 began. Its stores as the war opened are its share of the two.",
     "United States Strategic Bombing Survey, Report 53, \"The Effects of Strategic Bombing on Japan's War Economy\" (https://archive.org/details/effectsofstrateg53unit), Table C-49: the inner zone used 25.8 million barrels of oil products in the year from April 1942 and 27.8 million in the next. The Pacific War Online Encyclopedia, \"Oil\" (http://pwencycl.kgbudge.com/O/i/Oil.htm): Japan's Army and civilians were reckoned to need 18.3 of 35.9 million barrels a year, the Navy the rest, which this war's ships burn for themselves. So the country uses half, less 1.3 million barrels a year of substitutes made at home: 4,850 tons a day at 7 barrels to a ton, shared among three ports by judgement."
   ],
-  "notes": "The calibres of its guns are not given, and the start of 1945 is my estimate of their day: what it had earlier in the war was not found."
+  "notes": "The calibres of its guns are not given, and the start of 1945 is my estimate of their day: what it had earlier in the war was not found. Its torpedoes are judgement: a home station, given as many as Saigon."
 }

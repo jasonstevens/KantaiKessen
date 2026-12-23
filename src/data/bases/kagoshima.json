@@ -23,10 +23,19 @@
   },
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "torpedoes": [
+      {
+        "navy": "japan",
+        "from": "1941-12-01",
+        "count": 61,
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
     "Position checked against Wikipedia, \"Kagoshima\" (https://en.wikipedia.org/wiki/Kagoshima): 31.597, 130.557, 4 nautical miles away.",
     "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
-  ]
+  ],
+  "notes": "Its torpedoes are judgement: Kanoya, a home station, given as many as Saigon."
 }
