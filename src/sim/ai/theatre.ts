@@ -11,7 +11,7 @@ import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
 import { ON_STATION_NMI, dayOfPickets, picketStation } from './pickets.ts'
 import { dayOfHeavies, dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
-import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, worthOf } from './estimate.ts'
+import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, portSeen, worthOf } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, type Proposal, type Types, type Weighing, addTypes, bolder, coveredByFighters, lengthOf, riskOrderFor, strikeAircraftNear, typesOfShips, weigh, worthAshore } from './risk.ts'
 import { gunsKnown } from '../combat/shore.ts'
@@ -20,7 +20,7 @@ import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import { carries } from '../data/lift.ts'
-import { holderNavy } from '../data/ports.ts'
+import { holderNavy, nextPort, portNow, recordNow } from '../data/ports.ts'
 import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
@@ -45,7 +45,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type CarrierGroup, carrierGroups, carrierPracticeFor, fitForward, flyingFrom, groupsWanted, leastOf, standClear } from './massing.ts'
-import { SAFE_NMI, STATION_OIL_TONS, airfields, dayOfCarriers, hourOfHunt, outOfReach } from './carriers.ts'
+import { STATION_OIL_TONS, airfields, dayOfCarriers, denying, heldFromTheAir, hourOfHunt, outOfReach } from './carriers.ts'
 
 /**
  * The theatre AI (`doc/ai.md`): each side's staff. Once a day it decides what its ships in port are to do
@@ -184,8 +184,6 @@ const OILER_ESCORTS = 2
 const ENEMY_WATERS_NMI = 300
 /** Nor is another sent to a force this soon after the one before was sunk. */
 const AFTER_A_LOSS_SECONDS = 7 * SECONDS_PER_DAY
-/** Aircraft based this near a port cover the ships in it. */
-const COVERED_FROM_NMI = 200
 /** A ship sails on an operation with at least this share of her fuel. */
 const SAIL_ABOVE_FUEL = 0.8
 /**
@@ -237,7 +235,7 @@ function portsNear(state: SimState, world: World, side: Side, at: Position): { b
   const ports: { base: BaseState; nmi: number }[] = []
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== side || !record || record.port === 'anchorage' || foughtFor(base)) continue
+    if (base.side !== side || !record || portNow(world.data, base, state.time) === 'anchorage' || foughtFor(base)) continue
     ports.push({ base, nmi: distanceNmi(at, record.position) })
   }
   return ports.sort((a, b) => a.nmi - b.nmi)
@@ -1042,7 +1040,7 @@ export function drawOut(state: SimState, world: World, missions: Mission[]): voi
     const record = data.bases[base.id]
     if (!record) continue
     if (base.side !== 'japan') {
-      if (record.port === 'fleetBase' && DEFENDERS.has(holderNavy(record, state.time) ?? '')) fleetBases.push(record.position)
+      if (portSeen(state, world, 'japan', base) === 'fleetBase' && DEFENDERS.has(holderNavy(record, state.time) ?? '')) fleetBases.push(record.position)
       continue
     }
     const carriers = fitShips(state, data, base.id, 'japan').filter(each => each.type === 'fleetCarrier' && flying.has(each.ship.id)).length
@@ -1055,7 +1053,7 @@ export function drawOut(state: SimState, world: World, missions: Mission[]): voi
   const wanted: { base: BaseState; cost: number }[] = []
   for (const base of state.bases) {
     const record = data.bases[base.id]
-    if (base.side === 'japan' || !record?.airfield || record.port === 'fleetBase' || foughtFor(base)) continue
+    if (base.side === 'japan' || !record?.airfield || portSeen(state, world, 'japan', base) === 'fleetBase' || foughtFor(base)) continue
     if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id)) continue
     const defended = nearest(record.position, fleetBases)
     const reach = nearest(record.position, lairs)
@@ -1108,7 +1106,7 @@ function rescue(state: SimState, world: World, side: Side): void {
   for (const stranded of state.taskForces) {
     if (stranded.side !== side || !(stranded.outOfFuel || stranded.awaitingOil) || coming.has(stranded.id) || stranded.rendezvous || oilerOf(state, data, stranded)) continue
     if (stranded.submerged !== undefined) continue
-    hostile ??= [...airfields(state, world, side), ...state.bases.flatMap(base => { const record = data.bases[base.id]; return base.side !== side && record && record.port !== 'anchorage' ? [record.position] : [] })]
+    hostile ??= [...airfields(state, world, side), ...state.bases.flatMap(base => { const record = data.bases[base.id]; return base.side !== side && record && portSeen(state, world, side, base) !== 'anchorage' ? [record.position] : [] })]
     if (hostile.some(at => distanceNmi(at, stranded.position) <= ENEMY_WATERS_NMI)) continue
     const name = oilerFor(stranded)
     if (state.messages.some(message => message.side === side && message.kind === 'shipSunk' && message.taskForceName === name && state.time - message.time < AFTER_A_LOSS_SECONDS)) continue
@@ -1135,18 +1133,6 @@ function rescue(state: SimState, world: World, side: Side): void {
   }
 }
 
-/** Whether a side's own aircraft hold the air over a place: more of them within reach to cover it than the enemy has within reach to strike it. */
-function heldFromTheAir(state: SimState, world: World, side: Side, at: Position): boolean {
-  let balance = 0
-  for (const squadron of state.squadrons) {
-    const field = 'baseId' in squadron.home ? world.data.bases[squadron.home.baseId]?.position : undefined
-    if (!field) continue
-    const nmi = distanceNmi(field, at)
-    if (squadron.side === side ? nmi <= COVERED_FROM_NMI : nmi < SAFE_NMI) balance += squadron.side === side ? squadron.strength : -squadron.strength
-  }
-  return balance > 0
-}
-
 /**
  * The port a force with nothing to do comes in to: the nearest with oil enough that is out of reach of the enemy's
  * aircraft and fleet, or that its side's own aircraft hold; the nearest with the oil where none is; and failing that
@@ -1163,14 +1149,16 @@ export function comingInTo(state: SimState, world: World, side: Side, at: Positi
   return (oiled.find(port => safe(port.base)) ?? oiled[0] ?? ports[0])?.base.id
 }
 
-/** Whether a base has a field to build soon and too few men to build it. */
+/** Whether a base has a field to build soon, or is a place its side made a port of or is soon to, and has too few men for it: nobody mends a field or holds a harbour with none. */
 function wantsBuilders(state: SimState, world: World, base: BaseState): boolean {
   const record = world.data.bases[base.id]
   const work = record && nextFieldWork(record, base, state.time)
-  return work !== undefined && work <= state.time + BUILDERS_AHEAD_SECONDS && !foughtFor(base) && menOf(base.garrison) < BUILDERS
+  const soon = state.time + BUILDERS_AHEAD_SECONDS
+  const port = record?.ports !== undefined && recordNow(record, base, soon) !== record
+  return (port || (work !== undefined && work <= soon)) && !foughtFor(base) && menOf(base.garrison) < BUILDERS
 }
 
-/** The men the staff leaves at a base: some at a port, none at an anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. */
+/** The men the staff leaves at a base: some at a port or a place that is to be one, none at any other anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. */
 export function keptAt(state: SimState, world: World, base: BaseState): number {
   const record = world.data.bases[base.id]
   const men = menOf(base.garrison)
@@ -1181,7 +1169,7 @@ export function keptAt(state: SimState, world: World, base: BaseState): number {
   // Where the enemy landed lately, enough to hold it if he came again with all he has in reach: all of them while that is a
   // great deal, and no more than elsewhere once he has nothing left to come with.
   const holding = lately(state, base.landedOn) ? Math.min(men, couldBringBack(state, world, base.side, base) / MEN_FOR_EACH_OVERDUE) : 0
-  return Math.max(building, hunting, holding, record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
+  return Math.max(building, hunting, holding, portNow(world.data, base, state.time) === 'anchorage' && !(record && nextPort(record, base, state.time)) ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
 }
 
 /** The men a base can give up and still be held. */
@@ -1468,18 +1456,21 @@ export function dayOfTheatre(state: SimState, world: World): void {
     // The carriers: after the enemy's, against his landings, and forward to the front.
     dayOfCarriers(state, world, side)
 
-    // A carrier raid now and then, on the nearest of the enemy's airfields, or the Panama Canal's locks.
-    // His fleet in harbour comes first, whatever other carriers are out.
+    // A carrier raid now and then, on the nearest of the enemy's airfields, or the Panama Canal's locks; before others, one
+    // that keeps the fleet out of a stocked fleet base of ours. His fleet in harbour comes first, whatever other carriers are out.
     if (state.time - state.lastRaid[side] >= RAID_EVERY_SECONDS && !raidHarbour(state, world, side) && !missions.some(mission => mission.kind === 'raid')) {
-      let best: { base: BaseState; weighed: number; reach: number } | undefined
+      let best: { base: BaseState; weighed: number; reach: number; denies: boolean } | undefined
+      const deniers = denying(state, world, side)
       for (const base of state.bases) {
         const record = data.bases[base.id]
         // Nothing is sent to strike a place where nothing is believed to be.
         if (base.side === side || !record?.airfield || raidWorth(state, world, side, base) <= 0) continue
         const reach = record.canal ? CANAL_RAID_REACH_NMI : RAID_REACH_NMI
-        const port = basesNear(state, world, side, record.position)[0]
+        // From the nearest base its carriers could stand off from it towards: one of ours may lie next door to a field that has been passed by.
+        const port = basesNear(state, world, side, record.position).find(each => each.nmi >= RAID_STANDOFF_NMI * 1.5)
+        const denies = deniers.has(base.id)
         const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : 1)
-        if (port && weighed !== undefined && port.nmi <= reach && port.nmi >= RAID_STANDOFF_NMI * 1.5 && (!best || weighed < best.weighed)) best = { base, weighed, reach }
+        if (port && weighed !== undefined && port.nmi <= reach && (!best || (denies === best.denies ? weighed < best.weighed : denies))) best = { base, weighed, reach, denies }
       }
       if (best && raid(state, world, side, best.base, best.reach)) state.lastRaid[side] = state.time
     }

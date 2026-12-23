@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 242,
     "beamM": 27.4,
-    "draughtM": 9.7
+    "draughtM": 9.7,
+    "weatherDeckM": { "forward": 19.2, "amidships": 16.2, "aft": 15.6 }
   },
   "machinery": {
     "shaftHorsepower": 112000,
@@ -125,7 +126,8 @@
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "A. Raven and J. Roberts, British Battleships of World War Two (1976), Renown class.",
     "Wikipedia, \"HMS Repulse (1916)\", and the works it cites.",
-    "M. Middlebrook and P. Mahoney, Battleship (1977): the anti-aircraft guns of Repulse in December 1941."
+    "M. Middlebrook and P. Mahoney, Battleship (1977): the anti-aircraft guns of Repulse in December 1941.",
+    "Weather deck heights (read 24 December 2026): 10.2 m above the water forward, 7.2 amidships, 6.6 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on a draught of 9.0 m, judged between light and deep. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Repulse was never rebuilt as her sister Renown was (new machinery, dual-purpose guns), so she is a class of her own here; Renown, when she reaches the chart, needs her own file. Standard displacement after the 1933-36 refit is not published consistently (Wikipedia gives 34,600 tons load; deep about 38,300) and 32,000 is an approximation. Speed as built was 31.7 knots; about 29 is the figure usually given for 1941. Endurance is the as-built figure. The deck figure is the greatest thickness over the magazines after the refit, on which sources differ (3.5 to 5.75 in); 4 in is taken. The 15-inch mountings kept their 20-degree elevation. Torpedoes: eight above-water tubes in fixed pairs; no reloads are on record. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

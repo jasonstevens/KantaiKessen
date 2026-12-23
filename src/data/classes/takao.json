@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 203.76,
     "beamM": 20.4,
-    "draughtM": 6.32
+    "draughtM": 6.32,
+    "weatherDeckM": { "forward": 12.1, "amidships": 11.2, "aft": 8.9 }
   },
   "machinery": {
     "shaftHorsepower": 130000,
@@ -134,7 +135,8 @@
     "J. Skulski, Anatomy of the Ship: The Heavy Cruiser Takao (1994), and E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
     "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun.",
     "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 47 (fischer-tropsch.org, read 22 December 2026): Atago's barbettes 3 inches at the sides and 1 1/2 fore and aft.",
-    "Navypedia (navypedia.org), \"TAKAO heavy cruisers (1932)\" (navypedia.org/ships/japan/jap_cr_takao.htm, from the Internet Archive's copy, read 22 December 2026): new bulges in 1938-39, the beam 20.7 m and the underwater protection 4.2 m deep."
+    "Navypedia (navypedia.org), \"TAKAO heavy cruisers (1932)\" (navypedia.org/ships/japan/jap_cr_takao.htm, from the Internet Archive's copy, read 22 December 2026): new bulges in 1938-39, the beam 20.7 m and the underwater protection 4.2 m deep.",
+    "Weather deck heights (read 24 December 2026): 5.8 m above the water forward, 4.9 amidships, 2.6 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Takao and Atago only, as modernised in 1938-39: bulges, a smaller bridge, four quadruple torpedo mounts with eight reloads. Their sisters Maya and Chokai were never modernised and are the class \"maya\". In December 1941 both still carried the four single 12 cm high-angle guns; the twin 12.7 cm mounts usually listed for the rebuilt ships came in the spring of 1942. The light anti-aircraft fit is taken as four twin 25 mm and two twin 13 mm mounts; the Japanese article lists four twin 13 mm after the refit and the sources do not agree. The full-load figure (15,875 tons) is Lacroix and Wells's as widely quoted and was not checked against the book. Shaft horsepower is the designed figure. The Model E turrets were built to elevate 70 degrees, though NavWeaps says 55 was the practical limit. Barbettes are 75 mm at the sides and 38 mm fore and aft. No armoured conning tower. Turret 3 stands on the forecastle deck abaft turret 2, which fires over it and turret 1. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book. The torpedo defence depth, 4.2 m, is Navypedia's for the ships as bulged in 1938-39."
 }

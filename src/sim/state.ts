@@ -45,10 +45,11 @@ import type { LandMask } from './world/landMask.ts'
  * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
  * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
  * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
- * ships were lately torpedoed by submarines; 54: special attack, whether Japan has come to it and what it has cost and done, the
- * strikes each side has flown at ships and lost by the day, and aircraft crashing into ships, 52 and 53 being other branches'); a save from another format is refused, not converted.
+ * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
+ * shafts thrown by a torpedo; 59: special attack, whether Japan has come to it and what it has cost and done, the strikes each side
+ * has flown at ships and lost by the day, and aircraft crashing into ships, the numbers between being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 54
+export const STATE_FORMAT = 59
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -170,6 +171,8 @@ export interface ShipDamage {
   doors?: { open: boolean; until: SimTime }
   /** What is torn between two compartments, in square metres, by their numbers as "3/7", the lower first. */
   torn: Record<string, number>
+  /** The engine rooms open to the sea by the tunnel of a shaft thrown out of line, which no party can stop. */
+  tunnel: number[]
   /** The seconds a party has given to making each flooded compartment's boundaries tight. */
   boundary: number[]
   /** What torpedoes and mines have cut of the hull's strength amidships: where, in metres from the bow, the share of it, and how long a hole. */

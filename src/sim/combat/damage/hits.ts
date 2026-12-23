@@ -361,7 +361,13 @@ export interface TorpedoHit {
   warned?: boolean
   /** What a carrier had aboard; left out, it is looked up. */
   readiness?: Readiness
+  /** Whether it threw a shaft, and whether that opened the shaft's tunnel, where a record says (`damageCases.ts`); left out, chance decides. */
+  shaft?: boolean
+  tunnel?: boolean
 }
+
+/** Where along her length a torpedo strikes that nothing aimed: anywhere, the bow and the stern as often as any other stretch. */
+export const torpedoAlong = (roll: number): number => roll
 
 /** The Type 93's warhead: the size of a hole goes with the two-thirds power of the charge. */
 const FULL_WARHEAD_KG = 490
@@ -379,6 +385,16 @@ const SPRUNG_M2 = 0.2
  * Houston, and not in Hambleton, La Vallette, Denver, Independence or Reno: five of ten.
  */
 const SHAFT_TEARS = 0.5
+/**
+ * Where the wing shafts and their brackets are: from here aft, about the last seventh of her length (judgement; Prince
+ * of Wales's hit, where her port outer shaft leaves the hull, is at 0.89).
+ */
+const SHAFT_RUN_FROM = 0.85
+/** The chance a hit there throws the shaft on its side, 14 of 25 told of, and that the thrown shaft opens its tunnel to the sea, two of seven (`doc/torpedo-damage-design.md`, section 10). */
+const SHAFT_THROWN = 0.5
+const TUNNEL_OPENS = 0.3
+/** The way a thrown shaft's opened tunnel leaves for the sea into its engine room, in square metres: that of a split bulkhead (judgement). */
+const TUNNEL_M2 = 0.5
 /** One hit in two opens the deck above it as well (judgement; Denver flooded at once on two decks). */
 const OPENS_UPWARDS = 0.5
 /** The chance oil from her opened bunkers takes fire: "unusual" in destroyers. */
@@ -415,6 +431,33 @@ function throwShaft(context: Context, model: ShipModel, damage: ShipDamage, sect
   if (whole !== undefined) tear(damage, holds(whole - 1), holds(whole), SPLIT_M2)
 }
 
+/**
+ * A torpedo right aft may throw the wing shaft on its side. The shaft's engines are done for, and it may open its
+ * tunnel to the sea all the way to them, as Prince of Wales's did: water no party can stop, for the hole is not in her side.
+ * Returns whether the hit was one this rule is for.
+ */
+function strikesShaft(context: Context, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, section: number, along: number, hit: TorpedoHit): boolean {
+  const shafts = shipClass.machinery.shafts
+  const sections = model.compartments.filter(c => c.kind === 'boilerRoom' || c.kind === 'engineRoom').map(c => c.section)
+  if (hit.mine || shafts < 2 || along < SHAFT_RUN_FROM || section <= Math.max(...sections)) return false
+  if (!(hit.shaft ?? roll(context) < SHAFT_THROWN)) return true
+  // Four shafts have the outer two driven from the forward engine rooms, as in Prince of Wales; fewer, from the aftermost (judgement, but for her).
+  const rooms = model.compartments.filter(c => c.kind === 'engineRoom').map(c => c.section)
+  const room = inboard(model, shafts >= 4 ? Math.min(...rooms) : Math.max(...rooms), hit.from)
+  for (const turbine of model.systems) if (turbine.kind === 'turbine' && turbine.compartment === room.index) damage.systems[turbine.index] = 0
+  const side = hit.from === 'port' ? 'Port' : 'Starboard'
+  if (!(hit.tunnel ?? roll(context) < TUNNEL_OPENS)) {
+    note(context.state, damage, `${side} shaft thrown out of line.`)
+    return true
+  }
+  note(context.state, damage, `${side} shaft thrown out of line, and its tunnel open to the sea as far as the engine room.`)
+  openToSea(damage, room.index, TUNNEL_M2)
+  if (!damage.tunnel.includes(room.index)) damage.tunnel.push(room.index)
+  // The next machinery space abaft floods from it: Prince of Wales's Y boiler room.
+  if (sections.includes(room.section + 1)) tear(damage, room.index, inboard(model, room.section + 1, hit.from).index, SPLIT_M2)
+  return true
+}
+
 /** A torpedo explodes against a ship's side, or a mine under her. */
 export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoHit): void {
   const { state, world } = context
@@ -445,7 +488,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
     springBulkheads(model, damage, section, along, hit.warheadKg, at => inboard(model, at, hit.from))
   } else if (!opened && load > 0.8) tear(damage, outer.index, inner.index, (0.3 * (load - 0.8)) / 0.5)
 
-  if (opened) throwShaft(context, model, damage, section, along, hit.from)
+  if (!strikesShaft(context, shipClass, model, damage, section, along, hit) && opened) throwShaft(context, model, damage, section, along, hit.from)
 
   if (!cutGirder(context, ship, model, damage, along, hit.warheadKg)) return
   if (opened && inner.kind === 'magazine' && !damage.deliberate.includes(inner.index)) {

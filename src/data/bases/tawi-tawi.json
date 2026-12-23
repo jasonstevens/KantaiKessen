@@ -22,6 +22,17 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-05-14",
+      "navy": "japan",
+      "port": "harbour",
+      "begun": "1944-05-14",
+      "repairs": "anchorage",
+      "fix": "estimated",
+      "why": "The Mobile Fleet gathered there for the decisive battle."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "generated"
@@ -39,6 +50,9 @@
   "sources": [
     "Position checked against Wikipedia, \"Bongao\" (https://en.wikipedia.org/wiki/Bongao): 5.029, 119.773, 2 nautical miles away.",
     "Wikipedia, \"Tawi-Tawi\" (https://en.wikipedia.org/wiki/Tawi-Tawi): the landing on Sanga Sanga on 2 April 1945.",
-    "Still from memory, with no source found: the kind of port it was, the days it changed hands, its airfield and the day it was usable: UNSURE."
-  ]
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands, its airfield and the day it was usable: UNSURE.",
+    "Ports: Combined Fleet, Yamato's record of movement (http://www.combinedfleet.com/yamato.htm), opened 23 December 2026: at Tawi-Tawi from 14 May 1944, with stores from Kitakami Maru; she left on 10 June.",
+    "Ports: Combined Fleet, Taiho's record of movement (http://www.combinedfleet.com/Taiho.htm), opened 23 December 2026: there from 15 May to 13 June 1944."
+  ],
+  "notes": "Ports: That it kept a harbour's stocks as Japan's is a judgement: the sources name the ships and not the stores. Nothing was built there, so it repairs as an anchorage does, and it is counted from the day the fleet came."
 }

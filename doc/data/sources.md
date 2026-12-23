@@ -1406,6 +1406,44 @@ Emirau and Port Moresby. The other 230 are generated from the kind of port by `s
 found and not used, being of ports built or worked up later: Okinawa's 22,200 measurement tons a day in the spring of
 1945, and Biak's 4,073 on its best day, from a few hundred in its first weeks.
 
+### Ports by date (23 December 2026)
+
+What sixteen bases became, and when (`ports` in their files; the rule is in `doc/simulation/logistics.md`, "Bases that grow").
+Every day is from a page opened that day and named in the file: W. R. Carter's *Beans, Bullets, and Black Oil* and the Bureau of Yards and Docks'
+*Building the Navy's Bases in World War II* on HyperWar, Combined Fleet's records of movement for the Japanese ships, and Wikipedia for one
+dock. "Estimated" marks a day or a kind of port that is a judgement; the file's notes say why.
+
+| Base | From | Port | Repairs as | Tanks | Day |
+|---|---|---|---|---|---|
+| Nouméa | 1942-11-08 | fleet base | harbour, docks to 3,500 t | 56,000 t | estimated |
+| Espiritu Santo | 1943-07-31 | fleet base | harbour, docks to 18,000 t | 75,000 t | estimated |
+| Espiritu Santo | 1943-12-31 | fleet base | fleet base, docks to 80,000 t | 75,000 t | recorded |
+| Milne Bay | 1943-12-31 | harbour | harbour |  | recorded |
+| Majuro | 1944-02-13 | fleet base | harbour, docks to 3,500 t |  | recorded |
+| Lingga Roads | 1944-02-21 | harbour | anchorage |  | estimated |
+| Tulagi | 1944-03-15 | harbour | harbour, docks to 3,500 t | 42,000 t | recorded |
+| Kwajalein | 1944-03-17 | harbour | harbour, docks to 2,000 t |  | recorded |
+| Manus | 1944-04-22 | harbour | harbour |  | recorded |
+| Tawi-Tawi | 1944-05-14 | harbour | anchorage |  | estimated |
+| Eniwetok | 1944-06-03 | fleet base | harbour, docks to 3,500 t |  | recorded |
+| Manus | 1944-08-26 | fleet base | harbour, docks to 18,000 t | 95,000 t | recorded |
+| Kwajalein | 1944-09-30 | harbour | harbour, docks to 2,000 t | 51,000 t | estimated |
+| Hollandia | 1944-10-07 | harbour | harbour, docks to 3,500 t | 15,000 t | recorded |
+| Manus | 1944-10-12 | fleet base | fleet base, docks to 90,000 t | 95,000 t | recorded |
+| Ulithi | 1944-10-14 | fleet base | harbour, docks to 3,500 t |  | recorded |
+| Brunei Bay | 1944-10-20 | harbour | anchorage |  | estimated |
+| Leyte Gulf | 1944-12-25 | harbour | harbour, docks to 3,500 t |  | recorded |
+| Guam | 1945-02-19 | fleet base | fleet base, docks to 90,000 t | 68,000 t | estimated |
+| Saipan | 1945-02-28 | harbour | harbour | 22,700 t | estimated |
+| Leyte Gulf | 1945-05-24 | fleet base | harbour, docks to 90,000 t |  | estimated |
+
+- Which kind of port each was is always a judgement: the sources give ships, tanks and docks, not the game's three kinds.
+- Oil in barrels is turned to tons at 6.6 to the ton. Tanks are left out where the oil lay in storage tankers, and the base then has its kind of port's room.
+- Japan's three are the lagoons its fleet lay in. The sources name the ships and say nothing of stores, so a harbour's stocks there are a judgement,
+  and so is counting them from the day the fleet came. Truk was a fleet base from the start and has no entry.
+- Not found: the day Manus, Majuro or Eniwetok first took in a dock, by name; when Kwajalein's tanks on Bigej were filled; and anything for Japan's
+  own repairs at Lingga. Funafuti, Efate, Tongatapu and Kossol Roads also served the fleet and have no entry.
+
 ### Landing vehicles (22 December 2026)
 
 `craft/lvt.json` and `craft/daihatsu.json` are from Wikipedia's articles on each. The six flotillas of tractors are the
@@ -1433,3 +1471,21 @@ Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, a
 `dimensions.depthM` in 82 class files. American: the navy's booklets of general plans on the Internet Archive (`https://archive.org/details/dd390bogp1944` and the like,
 public domain), read or measured sheet by sheet; Houston's damage report for the Cleveland class. Japanese: the Japanese Wikipedia's class articles, which quote the navy's tables of particulars. Which are printed, which
 measured, and what wasn't found: `doc/damage-design.md`, section 14.
+
+## Weather decks (24 December 2026)
+
+`dimensions.weatherDeckM` in 50 class files is the height above the keel, in metres, of the deck that keeps the sea out: forward, amidships and aft. Nothing in the
+game reads it yet. Hull depths (`depthM`) for the classes that lacked them and for which one was found went in with it. Each file says how its own were read:
+
+| How | Classes | Good to |
+| --- | --- | --- |
+| Heights printed on the navy's midship section | Lexington, Saratoga | exact amidships; which deck is the weather deck is judged |
+| Measured on the inboard profile of the navy's booklet of general plans (Internet Archive, public domain), by its frames or by a depth already known | Colorado, Essex, Iowa, Nevada, New Mexico, Northampton, Pennsylvania, Pensacola, Portland, Tennessee, Wasp, West Virginia | about a foot |
+| Printed hull depth, quoted by the Japanese Wikipedia from the navy's tables, and the ends from the outline in `art/plans` | Fuso, Ise, Nagato, Yamato | the depth exact, the ends about half a metre |
+| Measured on the outline in `art/plans` alone, laid on a draught | Aoba, Ark Royal, Furutaka, Illustrious, King George V, Kongo, Maya, Mogami, Myoko, Nelson, North Carolina, Renown, Repulse, Revenge, Rodney, Shokaku, Taiho, Takao, Tone, Warspite | about half a metre, and no better than the outline |
+
+The outlines were checked where a depth is printed: aft, Nagato, Fuso and Ise agree with it; Kongo's stands 1.7 m too high, so the printed figure is used; Yamato's is cut above
+the waterline, so only its differences are. Akagi (16.97 m, as built) and Kaga (15.45 m) have a depth and no weather deck.
+
+**Not found:** a printed depth for any British class; the ends of the New Orleans (the drawing's scale is uncertain), South Dakota and Yorktown classes; the British
+heavy cruisers; Hiryu, Soryu, Unryu and Hiyo; the light and escort carriers; the ends of the light cruisers and destroyers; New York and Wyoming.

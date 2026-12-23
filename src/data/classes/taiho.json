@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 260.6,
     "beamM": 27.7,
-    "draughtM": 9.67
+    "draughtM": 9.67,
+    "weatherDeckM": { "forward": 22.0, "amidships": 17.3, "aft": 16.8 }
   },
   "machinery": {
     "shaftHorsepower": 160000,
@@ -81,7 +82,8 @@
     "Wikipedia (Japanese), \"大鳳 (空母)\", and the works it cites (read 22 December 2026): 29,300 tons standard and 37,268 full load as built, 260.6 m, draught 9.67 m, eight boilers and four turbine sets, 160,000 shp, 33.3 knots, 5,700 tons of oil, 10,000 nmi at 18 knots; six twin 10 cm, seventeen triple and 25 movable single 25 mm; flight deck 75 mm CNC on 20 mm, machinery belt 55 mm, belt 55 to 165 mm, lower hangar deck 32 mm CNC on 16 mm; 2,038 on her establishment at completion.",
     "Navypedia (navypedia.org), \"TAIHO aircraft carrier (1944)\" (navypedia.org/ships/japan/jap_cv_taiho.htm, from the Internet Archive's copy, read 22 December 2026): belt 55 mm and 165 to 150 mm abreast the magazines; lower hangar deck 48 mm, 90 mm over the magazines; flight deck 257.5 x 29.9 m; two hangars, two lifts.",
     "Wikipedia, \"Japanese aircraft carrier Taihō\", and the works it cites (read 22 December 2026): 10,000 nmi at 18 knots (Ahlberg and Lengerer, p. 5); 17 triple 25 mm and about 25 portable singles.",
-    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): a metacentric height of 2.13 m."
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): a metacentric height of 2.13 m.",
+    "Weather deck heights (read 24 December 2026): forward the flight deck, to which her bow is plated, 7.6 m above the water amidships and 7.1 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; scaled to the 22.00 m to the flight deck's side in the Japanese Wikipedia's article on her (read 24 December 2026) and laid on the draught in this file. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Belt and deck are the greatest thicknesses, abreast and over the magazines; over the machinery they were 55 and 48 mm. The mission's table gives 100 mm for the armoured deck and 8,000 nmi at 18 knots, from its informants' memory; the Japanese design figures are followed. The flight deck is the armour alone (75 mm, over about 150 x 20 m of it), on 20 mm plating. Aircraft (65) is a figure among those given: 53 as designed, 59 to 64 in June 1944."
 }

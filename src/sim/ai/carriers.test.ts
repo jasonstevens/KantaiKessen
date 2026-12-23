@@ -10,6 +10,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { carriersIn, dayOfCarriers } from './carriers.ts'
 import { timeOfDate } from '../data/check.ts'
 import { notePlan } from './plans.ts'
+import { dayOfOilers } from './stations.ts'
 import { CARRIERS_FROM_NMI, drawOut, hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
@@ -226,6 +227,92 @@ describe('the staff\'s carriers', () => {
     const to = lying(true)
     expect(to).toBeDefined()
     expect(distanceNmi(at(to!), at('lae'))).toBeLessThanOrEqual(CARRIERS_FROM_NMI)
+  })
+
+  it('move up to a lagoon that has become a base for the fleet, once it is stocked and while it is safe', () => {
+    const opening = createWar(world, '1941-12-08', 4)
+    inPort(opening, 'enterprise', 'pearl-harbor')
+    /** Where they are sent in March 1944, with the Marshalls taken in February. */
+    const sent = ({ oilTons = 100_000, time = '1944-03-01', his = 0, ours = 0, from = 'pearl-harbor' } = {}): string | undefined => {
+      const state = structuredClone(opening)
+      state.ships.forEach(ship => { if (ship.base === 'pearl-harbor') ship.base = from })
+      state.bases.find(base => base.id === from)!.oilTons = 150_000
+      state.time = timeOfDate(time)
+      for (const id of ['eniwetok', 'kwajalein', 'majuro']) Object.assign(state.bases.find(base => base.id === id)!, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [{ unitId: 'test', men: 1000 }] })
+      for (const base of state.bases) delete base.ashore
+      state.bases.find(base => base.id === 'majuro')!.oilTons = oilTons
+      state.estimates.allies.fields = his > 0 ? { maloelap: { aircraft: his, asOf: state.time } } : {}
+      state.estimates.allies.groups = []
+      const squadron = state.squadrons.find(each => each.side === 'allies' && 'baseId' in each.home)!
+      state.squadrons = state.squadrons.filter(each => each.side === 'allies' && 'shipId' in each.home)
+      if (ours > 0) state.squadrons.push({ ...squadron, id: state.nextId++, strength: ours, home: { baseId: 'majuro' } })
+      dayOfCarriers(state, world, 'allies')
+      const force = state.taskForces.find(taskForce => taskForce.shipIds.includes('enterprise'))
+      return force?.mission?.kind === 'retire' ? force.mission.base : undefined
+    }
+    expect(sent()).toBe('majuro')
+    // From a port by a front as busy, but further from what is to be taken next.
+    expect(sent({ from: 'espiritu-santo' })).toBe('majuro')
+    expect(sent({ oilTons: 3000 })).not.toBe('majuro')
+    // The day before it was a base it is a bare anchorage, whatever oil lies there.
+    expect(sent({ time: '1944-02-12' })).not.toBe('majuro')
+    // His aircraft next door keep them out, unless more of ours cover the place.
+    expect(sent({ his: 40 })).not.toBe('majuro')
+    expect(sent({ his: 40, ours: 60 })).toBe('majuro')
+  })
+
+  it('are followed by an oiler to the lagoon they have moved up to, and no ship is ordered twice', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    inPort(state, 'enterprise', 'pearl-harbor')
+    state.time = timeOfDate('1944-03-01')
+    for (const id of ['eniwetok', 'kwajalein', 'majuro']) Object.assign(state.bases.find(base => base.id === id)!, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [{ unitId: 'test', men: 1000 }] })
+    for (const base of state.bases) {
+      delete base.ashore
+      base.shipping = {}
+    }
+    for (const id of ['majuro', 'pearl-harbor']) state.bases.find(base => base.id === id)!.oilTons = 150_000
+    Object.assign(state.estimates.allies, { fields: {}, groups: [] })
+    state.squadrons = state.squadrons.filter(each => each.side === 'allies' && 'shipId' in each.home)
+    // The staff's day: its oilers, then its carriers.
+    const day = (): void => {
+      dayOfOilers(state, world, 'allies')
+      dayOfCarriers(state, world, 'allies')
+    }
+    const forces = (): TaskForce[] => state.taskForces.filter(each => each.side === 'allies' && each.mission?.kind === 'retire' && each.mission.base === 'majuro')
+    day()
+    const carriers = forces().find(each => each.shipIds.includes('enterprise'))!
+    expect(carriers).toBeDefined()
+    enterPort(state, world, carriers, state.bases.find(base => base.id === 'majuro')!)
+    const oilers = (id: string): boolean => classOf(world.data, id)?.type === 'oiler'
+    // Any oiler it brought is taken away, so that one is wanted.
+    for (const ship of state.ships) if (ship.base === 'majuro' && oilers(ship.id)) ship.base = 'pearl-harbor'
+    day()
+    day()
+    // One is sent to them; carriers that follow may bring their own.
+    expect(forces().filter(each => each.shipIds.every(oilers))).toHaveLength(1)
+    expect(state.ships.find(ship => ship.id === 'enterprise')!.base).toBe('majuro')
+    const out = state.taskForces.flatMap(each => each.shipIds)
+    expect(new Set(out).size).toBe(out.length)
+  })
+
+  it('of Japan move up to their lagoons by the same rule', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    inPort(state, 'akagi', 'kure')
+    state.time = timeOfDate('1944-06-01')
+    for (const base of state.bases) delete base.ashore
+    // The Philippines and the Indies are Japan's, and the enemy has just taken Biak and Wakde.
+    for (const [id, record] of Object.entries(world.data.bases)) {
+      const side = record.owners.findLast(owner => timeOfDate(owner.from) <= state.time)?.side
+      const base = state.bases.find(each => each.id === id)
+      if (base && side) base.side = side
+    }
+    for (const id of ['biak', 'wakde']) Object.assign(state.bases.find(base => base.id === id)!, { side: 'allies', taken: state.time })
+    for (const base of state.bases) base.oilTons = base.id === 'tawi-tawi' || base.id === 'kure' ? 30_000 : 0
+    state.estimates.japan.fields = {}
+    state.estimates.japan.groups = []
+    dayOfCarriers(state, world, 'japan')
+    const force = state.taskForces.find(taskForce => taskForce.shipIds.includes('akagi'))
+    expect(force?.mission).toMatchObject({ kind: 'retire', base: 'tawi-tawi' })
   })
 
   it('keep to the ports of their own navy\'s command', () => {

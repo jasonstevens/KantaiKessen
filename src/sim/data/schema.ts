@@ -222,8 +222,8 @@ export const classSchema = z.strictObject({
   /** The state these figures describe: classes rebuilt between the wars are given as they went to war. */
   asOf: date,
   displacement: z.strictObject({ standardTons: z.number().positive(), fullLoadTons: z.number().positive() }),
-  /** `depthM` is the hull's, from the keel to the main deck (a carrier's hangar deck) at the side amidships, where a source gives it. The damage model doesn't use it yet (`doc/damage-design.md`, section 14). */
-  dimensions: z.strictObject({ lengthM: z.number().positive(), beamM: z.number().positive(), depthM: z.number().positive().optional(), draughtM: z.number().positive() }),
+  /** `depthM` is the hull's, from the keel to the main deck (a carrier's hangar deck) at the side amidships, where a source gives it. `weatherDeckM` is the height above the keel of the deck that keeps the sea out, at three points. The damage model uses neither yet (`doc/torpedo-damage-design.md`, sections 7 and 11). */
+  dimensions: z.strictObject({ lengthM: z.number().positive(), beamM: z.number().positive(), depthM: z.number().positive().optional(), draughtM: z.number().positive(), weatherDeckM: z.strictObject({ aft: z.number().positive(), amidships: z.number().positive(), forward: z.number().positive() }).optional() }),
   machinery: z.strictObject({
     shaftHorsepower: z.number().positive(),
     shafts: z.number().int().min(1).max(4),
@@ -744,18 +744,45 @@ export const FIELD_SURFACES = [
   'steelMat',
 ] as const
 
+/** The kinds of port, by the room, stocks and repairs they have. One per line, in name order. */
+export const PORT_KINDS = [
+  'anchorage',
+  'fleetBase',
+  'harbour',
+] as const
+
 export const baseSchema = z.strictObject({
   name: z.string().min(1),
   /** Where ships lie: a point on water open to the sea in the land mask. */
   position,
   /** Who held it from each date, the first entry on or before 8 December 1941. */
   owners: z.array(z.strictObject({ from: date, side, navy })).min(1),
-  /** One per line, in name order. */
-  port: z.enum([
-    'anchorage',
-    'fleetBase',
-    'harbour',
-  ]),
+  /** What it was when the war opened, or all the war where it has no `ports`. */
+  port: z.enum(PORT_KINDS),
+  /**
+   * What the place grew into while a side held it, in date order (`data/ports.ts`): the kind of port it was from a day,
+   * for the navy whose work it was. The war's score keeps the base's own `port`, so history's ledger doesn't move.
+   */
+  ports: z.array(z.strictObject({
+    /** The day it had this in history. A base taken later than in history has it as long after it was taken as history did, and never sooner. */
+    from: date,
+    navy,
+    port: z.enum(PORT_KINDS),
+    /** The day that is counted from: work on it began. Left out, the day its side took the base. */
+    begun: date.optional(),
+    /** The kind of port it repairs ships as, where that is less than its room: a lagoon with repair ships and no yard. */
+    repairs: z.enum(PORT_KINDS).optional(),
+    /** The largest ship its docks could lift, in tons. */
+    dockTons: z.number().positive().optional(),
+    /** The oil its tanks held, in tons. */
+    depotTons: z.number().positive().optional(),
+    /** How cargo goes ashore from then, where that isn't what its kind of port gives. */
+    unloading: z.strictObject({ over: z.enum(UNLOADING_OVER), tonsPerDay: z.number().positive(), oilTonsPerDay: z.number().positive().optional() }).optional(),
+    /** "recorded" where an opened source gives the day; "estimated" where the day or the kind is a judgement. */
+    fix: z.enum(['estimated', 'recorded']),
+    /** What it had by then, in a sentence. */
+    why: z.string().min(1),
+  })).min(1).optional(),
   /**
    * The ground a fight for it is on: its kind, and the fortified defences prepared there, by whose men they were and
    * the day they are counted from (left out, before the war opened). It describes the place and never how a fight went.
@@ -770,11 +797,13 @@ export const baseSchema = z.strictObject({
   water: z.enum(['outside']).optional(),
   /**
    * How cargo goes ashore there, and the tons of it in a day the port could work: at its wharves, by lighter from an
-   * anchorage, or over a beach. The earliest rate the record gives, as what its holders built there later is not modelled.
+   * anchorage, or over a beach. The earliest rate the record gives; what its holders built there later is in `ports`.
    */
   unloading: z.strictObject({
     over: z.enum(UNLOADING_OVER),
     tonsPerDay: z.number().positive(),
+    /** The oil it could take in a day, where that isn't what it goes in over gives (`logistics/unloading.ts`). */
+    oilTonsPerDay: z.number().positive().optional(),
     /** "recorded" where an opened source gives the rate; "estimated" where worked out from one; "generated" from the port's kind (`scripts/buildGround.ts`). */
     fix: z.enum(['estimated', 'generated', 'recorded']),
   }),

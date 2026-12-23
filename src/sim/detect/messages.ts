@@ -14,6 +14,7 @@ export const MESSAGE_KINDS = [
   'airfieldBuilt',
   'baseBombed',
   'baseCaptured',
+  'baseGrown',
   'baseLost',
   'battleBegins',
   'battleEnds',

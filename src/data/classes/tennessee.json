@@ -11,7 +11,8 @@
     "lengthM": 190.2,
     "beamM": 29.7,
     "depthM": 14.1,
-    "draughtM": 9.2
+    "draughtM": 9.2,
+    "weatherDeckM": { "forward": 16.6, "amidships": 16.5, "aft": 14.1 }
   },
   "machinery": {
     "shaftHorsepower": 28600,
@@ -122,7 +123,8 @@
     "Wikipedia, \"USS Tennessee (BB-43)\": eight 0.50 in machine guns from about 1935 and two 3 in guns put back in 1940.",
     "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
     "NavWeaps (navweaps.com), \"USA 14\"/50 (35.6 cm) Mark 7, Mark 11 and Mark B\" (WNUS_14-50_mk11.php): California rearmed in the 1930s and Tennessee in 1942; 30 degrees of elevation, 100 rounds a gun.",
-    "US Navy, \"U.S.S. Tennessee BB-43, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb43bogp1945 (read 23 December 2026): about 46 ft 5 in from the base line to the main deck amidships, measured by the frames."
+    "US Navy, \"U.S.S. Tennessee BB-43, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb43bogp1945 (read 23 December 2026): about 46 ft 5 in from the base line to the main deck amidships, measured by the frames.",
+    "US Navy, \"U.S.S. Tennessee BB-43, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb43bogp1945 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: 54 ft forward and amidships (the upper deck), 46 ft aft (the main deck)."
   ],
   "notes": "Tennessee and California before their wartime rebuilding: unlike the older classes they were never modernised between the wars, so the figures are largely as built, with the anti-aircraft guns added since. Displacement is normal and full load as built; by 1941 they were heavier (37,948 tons at emergency load). Fuel and endurance are with full emergency oil. Crew is the as-built complement; the wartime complement in 1941 was larger and was not found. Engine rooms are the two turbo-generator rooms; the four motors were in three rooms abaft them. The second catapult (on turret 3) is recorded for Tennessee from the early 1930s and is assumed for California. The 3 in/50 and 0.50 in counts are Tennessee's; California's were not found. Tennessee still had 14 in/50 Mark 4 guns in December 1941 (NavWeaps: rearmed in 1942), with a 1,400 lb shell; the class is given the Mark 7 that California had. The depth of the torpedo defence (17 ft 3 in) is as remembered from Friedman and was not re-read for this file. Turret stations are judged from profile drawings, not measured from plans."
 }

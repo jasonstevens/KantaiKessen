@@ -1,6 +1,7 @@
 import type { CraftKind } from '../sim/data/schema.ts'
 import type { Fate, Navy, ShipType } from '../sim/data/schema.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
+import type { BaseView } from '../sim/view.ts'
 
 /** One per line, in name order. */
 export const SHIP_TYPE_LABELS: Record<ShipType, { one: string; many: string }> = {
@@ -77,6 +78,13 @@ export const SHIP_PREFIXES: Record<Navy, string> = {
   netherlands: 'HNLMS',
   newZealand: 'HMNZS',
   unitedStates: 'USS',
+}
+
+/** The kinds of port. One per line, in name order. */
+export const PORT_LABELS: Record<BaseView['port'], string> = {
+  anchorage: 'Anchorage',
+  fleetBase: 'Fleet base',
+  harbour: 'Harbour',
 }
 
 export const SIDE_LABELS: Record<Side, string> = {

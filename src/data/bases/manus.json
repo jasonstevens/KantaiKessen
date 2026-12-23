@@ -22,6 +22,42 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-04-22",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "fix": "recorded",
+      "why": "Task Force 58's oilers filled there, and an ammunition ship lay there."
+    },
+    {
+      "from": "1944-08-26",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "repairs": "harbour",
+      "dockTons": 18000,
+      "depotTons": 95000,
+      "unloading": {
+        "over": "wharves",
+        "tonsPerDay": 10000
+      },
+      "fix": "recorded",
+      "why": "The Third Fleet's oilers were based on it, and the carriers followed within the week."
+    },
+    {
+      "from": "1944-10-12",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "dockTons": 90000,
+      "depotTons": 95000,
+      "unloading": {
+        "over": "wharves",
+        "tonsPerDay": 10000
+      },
+      "fix": "recorded",
+      "why": "The sectional dock ABSD-2 took in battleships."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -41,7 +77,11 @@
     "Wikipedia, \"Momote Airport\" (https://en.wikipedia.org/wiki/Momote_Airport) and J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/index.html), pp. 316-350: the landing of 29 February 1944, Momote taken on 2 March and flown from within days.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 295-298 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html): the base built there.",
     "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
-    "Ground: Wikipedia, \"Admiralty Islands campaign\" (https://en.wikipedia.org/wiki/Admiralty_Islands_campaign), opened 22 December 2026: a mountainous interior under thick rainforest, and mangrove swamp along the shore."
+    "Ground: Wikipedia, \"Admiralty Islands campaign\" (https://en.wikipedia.org/wiki/Admiralty_Islands_campaign), opened 22 December 2026: a mountainous interior under thick rainforest, and mangrove swamp along the shore.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 13 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-13.html), opened 23 December 2026: Task Force 58's oilers refilled at Seeadler Harbour on 22 April 1944.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 17 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-17.html), opened 23 December 2026: the Third Fleet's oilers arrived on 26 and 31 August 1944, and 4,150,000 barrels of fuel oil were ordered there for September.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 26 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html), opened 23 December 2026: the tank farm begun on 23 June 1944, in the end sixty-three tanks of 10,000 barrels; its piers; and floating docks of 18,000, 70,000 and 100,000 tons.",
+    "Ports: Wikipedia, \"USS AFDB-2\" (https://en.wikipedia.org/wiki/USS_AFDB-2), opened 23 December 2026: the dock put together at Espiritu Santo by 13 September 1944 and moved to Seeadler Harbour, where she repaired Mississippi on 12 October."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day Momote opened under Japan was not found: UNSURE."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day Momote opened under Japan was not found: UNSURE. Ports: Its rate of unloading as a fleet base is that of its kind of port."
 }

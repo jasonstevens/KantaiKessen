@@ -5,6 +5,7 @@ import { STALE_SECONDS, type Weighing, doubted, weigh } from '../ai/risk.ts'
 import type { Flight } from '../air/types.ts'
 import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
+import { timeOfDate } from '../data/check.ts'
 import type { ShipType } from '../data/schema.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { SimState } from '../state.ts'
@@ -353,6 +354,25 @@ describe('what a plan held back rests on', () => {
       expect(looks()).toBe(1 + Math.floor(day / 3))
     }
     expect(state.looks.every(out => out.staff)).toBe(true)
+  })
+
+  it('has the staff count the aircraft on a field that keeps the carriers out of a fleet base of its own', () => {
+    const looks = (his: number, ours: number, oilTons = 100_000): number => {
+      const state = war()
+      state.time = timeOfDate('1944-03-01')
+      Object.assign(state.bases.find(base => base.id === 'majuro')!, { side: 'allies', taken: timeOfDate('1944-01-31'), oilTons })
+      const boats = state.squadrons.find(each => each.side === 'allies' && world.data.aircraft[each.aircraft]?.role === 'flyingBoat')!
+      const fighters = state.squadrons.find(each => each.side === 'allies' && world.data.aircraft[each.aircraft]?.role === 'fighter')!
+      state.squadrons.push({ ...boats, id: state.nextId++, home: { baseId: 'majuro' }, strength: 6, servicing: [] }, { ...fighters, id: state.nextId++, home: { baseId: 'majuro' }, strength: ours, servicing: [] })
+      state.estimates.allies.fields = { maloelap: { aircraft: his, asOf: state.time } }
+      dayOfLooks(state, world)
+      return state.looks.filter(out => out.side === 'allies' && out.baseId === 'maloelap').length
+    }
+    expect(looks(40, 0)).toBe(1)
+    // Not where nothing is thought to be, where our own hold the air, or for a base with no oil for carriers.
+    expect(looks(0, 0)).toBe(0)
+    expect(looks(40, 60)).toBe(0)
+    expect(looks(40, 0, 1000)).toBe(0)
   })
 
   it('is not looked for where nothing can reach it', () => {

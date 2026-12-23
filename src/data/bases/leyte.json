@@ -22,6 +22,30 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-12-25",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "dockTons": 3500,
+      "fix": "recorded",
+      "why": "The Naval Operating Base was set up, and repair ships and a small floating dock lay in San Pedro Bay."
+    },
+    {
+      "from": "1945-05-24",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "repairs": "harbour",
+      "dockTons": 90000,
+      "unloading": {
+        "over": "lighters",
+        "tonsPerDay": 2500,
+        "oilTonsPerDay": 20000
+      },
+      "fix": "estimated",
+      "why": "The main body of Service Squadron Ten had moved there from Ulithi, and the sectional dock ABSD-5 had begun work at Manicani."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -40,6 +64,9 @@
     "Wikipedia, \"Tacloban\" (https://en.wikipedia.org/wiki/Tacloban): the landing of 25 May 1942.",
     "Wikipedia, \"Leyte–Samar Naval Base\" (https://en.wikipedia.org/wiki/Leyte–Samar_Naval_Base) and https://www.ibiblio.org/hyperwar/USA/USA-P-Return/index.html, M. H. Cannon, Leyte: The Return to the Philippines: the landing of 20 October 1944.",
     "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
-    "Ground: Wikipedia, \"Battle of Leyte\" (https://en.wikipedia.org/wiki/Battle_of_Leyte), opened 22 December 2026: a heavily forested mountain range between two plains."
-  ]
+    "Ground: Wikipedia, \"Battle of Leyte\" (https://en.wikipedia.org/wiki/Battle_of_Leyte), opened 22 December 2026: a heavily forested mountain range between two plains.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 22 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-22.html), opened 23 December 2026: repair ships and the dock ARD-19 at San Pedro Bay in December 1944.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 29 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-29.html), opened 23 December 2026: Naval Operating Base, Leyte Gulf, established on 25 December 1944; Service Squadron Ten's tows from Ulithi arriving on 13 and 24 May 1945; ABSD-5 beginning limited operations at Manicani in May."
+  ],
+  "notes": "Ports: Leyte and Samar are one base here. Its rate for oil is a judgement from what Ulithi issued in a month."
 }

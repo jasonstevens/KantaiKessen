@@ -1192,7 +1192,7 @@ Steps 1 to 6 and 8 to 12 are built; step 7, the interface, is mocked up in `mock
 in `doc/simulation/air.md`, `doc/ai.md` ("Special attack" in both), `doc/simulation/damage.md` ("Aircraft that crash into ships"), `doc/admirals.md`
 ("Strain and the record") and `doc/simulation/logistics.md`; what the benches gave is in `doc/verification.md`, "Special attack". The files are
 `src/sim/air/special.ts`, `specialStaff.ts`, `specialDefence.ts` and `crash.ts`, `src/sim/combat/damage/crash.ts` and `src/sim/ai/pickets.ts`.
-`STATE_FORMAT` is 54.
+`STATE_FORMAT` is 59.
 
 Where it differs from the sections above, all Claude's calls:
 
