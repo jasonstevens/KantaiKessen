@@ -16,7 +16,7 @@ import { classOf } from '../src/sim/logistics/fuel.ts'
 import { tick } from '../src/sim/step.ts'
 import type { Side } from '../src/sim/unit/taskForce.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
-import { standing } from '../src/sim/war/score.ts'
+import { scoreOf } from '../src/sim/war/scoreTool.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const days = Number(process.argv[2] ?? 150)
@@ -136,7 +136,7 @@ function month(): void {
   console.log(`  At home: oil ${k(home.reduce((sum, base) => sum + base.oilTons, 0))}, supplies ${k(home.reduce((sum, base) => sum + base.suppliesTons, 0))}; ${home.map(base => at(base.id)).join(', ')}`)
   console.log(`  Abroad: ${ABROAD.map(at).join(', ')}; port-days with ships short of oil ${[...hungry].map(([id, spent]) => `${id} ${(spent / 24).toFixed(1)}`).join(', ') || 'none'}`)
   for (const side of ['allies', 'japan'] as const) console.log(`  ${side} merchant ships lost: ${lost[side].ships}, ${k(lost[side].gross)} gross; by submarines ${lost[side].bySubs}, ${k(lost[side].subGross)}`)
-  console.log(`  Submarines lost so far: allies ${boatsLost.allies}, japan ${boatsLost.japan}; standing on all losses ${JSON.stringify((({ score, basesScore, shipsScore }) => ({ score, basesScore, shipsScore }))(standing(state, world, 'japan', true)))}`)
+  console.log(`  Submarines lost so far: allies ${boatsLost.allies}, japan ${boatsLost.japan}; standing on all losses ${JSON.stringify((({ score, basesScore, shipsScore }) => ({ score, basesScore, shipsScore }))(scoreOf(state, world, 'japan', true)))}`)
   monthFrom = state.time
   hours = ships = gross = forces = loadedShips = 0
   hungry.clear()

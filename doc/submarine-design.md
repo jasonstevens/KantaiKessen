@@ -30,8 +30,9 @@ Four. Each has the default this design takes if there is no answer.
      your yes.
    - **The user's answer, 23 December 2026: "yes to home trade".** Built that day, with the sailings of 4.12: section
      4.17 says what was built otherwise than designed, and `doc/simulation/logistics.md` ("The home islands' trade") the
-     rules. Call 2 is not answered: the user is questioning having a score at all, and nothing was built for it.
-2. **Should merchant shipping sunk count in the score?** The score counts bases and warships. A side could lose its
+     rules.
+2. **Should merchant shipping sunk count in the score?** (No longer a call for the player's game: the user took the score out of the game on 23 December 2026 (`doc/simulation/war.md`),
+   and it is now a tool for the scripts.) The score counts bases and warships. A side could lose its
    whole merchant fleet and the standing would not move.
    - **Recommended: yes.** Japan's tonnage lost is set beside history's for the same date (the record has it by year)
      and counts one point for each 50,000 gross tons ahead or behind, so a million tons is worth two fleet carriers.

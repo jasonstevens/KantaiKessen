@@ -1876,6 +1876,50 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### By road: the staff's faults mended (23 December 2026)
+
+What the measurements below ("By road") found wrong with the staffs, traced and mended for both sides (`doc/ai.md`, "Overland").
+`scripts/fallsWatch.ts`, 150 days from 8 December 1941, seeds 1 to 6: before is main at `3ebf82ad`, after is the same with
+the changes. The day each place fell, – where it stood.
+
+| | History | Before | After |
+| --- | --- | --- | --- |
+| Kota Bharu | 1 | 8, 12, 8, 12, 9, 9 | 4 in all six |
+| Penang | 11 | 16, 16, 44, 16, 17, 17 | 17, 36, 17, 16, 16, 52 |
+| Port Swettenham | 34 | –, 135, 27, 124, 110, – | 55, 26, 55, 54, 55, 25 |
+| Singapore | 69 | 61, 62, 92, 63, 60, 59 | 84, 78, 84, 83, 84, 90 |
+| Hong Kong | 17 | 13 in all six | 13 in all six |
+| Manila | 25 | 14, 30, 30, 14, 25, 25 | 35, 36, 36, 48, 36, 36 |
+| Bataan | 122 | 111, 117, 114, 116, 115, 111 | 126, 116, 123, 116, –, 115 |
+| Corregidor | 149 | 138, 140, 138, 138, 138, 138 | 138, 138, 138, 138, 144, 138 |
+| Moulmein | 54 | 84, –, 123, –, –, – | 69, 68, 68, 68, 69, 70 |
+| Rangoon | 90 | –, –, 100, 130, 110, – | 118, 88, 103, 100, –, 100 |
+| Batavia | 87 | 77, 77, 78, 78, 88, 79 | 80, 80, 78, 77, 89, 84 |
+| Surabaya | 90 | 110, 110, 87, 125, 82, 80 | 113, 118, 117, 110, 122, 84 |
+| Japan's bases against history's, mean of six, days 30, 60, 90, 120, 150 | 0 | 14, -3, -22, -2, -11 | -3, 0, -11, 7, -4 |
+
+Singapore now falls in all six to the army that came down the road, about 48,000 men giving up with their water cut. Before, 10,000 to
+17,000 were left there, and in five wars of six it was beaten by a landing. The wars took 585 seconds of processor time each before and 558 after.
+
+With main's late-war work merged in (`9632b5ce`), seeds 1 to 3 again: Singapore 83, 86, 85; Port Swettenham 54, 55, 56; Moulmein 66, 65, 68;
+Rangoon –, 102, 88; Manila 37, 36, 36; Bataan 122, –, 123; Corregidor 138 in all; Batavia 78, 78, 98.
+
+Three wars from 8 June 1942 of 200 days: Japan's bases against history's on days 30, 60, 90, 120, 150 and 180 were 0, 6, 2, 0, 0, -2; 0, 6, 4, 0, 0, -4;
+and 0, 6, 4, 4, 4, 4 before, and 0, 6, 4, 2, 2, 0; 0, 6, 4, 0, 2, -4; and 0, 6, 6, 2, 0, -4 after.
+
+What still departs from the record:
+
+- **Singapore is about two weeks late, and Port Swettenham three** in four wars of six: Singapore sends 12,000 men up the road, and the fight there lasts.
+- **Manila is ten days late or more.** Its army goes to Bataan on day 12 or 13 in most wars, but the Japanese at Lingayen are wanted
+  elsewhere, and a party from Legaspi walks in weeks later.
+- **Rangoon stood in one war of six, and in one of the three on the merged code.** The divisions reach it each in its turn, and wear away before it.
+- **Surabaya is mostly three to four weeks late.**
+- **Cut-off garrisons in the Solomons** gave up in some June wars, before and after. Two were followed ship by ship. On Guadalcanal (the war
+  of day 98 below) supply convoys of 9,500 tons sailed from Brisbane and Sydney and were sunk or turned back off the island, and the garrison had been without
+  stores for nine days: cut off indeed. On Tulagi (day 94, seed 3, after) 4,740 men had 3,000 tons and no ship had called for 18
+  days, as they wanted none; 10,000 enemy came, and they gave up within two days. The rule (no ship for a week, and beaten) did as designed. It can't tell a
+  garrison nobody could reach from one nobody needed to.
+
 ### By road (23 December 2026)
 
 Stage 1 of `overland-design.md`, before (`b467ee12`) and after. `scripts/fallsWatch.ts`, wars from 8 December 1941 of 150 days with nobody

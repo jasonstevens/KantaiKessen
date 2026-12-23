@@ -224,7 +224,7 @@
     another base or ship (`doc/simulation/air.md`).
   - Base: facilities, stores, air groups, ships in port, the repair queue, garrison.
   - Intelligence: contacts, the enemy's known order of battle, sinkings claimed and confirmed.
-  - War: losses, bases, score against history.
+  - War: bases, ships lost and prisoners, beside history.
 - **Messages (bottom)** (`src/ui/shell/MessageLog.tsx`; the user's call, 5 December 2026): a strip across the
   foot of the window, under the forces tree and the chart, with the latest message and how many are unread ("Damage", "Air", "Contacts" and "Other"). "All
   messages", or a count, lifts the whole log over the chart, by day, with a button for each group and how many it
@@ -429,9 +429,12 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
 - **Ship lists** note a damaged ship's state, and a decision waiting.
 - **"Intelligence"** lists "Ships lost".
 - **"War"** in the top bar opens the war beside history in the context panel: bases each side holds, "Your
-  ships lost" and "Enemy ships sunk" by type, each under "This war" and "In history", and "Against history"
-  with the score for "Bases", "Ships" and together, and the result "As it stands" (`doc/simulation/war.md`).
-  When the war ends, "The war is over" says how, with the result, "New war" and "Close"; "Close" opens "War".
+  ships lost" and "Enemy ships seen to sink" by type, and "Taken prisoner", each under "This war" and "In history"
+  on the same date. Its first line says what it is for. While the war is on, a line under the enemy's ships says that
+  only those seen to sink are counted, beside all he lost in history; once it is over they are all counted, under "Enemy ships sunk".
+  There is no score, result or grade (the user's decision, 23 December 2026: `doc/simulation/war.md`).
+  When the war ends, "The war is over" says how, and gives beside history the day it ended, the bases each side holds, the
+  carriers and battleships each has lost and the men taken, with "New war" and "Close"; "Close" opens "War".
 - **Messages and alerts:** battle begins and ends, ship hit (at most one every five minutes a ship), ship
   crippled, captain's decision needed, ship sunk and enemy ship sunk. A message about a ship opens her panel.
 
@@ -760,7 +763,7 @@ From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spe
 - **Three lines** above it keep their room when blank: "Cut off", "Water cut" and "No supplies", each explained on hover.
 - **Alerts**, in "Bases and landings": an army has come before a base, a garrison has fallen back, bridges blown, water cut, a
   garrison has surrendered with how many and why.
-- **"War"** shows the men taken prisoner on each side.
+- **"War"** shows the men taken prisoner on each side, beside history's where a figure is on record.
 
 ## Step 8 as built
 

@@ -551,7 +551,7 @@ carrier, heavy cruiser):
 | `SINKS` (torpedoes, or their worth in bombs, the staff holds enough to sink one) | destroyer 1, light cruiser 2, light and escort carrier 2, heavy cruiser 3, fleet carrier 3, battlecruiser 4, battleship 5, others 1 | judgement |
 | `AT_SEA_HOURS` | 12 | judgement |
 | `HABIT_DAYS` | 60 | judgement |
-| `MEN_PER_TRANSPORT_SEEN` | 1,000 | judgement; the 11 transports of November 1942 carried 7,000 men, 640 each (sourced), and the game's transports carry 1,070 to 3,000 |
+| `MEN_PER_TRANSPORT_SEEN` | 600 since 23 December 2026, 1,000 before | the mean of seven landings (`data/sources.md`); the game's transports can carry 1,070 to 3,000 |
 | `UNSEEN_LANDING_MEN` | 1,000 | judgement |
 | `ASHORE_LEARN` | 0.25 a day | judgement |
 | `UNKNOWN_FIELD_AIRCRAFT` | 24 | judgement |
@@ -2022,7 +2022,10 @@ Each has the answer this document took, so the build can start; a different answ
     `doc/verification.md`.
 25. The ranges of section 8 are what to expect, not targets to tune to.
 
-### 9.3 Open: the score the player sees
+### 9.3 Settled: the score the player saw
+
+**Settled 23 December 2026:** the user took the score out of the game (`doc/simulation/war.md`). "War" still counts only the enemy ships seen
+to sink, and says so beside history's figure. What follows is the question as it was put.
 
 While a war goes on "War" counts the enemy ships the player's side saw sink, and sets them against all that history sank. So
 each side is shown too low, by 56 to 88 points for Japan after 600 days in the three wars measured, and jumps up on the last day. Nothing was

@@ -1,4 +1,4 @@
-import { dayOfWar } from './war/score.ts'
+import { dayOfWar } from './war/ending.ts'
 import { dayOfOrdersAshore } from './ai/ashore.ts'
 import { hourOfContest } from './ai/contest.ts'
 import { dayOfEstimates, hourOfEstimates } from './ai/estimate.ts'

@@ -31,10 +31,12 @@ const tons = (amount: number): string => `${Math.round(amount).toLocaleString('e
 const daysLeft = (days: number): string => (days > 365 ? 'over a year' : days < 1 ? 'less than a day' : `${Math.floor(days)} ${Math.floor(days) === 1 ? 'day' : 'days'}`)
 const men = (count: number): string => `${count.toLocaleString('en-GB')} men`
 
+const LEARNT_FROM = { fought: 'from the fighting', landingSeen: 'from what was seen to go in', patrols: 'from patrols by road' }
+
 /** How the staff comes by a figure for the enemy's men, and how old it is. */
-function learnt({ from, asOf }: { from: 'fought' | 'landingSeen' | 'record'; asOf: number }, time: number): string {
+function learnt({ from, asOf }: { from: 'fought' | 'landingSeen' | 'patrols' | 'record'; asOf: number }, time: number): string {
   if (from === 'record') return ' (from the lists as the war opened)'
-  return ` (${from === 'fought' ? 'from the fighting' : 'from what was seen to go in'}, ${contactAge(time - asOf)} ago)`
+  return ` (${LEARNT_FROM[from]}, ${contactAge(time - asOf)} ago)`
 }
 
 /** One flotilla lying at a base, with the order to send it to another. */

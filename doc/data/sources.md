@@ -862,6 +862,13 @@ Lingayen), the 16th (Amami Oshima, 24 transports, 17 December for Lamon Bay), an
 (Palau, 14 transports, 17 December for Davao). No British, Dutch or American troops were found at sea on the day but
 Australia's: the Sparrow Force was embarking at Darwin from 7 December and the Gull Force sailed on the 14th.
 
+**Men to a transport** (added 23 December 2026), for what a staff makes of transports it sees going in
+(`MEN_PER_TRANSPORT_SEEN`, 600). The landings read that give both figures: Vigan 2,000 in 6 and Aparri 2,000 in 6
+(Morton; "Japanese invasion of Vigan"), Legaspi 3,075 in 7 ("Japanese invasion of Legazpi"), Guam about 5,500 in 9
+("Battle of Guam (1941)"), Kota Bharu 5,200 in 3 ("Battle of Kota Bharu"), Lingayen 43,110 in 72 (convoys of 23, 28 and
+21, "Japanese invasion of Lingayen Gulf") and Guadalcanal in November 1942 7,000 in 11 ("Naval Battle of Guadalcanal").
+Together 67,885 men in 114 ships, 595 each. They run from 330 to 1,730, so one landing can be far from it.
+
 ## Aircraft and air groups
 
 **The aircraft were sourced on 22 December 2026.** All 95 files were first written from memory. Each now names what
@@ -1393,6 +1400,10 @@ Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, a
   game's land mask by `scripts/buildLandRoutes.ts` (`fix: "generated"`). A road's number of big rivers is counted only where a page names them.
 - **Whether an army surrenders** (`src/data/surrenderPractice/`, by navy and day), and the share of a beaten force's men
   taken: Wikipedia's articles on the battles each file names. That a share marks a change from a day is a judgement, and says so.
+- **Men taken prisoner in history** (`src/data/prisoners/`, 31 files, 23 December 2026): the English Wikipedia's articles on the battles each file
+  names, every one opened that day, and only where the page gives a figure and a day can be put to it. Where a page has two figures the file says which
+  was taken. Civilians and, where a page tells them apart, labourers are left out. Looked for and not found: Timor, the southern Philippines
+  and the south of Sumatra. Burma's figures there join the missing or the Chinese to the prisoners, and are not used.
 - **Water from outside** (`water` in a base's file): Singapore and Hong Kong, only where a page says that the
   place's water lay beyond what its garrison held or failed under attack.
 - **Bataan, Canton and Moulmein** are bases for the armies that marched from or fell back to them, each with its sources in its file; the

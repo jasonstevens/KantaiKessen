@@ -114,7 +114,7 @@ Built 23 December 2026: stage 1 of `doc/overland-design.md`, which has the recor
   Singapore and Hong Kong) and was cut two days ago, by an enemy a quarter as strong ashore for five days; or it has had
   no supplies for thirty. The base changes hands with all in it. A beaten army on the road gives up when it is cut off, the
   enemy holds the base it left and no garrison is there to fall back on. A Japanese garrison never does.
-- **Prisoners** are counted by side (`state.prisoners`) and shown apart in "War". They change no score, which counts bases and
+- **Prisoners** are counted by side (`state.prisoners`) and shown apart in "War". They don't count in the scripts' score, which counts bases and
   ships only.
 - **Not modelled yet** (the design's stages 2 to 4): supply over tracks, rain, New Guinea, armies on the road as targets for ships
   and aircraft, and garrisons taken off by sea.

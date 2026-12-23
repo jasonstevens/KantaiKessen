@@ -12,7 +12,7 @@ export type { FleetView } from './fleetView.ts'
 import { RANK_NAMES, commanderOf, travellingTo } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
-import { type Standing, standing } from './war/score.ts'
+import { type Comparison, comparison } from './war/comparison.ts'
 import { shipRecord } from './data/ships.ts'
 import { navyAt, timeOfDate } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
@@ -768,8 +768,8 @@ export interface SideView {
   airActions: { taskForceId: number; began: SimTime }[]
   airOrders: AirOrderView[]
   lost: LostShip[]
-  /** How the side stands against history, and the war's ending once it has ended. */
-  war: Standing
+  /** The side's war beside history on the same date, and the war's ending once it has ended. */
+  war: Comparison
   ended?: { time: SimTime; beaten?: Side }
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
@@ -1401,7 +1401,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       const order = state.airOrders.find(candidate => homeKey(candidate.home) === homeKey(home))
       return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
     }),
-    war: standing(state, world, side),
+    war: comparison(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),
     lost: own.flatMap((ship): LostShip[] => {
       const record = shipRecord(world.data, ship.id)
