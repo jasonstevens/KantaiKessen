@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 266,
     "beamM": 36.3,
+    "depthM": 18.915,
     "draughtM": 10.31
   },
   "machinery": {
@@ -81,7 +82,8 @@
     "Wikipedia (Japanese), \"信濃 (空母)\", and the works it cites (read 22 December 2026): 62,000 tons standard and 71,890 full load, 266.0 m, waterline beam 36.3 m, draught 10.312 m, twelve boilers, 150,000 shp, 27 knots, 8,900 tons of oil, 10,000 nmi at 18 knots; eight twin 12.7 cm, 35 or 37 triple and 40 single 25 mm; flight deck 75 mm CNC on 20 mm, sides 160 to 270 mm, deck 190 mm NVNC.",
     "Navypedia (navypedia.org), \"SHINANO aircraft carrier (1944)\" (navypedia.org/ships/japan/jap_cv_shinano.htm, from the Internet Archive's copy, read 22 December 2026): main belt 160 mm over two thirds of her length; main deck 100 mm over the machinery and 190 mm over the magazines, its sloped edge 230 mm; torpedo bulkhead 230 to 75 mm; 35 triple and 40 single 25 mm; complement 2,400; 47 aircraft; flight deck 256 x 40 m, one hangar, two lifts.",
     "Wikipedia, \"Japanese aircraft carrier Shinano\", and the works it cites (read 22 December 2026): the belt cut from 400 to 160 mm except where it was already fitted abreast the magazines; 8,904 tons of oil for 10,000 nmi at 18 knots.",
-    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): a metacentric height of 3.5 m."
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): a metacentric height of 3.5 m.",
+    "Wikipedia (Japanese), \"信濃 (空母)\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 18.915 m, and 24.81 m to the flight deck's side."
   ],
   "notes": "The belt is the main belt's 160 mm; the sources differ on the magazines (350 mm in the mission's table, 270 in the Japanese design figures, 400 already fitted by the English article). The deck is its greatest, over the magazines. Torpedo defence depth is Yamato's, as the mission says it was the same (Navypedia gives 8 m, counting the whole bulge). She was lost before her fitting out was finished; the armament is as fitted, without the rocket launchers."
 }

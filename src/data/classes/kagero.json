@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 118.5,
     "beamM": 10.8,
+    "depthM": 6.46,
     "draughtM": 3.76
   },
   "machinery": {
@@ -94,7 +95,8 @@
     "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 50 (fischer-tropsch.org, read 22 December 2026): 2,700 tons full load, 35 knots, 600 tons of oil, 5,000 nmi at 18 knots; two quadruple mounts with a reload to each tube.",
     "Navypedia (navypedia.org), \"KAGERO destroyers (1939 - 1941)\" (navypedia.org/ships/japan/jap_dd_kagero.htm, from the Internet Archive's copy, read 22 December 2026): 2,033 tons standard.",
     "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler.",
-    "Wikipedia, \"Kagerō-class destroyer\", and the works it cites (read 22 December 2026): 6,053 nmi on trials."
+    "Wikipedia, \"Kagerō-class destroyer\", and the works it cites (read 22 December 2026): 6,053 nmi on trials.",
+    "Wikipedia (Japanese), \"陽炎型駆逐艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 6.46 m; mean draught full 4.02 m at 2,752.1 tons."
   ],
   "notes": "Full load is the Navy's design figure. One engine room: both turbines were in the forward one, the after one holding only generators and auxiliaries, so it isn't counted. Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

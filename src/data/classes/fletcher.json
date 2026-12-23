@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 114.8,
     "beamM": 12,
+    "depthM": 6.91,
     "draughtM": 4.2
   },
   "machinery": {
@@ -120,7 +121,8 @@
     "US Navy, Bureau of Ships, \"U.S.S. Sigsbee DD-502, Booklet of General Plans\" (12 January 1944), Internet Archive dd502bogp1944 (the drawing record's plan): five twin 40 mm, and seven 20 mm, four on the main deck abreast the after tube mount and three on the quarterdeck platform (a pair abreast and one on the centre line).",
     "Wikipedia, \"Fletcher-class destroyer\", and the works it cites, as remembered: the rest of the figures.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD445 class: 5,460 nmi at 15.7 knots on 556 tons of oil, as steamed in the war.",
-    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Fletcher 2,050 tons standard and 2,940 full, 35.2 knots on trial at 2,800 tons, 20 officers and 309 men."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Fletcher 2,050 tons standard and 2,940 full, 35.2 knots on trial at 2,800 tons, 20 officers and 309 men.",
+    "US Navy, \"U.S.S. Sigsbee DD-502, Booklet of General Plans\", plate 12, midship section, public domain, https://archive.org/details/dd502bogp1944 (read 23 December 2026): 22 ft 8 in from the base line to the main deck at the side amidships, measured; destroyerhistory.org's Fletcher page prints the same figure."
   ],
   "notes": "The class in its 1943-44 fit, as Sigsbee's booklet of January 1944 draws it: five twin 40 mm, from the directive of June 1943 (the asOf: the source dates it June-July 1943), and seven 20 mm (the booklet draws seven, a third on the quarterdeck platform's centre line, as Wikipedia's standard has it). The ships that joined the theatre before June 1943 having been completed before February 1943 are the class \"fletcher-1942\" (one twin 40 mm, six 20 mm), and come to this one by minor refits dated on each ship. Ships completed from February 1943 are given this class from the start, joining after the June directive or within months of it: UNSURE, those that joined before their own refit had three twin 40 mm (the February 1943 fit), not five, and no source found dates the change ship by ship. The 1945 anti-kamikaze fit (forward tubes landed, quadruple 40 mm) is not given. Fuel, endurance and crew corrected 22 December 2026. Turret stations are measured from the plan traced for the class (art/plans/README.md). UNSURE, not found: two boiler and two engine rooms."
 }

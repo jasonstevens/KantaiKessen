@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 88.5,
     "beamM": 8.18,
+    "depthM": 4.85,
     "draughtM": 2.86
   },
   "machinery": {
@@ -91,7 +92,8 @@
   "crew": 129,
   "sources": [
     "Wikipedia (Japanese), \"鴻型水雷艇\", and the works it cites (read 22 December 2026): 840 tons standard, 1,124 full load as designed, 88.5 m, 8.18 m beam, draught 2.86 m, 19,000 shp, two boilers, 30.5 knots, 245 tons of oil, 4,000 nmi at 14 knots, planned complement 129; three single 12 cm; one triple 53 cm mount and three torpedoes, no reloads; a twin 25 mm planned, but most completed with a single 40 mm; both turbines in one engine room.",
-    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 22 December 2026): two boilers, 19,000 shp."
+    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 22 December 2026): two boilers, 19,000 shp.",
+    "Wikipedia (Japanese), \"鴻型水雷艇\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 4.85 m."
   ],
   "notes": "A torpedo boat. The light gun is the twin 25 mm of the design, which Kari and Hato had by 1938; when the others changed their single 40 mm for it is not known (UNSURE). A room to each boiler is the Chidori class's (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

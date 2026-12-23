@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 174.5,
     "beamM": 15.2,
+    "depthM": 10.17,
     "draughtM": 5.63
   },
   "machinery": {
@@ -111,7 +112,8 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Agano: Tabular Record of Movement\" (agano_t.htm)",
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Noshiro: Tabular Record of Movement\" (noshiro_t.htm)",
     "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 48 (fischer-tropsch.org, read 22 December 2026): Agano: 174.5 m, 15.2 m beam, 8,534 tons full load, 100,170 shp, 35.45 knots on trial, 1,405 tons of oil, 6,178 miles at 18.4 knots; belt 60 mm over the machinery and 55 mm at the magazines (both inside the hull), deck 20 mm, gunhouses about 25 mm of splinter protection, barbettes 25 mm, conning tower 40 mm.",
-    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 8-11, 16, 19 (fischer-tropsch.org, read 22 December 2026): the arrangement of the machinery; Agano's boilers 1 and 3 on No. 1 shaft, 5 on No. 2, 4 and 6 on No. 3, 2 on No. 4; photographs of Sakawa's centre engine room, with two shafts in it."
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 8-11, 16, 19 (fischer-tropsch.org, read 22 December 2026): the arrangement of the machinery; Agano's boilers 1 and 3 on No. 1 shaft, 5 on No. 2, 4 and 6 on No. 3, 2 on No. 4; photographs of Sakawa's centre engine room, with two shafts in it.",
+    "Wikipedia (Japanese), \"阿賀野型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 10.17 m."
   ],
   "notes": "Agano as completed, 31 October 1942, and Noshiro as completed, 30 June 1943: two triple 25 mm on the sponsons in front of the bridge and two twin 13.2 mm machine guns on the structure forward of the mainmast (Stille; Lacroix and Wells p. 571; Navypedia; Noshiro's record of movement, which has her two 13.2 mm twins removed in her refit of February-March 1944). The Japanese class article says Noshiro had four triples from completion, citing nothing; her own article's figures (two triples, from the class's design particulars, and the 13.2 mm twins) and the other sources are followed. Displacement, dimensions, machinery, fuel, endurance, belt and deck are Navypedia's, agreeing with the English article's (draught 5.63 m; oil 1,405 tons); the turrets' 19 mm is the class article's (Lacroix and Wells pp. 563-564), the conning tower's 40 mm the front of the steering position's (Lacroix and Wells, as the Japanese class article gives them); the barbettes' 25 mm is the Technical Mission's (S-01-3, p. 48). Gun stations are judged from the class's profile; boiler and engine rooms are the Technical Mission's: every cruiser had a centreline bulkhead through her machinery with the boilers forward and the engines aft, the later ones a boiler to a room, and Sakawa a centre engine room holding two shafts, so three engine rooms (S-01-2, pp. 8-11; the six boiler rooms are its general rule, not a plan of hers: UNSURE). Radar is each ship's own (`sensors`)."
 }

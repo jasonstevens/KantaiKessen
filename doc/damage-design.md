@@ -1120,3 +1120,68 @@ October 1941 to December 1944, a single torpedo amidships lost about 10 of 13 an
 **Corrections to the text above.** Shinano is in the data after all, with her class, so her case runs. A shell's hole
 does not take over half an hour to fill a cruiser's wing tank, as 8.1 has it: the tank is too small. The rule's test
 fills a fireroom.
+
+## 14. True freeboard: the figures found, and a correction tried and left out (23 December 2026)
+
+**The fault.** `shipModel.ts` gives every class `0.6 × draught + 2` metres of freeboard. True freeboard is hull depth less draught, and for destroyers and
+cruisers it is 1 to 2 metres less; for the newest American battleships 3 to 4 less, for most fleet carriers about a metre more. Three other figures were
+fitted on top of it and make up for it: the 0.48 of M1, the girder's 1.5 (4.6), and the "+ 1" metre past which a trimmed ship plunges.
+
+**What was found.** `dimensions.depthM` in 82 class files (51 Japanese, 31 American) is the hull's depth to the main deck at the side amidships, a carrier's to her hangar deck, with
+its source in the file. Nothing reads it yet. How good each is:
+
+| Kind | Classes |
+| --- | --- |
+| Printed on a sheet or in a table opened | Clemson, Bagley, South Dakota; all the Japanese, which are the Japanese Wikipedia's quotations of the navy's tables, not the tables themselves |
+| From a damage report's draught, list and freeboard | Cleveland (Houston, W53) |
+| Measured on a midship section | Allen M. Sumner, Fletcher, Porter, Wickes; Yorktown at frame 36 |
+| Measured on a profile by its frames, to half a foot or a foot | Atlanta, Baltimore, Benson, Brooklyn, Essex, Farragut, Gleaves, Iowa, Mahan, New Orleans, Northampton, Omaha, Pensacola, Portland, Ranger, Sims, Tennessee, Wasp |
+
+The measuring was checked where a figure is also printed: Bagley 19 ft 6 in against 19 ft 8, Clemson 21 ft against 20 ft 8, Fletcher the same. Cleveland's came out a foot over
+Houston's, which is the deck's camber. Hambleton's draughts make a Gleaves 19 ft deep, not 20 ft 10; which is right isn't settled. **Not found:** Japan's heavy cruisers, battleships but
+Kongo, and Akagi, Kaga, Shokaku and Taiho (only to the flight deck); Lexington, Independence, and America's older battleships but Tennessee. Two figures need care: the New Orleans class (33 ft 6 in) and other cruisers
+have a deck more forward of amidships, and Akatsuki's page gives none, though she was a Fubuki.
+
+**Draught.** Several files give a cruiser's normal draught beside her full-load displacement. A block of 0.55 of length by beam by draught gives the full-load draughts sources
+have: Kitakami, Omaha, Oyodo and Yubari, each within about 0.15 m. Seven Japanese destroyer classes average 0.53 (0.51 to 0.55); Hambleton is 0.50.
+
+**What was tried**, both navies alike:
+
+- Freeboard is depth less full-load draught; where depth is unknown, the mean share of draught of the classes of her type (destroyers 0.61, light cruisers 0.67, heavy 0.7, battleships 0.43, fleet carriers 1).
+- The reserve is all of the hull between waterline and deck, not 0.48 of it. That leaves Houston her three feet at 6,400 tons. It gives a Gleaves 0.82 of her displacement, where Aaron Ward's was 0.74.
+- The girder breaks by load on what is left, not by a chance at the hit. Hambleton (0.85 gone, 606 tons aboard amidships, at her steel's yield by W50) is a strain of 1; a hull holds
+  below it, works above it with a chance by the hour, and parts at 1.6, the steel's strength over its yield. The hole's constant follows from her too: 1.37.
+- A ship plunges when her stern's deck is under, with the freeboard the water has left her; the bow stands 0.02 of her length higher.
+
+**Why they lived.** Hambleton and La Vallette had two machinery spaces full and a third part full, and lay in quiet water under tow; Bristol and Beatty, the same class and hit as Hambleton, had three full and
+broke. So the load decides, and the old rule's chance at the hit was wrong. With this rule Akizuki and La Vallette live in
+every seed (main loses them 30% and 12%) and so does Kearny; Hambleton is lost in 33% (main 40%), when a torn shaft gland fills her third space, as it did Beatty's. How
+much water Akizuki had in her no source opened says; the rule saves her because few of her spaces fill. It is the right shape of rule and should be kept in any
+further try.
+
+**What it gave**, against main. The score is the mean square of the share lost less the record; less is better.
+
+| | Main | Tried |
+| --- | --- | --- |
+| Ledger, 115 events (30 seeds) | 0.184 | 0.190 |
+| Cases to fit (60 seeds; 30) | 0.151 | 0.164 |
+| Cases held out (60; 30) | 0.167 | 0.186 |
+| Japan's small cruisers (recorded 7 of 12) | 23% | 43% |
+| Tatsuta; Oi (lost) | 57%, at once; 23% | 73%, by the stern in 4 hours; 80% |
+| Kitakami, 1944 (saved) | 0% | 100% |
+| Yubari (ledger); Agano (lost) | 60%, at once; 27% | 7%; 0% |
+| Japanese cruisers, all (25 of 38); American (7 of 23) | 47%; 23% | 49%; 20% |
+| American cruisers, three hits or more (2 of 2) | 92% | 62% |
+| Japanese carriers lost to one or two, by petrol or explosives | 82% | 43% |
+| Destroyers, torpex: Fubuki, Kagero, Benson, Fletcher | 58, 55, 40, 26% | 50, 30, 57, 22% |
+
+So it is not better, and it is out. The two navies' destroyers do come level (40% and 40% with torpex, 57% and 33% on main).
+
+**What is missing before it can go in.**
+
+1. *Bulkheads that give way hours later.* Agano, Chicago, Natori, Noshiro and Yubari went that way, and with a true reserve they float for ever. Tatsuta and Oi don't need it: hit aft, they go by
+   the stern from freeboard alone. A rate would have to come from ships that lived as well as ships that sank, and no source opened gives one. Taking it from the losses would be tuning.
+2. *Capsizing after many hits on one side.* With its true reserve a heavy cruiser stays up with four torpedoes in her in one seed in five (Atago, Maya, Kako), one Maya with 12,600 tons aboard. The metacentric heights are
+   judgements by type and were settled with the old freeboard. They need sourcing too, from inclining tables.
+3. *Freeboard along her length.* One figure amidships is too little for a stern hit (Blue, Takao and Kitakami lived; the trial loses them 40%, 43% and 100%) and too much for a raised forecastle. The profiles would give it at three points.
+4. *Escort carriers and merchant hulls*, whose reserve is a guess by type and whose freeboard has no figure here.

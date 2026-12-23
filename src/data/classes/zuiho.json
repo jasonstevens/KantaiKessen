@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 205.5,
     "beamM": 18.2,
+    "depthM": 11.5,
     "draughtM": 6.6
   },
   "machinery": {
@@ -71,7 +72,8 @@
     "Wikipedia, \"Japanese aircraft carrier Zuihō\", and the works it cites.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
-    "combinedfleet.com, A. Tully and G. Casse, \"IJN Shoho: Tabular Record of Movement\" (dimensions, flight deck, lifts and armament as converted)."
+    "combinedfleet.com, A. Tully and G. Casse, \"IJN Shoho: Tabular Record of Movement\" (dimensions, flight deck, lifts and armament as converted).",
+    "Wikipedia (Japanese), \"瑞鳳型航空母艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 11.50 m, and 18.80 m to the flight deck."
   ],
   "notes": "Zuiho and Shoho as converted from the submarine tenders Takasaki and Tsurugizaki. Standard displacement in long tons from Wikipedia; full load is Conway's. Dimensions converted from Wikipedia's feet (674 ft, 59 ft 8 in, 21 ft 7 in). One hangar, two lifts, no island and no armour. Layout figures are estimates: four boilers taken as a room each, two engine rooms side by side with a centreline bulkhead as in the destroyer-type turbine plant; no torpedo protection."
 }
