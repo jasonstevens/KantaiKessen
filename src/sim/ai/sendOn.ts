@@ -49,8 +49,9 @@ const ESCORTS_LARGE = 2
 const KEEPS_ESCORTS = 2
 
 /**
- * A port this near one he has taken in the war may be the next he comes to. The record is of Singapore, 150 miles from Kuantan: Mauritius and
- * Vendetta were got out of the yard there and away, the one closed up in a week and the other in tow, while sound ships still worked from it. The distance is judgement.
+ * A port this near one he has taken in the war may be the next he comes to. At Singapore the yard stopped Mauritius's refit on 10 December 1941,
+ * two days after he landed in Malaya, and she left the next day (naval-history.net, "HMS Mauritius"). That a port taken near by is
+ * the sign, and the distance, are judgement.
  */
 const NEXT_NMI = 200
 

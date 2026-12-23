@@ -2442,8 +2442,18 @@ Shokaku 5 and 4 (5). San Francisco misses: 10 to 12, and 8 to 10, for the 4 she 
 
 - *Still scuttled.* 21 of the 35 had been opened up in the yard, 7 were being patched, and 7 were hurt with no steam or oil. Eight were at Hong Kong. Others were at small ports the enemy came to by sea: the staff takes a port for falling
   only once he is ashore or has a road to it, and the patch takes longer than the port does. How many were scuttled so in the war was not counted.
-- *Shorter waits haven't saved consorts.* 12 ships were lost standing by, for 9: too few to say more than that it made no difference. A large ship now has two by her, and about as many cripples are lost (136 before, 142 after, in December).
-- *June is worse in all three wars*, 64 warships for 47. The difference is eight submarines on patrol and eight ships sunk outright, most in convoy or going home; two in all had been patched. Nothing found ties it to these rules, and three wars don't show it is chance.
+- *Shorter waits don't save consorts, and couldn't.* Traced one by one, the 12 lost standing by after: seven by guns within four miles of Bataan, Corregidor or Midway, one by gunfire 23 miles off Singapore, three by bombs
+  (Kortenaer, Stewart, Piet Hein) and Aylwin, who foundered with no hit in that wait. They went in the first hours beside the cripple, before a rule about how long to stay could send them off. The 9 before were
+  the same: seven by guns close under a shore, two by torpedoes. The rule cuts the hours and is kept for the record it rests on, not for ships saved. What would save them is not lying by a cripple under his coast guns: not built.
+- *June is no worse.* Three wars had shown 64 warships lost for 47, on the code of the day. Fought again on the code with bases that grow and shafts thrown (24 December 2026), seeds 1 to 8, 150 days each, without these rules and with them:
+
+  | June seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | All |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Without: Allied and Japanese | 4, 9 | 5, 14 | 9, 17 | 8, 5 | 9, 10 | 6, 11 | 13, 14 | 12, 15 | 66, 95: 161 |
+  | With | 13, 9 | 8, 15 | 9, 11 | 6, 6 | 6, 12 | 11, 9 | 11, 12 | 11, 12 | 75, 86: 161 |
+
+  Submarines were 30 and 32, ships sunk outright at sea 33 and 33, cripples 90 and 91, consorts of a cripple 7 and 5. One war differs from the next by more (12 to 27) than the two sets do. The nine more Allied ships are as many as seed 1 alone
+  has, and eight wars don't tell that from chance. 113 ships were sent on, 107 came in, and five of those lost had been sent on at some time. The staff never counts a patched ship fit for an operation (`fitShips`). As the totals agree, the rules were not switched off one by one.
 - *First tries that were wrong.* Small cripples given up after two hours in any case were scuttled when they would have got under way (42 in four wars, for 16; now 17). Weighed as any passage is, no ship
   ever left a port under his aircraft, and with none but such ports in reach none left one that was falling.
 - The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,047 s before, 2,822 after; June 1,467 and 1,623.
