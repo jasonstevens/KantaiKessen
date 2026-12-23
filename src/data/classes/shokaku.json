@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 257.5,
     "beamM": 26,
-    "draughtM": 8.87
+    "draughtM": 8.87,
+    "weatherDeckM": { "forward": 18.6, "amidships": 16.8, "aft": 14.6 }
   },
   "machinery": {
     "shaftHorsepower": 160000,
@@ -71,7 +72,8 @@
     "Wikipedia, \"Japanese aircraft carrier Shōkaku\", and the works it cites.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
-    "combinedfleet.com, A. Tully, \"IJN Shokaku: Tabular Record of Movement\"."
+    "combinedfleet.com, A. Tully, \"IJN Shokaku: Tabular Record of Movement\".",
+    "Weather deck heights (read 24 December 2026): 9.7 m above the water forward, 7.9 amidships (the foot of the hangars, by the line of the sponsons), 5.7 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file. Her tables give a depth to the flight deck alone, 23.00 m, which the outline gives as 22.6. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Displacement in long tons (standard and full load) from Wikipedia's article on Shokaku; its class article gives 32,105 t deep load and a beam of 29 m, where the ship article and Conway's give 26 m at the waterline, used here. Belt and deck are the greatest thicknesses, over the magazines (46 mm belt and 65 mm deck over machinery). The air group is the 72 operational aircraft of 7 December 1941 (18 A6M, 27 D3A, 27 B5N), with 12 spares. No catapults were fitted, though designed for. Eight boilers a room each and four engine rooms with a centreline bulkhead. The class was the first Japanese carrier with a torpedo belt system (a bulkhead inboard of oil-filled compartments); its depth is not given in the sources used and the 3 m here is an estimate."
 }

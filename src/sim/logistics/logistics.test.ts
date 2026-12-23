@@ -270,7 +270,7 @@ describe('repairs and fuelling at sea', () => {
   it('take a damaged ship in hand when she enters port, for longer the worse she is hit and the smaller the port', () => {
     const state = war()
     const ship = state.ships.find(each => each.id === 'haruna')!
-    const damage = { flood: [], breach: [], leak: [], riddled: [], riddledPort: [], torn: {}, boundary: [], risersCut: {}, smokedOut: [], readings: [], fireWaterTons: 0, girder: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], shut: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, bombsInside: 0, opened: 1, drowned: [], list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
+    const damage = { flood: [], breach: [], leak: [], riddled: [], riddledPort: [], torn: {}, tunnel: [], boundary: [], risersCut: {}, smokedOut: [], readings: [], fireWaterTons: 0, girder: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], shut: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, bombsInside: 0, opened: 1, drowned: [], list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
     ship.damage = damage
     const yard = repairDays(state, world, ship, 'kure')
     // A hold laid open by a torpedo is three months' work and more: La Vallette's was 114 days, New Orleans's about 120.

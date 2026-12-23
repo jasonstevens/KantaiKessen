@@ -4,7 +4,7 @@ import type { Loading } from '../../sim/logistics/convoy.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import { formatPosition } from '../format.ts'
-import { SIDE_LABELS } from '../labels.ts'
+import { PORT_LABELS, SIDE_LABELS } from '../labels.ts'
 import { BaseFields } from './BaseFields.tsx'
 import { BaseLoading } from './BaseLoading.tsx'
 import { BaseStocks } from './BaseStocks.tsx'
@@ -76,6 +76,7 @@ export function BasePanel(props: BasePanelProps) {
   const tiles: PanelTile[] = [
     ...(own ? [{ label: 'Ships', value: base.ships.length, ...(laidUp > 0 && { note: `${laidUp} laid up` }) }] : [{ label: 'Held by', value: SIDE_LABELS[base.side] }]),
     ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
+    { label: 'Port', value: PORT_LABELS[base.port], ...(base.grows && { note: `${PORT_LABELS[base.grows.port].toLowerCase()} from ${formatTime(base.grows.time).split(',')[0]}` }) },
     {
       label: 'Airfield',
       value: !base.airfield ? 'None' : damage >= 0.5 ? 'Out of action' : damage > 0.05 ? 'Cratered' : 'Open',

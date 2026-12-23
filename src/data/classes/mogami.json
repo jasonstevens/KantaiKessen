@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 200.6,
     "beamM": 20.6,
-    "draughtM": 6.15
+    "draughtM": 6.15,
+    "weatherDeckM": { "forward": 12.3, "amidships": 10.5, "aft": 10.8 }
   },
   "machinery": {
     "shaftHorsepower": 152000,
@@ -131,7 +132,8 @@
     "Wikipedia (Japanese), \"最上型重巡洋艦\", and the works it cites: length 200.6 m, beam 20.6 m (Mogami and Mikuma) or 20.2 m (Suzuya and Kumano), draught 6.15 m, 152,000 shp, 35 knots, 2,280 tons of oil, 8,000 miles at 14 knots, armour (belt 100 mm, 140 mm by the magazines, deck 35 to 60 mm), ten boilers in the first pair and eight in the second, and the armament as heavy cruisers.",
     "Wikipedia, \"Mogami-class cruiser\" and \"Japanese cruiser Mogami (1934)\", and the works they cite: twelve tubes with twelve reloads, crew 850.",
     "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
-    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun.",
+    "Weather deck heights (read 24 December 2026): 6.1 m above the water forward, 4.3 amidships, 4.6 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Mogami, Mikuma, Suzuya and Kumano as regunned in 1939-40 with twin 20.3 cm turrets in place of the triple 15.5 cm. Displacement (12,400 tons standard, 15,057 full load) is Lacroix and Wells's for the regunned ships as widely quoted and was not checked against the book; the Japanese article gives 11,200 tons for Mogami as completed. Beam, boilers and boiler rooms are Mogami's and Mikuma's; Suzuya and Kumano were 20.2 m in the beam with eight boilers in eight rooms. Belt is the 140 mm by the magazines (100 mm by the machinery). The conning tower figure (100 mm) is Lacroix and Wells's as recalled, not checked. Turret 3 fires over turrets 1 and 2, which stand on the same deck; turret 2 cannot depress below 12 degrees on the centreline. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure."
 }

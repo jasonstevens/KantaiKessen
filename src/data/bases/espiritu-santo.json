@@ -12,6 +12,37 @@
     }
   ],
   "port": "harbour",
+  "ports": [
+    {
+      "from": "1943-07-31",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "begun": "1942-07-08",
+      "repairs": "harbour",
+      "dockTons": 18000,
+      "depotTons": 75000,
+      "unloading": {
+        "over": "wharves",
+        "tonsPerDay": 5000
+      },
+      "fix": "estimated",
+      "why": "It was becoming the principal base in the South Pacific, with a repair unit at work and a tank farm going up."
+    },
+    {
+      "from": "1943-12-31",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "begun": "1942-07-08",
+      "dockTons": 80000,
+      "depotTons": 75000,
+      "unloading": {
+        "over": "wharves",
+        "tonsPerDay": 5000
+      },
+      "fix": "recorded",
+      "why": "The sectional dock ABSD-1 took in her first ship."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -49,7 +80,9 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 228 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): Turtle Bay's strip, 6,000 feet of coral, first used on 28 July 1942.",
     "Wikipedia, \"Turtle Bay Airfield\" (https://en.wikipedia.org/wiki/Turtle_Bay_Airfield): begun on 8 July 1942.",
     "Still from memory, with no source found: its seaplane station: UNSURE.",
-    "Ground: Wikipedia, \"Espiritu Santo\" (https://en.wikipedia.org/wiki/Espiritu_Santo), opened 22 December 2026: high mountain forests, with Vanuatu's highest peak."
+    "Ground: Wikipedia, \"Espiritu Santo\" (https://en.wikipedia.org/wiki/Espiritu_Santo), opened 22 December 2026: high mountain forests, with Vanuatu's highest peak.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 6 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-6.html), opened 23 December 2026: by July 1943 rapidly becoming the principal base in the area, with fifty tanks of 10,000 barrels going up on Aore; ABSD-1's first docking on 31 December 1943; YFD-21, a dock for cruisers.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 24 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html), opened 23 December 2026: the first Seabees landed on 8 July 1942."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Part of the 4th Defense Battalion's guns were there; they are entered at Efate."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Part of the 4th Defense Battalion's guns were there; they are entered at Efate. Ports: The end of July 1943 is a judgement: the source gives the month. Its rate of unloading then is a judgement, Nouméa's of December 1942."
 }

@@ -17,6 +17,25 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-03-17",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "dockTons": 2000,
+      "fix": "recorded",
+      "why": "A detachment of Service Squadron Ten lay there, with a small dock."
+    },
+    {
+      "from": "1944-09-30",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "dockTons": 2000,
+      "depotTons": 51000,
+      "fix": "estimated",
+      "why": "Its tank farm on Bigej was built."
+    }
+  ],
   "ground": {
     "kind": "islet",
     "fix": "recorded"
@@ -170,7 +189,9 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 322 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): Roi's field in American use from 13 February 1944.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
     "Still from memory, with no source found: its oil (a round figure): UNSURE.",
-    "Ground: Wikipedia, \"Kwajalein Atoll\" (https://en.wikipedia.org/wiki/Kwajalein_Atoll), opened 22 December 2026: an atoll with just over 6 square miles of land."
+    "Ground: Wikipedia, \"Kwajalein Atoll\" (https://en.wikipedia.org/wiki/Kwajalein_Atoll), opened 22 December 2026: an atoll with just over 6 square miles of land.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 12 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-12.html), opened 23 December 2026: Service Squadron Four worked there from late February 1944 and became a detachment of Squadron Ten on 17 March.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 27 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html), opened 23 December 2026: the tank farm on Bigej, four tanks of 50,000 barrels and fourteen of 10,000, built between June and September 1944; a dock of 2,000 tons."
   ],
-  "notes": "The day its guns were in place was not found: December 1943 is my estimate. The strip on Kwajalein Island was unfinished when it fell; its day is my estimate of when it could take aircraft. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
+  "notes": "The day its guns were in place was not found: December 1943 is my estimate. The strip on Kwajalein Island was unfinished when it fell; its day is my estimate of when it could take aircraft. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated. Ports: The end of September is a judgement: the source gives the months its tank farm was built in, not the day."
 }

@@ -3,7 +3,7 @@ import { shipRecord } from '../data/ships.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { ShipState } from '../state.ts'
 import type { ScuttleMeans, ScuttleTry } from '../unit/taskForce.ts'
-import { type Context, applyShellHit, applyTorpedoHit, condition, modelOf } from './damage.ts'
+import { type Context, applyShellHit, applyTorpedoHit, condition, modelOf, torpedoAlong } from './damage.ts'
 import { tableAt } from './gunnery.ts'
 import { RELOAD_SECONDS, goesOff, reloadTubes, tntKg, tubesOf } from './torpedo.ts'
 
@@ -93,7 +93,7 @@ export function fireOn(context: Context, ships: readonly ShipState[], hull: Ship
     if (goesOff(torpedo, state.time, 1, classOf(world.data, hull.id)?.dimensions.draughtM ?? 5, random)) {
       now.worked++
       countOwn(by, hull, 'torpedoes', 1)
-      applyTorpedoHit(context, hull, { along: 0.1 + 0.8 * random(), from: now.from, warheadKg: tntKg(torpedo) })
+      applyTorpedoHit(context, hull, { along: torpedoAlong(random()), from: now.from, warheadKg: tntKg(torpedo) })
     }
     return by
   }

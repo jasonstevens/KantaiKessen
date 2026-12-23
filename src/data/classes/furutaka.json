@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 185.17,
     "beamM": 16.93,
-    "draughtM": 5.61
+    "draughtM": 5.61,
+    "weatherDeckM": { "forward": 13.2, "amidships": 11.2, "aft": 9.3 }
   },
   "machinery": {
     "shaftHorsepower": 103390,
@@ -112,7 +113,8 @@
     "Wikipedia, \"Furutaka-class cruiser\" and \"Japanese cruiser Furutaka\", and the works they cite.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Furutaka and Kako (the refits and the armament fitted at each).",
     "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
-    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun.",
+    "Weather deck heights (read 24 December 2026): 7.6 m above the water forward, 5.6 amidships, 3.7 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Furutaka and Kako as rebuilt in 1936-39: three twin 20.3 cm turrets in place of six single mounts, ten oil-fired boilers, bulges, two quadruple torpedo mounts on the upper deck with eight reloads (16 torpedoes; Type 90 at first, Type 93 from 1940). The larger displacement figure is the trial displacement after reconstruction, the heaviest state in the sources used; no full-load figure was found, so it understates full load. Endurance is the 7,000 miles at 14 knots the Japanese article gives without distinguishing before and after the rebuild. The Model E2 turrets elevated to 55 degrees. No armoured conning tower. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: boiler rooms are the seven of the ship as built (four across, three of them split by a centreline bulkhead), assumed kept when ten boilers replaced twelve; engine rooms are taken as four, two each side of the centreline bulkhead the Japanese article describes; the torpedo defence depth is an estimate, half the growth in beam from 16.55 m to 16.926 m when the bulges were added."
 }

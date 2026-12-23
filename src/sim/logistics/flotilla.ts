@@ -1,4 +1,4 @@
-import { applyTorpedoHit } from '../combat/damage.ts'
+import { applyTorpedoHit, torpedoAlong } from '../combat/damage.ts'
 import { reliability, tntKg } from '../combat/torpedo.ts'
 import { nextRandom } from '../core/random.ts'
 import { tell } from '../detect/messages.ts'
@@ -10,7 +10,7 @@ import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts
 import { findRoute } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
 import { classOf, shipsById } from './fuel.ts'
-import { menOf, roomOf } from './supply.ts'
+import { menOf, stockRoom } from './supply.ts'
 
 /**
  * Small craft (`doc/simulation/logistics.md`): a flotilla is so many craft of a kind in one place, at a base, in
@@ -118,7 +118,7 @@ export function moveFlotillas(state: SimState, world: World, seconds: number): v
       continue
     }
     flotilla.base = base.id
-    base.suppliesTons = Math.min(Math.max(base.suppliesTons, roomOf(world.data.bases[base.id]).suppliesTons), base.suppliesTons + sea.suppliesTons)
+    base.suppliesTons = Math.min(Math.max(base.suppliesTons, stockRoom(state, world.data, base).suppliesTons), base.suppliesTons + sea.suppliesTons)
   }
 }
 
@@ -167,7 +167,7 @@ export function hourOfFlotillas(state: SimState, world: World): void {
         const ship = ships[Math.floor(roll() * ships.length)]
         if (!ship) continue
         hits++
-        applyTorpedoHit({ state, world }, ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
+        applyTorpedoHit({ state, world }, ship, { along: torpedoAlong(roll()), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
       }
     }
     const guns = ships.filter(ship => ship !== undefined && classOf(data, ship.id)?.type !== 'submarine').length

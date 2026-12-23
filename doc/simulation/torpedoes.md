@@ -30,6 +30,9 @@
   take, so it passes under a destroyer and often a cruiser. The contact pistol failed on 70% of square hits and half as
   many glancing ones. The magnetic exploder fired early in one of ten. The first two are from sources
   (`doc/data/sources.md`); the spread, the depth set and that the three are independent are Claude's calls.
+- **Where one strikes** (24 December 2026). A ship's torpedo strikes where its track meets the hull. One dropped by an aircraft, fired by a submarine or a
+  flotilla, or used to scuttle strikes anywhere along her, bow and stern as often as any other stretch (`torpedoAlong`). Before, none struck the first or last tenth. Of 81 recorded
+  hits with a known place 15% did (`doc/torpedo-damage-design.md`, 2.4).
 - **Tubes along the sides** fire to their own side only, once until reloaded.
 - **A mount at a time.** A navy that fired so (`torpedoesByMount`, the United States until August 1943) does inside
   6,500 yards by night, two minutes apart; further off a ship fires all that bear. The range and the wait are Claude's.
