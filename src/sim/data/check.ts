@@ -1,6 +1,6 @@
 import { timeFromGmt } from '../core/clock.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { type Position, distanceNmi } from '../world/geometry.ts'
+import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { type LandMask, isLand } from '../world/landMask.ts'
 import { isOpenSea } from '../world/pathfinding.ts'
 import { HARBOUR_REACH_M, abreastOf, berthOf } from './berths.ts'
@@ -294,6 +294,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (landFrom === undefined && days[0] !== '') problems.push(`${at}: none of its fields was in use when the war opened, but it has no landFrom.`)
       if (landFrom !== undefined && days[0] !== landFrom) problems.push(`${at}: its first field is in use from ${days[0] || 'the opening'}, not its landFrom, ${landFrom}.`)
     }
+    if (base.water && !base.sources.some(source => source.startsWith('Water: '))) problems.push(`${at}: says where its water came from with no source for it.`)
     if (base.marker && distanceNmi(base.marker, base.position) > 3) problems.push(`${at}: its marker is more than 3 nautical miles from its position.`)
     const names = new Set<string>()
     for (const berth of base.berths ?? []) {
@@ -309,6 +310,42 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (wreck.ship === undefined && (wreck.lengthM === undefined || wreck.beamM === undefined)) problems.push(`${at}: the wreck of ${wreck.name} is no ship of ships/ and has no size.`)
       if (wreck.until !== undefined && wreck.until <= wreck.from) problems.push(`${at}: the wreck of ${wreck.name} is gone before she lies there.`)
     }
+  }
+
+  // Roads join two bases, each pair once, and follow the land.
+  for (const [id, route] of Object.entries(data.landRoutes)) {
+    const at = `landRoutes/${id}`
+    const [first, second] = route.between
+    if (first >= second) problems.push(`${at}: its two bases are not different and in name order.`)
+    if (id !== `${first}--${second}`) problems.push(`${at}: is named for its two bases, "${first}--${second}".`)
+    for (const end of route.between) if (!data.bases[end]) problems.push(`${at}: its end "${end}" is not in bases/.`)
+    for (const [what, end] of [['track', route.track?.at], ['crossing', route.crossing?.to]] as const) if (end !== undefined && !route.between.includes(end)) problems.push(`${at}: its ${what} is at "${end}", which is neither of its ends.`)
+    if (route.track && route.track.nmi > route.nmi) problems.push(`${at}: more of it is track than it is long.`)
+    if (route.track && route.track.at === undefined && route.track.nmi !== route.nmi) problems.push(`${at}: all of it is track, which its track's length does not say.`)
+    const ends = [route.path[0], route.path.at(-1)] as [Position, Position]
+    if (route.nmi < distanceNmi(...ends) - 0.1) problems.push(`${at}: it is shorter than the straight line between its ends.`)
+    const long = route.path.slice(1).reduce((sum, each, index) => sum + distanceNmi(route.path[index] as Position, each), 0)
+    if (route.fix === 'generated' && Math.abs(long - route.nmi) > 0.2) problems.push(`${at}: its length is not its path's, ${long.toFixed(1)} nautical miles; run \`node scripts/buildLandRoutes.ts\`.`)
+    route.between.forEach((end, index) => {
+      const base = data.bases[end]
+      if (base && distanceNmi(base.position, ends[index as 0 | 1]) > 12.5) problems.push(`${at}: its path ends more than 12 nautical miles from ${end}.`)
+    })
+    const over = route.crossing && data.bases[route.crossing.to]
+    for (const point of route.path) {
+      if (over && distanceNmi(point, over.position) <= 5) continue
+      const ashore = [0, 1, 2].some(out => Array.from({ length: 8 }, (_, turn) => destination(point, turn * 45, out)).some(near => isLand(mask, near.lat, near.lon)))
+      if (!ashore) problems.push(`${at}: its path runs over water at ${point.lat}, ${point.lon}.`)
+    }
+  }
+  // Every navy with an army has its practice of giving up from the war's first day, and one entry a day.
+  for (const navy of new Set(Object.values(data.groundUnits).map(unit => unit.navy))) {
+    const entries = Object.values(data.surrenderPractice).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`surrenderPractice: ${navy} has formations and no entry from ${WAR_OPENS}.`)
+    if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`surrenderPractice: ${navy} has two entries from one day.`)
+  }
+  for (const [id, entry] of Object.entries(data.surrenderPractice)) {
+    const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
+    if (!names.includes(id)) problems.push(`surrenderPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
   }
 
   for (const [id, craft] of Object.entries(data.craft)) {
@@ -441,7 +478,20 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if ((force.fuel !== undefined || force.oilTons !== undefined) && !force.fuelNotes) problems.push(`${at}: force "${force.name}" gives fuel or oil without fuelNotes saying how it is known.`)
       if (force.oilTons !== undefined && !force.ships.some(ship => { const record = data.ships[ship]; return record !== undefined && data.classes[record.class]?.type === 'oiler' })) problems.push(`${at}: force "${force.name}" carries oil with no oiler to carry it.`)
     }
-    for (const [unit, men] of away) if (men > (data.groundUnits[unit]?.men ?? 0)) problems.push(`${at}: ${men} men of ${unit} are at sea or landed, more than it has.`)
+    for (const march of scenario.marches) {
+      const route = data.landRoutes[march.road]
+      const from = data.bases[march.from]
+      const side = from && ownerAt(from, start)?.side
+      if (!route || !route.between.includes(march.from)) { problems.push(`${at}: an army is on "${march.road}" from "${march.from}", which is no such road.`); continue }
+      if (march.doneNmi > route.nmi) problems.push(`${at}: the army on ${march.road} has marched further than it is long.`)
+      for (const each of march.troops) {
+        const unit = data.groundUnits[each.unit]
+        if (!unit) problems.push(`${at}: the army on ${march.road} has "${each.unit}", which is not in groundUnits/.`)
+        else if (sideOf(unit.navy) !== side) problems.push(`${at}: the army on ${march.road} has "${each.unit}", which is not of the side that holds ${march.from}.`)
+        else away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? unit.men))
+      }
+    }
+    for (const [unit, men] of away) if (men > (data.groundUnits[unit]?.men ?? 0)) problems.push(`${at}: ${men} men of ${unit} are at sea, landed or on the road, more than it has.`)
     // Every ship given a berth fits it, in a place in it no other ship or wreck lying there that day has.
     const slots = new Map<string, string>()
     for (const base of [...new Set([...scenario.ports.map(port => port.base), ...scenario.laidUp.map(laidUp => laidUp.base)])]) {

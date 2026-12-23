@@ -22,6 +22,7 @@ full-size drawing, or checking a figure. The plans the ships are traced from sta
 | `ship-data/`, `ship-unsure/`, `missing-ships/` | Sources for `src/data/ships/`: records of movement, ships' histories, photographs' captions |
 | `base-data/`, `bases-design/` | Sources for `src/data/bases/` and the fighting ashore: official histories, maps, gun and garrison lists |
 | `unit-data/`, `aircraft-data/`, `fleet-level/` | Sources for ground units, aircraft and fleets |
+| `freeboard/` | Hull depths: the American booklets of general plans, and the pages quoting Japan's tables (`doc/damage-design.md`, section 14) |
 | `japan-damage-control/`, `damage-design/` | Damage reports and studies behind `doc/damage-design.md` and `doc/japan-damage-control-design.md` |
 | `mines-design/`, `overland-design/`, `kamikaze-design/`, `start-1944/` and the like | Sources for the design of that name in `doc/` |
 | `experiments/` | Trial code from benches that was never committed |

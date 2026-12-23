@@ -20,6 +20,8 @@ const reinforcing = (state: SimState, side: Side) => state.taskForces.filter(eac
 describe('troops the player moves', () => {
   it('stay where they are until the staff is given them, with or without the fleet', () => {
     const state = war('1941-12-08')
+    // The Allied moves of the war's first weeks are all along roads (`overland.test.ts`); these are by sea.
+    state.time = timeOfDate('1942-03-15')
     state.human = 'allies'
     for (const side of SIDES) Object.assign(state.estimates[side], { groups: [], fields: {} })
     for (const base of state.bases) if (base.side === 'allies') base.shipping[troopship('unitedStates')] = 60
@@ -51,6 +53,7 @@ describe('a formation\'s next station', () => {
 
   it('sends it by sea, two such moves a day at the most, and only between the side\'s own bases with no fighting', () => {
     const state = war('1941-12-08')
+    state.time = timeOfDate('1942-03-15')
     // A quiet sea: no enemy is thought to be anywhere.
     for (const side of SIDES) Object.assign(state.estimates[side], { groups: [], fields: {} })
     // Troopships enough wherever men lie: they are brought there over the days before (`ferryLift`).

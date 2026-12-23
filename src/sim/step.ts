@@ -21,9 +21,12 @@ import { tell } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
 import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
 import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
+import { dayOfMarches } from './land/march.ts'
+import { dayOfSurrender } from './land/surrender.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
 import { dayOfConvoys, hourOfConvoys, hourOfUnloading } from './logistics/convoy.ts'
+import { dayOfLooks, hourOfLeaving } from './intel/staffLooks.ts'
 import { hourOfDryShips } from './logistics/dryShip.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel, submergedKnots } from './logistics/fuel.ts'
@@ -102,6 +105,7 @@ function theatre(state: SimState, world: World): void {
     hourOfFleets(state, world)
     hourOfFleetStaff(state, world)
     hourOfContest(state, world)
+    hourOfLeaving(state, world)
     hourOfMissions(state, world)
     hourOfWaitingLandings(state, world)
     hourOfRendezvous(state, world)
@@ -113,8 +117,10 @@ function theatre(state: SimState, world: World): void {
     hourOfTyphoons(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
+      dayOfMarches(state, world)
       dayOfOrdersAshore(state, world)
       dayOfLand(state, world)
+      dayOfSurrender(state, world)
       dayOfEstimates(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)
@@ -123,6 +129,7 @@ function theatre(state: SimState, world: World): void {
       dayOfReplacements(state, world)
       dayOfAdmirals(state, world)
       dayOfTheatre(state, world)
+      dayOfLooks(state, world)
       dayOfWar(state, world)
     }
   }
@@ -141,6 +148,7 @@ function openingDay(state: SimState, world: World): void {
   dayOfPatrols(state, world)
   dayOfAdmirals(state, world)
   dayOfTheatre(state, world)
+  dayOfLooks(state, world)
 }
 
 /** Advances the war by one tick: a second while ships are close enough to fight, a theatre tick otherwise. */

@@ -18,8 +18,10 @@ export const MESSAGE_KINDS = [
   'battleBegins',
   'battleEnds',
   'bombardment',
+  'bridgesBlown',
   'canalOpen',
   'canalShut',
+  'columnArrived',
   'contactIdentified',
   'contactLost',
   'contactSighted',
@@ -30,8 +32,13 @@ export const MESSAGE_KINDS = [
   'flightLost',
   'flightOperations',
   'flotillaAttacked',
+  'garrisonFellBack',
+  'garrisonSurrendered',
   'landingBegun',
   'landingFought',
+  'leavingAdvised',
+  'look',
+  'lookedAt',
   'outOfFuel',
   'reinforcementArrived',
   'rendezvous',
@@ -63,6 +70,7 @@ export const MESSAGE_KINDS = [
   'submarineOnStation',
   'taskForceArrived',
   'typhoon',
+  'waterCut',
 ] as const
 
 export type MessageKind = (typeof MESSAGE_KINDS)[number]
@@ -89,6 +97,8 @@ export interface Message {
   taskForceName?: string
   contactId?: number
   baseId?: string
+  /** The staff's plan it proposes. */
+  planId?: number
   shipId?: string
   estimate?: Estimate
   by?: 'aircraft' | 'radar' | 'visual'

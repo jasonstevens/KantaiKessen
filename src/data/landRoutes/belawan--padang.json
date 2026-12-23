@@ -1,0 +1,28 @@
+{
+  "between": [
+    "belawan",
+    "padang"
+  ],
+  "nmi": 328.1,
+  "path": [
+    {
+      "lat": 3.804,
+      "lon": 98.707
+    },
+    {
+      "lat": 2.138,
+      "lon": 100.357
+    },
+    {
+      "lat": -0.987,
+      "lon": 100.349
+    }
+  ],
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Still unsourced: the road itself.",
+    "Wikipedia, \"Invasion of Sumatra\" (https://en.wikipedia.org/wiki/Invasion_of_Sumatra), read 23 December 2026: the Dutch army fell back up the island."
+  ],
+  "notes": "Counted as road: a judgement."
+}

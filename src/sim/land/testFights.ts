@@ -97,7 +97,7 @@ export function fightOut(world: World, war: SimState, fight: Fight, seed: number
 /** An opened war with nothing else in it, to fight on. */
 export function emptyWar(world: World): SimState {
   const state = createWar(world, '1941-12-08', 1)
-  Object.assign(state, { squadrons: [], flotillas: [], taskForces: [] })
+  Object.assign(state, { squadrons: [], flotillas: [], taskForces: [], marches: [] })
   for (const base of state.bases) {
     base.garrison = []
     delete base.ashore

@@ -125,9 +125,12 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
-    last seen before that; where signals intelligence puts them; and the rest shared among his fleet bases, each
-    navy's among those its ships use (`src/sim/data/ports.ts`), by the ports he has been seen to use in the last 60 days;
-    none at one a dozen of the side's own bombers that can sink ships reach, while he has another.
+    last seen before that; where a look of the last seven days counted them (below); where signals intelligence puts
+    them; and the rest shared among his fleet bases and the ports he has been seen to use, each navy's among those its ships
+    use (`src/sim/data/ports.ts`); none at one a dozen of the side's own bombers that can sink ships reach, while he has another.
+    Each fleet base starts with an equal part, worth two heavy ships; each ship seen to go to a port in the last 60 days
+    adds one to its part on the day, and less each day after (23 December 2026; before that all of them were put
+    where the sightings were). So one sighting leans the guess and does not settle it.
   - *What holds a base*: the formations the data has there on the day the war opened, men of a formation made from
     another counted once; 1,000 men a transport seen going in; and once the side's men are fighting there, a quarter
     of the way to the truth each day. What comes unseen is not counted. The enemy ashore on a base of the side's own
@@ -137,6 +140,30 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     With each goes how many ship-killers (dive bombers, and any that drop torpedoes) have come from it and how far they
     reach, once some have, for as long.
   - The player sees it all in "Intelligence" and on a base's panel (`interface.md`).
+- **Looking into harbours** (23 December 2026; `src/sim/intel/looks.ts` and `staffLooks.ts`; stage 1 of
+  `intelligence-play-design.md`, which the user approved that day; how a look is flown and what it brings back is in
+  `simulation/detection.md`). The same for both sides.
+  - *What it does to the picture.* The base takes no share of the ships nobody has seen for seven days, but where cloud
+    hid part of it. A contact older than the look is not put there. A film that shows more of a type than the claims
+    leave strikes claims. The aircraft it counts stand for those on the fields. When every harbour has been
+    looked into and ships are still missing, they are shared as before and marked "not found".
+  - *What a plan rests on.* A plan held back says which placed ships count against it, on what ground and how old, and
+    whether the staff would go if those only supposed to be there, or not seen for three days, were not.
+  - *Whom the staff sends.* One aircraft to each base such a plan rests on, where the plan would then go and
+    a squadron ashore reaches it, no more than once in three days for a base. The computer's staffs always; the player's where
+    "Looks into harbours" is ticked, which it is not as a war opens. A carrier force come to raid a base where ships
+    worth a battleship or more are thought to lie sends one of its own aircraft first: it strikes the ships if a quarter
+    or more of what was expected is there and it is worth more than the aircraft ashore, else the field, and goes home if there is neither.
+  - *Being looked at.* A side that finds the aircraft over its base is told, and for 14 days its staff weighs each day
+    what staying would risk: the ships and aircraft there against every carrier it believes the enemy has, but for those
+    seen in the last day over 1,000 miles away, as if they stood 200 miles off at dawn. Where that says no, the heavy ships and what
+    can go with them are to leave for the nearest port out of his reach, and none are sent back for 14 days. The computer's go the next
+    day. The player's staff proposes it and stops the clock; they sail on Go, or the next day where fleet operations
+    are left to the staff, unless held.
+  - *Ships nobody has seen* count in full in a weighing for 14 days after any were last seen at that base (or from the war's start),
+    then for less, down to a third at six weeks: they make a staff careful and cannot stop it for good
+    (`theatre-staff-design.md`, 9.4).
+  - The figures here are Claude's calls but for those the design gives.
 - **Weighing** (`src/sim/ai/risk.ts`; the constants and where they come from in `theatre-staff-design.md`, 3.2). A
   landing, a carrier raid, a carrier attack, a force sent after a contact, ships or troops moved from port to port and
   empty troopships are weighed before anything sails, and the figures kept with the plan.
@@ -332,6 +359,26 @@ in reach, and may land the rest elsewhere. Small runs of men into Lingayen had h
 
 22 December 2026: a base newly taken holds its men for the 120 days too, as `doc/theatre-staff-design.md` (R5) has it.
 What that did to the opening is in `doc/verification.md` ("The theatre staff, step by step").
+
+### Overland
+
+Built 23 December 2026 (`src/sim/ai/overland.ts`; `overland-design.md`, 4.11; Claude's calls but where it says the user's).
+Each day before its ships are given anything to do, where a side's "Troop moves" are the staff's:
+
+- **It falls back on prepared works** (Bataan) with a whole garrison worth less than one and a half times the strongest enemy it
+  believes at hand: ashore there or next door, or holding a place next door he has taken.
+- **It marches** on an aim a road leads to with one and a half times what it believes is there, no sooner than twelve days
+  before history's day less the march. With an army there already half is enough, and a beaten enemy is followed at once
+  whatever the odds. It leaves what the base behind needs, never under 500 men.
+- **It brings men up:** formations the plan has for the place or beyond it first, by road from the bases behind, or by sea to
+  the port behind the army up to 45 days ahead of their day. One wanted elsewhere within 120 days isn't taken.
+- **It sends men by road to a fight** at the next base, before ships are asked for, from what isn't needed against the enemy
+  at other roads.
+- **It lands nowhere an army of its own is marching.**
+- **It retreats by no date** (the user's yes, 23 December 2026). No plan takes a formation off a base the enemy is marching
+  on, or that has a road to one he has taken or is fighting for. It goes when it is beaten, or on its works. Other moves go by road where that takes
+  under 20 days.
+- Each is a plan in "The staff's plans". "Hold" halts an army already on the road, and letting go sends it on.
 
 ### Typhoons
 

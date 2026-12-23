@@ -11,7 +11,7 @@
     },
     {
       "from": "1941-12-27",
-      "base": "corregidor"
+      "base": "bataan"
     }
   ],
   "sources": [
@@ -21,5 +21,5 @@
     "L. Niehorster, World War II Armed Forces: Orders of Battle, 91st Division (PA), December 1941 (http://www.niehorster.org/013_usa/_41_usarmy/philippines/usaffe_div-091.htm)",
     "Quality 0.4, on the basis set out in doc/data/sources.md (\"Troop quality\"): mobilised from September 1941, infantry regiments at two-thirds strength, artillery and transport missing on 8 December. UNSURE: a judgement."
   ],
-  "notes": "The strength is the authorised one: two-thirds filled on 8 December, and the Philippine Army passed 100,000 men within a week (Morton, ch. 3). Still unsourced: the day it reached Bataan, entered under Corregidor."
+  "notes": "The strength is the authorised one: two-thirds filled on 8 December, and the Philippine Army passed 100,000 men within a week (Morton, ch. 3). Still unsourced: the day it reached Bataan."
 }

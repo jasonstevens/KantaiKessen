@@ -242,12 +242,24 @@
   seen", "Reported at", "Local time", "Course", "Speed", "First seen", and its ships once identified.
 - **"Intelligence"** in the top bar, with the number of contacts in sight: every contact, the latest seen first;
   choosing one goes to it.
-  - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat, and for
-    the heavy types where the staff places them and on what ground.
+  - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat.
+  - "Where they are" (23 December 2026): a line a place, the most ships first, with what the staff has there, on what
+    ground and how long ago ("Counted from the air 2 d ago", "By the list: nobody has seen them there"), and "Look",
+    which opens the base's panel; "Not found" where every harbour has been looked into and ships are missing.
   - "Ships claimed sunk", the latest first: the day, who claims her, what she was taken for, and "seen to sink" or
     "claimed". "Strike out" has the staff stop believing one; "Restore" has it believed whatever the count says.
 - **An enemy base's panel** gives what the staff believes: "Garrison believed 10,000 men (from the fighting, 3 d ago)."
   and whether its airfield is believed in use. A base of the player's with the enemy ashore gives his men the same way.
+- **Looks** (23 December 2026; `src/ui/panels/LookOrder.tsx`, `lookers.ts`). An enemy base's panel has "From the air": what the last two looks
+  found, or "Never looked at.", what the staff has there, and the order: the squadron (the nearest that can go is chosen), one to
+  three aircraft, when it would be there, and "Order a look". Where none can go it stays in its place, dimmed, and says why
+  ("Out of reach: No. 11 Squadron RAAF at Townsville can go 900 miles and it is 1,626."). A plan has "Find out" beside "Hold" and
+  "Go", which opens the panel of the base it rests on, dimmed with the reason where there is nothing to find or nobody to send.
+  - On the chart, with "Contacts": a ring round each enemy base where heavy ships are placed, solid for seen, dashed for
+    signals and dotted for the list, with its age in days once over a day old; far out only those with a carrier or a battleship.
+    A ring opens from a base once as the crew's count comes in. An eye stands beside a base of the player's the enemy has looked at, for 14 days.
+  - "Looks into harbours" is one more line of "Left to the staff".
+  - Three kinds of message: "Look into a harbour", "Enemy look at a base", and "Fleet advised to leave", which stops the clock and has "Go" and "Hold".
 - **"Messages"** under the chart: sightings, contacts lost, arrivals, ships fit to sail, task forces out of fuel.
   "Show" narrows it to "Contacts", "Movement" or "Ships"; "Hide" folds it away; a message goes to its place and
   selects what it speaks of.
@@ -728,6 +740,24 @@ From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spe
   room on them.
 - **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
 
+## By land (23 December 2026)
+
+From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spec.ts` checks it on the globe and the flat chart.
+
+- **"Land routes"** in "Show on the chart", on by default: thin lines for roads, dashed for tracks, short of the water
+  at a crossing, and an orange cross where bridges are blown. They are drawn from 14 pixels a degree in.
+- **Armies on the road** are boxes crossed corner to corner, blue with their men for one's own and red for an enemy's in sight. One's own go with
+  "Your forces and routes", an enemy's with "Contacts". A click on one's own opens its panel: men, days of supplies, the day it will be there,
+  what holds it up, and "Halt", "Go on" and "Turn back". "Attack", "Hold" and "Leave to the staff" are for a crossing.
+  Every button is always there, dimmed with its reason when it doesn't apply.
+- **"By land"** on a base's Garrison tab lists each base a road leads to, its holder, miles and days, and whether the bridges are
+  blown. "March" opens the formations to tick, below all the roads so that no button moves, and says what is left; with all ticked it reads "Withdraw" and says the base will be
+  given up.
+- **Three lines** above it keep their room when blank: "Cut off", "Water cut" and "No supplies", each explained on hover.
+- **Alerts**, in "Bases and landings": an army has come before a base, a garrison has fallen back, bridges blown, water cut, a
+  garrison has surrendered with how many and why.
+- **"War"** shows the men taken prisoner on each side.
+
 ## Step 8 as built
 
 - **Base panel:** "Stocks" (oil and supplies against the room for them), "Garrison",
@@ -1082,7 +1112,7 @@ Built from the layer mockups (search sectors, range rings, lost contacts, the so
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
 - **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
+  "Bases", "Your forces and routes", "Small craft", "Land routes", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
   "Range rings", "Weather labels", "Wind", "Clear cloud round the pointer", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
   2026: "can I also please get a change made so that we can toggle off and on the wind display markers? Honestly
   probably turn them off by default in the layer dialog. We should also add a toggle for the tropics and the labels on

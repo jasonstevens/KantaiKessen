@@ -18,6 +18,7 @@ import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo,
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
+import { shipCalled } from '../land/roads.ts'
 import { foughtFor, pressed } from '../land/targets.ts'
 
 /**
@@ -138,6 +139,7 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (all.length > ships.length) state.ships = [...state.ships, ...all.slice(ships.length)]
   for (const [classId, count] of merchants) base.shipping[classId] = (base.shipping[classId] ?? 0) - count
   const taskForce = newTaskForce(state, world, side, name.trim(), record.position, 0, all)
+  if (taskForce.submerged === undefined) shipCalled(state, base, side)
   const oilTons = Math.min(want.oilTons, capacity.oilTons, base.oilTons)
   const suppliesTons = Math.min(want.suppliesTons, capacity.suppliesTons, base.suppliesTons)
   if (oilTons > 0 || suppliesTons > 0 || men > 0) {
@@ -194,6 +196,7 @@ export function hourOfUnloading(state: SimState, world: World): void {
     if (inBattle(state, taskForce.id)) continue
     const hour = left.get(base.id) ?? hourAt(record)
     left.set(base.id, hour)
+    shipCalled(state, base, taskForce.side)
     if (!unloadHour(state, world, taskForce, base, hour)) continue
     delete taskForce.unloading
     if (unloading.enters) berth(state, world, taskForce, base)
@@ -202,6 +205,7 @@ export function hourOfUnloading(state: SimState, world: World): void {
 
 /** A task force ties up in a port of its side's: anything still aboard is ashore, its merchant ships join those lying there, and its damaged ships are taken in hand. */
 export function berth(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
+  if (taskForce.submerged === undefined) shipCalled(state, base, taskForce.side)
   unload(state, world, taskForce, base)
   const index = shipsById(state)
   const gone = new Set<string>()

@@ -1969,6 +1969,60 @@ button.front-go:disabled {
   grid-column: 1;
 }
 
+.enemy-fleet .enemy-place {
+  grid-template-columns: 1fr 6.5rem;
+}
+
+.enemy-place > span {
+  grid-column: 1;
+}
+
+.enemy-place > .claim-judge {
+  grid-row: 1 / span 3;
+}
+
+.look-order p {
+  margin: 0 0 6px;
+}
+
+/* The order for a look: the same shape whether or not an aircraft can go. */
+.look-form {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem;
+  gap: 6px 8px;
+}
+
+.look-form .field {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  gap: 2px;
+  min-width: 0;
+}
+
+.look-form select {
+  width: 100%;
+  min-width: 0;
+}
+
+.look-form button {
+  grid-column: 1 / -1;
+}
+
+.claim-judge:disabled,
+.staff-plan-ruling button:disabled {
+  opacity: 0.45;
+}
+
+.look-order .look-note {
+  min-height: 3.9em;
+  margin-top: 6px;
+}
+
+.base-looked-at {
+  margin: 0 0 8px;
+}
+
 /* The same room for either word, whatever the claim's standing. */
 .claim-judge {
   grid-column: 2;
@@ -5431,6 +5485,10 @@ button.what-if-toggle.chosen {
 .staff-plan-ruling button {
   width: 72px;
 }
+.staff-plan-ruling .staff-plan-look {
+  width: 84px;
+  margin-left: auto;
+}
 
 /* The orders to men ashore: three buttons, always there and each its own size whichever is pressed. */
 .bombard-targets,
@@ -5439,4 +5497,48 @@ button.what-if-toggle.chosen {
   flex-wrap: wrap;
   gap: 6px;
   margin: 0 0 8px;
+}
+
+.land-orders button:disabled,
+.by-land-road > button:disabled {
+  opacity: 0.4;
+}
+
+/* A garrison's three siege lines and the roads out of its base (`src/ui/panels/ByLand.tsx`): each line keeps its room when it is blank. */
+.siege-line {
+  min-height: 1.35em;
+  color: var(--warn);
+}
+
+.by-land-road {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.by-land-road.cannot .by-land-name,
+.by-land-road.cannot .by-land-sub {
+  opacity: 0.55;
+}
+
+.by-land-name {
+  font-weight: 600;
+}
+
+.by-land-sub {
+  grid-column: 1;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.by-land-road > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 92px;
+}
+
+.by-land-left {
+  min-height: 2.7em;
 }

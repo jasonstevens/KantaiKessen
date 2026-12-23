@@ -1,0 +1,42 @@
+{
+  "between": [
+    "mergui",
+    "moulmein"
+  ],
+  "nmi": 272.5,
+  "path": [
+    {
+      "lat": 12.434,
+      "lon": 98.586
+    },
+    {
+      "lat": 12.501,
+      "lon": 98.652
+    },
+    {
+      "lat": 12.509,
+      "lon": 98.703
+    },
+    {
+      "lat": 15.359,
+      "lon": 98.703
+    },
+    {
+      "lat": 16.451,
+      "lon": 97.611
+    },
+    {
+      "lat": 16.484,
+      "lon": 97.611
+    }
+  ],
+  "track": {
+    "nmi": 272.5
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "General Sir Archibald Wavell and Lieutenant-General T. J. Hutton, Operations in Burma from 15 December 1941 to 20 May 1942 (Supplement to the London Gazette, 38228, 11 March 1948), read 23 December 2026: the road from Ye by Tavoy to Mergui crossed many ferries and was for the most part through thick jungle; from Ye to Moulmein there was a railway and no road."
+  ],
+  "notes": "Counted as track the whole way: a judgement. The despatch gives 300 miles from Moulmein to Mergui, 260 nautical."
+}

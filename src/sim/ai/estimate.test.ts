@@ -95,11 +95,15 @@ describe('where the staff places the enemy\'s heavy ships', () => {
     state.time += 24 * 3600
     dayOfEstimates(state, world, false)
     expect(state.estimates.allies.groups.find(group => group.from === 'lastSeen')).toMatchObject({ baseId: 'truk', types: { fleetCarrier: 2 }, asOf: contact.lastSeen })
-    // Forgotten as a contact, his heavy ships are thought to use the port they were put to.
+    // Forgotten as a contact, his heavy ships are thought the likelier to use the port they were put to, and not all to be there.
     state.contacts = []
     dayOfEstimates(state, world, false)
     const { groups } = state.estimates.allies
-    expect(groups.map(group => group.baseId)).toEqual(['truk'])
+    const carriers = (baseId: string): number => groups.find(group => group.baseId === baseId)?.types.fleetCarrier ?? 0
+    const others = groups.filter(group => group.baseId !== 'truk')
+    expect(groups.every(group => group.from === 'list')).toBe(true)
+    expect(others.length).toBeGreaterThan(0)
+    for (const group of others) expect(carriers('truk')).toBeGreaterThan(carriers(group.baseId!) * 1.5)
     expect(total(state, 'fleetCarrier')).toBeCloseTo(all)
   })
 

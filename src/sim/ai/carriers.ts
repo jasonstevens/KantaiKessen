@@ -1,6 +1,6 @@
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { PORTS_OF } from '../data/ports.ts'
-import { fieldsInUse } from './estimate.ts'
+import { fieldsInUse, vacated } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { type Weighing, lengthOf, riskOrderFor, typesOfShips, weigh } from './risk.ts'
 import { runOn } from '../air/aim.ts'
@@ -223,10 +223,10 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
 }
 
 /** The nearest port of the side's that carriers can fall back on from a place: not an anchorage, not under attack, and out of reach of the enemy's airfields. */
-function refuge(state: SimState, world: World, side: Side, from: Position, fields: Position[]): BaseState | undefined {
+export function refuge(state: SimState, world: World, side: Side, from: Position, fields: Position[], unfit: (baseId: string) => boolean = () => false): BaseState | undefined {
   for (const { base, nmi } of basesNear(state, world, side, from)) {
     const record = world.data.bases[base.id]
-    if (nmi < REFUGE_NMI || !record || record.port === 'anchorage' || foughtFor(base)) continue
+    if (nmi < REFUGE_NMI || !record || record.port === 'anchorage' || foughtFor(base) || unfit(base.id)) continue
     if (fields.every(field => distanceNmi(field, record.position) >= SAFE_NMI)) return base
   }
   return undefined
@@ -325,7 +325,7 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     const record = data.bases[base.id]
     if (base.side !== side || !record || record.port === 'anchorage' || foughtFor(base)) continue
     const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * (record.port === 'fleetBase' ? FLEET_BASE_WORTH : 1) : 0
-    ports.push({ base, at: record.position, fleetBase: record.port === 'fleetBase', safe: safe(record.position), heat: here, navy: navyAt(record, side, state.time) })
+    ports.push({ base, at: record.position, fleetBase: record.port === 'fleetBase', safe: safe(record.position) && !vacated(state, side, base.id), heat: here, navy: navyAt(record, side, state.time) })
   }
   const fronts = ports.filter(port => port.safe && port.heat >= FRONT_HEAT)
   if (fronts.length === 0) return

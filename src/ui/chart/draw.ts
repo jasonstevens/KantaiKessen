@@ -1,6 +1,8 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
+import type { MarchView, RoadView } from '../../sim/marchView.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, TaskForceView } from '../../sim/view.ts'
+import type { PlacedShips } from '../../sim/staffView.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
 import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherMarks, weatherOnSphere } from './layerDraw.ts'
@@ -11,12 +13,14 @@ import { harbourOf } from './berths.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
+import { AGED_SECONDS, ALL_PLACED_SCALE, drawLookFlash, drawLookedAt, drawPlacedRing, placedMark, placedRadius } from './intelMarks.ts'
 import { drawStaffMark } from './staffMark.ts'
 import { drawStrikeFigures, isStrike, strikeFigures } from './strikes.ts'
 import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WIDTH } from './baseMarker.ts'
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece, OsmInView } from './land.ts'
+import { drawMarch, drawRoads } from './marches.ts'
 import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
 import { type SphereWeather, paintSphere } from './globeGl.ts'
 import { drawSpace } from './space.ts'
@@ -35,9 +39,16 @@ export interface ChartScene {
   /** The night side of the Earth is shaded across the chart: always, but close in, where `night` darkens it all. */
   nightSide: boolean
   bases: readonly BaseView[]
+  /** Where the staff places the enemy's heavy ships: a ring at each base of his with some, with the contacts' layer. */
+  placed?: readonly PlacedShips[]
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
   raids: readonly RaidView[]
+  /** The side's armies on the road, and the enemy's in sight. */
+  marches: readonly MarchView[]
+  /** The roads between bases. */
+  roads: readonly RoadView[]
+  selectedMarchId: number | undefined
   /** The small craft layer: empty when it is switched off. */
   flotillas: readonly FlotillaView[]
   /** The war's time, for a contact's age. */
@@ -570,7 +581,7 @@ function markerPicture(marker: BaseMarker, pixelRatio: number): HTMLCanvasElemen
  * A base: its navy's flag at a fleet base, its side's badge at any other, outlined in white where the viewing side
  * has ships in it, and its name.
  */
-function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId }: ChartScene, base: BaseView): void {
+function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId, placed, layers, time }: ChartScene, base: BaseView): void {
   const at = project(view, base.marker)
   if (!at) return
   const { x, y } = at
@@ -592,6 +603,15 @@ function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId }: C
     aroundMarker(context, x, y, marker, outline.gap)
     context.stroke()
   }
+  if (layers.has('contacts')) {
+    const mark = placedMark(placed ?? [], base.id)
+    if (mark && (mark.capital || view.camera.scale >= ALL_PLACED_SCALE)) {
+      drawPlacedRing(context, marker, x, y, mark, COLOURS.enemy, COLOURS.halo)
+      if (mark.asOf !== undefined && time - mark.asOf > AGED_SECONDS) names.push({ text: contactAge(time - mark.asOf), x, y: y + placedRadius(marker) + 11, font: SUB_FONT, rank: BASE_NAME_RANK.anchorage, colour: COLOURS.enemy, centre: true })
+    }
+    drawLookFlash(context, base, marker, x, y, time, COLOURS.selected)
+  }
+  if (base.believed.lookedAt !== undefined) drawLookedAt(context, marker, x, y, COLOURS.enemy, COLOURS.halo)
   if (view.camera.scale >= BASE_NAMES_SCALE[base.port] || base.ships.length > 0 || base.id === selectedBaseId) {
     const major = base.port === 'fleetBase'
     names.push({ text: base.name, x: x + baseNameOffset(marker), y: y + 4, font: `${major ? '600 12px' : '11px'} system-ui, sans-serif`, rank: base.id === selectedBaseId ? 0 : BASE_NAME_RANK[base.port] })
@@ -824,6 +844,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContactReach(context, view, path, contact, scene.time)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
   if (selected && layers.has('forces')) drawRoute(context, scene, selected, path)
+  if (layers.has('landRoutes')) drawRoads(context, view, path, scene.roads)
   if (layers.has('bases')) {
     // The fleet bases' flags over the badges of the lesser places round them.
     for (const base of scene.bases) if (base.port !== 'fleetBase') drawBase(context, scene, base)
@@ -836,6 +857,8 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     together.set(key, nth + 1)
     drawFlotilla(context, scene, flotilla, nth)
   }
+  // The side's armies go with its forces, and the enemy's with the contacts.
+  for (const march of scene.marches) if (layers.has(march.own ? 'forces' : 'contacts')) drawMarch(context, view, march, march.id === scene.selectedMarchId, names)
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContact(context, scene, contact)
   if (layers.has('forces')) for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
   // Strikes and raids are drawn as they go, over the ships close in (`strikes.ts`); other flights as one aircraft each.

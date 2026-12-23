@@ -42,6 +42,7 @@ import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
 import { OFF_BASE_NMI, dailyUse, menOf, roomOf, suppliesRoom } from './logistics/supply.ts'
+import { type BaseRoadView, type MarchView, type RoadView, type SiegeView, baseRoadsView, marchViews, roadViews, siegeView } from './marchView.ts'
 import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
@@ -682,6 +683,10 @@ export interface BaseView {
   canal?: { shutUntil?: number }
   /** Its berths, fairways and wrecks, where the record has any, for laying out the ships lying there (`src/ui/chart/berths.ts`). */
   harbour?: HarbourView
+  /** The roads out of it, where the side has men there to march (`marchView.ts`). */
+  roads: BaseRoadView[]
+  /** How the side's garrison there stands, or its men holding out inland. */
+  siege?: SiegeView
   /** What the side's staff believes of an enemy's base, or of the enemy ashore here. */
   believed: BelievedBase
 }
@@ -742,6 +747,10 @@ export interface SideView {
   contacts: ContactView[]
   /** The enemy's fleet as the side's staff believes it. */
   enemyFleet: EnemyFleetView
+  /** Its armies on the road, and the enemy's it has in sight. */
+  marches: MarchView[]
+  /** The roads between bases, and where their bridges are blown. */
+  roads: RoadView[]
   /** What its staff intends, holds back from or has ordered. */
   plans: StaffPlanView[]
   /** What the side has been told, the oldest first. */
@@ -760,7 +769,7 @@ export interface SideView {
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
   /** What the side's staff runs for it. */
-  staff: { airMoves: boolean; convoys: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
+  staff: { airMoves: boolean; convoys: boolean; looks: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
   /** The side's air searches, ordered or being flown. */
@@ -1242,6 +1251,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     bases: state.bases.flatMap(base => {
       const record = world.data.bases[base.id]
       if (!record) return []
+      const siege = siegeView(state, world, side, base)
       return [{
         id: base.id,
         name: record.name,
@@ -1275,12 +1285,16 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
         ...(record.canal && { canal: base.side === side && base.canalShut ? { shutUntil: base.canalShut.until } : {} }),
         ...harbourView(state, world, record),
+        roads: baseRoadsView(state, world, side, base),
+        ...(siege && { siege }),
         believed: believedBase(state, world, side, base),
       }]
     }),
     expected,
     contacts: state.contacts.filter(contact => contact.side === side).map(contact => contactView(world, contact)).sort((a, b) => b.lastSeen - a.lastSeen || a.id - b.id),
     enemyFleet: enemyFleetView(state, world, side),
+    marches: marchViews(state, world, side),
+    roads: roadViews(state, world),
     plans: plansView(state, world, side),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
     battle: {

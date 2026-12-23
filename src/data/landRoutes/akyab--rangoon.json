@@ -1,0 +1,58 @@
+{
+  "between": [
+    "akyab",
+    "rangoon"
+  ],
+  "nmi": 335.4,
+  "path": [
+    {
+      "lat": 20.121,
+      "lon": 92.876
+    },
+    {
+      "lat": 20.279,
+      "lon": 92.876
+    },
+    {
+      "lat": 20.429,
+      "lon": 93.026
+    },
+    {
+      "lat": 20.429,
+      "lon": 93.059
+    },
+    {
+      "lat": 17.329,
+      "lon": 96.159
+    },
+    {
+      "lat": 16.762,
+      "lon": 96.159
+    },
+    {
+      "lat": 16.654,
+      "lon": 96.234
+    },
+    {
+      "lat": 16.579,
+      "lon": 96.234
+    },
+    {
+      "lat": 16.521,
+      "lon": 96.259
+    },
+    {
+      "lat": 16.454,
+      "lon": 96.326
+    }
+  ],
+  "track": {
+    "nmi": 335.4
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "General Sir Archibald Wavell and Lieutenant-General T. J. Hutton, Operations in Burma from 15 December 1941 to 20 May 1942 (Supplement to the London Gazette, 38228, 11 March 1948), read 23 December 2026: large numbers walked across the hills from Prome to Taungup, and suffered for want of food and water on the way."
+  ],
+  "notes": "Stands for the army's way out of Burma to India, which ran inland. Counted as track the whole way: a judgement."
+}

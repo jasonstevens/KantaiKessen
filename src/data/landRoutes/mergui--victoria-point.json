@@ -1,0 +1,62 @@
+{
+  "between": [
+    "mergui",
+    "victoria-point"
+  ],
+  "nmi": 158.9,
+  "path": [
+    {
+      "lat": 12.431,
+      "lon": 98.585
+    },
+    {
+      "lat": 12.148,
+      "lon": 98.852
+    },
+    {
+      "lat": 11.723,
+      "lon": 98.852
+    },
+    {
+      "lat": 11.631,
+      "lon": 98.777
+    },
+    {
+      "lat": 11.273,
+      "lon": 98.769
+    },
+    {
+      "lat": 11.173,
+      "lon": 98.727
+    },
+    {
+      "lat": 10.965,
+      "lon": 98.727
+    },
+    {
+      "lat": 10.84,
+      "lon": 98.602
+    },
+    {
+      "lat": 10.74,
+      "lon": 98.577
+    },
+    {
+      "lat": 10.715,
+      "lon": 98.552
+    },
+    {
+      "lat": 9.981,
+      "lon": 98.552
+    }
+  ],
+  "track": {
+    "nmi": 158.9
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Japanese invasion of Burma\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Burma), read 23 December 2026: the airstrips at Tavoy, Mergui and Victoria Point were all Japanese by 23 January 1942."
+  ],
+  "notes": "No page read describes a road between them: counted as track the whole way, a judgement."
+}

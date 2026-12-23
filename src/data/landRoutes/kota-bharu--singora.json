@@ -1,0 +1,52 @@
+{
+  "between": [
+    "kota-bharu",
+    "singora"
+  ],
+  "nmi": 124.3,
+  "path": [
+    {
+      "lat": 6.199,
+      "lon": 102.282
+    },
+    {
+      "lat": 6.199,
+      "lon": 102.157
+    },
+    {
+      "lat": 6.324,
+      "lon": 101.974
+    },
+    {
+      "lat": 6.849,
+      "lon": 101.433
+    },
+    {
+      "lat": 6.849,
+      "lon": 101.008
+    },
+    {
+      "lat": 6.949,
+      "lon": 100.874
+    },
+    {
+      "lat": 6.957,
+      "lon": 100.808
+    },
+    {
+      "lat": 6.999,
+      "lon": 100.758
+    },
+    {
+      "lat": 7.207,
+      "lon": 100.608
+    }
+  ],
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), read 23 December 2026: the railway from Kelantan rejoined the main line at Haad-yai in Thailand; no road crossed the frontier, only tracks."
+  ],
+  "notes": "Patani lies between. Along the railway the way is taken at a road's pace: a judgement."
+}

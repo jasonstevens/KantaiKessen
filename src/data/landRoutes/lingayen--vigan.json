@@ -1,0 +1,42 @@
+{
+  "between": [
+    "lingayen",
+    "vigan"
+  ],
+  "nmi": 96.1,
+  "path": [
+    {
+      "lat": 16.054,
+      "lon": 120.279
+    },
+    {
+      "lat": 16.096,
+      "lon": 120.362
+    },
+    {
+      "lat": 16.163,
+      "lon": 120.421
+    },
+    {
+      "lat": 16.946,
+      "lon": 120.421
+    },
+    {
+      "lat": 16.979,
+      "lon": 120.446
+    },
+    {
+      "lat": 17.463,
+      "lon": 120.454
+    },
+    {
+      "lat": 17.538,
+      "lon": 120.362
+    }
+  ],
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Japanese invasion of Lingayen Gulf\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Lingayen_Gulf), read 23 December 2026: the force landed at Vigan came south along the coast road to join the one landed in the gulf."
+  ]
+}

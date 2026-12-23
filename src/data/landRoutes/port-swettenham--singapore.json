@@ -1,0 +1,39 @@
+{
+  "between": [
+    "port-swettenham",
+    "singapore"
+  ],
+  "nmi": 187.8,
+  "path": [
+    {
+      "lat": 3,
+      "lon": 101.344
+    },
+    {
+      "lat": 3,
+      "lon": 102.319
+    },
+    {
+      "lat": 1.483,
+      "lon": 103.835
+    },
+    {
+      "lat": 1.47,
+      "lon": 103.836
+    }
+  ],
+  "rivers": 1,
+  "rail": true,
+  "crossing": {
+    "to": "singapore",
+    "causeway": true
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Muar\" (https://en.wikipedia.org/wiki/Battle_of_Muar), read 23 December 2026: the crossing of the Muar and the bridge at Gemencheh.",
+    "Wikipedia, \"Battle of Singapore\" (https://en.wikipedia.org/wiki/Battle_of_Singapore), read 23 December 2026: the causeway to the island, blown on 31 January 1942 behind the last troops.",
+    "Wikipedia, \"West Coast Line (Malaysia)\" (https://en.wikipedia.org/wiki/West_Coast_Line_(Malaysia)), read 23 December 2026: the railway."
+  ],
+  "notes": "Port Swettenham stands for Kuala Lumpur. Gemas, Muar and Johore lie on it."
+}
