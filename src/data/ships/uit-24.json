@@ -2,10 +2,10 @@
   "name": "UIT-24",
   "class": "cappellini-transport",
   "navy": "germany",
-  "commissioned": "1943-09-10",
+  "commissioned": "1943-10-25",
   "joins": {
-    "date": "1943-09-10",
-    "base": "sabang",
+    "date": "1943-10-25",
+    "base": "singapore",
     "fix": "recorded"
   },
   "leaves": "1945-05-10",
@@ -16,8 +16,8 @@
   },
   "sources": [
     "combinedfleet.com, \"Submarine I-503: Tabular Record of Movement\" (combinedfleet.com/I-503.htm, read 12 December 2026): at Sabang on the armistice, 9 September 1943; commissioned in the Kriegsmarine as UIT-24 on 10 September 1943; to Singapore 16 September; refitted with German guns there in December; sailed from Penang for Bordeaux 8 February 1944 and turned back, Penang 3 April; Kobe June to September 1944 and from 18 February 1945; taken over by the Japanese Navy at Kobe on 10 May 1945 as I-503; scuttled in the Kii Suido 16 April 1946.",
-    "uboat.net, \"UIT-24\" (uboat.net/boats/foreign_uit24.htm, read 12 December 2026): ex-Comandante Cappellini; taken over at Sabang and commissioned 10 September 1943; taken over by Japan at Kobe on 10 May 1945.",
-    "Wikipedia, \"Italian submarine Comandante Cappellini\" (read 12 December 2026): commissioned as UIT-24 on 6 December 1943, I-503 on 14 July 1945."
+    "Wikipedia, \"Italian submarine Comandante Cappellini\" (read 12 December 2026): commissioned as UIT-24 on 6 December 1943, I-503 on 14 July 1945.",
+    "uboatarchive.net, UIT-24, war diary, read 23 December 2026: \"Took over UIT-24 (ex Italian Cappellini) together with UIT-23 and UIT-25 into the German Kriegsmarine\" at Shonan (Singapore), 25 October 1943."
   ],
-  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, her Italian service before it not entered. uboat.net gives 10 September 1943 as the day she was commissioned into German service; Navypedia gives a later transfer, and Wikipedia 6 December 1943, when the Germans took her in hand at Singapore. She joins at Sabang, where she lay, on the day she became German. In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
+  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, her Italian service before it not entered. The Japanese seized her in September 1943 and handed her over at Singapore on 25 October, with her two sisters in trade, by UIT-24's own war diary, which is taken over the 10 September 1943 of her Tabular Record, when the Japanese took her at Sabang, and Wikipedia's 6 December. She joins at Singapore, where she then lay. In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
 }

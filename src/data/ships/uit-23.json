@@ -2,9 +2,9 @@
   "name": "UIT-23",
   "class": "liuzzi-transport",
   "navy": "germany",
-  "commissioned": "1943-09-10",
+  "commissioned": "1943-10-25",
   "joins": {
-    "date": "1943-09-10",
+    "date": "1943-10-25",
     "base": "singapore",
     "fix": "recorded"
   },
@@ -14,9 +14,10 @@
     "how": "Torpedoed by HMS Tally-Ho in the Strait of Malacca"
   },
   "sources": [
-    "uboat.net, \"UIT-23\" (uboat.net/boats/foreign_uit23.htm, read 12 December 2026): ex-Reginaldo Giuliani, Liuzzi class; taken over at Singapore on 10 September 1943 and commissioned as UIT-23 that day; sunk 14 February 1944 in the Strait of Malacca at 04.27N, 100.11E by HMS Tally-Ho, 26 dead and 14 survivors.",
     "Navypedia, \"UIT22\" (read through a mirror, read 12 December 2026): UIT23 captured by the Japanese at Singapore 10 September 1943, transferred to the Kriegsmarine 22 October 1943; sunk by HMS Tally Ho, the day given as 14 and 15 February 1944.",
-    "Wikipedia, \"Italian submarine Reginaldo Giuliani\" (read 12 December 2026): sailed for France with rubber and tin."
+    "Wikipedia, \"Italian submarine Reginaldo Giuliani\" (read 12 December 2026): sailed for France with rubber and tin.",
+    "uboatarchive.net, UIT-24, war diary, read 23 December 2026: \"Took over UIT-24 (ex Italian Cappellini) together with UIT-23 and UIT-25 into the German Kriegsmarine\" at Shonan (Singapore), 25 October 1943.",
+    "uboatarchive.net, War Diary of the Commander-in-Chief, U-boats (B.d.U. KTB, in translation), read 23 December 2026: sunk by a submarine's torpedo on passage from Singapore to Penang, February 1944."
   ],
-  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, her Italian service before it not entered. uboat.net gives 10 September 1943 as the day she was commissioned into German service; Navypedia gives a later transfer (22 October 1943). She joins at Singapore, where she lay, on the day she became German."
+  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, her Italian service before it not entered. The Japanese seized her in September 1943 and handed her over at Singapore on 25 October, with her two sisters in trade, by UIT-24's own war diary, which is taken over Navypedia's 22 October. She joins at Singapore that day. The day of her loss is Navypedia's, which gives both 14 and 15 February (UNSURE)."
 }
