@@ -275,6 +275,9 @@ since height counts; before, the 62 Fortresses were expected to make 3.5.
 | Crace's cruisers, 7 May 1942 | 19 G3Ms | none | 0.3 | [Wk-CS] |
 | Langley, 27 February 1942, 13 knots | 16 G4Ms, a salvo each on three passes | 5 | 0.4 | Wikipedia, "USS Langley (CV-1)" |
 
+Also without a hit, and not set against the model for want of heights or counts of those that bombed: Enterprise and Chester in the Marshalls on
+1 February 1942 (seven and eight), Lexington on 20 February (three at her, the nearest 100 feet off), and the transports off Guadalcanal on 7 August (27).
+
 Which of the 60 bombed Marblehead and which Houston is not known: the test shares them by type. Without Langley, 4 hits of
 225 aircraft and 4.6 here.
 

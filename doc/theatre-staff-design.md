@@ -1125,6 +1125,14 @@ force is at the beach at midnight, gone two days after the last man lands, and n
 **As built (steps 4 and 5, 22 December 2026; the changes are Claude's calls).** `contest.ts`, `stations.ts` and
 `ashore.ts`. What differs from 3.4 to 3.6:
 
+- *The way out and the run home* (23 December 2026). A barrier force and a run are weighed along their way by sea, there and back, each hour of
+  daylight counting by how much of what his bombers can do is believed to reach it (`strikesAt`), not a straight line. Where staying till dawn leaves
+  too many such hours, the latest hour of leaving that passes is taken, three hours off the base at the least; if none does, it stays in port. A force that is done,
+  short of oil or pulling out runs for home at its night speed until clear of his bombers' believed reach, where it used to drop to 16 knots.
+  Both navies did so: Tanaka's ships lay at the Shortlands "just beyond the range" of Henderson Field's dive bombers and went
+  "in and out again within the hours of darkness", and Mutsuki, which "dallied too long", was lost by daylight (navyhistory.au, "Rear Admiral Raizo Tanaka and his famous Tokyo Express");
+  Scott waited near Rennell Island and turned in at 16:07 (Wikipedia, "Battle of Cape Esperance"); Thanet and Vampire left Singapore at 16:30, broke off
+  Endau at 03:31 at their best speed, and Vampire was in by 10:00 (Wikipedia, "Battle off Endau"). The three hours, and running at the night speed, are Claude's calls.
 - *Pulling out*, which the user was promised and the design had only as the end of cover (call 16): a covering or
   barrier force goes home for its losses, or when what is believed near it is too strong (`pullsOut`; the shares are in
   `doc/ai.md`).

@@ -292,6 +292,62 @@ screen adds nothing to two battleships. At Santa Cruz the strikes went once the 
 - The P-39 and P-40 still rate too well high up. Their sourced rates of climb don't show the fault, so height puts
   nothing right there.
 
+## Torpedoes ashore (23 December 2026)
+
+Until now a level bomber that can carry a torpedo (G3M, G4M, B-26) took one at any ship under way, a lone destroyer too, from any field on any day.
+A land aircraft that can carry one now takes it where its field has one, the target is worth it and there is time to put it on;
+otherwise it takes bombs, a Vildebeest or an Avenger as much as a G4M (`src/sim/air/torpedoStock.ts`). One rule for both sides, for the staff and the player.
+Carriers, floatplanes and flying boats are as they were.
+
+**What the record shows**
+
+| Attack | Aircraft and field | Weapon | From |
+| --- | --- | --- | --- |
+| Force Z, 10 December 1941 | 88 from Saigon's three fields | 61 with torpedoes (49 dropped, 8 hits), 27 with bombs | [N77], [Wk-PW] |
+| Tenedos, the same day | 9 G3Ms of those | a bomb each, at what was taken for a battleship; none hit | [Wk-PW] |
+| A cruiser off Kota Bharu, 8 December 1941 | 7 Vildebeests, Kota Bharu | torpedoes; avoided | [Malt] |
+| Enterprise and Chester, 1 February 1942 | 7 and 8 from the Marshalls | bombs, no hits | [CN] |
+| Makassar Strait, 4 February 1942 | 60, Kendari | bombs | Wikipedia, "Battle of Makassar Strait" |
+| Exeter's force, 15 February 1942 | 23 and 27 G3Ms, 17 G4Ms | bombs, no hits | pacificwrecks.com, "Gaspar Strait Sortie" |
+| Lexington, 20 February 1942 | 17 G4Ms, Rabaul | bombs, "since Type 91 aerial torpedoes had not yet arrived"; no hits | [Wk-4] |
+| Langley, 27 February 1942 | 16 G4Ms | bombs, 5 hits | Wikipedia, "Takao Air Group" |
+| Crace's cruisers, 7 May 1942 | 12 G4Ms, Rabaul | torpedoes, no hits | [Wk-4] |
+| The same | about 20 G3Ms, Rabaul | bombs, no hits | pacificeagles.net, "Coral Sea" |
+| Midway, 4 June 1942 | 6 Avengers and 4 B-26s, Midway | torpedoes, no hits | Wikipedia, "Martin B-26 Marauder" |
+| The transports off Guadalcanal, 7 August 1942 | 27 G4Ms, Rabaul | bombs, with "no time to exchange" them; no hits | [Wk-4] |
+| The same, 8 August | 26 G4Ms, Rabaul | torpedoes, one destroyer hit | [Wk-4] |
+| Off the Shortlands, 6 October 1942 | 6 Beauforts, Milne Bay | torpedoes, no hits | Wikipedia, "No. 100 Squadron RAAF" |
+| Rennell Island, 29 and 30 January 1943 | 32 from Rabaul, 11 from Kavieng | torpedoes; Chicago sunk | Wikipedia, "Battle of Rennell Island" |
+
+[N77] USSBS Interrogation Nav No. 77, Captain Sonokawa. [Malt] Air Vice-Marshal Maltby's despatch. [Wk-PW], [Wk-4] Wikipedia, "Sinking of Prince of Wales and Repulse"
+and "4th Air Group". [CN] *Early Raids in the Pacific Ocean* (Combat Narratives). Maltby has no torpedo facilities in Java in February 1942; the Dutch naval air
+arm had no torpedo aircraft (*Proceedings*, 1950). The 22nd Bombardment Group's B-26s went for ships at Rabaul with bombs.
+
+**The rule**
+
+- **The stock** (`airfield.torpedoes` in `bases/`): how many torpedoes a field is kept supplied with, from a day. `recorded` is the most a recorded attack
+  took out from there. Recorded: Saigon 61, Rabaul 12 from 7 May 1942, 26 from 8 August and 32 from 29 January 1943, Kota Bharu 7, Midway 10 from June 1942, Milne Bay 6 and then 8 until it gave them up in
+  March 1943. Judgement, and marked `estimated`: Takao, Yokosuka and Kagoshima as many as Saigon, Singapore one to each Vildebeest (27), Pearl Harbor 24,
+  Trincomalee 12, Guadalcanal 9 from 13 November 1942, Dutch Harbor 8. Kavieng's 11 are not entered: the general rule gives it more by then.
+- **Any other field of a navy that sent torpedoes forward** (`ashore` in `airPractice/`, Japan alone) has 26 once held 70 days, counted from its capture or the war's
+  opening. Rabaul had none after 28 days and some after 104; Kendari's bombers went out with bombs after 34. Seventy is judgement. Of
+  the other navies nothing was found, so they have torpedoes ashore only where a field is entered.
+- **A field taken from the enemy** has none for those 70 days, whatever it has on record.
+- **Used and made up.** Torpedoes flown off are gone, those brought back are not, and the full stock is made up in 30 days (judgement).
+- **The target** (`worthTorpedoes`): a force reported with a cruiser or better, or three merchantmen; or three ships or more of unknown type. Never destroyers and smaller alone.
+  Every recorded attack fits; the threes are judgement.
+- **The time**: two hours to have torpedoes on, bombs taken off or not. On 9 December 1941 the 22nd Air Flotilla had the report about 16:00
+  while loading bombs, and was not ready till 18:00 [N77]. Where a strike would then arrive after dark, it goes with bombs. Aircraft held ready at a field have
+  torpedoes on where ships worth them have been reported in reach since the day before.
+- **Who gets them**: the largest squadrons first, by sections of three; the rest of the strike goes with bombs, as at Force Z.
+
+A strike of 85 from Saigon on Force Z, thirty times over: 9.1 torpedo hits (12.1 when all took torpedoes; 8 on the day). Repulse is sunk in 70% (80% before) and
+Prince of Wales in 10% (27% before). She was left afloat after four to six hits as often as not before this too: that is the damage model's, not the strike's.
+
+**Bombs from height** needed no change: the attacks on ships at sea in `carrier-battles-record.md` make 4 hits by 225 aircraft where the model expects 4.6.
+
+`STATE_FORMAT` is 50 (`FlightPart.arms`, `BaseState.torpedoesDrawn`).
+
 ## Into the wind (15 December 2026)
 
 The user's call, 15 December 2026, of the options put ("option C"): a carrier launches and lands into the wind, a task
