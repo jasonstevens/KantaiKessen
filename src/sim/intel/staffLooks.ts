@@ -182,5 +182,6 @@ export function raidTarget(state: SimState, world: World, taskForce: TaskForce, 
   if (!look || state.time - look.time > LATELY_SECONDS) return 'airfield'
   const found = worthOf(Object.fromEntries(HEAVY_TYPES.map(type => [type, look.types[type] ?? 0])))
   if (found >= (mission.expected ?? 0) * WORTH_A_RAID && found > field) return 'ships'
-  return field > 0 ? 'airfield' : 'home'
+  // One that is there for a landing stays for it, whatever is in the harbour.
+  return field > 0 || mission.on !== undefined || mission.stay !== undefined ? 'airfield' : 'home'
 }

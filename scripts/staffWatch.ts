@@ -325,8 +325,8 @@ function monthOfBeliefs(): void {
 }
 
 /** Looks into harbours, by their flights, as last seen, and how each came out. */
-const looksOut = new Map<number, { out: (typeof state.looks)[number]; flew: boolean }>()
-const looksDone: { side: Side; base: string; time: number; end: 'called off' | 'film' | 'lost' | 'saw nothing'; told: boolean }[] = []
+const looksOut = new Map<number, { out: (typeof state.looks)[number]; flew: boolean; aboard: boolean }>()
+const looksDone: { side: Side; base: string; time: number; end: 'called off' | 'film' | 'lost' | 'saw nothing'; told: boolean; aboard: boolean }[] = []
 /** Plans held back whose ships a look has since told of, and those that then went; and plans going that a look stopped. */
 const lookedFor = new Map<number, { side: Side; what: string; time: number; freed?: true }>()
 const stopped: { side: Side; what: string; time: number }[] = []
@@ -337,16 +337,17 @@ const RESULT_SECONDS = 3 * SECONDS_PER_DAY
 function watchLooks(): void {
   const now = new Set(state.looks.map(out => out.flightId))
   for (const out of state.looks) {
-    const kept = looksOut.get(out.flightId) ?? { out, flew: false }
+    const flight = state.flights.find(each => each.id === out.flightId)
+    const kept = looksOut.get(out.flightId) ?? { out, flew: false, aboard: flight !== undefined && 'shipId' in flight.home }
     kept.out = out
-    if (!kept.flew) kept.flew = !['arming', 'ready', 'spotting'].includes(state.flights.find(flight => flight.id === out.flightId)?.phase ?? 'outbound')
+    if (!kept.flew) kept.flew = !['arming', 'ready', 'spotting'].includes(flight?.phase ?? 'outbound')
     looksOut.set(out.flightId, kept)
   }
-  for (const [id, { out, flew }] of looksOut) {
+  for (const [id, { out, flew, aboard }] of looksOut) {
     if (now.has(id)) continue
     looksOut.delete(id)
     const end = !flew ? 'called off' : out.landed === undefined ? 'lost' : out.film ? 'film' : 'saw nothing'
-    looksDone.push({ side: out.side, base: out.baseId, time: state.time, end, told: out.told === true })
+    looksDone.push({ side: out.side, base: out.baseId, time: state.time, end, told: out.told === true, aboard })
     line(`${stamp(state.time)} ${out.side} LOOK at ${baseName(out.baseId)}: ${end}${out.told ? ', seen by the enemy' : ''}`)
   }
 }
@@ -455,7 +456,7 @@ for (const side of SIDES) {
   const own = looksDone.filter(each => each.side === side)
   const flown = own.filter(each => each.end !== 'called off')
   const ended = (end: string): number => own.filter(each => each.end === end).length
-  console.log(`  Looks by ${side}: ${flown.length} flown (${((flown.length * 7) / days).toFixed(1)} a week), ${ended('film')} brought film, ${ended('saw nothing')} saw nothing, ${ended('lost')} lost, ${ended('called off')} called off, ${flown.filter(each => each.told).length} seen by the enemy; at ${[...new Set(flown.map(each => each.base))].map(id => `${baseName(id)} ${flown.filter(each => each.base === id).length}`).join(', ') || 'none'}`)
+  console.log(`  Looks by ${side}: ${flown.length} flown (${((flown.length * 7) / days).toFixed(1)} a week, ${flown.filter(each => each.aboard).length} from ships), ${ended('film')} brought film, ${ended('saw nothing')} saw nothing, ${ended('lost')} lost, ${ended('called off')} called off, ${flown.filter(each => each.told).length} seen by the enemy; at ${[...new Set(flown.map(each => each.base))].map(id => `${baseName(id)} ${flown.filter(each => each.base === id).length}`).join(', ') || 'none'}`)
 }
 console.log(`  Plans held that a look was sent for: ${[...lookedFor.values()].map(each => `${each.side} ${each.what}, ${day(each.time)}${each.freed ? ', then went' : ''}`).join('; ') || 'none'}`)
 console.log(`  Plans a look stopped: ${stopped.map(each => `${each.side} ${each.what}, ${day(each.time)}`).join('; ') || 'none'}`)
