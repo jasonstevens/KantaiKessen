@@ -40,6 +40,8 @@ async function startWar(page: Page, scenario = '1941-12-08', side = 'allies', qu
   await setup.locator(`input[type="radio"][value="${side}"]`).check()
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
+  // The chart takes no click until it knows its own size, when its scale bar appears: on a busy machine, a moment after the clock.
+  await expect(page.locator('.chart-scale')).toBeVisible()
 }
 
 test('a task force is formed, divided, joined, docked, sailed, saved and loaded', async ({ page }) => {
