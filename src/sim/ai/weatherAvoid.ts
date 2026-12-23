@@ -1,3 +1,4 @@
+import { portNow } from '../data/ports.ts'
 import { tell } from '../detect/messages.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { SimState, World } from '../state.ts'
@@ -96,7 +97,7 @@ function takeShelter(state: SimState, world: World, taskForce: TaskForce, typhoo
     .flatMap(base => {
       const record = world.data.bases[base.id]
       // An anchorage is open water: no shelter.
-      return record && base.side === taskForce.side && record.port !== 'anchorage' && !foughtFor(base) ? [{ record, id: base.id, nmi: distanceNmi(taskForce.position, record.position) }] : []
+      return record && base.side === taskForce.side && portNow(world.data, base, state.time) !== 'anchorage' && !foughtFor(base) ? [{ record, id: base.id, nmi: distanceNmi(taskForce.position, record.position) }] : []
     })
     .filter(port => port.nmi <= reach)
     .sort((a, b) => a.nmi - b.nmi || a.id.localeCompare(b.id))

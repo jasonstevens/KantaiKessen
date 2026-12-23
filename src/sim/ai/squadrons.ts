@@ -2,14 +2,15 @@ import { available, cannotOperate, committed, fromWater, homeInfo, staffRuns } f
 import type { Squadron } from '../air/types.ts'
 import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
+import { portNow } from '../data/ports.ts'
 import type { Aircraft } from '../data/schema.ts'
-import { hasStrip, roomNow } from '../land/fields.ts'
+import { hasStrip, roomLeft, roomNow } from '../land/fields.ts'
 import { foughtFor } from '../land/targets.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import { SIDES, type Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
-import { fieldsInUse } from './estimate.ts'
+import { fieldsInUse, portSeen } from './estimate.ts'
 import { allowed, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI } from './risk.ts'
 import { nameOf } from './theatre.ts'
@@ -69,7 +70,7 @@ function fieldsOf(state: SimState, world: World, side: Side): Field[] {
   const front: Position[] = []
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (record && base.side !== side && (record.port !== 'anchorage' || hostile.has(base.id))) front.push(record.position)
+    if (record && base.side !== side && (portSeen(state, world, side, base) !== 'anchorage' || hostile.has(base.id))) front.push(record.position)
   }
   const fought = state.contests.flatMap(contest => {
     const at = world.data.bases[contest.base]?.position
@@ -85,7 +86,7 @@ function fieldsOf(state: SimState, world: World, side: Side): Field[] {
     const at = record.position
     const losing = foughtFor(base) && (state.estimates[side].ashore[base.id]?.men ?? 0) > menOf(base.garrison)
     const weight = fought.some(each => distanceNmi(each, at) <= DAY_DANGER_NMI) ? 2 : front.some(each => distanceNmi(each, at) <= AIR_FRONT_NMI) ? 1 : 0
-    return [{ base, at, weight, losing, open: !losing && (base.airfieldDamage ?? 0) < 0.5 && base.suppliesTons > 0 && base.garrison.length > 0, harbour: record.port !== 'anchorage' }]
+    return [{ base, at, weight, losing, open: !losing && (base.airfieldDamage ?? 0) < 0.5 && base.suppliesTons > 0 && base.garrison.length > 0, harbour: portNow(world.data, base, state.time) !== 'anchorage' }]
   })
   // The nearest open field to each landing held for want of cover from the air, if the longest-ranged fighters reach it from there.
   for (const at of held) {
@@ -137,12 +138,14 @@ function unitsOf(state: SimState, world: World, side: Side, fields: readonly Fie
   })
 }
 
-/** Orders a squadron, whole, to a field in one flight. */
+/** Orders a squadron to a field in one flight: whole, or as much of a large one as the field has room for. */
 function fly(state: SimState, world: World, side: Side, unit: Unit, to: Field): boolean {
   const { squadron, aircraft } = unit
   const info = homeInfo(state, world, { baseId: to.base.id })
   if (!info || cannotOperate(state, world, info, aircraft, true)) return false
-  return applyCommand(state, world, side, { type: 'OrderTransfer', squadrons: [{ squadronId: squadron.id, count: squadron.strength }], home: { baseId: to.base.id } }, 'staff').ok
+  const count = Math.min(squadron.strength, roomLeft(state, world, to.base))
+  if (count <= 0) return false
+  return applyCommand(state, world, side, { type: 'OrderTransfer', squadrons: [{ squadronId: squadron.id, count }], home: { baseId: to.base.id } }, 'staff').ok
 }
 
 /** What a move has left behind: a squadron's name at its old field with no aircraft, and none to come. */

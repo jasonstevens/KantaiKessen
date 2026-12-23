@@ -1993,6 +1993,38 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### Bases that grow (23 and 24 December 2026)
+
+June 1942, seeds 1 to 3, to 31 December 1944. **Before**: main at `88d97776`. **A**: the same with the bases that grow, before two merges of main
+and one change after (a forward base is judged by the landings that wait for carriers first). **B**: that change, on main at `f7e72afe` (home trade).
+**C** is below: seed 1 alone, on main at `0d9b520e` (harbour raids, oilers, the cut-off rule).
+American, British and Japanese carriers are fleet and light ones; "at grown bases" is the share of the Allies' carriers on an average day.
+
+| | Before | A | B |
+|---|---|---|---|
+| At the bases that grow: last quarter of 1943, second and last of 1944 | 3%, 2%, 7% | 45%, 51%, 61% | 47%, 65%, 62% |
+| At the places taken in 1944, last quarter | 0% | 12% | 10% |
+| Oil at Majuro, end of June 1944 (thousand tons) | 0, 2, 2 | 77, 114, 113 | 111, 123, 83 |
+| Oil at Ulithi, end of 1944 | 1, 2, 1 | 56, 0, 146 | 63, 77, still Japan's |
+| Days in 1944 on which a strike reached a force with carriers | 0, 4, 3 | 0, 4, 6 | 1, 7, 2 |
+| Of Majuro, Kwajalein, Eniwetok, Manus, Hollandia, Biak, Saipan, Guam, Ulithi and Leyte, taken by the end of 1944 | 6, 6, 6 | 9, 10, 10 | 10, 9, 5 |
+| Allied carriers lost, to 1943 and in 1944 | 1+4, 5+0, 3+4 | 5+9, 3+0, 5+4 | 6+3, 0+7, 3+3 |
+| Japanese carriers lost | 2+3, 2+2, 1+0 | 3+4, 0+7, 1+4 | 0+3, 0+4, 6+2 |
+| Allied battleships lost | 0, 0, 0 | 2, 6, 4 | 0, 2, 3 |
+| Japanese battleships lost | 3, 4, 3 | 5, 5, 5 | 5, 5, 5 |
+
+- In A two wars had a carrier battle in August 1944, by Woleai and Guam, that cost Japan three and four carriers in a few days. In B none was so large.
+- **What is still wrong.** The mass of the carriers stays at Espiritu Santo, or Tulagi and Milne Bay, for most of 1944. Majuro is stocked by March and
+  April, but Mili, Maloelap and Wotje keep aircraft, and no fighter with less than about 640 miles' ferry can reach Majuro's strip. In several wars Guadalcanal,
+  Tulagi or Lae are still, or again, Japan's in 1944, so the south is where the next landings are.
+- The home trade leaves the lagoons enough: the Allies have none, and Japan's Tawi-Tawi held 13,000 to 17,000 tons in June 1944 (1,000 to 21,000 in A), Lingga 9,000 to 19,000 (21,000 to 29,000).
+- December 1941, seed 1, 100 days: Singapore fell on 2 March before and after on `f7e72afe`; 52 bases changed hands before and 54 after.
+- Processor time for the first days of both wars, and for five days of April 1944, is the same within the noise of two runs each.
+- **C, seed 1.** With main's harbour raids and oilers the carriers do use the lagoons late in the war: in the last quarter of 1944, 7.2 of the Allies' lay at
+  Eniwetok on an average day and 7.5 were at sea, against 1.6 and 3.4 in B, mostly out against Truk. Lost in the whole war: four Allied carriers and one battleship, six Japanese carriers
+  and one battleship. One day of a strike on a force with carriers. Taken: Majuro 30 January, Kwajalein 8 February, Eniwetok 17 February, Manus 10 September, Hollandia 15 September,
+  Guam 22 September, Saipan 23 September, Leyte 12 October, Ulithi 3 December. Oil at the end of June: Majuro 112,000 tons, Eniwetok 87,000. In twelve monthly states no ship was in two forces, or in port and at sea.
+
 ### When a garrison is cut off (24 December 2026)
 
 The rule the user changed on 23 December 2026 (`overland-design.md`, 4.7): only where ships can't get through or supplies are running out,

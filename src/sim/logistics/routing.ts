@@ -1,4 +1,4 @@
-import { fieldsInUse } from '../ai/estimate.ts'
+import { fieldsInUse, portSeen } from '../ai/estimate.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy, ShippingPractice } from '../data/schema.ts'
@@ -58,7 +58,7 @@ export function dangersOf(state: SimState, world: World, side: Side): { covers: 
   }
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== side && record && record.port !== 'anchorage') dangers.push({ at: { ...record.position }, kind: 'port', size: 0.5, reachNmi: PORT_DANGER_NMI })
+    if (base.side !== side && record && portSeen(state, world, side, base) !== 'anchorage') dangers.push({ at: { ...record.position }, kind: 'port', size: 0.5, reachNmi: PORT_DANGER_NMI })
   }
   for (const ship of state.ships) {
     if (ship.side !== side || !ship.sunk || state.time - ship.sunk.time > LOSS_MEMORY_SECONDS || (ship.damage?.shellHits ?? 0) > (ship.damage?.ownHits?.shells ?? 0)) continue

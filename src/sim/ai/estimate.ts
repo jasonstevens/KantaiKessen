@@ -5,8 +5,8 @@ import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
 import { type Danger, dangersOf } from '../logistics/routing.ts'
 import { FAST_TROOPS } from '../data/lift.ts'
-import { PORTS_OF, holderNavy } from '../data/ports.ts'
-import type { GameData, Navy, ShipType } from '../data/schema.ts'
+import { PORTS_OF, holderNavy, portNow } from '../data/ports.ts'
+import type { Base, GameData, Navy, ShipType } from '../data/schema.ts'
 import { type Claim, UNCOUNTED } from '../detect/claims.ts'
 import { FORGOTTEN_AFTER_SECONDS, type Contact } from '../detect/contacts.ts'
 import type { Look } from '../intel/looks.ts'
@@ -281,6 +281,16 @@ function seenToGo(state: SimState, habits: readonly StaffEstimate['habits'][numb
 }
 
 /**
+ * The kind of port a side takes a base for: its own as it is, and the enemy's as it was when it was last looked into, or
+ * as the war opened. What he has built since is his secret.
+ */
+export function portSeen(state: SimState, world: World, side: Side, base: BaseState): Base['port'] {
+  const record = world.data.bases[base.id]
+  if (!record?.ports) return record?.port ?? 'anchorage'
+  return portNow(world.data, base, base.side === side ? state.time : Math.max(state.startTime, state.estimates[side].looks[base.id]?.[0]?.time ?? -Infinity))
+}
+
+/**
  * The plot of the enemy's heavy ships: those seen or counted in a harbour, the latest first, those signals give away, and
  * the rest at his bases.
  */
@@ -294,7 +304,8 @@ function placeGroups(state: SimState, world: World, side: Side): void {
   }
   const ports = state.bases.flatMap(base => {
     const record = world.data.bases[base.id]
-    return base.side !== side && record && record.port !== 'anchorage' ? [{ id: base.id, record }] : []
+    const port = portSeen(state, world, side, base)
+    return base.side !== side && record && port !== 'anchorage' ? [{ id: base.id, record, fleet: port === 'fleetBase' }] : []
   })
   estimate.habits = estimate.habits.filter(each => state.time - each.time < HABIT_SECONDS)
   const seen: { time: SimTime; place: () => void }[] = []
@@ -343,15 +354,15 @@ function placeGroups(state: SimState, world: World, side: Side): void {
   for (const group of signalled(state, world, side, left)) put(group)
   // The rest lie where so many were seen to go, and those nobody has seen evenly at his fleet bases: a force seen going by a
   // port is so many ships there, and says nothing of the others.
-  const bases = ports.flatMap(({ id, record }) => {
+  const bases = ports.flatMap(({ id, record, fleet }) => {
     const habits = estimate.habits.filter(each => each.baseId === id)
-    if (record.port !== 'fleetBase' && habits.length === 0) return []
+    if (!fleet && habits.length === 0) return []
     const look = looked(state, side, id)
     const lastSeen = Math.max(-Infinity, ...habits.map(each => each.time), ...(estimate.looks[id] ?? []).flatMap(each => (shipsIn(heavyOf(each.types)) > 0 ? [each.time] : [])))
     return [{
       id, record, navy: holderNavy(record, state.time), types: {} as PlacedGroup['types'], lastSeen,
       seen: seenToGo(state, habits.filter(each => !placed.has(each.contactId))),
-      fleet: record.port === 'fleetBase',
+      fleet,
       // One the side's own bombers can reach in strength is no anchorage for a fleet, as its own staff would not lie at such a one.
       bombed: strikeAircraftNear(state, world, side, record.position) >= HOLDS_THE_DAY,
       // What was there was counted, unless cloud hid part of it.

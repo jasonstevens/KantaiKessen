@@ -1,3 +1,4 @@
+import { GENERATED_UNLOADING, recordNow } from '../data/ports.ts'
 import type { Base, UnloadingOver } from '../data/schema.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
@@ -8,13 +9,7 @@ import { addTroops, menOf, roomOf, settleCargo, suppliesRoom } from './supply.ts
  * lighter from an anchorage, or across wharves. The rate is on the base's file, and is shared by the forces there.
  */
 
-/** What a port with nothing on record can put ashore in a day, by its kind, and over what (`doc/data/sources.md`, "Unloading"). One per line, in name order. */
-const GENERATED: Readonly<Record<Base['port'], { over: UnloadingOver; tonsPerDay: number }>> = {
-  anchorage: { over: 'beach', tonsPerDay: 1200 },
-  fleetBase: { over: 'wharves', tonsPerDay: 10_000 },
-  harbour: { over: 'lighters', tonsPerDay: 2500 },
-}
-export const generatedUnloading = (port: Base['port']): NonNullable<Base['unloading']> => ({ ...GENERATED[port], fix: 'generated' })
+export const generatedUnloading = (port: Base['port']): NonNullable<Base['unloading']> => ({ ...GENERATED_UNLOADING[port], fix: 'generated' })
 
 /** How a port's cargo goes ashore, in words. */
 export const UNLOADING_LABELS: Readonly<Record<UnloadingOver, string>> = { beach: 'over the beach', lighters: 'by lighter', wharves: 'at the wharves' }
@@ -31,7 +26,7 @@ export interface HourLeft {
   oilTons: number
   suppliesTons: number
 }
-export const hourAt = (record: Base): HourLeft => ({ men: MEN_AN_HOUR[record.unloading.over], oilTons: OIL_AN_HOUR[record.unloading.over], suppliesTons: record.unloading.tonsPerDay / 24 })
+export const hourAt = (record: Base): HourLeft => ({ men: MEN_AN_HOUR[record.unloading.over], oilTons: record.unloading.oilTonsPerDay === undefined ? OIL_AN_HOUR[record.unloading.over] : record.unloading.oilTonsPerDay / 24, suppliesTons: record.unloading.tonsPerDay / 24 })
 
 /** What the small craft in company with a force add in an hour, off a beach or an anchorage; alongside a wharf they add nothing. */
 function craftOf(state: SimState, world: World, taskForce: TaskForce, record: Base): { men: number; suppliesTons: number } {
@@ -61,8 +56,9 @@ export function hoursToUnload(state: SimState, world: World, taskForce: TaskForc
 export function unloadHour(state: SimState, world: World, taskForce: TaskForce, base: BaseState, left: HourLeft): boolean {
   settleCargo(state, world.data, taskForce)
   const cargo = taskForce.cargo
-  const record = world.data.bases[base.id]
-  if (!cargo || !record) return true
+  const written = world.data.bases[base.id]
+  if (!cargo || !written) return true
+  const record = recordNow(written, base, state.time)
   const craft = craftOf(state, world, taskForce, record)
   const oil = Math.min(cargo.oilTons, left.oilTons)
   const supplies = Math.min(cargo.suppliesTons, left.suppliesTons + craft.suppliesTons)
