@@ -11,6 +11,7 @@ import { resume } from './air/wind.ts'
 import type { FlightPart, Home, Load } from './air/types.ts'
 import type { BaseTarget, ShoreTarget } from './land/targets.ts'
 import { orderLanding } from './land/invasion.ts'
+import { startMarch, turnMarch } from './land/march.ts'
 import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce, spell } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById, towingKnots } from './logistics/fuel.ts'
@@ -60,6 +61,7 @@ export type Command =
   | { type: 'KeepShip'; shipId: string; keep: boolean }
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
+  | { type: 'March'; base: string; to: string; units?: string[] }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number; men?: number }
   | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
   | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
@@ -90,6 +92,7 @@ export type Command =
   | { type: 'SetTarget'; shipId: string; mark: number | null }
   | { type: 'SetTaskForceFleet'; taskForceId: number; fleetId: number | null }
   | { type: 'TakeConn'; shipId: string }
+  | { type: 'TurnMarch'; marchId: number; order: 'back' | 'halt' | 'on' }
 
 /** A change to a task force's battle orders: each field given is set, and `null` clears it. */
 export interface BattleOrdersChange {
@@ -317,6 +320,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!taskForce.battle) return refuse('The task force is not in action.')
       taskForce.orders = { ...taskForce.orders, launchOrdered: state.time }
       return { ok: true }
+    }
+    case 'March': {
+      const march = startMarch(state, world, side, command.base, command.to, command.units)
+      return typeof march === 'string' ? refuse(march) : { ok: true }
     }
     case 'MoveFlotilla': {
       const flotilla = state.flotillas.find(candidate => candidate.id === command.flotillaId && candidate.side === side)
@@ -608,5 +615,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       ship.helm = { heading: ship.battle.heading, speedKnots: ship.battle.orderedSpeed }
       return { ok: true }
     }
+    case 'TurnMarch':
+      return done(turnMarch(state, world, side, command.marchId, command.order))
   }
 }

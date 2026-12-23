@@ -193,11 +193,12 @@ export function openStocks(state: SimState, data: GameData, scenarioId: string):
   }
   const away = new Map<string, number>()
   for (const { troops, ashore } of data.scenarios[scenarioId]?.forces ?? []) for (const each of [...(troops ?? []), ...(ashore?.troops ?? [])]) away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? data.groundUnits[each.unit]?.men ?? 0))
+  for (const { troops } of data.scenarios[scenarioId]?.marches ?? []) for (const each of troops) away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? data.groundUnits[each.unit]?.men ?? 0))
   for (const [unitId, unit] of Object.entries(data.groundUnits)) {
     // Where it was on the day; a formation whose station the enemy holds by then has been lost.
     const station = unit.stations.findLast(each => timeOfDate(each.from) <= state.startTime)
     const at = station && base(station.base, sideOf(unit.navy))
-    // Less the men a force at sea has aboard, or has put ashore.
+    // Less the men a force at sea has aboard, or has put ashore, and those on the road.
     const men = unit.men - (away.get(unitId) ?? 0)
     if (at && men > 0) at.garrison.push({ unitId, men })
   }
@@ -242,6 +243,7 @@ function gather(state: SimState, data: GameData, unitId: string): { men: number;
       } else if (base.ashore) count(base.ashore.troops, false)
     }
     for (const force of state.taskForces) if (force.side === side && force.cargo) count(force.cargo.troops, false)
+    for (const march of state.marches) if (march.side === side) count(march.troops, false)
   }
   return { men, joined: [...joined] }
 }
