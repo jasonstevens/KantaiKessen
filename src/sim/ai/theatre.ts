@@ -9,7 +9,7 @@ import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { boundByRoad, dayOfOverland, marchingOn, threatByRoad, wantedElsewhere } from './overland.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
-import { dayOfHeavies, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
+import { dayOfHeavies, dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, worthOf } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, type Proposal, type Types, type Weighing, addTypes, bolder, coveredByFighters, lengthOf, riskOrderFor, strikeAircraftNear, typesOfShips, weigh, worthAshore } from './risk.ts'
@@ -1457,6 +1457,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
     dayOfStations(state, world, side)
     dayOfHeavies(state, world, side)
     dayOfScreens(state, world, side)
+    dayOfOilers(state, world, side)
 
     // An operation to bring the American carriers out, when Japan has the carriers for one.
     if (side === 'japan') drawOut(state, world, missions)

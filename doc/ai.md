@@ -345,6 +345,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   up to eight in a force, two forces a day for a side, those with none first, from the nearest port with some over.
   A port keeps what its own heavy ships want and two more, gives no more than half of what is left, and none kept
   for a base being fought for; a navy's fleet bases keep two in five of its destroyers. Before, a battleship or a carrier alone in a port lay there for the rest of the war.
+- **The fleet's oilers** (`dayOfOilers` in `src/sim/ai/stations.ts`, 23 December 2026). A port with fast carriers lying fit wants an oiler or a
+  tanker for each group it can send. Where it lacks one the staff sends an oiler a day from the nearest port with some over, with two escorts
+  if there are any. Before, no oiler ever followed the fleet: in the June wars ten carriers lay at Nouméa from April to September 1944
+  while a dozen oilers lay at Pearl Harbor, for their destroyers could go to Truk but not back.
 - **The first day.** The staff's day runs once as the war opens, so what is due on the opening day is ordered on it.
   Forces at sea then with orders on record carry them out (`mission` in the scenario's files): the landings at Aparri,
   Vigan, Guam, Legaspi and Makin. On the player's side they do so until the player takes command.
