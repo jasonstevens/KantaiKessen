@@ -1338,3 +1338,9 @@ Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, a
   place's water lay beyond what its garrison held or failed under attack.
 - **Bataan, Canton and Moulmein** are bases for the armies that marched from or fell back to them, each with its sources in its file; the
   stations of the formations that were there now name them.
+
+## Hull depths (23 December 2026)
+
+`dimensions.depthM` in 82 class files. American: the navy's booklets of general plans on the Internet Archive (`https://archive.org/details/dd390bogp1944` and the like,
+public domain), read or measured sheet by sheet; Houston's damage report for the Cleveland class. Japanese: the Japanese Wikipedia's class articles, which quote the navy's tables of particulars. Which are printed, which
+measured, and what wasn't found: `doc/damage-design.md`, section 14.

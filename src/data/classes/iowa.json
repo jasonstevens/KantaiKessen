@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 270.4,
     "beamM": 33.0,
+    "depthM": 16.4,
     "draughtM": 11.3
   },
   "machinery": {
@@ -103,7 +104,8 @@
     "Wikipedia, \"Iowa-class battleship\" (read 22 December 2026): 48,110 tons standard and 57,540 full; 887 ft 3 in overall by 108 ft 2 in, 37 ft 2 in deep; 212,000 shp; belt 12.1 in, main armoured deck 6 in, turrets to 19.5 in, barbettes and conning tower 17.3 in; eight compartments of alternating fire and engine rooms, two boilers to each of four fire rooms; four torpedo bulkheads, 17.9 ft deep; 49 single 20 mm and twenty quadruple 40 mm, nineteen in Iowa; about 2,700 men.",
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: Iowa 57,540 tons full, 32.5 knots estimated, eight boilers, nineteen quadruple 40 mm, two catapults, 151 officers and 2,637 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB61 class: 15,630 nmi at 14.8 knots on 8,084 tons of oil, as steamed in the war.",
-    "NavWeaps, \"USA 16\"/50 (40.6 cm) Mark 7\" (navweaps.com/Weapons/WNUS_16-50_mk7.php, read 22 December 2026): about 130 rounds a gun."
+    "NavWeaps, \"USA 16\"/50 (40.6 cm) Mark 7\" (navweaps.com/Weapons/WNUS_16-50_mk7.php, read 22 December 2026): about 130 rounds a gun.",
+    "US Navy, \"U.S.S. Iowa BB-61, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb61bogp1984v2 (read 23 December 2026): about 54 ft from the base line to the main deck amidships, measured by her length."
   ],
   "notes": "The fit is Iowa's own; her sisters had twenty quadruple 40 mm. The belt stood behind 1.5 in of hull plating, which is not counted. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 179.2,
     "beamM": 18.8,
+    "depthM": 10.2,
     "draughtM": 6.93
   },
   "machinery": {
@@ -105,7 +106,8 @@
     "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): mounts and turrets elevating to 41 degrees, magazines for 150 rounds a gun, and which ships carried the Mark 9.",
     "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
     "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
-    "US Navy Bureau of Ships War Damage Report No. 29 on Quincy, Astoria and Vincennes (Savo Island), and the Dictionary of American Naval Fighting Ships on Vincennes and Minneapolis: firerooms numbered 1 to 4 and two engine rooms."
+    "US Navy Bureau of Ships War Damage Report No. 29 on Quincy, Astoria and Vincennes (Savo Island), and the Dictionary of American Naval Fighting Ships on Vincennes and Minneapolis: firerooms numbered 1 to 4 and two engine rooms.",
+    "US Navy, \"U.S.S. Vincennes CA-44, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/ca44bogp1942 (read 23 December 2026): 33 ft 6 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
   ],
   "notes": "New Orleans, Astoria and Minneapolis in December 1941: the three of the class with the 8 in Mark 9 gun and 127 mm barbettes. The four with the lighter Mark 12 gun are the class \"tuscaloosa\". Fuel is the greatest oil stowage as Navypedia gives it; Wikipedia gives 2,195 tons. Crew is the designed complement; no wartime figure was found. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. Four firerooms ahead of two engine rooms, in line; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
 }

@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 207.3,
     "beamM": 33,
+    "depthM": 15.85,
     "draughtM": 11.0
   },
   "machinery": {
@@ -105,7 +106,8 @@
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: 46,200 tons full in 1945, 27.8 knots on trial at 42,900 tons, two catapults, 114 officers and 2,240 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB58, Indiana: 15,740 nmi at 15.3 knots on 6,039 tons of oil, as steamed in the war.",
     "U.S.S. South Dakota (BB57), Gunfire Damage, War Damage Report No. 57 (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): the machinery spaces numbered B-1 to B-4.",
-    "NavWeaps, \"USA 16\"/45 (40.6 cm) Mark 6\" (navweaps.com/Weapons/WNUS_16-45_mk6.php, read 22 December 2026), after OP 755: about 148 rounds a gun."
+    "NavWeaps, \"USA 16\"/45 (40.6 cm) Mark 6\" (navweaps.com/Weapons/WNUS_16-45_mk6.php, read 22 December 2026), after OP 755: about 148 rounds a gun.",
+    "US Navy, \"U.S.S. South Dakota BB-57, Booklet of General Plans\", cross sections forward, frame 70, public domain, https://archive.org/details/bb57bogp1946 (read 23 December 2026): main deck 52 ft 0 in above the bottom of the keel, printed."
   ],
   "notes": "South Dakota herself had eight twin 5-inch mounts, as a flagship; the light guns are Indiana's as completed. The deck is its thickest part, over the magazines; it was 5.75 in elsewhere. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

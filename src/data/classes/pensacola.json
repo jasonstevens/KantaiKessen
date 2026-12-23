@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 178.5,
     "beamM": 19.9,
+    "depthM": 10.65,
     "draughtM": 5.94
   },
   "machinery": {
@@ -116,7 +117,8 @@
     "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
     "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
     "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): mounts and turrets elevating to 41 degrees, magazines for 150 rounds a gun, and which ships carried the Mark 9.",
-    "US Navy Bureau of Ships war damage reports on Pensacola (Tassafaronga) and Chicago (Rennell Island), as summarised at history.navy.mil and ibiblio.org/hyperwar: forward and after engine rooms and numbered firerooms."
+    "US Navy Bureau of Ships war damage reports on Pensacola (Tassafaronga) and Chicago (Rennell Island), as summarised at history.navy.mil and ibiblio.org/hyperwar: forward and after engine rooms and numbered firerooms.",
+    "US Navy, \"U.S.S. Pensacola CA-24, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/ca24bogp1941 (read 23 December 2026): 35 ft from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
   ],
   "notes": "Pensacola and Salt Lake City in December 1941. Fuel is the greatest oil stowage. Crew is the wartime figure Wikipedia gives for the class; 631 as built. Light anti-aircraft guns: Navypedia has two quadruple 1.1 in mounts fitted in November 1941 (two more followed in 1942) and says the eight 0.50 in were landed early in 1941, while Wikipedia has four quadruple mounts by early 1941 and the machine guns still aboard; two quadruple mounts and the eight machine guns are given. No armoured turret faces beyond 64 mm gunhouse plating. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: four firerooms and two engine rooms on the unit system (firerooms 1-2, forward engine room, firerooms 3-4, after engine room) are taken from Navypedia's remark that the New Orleans class gave up the \"en echelon\" arrangement of its predecessors and from the war damage reports, not from a plan; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
 }

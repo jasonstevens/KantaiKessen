@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 114.8,
     "beamM": 12.5,
+    "depthM": 6.85,
     "draughtM": 4.8
   },
   "machinery": {
@@ -106,7 +107,8 @@
   "sources": [
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Allen M. Sumner 376 ft 6 in by 40 ft 10 in, 15 ft 8 in at most; 2,200 tons standard and 3,315 full; 34.2 knots on trial at 2,882 tons, 60,000 shp, four boilers; six 5 in/38, two quadruple and two twin 40 mm, two quintuple tubes; 20 officers and 325 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD692 class: 4,530 nmi at 15.4 knots on 537 tons of oil, as steamed in the war.",
-    "Wikipedia, \"Allen M. Sumner-class destroyer\" (read 22 December 2026): 34 knots; eleven 20 mm; 3,515 tons full, 200 more than Ships' Data, which is followed."
+    "Wikipedia, \"Allen M. Sumner-class destroyer\" (read 22 December 2026): 34 knots; eleven 20 mm; 3,515 tons full, 200 more than Ships' Data, which is followed.",
+    "US Navy, \"U.S.S. Allen M. Sumner DD-692, Booklet of General Plans\", plate 12, midship section, public domain, https://archive.org/details/dd692bogp1968 (read 23 December 2026): 22 ft 6 in from the base line to the main deck at the side amidships, measured."
   ],
   "notes": "The endurance is well under the design's 6,000 nmi at 15 knots. UNSURE, not found: two boiler and two engine rooms. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

@@ -585,9 +585,8 @@ survived, now loses her more often than not.
   the rule for breaking in two is left as it was fitted. What is left is bulkheads that give way hours later as she settles and works. No source opened gives a rate.
 - *The freeboard is wrong for both navies.* In the five Japanese classes whose tables, as the Japanese articles quote them, give hull depth and full-load draught (Asashio, Fubuki, Kagero, Oyodo, Yubari), freeboard is 0.58 to 0.79 of the
   draught; the model's is 1 to 2 metres more. Bureau of Ships figures agree: La Vallette had "about 6 feet" left with three spaces flooded.
-  With 0.62 put in for every cruiser and destroyer (12 seeds), and the girder rule following, most of the bounds are met (A3 40%, E 57%, all destroyers 58%) and the held-out cases improve (0.167 to
-  0.114), but Hambleton, La Vallette and Akizuki, who were saved, break in two (93%, 47% and 60%). That is tuning by another name, because the girder's one constant was fitted
-  with the old freeboard. It was not kept. Setting both together, from hull depths for American classes too, is a job of its own.
+  Hull depths have since been found for 82 classes of both navies and the correction tried whole, with the girder and plunging rules it needs. It explains much of the small
+  cruisers' losses but is not better over all, and is out: `doc/damage-design.md`, section 14.
 - *American destroyers* (C). The 69 to 77% counts attacks by several weapons, scuttling, ramming and one ship that broke up weeks later. By one torpedo alone it is 9 of 23.
   The model gives 28%. The shortfall is amidships: Buck, Bristol, Beatty and Lansdale were lost and the model loses 20 to 33% of them. The Bureau lays Hambleton's survival and
   Bristol's loss, the same hit on the same class, to whether a third machinery space filled.

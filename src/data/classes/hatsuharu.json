@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 109.5,
     "beamM": 10,
+    "depthM": 6,
     "draughtM": 3.38
   },
   "machinery": {
@@ -93,7 +94,8 @@
     "Wikipedia (Japanese), \"初春型駆逐艦\", and the works it cites (read 22 December 2026): 42,000 shp, three boilers, 458 tons of oil, 4,000 nmi at 14 knots, 109.5 m; the rebuilding cost three knots and a triple torpedo mount; at the outbreak of war (Tamura's survey) tubes altered for the Type 93 torpedo, twelve carried; both turbines in the forward engine room.",
     "Navypedia (navypedia.org), \"HATSUHARU destroyers (1933 - 1935)\" (navypedia.org/ships/japan/jap_dd_hatsuharu.htm, from the Internet Archive's copy, read 22 December 2026): 1,715 tons standard and 2,240 full load as rebuilt, 33.3 knots, complement 200; two twin 25 mm in 1939-40.",
     "Wikipedia, \"Hatsuharu-class destroyer\", and the works it cites (read 22 December 2026): three boiler rooms, two forward of the third; 4,000 nmi, at 18 knots by this article.",
-    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler."
+    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler.",
+    "Wikipedia (Japanese), \"初春型駆逐艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 6.00 m; mean draught full 3.775 m as rebuilt."
   ],
   "notes": "As rebuilt after 1935: the single mount moved aft and one torpedo mount landed. The sources differ on the light guns of 1941: Navypedia's two twin 25 mm are kept, but the Japanese article has Ariake and Yugure changing single 40 mm for them only later. One engine room: both turbines were in the forward one, the after one holding only generators and auxiliaries, so it isn't counted. Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

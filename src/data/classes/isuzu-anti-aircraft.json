@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
+    "depthM": 8.84,
     "draughtM": 4.8
   },
   "machinery": {
@@ -86,7 +87,8 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Isuzu: Tabular Record of Movement\" (isuzu_t.htm, read 22 December 2026): at Mitsubishi Yokohama, 1 May to 14 September 1944: all the 14 cm guns, the catapult and two searchlights landed; two twin 12.7 cm added to the one fitted before; 25 mm in eleven triple and five single mounts, 38 barrels; two quadruple 61 cm mounts with sixteen Type 93 torpedoes.",
     "Wikipedia (Japanese), \"五十鈴 (軽巡洋艦)\", and the works it cites (read 22 December 2026): three twin 12.7 cm, eleven triple and five single 25 mm, eight single 13 mm; the after pair of tubes replaced by quadruple mounts and the forward pair removed for mess decks.",
     "Navypedia (navypedia.org), \"NAGARA light cruisers (1922 - 1925)\" (navypedia.org/ships/japan/jap_cr_nagara.htm, from the Internet Archive's copy, read 22 December 2026): the class after 1934-36: about 8,000 tons full load, boilers converted to oil only with 1,600 tons of it, 32 knots; 90,000 shp, twelve boilers; 6,000 nmi at 15 knots as built.",
-    "The rest as classes/nagara.json, whose sources it shares."
+    "The rest as classes/nagara.json, whose sources it shares.",
+    "Wikipedia (Japanese), \"長良型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 29 ft 0 in (8.84 m)."
   ],
   "notes": "Isuzu as she came out in September 1944. The speed is Navypedia's for the class after its ballasting. The endurance is the class's as built with coal and oil, no figure being found for oil alone (UNSURE); standard displacement is the class's as built. Navypedia gives her seventeen single 25 mm; her record of movement and the Japanese article agree on five. Boiler and engine rooms are the Kuma class's, four and two (classes/nagara.json)."
 }

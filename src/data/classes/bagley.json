@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 104.01,
     "beamM": 10.82,
+    "depthM": 5.99,
     "draughtM": 3.91
   },
   "machinery": {
@@ -100,7 +101,8 @@
   "crew": 158,
   "sources": [
     "Wikipedia, \"Bagley-class destroyer\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "US Navy, \"DD-390, Booklet of General Plans\", plate 2, public domain, https://archive.org/details/dd390bogp1944 (read 23 December 2026): \"depth, molded, at side to main dk. amidship 19'-7 7/8\\\"\", printed."
   ],
   "notes": "Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

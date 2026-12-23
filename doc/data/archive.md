@@ -8,7 +8,7 @@ of the repo and off the user's disk, in a private S3 bucket (the user, 23 Decemb
 | Bucket | `kantaikessen-source-archive` |
 | Region | `eu-west-2` (London) |
 | Access | Private: all public access is blocked. The user's own AWS account; no keys are kept in the repo |
-| Size | 8.2 GB, 22,070 files, each checked against its original by MD5 on 23 December 2026 |
+| Size | 8.7 GB, 22,275 files, each checked against its original by MD5 on 23 December 2026 |
 
 Nothing in the build, the tests or the game reads it. It is for going back to a source: tracing a plan again from the
 full-size drawing, or checking a figure. The plans the ships are traced from stay in the repo (`art/plans/`).
@@ -22,6 +22,7 @@ full-size drawing, or checking a figure. The plans the ships are traced from sta
 | `ship-data/`, `ship-unsure/`, `missing-ships/` | Sources for `src/data/ships/`: records of movement, ships' histories, photographs' captions |
 | `base-data/`, `bases-design/` | Sources for `src/data/bases/` and the fighting ashore: official histories, maps, gun and garrison lists |
 | `unit-data/`, `aircraft-data/`, `fleet-level/` | Sources for ground units, aircraft and fleets |
+| `freeboard/` | Hull depths: the American booklets of general plans, and the pages quoting Japan's tables (`doc/damage-design.md`, section 14) |
 | `japan-damage-control/`, `damage-design/` | Damage reports and studies behind `doc/damage-design.md` and `doc/japan-damage-control-design.md` |
 | `mines-design/`, `overland-design/`, `kamikaze-design/`, `start-1944/` and the like | Sources for the design of that name in `doc/` |
 | `experiments/` | Trial code from benches that was never committed |
