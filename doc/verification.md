@@ -2424,39 +2424,40 @@ Claude's judgement, set beside the record here. Each case is from Wikipedia's ar
 **The patch in the model**, days at an anchorage and with a fleet base's or a repair ship's help: New Orleans 12 and 9 (11 in the record), Pensacola 8 and 6 (about 5), Portland 14 and 11 (went sooner, in tow),
 Shokaku 5 and 4 (5). San Francisco misses: 10 to 12, and 8 to 10, for the 4 she had, since the damage model wrecks more of her. Truk's long stays are not reproduced: Akashi did there much of what a yard would.
 
-**The wars before and after.** December, seeds 1 to 6, 90 days each; June 1942, seeds 1 to 3, 150 days each. Warships, submarines among them.
+**The wars before and after.** Fought on the code with bases that grow and shafts thrown (24 December 2026), without these rules and with them. December, seeds 1 to 6, 90 days each; June 1942, seeds 1 to 8, 150 days each. Warships, submarines among them.
 
 | | December before | after | June before | after |
 | --- | --- | --- | --- | --- |
-| Allied warships lost | 194 | 164 | 23 | 34 |
-| Japanese | 120 | 105 | 24 | 30 |
-| Scuttled as a port fell (all Allied) | 69 | 35 | 0 | 0 |
-| of them at Manila and Subic Bay | 33 | 2 | | |
-| Patched, Allied and Japanese | | 197 and 133 | | 20 and 19 |
-| Sailed | | 180 and 122 | | 20 and 19 |
-| Came in to a port, not always the one meant | | 159 and 114 | | 18 and 19 |
-| Lost on the way | | 13 and 6 | | 2 and 0 |
-| Hours cripples were stood by | 4,497 | 3,845 | 2,206 | 1,142 |
-| Lost standing by | 9 | 12 | 1 | 1 |
-| Thresher and Litchfield, on the first day | 10 of 12 | 0 of 12 | | |
+| Allied warships lost | 204 | 179 | 66 | 53 |
+| Japanese | 99 | 105 | 95 | 76 |
+| Scuttled as a port fell, Allied and Japanese | 89 and 0 | 42 and 0 | 0 and 1 | 0 and 0 |
+| Patched, Allied and Japanese | | 254 and 132 | | 102 and 50 |
+| Sailed | | 218 and 128 | | 98 and 47 |
+| Came in to a port, not always the one meant | | 190 and 120 | | 91 and 46 |
+| Lost on the way | | 22 and 3 | | 5 and 1 |
+| Hours cripples were stood by | 3,513 | 3,354 | 4,893 | 4,139 |
+| Lost standing by | 1 | 3 | 7 | 2 |
 
-- *Still scuttled.* 21 of the 35 had been opened up in the yard, 7 were being patched, and 7 were hurt with no steam or oil. Eight were at Hong Kong. Others were at small ports the enemy came to by sea: the staff takes a port for falling
-  only once he is ashore or has a road to it, and the patch takes longer than the port does. How many were scuttled so in the war was not counted.
-- *Shorter waits don't save consorts, and couldn't.* Traced one by one, the 12 lost standing by after: seven by guns within four miles of Bataan, Corregidor or Midway, one by gunfire 23 miles off Singapore, three by bombs
+Both sides together, war by war:
+
+| Seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | All |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| December before | 54 | 43 | 56 | 50 | 55 | 45 | | | 303 |
+| after | 37 | 40 | 56 | 46 | 54 | 51 | | | 284 |
+| June before | 13 | 19 | 26 | 13 | 19 | 17 | 27 | 27 | 161 |
+| after | 12 | 26 | 16 | 12 | 19 | 14 | 12 | 18 | 129 |
+
+- *June is no worse.* Three wars on the earlier code had shown 64 lost for 47. Over eight that isn't so. One war differs from the next by up to 14, so three can't tell, and the fall from 161 to 129 isn't firm either. The staff never counts a patched ship
+  fit for an operation (`fitShips`). As June was no worse, the rules were not switched off one by one.
+- *Still scuttled in port: 42.* Many are at ports the enemy came to by sea: the staff takes a port for falling only once he is ashore or has a road to it, and the patch takes longer than the port does. How many were scuttled so in the war was not counted.
+- *Tried and taken out: the next port.* A port within 200 miles of one he had taken was taken for the next, and its damaged ships sent off by any way there was. Scuttled in port fell from 42 to 17, but 35 Allied ships were lost on the way for 22, mostly bombed making for Surabaya,
+  and the Allies lost 199 warships in all for 179. The sign was judgement: no record was found of what told a staff which port was next.
+- *Shorter waits don't save consorts, and couldn't.* On the earlier code 9 were lost standing by before and 12 after. The 12 traced one by one: seven by guns within four miles of Bataan, Corregidor or Midway, one by gunfire 23 miles off Singapore, three by bombs
   (Kortenaer, Stewart, Piet Hein) and Aylwin, who foundered with no hit in that wait. They went in the first hours beside the cripple, before a rule about how long to stay could send them off. The 9 before were
-  the same: seven by guns close under a shore, two by torpedoes. The rule cuts the hours and is kept for the record it rests on, not for ships saved. What would save them is not lying by a cripple under his coast guns: not built.
-- *June is no worse.* Three wars had shown 64 warships lost for 47, on the code of the day. Fought again on the code with bases that grow and shafts thrown (24 December 2026), seeds 1 to 8, 150 days each, without these rules and with them:
-
-  | June seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | All |
-  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-  | Without: Allied and Japanese | 4, 9 | 5, 14 | 9, 17 | 8, 5 | 9, 10 | 6, 11 | 13, 14 | 12, 15 | 66, 95: 161 |
-  | With | 13, 9 | 8, 15 | 9, 11 | 6, 6 | 6, 12 | 11, 9 | 11, 12 | 11, 12 | 75, 86: 161 |
-
-  Submarines were 30 and 32, ships sunk outright at sea 33 and 33, cripples 90 and 91, consorts of a cripple 7 and 5. One war differs from the next by more (12 to 27) than the two sets do. The nine more Allied ships are as many as seed 1 alone
-  has, and eight wars don't tell that from chance. 113 ships were sent on, 107 came in, and five of those lost had been sent on at some time. The staff never counts a patched ship fit for an operation (`fitShips`). As the totals agree, the rules were not switched off one by one.
+  much the same: seven by guns close under a shore, two by torpedoes. The rule cuts the hours and is kept for the record it rests on, not for ships saved. What would save them is not lying by a cripple under his coast guns: not built.
 - *First tries that were wrong.* Small cripples given up after two hours in any case were scuttled when they would have got under way (42 in four wars, for 16; now 17). Weighed as any passage is, no ship
   ever left a port under his aircraft, and with none but such ports in reach none left one that was falling.
-- The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,047 s before, 2,822 after; June 1,467 and 1,623.
+- The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,248 s before, 3,043 after; June 4,212 and 4,347.
 
 ### Earlier findings
 
