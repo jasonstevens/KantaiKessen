@@ -1,0 +1,23 @@
+{
+  "navy": "unitedStates",
+  "afterDays": 50,
+  "patrol": {
+    "share": 0.5,
+    "capFt": 20000,
+    "lowShare": 0.25
+  },
+  "pickets": {
+    "force": {
+      "ships": 4,
+      "nmi": 50
+    }
+  },
+  "blanket": {
+    "share": 0.5
+  },
+  "sources": [
+    "Wikipedia, \"Big blue blanket\", revision 1331049828.",
+    "The same headquarters, Information Bulletin No. 29, \"Antiaircraft Action Summary, World War II\", 8 October 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary-1045/, chapter III."
+  ],
+  "notes": "First flown to cover the Mindoro landing of 15 December 1944, 51 days after 25 October: larger patrols, picket destroyers 50 miles and more out, and fighters over the airfields from dawn to dusk. A division of destroyers on a station (COMINCH). The shares are judgement."
+}

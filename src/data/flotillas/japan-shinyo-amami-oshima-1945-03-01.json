@@ -1,0 +1,12 @@
+{
+  "name": "Explosive boats, Amami Oshima",
+  "navy": "japan",
+  "craft": "ijn-shinyo",
+  "count": 162,
+  "base": "amami-oshima",
+  "from": "1945-03-01",
+  "sources": [
+    "B. Hackett and S. Kingsepp, \"Explosive Motorboats based at Okinawa 1944-1945\": combinedfleet.com/OkinawaEMB.htm."
+  ],
+  "notes": "The 18th, 40th and 44th Squadrons, of 52, 55 and 55 authorised boats, there by 1 March 1945. How many they had in fact is UNSURE."
+}

@@ -23,6 +23,11 @@ export function scenarioStart(scenario: Scenario): number {
   return timeOfDate(scenario.start.date) + scenario.start.hourGmt * 3600
 }
 
+/** Whether a place is inside any of the boxes a side meant to hold at all costs (`specialAttack/`). */
+export function insideLine(line: GameData['specialAttack'][string]['line'], at: Position): boolean {
+  return line.some(box => at.lat >= box.south && at.lat <= box.north && at.lon >= box.west && at.lon <= box.east)
+}
+
 /** Who held a base at a time, or undefined before its first owner. */
 export function ownerAt(base: Base, time: number): Base['owners'][number] | undefined {
   let owner: Base['owners'][number] | undefined
@@ -91,6 +96,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
   for (const [id, aircraft] of Object.entries(data.aircraft)) {
     const at = `aircraft/${id}`
     if (aircraft.torpedo !== undefined && !data.torpedoes[aircraft.torpedo]) problems.push(`${at}: its torpedo "${aircraft.torpedo}" is not in torpedoes/.`)
+    if (aircraft.carries !== undefined && data.aircraft[aircraft.carries]?.role !== 'pilotedBomb') problems.push(`${at}: it carries "${aircraft.carries}", which is no piloted bomb.`)
     if (aircraft.maxKnots <= aircraft.cruiseKnots) problems.push(`${at}: cruises no slower than its greatest speed.`)
     if (aircraft.radiusNmi * 2 > aircraft.rangeNmi) problems.push(`${at}: its radius is more than half its range.`)
     if ((aircraft.role === 'fighter') !== (aircraft.airCombat >= 4)) problems.push(`${at}: a fighter, and only a fighter, is rated 4 or more in air combat.`)
@@ -263,6 +269,15 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
     if (!names.includes(id)) problems.push(`shippingPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
   }
+  for (const [id, entry] of Object.entries(data.specialAttack)) {
+    if (id !== `${entry.navy}-${entry.from.slice(0, 7)}`) problems.push(`specialAttack/${id}: is named for its navy and the month it holds from, "${entry.navy}-${entry.from.slice(0, 7)}".`)
+    for (const box of entry.line) if (box.south >= box.north || box.west >= box.east) problems.push(`specialAttack/${id}: its box "${box.name}" has no room in it.`)
+    if (!Object.values(data.bases).some(base => insideLine(entry.line, base.position))) problems.push(`specialAttack/${id}: no base is inside its line.`)
+  }
+  for (const [id, entry] of Object.entries(data.specialDefence)) {
+    const name = `${entry.navy}-${String(entry.afterDays).padStart(3, '0')}`
+    if (id !== name) problems.push(`specialDefence/${id}: is named for its navy and the days it comes after, "${name}".`)
+  }
   for (const [id, entry] of Object.entries(data.airPractice)) {
     const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
     if (!names.includes(id)) problems.push(`airPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
@@ -373,6 +388,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
 
   for (const [id, craft] of Object.entries(data.craft)) {
     for (const mount of craft.guns) if (!data.guns[mount.gun]) problems.push(`craft/${id}: its gun "${mount.gun}" is not in guns/.`)
+    if ((craft.chargeKg !== undefined) !== (craft.kind === 'explosiveMotorBoat')) problems.push(`craft/${id}: an explosive boat, and only one, has a charge.`)
     if (craft.torpedoes && !data.torpedoes[craft.torpedoes.torpedo]) problems.push(`craft/${id}: its torpedo "${craft.torpedoes.torpedo}" is not in torpedoes/.`)
   }
   /** A flotilla or a stock of merchant ships must be somewhere its side holds on the day it is first there. */

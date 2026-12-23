@@ -13,6 +13,8 @@
     "kg": 250,
     "count": 4
   },
+  "loadedKg": 9600,
+  "fuelKg": 1885,
   "fixedGuns": [],
   "flexibleGuns": 6,
   "armour": false,
@@ -22,5 +24,5 @@
     "Wikipedia, \"Mitsubishi Ki-21\", revision 1373970418.",
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 551A (Sally 2): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "Radius: three-eighths of its range with its load (1,172 with 1,000 kg, TAIC). Service from mid-1940: the day is set at 1 July."
+  "notes": "Radius: three-eighths of its range with its load (1,172 with 1,000 kg, TAIC). Service from mid-1940: the day is set at 1 July.  Weight fuelled and manned, without its bombs: 10,600 kg gross (Wikipedia) less its usual load. Petrol: the 691 US gallons of normal fuel on the TAIC sheet (551A), at 0.72 kg a litre."
 }

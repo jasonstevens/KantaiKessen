@@ -13,6 +13,7 @@
     "kg": 250,
     "count": 1
   },
+  "loadedKg": 3400,
   "fixedGuns": [
     {
       "calibreMm": 7.7,
@@ -28,5 +29,5 @@
     "Wikipedia, \"Battle of the Coral Sea\", revision 1389460980, the dusk strike of 7 May 1942 (12 dive bombers and 15 torpedo aircraft sent out to 280 nautical miles).",
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 401A (Val 22, for protection): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: the 280 nautical miles it was sent out to at the Coral Sea. \"airCombat\" is judged."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: the 280 nautical miles it was sent out to at the Coral Sea. \"airCombat\" is judged.  Weight fuelled and manned, without its bombs: 3,650 kg loaded (combinedfleet.com) less its usual load."
 }

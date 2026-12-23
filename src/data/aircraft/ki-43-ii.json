@@ -12,6 +12,9 @@
   "maxKnots": 286,
   "rangeNmi": 950,
   "radiusNmi": 475,
+  "specialBombKg": 250,
+  "loadedKg": 2590,
+  "fuelKg": 405,
   "fixedGuns": [
     {
       "calibreMm": 12.7,
@@ -24,7 +27,8 @@
   "airCombat": 6.5,
   "sources": [
     "Wikipedia, \"Nakajima Ki-43\", revision 1386485546.",
-    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 152A (Oscar 2, with the captured handbook's greatest radius, about 486 nautical miles): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 152A (Oscar 2, with the captured handbook's greatest radius, about 486 nautical miles): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Headquarters of the Commander in Chief, United States Fleet, \"Antiaircraft Action Summary: Suicide Attacks\", COMINCH P-009, 30 April 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary/, chapter III."
   ],
-  "notes": "Radius: the captured handbook's, held to half the range. \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Radius: the captured handbook's, held to half the range. \"airCombat\" is worked out by the formula in doc/data/sources.md. The 250 kg bomb for special attack: one was the fighter-bombers' load; that this type was among them is UNSURE. Weight fuelled and manned: 2,590 kg gross (Wikipedia). Petrol: the 149 US gallons of normal fuel on the TAIC sheet (152A), at 0.72 kg a litre."
 }

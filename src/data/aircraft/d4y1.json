@@ -16,6 +16,8 @@
     "kg": 250,
     "count": 1
   },
+  "loadedKg": 3400,
+  "fuelKg": 470,
   "fixedGuns": [
     {
       "calibreMm": 7.7,
@@ -30,5 +32,5 @@
     "J. P. J. Matsuura, \"D4Y\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/d4y.htm",
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 206A (Judy 11): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: a quarter of its range with a 250 kg bomb and drop tanks (1,978 at 165 knots, TAIC), held to half the range recorded. \"airCombat\" is judged."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: a quarter of its range with a 250 kg bomb and drop tanks (1,978 at 165 knots, TAIC), held to half the range recorded. \"airCombat\" is judged.  Weight fuelled and manned, without its bombs: 3,650 kg loaded (combinedfleet.com) less its usual load. Petrol: the 172 US gallons of normal fuel on the TAIC sheet (206A), at 0.72 kg a litre."
 }

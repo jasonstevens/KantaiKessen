@@ -16,6 +16,7 @@ export const ROLE_LABELS: Record<AircraftRole, string> = {
   floatplane: 'Floatplane',
   flyingBoat: 'Flying boat',
   levelBomber: 'Bomber',
+  pilotedBomb: 'Piloted bomb',
   torpedoBomber: 'Torpedo bomber',
 }
 
@@ -26,6 +27,7 @@ export const ROLE_LABELS_MANY: Record<AircraftRole, string> = {
   floatplane: 'Floatplanes',
   flyingBoat: 'Flying boats',
   levelBomber: 'Bombers',
+  pilotedBomb: 'Piloted bombs',
   torpedoBomber: 'Torpedo bombers',
 }
 
@@ -35,6 +37,7 @@ export const ROLE_ORDER: readonly AircraftRole[] = [
   'diveBomber',
   'torpedoBomber',
   'levelBomber',
+  'pilotedBomb',
   'flyingBoat',
   'floatplane',
 ]
@@ -46,6 +49,7 @@ export const ROLE_COLOURS: Record<AircraftRole, string> = {
   floatplane: '#b9e3c0',
   flyingBoat: '#b9e3c0',
   levelBomber: '#e9a07c',
+  pilotedBomb: '#e9a07c',
   torpedoBomber: '#d7a4e8',
 }
 

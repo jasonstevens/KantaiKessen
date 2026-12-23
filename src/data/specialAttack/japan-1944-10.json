@@ -1,0 +1,70 @@
+{
+  "navy": "japan",
+  "from": "1944-10-19",
+  "line": [
+    {
+      "name": "Philippines",
+      "south": 5.5,
+      "north": 21,
+      "west": 119,
+      "east": 127
+    },
+    {
+      "name": "Palawan",
+      "south": 8,
+      "north": 12.5,
+      "west": 117,
+      "east": 119.5
+    },
+    {
+      "name": "Formosa",
+      "south": 21.5,
+      "north": 25.5,
+      "west": 119.5,
+      "east": 122.5
+    },
+    {
+      "name": "Ryukyus",
+      "south": 24,
+      "north": 30.5,
+      "west": 122.5,
+      "east": 131.5
+    },
+    {
+      "name": "Home islands",
+      "south": 30.5,
+      "north": 46,
+      "west": 128,
+      "east": 146
+    },
+    {
+      "name": "Bonins",
+      "south": 23,
+      "north": 28,
+      "west": 140,
+      "east": 143
+    },
+    {
+      "name": "Kuriles",
+      "south": 43,
+      "north": 51,
+      "west": 145.5,
+      "east": 157
+    }
+  ],
+  "flight": {
+    "attackers": 5,
+    "escortsPerAttacker": 1
+  },
+  "approach": {
+    "highFt": 23000,
+    "lowFt": 200,
+    "highShare": 0.87
+  },
+  "sources": [
+    "Headquarters of the Commander in Chief, United States Fleet, \"Antiaircraft Action Summary: Suicide Attacks\", COMINCH P-009, 30 April 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary/, chapter III.",
+    "Wikipedia, \"Kamikaze\", revision 1390988903.",
+    "Wikipedia, \"Battle of Leyte Gulf\", revision 1392522848, the four Sho plans."
+  ],
+  "notes": "Five aircraft in the first flight (Wikipedia); two attackers and two escorts in a captured order, coming in at 20,000 to 26,000 feet; 87 in 100 high in October and November (COMINCH). \"Very low\" as 200 feet is judgement. The line: the Philippines, Formosa, the Ryukyus and the Kuriles are the four Sho plans'; the home islands and the Bonins are judgement. The boxes' edges are judgement. Bases inside it: aparri, bataan, cagayan, cebu, coron-bay, corregidor, davao, iloilo, jolo, legaspi, leyte, lingayen, manila, mindoro, ormoc, puerto-princesa, subic-bay, vigan and zamboanga; keelung, mako and takao; amami-oshima, naha and nakagusuku-bay; chinkai, hakodate, hashirajima, kagoshima, kobe, kure, maizuru, moji, muroran, nagasaki, nagoya, ominato, osaka, otaru, pusan, saeki, sasebo, tokuyama and yokosuka; chichi-jima and iwo-jima; hitokappu-bay, matsuwa and paramushiro."
+}

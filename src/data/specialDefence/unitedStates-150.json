@@ -1,0 +1,29 @@
+{
+  "navy": "unitedStates",
+  "afterDays": 150,
+  "patrol": {
+    "share": 0.5,
+    "capFt": 20000,
+    "lowShare": 0.25
+  },
+  "pickets": {
+    "force": {
+      "ships": 4,
+      "nmi": 50
+    },
+    "landing": {
+      "stations": 15,
+      "ships": 2,
+      "nmi": 50
+    }
+  },
+  "blanket": {
+    "share": 0.5
+  },
+  "sources": [
+    "Wikipedia, \"Big blue blanket\", revision 1331049828.",
+    "The same headquarters, Information Bulletin No. 29, \"Antiaircraft Action Summary, World War II\", 8 October 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary-1045/, chapter III.",
+    "Wikipedia, \"Radar picket\", revision 1385873640."
+  ],
+  "notes": "Okinawa, 26 March 1945, 152 days after 25 October 1944: fifteen stations of one or two destroyers. Their distance is judgement: nothing opened gives it. The shares are judgement."
+}

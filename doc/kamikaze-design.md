@@ -1,7 +1,8 @@
 # Special attack: design and build brief
 
 Japan's special attacks of 1944 and 1945: aircraft flown into ships, the Ohka and the aircraft that carried it, and the
-explosive boats. A design, 22 December 2026. Nothing here is built. It is written for a builder who knows only the
+explosive boats. A design, 22 December 2026; approved by the user on 23 December 2026 and built from 24 December ("As built"
+at the end says what was). It was written for a builder who knows only the
 repo and this document (`CLAUDE.md`, "Which model does the work": the build is for a sub-session on Opus).
 
 It is built on the carrier battles (`doc/simulation/carrier-battles-design.md` on the branch `carrier-battles`, being
@@ -12,14 +13,22 @@ it says which tree: "main" is `8b77fa63`, the tree this was written on; "carrier
 The subject is treated as history. The game states what was done, what it cost and what it achieved, in plain words,
 on both sides' screens. It gives no reward for it and no penalty for refusing it beyond what the war itself does.
 
-Whose calls: the user has made none on this subject yet. Everything below is Claude's call unless section 1 puts it to
-the user; section 12 lists the ones most likely to be overruled.
+Whose calls: the user approved it on 23 December 2026 ("yes, to kamikazes"), with section 1's recommendations put to
+them. So these are the user's: it begins by the state of the war, with no date in the rule; a player who is Japan is asked and
+decides, with no penalty for refusing, and may be asked again; aircraft, the Ohka and explosive boats, and no Kaiten or other
+manned torpedoes; the Allies answer with patrols and picket ships further out; "special attack" for Japan and "suicide
+aircraft" for the Allies, stated plainly as history, with nothing glorifying and no reward. Everything else below is Claude's
+call; section 12 lists the ones most likely to be overruled.
 
 Sources are given by key (`[P9]`, `[AAS]`, `[SBS]`, `[WK ...]`) and listed in section 13. A figure with a key was seen
 in the opened source. A figure marked "judgement" is mine; one marked "from memory, not opened" is to be checked before
 it is used as data.
 
-## 1. Calls that need the user
+## 1. Calls that needed the user
+
+**Approved, 23 December 2026: "yes, to kamikazes"**, with each recommendation below as put. Call 3 is moot: the user took the
+score out of the game the same day (`doc/simulation/war.md`), and what is left of it is the plain figures beside history's in the war's
+comparison (`src/sim/war/comparison.ts`).
 
 1. **Does Japan come to special attack by the state of the war alone?** Recommended: yes. Three things, all from
    Japan's own records, must hold on the same day: more than half the aircraft it has sent against ships in the last
