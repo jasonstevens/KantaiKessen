@@ -239,7 +239,8 @@ describe('a landing that wants more men than there are', () => {
     state.taskForces = state.taskForces.filter(each => each.side !== 'japan')
     state.estimates.japan.groups = []
     state.estimates.japan.garrisons.manila = { men: 20_000, quality: 1, asOf: state.time, from: 'record' }
-    baseOf(state, 'takao').garrison = [{ unitId: 'ija-48th-division', men }]
+    // Of a division the plan has nowhere else to be, so that all of them can go.
+    baseOf(state, 'takao').garrison = [{ unitId: 'ija-21st-division', men }]
     return state
   }
   const sentTo = (state: SimState, id: string): number => missionsOf(state, 'japan').filter(each => each.mission!.kind === 'invade' && (each.mission as { base: string }).base === id).reduce((sum, each) => sum + menOf(each.cargo?.troops ?? []), 0)
@@ -570,6 +571,27 @@ describe('troopships', () => {
     expect(going(lift + 1)).toBeUndefined()
     // A formation moved to where the side's plan has it goes whole or not at all.
     expect(going(0, 'us-1st-marine-division')).toBeUndefined()
+  })
+
+  it('take one regiment of a division the plan has for somewhere else soon, and all of one it has not', () => {
+    const state = createWar(world, '1941-12-08', 3)
+    const bangkok = state.bases.find(base => base.id === 'bangkok')!
+    const sent = (unitId: string, men: number): number => {
+      bangkok.garrison = [{ unitId, men }, { unitId: 'hong-kong-garrison', men: 700 }]
+      bangkok.shipping = { [Object.keys(world.data.classes).find(id => world.data.classes[id]!.type === 'transport' && world.data.classes[id]!.navy === 'japan')!]: 40 }
+      const found = expedition(state, world, bangkok, 'miri', 3000, 'invade', true)
+      const going = found?.units.find(each => each.unitId === unitId)?.men ?? 0
+      if (going > 0) expect(going + (found?.stay.find(each => each.unitId === unitId)?.men ?? 0)).toBe(men)
+      return going
+    }
+    expect(sent('ija-55th-division', 13_000)).toBeLessThanOrEqual(13_000 / 3)
+    expect(sent('ija-55th-division', 13_000)).toBeGreaterThan(4000)
+    // It has lent one already.
+    expect(sent('ija-55th-division', 8600)).toBe(0)
+    expect(sent('ija-21st-division', 13_000)).toBeGreaterThan(12_000)
+    // For where the plan has it, or a place on the way there by road, it goes whole.
+    bangkok.garrison = [{ unitId: 'ija-55th-division', men: 13_000 }, { unitId: 'hong-kong-garrison', men: 700 }]
+    expect(menOf(expedition(state, world, bangkok, 'moulmein', 6000, 'invade', true)!.units)).toBeGreaterThan(12_000)
   })
 
   it('take a party to build, not the whole of a division', () => {

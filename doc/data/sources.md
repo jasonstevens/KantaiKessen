@@ -817,6 +817,13 @@ Lingayen), the 16th (Amami Oshima, 24 transports, 17 December for Lamon Bay), an
 (Palau, 14 transports, 17 December for Davao). No British, Dutch or American troops were found at sea on the day but
 Australia's: the Sparrow Force was embarking at Darwin from 7 December and the Gull Force sailed on the 14th.
 
+**Men to a transport** (added 23 December 2026), for what a staff makes of transports it sees going in
+(`MEN_PER_TRANSPORT_SEEN`, 600). The landings read that give both figures: Vigan 2,000 in 6 and Aparri 2,000 in 6
+(Morton; "Japanese invasion of Vigan"), Legaspi 3,075 in 7 ("Japanese invasion of Legazpi"), Guam about 5,500 in 9
+("Battle of Guam (1941)"), Kota Bharu 5,200 in 3 ("Battle of Kota Bharu"), Lingayen 43,110 in 72 (convoys of 23, 28 and
+21, "Japanese invasion of Lingayen Gulf") and Guadalcanal in November 1942 7,000 in 11 ("Naval Battle of Guadalcanal").
+Together 67,885 men in 114 ships, 595 each. They run from 330 to 1,730, so one landing can be far from it.
+
 ## Aircraft and air groups
 
 **The aircraft were sourced on 22 December 2026.** All 95 files were first written from memory. Each now names what
