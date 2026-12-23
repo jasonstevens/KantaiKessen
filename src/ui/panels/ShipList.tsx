@@ -3,7 +3,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, TaskForceView } from '../../sim/view.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
-import { tip } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 
 interface ShipListProps {
   ships: readonly ShipView[]
@@ -114,9 +114,9 @@ export function PassageLine({ passage, onPatch }: { passage: NonNullable<ShipVie
         <button
           type="button"
           className="refit-defer"
-          disabled={refused}
+          disabled={refused} {...whyTip('Patch her', refused && passage.refused)}
           aria-pressed={set}
-          {...tip(set ? 'Give her back to the yard, to be mended where she lies' : 'Stop her holes and send her on to a port that can mend her: she is slow, and what is wrecked stays wrecked')}
+          {...(refused ? {} : tip(set ? 'Give her back to the yard, to be mended where she lies' : 'Stop her holes and send her on to a port that can mend her: she is slow, and what is wrecked stays wrecked'))}
           onClick={() => onPatch(!set)}
         >
           <span>{set ? 'Mend her here' : 'Patch her'}</span>
