@@ -169,6 +169,7 @@ describe('the staff by road', () => {
     expect(menOf(lingayen.garrison)).toBe(11_200)
     hold('bangkok', 'japan', 13_000, 'ija-55th-division')
     hold('moulmein', 'allies', 0)
+    state.time = timeOfDate('1942-01-05')
     dayOfOverland(state, world, 'japan')
     expect(menOf(state.marches.find(march => march.to === 'moulmein')!.troops)).toBeGreaterThan(12_000)
   })
