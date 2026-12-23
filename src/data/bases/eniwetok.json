@@ -17,6 +17,22 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-06-03",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "repairs": "harbour",
+      "dockTons": 3500,
+      "unloading": {
+        "over": "lighters",
+        "tonsPerDay": 2500,
+        "oilTonsPerDay": 20000
+      },
+      "fix": "recorded",
+      "why": "Service Squadron Ten moved up from Majuro."
+    }
+  ],
   "ground": {
     "kind": "islet",
     "fix": "recorded"
@@ -135,7 +151,9 @@
     "Wikipedia, \"Enewetak Atoll\" (https://en.wikipedia.org/wiki/Enewetak_Atoll) and \"Enewetak Auxiliary Airfield\": the field the Japanese built on Engebi in November 1942, and the American one on Eniwetok Island first landed on on 11 March 1944.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
     "Still from memory, with no source found: its airfield, the day it was usable and its seaplane station: UNSURE.",
-    "Ground: Wikipedia, \"Enewetak Atoll\" (https://en.wikipedia.org/wiki/Enewetak_Atoll), opened 22 December 2026: a coral atoll of 40 islands with under 6 square kilometres of land; its concrete pillboxes were begun and not finished (\"Battle of Eniwetok\"), so none are counted."
+    "Ground: Wikipedia, \"Enewetak Atoll\" (https://en.wikipedia.org/wiki/Enewetak_Atoll), opened 22 December 2026: a coral atoll of 40 islands with under 6 square kilometres of land; its concrete pillboxes were begun and not finished (\"Battle of Eniwetok\"), so none are counted.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 14 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-14.html), opened 23 December 2026: the squadron's commander left Majuro for Eniwetok on 3 June 1944.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 15 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-15.html), opened 23 December 2026: its tenders, repair ships and the floating docks ARD-13, ARD-15 and AFD-15 there in the summer of 1944. It was cut down from October as the squadron went on to Ulithi, which is not modelled."
   ],
-  "notes": "The Engebi strip's day is my estimate, a month after it was begun. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
+  "notes": "The Engebi strip's day is my estimate, a month after it was begun. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated. Ports: Its rate for oil is a judgement from what Ulithi issued in a month."
 }

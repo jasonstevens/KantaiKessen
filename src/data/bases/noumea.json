@@ -12,6 +12,19 @@
     }
   ],
   "port": "harbour",
+  "ports": [
+    {
+      "from": "1942-11-08",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "begun": "1942-06-26",
+      "repairs": "harbour",
+      "dockTons": 3500,
+      "depotTons": 56000,
+      "fix": "estimated",
+      "why": "The South Pacific's headquarters moved there, and it became its principal fleet base."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "generated"
@@ -28,7 +41,9 @@
   "sources": [
     "Position checked against Wikipedia, \"Nouméa\" (https://en.wikipedia.org/wiki/Nouméa): -22.276, 166.458, 4 nautical miles away.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 227 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the base and its tank farm, some 370,000 barrels.",
-    "Unloading: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), ch. 24 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html), opened 22 December 2026: 5,000 tons a day in the first half of December 1942, over the Nickel Dock and the Grand Quai."
+    "Unloading: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), ch. 24 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html), opened 22 December 2026: 5,000 tons a day in the first half of December 1942, over the Nickel Dock and the Grand Quai.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 24 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html), opened 23 December 2026: emphasis moving from Auckland to Nouméa as the principal fleet base in the South Pacific; headquarters there on 8 November 1942; the first Seabees there on 26 June 1942; a tank farm of 370,000 barrels of fuel oil on the Ducos peninsula.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 6 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-6.html), opened 23 December 2026: the floating dock ARD-2, of 3,500 tons."
   ],
-  "notes": "What guns the 5th Defense Battalion's detachment and the Army put up was not counted in any source opened."
+  "notes": "What guns the 5th Defense Battalion's detachment and the Army put up was not counted in any source opened. Ports: Its day as a fleet base is a judgement, the day the headquarters moved: the tank farm and the dock came over the months round it."
 }

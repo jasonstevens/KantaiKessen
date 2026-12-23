@@ -22,6 +22,17 @@
     }
   ],
   "port": "harbour",
+  "ports": [
+    {
+      "from": "1944-10-07",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "dockTons": 3500,
+      "depotTons": 15000,
+      "fix": "recorded",
+      "why": "Its fuel tanks were up, and it had a repair base for destroyers."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -41,7 +52,9 @@
     "R. R. Smith, The Approach to the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Approach/index.html), pp. 16-53: the landing of 22 April 1944 and the three fields, built from 1943 and taken on 26 April.",
     "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 2: taken between 1 and 20 April 1942.",
     "Still from memory, with no source found: the kind of port it was: UNSURE.",
-    "Ground: Wikipedia, \"Battle of Hollandia\" (https://en.wikipedia.org/wiki/Battle_of_Hollandia), opened 22 December 2026: a narrow plain between a steep ridge to 7,000 feet and a lake."
+    "Ground: Wikipedia, \"Battle of Hollandia\" (https://en.wikipedia.org/wiki/Battle_of_Hollandia), opened 22 December 2026: a narrow plain between a steep ridge to 7,000 feet and a lake.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 26 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html), opened 23 December 2026: seven fuel tanks of 10,000 barrels by 15 September 1944 and three more by 7 October.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 22 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-22.html), opened 23 December 2026: a destroyer repair base with several dry docks."
   ],
   "notes": "Its fields are entered from 1 June 1943; the record has them in being by October 1943."
 }
