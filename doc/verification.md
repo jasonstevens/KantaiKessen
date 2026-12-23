@@ -2535,8 +2535,8 @@ gave the same picture, 144 lost of 2,548):
 **It is not one small fault, so nothing was built.** It changes the whole war for both sides (in six days the Allies sent 1,197 at ships and lost none, 725 of them at one
 starved harbour). Recommended, in this order, each measured by itself:
 
-1. **What a target is worth.** `strikeParts` (`src/sim/air/staff.ts`) sends all that can reach at anything worth more than nothing, every time. Send what the target needs, as
-   the staff already reckons for the escort share, and keep the rest for what is worth more.
+1. **What a target is worth.** `strikeParts` (`src/sim/air/staff.ts`) sends all that can reach at anything worth more than nothing, every time. Send what the target needs
+   to sink it, and keep the rest for what is worth more.
 2. **Losses in operations**, for every sortie of both sides, by crew, weather and field. The totals above are sourced; a rate for each sortie is not yet, and must
    be found first (the *Army Air Forces Statistical Digest* and naval aviation's combat statistics give sorties beside losses).
 3. **Cover for ships in reach of enemy bombers**: fighters from fields and carriers over convoys and other forces, and convoys that wait for an escort there, or go round. This
