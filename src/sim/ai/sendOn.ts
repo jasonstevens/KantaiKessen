@@ -35,6 +35,8 @@ const PASSAGE_KNOTS = 14
 const BY_SEA = 1.25
 /** No tow is sent further than this from port: Portland came from Tulagi to Sydney in one. */
 const TOW_FURTHEST_NMI = 1800
+/** The daylight in a day in port, near enough in the tropics. */
+const DAYLIGHT_HOURS = 12
 /** So many ports are looked at, the best first, for one there is a way to that can be risked. */
 const LOOKED_AT = 3
 /** One for whom no way has been found in this long goes back to the yard. */
@@ -65,6 +67,8 @@ interface Port {
   at: Position
   /** Days from now till she is mended there, or till she is there for one that wants no mending. */
   days: number
+  /** Under his aircraft too: gone to only from a port that is falling, where there is no better. */
+  underAir: boolean
 }
 
 /** The ports a ship could be sent to, the one that would have her fit soonest first. */
@@ -77,24 +81,33 @@ function portsFor(state: SimState, world: World, side: Side, ship: ShipState, fr
   const knots = offer.knots > 0 ? Math.min(PASSAGE_KNOTS, offer.knots) : 6
   const reach = offer.knots > 0 ? rangeNmi(shipClass, fuel, Math.min(12, knots)) / 1.2 : TOW_FURTHEST_NMI
   const wait = Math.max(0, offer.ready - state.time) / SECONDS_PER_DAY
+  const falling = threat(from) === 'falling'
   const ports: Port[] = []
   for (const { base, nmi } of basesNear(state, world, side, here)) {
     const record = world.data.bases[base.id]
     const way = nmi * BY_SEA
-    if (base === from || !record || record.port === 'anchorage' || way > reach || vacated(state, side, base.id) || threat(base) !== 'none') continue
-    ports.push({ base, at: record.position, days: wait + way / knots / 24 + mendsIn(state, world, ship, base.id) })
+    if (base === from || !record || record.port === 'anchorage' || way > reach || vacated(state, side, base.id)) continue
+    const his = threat(base)
+    if (his === 'falling' || (his === 'air' && !falling)) continue
+    ports.push({ base, at: record.position, days: wait + way / knots / 24 + mendsIn(state, world, ship, base.id), underAir: his === 'air' })
   }
-  return ports.sort((a, b) => a.days - b.days || a.base.id.localeCompare(b.base.id))
+  return ports.sort((a, b) => Number(a.underAir) - Number(b.underAir) || a.days - b.days || a.base.id.localeCompare(b.base.id))
 }
 
-/** The first of the best few ports there is a way to that the staff would risk; from one that is falling, any it can get to. */
-function wayTo(state: SimState, world: World, side: Side, from: BaseState, ships: readonly ShipState[], ports: readonly Port[], threat: Threat, knots: number): Port | undefined {
+/**
+ * The first of the best few ports there is a way to that the staff would risk; from one that is falling, any it can get to. A ship
+ * in a port under his aircraft is in their reach every day she lies there (`stays`): hours of it on the way out are held against going only
+ * where they are more. What of his ships could meet her is weighed as for any passage.
+ */
+function wayTo(state: SimState, world: World, side: Side, from: BaseState, ships: readonly ShipState[], ports: readonly Port[], threat: Threat, knots: number, stays = 0): Port | undefined {
   const here = world.data.bases[from.id]?.position
   if (!here) return undefined
   const risk = riskOrderFor(state, side, 'striking')
   return ports.slice(0, LOOKED_AT).find(({ at }) => {
-    if (threat === 'falling') return safestWay(state, world, side, here, at) !== undefined
-    return safestWay(state, world, side, here, at) !== undefined && weighPassage(state, world, side, here, at, typesOfShips(world, ships), knots, threat === 'air' ? bolder(risk) : risk).go
+    if (safestWay(state, world, side, here, at) === undefined) return false
+    if (threat === 'falling') return true
+    const weighed = weighPassage(state, world, side, here, at, typesOfShips(world, ships), knots, threat === 'air' ? bolder(risk) : risk)
+    return weighed.go || (threat === 'air' && !weighed.wantsShips && weighed.daylightHours < stays * DAYLIGHT_HOURS)
   })
 }
 
@@ -134,7 +147,7 @@ function sendPatched(state: SimState, world: World, side: Side, from: BaseState,
     const small = fit.filter(each => ESCORT_TYPES.has(each.type) && each.ship !== tower?.ship)
     const escorts = take(small, ESCORT_TYPES, Math.max(0, Math.min(large ? ESCORTS_LARGE : ESCORTS, threat === 'falling' ? Infinity : small.length - KEEPS_ESCORTS)))
     const going = [ship, ...(tower ? [tower.ship] : []), ...escorts]
-    const to = steaming || tower ? wayTo(state, world, side, from, going, portsFor(state, world, side, ship, from, { ...now, knots: own }, threatOf), threat, steaming ? own : (tower?.knots ?? 5)) : undefined
+    const to = steaming || tower ? wayTo(state, world, side, from, going, portsFor(state, world, side, ship, from, { ...now, knots: own }, threatOf), threat, steaming ? own : (tower?.knots ?? 5), mendsIn(state, world, ship, from.id)) : undefined
     if (!to) {
       if (threat === 'none' && state.time - (ship.damage?.patched ?? state.time) > WAITS_SECONDS) {
         dock(state, world, ship, from.id)
@@ -162,7 +175,7 @@ function orderPatches(state: SimState, world: World, side: Side, from: BaseState
     const tower = offer.knots > 0 ? undefined : towerAmong(world, fitShips(state, world.data, from.id, side).map(each => each.ship), ship)
     if (offer.knots <= 0 && !tower) continue
     const ports = portsFor(state, world, side, ship, from, offer, threatOf).filter(port => threat !== 'none' || left - port.days >= Math.max(SAVES_DAYS, left * SAVES_SHARE))
-    if (wayTo(state, world, side, from, [ship], ports, threat, offer.knots > 0 ? Math.min(PASSAGE_KNOTS, offer.knots) : (tower?.knots ?? 5))) orderPassage(state, world, ship, true)
+    if (wayTo(state, world, side, from, [ship], ports, threat, offer.knots > 0 ? Math.min(PASSAGE_KNOTS, offer.knots) : (tower?.knots ?? 5), left)) orderPassage(state, world, ship, true)
   }
 }
 

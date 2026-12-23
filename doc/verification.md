@@ -2312,6 +2312,43 @@ Allied and Japanese warships lost, before (main with Japan's home trade, f7e72af
 where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
 convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her).
 
+### Patched for passage (24 December 2026)
+
+The first three recommendations above, built: a damaged ship patched and sent on, how long a cripple is stood by under his aircraft, and Kido Butai on its way home. The user approved
+them on 24 December 2026. The rules: `simulation/logistics.md`, "Patched for passage"; `simulation/damage.md`, "Ships disabled"; `ai.md`, "Damaged ships sent on". The hours and days in them are
+Claude's judgement, set beside the record here. Each case is from Wikipedia's article on the ship (W) or combinedfleet.com's record of her movements (CF), opened 24 December 2026.
+
+**What was done with damaged ships**
+
+| Ship | Where, and how badly | Patch | Then |
+| --- | --- | --- | --- |
+| Marblehead (W) | Tjilatjap, hit 4 February 1942 | Sailed the 13th, worst leaks stopped, steering by her engines | Trincomalee in 8 days, Simonstown 24 March, New York 4 May |
+| Seadragon (W) | Cavite, bombed 10 December 1941 | Temporary repairs by a tender and a salvage ship; sailed the night of the 15th, a destroyer with her | Soerabaja, more repairs, out on patrol on the 30th |
+| Peary (W) | Cavite, bombed 10 December 1941 | At sea by the 26th | South, lying up by day; at Darwin by the New Year |
+| New Orleans (W) | Tulagi, bow gone, 1 December 1942 | 11 days: a bow of logs | Sydney in 12 days, Puget Sound from 7 March |
+| Portland (W) | Tulagi, 14 November 1942 | None to speak of | Towed to Sydney by the 30th, two ships with her |
+| San Francisco (W) | Espiritu Santo, shell holes, 14 November 1942 | 4 days | San Francisco on 11 December |
+| Pensacola (W) | Tulagi, then Espiritu Santo from 6 December 1942 | About 5 days, then a month alongside | Left 7 January, Pearl Harbor the 27th |
+| Shokaku (CF) | Truk, bombed at Santa Cruz | 5 days, by the repair ship Akashi | |
+| Chikuma, Ikazuchi, Taiyo (CF) | Truk, by bombs, gunfire and a torpedo | 3, 5 and 5 days, by Akashi | |
+| Amatsukaze, Asagumo (CF) | Truk, by gunfire | 27 and 38 days, by Akashi | |
+| Harusame, Hatsukaze, Aoba (CF) | Truk, two torpedoed, Aoba bombed and burnt | 86, 65 and 91 days, by Akashi; a false bow for Harusame | |
+| Agano (CF, W) | Rabaul, 11 November 1943 | A day, by her own men | Torpedoed on the way; three months at Truk; sunk going home |
+| Kumano (CF, W) | Manila, bow torn and boilers flooded, 28 October 1944 | 7 days: 15 knots on trial | Sailed in convoy 4 November, torpedoed the 6th, towed in to Santa Cruz (Luzon), sunk there by aircraft the 25th |
+| Michishio (W) | Shortland, November 1942 | Couldn't be mended there | Towed to Rabaul and Truk, home by 17 March |
+
+- *Left behind.* Sealion was sunk at her wharf at Cavite and blown up; Bittern was too badly hurt to move. Stewart had fallen off the blocks in dock at Soerabaja and was demolished there with the dock;
+  Banckert and Witte de With, bombed, were scuttled there in March 1942 (all W).
+- *Standing by.* The Hiei's destroyers stayed with her from dawn on 13 November 1942 through some seventy sorties, till she was given up at 15:30 (CF). The Langley was hit at 11:40, left at 13:58 and fired on by her
+  destroyers from 14:29. Two destroyers lay by the Mikuma, and one was hit there. The Princeton, hit about 10:00, had a destroyer and cruisers by her till she was torpedoed by her own side from 17:06. The Mutsuki was sunk by bombers beside a crippled
+  transport, and the Natsugumo by dive bombers when she went to help the Murakumo (all W).
+- *Nagumo* turned for home over his losses in the second wave, what the Americans might have left to strike him with, and the hours it would take to go again (W, "Attack on Pearl Harbor").
+
+**The patch in the model**, days at an anchorage and with a fleet base's or a repair ship's help: New Orleans 12 and 9 (11 in the record), Pensacola 8 and 6 (about 5), Portland 14 and 11 (went sooner, in tow),
+Shokaku 5 and 4 (5). San Francisco misses: 10 to 12, and 8 to 10, for the 4 she had, since the damage model wrecks more of her. Truk's long stays are not reproduced: Akashi did there much of what a yard would.
+
+MEASURED
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:

@@ -443,8 +443,9 @@ Forces the player commands are the player's to keep clear: the messages warn of 
   dozen or more are believed in reach (`underHisAir`) with too few fighters of its own over it. Otherwise under no threat.
 - **Who is patched** (`doc/simulation/logistics.md`, "Patched for passage"). From a port under no threat, a ship that would be fit at least 14 days sooner, and a third sooner, by
   going on, passage and all. From one under his aircraft, any whose patch would spare her five days there. From one likely to fall, all that can be moved, those in refit among them.
-- **Where to.** The port that would have her fit soonest, of those within her oil that are no anchorage and under neither threat. The way there is weighed as any passage is
-  (`weighPassage`), at the fleet's risk order, a step bolder from under his aircraft; from a port likely to fall she goes whatever it says, if there is a way.
+- **Where to.** The port that would have her fit soonest, of those within her oil that are no anchorage and under neither threat; from a port likely to fall, failing those, one under his aircraft. The way there is weighed as any passage is
+  (`weighPassage`), at the fleet's risk order. From under his aircraft it is a step bolder, and hours in their reach on the way count against going only where they are more than she would
+  lie in it, mending: weighed as any passage is, nothing ever left such a port. From a port likely to fall she goes whatever it says, if there is a way.
 - **With whom.** A destroyer or escort, two for a heavy ship, of those the port has over two; from a port likely to fall, whatever there is. One that can't steam goes only
   with a ship to tow her, and no further than 1,800 miles. From a threatened port they sail as it gets dark.
 - **Sound ships leave** a port likely to fall, all but submarines, for the nearest that isn't.

@@ -10,6 +10,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { formTaskForce } from './convoy.ts'
 import { classOf } from './fuel.ts'
 import { CLOSE_UP_DAYS, hourOfPatching, passageOffered, patchDays, steams } from './passage.ts'
+import { lightAt } from '../world/sky.ts'
 import { SECONDS_PER_DAY, dock, repairDays } from './supply.ts'
 
 const world = loadWorld()
@@ -191,6 +192,46 @@ describe('a port that falls', () => {
     }
     const force = state.taskForces.find(each => each.id === ship.taskForceId)
     expect(force?.mission?.kind).toBe('retire')
+  })
+
+  it('is left for one under his aircraft where there is no better in reach', () => {
+    const state = war('japan')
+    const base = state.bases.find(each => each.id === 'manila')!
+    base.ashore = { side: 'japan', troops: [{ unitId: 'ija-48th-division', men: 1000 }], since: state.time, suppliesTons: 100 }
+    state.estimates.allies.ashore.manila = { men: 200_000, quality: 1, asOf: state.time, from: 'landingSeen' }
+    // Only Cebu is left to the side, with sixty of his aircraft across the strait at Iloilo.
+    state.estimates.allies.fields.iloilo = { aircraft: 60, asOf: state.time, strikers: { aircraft: 40, asOf: state.time, reachNmi: 400 } }
+    for (const other of state.bases) if (other.side === 'allies' && other.id !== 'manila' && other.id !== 'cebu') other.side = 'japan'
+    const ship = state.ships.find(each => each.id === 'pope')!
+    for (const force of state.taskForces) force.shipIds = force.shipIds.filter(each => each !== ship.id)
+    state.taskForces = state.taskForces.filter(force => force.shipIds.length > 0)
+    for (const key of ['taskForceId', 'laidUp', 'elsewhere'] as const) delete ship[key]
+    ship.base = 'manila'
+    expect(threatTo(state, world, 'allies', state.bases.find(each => each.id === 'cebu')!)).toBe('air')
+    for (let hour = 0; hour < 24 && ship.taskForceId === undefined; hour++) {
+      state.time += 3600
+      hourOfSendingOn(state, world)
+    }
+    expect(state.taskForces.find(each => each.id === ship.taskForceId)?.mission).toMatchObject({ kind: 'retire', base: 'cebu' })
+  })
+
+  it('under his aircraft, with no fighters over it, sends a ship on that would lie in their reach longer than the way out does', () => {
+    const state = war('japan')
+    const ship = hurt(state, 'marblehead', 'surabaya')
+    state.estimates.allies.groups = []
+    state.bases.find(each => each.id === 'makassar')!.side = 'japan'
+    state.estimates.allies.fields.makassar = { aircraft: 60, asOf: state.time, strikers: { aircraft: 40, asOf: state.time, reachNmi: 500 } }
+    expect(threatTo(state, world, 'allies', state.bases.find(each => each.id === 'surabaya')!)).toBe('air')
+    for (let hour = 0; hour < 8 * 24 && ship.taskForceId === undefined; hour++) {
+      state.time += 3600
+      state.estimates.allies.fields.makassar.asOf = state.time
+      hourOfPatching(state, world)
+      hourOfSendingOn(state, world)
+    }
+    const force = state.taskForces.find(each => each.id === ship.taskForceId)
+    expect(force?.mission?.kind).toBe('retire')
+    // She goes as it gets dark, as Seadragon left Manila Bay.
+    expect(lightAt(state.time + 3600, world.data.bases.surabaya!.position).daylight).toBeLessThan(0.5)
   })
 
   it('leaves the player\'s ships to the player, unless the staff runs their operations', () => {
