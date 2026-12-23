@@ -243,9 +243,11 @@
 - **"Intelligence"** in the top bar, with the number of contacts in sight: every contact, the latest seen first;
   choosing one goes to it.
   - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat.
-  - "Where they are" (23 December 2026): a line a place, the most ships first, with what the staff has there, on what
-    ground and how long ago ("Counted from the air 2 d ago", "By the list: nobody has seen them there"), and "Look",
-    which opens the base's panel; "Not found" where every harbour has been looked into and ships are missing.
+  - "Where they are" (23 December 2026): first the ships that were seen, counted or given away by signals, the latest first, with what
+    is there, on what ground and how long ago ("Counted from the air 2 d ago"). Then the rest under one line said once: "Not seen: 7 fleet
+    carriers, 11 battleships. The staff guesses these are in port somewhere, most likely at:", or that every harbour has been looked into and they were
+    not found; and a short line a port, the most ships first ("Truk, about 4 ships"), with the types and the ground in its tip. Each
+    place has "Look", which opens the base's panel, always in its room and dimmed with its reason where none can go.
   - "Ships claimed sunk", the latest first: the day, who claims her, what she was taken for, and "seen to sink" or
     "claimed". "Strike out" has the staff stop believing one; "Restore" has it believed whatever the count says.
 - **An enemy base's panel** gives what the staff believes: "Garrison believed 10,000 men (from the fighting, 3 d ago)."
