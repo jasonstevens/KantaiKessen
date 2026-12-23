@@ -60,7 +60,7 @@ export function LookOrder({ base, places, lookers, why, time, onCommand }: LookO
         <label className="field look-count">
           <span>Aircraft</span>
           <select value={sent} disabled={!looker} {...whyTip('Aircraft', why)} onChange={event => setAircraft(Number(event.target.value))}>
-            {COUNTS.map(count => <option key={count} value={count} disabled={count > Math.max(1, free)}>{count}</option>)}
+            {COUNTS.filter(count => count <= Math.max(1, free)).map(count => <option key={count} value={count}>{count}</option>)}
           </select>
         </label>
         <button type="submit" className="primary" disabled={!looker} {...whyTip('Order a look', why)}>Order a look</button>
