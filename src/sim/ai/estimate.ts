@@ -733,7 +733,7 @@ export function raidLearnt(state: SimState, world: World, side: Side, baseId: st
   const weightOf = (raid: RaidMade): number => 1 - (state.time - raid.time) / RAID_REMEMBERED_SECONDS
   let share = 1
   const own = raids[baseId]
-  if (own && !(own.gained === 0 && (looks[baseId]?.[0]?.time ?? 0) > own.time)) share = 1 - weightOf(own) * (1 - Math.min(1, own.gained / Math.max(0.01, own.expected)))
+  if (own && !(own.gained === 0 && (looks[baseId]?.[0]?.time ?? -Infinity) > own.time)) share = 1 - weightOf(own) * (1 - Math.min(1, own.gained / Math.max(0.01, own.expected)))
   let cost = 0
   for (const [id, raid] of Object.entries(raids)) {
     const there = world.data.bases[id]?.position

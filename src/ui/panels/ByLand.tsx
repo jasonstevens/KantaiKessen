@@ -98,13 +98,16 @@ function leaving(base: BaseView, road: BaseRoadView, going: number, whole: boole
   return `${men(base.garrison.reduce((sum, troops) => sum + troops.men, 0) - going)} are left to hold the base.`
 }
 
+/** The days of supplies a garrison has left, in words. */
+const suppliesLeft = (days: number): string => (days <= 0 ? 'no supplies' : days < 1 ? 'under a day of supplies' : Math.floor(days) === 1 ? '1 day of supplies' : `${Math.floor(days)} days of supplies`)
+
 /** The three things that can end a garrison, a line each, in its place whether or not it has anything to say. */
 export function SiegeLines({ siege }: { siege: SiegeView | undefined }) {
   const lines = [
     {
       name: 'Cut off',
-      text: siege?.cutOff && `Cut off: no road open, no ship ${siege.cutOff.since === undefined ? 'since the war opened' : `for ${siege.cutOff.days} days`}.`,
-      line: 'No road leads to a port any ship of yours has called at in the last week. A garrison that is cut off gives up when it is beaten, when its water has been cut for two days, or after thirty days with no supplies. One ship in or out in the week lifts it. A Japanese garrison never gives up.',
+      text: siege?.cutOff && (siege.cutOff.why === 'ships' ? `Cut off: ships can't get through. None for ${siege.cutOff.days} days.` : `Cut off: ${siege.waterCut !== undefined ? 'no water' : suppliesLeft(siege.cutOff.daysLeft)}, no ship for ${siege.cutOff.days} days.`),
+      line: 'No road leads to a port any ship of yours has called at in the last week, for one of two causes. Ships can\'t get through: one was sunk or turned back in the week, or your staff holds sailings there for what the enemy has at sea or in the air. Or the supplies are running out: under seven days of them are left, or the water is cut. A garrison that is cut off gives up when it is beaten, when its water has been cut for two days, or after thirty days with no supplies. One ship in or out lifts it for a week. A Japanese garrison never gives up.',
     },
     {
       name: 'Water cut',

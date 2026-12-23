@@ -42,10 +42,10 @@ import type { LandMask } from './world/landMask.ts'
  * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
  * its water and its hunger, and the men each side has had taken prisoner; 47: a hulk sunk by torpedoes, guns or sea valves that
  * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
- * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: where each side's
- * heavy ships were lately torpedoed by submarines; 53: what each side's last carrier raid on a base found and cost, 50 to 52
- * being other branches'); a save from another format is refused,
- * not converted.
+ * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
+ * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
+ * ships were lately torpedoed by submarines; 53: what each side's last carrier raid on a base found and cost, 52 being another
+ * branch's); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 53
 
@@ -469,12 +469,16 @@ export interface BaseState {
   convoyWaits?: SimTime
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
+  /** Aerial torpedoes flown off its field that had not been made up at a time (`air/torpedoStock.ts`). */
+  torpedoesDrawn?: { count: number; asOf: SimTime }
   /** When its airfield was last bombed; unset until it first is. */
   bombed?: SimTime
   /** When it last changed hands; unset while it has its first holder. */
   taken?: SimTime
   /** When a ship of each side last came in or went out, or put men or stores ashore or took men off: unset, not since the war opened (`land/roads.ts`). */
   lastShip?: Partial<Record<Side, SimTime>>
+  /** When ships of each side's bound there with something to put ashore were last stopped by the enemy, and how (`land/roads.ts`). */
+  shipStopped?: Partial<Record<Side, { time: SimTime; how: 'held' | 'sunk' | 'turnedBack' }>>
   /** Its garrison marched out and left it with nobody in it, then (`land/march.ts`). */
   leftEmpty?: SimTime
   /** When a garrison beaten elsewhere last came to it, or set out for it, by road. */

@@ -7,7 +7,7 @@ import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
-import type { Flight, FlightPhase, Home, Squadron } from './types.ts'
+import type { Flight, FlightPart, FlightPhase, Home, Squadron } from './types.ts'
 import { pressed } from '../land/targets.ts'
 import { sortieTons } from '../logistics/supply.ts'
 
@@ -74,11 +74,11 @@ function baseOf(state: SimState, id: string): BaseState | undefined {
 }
 
 /** A flight's aircraft with their squadrons and types, leaving out any whose squadron or type has gone. */
-export function partsOf(state: SimState, world: World, flight: Flight): { index: number; count: number; squadron: Squadron; aircraft: Aircraft }[] {
+export function partsOf(state: SimState, world: World, flight: Flight): { index: number; count: number; arms?: FlightPart['arms']; squadron: Squadron; aircraft: Aircraft }[] {
   return flight.parts.flatMap((part, index) => {
     const squadron = squadronOf(state, part.squadronId)
     const aircraft = squadron && world.data.aircraft[squadron.aircraft]
-    return squadron && aircraft && part.count > 0 ? [{ index, count: part.count, squadron, aircraft }] : []
+    return squadron && aircraft && part.count > 0 ? [{ index, count: part.count, ...(part.arms && { arms: part.arms }), squadron, aircraft }] : []
   })
 }
 

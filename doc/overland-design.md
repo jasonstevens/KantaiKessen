@@ -431,7 +431,7 @@ The whole of it in a paragraph. A few dozen **roads** in data each join two base
 today, or it is a **column** on a road. A column that reaches an enemy's base becomes its side's men ashore there,
 exactly as a landing does but with no beach to cross, and the fight is the one already built. A garrison that is
 beaten **falls back** down a road to the next base of its side, where today it takes to the hills. One that has no
-road and no ship is **cut off**; and a cut-off garrison of an army willing to surrender **gives up** when it is
+road, and that no ship can get to or whose supplies are running out, is **cut off**; and a cut-off garrison of an army willing to surrender **gives up** when it is
 beaten, or its water is cut, or it has starved a month. An army not willing does as it does today: holds out,
 starves, or is taken off. Nothing fights on a road in the first stage: the fights stay at the bases.
 
@@ -571,18 +571,35 @@ and a track's a half. Aircraft dropping supplies on a track (Myola) are not in i
 
 ### 4.7 Cut off
 
-A pocket is **cut off** when no base in it has had a ship of its side enter or leave its port, or put men or stores
-ashore or take them off, in the last `BLOCKADED_DAYS` (7); counted from the day the scenario opens. Ships lying in a
-harbour they cannot leave do not count.
+**Changed by the user on 23 December 2026.** As first built, a garrison was cut off when no road was open and no ship had called
+for a week. In the measured wars that took in quiet bases that no ship had been sent to because they wanted for nothing. Asked whether to change
+it, so that a garrison counts as cut off only if ships can't get through or its supplies are running out, and not merely because no
+ship has called for a week, the user said: "Yes, change that rule."
 
-So a garrison is cut off when it has no road to anyone who can be reached by sea, and no ship has come to it for a
-week. Each base keeps the day a ship of each side last came (`lastShip`, by side). A port that is lost, or pressed
-so that nothing is done there (bases 4.12), sees no ships, so the count runs; but men or stores landed at a base
-being fought for, or run in by night to men holding out, are a ship that came.
+A **pocket** is a base and every base open roads join to it. A garrison is **cut off** when no base in its pocket has had a ship of its side
+enter or leave its port, or put men or stores ashore or take them off, in the last `BLOCKADED_DAYS` (7), counted from the day the
+scenario opens; **and** one of these is so (`src/sim/land/cutOff.ts`):
+
+1. **Ships can't get through** to any base of the pocket. For a base, that is any of:
+   - in the last week, and since a ship last came, ships bound there with men, stores or oil were sunk (the last that carried any of
+     it), or turned back by their staff or for a ship disabled, or stores the staff would have sent were held because the enemy's airfields shut every way
+     (`shipStopped` in the base's state);
+   - the staff holds a relief, a run by night or a move of troops there now by its own weighing (`state.plans`). One held by the player's order doesn't count;
+   - nothing is on its way there, and the staff would hold a small supply convoy (a cargo ship and two destroyers) lying there for the day to come. That is its
+     own weighing (`ai/risk.ts`) of the heavy ships and the aircraft it believes the enemy has within reach. It is what tells of a
+     place nothing was sent to, as Wake was, and it says nothing of whether anything was wanted there.
+2. **Its supplies are running out:** under `RUNNING_OUT_DAYS` (7) days of them are left at what the base uses, men, aircraft and the week's flying; or its
+   water is cut (4.8). Seven days is the measure the staff already has for men in want of stores (`STORES_DAYS`, `ai/runs.ts`), and
+   as long as the garrison has by then been without a ship.
+
+The rule is the same for both sides and every base. The user's is the rule; what counts as a ship not getting through, the week kept from the first rule, the convoy
+weighed and the seven days are Claude's calls. Ships lying in a harbour they cannot leave do not count as calling. A port that is lost, or pressed so that nothing is
+done there (bases 4.12), sees no ships, so the count runs; but men or stores landed at a base being fought for, or run in by
+night to men holding out, are a ship that came.
 
 A column is of the pocket of the base it is going to, if that is its side's; if not, of the base it left, if that
-still is; if neither, it is cut off. A beaten garrison holding out inland has no road and no port: it is cut off
-when no ship has landed anything for it in a week.
+still is; if neither, it is cut off. A beaten garrison holding out inland has no road and no port: it is a pocket of its own,
+and its supplies are those it has with it.
 
 This is the navy's lever, and the player's. A ship a week into a besieged port keeps its garrison from giving up
 for thirst or hunger, at whatever that ship costs under the enemy's aircraft. Close the port, by aircraft, by ships
@@ -641,7 +658,7 @@ and Singapore; hunger for Bataan. Being cut off is the hopelessness, and the nav
 | For it | Land it at the head of a road, and stock the base it draws on | built; the staff counts the men (4.6) in stage 1 |
 | For it | Fire on the enemy at a base on the coast, from ships and from the air | built (`hourOfSupport`, the `men` target), and it helps men who came by road as it helps a landing |
 | For it | Land behind the enemy, at the base his road runs back to | built (`Land`). It closes his road: he can no longer fall back, and his pocket may be cut off. This is Kampar, Muar and Ormoc in this game's terms |
-| For it | Keep a besieged garrison from being cut off: one ship in or out in the week | stage 1 (`lastShip`) |
+| For it | Keep a besieged garrison from being cut off: one ship in or out in the week, or a way kept open and stores in hand | stage 1 (`lastShip`) |
 | For it | Take a garrison off before the enemy is as strong ashore as it is | built (`FormTaskForce` with troops; refused once the base is pressed) |
 | For it | Take off men ashore the staff has given up, by night | built (`takeOff`, the runs) |
 | For it | Take off a pressed garrison in boats, and the staff sending for one | stage 3 |
@@ -717,7 +734,7 @@ Built and checked on the globe first, then on the flat chart (CLAUDE.md).
   arrive at one of his bases. From the third stage, searching aircraft sight them as they sight ships. The view
   (`view.ts`) gives the interface no column the side has not seen.
 - **In a base's panel,** on the Garrison tab, one line each, always in its place and blank when it has nothing to
-  say: "Cut off: no road open, no ship for 9 days"; "Water cut since 13 February"; "No supplies for 12 days". Each
+  say: "Cut off: ships can't get through. None for 9 days." or "Cut off: 4 days of supplies, no ship for 9 days."; "Water cut since 13 February"; "No supplies for 12 days". Each
   with its "Why?" as the fight's lines have.
 - **Messages,** in the alerts' group "Bases and landings": a column has arrived before a base; a garrison has
   fallen back and where to; bridges blown; a base's water cut; a garrison has surrendered, with the count and the
@@ -1286,7 +1303,7 @@ All Claude's.
    the data's own strengths give Malaya's and Burma's results.
 4. The staff follows a beaten enemy at once, whatever the odds and whatever history's date (4.11).
 5. The staff marches at one and a half times what it believes of the enemy, where it lands at two and a half.
-6. A week without a ship, with no road open, is cut off (4.7).
+6. A week without a ship is still needed for being cut off, and seven days of supplies are few (4.7; the rest of that rule is the user's).
 7. A garrison gives up whole or not at all, by the practice of the larger part of its men (4.8).
 8. An islet's garrison can give up, though it cannot fall back (4.8).
 9. A beaten garrison cannot fall back over water without a causeway (4.3).
@@ -1386,3 +1403,4 @@ The measurements are in `doc/verification.md`, "By road". What differs from the 
 - **Relief by road** doesn't count the enemy being gone to meet as a threat to the base it leaves, unless that base counts for
   more in the score, by its port, than the one it relieves. Then it keeps enough against him too, and against a landing.
 - **Rule 5** has a formation at a base behind march up to the army in the same 45 days as one overseas is shipped in.
+- **Cut off** is as the user changed it on 23 December 2026 (4.7), and no longer a week without a ship and nothing else.

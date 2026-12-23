@@ -730,6 +730,10 @@ Rennell Island", read 23 December 2026; the last three measured from the data's 
   air staff weighs its targets by the same 100 miles (`strikeScore`).
 - *Hours under his aircraft with cover of the side's own don't count*, looked at hour by hour along the way for those further off
   than 170 miles. Transports still spend no bare hour within 170 miles, and beyond it no more than warships.
+  *Narrowed on 23 December 2026 (Claude's call):* the fighters ashore whose radius reaches a place count for a landing or a relief, which
+  the air staff does cover (`air/staff.ts`), and for warships by themselves only within 25 miles of the fighters' own field, the reach of
+  the patrol flown over it (`CAP_COVER_NMI`). Night forces had lain off by day, and gone, on the strength of patrols nobody flew
+  (`verification.md`, "Small warships lost early").
 - *Every move is weighed.* Ships sent to a station, heavy ships brought up, forces sent after a contact, troops moved and
   empty troopships are weighed for the way there. Going into a port of their own, they are weighed only until they are in it
   (`weighPassage`): a ferry was held for a fleet 65 hours off.
@@ -1121,6 +1125,14 @@ force is at the beach at midnight, gone two days after the last man lands, and n
 **As built (steps 4 and 5, 22 December 2026; the changes are Claude's calls).** `contest.ts`, `stations.ts` and
 `ashore.ts`. What differs from 3.4 to 3.6:
 
+- *The way out and the run home* (23 December 2026). A barrier force and a run are weighed along their way by sea, there and back, each hour of
+  daylight counting by how much of what his bombers can do is believed to reach it (`strikesAt`), not a straight line. Where staying till dawn leaves
+  too many such hours, the latest hour of leaving that passes is taken, three hours off the base at the least; if none does, it stays in port. A force that is done,
+  short of oil or pulling out runs for home at its night speed until clear of his bombers' believed reach, where it used to drop to 16 knots.
+  Both navies did so: Tanaka's ships lay at the Shortlands "just beyond the range" of Henderson Field's dive bombers and went
+  "in and out again within the hours of darkness", and Mutsuki, which "dallied too long", was lost by daylight (navyhistory.au, "Rear Admiral Raizo Tanaka and his famous Tokyo Express");
+  Scott waited near Rennell Island and turned in at 16:07 (Wikipedia, "Battle of Cape Esperance"); Thanet and Vampire left Singapore at 16:30, broke off
+  Endau at 03:31 at their best speed, and Vampire was in by 10:00 (Wikipedia, "Battle off Endau"). The three hours, and running at the night speed, are Claude's calls.
 - *Pulling out*, which the user was promised and the design had only as the end of cover (call 16): a covering or
   barrier force goes home for its losses, or when what is believed near it is too strong (`pullsOut`; the shares are in
   `doc/ai.md`).

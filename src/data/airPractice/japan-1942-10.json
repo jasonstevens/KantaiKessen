@@ -30,9 +30,14 @@
     "directed": false,
     "inner": 0
   },
+  "ashore": {
+    "torpedoes": 26,
+    "since": "1941-12-08"
+  },
   "fuelPurged": false,
   "sources": [
-    "Wikipedia, \"Battle of the Santa Cruz Islands\": https://en.wikipedia.org/wiki/Battle_of_the_Santa_Cruz_Islands"
+    "Wikipedia, \"Battle of the Santa Cruz Islands\": https://en.wikipedia.org/wiki/Battle_of_the_Santa_Cruz_Islands",
+    "Wikipedia, \"4th Air Group\": https://en.wikipedia.org/wiki/4th_Air_Group"
   ],
-  "notes": "Sourced: torpedo planes and dive bombers in the first strike again (26 October 1942). No source opened says why or when: the first of the month is judgement. Every other figure is carried from the entry of 1941, whose notes say which are sourced."
+  "notes": "Sourced: torpedo planes and dive bombers in the first strike again (26 October 1942). No source opened says why or when: the first of the month is judgement. Every other figure is carried from the entry of 1941, whose notes say which are sourced. Torpedoes ashore (doc/simulation/air.md, \"Torpedoes ashore\"): 26, the most Rabaul sent out in 1942 (8 August), taken for any forward field: judgement."
 }

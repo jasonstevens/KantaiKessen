@@ -67,6 +67,14 @@
         "runways": 1,
         "fix": "recorded"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "unitedStates",
+        "from": "1942-11-13",
+        "count": 9,
+        "fix": "estimated"
+      }
     ]
   },
   "guns": [
@@ -170,7 +178,8 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 246-247 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-25.html): Henderson Field and its fighter strips.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
     "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 5: the first Japanese party over from Tulagi on 8 June 1942.",
-    "Ground: Wikipedia, \"Guadalcanal campaign\" (https://en.wikipedia.org/wiki/Guadalcanal_campaign), opened 22 December 2026: jungle, into which beaten men withdrew."
+    "Ground: Wikipedia, \"Guadalcanal campaign\" (https://en.wikipedia.org/wiki/Guadalcanal_campaign), opened 22 December 2026: jungle, into which beaten men withdrew.",
+    "Wikipedia, \"Naval Battle of Guadalcanal\" (https://en.wikipedia.org/wiki/Naval_Battle_of_Guadalcanal): torpedo planes from Henderson Field at Hiei on 13 November 1942."
   ],
-  "notes": "Henderson Field was begun by the Japanese in early July 1942 (the 6th is my reading of that) and finished by the marines. The numbers of guns in a battery are my estimate (four), as are the days of the later strips. The 9th Defense Battalion left for Rendova on 30 June 1943. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
+  "notes": "Henderson Field was begun by the Japanese in early July 1942 (the 6th is my reading of that) and finished by the marines. The numbers of guns in a battery are my estimate (four), as are the days of the later strips. The 9th Defense Battalion left for Rendova on 30 June 1943. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated. The number of its torpedoes is judgement."
 }

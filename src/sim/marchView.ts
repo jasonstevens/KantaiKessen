@@ -1,7 +1,8 @@
 import { SECONDS_PER_DAY, type SimTime } from './core/clock.ts'
 import type { LandRoute } from './data/schema.ts'
 import { TONS_PER_MAN, daysLeft, daysOnRoad } from './land/march.ts'
-import { isCutOff, isOpen, lastShipAt, placeOf, pocketOf, roadsFrom, seesMarch } from './land/roads.ts'
+import { cutOff } from './land/cutOff.ts'
+import { isOpen, placeOf, roadsFrom, seesMarch } from './land/roads.ts'
 import { menOf } from './logistics/supply.ts'
 import type { BaseState, SimState, World } from './state.ts'
 import type { Side } from './unit/taskForce.ts'
@@ -67,8 +68,8 @@ export interface BaseRoadView {
 
 /** How a garrison stands: each only when there is something to say. */
 export interface SiegeView {
-  /** Days since a ship of the side's called at any base its roads lead to; `since`: unset where none has since the war opened. */
-  cutOff?: { days: number; since?: SimTime }
+  /** Why it is cut off: no ship can get through, or its supplies are running out; the whole days since one called at any base its roads lead to, or since the war opened; and the days of supplies left. */
+  cutOff?: { why: 'ships' | 'stores'; days: number; daysLeft: number }
   waterCut?: SimTime
   noSupplies?: SimTime
 }
@@ -177,11 +178,11 @@ export function baseRoadsView(state: SimState, world: World, side: Side, base: B
 export function siegeView(state: SimState, world: World, side: Side, base: BaseState): SiegeView | undefined {
   const inland = base.side !== side && base.ashore?.side === side && base.ashore.fellBack === true
   if (!inland && (base.side !== side || menOf(base.garrison) === 0)) return undefined
-  // Only where the enemy is at hand is having had no ship a siege: a quiet rear base waits longer than a week for one.
+  // Only where the enemy is at hand is it a siege.
   const near = inland || base.ashore !== undefined || roadsFrom(world.data, base.id).some(road => !isOpen(state, side, road))
-  const last = lastShipAt(state, side, inland ? [base.id] : pocketOf(state, world, side, base.id))
+  const cut = near ? cutOff(state, world, side, base) : undefined
   return {
-    ...(near && isCutOff(state, world, side, base) && { cutOff: { days: Math.floor((state.time - last) / SECONDS_PER_DAY), ...(last > state.startTime && { since: last }) } }),
+    ...(cut && { cutOff: { why: cut.why, days: Math.floor((state.time - (cut.since ?? state.startTime)) / SECONDS_PER_DAY), daysLeft: cut.daysLeft } }),
     ...(!inland && base.waterCut !== undefined && { waterCut: base.waterCut }),
     ...(!inland && base.noSupplies !== undefined && { noSupplies: base.noSupplies }),
   }

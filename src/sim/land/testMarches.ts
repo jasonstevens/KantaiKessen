@@ -7,7 +7,7 @@ import type { BaseState, SimState, Troops, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { capture, dayOfLand } from './invasion.ts'
 import { dayOfMarches, openMarch, startMarch } from './march.ts'
-import { shipCalled } from './roads.ts'
+import { shipCalled, shipStopped } from './roads.ts'
 import { dayOfSurrender } from './surrender.ts'
 import { shellTroops } from './targets.ts'
 
@@ -139,6 +139,8 @@ export function campaign(world: World, war: SimState, played: Campaign, seed: nu
     for (const base of state.bases) {
       const until = played.ships?.find(each => each.base === base.id)?.until
       if (until !== undefined && timeOfDate(until) >= state.time) shipCalled(state, base, 'allies')
+      // From then on, as wherever the record has none calling, the enemy's ships and aircraft kept them out.
+      else shipStopped(state, base.id, 'allies', 'held')
       if (base.ashore && !played.staff?.includes(base.id)) base.ashore.ordered = base.ashore.side === 'japan'
       if (base.side === 'allies' && base.ashore) shellTroops(base, 'allies', FULL_SUPPORT * menOf(base.garrison), 1)
       if (played.food?.base !== base.id || base.side !== 'allies') base.suppliesTons = PLENTY_TONS

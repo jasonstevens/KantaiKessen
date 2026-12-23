@@ -178,7 +178,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   low risk order, as much on medium, two thirds on high; the order is its fleet's, and a step bolder where the side's
   men on the base starve or are losing. Warships spend two, five or eight hours of daylight in reach of a field in
   use: within 170 miles of any, and as far as its ship-killers go where some have been seen, where an hour counts for less the further
-  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters don't count.
+  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters ashore don't count for a landing or a relief, wherever their
+  radius reaches; warships by themselves have that cover only within 25 miles of the fighters' own field, for the air staff flies none over them at sea.
   For carriers, half their fighters stay and each stops one of the aircraft believed able to sink ships; an hour with fewer than a dozen left is covered,
   and those left count as his carriers' aircraft would (`theatre-staff-design.md`, 3.2, "Carriers off a base"). Transports spend no bare hour within 170 miles
   and beyond it no more than warships, but where a dozen of the side's own fighters reach the place, or carriers go with fighters
@@ -203,7 +204,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - *The night* (`hourOfContest`, every hour). An enemy force reported within three hours, making for a base (within
     40 degrees of its course and 400 miles), is met there by the lightest ships that are its match, from a port they
     can come from in time (`barrier`); where his ships have come by night on two of the last seven, a force goes out
-    at noon for four days, or for the one night where by day it would lie bare within reach of his ship-killers. It steams a line across the way in, five miles off.
+    at noon for four days, or for the one night where by day it would lie bare within reach of his ship-killers. Its way
+    out and its run home are weighed by sea, the hours by day as far as his bombers are believed to reach; if staying till dawn leaves too many of
+    them for the run home it leaves sooner, and if nothing helps it stays in port. Once done it runs for home at the speed it came at till clear of them. It steams a line across the way in, five miles off.
   - *By day where he holds the day*, a barrier or covering force is out of his aircraft's reach, 180 miles off. It goes
     in and comes out so as to spend no more daylight under them than its risk order allows, and one too slow for that
     (a battleship of 21 knots) stays out.

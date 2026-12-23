@@ -230,7 +230,7 @@ function lastRelease(state: SimState, world: World, raid: Flight): number {
   let last = 0
   for (const part of partsOf(state, world, raid)) {
     if (part.aircraft.role === 'fighter' || part.count <= 0) continue
-    const { first, apart } = RELEASE[weaponOf(world, part.aircraft, raid.mission === 'baseAttack').kind]
+    const { first, apart } = RELEASE[weaponOf(world, part.aircraft, raid.mission === 'baseAttack', part.arms).kind]
     last = Math.max(last, first + (Math.ceil(part.count / 3) - 1) * apart)
   }
   return last
@@ -352,7 +352,7 @@ export function planSections(state: SimState, world: World, raid: Flight, statio
     const { aircraft, squadron } = part
     if (aircraft.role === 'fighter' || (!aircraft.bombs && !aircraft.torpedo)) continue
     sawAction(state, squadron)
-    const { kind } = weaponOf(world, aircraft, stationary)
+    const { kind } = weaponOf(world, aircraft, stationary, part.arms)
     let left = part.count
     while (left > 0) {
       const count = Math.min(3, left)
@@ -437,7 +437,7 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   if (!squadron || !aircraft) return undefined
   const live = targets.filter(target => !target.ship.sunk)
   if (live.length === 0) return undefined
-  const { torpedo } = weaponOf(world, aircraft, stationary)
+  const { torpedo } = weaponOf(world, aircraft, stationary, raid.parts[section.part]?.arms)
   const dive = aircraft.role === 'diveBomber'
   const level = !torpedo && !dive
   const target = live.find(candidate => candidate.ship.id === section.commit?.shipId) ?? chooseShip(state, world, raid, section, live)
