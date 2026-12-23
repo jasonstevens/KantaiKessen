@@ -19,6 +19,9 @@ of the earlier design those decisions need.
 - `lookedAt` is set once the aircraft has passed over, not when it is first found on its way in.
 - Ships moved from a harbour are not sent back for 14 days (`vacated`), or the staff that places carriers would return them the next day.
 - `theatre-staff-design.md` 9.4 was built with it: without that a guess about a harbour no aircraft reaches still holds a plan for ever.
+- Staying in a harbour looked at is weighed against the carriers seen, counted or given by signals near enough to come in two days, and not against "every
+  enemy carrier the estimate does not hold in sight somewhere else" (6.1). As first built it was the latter, and 87 points of carriers guessed to
+  be in ten ports from Balboa to Simonstown sent the ships out of Rabaul.
 - Not modelled: the guns of a base do not fire on a lone aircraft, and fighters on the ground are not sent up for one. A patrol may meet it. So
   few looks are lost. No photographic types.
 - The Field Manual says nothing of looks yet.

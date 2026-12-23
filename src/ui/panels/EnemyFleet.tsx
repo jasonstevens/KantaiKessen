@@ -49,17 +49,72 @@ function TypeLine({ line }: { line: EnemyTypeView }) {
   )
 }
 
-/** One place the staff has some of them, and the button that sends an aircraft to look. */
-function PlaceLine({ place, time, why, onLook }: { place: PlacedShips; time: number; why: string | undefined; onLook: EnemyFleetProps['onLook'] }) {
+/** The button that sends an aircraft to look at a place: always there, the same size whether or not one can go. */
+function LookButton({ place, why, onLook }: { place: PlacedShips; why: string | undefined; onLook: EnemyFleetProps['onLook'] }) {
   const { baseId } = place
   const refused = baseId === undefined ? 'They are at sea: search for them.' : why
+  return <button type="button" className="claim-judge" aria-label={`Look at ${place.baseName ?? 'them'}`} disabled={refused !== undefined} {...(refused ? whyTip('Look', refused) : tip('Look', { line: 'Send an aircraft to count what lies there.' }))} onClick={() => baseId !== undefined && onLook(baseId)}>Look</button>
+}
+
+interface PlaceLineProps {
+  place: PlacedShips
+  time: number
+  why: string | undefined
+  onLook: EnemyFleetProps['onLook']
+}
+
+/** Ships of his that were seen or counted, or that signals gave away. */
+function SeenLine({ place, time, why, onLook }: PlaceLineProps) {
   return (
     <li className="enemy-place">
       <span className="enemy-type">{place.baseName ?? `At sea near ${formatPosition(place.at)}`}</span>
       <span className="enemy-count">{placedText(place.types)}</span>
-      <span className="enemy-places">{placedBy(place, time)}.</span>
-      <button type="button" className="claim-judge" aria-label={`Look at ${place.baseName ?? 'them'}`} disabled={refused !== undefined} {...(refused ? whyTip('Look', refused) : tip('Look', { line: 'Send an aircraft to count what lies there.' }))} onClick={() => baseId !== undefined && onLook(baseId)}>Look</button>
+      <span className="enemy-places">{placedBy(place, time)}</span>
+      <LookButton place={place} why={why} onLook={onLook} />
     </li>
+  )
+}
+
+const shipsAt = (place: PlacedShips): number => Object.values(place.types).reduce((sum, count) => sum + count, 0)
+
+/** A port some of those nobody has seen may be in: the name and how many, on one line; which types, and what the guess goes by, in its tip. */
+function GuessLine({ place, time, why, onLook }: PlaceLineProps) {
+  const ships = Math.round(shipsAt(place))
+  return (
+    <li className="enemy-place enemy-guess">
+      <span className="enemy-type">{place.baseName}</span>
+      <span className="enemy-count" {...tip(place.baseName ?? '', { line: `${placedText(place.types)}. ${placedBy(place, time)}.` })}>{ships > 1 ? `about ${ships} ships` : 'perhaps a ship'}</span>
+      <LookButton place={place} why={why} onLook={onLook} />
+    </li>
+  )
+}
+
+/** Where the staff has his heavy ships: those seen, the latest first, and then those nobody has, together. */
+function WhereTheyAre({ places, time, whyNoLook, onLook }: Pick<EnemyFleetProps, 'onLook' | 'time' | 'whyNoLook'> & { places: readonly PlacedShips[] }) {
+  const seen = places.filter(place => place.from !== 'list').sort((a, b) => (b.asOf ?? 0) - (a.asOf ?? 0))
+  const guessed = places.filter(place => place.from === 'list').sort((a, b) => Math.round(shipsAt(b)) - Math.round(shipsAt(a)) || (a.baseName ?? '').localeCompare(b.baseName ?? ''))
+  const all: PlacedShips['types'] = {}
+  for (const { types } of guessed) for (const type of SHIP_TYPE_ORDER) if (types[type]) all[type] = (all[type] ?? 0) + types[type]
+  const line = (place: PlacedShips) => ({ place, time, why: place.baseId === undefined ? undefined : whyNoLook(place.baseId), onLook })
+  return (
+    <>
+      <h3>Where they are</h3>
+      {places.length === 0 && <p className="hint">None of his heavy ships is believed afloat.</p>}
+      {places.length > 0 && seen.length === 0 && <p className="hint">None of his heavy ships has been seen lately.</p>}
+      <ul className="enemy-fleet" aria-label="Seen">
+        {seen.map(place => <SeenLine key={`${place.from} ${place.baseId ?? `${place.at.lat} ${place.at.lon}`} ${place.asOf ?? ''}`} {...line(place)} />)}
+      </ul>
+      {guessed.length > 0 && (
+        <>
+          <p className="enemy-unseen">
+            <strong>Not seen:</strong> {placedText(all).replaceAll('about ', '')}. {guessed.some(place => place.notFound)
+              ? 'Every harbour they might be in has been looked into lately and they were not found. For want of anywhere better the staff puts them at:'
+              : 'The staff guesses these are in port somewhere, most likely at:'}
+          </p>
+          <ul className="enemy-fleet" aria-label="Not seen">{guessed.map(place => <GuessLine key={place.baseId} {...line(place)} />)}</ul>
+        </>
+      )}
+    </>
   )
 }
 
@@ -91,12 +146,7 @@ export function EnemyFleet({ fleet, time, onJudge, whyNoLook, onLook }: EnemyFle
     <>
       <h3>The enemy's fleet, as believed</h3>
       <ul className="enemy-fleet">{types.map(line => <TypeLine key={line.type} line={line} />)}</ul>
-      <h3>Where they are</h3>
-      {fleet.places.length === 0 && <p className="hint">None of his heavy ships is believed afloat.</p>}
-      <ul className="enemy-fleet enemy-where">
-        {fleet.places.map(place => <PlaceLine key={`${place.from} ${place.baseId ?? `${place.at.lat} ${place.at.lon}`} ${place.asOf ?? ''}`} place={place} time={time} why={place.baseId === undefined ? undefined : whyNoLook(place.baseId)} onLook={onLook} />)}
-        {fleet.places.some(place => place.notFound) && <li><span className="enemy-type">Not found</span><span className="enemy-places">Every harbour they might be in has been looked into lately, and the rest of his heavy ships were in none of them.</span></li>}
-      </ul>
+      <WhereTheyAre places={fleet.places} time={time} whyNoLook={whyNoLook} onLook={onLook} />
       <h3>Ships claimed sunk</h3>
       {fleet.claims.length === 0 && <p className="hint">No warship of his has been claimed sunk. Claims can be wrong: you can strike out one you doubt.</p>}
       <ul className="claim-list">{claims.map(claim => <ClaimLine key={claim.id} claim={claim} onJudge={onJudge} />)}</ul>
