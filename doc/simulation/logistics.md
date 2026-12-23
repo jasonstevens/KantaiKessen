@@ -184,8 +184,6 @@ are Claude's calls unless a data file names a source. The rules are the same for
 - **Not in it:** Kyushu's coal and the rest of the coasting trade; the Army's and Navy's own traffic beyond the staff's convoys; what a lack of ore
   or coal does to a country, whose ports only run empty.
 
-The way by sea between two bases is now found once, in the order of their ids, and sailed both ways.
-
 ## Rebuilds as an order (7 December 2026)
 
 The user's call (6 December 2026, agreeing the builder's proposal: "Yeah, agree with those proposals"; built on
