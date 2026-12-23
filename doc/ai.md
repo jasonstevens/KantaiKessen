@@ -280,9 +280,13 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his
     fleet bases, or that the side's own aircraft hold (more of them within 200 miles of it than he has within 800), else
     the nearest with the oil. Kiska, five miles off, is no place for a fleet; Saigon is.
-  - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
+  - Troopships are sent to the bases a landing would be staged from (those within 3,000 nautical miles of an
     aim that have men to spare), and to those a relief, builders or a planned move would come from, where there are too
-    few to carry the men, from the nearest base with more than its own men want; two forces a day. Reliefs come first, then a
+    few to carry the men, from the nearest base with more than its own men want; two forces a day, for 15,000 men at a base at the
+    most, counting the room of those on their way there already. A base with too few for its own men gives them up to one that comes before it. Three escorts or destroyers of the
+    port they leave go with them, where they can be had, and stay where the men wait (24 December 2026: until then every empty troopship sailed
+    alone, and only one force was ever on its way to a base). A cargo ship that takes men in her 'tween decks (the Liberty ship, the KPM steamer) carries them
+    between the side's own ports and to no enemy beach, and isn't sent for a landing. Reliefs come first, then a
     formation planned for a landing, however far it lies; one due to move only when no relief lacks ships. They go only where
     nothing is thought able to meet them before they are in.
   - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force"), and one with a
@@ -300,11 +304,12 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most); the fewest formations that will do, and
     no division (10,000 men or more) the plan has for somewhere else within 120 days, unless the base is 30 days overdue or
     a road leads on from it to where the division is wanted (23 December 2026: until then the 55th and 33rd Divisions, due
-    at Rangoon, went to Kota Bharu and Amoy); and
+    at Rangoon, went to Kota Bharu and Amoy); one that came to where it is before its day is wanted at the place after that (24 December 2026:
+    the 33rd, at Bangkok on 7 January 1942 and due there on the 10th, was taken for Manila on the 8th); and
     keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party; with
     too few ships for it, as many of it go as they carry, if that is enough).
-    Where no one base has the men, every base within 1,500
-    nautical miles of the target sends what it can spare, if together that is enough; the forces sail the same
+    Where no one base has the men, several within 3,000 nautical miles of the target send what they can spare, if together that is enough,
+    none of them more than 1,500 farther from it than the nearest of them (24 December 2026; it was those within 1,500); the forces sail the same
     day and arrive as their distances have it, each weighed by its own way there. Where that is not enough the plan says how many are
     wanted and how many there are; and while there are enough for the lesser odds, those men are kept from landings due later. One that would only be
     too long under his aircraft by day waits in port up to 18 hours, for the dark. Supplies for 45 days go with them. Up to six destroyers, four
@@ -327,6 +332,11 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
     (`doc/simulation/canal.md`).
+  - A raid is weighed by what the last one taught (`raidLearnt` in `src/sim/ai/estimate.ts`, 24 December 2026; both sides). The staff keeps, for each base
+    its carriers have raided, what was believed there as they sailed, what the airmen claim to have destroyed, and the cost: aircraft lost, ships sunk, and half
+    of what a ship brought home damaged is worth. It expects the same share of what is believed there now, and the dearest of the raids within 300 miles
+    to cost as much again, both for less day by day until they are forgotten after 120 days. The raid goes only if what it can expect is worth more than that and the aircraft ashore, and,
+    at a base raided before, no less than a transport or seven aircraft. Where the last found nothing and a look since has shown something, it goes by the look. None sails while the last is still out. The figures are judgement.
   - The enemy's fleet in harbour comes before any airfield (`raidHarbour` in `src/sim/ai/theatre.ts`, 23 December 2026), by the same rule for both sides: a port within
     2,500 miles where heavy ships worth a battleship or more are believed to lie, the most worth for how far off they are first. All the fleet and light
     carriers go of the port in reach that can send the most of them, with a whole group by their navy's practice at least; escort carriers are too slow for it. An aircraft looks first where one can reach, and the raid waits for it, the plan saying so; where none
@@ -475,6 +485,8 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   - Their fighters cover what goes with them on the way there as well as off the beach, where they would leave fewer
     than a dozen of his ship-killers unstopped. Until then a landing with carriers was held for want of fighters on the way.
 - **Not alone far forward, nor where a submarine has just struck** (`fitForward` and `standClear` in `src/sim/ai/massing.ts`, 23 December 2026; both sides).
+  - A force has no fewer than six destroyers however few its carriers, where the port has them, and raids, covers a landing or goes after a contact with no fewer (24 December 2026; it was four). With too few for all, the first groups
+    have whole screens and the rest stay. The record: a force round one carrier had seven, seven, six and ten destroyers in the raids of February 1942, and Yorktown four with her in the Gilberts (`src/data/carrierPractice/unitedStates-1941.json`). A passage is still made with four.
   - Carriers sail against the enemy with the screen a passage wants: half of it for a whole group, all of it for fewer. Fewer than a group go no more
     than 1,000 miles from their port on a raid, to cover a landing or after a contact. To a landing on one of the side's own bases they still go from any distance.
   - For 15 days a staff remembers where a submarine torpedoed one of its heavy ships. Carriers don't stand within 100 miles of there: they stand off the
