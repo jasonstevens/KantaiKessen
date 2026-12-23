@@ -1,16 +1,18 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { setLandOrders } from '../ai/ashore.ts'
 import { applyCommand } from '../command.ts'
+import { sinkShip } from '../combat/damage/state.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { berth, formTaskForce } from '../logistics/convoy.ts'
-import { menOf } from '../logistics/supply.ts'
-import { marchViews } from '../marchView.ts'
+import { dailyUse, menOf } from '../logistics/supply.ts'
+import { marchViews, siegeView } from '../marchView.ts'
 import type { BaseState, March, ShipState, SimState } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfLand } from './invasion.ts'
 import { ROAD_NMI_A_DAY, dayOfMarches, daysOnRoad, startMarch, turnMarch } from './march.ts'
-import { BLOCKADED_DAYS, isCutOff, isOpen, pocketOf, roadBetween, roadsFrom, shipCalled } from './roads.ts'
+import { BLOCKADED_DAYS, RUNNING_OUT_DAYS, cutOff } from './cutOff.ts'
+import { isOpen, pocketOf, roadBetween, roadsFrom, shipCalled, shipStopped } from './roads.ts'
 import { dayOfSurrender } from './surrender.ts'
 import { emptyWar } from './testFights.ts'
 
@@ -78,18 +80,87 @@ describe('roads', () => {
     expect(isOpen(state, 'allies', roadAB)).toBe(false)
   })
 
-  it('leave a pocket cut off on the eighth day without a ship at any of its bases, and not on the seventh', () => {
-    hold(A, 'allies', 1000)
-    hold(B, 'allies', 1000)
-    for (const road of roadsFrom(data, A)) if (road.to !== B) at(road.to).side = 'japan'
-    for (const road of roadsFrom(data, B)) if (road.to !== A) at(road.to).side = 'japan'
+  /** A and B of a side's, joined to each other and to nothing else, and a month without a ship. */
+  function pocket(side: Side): void {
+    hold(A, side, 1000)
+    hold(B, side, 1000)
+    for (const id of [A, B]) for (const road of roadsFrom(data, id)) if (road.to !== A && road.to !== B) at(road.to).side = other(side)
+    // Nothing of the enemy's is believed to be about.
+    state.estimates[side].fields = {}
+    state.estimates[side].groups = []
     state.time += 30 * SECONDS_PER_DAY
-    expect(isCutOff(state, world, 'allies', at(A))).toBe(true)
-    shipCalled(state, at(B), 'allies')
+  }
+
+  it('leave a pocket cut off on the eighth day without a ship at any of its bases, and not on the seventh, where ships can\'t get through to any', () => {
+    for (const side of ['allies', 'japan'] as const) {
+      state = structuredClone(war)
+      pocket(side)
+      const stop = (): void => { for (const id of [A, B]) shipStopped(state, id, side, 'turnedBack') }
+      stop()
+      expect(cutOff(state, world, side, at(A))).toMatchObject({ why: 'ships' })
+      expect(cutOff(state, world, side, at(A))).not.toHaveProperty('since')
+      state.time += SECONDS_PER_DAY
+      shipCalled(state, at(B), side)
+      state.time += BLOCKADED_DAYS * SECONDS_PER_DAY
+      stop()
+      expect(cutOff(state, world, side, at(A))).toBeUndefined()
+      state.time += SECONDS_PER_DAY
+      expect(cutOff(state, world, side, at(A))).toMatchObject({ why: 'ships', since: state.time - (BLOCKADED_DAYS + 1) * SECONDS_PER_DAY })
+      // One of its two ports open is enough.
+      delete at(B).shipStopped
+      expect(cutOff(state, world, side, at(A))).toBeUndefined()
+    }
+  })
+
+  it('leave no base cut off that no ship has been sent to, while its supplies last', () => {
+    pocket('allies')
+    expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
+    const day = dailyUse(state, at(A))
+    at(A).suppliesTons = day * RUNNING_OUT_DAYS
+    expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
+    at(A).suppliesTons = day * (RUNNING_OUT_DAYS - 1)
+    expect(cutOff(state, world, 'allies', at(A))).toMatchObject({ why: 'stores' })
+    expect(cutOff(state, world, 'allies', at(A))!.daysLeft).toBeCloseTo(RUNNING_OUT_DAYS - 1)
+    at(A).suppliesTons = 1e6
+    at(A).waterCut = state.time
+    expect(cutOff(state, world, 'allies', at(A))).toMatchObject({ why: 'stores' })
+  })
+
+  it('leave a base cut off that a ship was stopped on the way to in the last week and none has come to since, or that the staff holds sailings to', () => {
+    pocket('allies')
+    at(B).side = 'japan'
+    shipStopped(state, A, 'allies', 'sunk')
     state.time += BLOCKADED_DAYS * SECONDS_PER_DAY
-    expect(isCutOff(state, world, 'allies', at(A))).toBe(false)
+    expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
     state.time += SECONDS_PER_DAY
-    expect(isCutOff(state, world, 'allies', at(A))).toBe(true)
+    expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
+    const weighing = { ours: 1, theirs: 9, aircraft: 0, daylightHours: 0, go: false, why: 'x' }
+    state.plans.push({ id: 1, side: 'allies', kind: 'convoy', base: A, standing: 'held', why: 'x', weighing, taskForceIds: [], since: state.time, renewed: state.time })
+    expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
+    // Held by the player's own order it is not the enemy who keeps them out.
+    state.plans[0]!.ruling = 'hold'
+    expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
+    state.plans = []
+    // The enemy's heavy ships lie off it, as the staff has them.
+    state.estimates.allies.groups.push({ at: { ...data.bases[A]!.position }, types: { battleship: 2 }, from: 'contact', asOf: state.time })
+    expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
+  })
+
+  it('note a convoy stopped once the last ship carrying anything is sunk, and not while one is left or on its way home', () => {
+    for (const back of [false, true]) {
+      state = structuredClone(war)
+      const pearl = at('pearl-harbor')
+      const classId = Object.keys(pearl.shipping).find(id => pearl.shipping[id]! >= 2 && data.classes[id]!.type === 'cargoShip')!
+      const escort = state.ships.find(ship => ship.base === pearl.id && !ship.laidUp && !ship.damage && data.classes[data.ships[ship.id]!.class]!.type === 'destroyer')!
+      const force = formTaskForce(state, world, 'allies', pearl.id, [escort], 'Convoy', { merchants: { [classId]: 2 }, suppliesTons: 2000 })
+      if (typeof force === 'string') throw new Error(force)
+      force.convoy = { from: pearl.id, to: 'midway', ...(back && { back }) }
+      const [first, second] = force.shipIds.filter(id => id !== escort.id).map(id => state.ships.find(ship => ship.id === id)!)
+      sinkShip({ state, world }, first!, 'torpedoed')
+      expect(at('midway').shipStopped).toBeUndefined()
+      sinkShip({ state, world }, second!, 'torpedoed')
+      expect(at('midway').shipStopped?.allies).toEqual(back ? undefined : { time: state.time, how: 'sunk' })
+    }
   })
 
   it('count a ship that leaves or comes in, not one lying there, and not a submarine', () => {
@@ -308,12 +379,13 @@ describe('an army that arrives', () => {
 
 describe('a beaten garrison', () => {
   /** Beaten at A by many ashore, with its neighbours the enemy's but those named. */
-  function beaten(side: Side, open: readonly string[], byRoad?: string): void {
+  function beaten(side: Side, open: readonly string[], byRoad?: string, supplied = false): void {
     hold(A, side, 1000)
     for (const road of roadsFrom(data, A)) hold(road.to, open.includes(road.to) ? side : other(side), 1000)
     ashore(at(A), 10_000, byRoad)
     state.time += 20 * SECONDS_PER_DAY
-    // The place it can fall back on is not cut off.
+    // The place it can fall back on is not cut off; and ships can't get through to the rest.
+    if (!supplied) for (const id of [A, ...roadsFrom(data, A).map(road => road.to)]) shipStopped(state, id, side, 'turnedBack')
     for (const id of open) shipCalled(state, at(id), side)
     dayOfLand(state, world)
     dayOfSurrender(state, world)
@@ -346,6 +418,12 @@ describe('a beaten garrison', () => {
     state = structuredClone(war)
     beaten('japan', [])
     expect(at(A)).toMatchObject({ side: 'allies', ashore: { side: 'japan', fellBack: true } })
+    expect(state.messages.some(message => message.kind === 'garrisonSurrendered')).toBe(false)
+  })
+
+  it('holds out inland, and does not give up, where it has supplies and ships could have come but none was sent', () => {
+    beaten('allies', [], undefined, true)
+    expect(at(A)).toMatchObject({ side: 'japan', ashore: { side: 'allies', fellBack: true } })
     expect(state.messages.some(message => message.kind === 'garrisonSurrendered')).toBe(false)
   })
 
@@ -453,18 +531,31 @@ describe('giving up', () => {
       hold(B, 'allies', 500)
       state.marches.push({ id: state.nextId++, side: 'allies', road: roadAB.id, from: A, to: B, troops: [{ unitId: ALLIED, men: 1000 }], suppliesTons: 100, doneNmi: 5, began: state.time, beaten: true })
       state.time += 20 * SECONDS_PER_DAY
+      shipStopped(state, B, 'allies', 'turnedBack')
       setUp()
       dayOfSurrender(state, world)
       return state.marches.length === 0
     }
     expect(run(() => undefined)).toBe(true)
     expect(run(() => shipCalled(state, at(B), 'allies'))).toBe(false)
+    expect(run(() => { delete at(B).shipStopped })).toBe(false)
     expect(run(() => { at(A).side = 'allies' })).toBe(false)
     expect(run(() => { at(B).garrison[0]!.men = 9000 })).toBe(false)
   })
 })
 
 describe('the view', () => {
+  it('says which cause a garrison is cut off for, and nothing of a base with supplies that no ship was sent to', () => {
+    const base = hold(A, 'allies', 1000)
+    for (const road of roadsFrom(data, A)) at(road.to).side = 'japan'
+    state.time += 20 * SECONDS_PER_DAY
+    expect(siegeView(state, world, 'allies', base)).toEqual({})
+    base.suppliesTons = 3.5 * dailyUse(state, base)
+    expect(siegeView(state, world, 'allies', base)?.cutOff).toMatchObject({ why: 'stores', days: 20 })
+    shipStopped(state, A, 'allies', 'sunk')
+    expect(siegeView(state, world, 'allies', base)?.cutOff).toMatchObject({ why: 'ships', days: 20 })
+  })
+
   it('has the side\'s own armies, and an enemy\'s only within sight of its bases or armies', () => {
     hold(A, 'japan', 5000)
     hold(B, 'allies', 1000)

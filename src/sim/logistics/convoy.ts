@@ -18,7 +18,7 @@ import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo,
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
-import { shipCalled } from '../land/roads.ts'
+import { shipCalled, shipStopped } from '../land/roads.ts'
 import { foughtFor, pressed } from '../land/targets.ts'
 
 /**
@@ -365,15 +365,24 @@ export function dayOfConvoys(state: SimState, world: World): void {
           const practice = shippingPracticeFor(world, holderNavy(at, state.time) ?? (side === 'japan' ? 'japan' : 'unitedStates'), state.time)
           return { ...source, at: at.position, practice, about: wayAbout(state, world, side, at.position, toRecord.position, practice.routesByLosses) }
         }).sort((a, b) => a.about - b.about || a.from.id.localeCompare(b.from.id))
+        let shut = 0
         for (const source of ranked) {
           if (best && source.about >= best.cost) break
-          if (isShutOff(state, world, side, source.at, toRecord.position)) continue
+          if (isShutOff(state, world, side, source.at, toRecord.position)) {
+            shut++
+            continue
+          }
           const way = safestWay(state, world, side, source.at, toRecord.position, source.practice.routesByLosses, undefined, CONVOY_REACH_NMI)
+          if (way?.refused) shut++
           if (!way || way.refused || way.nmi > CONVOY_REACH_NMI) continue
           const cost = way.nmi * (1 + 2 * way.mean)
           if (!best || cost < best.cost) best = { ...source, way, cost }
         }
-        if (!best) continue
+        if (!best) {
+          // It would go, but every way is under the enemy's airfields.
+          if (shut > 0) shipStopped(state, to.id, side, 'held')
+          continue
+        }
         // Escorts that can make the leg at the convoy's speed, and the way back too where its port has no oil to give them.
         const knots = Math.min(CONVOY_KNOTS, world.data.classes[best.classId]?.machinery.maxSpeedKnots ?? CONVOY_KNOTS)
         const leg = best.way.nmi * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)

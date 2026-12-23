@@ -1,7 +1,9 @@
 import { nextRandom } from '../../core/random.ts'
+import { carries, hasHold } from '../../data/lift.ts'
 import type { GameData, ShipClass } from '../../data/schema.ts'
 import { claim } from '../../detect/claims.ts'
 import { tell } from '../../detect/messages.ts'
+import { carryingTo, shipStopped } from '../../land/roads.ts'
 import { classOf } from '../../logistics/fuel.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../../state.ts'
 import { shipLost } from '../../unit/admiral.ts'
@@ -306,6 +308,13 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   shipLost(state, world, ship, taskForce, contact?.level === 'identified')
   if (taskForce) {
     taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)
+    // The last of those that carried what it was taking to a base.
+    const to = carryingTo(taskForce)
+    const loads = (id: string): boolean => {
+      const shipClass = classOf(world.data, id)
+      return shipClass !== undefined && (hasHold(shipClass) || carries(shipClass).oilTons > 0)
+    }
+    if (to !== undefined && (taskForce.shipIds.length === 0 || (loads(ship.id) && !taskForce.shipIds.some(loads)))) shipStopped(state, to, taskForce.side, 'sunk')
     if (taskForce.shipIds.length === 0) {
       state.taskForces = state.taskForces.filter(candidate => candidate !== taskForce)
       for (const engagement of state.engagements) engagement.taskForceIds = engagement.taskForceIds.filter(id => id !== taskForce.id)

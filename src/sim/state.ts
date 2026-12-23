@@ -40,10 +40,10 @@ import type { LandMask } from './world/landMask.ts'
  * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
  * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
  * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
- * its water and its hunger, and the men each side has had taken prisoner); a save from another format is refused,
+ * its water and its hunger, and the men each side has had taken prisoner; 48: when ships bound for a base were last stopped); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 43
+export const STATE_FORMAT = 48
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -461,6 +461,8 @@ export interface BaseState {
   taken?: SimTime
   /** When a ship of each side last came in or went out, or put men or stores ashore or took men off: unset, not since the war opened (`land/roads.ts`). */
   lastShip?: Partial<Record<Side, SimTime>>
+  /** When ships of each side's bound there with something to put ashore were last stopped by the enemy, and how (`land/roads.ts`). */
+  shipStopped?: Partial<Record<Side, { time: SimTime; how: 'held' | 'sunk' | 'turnedBack' }>>
   /** Its garrison marched out and left it with nobody in it, then (`land/march.ts`). */
   leftEmpty?: SimTime
   /** When a garrison beaten elsewhere last came to it, or set out for it, by road. */

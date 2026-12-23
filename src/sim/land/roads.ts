@@ -1,16 +1,12 @@
-import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { GameData, LandRoute } from '../data/schema.ts'
 import type { BaseState, March, SimState, World } from '../state.ts'
-import type { Side } from '../unit/taskForce.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 
 /**
  * The roads between bases (`doc/simulation/land.md`, "Marching overland"): which lead from a base, which are open to a
- * side, which bases they join into one pocket, and whether a pocket is cut off.
+ * side, which bases they join into one pocket, and when ships last called at them (`cutOff.ts` has when a pocket is cut off).
  */
-
-/** A pocket with no ship to any of its ports for this long is cut off. */
-export const BLOCKADED_DAYS = 7
 
 /** A road as it leads out of a base. */
 export interface Road {
@@ -67,20 +63,21 @@ export function lastShipAt(state: SimState, side: Side, bases: readonly string[]
   return state.bases.reduce((last, base) => (bases.includes(base.id) ? Math.max(last, base.lastShip?.[side] ?? state.startTime) : last), state.startTime)
 }
 
-const longAgo = (state: SimState, last: number): boolean => state.time - last > BLOCKADED_DAYS * SECONDS_PER_DAY
-
-/**
- * Whether a side's men at a base are cut off: no road is open to a base any ship of theirs has called at within the
- * week. Men holding out inland at a base they have lost have no road.
- */
-export function isCutOff(state: SimState, world: World, side: Side, base: BaseState): boolean {
-  return longAgo(state, lastShipAt(state, side, base.side === side ? pocketOf(state, world, side, base.id) : [base.id]))
+/** The base a force is taking men, stores or oil to for its side, if it is: a convoy going out, a relief, or a run by night. */
+export function carryingTo(taskForce: Pick<TaskForce, 'cargo' | 'convoy' | 'mission'>): string | undefined {
+  const { cargo, convoy, mission } = taskForce
+  if (!cargo || (cargo.oilTons <= 0 && cargo.suppliesTons <= 0 && !cargo.troops.some(each => each.men > 0))) return undefined
+  if (convoy) return convoy.back ? undefined : convoy.to
+  return mission?.kind === 'reinforce' || (mission?.kind === 'run' && !mission.back && !mission.off) ? mission.base : undefined
 }
 
-/** Whether an army on the road is cut off: it is of the pocket of the base it is going to, or else of the one it left, and of none if both are the enemy's. */
-export function marchCutOff(state: SimState, world: World, march: March): boolean {
-  const base = [march.to, march.from].map(id => state.bases.find(each => each.id === id)).find(each => each?.side === march.side)
-  return !base || isCutOff(state, world, march.side, base)
+/**
+ * Ships bound for a base of a side's with something to put ashore have been stopped by the enemy: the last of those that
+ * carried it sunk, or the force turned back; or its staff would send stores there and finds every way shut by his airfields.
+ */
+export function shipStopped(state: SimState, baseId: string, side: Side, how: 'held' | 'sunk' | 'turnedBack'): void {
+  const base = state.bases.find(each => each.id === baseId)
+  if (base) base.shipStopped = { ...base.shipStopped, [side]: { time: state.time, how } }
 }
 
 /** Whether a road crosses the water at the base it comes to, so that whoever comes by it comes in boats. */
