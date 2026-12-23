@@ -55,7 +55,8 @@ let ships = 0
 let gross = 0
 let forces = 0
 let loadedShips = 0
-let hungry = 0
+/** Hours each port has had ships short of oil and none to give them. */
+const hungry = new Map<string, number>()
 let monthFrom = state.time
 const aboard = new Map<number, { oil: number; supplies: number }>()
 const holders = new Map(state.bases.map(base => [base.id, base.side]))
@@ -117,7 +118,7 @@ function hour(): void {
     if (force.cargo) loadedShips += merchants.length
     for (const id of merchants) gross += grossOf(id)
   }
-  for (const base of state.bases) if (base.side === 'japan' && base.oilTons < 100 && state.ships.some(ship => ship.base === base.id && !ship.sunk && ship.fuelTons < (classOf(data, ship.id)?.fuel.tons ?? 0) * 0.5)) hungry++
+  for (const base of state.bases) if (base.side === 'japan' && base.oilTons < 100 && state.ships.some(ship => ship.base === base.id && !ship.sunk && ship.fuelTons < (classOf(data, ship.id)?.fuel.tons ?? 0) * 0.5)) hungry.set(base.id, (hungry.get(base.id) ?? 0) + 1)
 }
 
 function month(): void {
@@ -133,11 +134,12 @@ function month(): void {
   console.log(`  At sea on an average day: ${(ships / hours).toFixed(0)} ships, ${k(gross / hours)} gross, in ${(forces / hours).toFixed(0)} forces, ${(loadedShips / hours).toFixed(0)} loaded; in port at the end ${inPort}, and ${turning} more between voyages`)
   console.log(`  Landed at home a day: oil ${(landed.oil / span).toFixed(0)}, supplies ${(landed.supplies / span).toFixed(0)}`)
   console.log(`  At home: oil ${k(home.reduce((sum, base) => sum + base.oilTons, 0))}, supplies ${k(home.reduce((sum, base) => sum + base.suppliesTons, 0))}; ${home.map(base => at(base.id)).join(', ')}`)
-  console.log(`  Abroad: ${ABROAD.map(at).join(', ')}; port-days with ships short of oil ${(hungry / 24).toFixed(1)}`)
+  console.log(`  Abroad: ${ABROAD.map(at).join(', ')}; port-days with ships short of oil ${[...hungry].map(([id, spent]) => `${id} ${(spent / 24).toFixed(1)}`).join(', ') || 'none'}`)
   for (const side of ['allies', 'japan'] as const) console.log(`  ${side} merchant ships lost: ${lost[side].ships}, ${k(lost[side].gross)} gross; by submarines ${lost[side].bySubs}, ${k(lost[side].subGross)}`)
   console.log(`  Submarines lost so far: allies ${boatsLost.allies}, japan ${boatsLost.japan}; standing on all losses ${JSON.stringify((({ score, basesScore, shipsScore }) => ({ score, basesScore, shipsScore }))(standing(state, world, 'japan', true)))}`)
   monthFrom = state.time
-  hours = ships = gross = forces = loadedShips = hungry = 0
+  hours = ships = gross = forces = loadedShips = 0
+  hungry.clear()
   landed = { oil: 0, supplies: 0 }
   lost = { allies: none(), japan: none() }
 }
