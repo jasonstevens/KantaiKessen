@@ -27,8 +27,9 @@ const STAFF_LOOK_EVERY_SECONDS = 3 * SECONDS_PER_DAY
 /** What a raid on a base looked at is weighed as: his carriers this far off at dawn, for the day. */
 const RAID_FROM_NMI = 200
 const RAID_DAY_SECONDS = 12 * 3600
-/** His carriers seen within the last day this far off are not coming tomorrow: two days' steaming. */
-const ELSEWHERE_NMI = 1000
+/** His carriers are weighed where they could be off the base within two days of now, at so far a day since they were seen. */
+const STEAMING_NMI_A_DAY = 500
+const WITHIN_DAYS = 2
 const LATELY_SECONDS = SECONDS_PER_DAY
 const CARRIERS: readonly ShipType[] = ['fleetCarrier', 'lightCarrier']
 /** Ships in harbour are worth looking for before a raid when they are thought to be worth this: a battleship. */
@@ -76,8 +77,9 @@ const heaviesAt = (state: SimState, world: World, side: Side, baseId: string): {
 }
 
 /**
- * What staying in a base the enemy has looked at would risk: the ships and aircraft there against every carrier of his
- * the staff hasn't seen lately far away, as if they stood off it at dawn, with what he has ashore in reach.
+ * What staying in a base the enemy has looked at would risk: the ships and aircraft there against the carriers of his that
+ * were seen, counted or given away by signals near enough to come, as if they stood off it at dawn, with what he has ashore in
+ * reach. Those the staff only supposes to be in some port or other don't count: a look alone frightens nobody.
  */
 export function weighStaying(state: SimState, world: World, side: Side, baseId: string): Weighing | undefined {
   const at = world.data.bases[baseId]?.position
@@ -86,10 +88,8 @@ export function weighStaying(state: SimState, world: World, side: Side, baseId: 
   const { groups } = state.estimates[side]
   const types: Partial<Record<ShipType, number>> = {}
   for (const type of CARRIERS) {
-    const far = groups.reduce((sum, group) => sum + ((group.from === 'contact' || group.from === 'look') && state.time - (group.asOf ?? -Infinity) <= LATELY_SECONDS && distanceNmi(group.at, at) > ELSEWHERE_NMI ? (group.types[type] ?? 0) : 0), 0)
-    // The plot of the day has every one the staff believes afloat.
-    const left = groups.reduce((sum, group) => sum + (group.types[type] ?? 0), 0) - far
-    if (left > 0) types[type] = left
+    const near = groups.reduce((sum, group) => sum + (group.from !== 'list' && distanceNmi(group.at, at) <= STEAMING_NMI_A_DAY * (WITHIN_DAYS + (state.time - (group.asOf ?? state.time)) / SECONDS_PER_DAY) ? (group.types[type] ?? 0) : 0), 0)
+    if (near > 0) types[type] = near
   }
   const { dawn } = nightAt(state.time, at)
   const enemy = nearestOf(state, world, side, at)
@@ -121,7 +121,7 @@ export function thinkOfLeaving(state: SimState, world: World, side: Side, baseId
   const to = weighing && !weighing.go ? refugeFrom(state, world, side, baseId) : undefined
   if (!weighing || !to) return
   const before = planFor(state, side, 'withdraw', baseId)
-  const why = `The enemy has looked at ${nameOf(world, baseId)}, and may come for the ships there: they are to leave for ${nameOf(world, to.id)}. The carriers he is believed to have, but for any just seen far away, would be worth ${weighing.theirs} off it at dawn; the ships there and the aircraft in reach are worth ${weighing.ours}${weighing.wantsShips ? '' : ', and are too long under his aircraft without fighters over them'}.`
+  const why = `The enemy has looked at ${nameOf(world, baseId)}, and may come for the ships there: they are to leave for ${nameOf(world, to.id)}. His carriers seen near enough to come would be worth ${weighing.theirs} off it at dawn; the ships there and the aircraft in reach are worth ${weighing.ours}${weighing.wantsShips ? '' : ', and are too long under his aircraft without fighters over them'}.`
   const plan = notePlan(state, world, { side, kind: 'withdraw', base: baseId, standing: 'intended', why, weighing })
   if (before || side !== state.human) return
   const position = world.data.bases[baseId]?.position

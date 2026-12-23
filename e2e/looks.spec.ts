@@ -128,14 +128,14 @@ test('a harbour of the side\'s own that the enemy has looked at is proposed to b
   test.setTimeout(120_000)
   const state = createWar(world, '1942-06-08', 3)
   state.human = 'japan'
-  // His fleet is in Rabaul, he is thought to have a great many carriers, and one of his aircraft is on its way in to look.
+  // His fleet is in Rabaul, a great many of the enemy's carriers have been seen 600 miles off, and one of his aircraft is on its way in to look.
   for (const type of ['battleship', 'heavyCruiser', 'destroyer'] as const) {
     for (const ship of state.ships.filter(each => each.side === 'japan' && !each.sunk && !each.laidUp && classOf(world.data, each.id)?.type === type).slice(0, 4)) {
       ship.base = 'rabaul'
       delete ship.elsewhere
     }
   }
-  state.estimates.japan.groups = [{ at: at('noumea'), baseId: 'noumea', types: { fleetCarrier: 40 }, from: 'list' }]
+  state.contacts.push({ id: state.nextId++, side: 'japan', taskForceId: -1, level: 'classified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: false, position: destination(at('rabaul'), 135, 600), estimate: { count: 40, types: { fleetCarrier: 40 } } })
   const by = lookerFor(state, world, 'allies', 'rabaul')!
   const flight = orderLook(state, world, 'allies', { squadronId: by.squadronId, aircraft: 1, baseId: 'rabaul' })
   if (typeof flight === 'string') throw new Error(flight)

@@ -364,14 +364,14 @@ describe('what a plan held back rests on', () => {
   })
 })
 
-/** Japan's fleet in Truk, looked at, with the carriers the Allies are thought to have. */
+/** Japan's fleet in Truk, looked at, with so many Allied carriers just seen 900 miles off. */
 function atTruk(state: SimState, carriers: number): void {
   for (const type of ['battleship', 'heavyCruiser', 'destroyer'] as const) for (const ship of state.ships.filter(each => each.side === 'japan' && !each.sunk && !each.laidUp && classOf(world.data, each.id)?.type === type).slice(0, 4)) {
     ship.base = 'truk'
     delete ship.elsewhere
   }
   state.taskForces = state.taskForces.filter(each => each.side !== 'japan')
-  state.estimates.japan.groups = carriers > 0 ? [{ at: at('pearl-harbor'), baseId: 'pearl-harbor', types: { fleetCarrier: carriers }, from: 'list' }] : []
+  state.estimates.japan.groups = carriers > 0 ? [{ at: destination(at('truk'), 90, 900), types: { fleetCarrier: carriers }, asOf: state.time, from: 'contact' }] : []
   state.estimates.japan.lookedAt = { truk: state.time }
 }
 
@@ -391,6 +391,20 @@ describe('a harbour the enemy has looked at', () => {
     }
     expect(left).toBeGreaterThan(0)
     expect(stayed).toBeGreaterThan(0)
+  })
+
+  it('frightens nobody for carriers only supposed to be in port somewhere, or seen too far off to come', () => {
+    for (const group of [
+      { at: at('noumea'), baseId: 'noumea', types: { fleetCarrier: 40 }, from: 'list' as const },
+      { at: at('pearl-harbor'), types: { fleetCarrier: 40 }, from: 'contact' as const },
+    ]) {
+      const state = war()
+      atTruk(state, 0)
+      state.estimates.japan.groups = [{ ...group, asOf: state.time - 3600 }]
+      expect(weighStaying(state, world, 'japan', 'truk')!.theirs).toBe(0)
+      thinkOfLeaving(state, world, 'japan', 'truk')
+      expect(planFor(state, 'japan', 'withdraw', 'truk')).toBeUndefined()
+    }
   })
 
   it("is left by the computer's fleet the next day, for a port out of reach, and it is not sent back", () => {
