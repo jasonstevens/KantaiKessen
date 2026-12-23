@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 133.5,
     "beamM": 15.95,
+    "depthM": 10.5,
     "draughtM": 5.75
   },
   "machinery": {
@@ -93,7 +94,8 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashima: Tabular Record of Movement\" (kashima_t.htm): at Kure from 26 July 1942, docked 1 to 25 August, two twin 25 mm in place of her four 5 cm saluting guns.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashii: Tabular Record of Movement\" (kashii_t.htm): four twin 25 mm before her conversion of 1944 (its total of 4x3 and 4x2 after it).",
     "Wikipedia (Japanese), \"香取型練習巡洋艦\", and the works it cites: two twin 25 mm on the shelter deck abreast the bridge as designed, and Kashii completed with two more in place of two of the four 5 cm saluting guns (東・石橋, 1980, p. 48); the escort conversion: the tubes off and a twin 12.7 cm a side in their place (three in all), four triple 25 mm on the upper deck abreast the catapult and on the superstructure abreast the mainmast, Type 22 radar, depth charge stowage aft; singles added after the A-Go operation.",
-    "Navypedia (navypedia.org), \"KATORI training cruisers (1940-1941)\" (read from the Internet Archive copy of 29 June 2025): Katori and Kashima with two twin 25 mm as built and Kashii with four; two twin 25 mm more for Katori and Kashima in August 1942; Kashii's conversion to an escort flagship in April 1944 and Kashima's in January 1945."
+    "Navypedia (navypedia.org), \"KATORI training cruisers (1940-1941)\" (read from the Internet Archive copy of 29 June 2025): Katori and Kashima with two twin 25 mm as built and Kashii with four; two twin 25 mm more for Katori and Kashima in August 1942; Kashii's conversion to an escort flagship in April 1944 and Kashima's in January 1945.",
+    "Wikipedia (Japanese), \"香取型練習巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 10.5 m."
   ],
   "notes": "Kashii as completed, 15 July 1941, and Katori and Kashima from their refits of August 1942: four twin 25 mm. Machinery, hull and the rest as the katori class (its sources). Radar is each ship's own (`sensors`)."
 }

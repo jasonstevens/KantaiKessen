@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 205.3,
     "beamM": 21.6,
+    "depthM": 13.2,
     "draughtM": 8.2
   },
   "machinery": {
@@ -103,7 +104,8 @@
     "Wikipedia, \"Baltimore-class cruiser\" (read 22 December 2026): 13,600 tons standard, 120,000 shp, four boilers, two engine rooms, 33 knots; belt 6 in, deck 2.5 in, turrets to 8 in, barbettes 6.3 in, conning tower 6.5 in; twelve quadruple 40 mm and 24 single 20 mm; 61 officers and 1,085 men.",
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 26-31: 673 ft 5 in by 70 ft 10 in, 26 ft 10 in at most; 13,600 tons standard and 17,200 full; 32.6 knots on trial at 16,570 tons; twelve quadruple 40 mm, two catapults, 105 officers and 1,667 men in 1945.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CA68 class: 8,400 nmi at 15 knots on 2,326 tons of oil, as steamed in the war.",
-    "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): the unit system of St. Louis and Helena was used in all later American cruisers."
+    "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): the unit system of St. Louis and Helena was used in all later American cruisers.",
+    "US Navy, \"Rigging Plan, CA69-70\" (1947), public domain, https://archive.org/details/ca69gad1947: about 43 ft 3 in from the bottom of the keel to the main deck at the side amidships, measured against the datum line it prints 30 ft 2 in above the keel."
   ],
   "notes": "INFERRED: one boiler to each of four boiler rooms; the sources read give four boilers, two engine rooms and the unit system. UNSURE: the four aircraft and 150 rounds a gun, from memory. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

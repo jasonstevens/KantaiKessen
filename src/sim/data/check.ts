@@ -79,6 +79,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     }
     if (shipClass.fleetOiler && shipClass.type !== 'oiler') problems.push(`${at}: a fleet oiler is not an oiler.`)
     for (const tubes of shipClass.torpedoes) if (!data.torpedoes[tubes.torpedo]) problems.push(`${at}: its torpedo "${tubes.torpedo}" is not in torpedoes/.`)
+    if ((shipClass.dimensions.depthM ?? Infinity) <= shipClass.dimensions.draughtM) problems.push(`${at}: her hull is no deeper than she draws.`)
     if (shipClass.displacement.fullLoadTons <= shipClass.displacement.standardTons) problems.push(`${at}: full load is not above standard displacement.`)
     if (isCarrier(shipClass.type) !== (shipClass.aircraft.flightDeck !== undefined)) problems.push(`${at}: a carrier, and only a carrier, has a flight deck.`)
     if (new Set(shipClass.main.map(turret => turret.name)).size !== shipClass.main.length) problems.push(`${at}: two turrets share a name.`)

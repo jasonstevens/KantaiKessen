@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
+    "depthM": 8.84,
     "draughtM": 5.6
   },
   "machinery": {
@@ -106,7 +107,8 @@
     "M. J. Whitley, Cruisers of World War Two: An International Encyclopedia (1995).",
     "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
     "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
-    "Second Demobilization Bureau, \"Japanese Naval Vessels at the End of War\" (25 April 1947), page 12, Kitakami (National Diet Library, CPD-1 reel R01, frame 44, public domain): length 158.50 m at the waterline (152.4 between perpendiculars), beam 14.40 (17.45 over the sponsons), draught 5.60 m, 7,041 tons, 23 knots, two turbines, twelve boilers, 35,110 shp; two 12.7 cm HA, twelve triple and 31 single 25 mm, eight kaiten, 18 depth charges; originally four turbines, 90,000 shp and 36 knots. Its notes: ten quadruple tubes and four 25 mm in 1941 on long sponsons; \"during 1942-43 8 T.T. removed\" and several 25 mm and 14 m Daihatsu added; rebuilt at Sasebo as a kaiten carrier, completed December 1944, only two engines repaired, the inner shafts removed."
+    "Second Demobilization Bureau, \"Japanese Naval Vessels at the End of War\" (25 April 1947), page 12, Kitakami (National Diet Library, CPD-1 reel R01, frame 44, public domain): length 158.50 m at the waterline (152.4 between perpendiculars), beam 14.40 (17.45 over the sponsons), draught 5.60 m, 7,041 tons, 23 knots, two turbines, twelve boilers, 35,110 shp; two 12.7 cm HA, twelve triple and 31 single 25 mm, eight kaiten, 18 depth charges; originally four turbines, 90,000 shp and 36 knots. Its notes: ten quadruple tubes and four 25 mm in 1941 on long sponsons; \"during 1942-43 8 T.T. removed\" and several 25 mm and 14 m Daihatsu added; rebuilt at Sasebo as a kaiten carrier, completed December 1944, only two engines repaired, the inner shafts removed.",
+    "Wikipedia (Japanese), \"球磨型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 29 ft 0 in (8.84 m); Kitakami drew 5.60 m at 7,041 tons in 1947."
   ],
   "notes": "Kitakami and Oi as they stood from 30 September 1941 to August 1942: the three after 14 cm guns, the aircraft and the old tubes removed, and ten quadruple 61 cm mounts for the Type 93 on sponsoned upper decks, five a side, with no reloads. The id is not a class name the navy used. Displacement and draught are the converted ships' (Navypedia; the 1947 sheet's draught agrees). Speed and endurance are the unconverted class's, as the 1947 sheet gives her original 36 knots; Navypedia says the class's ballasting of 1935-38 cut it to 32, which is not followed for want of a figure for these two (UNSURE). The beam is the hull's; over the sponsons 17.5 m (Navypedia; 17.45 m, the 1947 sheet). The light anti-aircraft fit is two twin 25 mm mounts (Navypedia; the Japanese article; the 1947 sheet's \"four 25 mm\" of 1941). Guns 1 and 2 are on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard, 4 as port). Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Engine rooms are the fore and aft rooms of the class; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
 }

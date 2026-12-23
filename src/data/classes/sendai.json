@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
+    "depthM": 8.85,
     "draughtM": 4.8
   },
   "machinery": {
@@ -138,7 +139,8 @@
     "Wikipedia, \"Sendai-class cruiser\" and \"Japanese cruiser Sendai\", and the works they cite.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
-    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "Wikipedia (Japanese), \"川内型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 29.05 ft (8.85 m)."
   ],
   "notes": "Sendai alone: her sisters Jintsu and Naka, refitted in 1940-41 for the Type 93 torpedo, are the class \"jintsu\". Four twin 61 cm mounts, two a side, with 16 torpedoes (eight reloads). The torpedo is given as the 8th Year Type her tubes were built for; whether she had changed to the Type 90 by 1941, as the Nagara class had, is not in the sources used. The light anti-aircraft fit is Naka's of December 1941, taken for the class. The full-load figure is Conway's as recalled and was not checked against the book (Wikipedia's 5,595 tons is nearer the normal displacement). Fuel is the oil alone; 570 tons of coal were also carried for four mixed-firing boilers. Two 7.7 mm Lewis guns are left out, no data for them being in the sources used. The deck figure is the Kuma and Nagara classes'. Seven single shielded mounts: 1 and 2 on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard and 4 as port, by the navy's rule of odd numbers to starboard), 5 abaft the funnels, 6 on the after shelter deck firing over 7 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Boiler and engine rooms are taken as the Kuma class's (four and two), the machinery being the same design; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
 }
