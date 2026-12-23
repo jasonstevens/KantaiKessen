@@ -14,6 +14,11 @@ section 13 lists them, and a letter in square brackets points there. **Judgement
 not opened** is something remembered and not checked: it must not go into data or docs as fact until a source is
 opened. "The staff" is the side's own AI. Line numbers are those of `main` at `8b77fa63`.
 
+**Approved by the user, 24 December 2026** ("start all four"), having been told what it brings: tactics that change over
+time by navy, crews that gain experience, a proper approach and attack instead of a dice roll, and the torpedo's faults
+corrected on their real dates. Steps 1 to 7 and 10 are to be built. Not step 8 (the conn of a submarine and the new
+patrol panel), which waits for the user's word and a mockup; no mines; and the score stays a tool of the scripts.
+
 ## 1. The calls that need the user
 
 Four. Each has the default this design takes if there is no answer.
