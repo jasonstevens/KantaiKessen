@@ -314,15 +314,20 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - Every 14 days, carriers in port raid the enemy airfield nearest them where something is believed to be, standing
     170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
-    (`doc/simulation/canal.md`).
+    (`doc/simulation/canal.md`). A harbour a look has found heavy ships in within five days, worth a battleship or more, is weighed as three times nearer.
 - **Each hour** (`hourOfMissions`): a force makes for its place, does its work (lands, lies off, launches a strike
   once a day by daylight, chases), and comes home when it is done, when the base it was bound for has changed
   hands, or when a ship of it has only the fuel to get back. A force in action is fought by the battle AI and
   given no orders, but a landing force that has reached its beach lands under fire.
 - **The screen.** No force sails with a carrier, battleship or heavy cruiser and no destroyer: two destroyers go for
-  each heavy ship where the port has them, up to twelve, and with none the heavy ships stay in. Landings and
+  each heavy ship where the port has them, up to twelve, and with none the heavy ships stay in, and are sent some (below). Landings and
   covering forces leave the carriers in a port the destroyers they will want. Only carriers getting away from a base that is
   being landed on may go alone.
+- **A screen for every heavy ship** (`dayOfScreens` in `src/sim/ai/stations.ts`, 23 December 2026). Heavy ships lying fit in a
+  port with less than half the destroyers they want (two each, or for carriers as their navy has them) are sent some:
+  up to eight in a force, two forces a day for a side, those with none first, from the nearest port with some over.
+  A port keeps what its own heavy ships want and two more, gives no more than half of what is left, and none kept
+  for a base being fought for; a navy's fleet bases keep two in five of its destroyers. Before, a battleship or a carrier alone in a port lay there for the rest of the war.
 - **The first day.** The staff's day runs once as the war opens, so what is due on the opening day is ordered on it.
   Forces at sea then with orders on record carry them out (`mission` in the scenario's files): the landings at Aparri,
   Vigan, Guam, Legaspi and Makin. On the player's side they do so until the player takes command.
@@ -398,11 +403,22 @@ Both navies sought the other's carriers: Japan to destroy them, the Americans to
 The staff does so each day, after its landings and intercepts (`src/sim/ai/carriers.ts`). Only fleet and light
 carriers with aircraft aboard count; escort carriers ferry and escort.
 
+- **Massing carriers** (`src/sim/ai/massing.ts`, 23 December 2026). How many go is the navy's practice on the day
+  (`src/data/carrierPractice/`, from the record): so many to a group, so many together, and the destroyers a group has.
+  Japan's: six in one force, then from July 1942 four in groups of three, and from March 1944 nine in three; the American:
+  three in groups of two, from November 1943 eleven in groups of three, from June 1944 fifteen in groups of four.
+  - A group has the largest carriers dealt out evenly, two heavy cruisers, a light cruiser and its destroyers. Where the
+    port has too few for all, each has its share; with none, none goes. Each group is a task force with its own orders.
+  - A raid or a landing's cover is weighed with one group. That goes alone where it is worth twice what it is believed it
+    may meet; otherwise all go that may, and it is weighed again with them.
+  - All the groups in the nearest port with carriers go; for a landing, those of further ports too, if they can be off it as soon as it is.
+  - Groups within 60 miles of each other are weighed together when they are asked to seek battle, and so are those raiding one base.
+  - Their fighters cover what goes with them on the way there as well as off the beach, where they would leave fewer
+    than a dozen of his ship-killers unstopped. Until then a landing with carriers was held for want of fighters on the way.
 - **After carriers that are sighted** ("hunt"). A contact classified or better, reported in the last 12 hours,
   with carriers in it, has carriers sent after it: first a carrier force already at sea on a raid or standing
   off a base, then the carriers of the nearest base within 1,200 nautical miles (two and a half days'
-  steaming: from further they arrived to find nothing and lay for days in the enemy's waters), up to four Japanese or three
-  Allied in a force, with two heavy cruisers, a light cruiser and six destroyers where the base has them.
+  steaming: from further they arrived to find nothing and lay for days in the enemy's waters), in groups (below).
   - It goes only with at least half the carriers reported, a fleet carrier counting 1, a light carrier a half
     and an escort carrier 0.3. Nimitz sent three against four at Midway. A report can be wrong: an oiler taken
     for a carrier is hunted as one.
@@ -432,9 +448,11 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles, none of his
   fleet bases within 1,000 and no base lately lost within 900. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
   the distance, and stays while its own port is worth seven tenths of that. A port more than 4,500 miles off is
-  reached by way of the nearest fleet base. Each navy keeps to its own command's ports: the American carriers
+  reached by way of the nearest fleet base. They go together, a group or more with at least half its screen; fewer than a group
+  only with all of theirs. Those short of one wait for the destroyers they are sent. A passage of more than 800 miles is by a point off the usual way, up to 15% of its length to
+  either side by lot, where that is no more dangerous. Carriers are kept at no anchorage: none has the oil. Each navy keeps to its own command's ports: the American carriers
   to American, Australian and New Zealand ones, the British to British, Dutch, Australian and New Zealand ones.
-- The staff's own large landings still take carriers with them (above).
+- The staff's own large landings still take carriers with them (above), and so does each raid.
 - **Drawing out the carriers** (`drawOut` in `src/sim/ai/theatre.ts`; the user, of what was wanted: "the
   Japanese staff choosing an objective the Americans must defend, sending its carriers and a landing against
   it, and the Allied staff deciding whether to meet it"). Japan's staff mounts a landing with its carriers to
@@ -446,7 +464,7 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
     American fleet base and 2,500 of a port the carriers lie in; of those, the one nearest the fleet base
     (counting half its distance from the carriers) that a landing can be mounted against. From Kwajalein or
     Truk that is Midway or Johnston Island.
-  - The landing goes as any other, at two and a half men to one. Up to four carriers go as a raid on the base,
+  - The landing goes as any other, at two and a half men to one. The carriers in reach, as many as the navy sends together, go as a raid on the base,
     170 miles off it, for 12 days from when they arrive or until it falls, and turn on any carriers sighted.
   - **Warning.** The Allies' codebreakers have it seven times in ten from 1 April 1942 (the Japanese naval
     code was being read in part from that spring), two in ten before. With it the Allies are told ("Signals
