@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 227.5,
     "beamM": 21.3,
+    "depthM": 15.7,
     "draughtM": 7.6
   },
   "machinery": {
@@ -70,7 +71,8 @@
     "Wikipedia, \"Japanese aircraft carrier Sōryū\", and the works it cites.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
-    "combinedfleet.com, A. Tully, \"IJN Soryu: Tabular Record of Movement\"."
+    "combinedfleet.com, A. Tully, \"IJN Soryu: Tabular Record of Movement\".",
+    "Wikipedia (Japanese), \"蒼龍 (空母)\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 15.70 m, and 20.40 m to the flight deck; mean draught full 8.03 m."
   ],
   "notes": "Displacement is Conway's in long tons (15,900 standard, 19,800 full load); Wikipedia gives 16,200 t standard and 19,100 t normal. The belt is the 41 mm of Ducol steel over machinery and magazines; the deck figure is the 55 mm over the magazines (25 mm over machinery). The air group is the 63 operational aircraft of 7 December 1941, with 9 in reserve. Cruiser-type machinery: eight boilers a room each and four engine rooms, with a centreline bulkhead. No torpedo defence system beyond the hull's own subdivision and an inner splinter bulkhead, so the depth is given as 0."
 }

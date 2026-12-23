@@ -31,6 +31,7 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   decisionNeeded: 'pause',
   enemyShipSunk: 'slow',
   flightOperations: 'log',
+  garrisonSurrendered: 'slow',
   landingBegun: 'pause',
   leavingAdvised: 'pause',
   reinforcementArrived: 'log',
@@ -54,6 +55,7 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
 const STAFF_AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   baseLost: 'show',
   enemyShipSunk: 'show',
+  garrisonSurrendered: 'show',
   shipSunk: 'show',
   submarineLost: 'show',
 }

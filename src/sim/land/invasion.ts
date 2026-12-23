@@ -19,6 +19,9 @@ import { inBattle } from '../logistics/convoy.ts'
 import { lightAt } from '../world/sky.ts'
 import { hasStrip } from './fields.ts'
 import { foughtFor, lose, shellTroops, supportAgainst } from './targets.ts'
+import { fallBack } from './march.ts'
+import { cameOverLand, shipCalled } from './roads.ts'
+import { givesUpBeaten, leaveBehind, wouldGiveUp } from './surrender.ts'
 import { PACE, PREPARED, SHELTERED, coversBeaches, hasCountry, hasWorks } from './ground.ts'
 
 /**
@@ -52,7 +55,7 @@ const CRAFT_LOSS_MOST = 0.5
 const TONS_PER_MAN = 0.004
 const DAILY_LOSS = 0.05
 /** A garrison with country behind it loses the base when it is worth less than this share of the men attacking it, and falls back with so many days' supplies. */
-const FALLS = 0.5
+export const FALLS = 0.5
 const FELL_BACK_DAYS = 14
 /** Where neither side attacks, patrols and shelling cost each this share of the other's strength. */
 const QUIET_LOSS = 0.002
@@ -152,6 +155,11 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
     if (faced) state.estimates[to].ashore[base.id] = faced
   }
   delete base.landedOn
+  delete base.leftEmpty
+  delete base.refuge
+  delete base.noSupplies
+  delete base.waterFrom
+  delete base.waterCut
   tell(state, { side: to, kind: 'baseCaptured', baseId: base.id, position })
   const left = menOf(survivors).toLocaleString('en-GB')
   tell(state, { side: from, kind: 'baseLost', baseId: base.id, position, ...(survivors.length > 0 && { detail: `${left} men have fallen back inland and hold out there.` }) })
@@ -206,6 +214,7 @@ export function hourOfLandings(state: SimState, world: World): void {
     const landed = Math.min(tons, cargo.suppliesTons)
     cargo.suppliesTons -= landed
     beach.set(base.id, Math.max(0, boats - landed))
+    if (menOf(wave) > 0 || landed > 0) shipCalled(state, base, taskForce.side)
     putAshore(state, world, base, taskForce.side, wave, landed, { reef, riding, craft })
   }
 }
@@ -311,10 +320,12 @@ function fightOf(state: SimState, world: World, base: BaseState, side: Side, tro
   const dug = !holds?.attacks && other?.attacks === true
   // A landing has no works to hold: a garrison has, and still has when it falls back on them.
   const works = dug && (own || base.ashore?.fellBack === true) && hasWorks(record, side, state.time)
+  // An army that came by road has the country to go round in, and so has a garrison round it: ground alone is no cover then.
+  const turned = cameOverLand(world.data, base)
   return {
     side,
     men: strengthOf(world.data, troops) * (fed ? 1 : UNSUPPLIED),
-    dugIn: works ? PREPARED : dug ? DUG_IN : 1,
+    dugIn: works ? PREPARED : dug && !turned ? DUG_IN : 1,
     open: works && hasCountry(record) ? SHELTERED : 1,
     fed,
     support: supportAgainst(base, side === 'allies' ? 'japan' : 'allies'),
@@ -364,18 +375,22 @@ export function dayOfLand(state: SimState, world: World): void {
     ashore.suppliesTons = Math.max(0, ashore.suppliesTons - need)
     const roll = (): number => 0.75 + 0.5 * nextRandom(state.random, state.seed, 'land')
     const landed = fightOf(state, world, base, ashore.side, ashore.troops, fed)
-    const garrison = fightOf(state, world, base, base.side, base.garrison, base.suppliesTons > 0)
+    const garrison = fightOf(state, world, base, base.side, base.garrison, base.suppliesTons > 0 && (base.waterCut === undefined || wouldGiveUp(state, world, base.garrison, base.side)))
     delete base.fire
     // The side that holds while the other attacks is dug in; where both attack, or neither, no one is the better for it.
     const loss = ashore.attacks || base.defence?.attacks ? DAILY_LOSS * PACE[record?.ground.kind ?? 'open'] : QUIET_LOSS
+    // What is left of either this morning, if the day is its last.
+    const [garrisonWas, ashoreWas] = [base.garrison.map(each => ({ ...each })), ashore.troops.map(each => ({ ...each }))]
     base.garrison = lose(base.garrison, worth(landed) * loss * garrison.open * roll())
     ashore.troops = lose(ashore.troops, worth(garrison) * loss * landed.open * roll())
     if (short > 0) ashore.troops = lose(ashore.troops, menOf(ashore.troops) * STARVING * short)
     if (menOf(base.garrison) <= 0) {
+      leaveBehind(state, world, garrisonWas, base.side, menOf(garrisonWas))
       capture(state, world, base, ashore.side, ashore.troops)
       continue
     }
     if (menOf(ashore.troops) <= 0) {
+      leaveBehind(state, world, ashoreWas, ashore.side, menOf(ashoreWas))
       const [whyDefender, whyAttacker] = [factorsOf(base, [garrison, landed], base.side), factorsOf(base, [landed, garrison], ashore.side)]
       delete base.ashore
       delete base.defence
@@ -384,8 +399,10 @@ export function dayOfLand(state: SimState, world: World): void {
       tell(state, { side: ashore.side, kind: 'landingFought', baseId: base.id, position, detail: `${ashore.fellBack ? 'the last of the garrison that fell back inland is gone.' : 'the landing has failed, and no one is left ashore.'} ${whyAttacker}` })
       continue
     }
-    // Beaten, a garrison with country behind it leaves the base to men still attacking it and fights on from there.
+    // Beaten by men still attacking it, a garrison falls back by a road that is open; or gives up, if its army does and it
+    // is cut off; or, with country behind it, leaves the base and fights on from there.
     const beaten = strengthOf(world.data, base.garrison) * (garrison.fed ? 1 : UNSUPPLIED) < FALLS * strengthOf(world.data, ashore.troops) * (fed ? 1 : UNSUPPLIED)
-    if (ashore.attacks && beaten && hasCountry(record)) capture(state, world, base, ashore.side, ashore.troops, base.garrison)
+    if (!ashore.attacks || !beaten || fallBack(state, world, base) || givesUpBeaten(state, world, base)) continue
+    if (hasCountry(record)) capture(state, world, base, ashore.side, ashore.troops, base.garrison)
   }
 }

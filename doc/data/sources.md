@@ -1322,3 +1322,21 @@ found and not used, being of ports built or worked up later: Okinawa's 22,200 me
 `craft/lvt.json` and `craft/daihatsu.json` are from Wikipedia's articles on each. The six flotillas of tractors are the
 battalions whose numbers a volume of *U.S. Army in World War II* gives (Betio's 125, Makin's 48, Kwajalein's 360,
 Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, are estimates, said in each file.
+
+### Roads, surrender and water (23 December 2026)
+
+- **Roads** (`src/data/landRoutes/`, 31): each joins two bases. Where an opened page gives a road or railway's length, rivers or track, the file
+  names the page and what it says; the line on the chart, and the length of those with no figure, were worked out over the
+  game's land mask by `scripts/buildLandRoutes.ts` (`fix: "generated"`). A road's number of big rivers is counted only where a page names them.
+- **Whether an army surrenders** (`src/data/surrenderPractice/`, by navy and day), and the share of a beaten force's men
+  taken: Wikipedia's articles on the battles each file names. That a share marks a change from a day is a judgement, and says so.
+- **Water from outside** (`water` in a base's file): Singapore and Hong Kong, only where a page says that the
+  place's water lay beyond what its garrison held or failed under attack.
+- **Bataan, Canton and Moulmein** are bases for the armies that marched from or fell back to them, each with its sources in its file; the
+  stations of the formations that were there now name them.
+
+## Hull depths (23 December 2026)
+
+`dimensions.depthM` in 82 class files. American: the navy's booklets of general plans on the Internet Archive (`https://archive.org/details/dd390bogp1944` and the like,
+public domain), read or measured sheet by sheet; Houston's damage report for the Cleveland class. Japanese: the Japanese Wikipedia's class articles, which quote the navy's tables of particulars. Which are printed, which
+measured, and what wasn't found: `doc/damage-design.md`, section 14.

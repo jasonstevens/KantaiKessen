@@ -7,6 +7,7 @@ import type { GameData, Navy } from '../data/schema.ts'
 import { unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
+import { openMarch } from '../land/march.ts'
 import { openCanalArrivals } from '../logistics/canal.ts'
 import { openRebuilds, syncRebuilds } from '../logistics/rebuild.ts'
 import { openRefits } from '../logistics/refit.ts'
@@ -37,6 +38,9 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     taskForces: [],
     ships: [],
     bases: [],
+    marches: [],
+    roads: {},
+    prisoners: { allies: 0, japan: 0 },
     admirals: [],
     fleets: [],
     contacts: [],
@@ -183,6 +187,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   openAdmirals(state, world)
   openEstimates(state, world)
   openOrders(state, world, scenario.forces)
+  for (const { road, from, doneNmi, troops } of scenario.marches) openMarch(state, world, road, from, doneNmi, troopsOf(data, troops))
   return state
 }
 

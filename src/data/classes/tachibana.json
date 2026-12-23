@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 100,
     "beamM": 9.35,
+    "depthM": 5.8,
     "draughtM": 3.41
   },
   "machinery": {
@@ -89,7 +90,8 @@
   "crew": 211,
   "sources": [
     "Wikipedia (Japanese), \"松型駆逐艦\", and the works it cites (read 22 December 2026): the improved type of Tachibana: 1,350 tons standard by the Navy's list or 1,289 long tons by the shipbuilding history, 1,640 on trial, draught 3.41 m, 27.3 knots, the rest as the Matsu class; the machinery in two units: No. 1 boiler and the forward engine room for the port shaft, No. 2 boiler and the after engine room for the starboard.",
-    "Wikipedia, \"Matsu-class destroyer\", and the works it cites (read 22 December 2026): the Tachibana sub-class with four triple and thirteen single 25 mm."
+    "Wikipedia, \"Matsu-class destroyer\", and the works it cites (read 22 December 2026): the Tachibana sub-class with four triple and thirteen single 25 mm.",
+    "Wikipedia (Japanese), \"松型駆逐艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 5.80 m for the Tachibana type."
   ],
   "notes": "The Matsu class simplified for building. The full load given is the trial displacement, none being found for full load; fuel, endurance and crew are the Matsu class's. Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

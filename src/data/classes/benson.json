@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 106.0,
     "beamM": 11,
+    "depthM": 6.25,
     "draughtM": 5.3
   },
   "machinery": {
@@ -112,7 +113,8 @@
     "Wikipedia, \"Benson-class destroyer\" (read 22 December 2026): 1,620 tons; 50,000 shp on two shafts, four boilers, 37.5 knots; alternating boiler and engine rooms; as designed five 5 in/38, six 0.50 in and ten tubes in two quintuple mounts; 208 men, 276 in the war.",
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Benson 347 ft 10 in by 36 ft 1 in, 17 ft 6 in at most, 2,525 tons full, 36.7 knots on trial; 16 officers and 260 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD421 and DD459 classes: 5,430 nmi at 15.3 knots on 505 tons of oil, as steamed in the war.",
-    "Bureau of Ships, War Damage Report 50, on destroyers hit by torpedo and mine, Naval History and Heritage Command (history.navy.mil, read 22 December 2026): \"1630-tonners have no emergency diesel\"."
+    "Bureau of Ships, War Damage Report 50, on destroyers hit by torpedo and mine, Naval History and Heritage Command (history.navy.mil, read 22 December 2026): \"1630-tonners have no emergency diesel\".",
+    "US Navy, \"DD-492, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/dd492bogp1942 (read 23 December 2026): 20 ft 6 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
   ],
   "notes": "The guns and tubes are the design's, as she went to war; one 5 in and one set of tubes came off later, which is not modelled here. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

@@ -193,11 +193,12 @@ export function openStocks(state: SimState, data: GameData, scenarioId: string):
   }
   const away = new Map<string, number>()
   for (const { troops, ashore } of data.scenarios[scenarioId]?.forces ?? []) for (const each of [...(troops ?? []), ...(ashore?.troops ?? [])]) away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? data.groundUnits[each.unit]?.men ?? 0))
+  for (const { troops } of data.scenarios[scenarioId]?.marches ?? []) for (const each of troops) away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? data.groundUnits[each.unit]?.men ?? 0))
   for (const [unitId, unit] of Object.entries(data.groundUnits)) {
     // Where it was on the day; a formation whose station the enemy holds by then has been lost.
     const station = unit.stations.findLast(each => timeOfDate(each.from) <= state.startTime)
     const at = station && base(station.base, sideOf(unit.navy))
-    // Less the men a force at sea has aboard, or has put ashore.
+    // Less the men a force at sea has aboard, or has put ashore, and those on the road.
     const men = unit.men - (away.get(unitId) ?? 0)
     if (at && men > 0) at.garrison.push({ unitId, men })
   }
@@ -242,6 +243,7 @@ function gather(state: SimState, data: GameData, unitId: string): { men: number;
       } else if (base.ashore) count(base.ashore.troops, false)
     }
     for (const force of state.taskForces) if (force.side === side && force.cargo) count(force.cargo.troops, false)
+    for (const march of state.marches) if (march.side === side) count(march.troops, false)
   }
   return { men, joined: [...joined] }
 }
@@ -271,10 +273,18 @@ export const DAYS_KEPT = 60
 /** The staff reckons on at least this much a day for an aircraft, in tons, as one grounded for want of stores draws none. */
 const FLYING_TONS = 0.5
 
+/** The men a base feeds: its garrison, and those fed from it by road (`land/march.ts`). */
+export function fedMen(state: SimState, base: BaseState): number {
+  let men = menOf(base.garrison)
+  for (const march of state.marches) if (march.from === base.id && march.side === base.side) men += menOf(march.troops)
+  for (const { ashore } of state.bases) if (ashore?.byRoad === base.id && ashore.side === base.side) men += menOf(ashore.troops)
+  return men
+}
+
 /** What the staff keeps in a base for its men and aircraft, in tons: sixty days of what they use. */
 export function keptFor(state: SimState, base: BaseState): number {
   const planes = state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
-  return DAYS_KEPT * (menOf(base.garrison) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + Math.max((base.flownTons ?? 0) / 7, planes * FLYING_TONS))
+  return DAYS_KEPT * (fedMen(state, base) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + Math.max((base.flownTons ?? 0) / 7, planes * FLYING_TONS))
 }
 
 /** The supplies a base has room for. */
@@ -283,7 +293,7 @@ export const suppliesRoom = (state: SimState, record: Base | undefined, base: Ba
 /** What a base uses in a day: its men, its aircraft's upkeep, and a day of the week's flying. */
 export function dailyUse(state: SimState, base: BaseState): number {
   const planes = state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
-  return menOf(base.garrison) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + (base.flownTons ?? 0) / 7
+  return fedMen(state, base) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + (base.flownTons ?? 0) / 7
 }
 
 /** Whether a date fell in the day just ended, in a war that opened before it. */

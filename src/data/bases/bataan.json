@@ -1,0 +1,70 @@
+{
+  "name": "Bataan (Mariveles)",
+  "position": {
+    "lat": 14.43,
+    "lon": 120.49
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "unitedStates"
+    },
+    {
+      "from": "1942-04-09",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-02-15",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "prepared": [
+      {
+        "navy": "unitedStates"
+      }
+    ],
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
+  "airfield": {
+    "land": true,
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Bataan",
+        "navy": "unitedStates",
+        "runways": 1,
+        "fix": "recorded"
+      },
+      {
+        "name": "Mariveles",
+        "navy": "unitedStates",
+        "from": "1942-02-23",
+        "runways": 1,
+        "lengthM": 1200,
+        "surface": "earth",
+        "fix": "recorded"
+      }
+    ]
+  },
+  "sources": [
+    "Wikipedia, \"Mariveles, Bataan\" (https://en.wikipedia.org/wiki/Mariveles,_Bataan), read 23 December 2026: its harbour, a cove at 14.43 N 120.48 E; the section base there finished on 22 July 1941 and given up on 9 April 1942.",
+    "Wikipedia, \"Battle of Bataan (1945)\" (https://en.wikipedia.org/wiki/Battle_of_Bataan_(1945)), read 23 December 2026: the landing at Mariveles on 15 February 1945, and the peninsula cleared by the 21st.",
+    "Wikipedia, \"Bataan Airfield\" (https://en.wikipedia.org/wiki/Bataan_Airfield), read 23 December 2026: 14.454 N 120.569 E, one runway, probably begun in September 1941.",
+    "Wikipedia, \"Mariveles Airfield\" (https://en.wikipedia.org/wiki/Mariveles_Airfield), read 23 December 2026: a dirt strip of 3,800 feet, finished on 23 February 1942.",
+    "Ground: L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 15 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-15.html), read 23 December 2026: defended in depth from Mabatang to Mauban, twenty miles across the peninsula, over Mount Natib and the Mariveles Mountains, on a line reconnoitred and planned before the war, wired and mined by the engineers.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 4 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-4.html), read 23 December 2026: War Plan Orange 3, under which the army of Luzon was to withdraw into Bataan and hold it.",
+    "Still unsourced: that its seaplanes had a station there: UNSURE."
+  ],
+  "notes": "The peninsula west of Manila Bay, with its port at Mariveles. Its works are counted as ready from the opening, as the plan was; the digging was done from 24 December 1941. The first field's day in use is taken as the war's opening."
+}

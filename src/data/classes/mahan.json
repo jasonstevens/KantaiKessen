@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 104.04,
     "beamM": 10.67,
+    "depthM": 6,
     "draughtM": 3.76
   },
   "machinery": {
@@ -116,7 +117,8 @@
   "crew": 158,
   "sources": [
     "Wikipedia, \"Mahan-class destroyer\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "US Navy, \"U.S.S. Cushing DD-376, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/dd376bogp1942 (read 23 December 2026): 19 ft 8 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
   ],
   "notes": "Includes Dunlap and Fanning, which differed in having enclosed forward gun mounts. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

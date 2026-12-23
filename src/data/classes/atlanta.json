@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 165.1,
     "beamM": 16.2,
+    "depthM": 10.25,
     "draughtM": 6.25
   },
   "machinery": {
@@ -155,7 +156,8 @@
     "USS Atlanta design history (oocities.org/Pentagon/4072/desig.html) and Osprey Publishing's note on Mark Stille, US Navy Atlanta-class Light Cruisers 1940-49: alternating fireroom and engine room spaces.",
     "NavWeaps (navweaps.com), \"USA 5\"/38 (12.7 cm) Mark 12\" (WNUS_5-38_mk12.php): twin mounts elevating to 85 degrees, 450 rounds a gun in the Atlanta class; and \"United States of America Torpedoes of World War II\": the Mark 15 in the Atlanta class.",
     "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
-    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia."
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "US Navy, \"U.S.S. San Juan CL-54, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cl54bogp194x (read 23 December 2026): 33 ft 8 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
   ],
   "notes": "Atlanta and San Diego as they came to the Pacific in the spring of 1942 (Atlanta left New York on 5 April), with the fourth quadruple 1.1 in mount; the class commissioned from 24 December 1941. The sixteen 5 in/38 are the main battery: three twin mounts forward and three aft on the centreline, each firing over the one beyond it, and one on each beam aft. Which wing mount was numbered 4 and which 5 is not confirmed. Full load is Wikipedia's greatest displacement. No floatplanes. The mounts stood on unarmoured bases, so barbette is 0. Six depth-charge throwers and two tracks were also carried. No torpedo reloads are recorded. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: four boilers in two firerooms alternating with two engine rooms is the unit arrangement as described, not read from a plan; no centreline bulkhead is recorded in the sources read. Mount stations are judged from profile drawings, not measured from plans."
 }

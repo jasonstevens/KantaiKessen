@@ -601,6 +601,10 @@ this list when it is fixed.
   man; unloading at each port's own rate; and fields that fly on their stores
   (`doc/simulation/land.md`, `logistics.md`, `gunnery.md`). What still departs from the record is in
   `doc/verification.md`, "Bases".
+- **Armies by road, and surrender:** stage 1 in (23 December 2026; `doc/overland-design.md`; `doc/simulation/land.md`, "By road"): 31 roads,
+  armies that march, fall back, are followed and cross water, garrisons that give up when they are cut off, and the staff's part in it. Not
+  built, each waiting for the user's yes: stage 2 (tracks, rain and New Guinea), stage 3 (ships and aircraft against the road, and garrisons
+  taken off) and stage 4 (the roads of 1944 and 1945).
 - **Damage:** rebuilt from the record of 98 ships that were hit (22 December 2026; `doc/simulation/damage.md`,
   `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
   (`crews/`), and a repair bill in the months the yards took. Japan's entries are approved, and a ledger of

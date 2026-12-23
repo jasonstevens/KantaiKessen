@@ -10,6 +10,7 @@ import { ContactPanel } from './panels/ContactPanel.tsx'
 import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { LookOrder } from './panels/LookOrder.tsx'
 import { lookForPlan, lookers, whyNoLook } from './panels/lookers.ts'
+import { MarchPanel } from './panels/MarchPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
@@ -66,6 +67,8 @@ export function App() {
   /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
   const [baseOnAir, setBaseOnAir] = useState<{ id: string; times: number }>()
   const [selectedContactId, setSelectedContactId] = useState<number>()
+  /** An army of the side's on the road, picked on the chart. */
+  const [selectedMarchId, setSelectedMarchId] = useState<number>()
   const [selectedShipId, setSelectedShipId] = useState<string>()
   const [admirals, setAdmirals] = useState(false)
   /** The admiral open in the Admirals panel, if one is. */
@@ -218,13 +221,14 @@ export function App() {
   // Another war has its own ending to tell of, though most end at the same time.
   if (endSeen !== undefined && view && !view.ended) setEndSeen(undefined)
 
-  function select(taskForceId: number | undefined, baseId: string | undefined, contactId?: number): void {
+  function select(taskForceId: number | undefined, baseId: string | undefined, contactId?: number, marchId?: number): void {
+    setSelectedMarchId(marchId)
     setSelectedId(taskForceId)
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
     setBaseOnAir(undefined)
     selectShip(undefined)
-    if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) {
+    if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined || marchId !== undefined) {
       setAdmirals(false)
       setIntelligence(false)
       setPlans(false)
@@ -389,11 +393,12 @@ export function App() {
   const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
+  const selectedMarch = view.marches.find(march => march.own && march.id === selectedMarchId)
   const baseSquadrons = selectedBase ? view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id) : []
   /** A task force of one ship is commanded as that ship: her panel is the force's. */
   const loneShip = selected?.ships.length === 1 ? selected.ships[0] : undefined
   const selectedShip = loneShip ?? selected?.ships.find(ship => ship.id === selectedShipId)
-  const foldForces = forcesHidden || (!forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined))
+  const foldForces = forcesHidden || (!forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined || selectedMarch !== undefined))
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   const warning = sim.warning && sim.warning.count > dismissedWarning ? sim.warning : undefined
   const autosaveFailure = sim.autosaveFailure && sim.autosaveFailure.count > dismissedAutosave ? sim.autosaveFailure : undefined
@@ -519,7 +524,11 @@ export function App() {
             selectedContactId={selectedContact?.id}
             selectedBaseId={selectedBase?.id}
             focus={focus}
-            onSelect={select}
+            marches={view.marches}
+            roads={view.roads}
+            selectedMarchId={selectedMarch?.id}
+            onMarch={id => select(undefined, undefined, undefined, id)}
+            onSelect={(taskForceId, baseId, contactId) => select(taskForceId, baseId, contactId)}
             onDestination={(position, baseId) => {
               // A right-click on a base sends the task force to the base itself, close enough to enter port.
               const base = view.bases.find(candidate => candidate.id === baseId)
@@ -630,6 +639,7 @@ export function App() {
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
               onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
+              onMarch={(to, units) => sim.send({ type: 'March', base: selectedBase.id, to, ...(units.length > 0 && { units }) })}
               onMoveFlotilla={(flotillaId, baseId, suppliesTons, men) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons, men })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
@@ -640,8 +650,19 @@ export function App() {
               }}
             />
           )}
+          {selectedMarch && (
+            <MarchPanel
+              key={selectedMarch.id}
+              march={selectedMarch}
+              time={view.time}
+              onTurn={order => sim.send({ type: 'TurnMarch', marchId: selectedMarch.id, order })}
+              onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedMarch.to, attack })}
+              onBase={id => select(undefined, id)}
+              onClose={() => select(undefined, undefined)}
+            />
+          )}
           {selectedContact && <ContactPanel contact={selectedContact} time={view.time} onClose={() => select(undefined, undefined)} />}
-          {admirals && !selected && !selectedBase && !selectedContact && (
+          {admirals && !selected && !selectedBase && !selectedContact && !selectedMarch && (
             <AdmiralsPanel
               side={view.side}
               admirals={view.admirals}
@@ -667,7 +688,7 @@ export function App() {
               onClose={() => setAdmirals(false)}
             />
           )}
-          {intelligence && !selected && !selectedBase && !selectedContact && (
+          {intelligence && !selected && !selectedBase && !selectedContact && !selectedMarch && (
             <IntelligencePanel
               enemy={view.side === 'japan' ? 'allies' : 'japan'}
               contacts={view.contacts}
@@ -685,7 +706,7 @@ export function App() {
               onClose={() => setIntelligence(false)}
             />
           )}
-          {plans && !selected && !selectedBase && !selectedContact && (
+          {plans && !selected && !selectedBase && !selectedContact && !selectedMarch && (
             <StaffPlans
               side={view.side}
               plans={view.plans}
@@ -699,7 +720,7 @@ export function App() {
               onClose={() => setPlans(false)}
             />
           )}
-          {war && !selected && !selectedBase && !selectedContact && <WarPanel side={view.side} war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
+          {war && !selected && !selectedBase && !selectedContact && !selectedMarch && <WarPanel side={view.side} war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
           <Alerts
             alerts={sim.alerts}
             side={view.side}

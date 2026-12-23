@@ -1,0 +1,40 @@
+{
+  "between": [
+    "batavia",
+    "tjilatjap"
+  ],
+  "nmi": 168,
+  "path": [
+    {
+      "lat": -6.096,
+      "lon": 106.876
+    },
+    {
+      "lat": -7.671,
+      "lon": 108.451
+    },
+    {
+      "lat": -7.671,
+      "lon": 108.709
+    },
+    {
+      "lat": -7.688,
+      "lon": 108.767
+    },
+    {
+      "lat": -7.737,
+      "lon": 108.826
+    },
+    {
+      "lat": -7.746,
+      "lon": 109.017
+    }
+  ],
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Rail transport in Indonesia\" (https://en.wikipedia.org/wiki/Rail_transport_in_Indonesia), read 23 December 2026: the railways of Java."
+  ],
+  "notes": "Tjilatjap stands for the Dutch army's last ground on Java, which was Bandung."
+}

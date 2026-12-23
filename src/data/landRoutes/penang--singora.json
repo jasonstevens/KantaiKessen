@@ -1,0 +1,34 @@
+{
+  "between": [
+    "penang",
+    "singora"
+  ],
+  "nmi": 114.1,
+  "path": [
+    {
+      "lat": 5.407,
+      "lon": 100.371
+    },
+    {
+      "lat": 5.441,
+      "lon": 100.387
+    },
+    {
+      "lat": 6.999,
+      "lon": 100.387
+    },
+    {
+      "lat": 7.216,
+      "lon": 100.604
+    }
+  ],
+  "rivers": 1,
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), read 23 December 2026: the advance planned by road and rail to Singora, and an important bridge over the River Muda at Batu Pekaka.",
+    "Wikipedia, \"Southern Line (Thailand)\" (https://en.wikipedia.org/wiki/Southern_Line_(Thailand)), read 23 December 2026: the railway from Bangkok to Malaya by Padang Besar, open from 1 July 1918."
+  ],
+  "notes": "Penang stands for north-west Malaya. Jitra lies on it."
+}

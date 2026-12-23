@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 88.4,
     "beamM": 8.08,
+    "depthM": 4.96,
     "draughtM": 2.5
   },
   "machinery": {
@@ -92,7 +93,8 @@
   "sources": [
     "Wikipedia (Japanese), \"若竹型駆逐艦\", and the works it cites (read 22 December 2026): 820 tons standard, 8.08 m beam, draught 2.51 m, 34 knots, 244 to 250 tons of oil, 88.4 m overall (290 ft), three boilers, 3,000 nmi at 14 knots, 110 men; three single 12 cm, two twin 53 cm mounts, eight torpedoes, two light machine guns.",
     "Wikipedia, \"Wakatake-class destroyer\", and the works it cites (read 22 December 2026): 1,100 tons full load, three boilers; two 7.7 mm.",
-    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), p. 10 (fischer-tropsch.org, read 22 December 2026): earlier destroyers had one engine room, with the engines side by side and an auxiliary space abaft it."
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), p. 10 (fischer-tropsch.org, read 22 December 2026): earlier destroyers had one engine room, with the engines side by side and an auxiliary space abaft it.",
+    "Wikipedia (Japanese), \"若竹型駆逐艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 16 ft 3.35 in (4.96 m)."
   ],
   "notes": "A second-class destroyer. Two single 13 mm stand for the two machine guns. A room to each boiler is assumed (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

@@ -7,6 +7,10 @@
   "stations": [
     {
       "from": "1942-01-16",
+      "base": "moulmein"
+    },
+    {
+      "from": "1942-01-31",
       "base": "rangoon"
     },
     {
@@ -16,7 +20,8 @@
   ],
   "sources": [
     "Wikipedia, \"17 Mountain Division (India)\" (https://en.wikipedia.org/wiki/17_Mountain_Division_(India)), read December 2026",
-    "Quality 0.6, on the basis set out in doc/data/sources.md (\"Troop quality\"): \"inadequately trained for the terrain and conditions\", and put together in Burma from brigades landed one by one (the same article). UNSURE: a judgement."
+    "Quality 0.6, on the basis set out in doc/data/sources.md (\"Troop quality\"): \"inadequately trained for the terrain and conditions\", and put together in Burma from brigades landed one by one (the same article). UNSURE: a judgement.",
+    "Wikipedia, \"Japanese invasion of Burma\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Burma), read 23 December 2026: it held Tenasserim, its 16th Brigade on the Kawkareik Pass before Moulmein, and fell back on Rangoon from 31 January 1942."
   ],
   "notes": "Still unsourced: the strength and the day it landed."
 }

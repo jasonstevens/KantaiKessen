@@ -1,0 +1,38 @@
+{
+  "between": [
+    "surabaya",
+    "tjilatjap"
+  ],
+  "nmi": 236.2,
+  "path": [
+    {
+      "lat": -7.196,
+      "lon": 112.741
+    },
+    {
+      "lat": -7.688,
+      "lon": 112.249
+    },
+    {
+      "lat": -7.688,
+      "lon": 109.066
+    },
+    {
+      "lat": -7.729,
+      "lon": 109.016
+    },
+    {
+      "lat": -7.754,
+      "lon": 109.016
+    }
+  ],
+  "rivers": 2,
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Java (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Java_(1942)), read 23 December 2026: the Solo bridged on the night of 4 March 1942 and the Brantas crossed the next day, and Tjilatjap entered by land on the 8th.",
+    "Wikipedia, \"Rail transport in Indonesia\" (https://en.wikipedia.org/wiki/Rail_transport_in_Indonesia), read 23 December 2026: the railways of Java."
+  ],
+  "notes": "Tjilatjap stands for the Dutch army's last ground on Java, which was Bandung."
+}
