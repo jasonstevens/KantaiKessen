@@ -1187,6 +1187,9 @@ So it is not better, and it is out. The two navies' destroyers do come level (40
 3. *Freeboard along her length.* One figure amidships is too little for a stern hit (Blue, Takao and Kitakami lived; the trial loses them 40%, 43% and 100%) and too much for a raised forecastle. The profiles would give it at three points.
 4. *Escort carriers and merchant hulls*, whose reserve is a guess by type and whose freeboard has no figure here.
 
+**Taken further, 24 December 2026.** `doc/torpedo-damage-design.md` tries the same question on battleships and fleet carriers, with Prince of Wales and Repulse: what freeboard
+explains there, what it does not, and the data a second try needs (its sections 5 and 7).
+
 ## 15. Sinking, leaving and finding a hulk, as built (23 December 2026)
 
 Built from 4.14 on the user's approval (section 1, call 3). `doc/simulation/damage.md`, "Ships disabled", says how it works now and
