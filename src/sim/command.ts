@@ -116,7 +116,7 @@ export { ALONGSIDE_NMI }
 /** An order is applied or refused; an applied one may carry a warning: one that leaves a force short of fuel, or, `about` unloading, one that takes hours. */
 export type CommandResult = { ok: true; warning?: string; about?: 'unloading' } | { ok: false; reason: string }
 
-const HELD_BY_DISABLED = 'It is lying by a disabled ship: tow her, sink her, or detach the ships with her.'
+const HELD_BY_DISABLED = 'It is lying by a disabled ship: tow her, sink her or leave her, or detach the ships with her.'
 
 function refuse(reason: string): CommandResult {
   return { ok: false, reason }

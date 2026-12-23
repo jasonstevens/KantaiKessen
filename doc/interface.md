@@ -1185,11 +1185,13 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   destination to fuel a force"; and the nearest place to fuel. An order taken with a warning shows a card
   "Order given: short of fuel" in the alerts. The alerts "Ship running dry" (stops the clock as installed, for the
   player's own forces) and "Task force short of fuel" (Movement) carry the same buttons.
-- **A disabled ship (22 December 2026).** On the card of the force lying by her, in the same style as a ship running dry:
-  "{ship} lies disabled. Unanswered by {time} GMT, the staff will decide.", with "Tow her with {ship} at {n} knots",
-  "Stand by her and help fight her damage" and "Take off her men and sink her". The tow button is greyed, with why under
-  it, while she can't be towed. Under tow the card offers "Cast off the tow and stand by her" and the sinking. The alert
-  "Ship disabled" carries the same buttons. The rules are in `doc/simulation/damage.md`, "Ships disabled".
+- **A disabled ship (22 December 2026; four choices, 23 December).** On the card of the force lying by her: "{ship} lies
+  disabled. Unanswered by {time} GMT, the staff will decide."; then what is known of the enemy ("Enemy warships 45 nmi off, seen 30 min
+  ago: they could be here in 55 min."); then four buttons, always the same four in the same places, "Tow her", "Stand by her", "Sink her" and "Leave her",
+  each with a line beside it: the ship that would tow her, the port and the hours; the torpedoes it would take of those there are, the minutes, and
+  that she may not sink; and "The enemy could be here first" where he could. A choice that can't be made is greyed with why in place of its line.
+  While she is being sunk the card counts what has been fired, and she can still be left. The alert "Ship disabled" has a button for
+  each choice that can be made, with its cost ("Sink her: 4 torpedoes, 45 min"). The rules are in `doc/simulation/damage.md`, "Ships disabled".
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
   longest radius among its striking squadrons) and radar (pale blue dotted, "Radar {n} nmi"); a base with fighters
   and no strikers shows "Fighter radius {n} nmi" instead. A ring with nothing behind it is left out. The enemy's

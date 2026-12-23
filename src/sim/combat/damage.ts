@@ -19,6 +19,7 @@ export { type BombHit, type HitResult, type ShellHit, type TorpedoHit, applyBomb
 export { GIRDER_CUT, girderGone } from './damage/girder.ts'
 export { DECISION_LABELS, decide } from './damage/officer.ts'
 export { repairBill } from './damage/repair.ts'
+export { SEA_VALVES_SECONDS } from './damage/water.ts'
 export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability, working } from './damage/state.ts'
 
 /** Carries a ship's flooding, fires and damage control forward by a number of seconds. */
@@ -57,5 +58,5 @@ export function damageActive(ship: ShipState): boolean {
   const damage = ship.damage
   if (!damage || ship.sunk) return false
   const some = (values: readonly number[]): boolean => values.some(value => value > 0)
-  return damage.decisions.length > 0 || some(damage.fire) || some(damage.breach) || some(damage.riddled) || some(damage.leak) || damage.girder.length > 0 || damage.fuel?.leakingSince !== undefined || some(damage.flood) || damage.deliberate.length > 0
+  return damage.decisions.length > 0 || damage.seaValves === true || some(damage.fire) || some(damage.breach) || some(damage.riddled) || some(damage.leak) || damage.girder.length > 0 || damage.fuel?.leakingSince !== undefined || some(damage.flood) || damage.deliberate.length > 0
 }

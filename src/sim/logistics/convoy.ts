@@ -549,6 +549,8 @@ export function inBattle(state: SimState, taskForceId: number): boolean {
 export function cannotJoin(state: SimState, taskForce: TaskForce, into: TaskForce): string | undefined {
   for (const each of [taskForce, into]) {
     if (inBattle(state, each.id)) return `${each.name} is in battle: they can join once the firing has died away.`
+    // Ships that go to a hulk left adrift lie by her again.
+    if (each === into && each.disabled?.left !== undefined) continue
     if (heldByDisabled(each)) return `${each.name} is lying by a disabled ship: tow her or sink her first.`
   }
   if (taskForce.disabled && into.disabled) return 'Each has a disabled ship in tow, and one force can see to only one.'

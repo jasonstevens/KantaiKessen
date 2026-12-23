@@ -17,7 +17,7 @@ import { shipRecord } from './data/ships.ts'
 import { navyAt, timeOfDate } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
-import { towOffered } from './combat/disabled.ts'
+import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
 import type { CompartmentKind, CompartmentSide, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
@@ -545,6 +545,8 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   bombarding?: { base: string; what: ShoreTarget; minutes: number; rounds: number }
   /** The troops it carries, by formation. */
   troops: TroopsView[]
+  /** What each choice for a disabled ship it lies by would take, and what is known of the enemy near (`combat/disabled.ts`). */
+  disabledOutlook?: DisabledOutlook | undefined
   /** For a disabled ship it lies by: which ship could tow her and how fast, or why none can (`combat/disabled.ts`). */
   towOffered?: { by: string; knots: number } | { refused: string }
   /** How far its best radar set finds a large ship, in nautical miles; 0 with none. */
@@ -1249,7 +1251,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
         ...(taskForce.sheltering && { sheltering: { ...taskForce.sheltering } }),
         ...(taskForce.keepingClear && { keepingClear: { ...taskForce.keepingClear } }),
-        ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce) }),
+        ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce), disabledOutlook: disabledOutlook(state, world, taskForce) }),
         ...withFlightOps(flightOpsView(state, world, taskForce)),
       }
     }),

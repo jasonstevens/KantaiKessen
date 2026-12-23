@@ -389,11 +389,11 @@ export interface TorpedoTally {
 }
 
 /**
- * Counts the torpedoes that have hit a carrier since it last looked, by what was running near her then: an aircraft's
+ * Counts the enemy's torpedoes that have hit a carrier since it last looked, by what was running near her then: an aircraft's
  * if any was or she was under attack from the air, else a submarine's or a ship's by who fired it.
  */
 export function tallyTorpedoes(state: SimState, world: World, ship: ShipState, tally: TorpedoTally, running: readonly Torpedo[]): void {
-  const hits = ship.damage?.torpedoHits ?? 0
+  const hits = (ship.damage?.torpedoHits ?? 0) - (ship.damage?.ownHits?.torpedoes ?? 0)
   const more = hits - tally.hits
   if (more <= 0) return
   tally.hits = hits
@@ -404,12 +404,12 @@ export function tallyTorpedoes(state: SimState, world: World, ship: ShipState, t
 }
 
 /**
- * What a carrier was lost to. A shell or a ship's torpedo counts before anything, so that no loss in a gun action passes
+ * What a carrier was lost to. An enemy's shell or a ship's torpedo counts before anything, so that no loss in a gun action passes
  * for one from the air; then a submarine; then her own side's finishing her. Of the rest, one hit by an aircraft's
  * torpedo and lost to the sea went to the torpedoes, and one that burnt, blew up or was never torpedoed to the bombs.
  */
 export function causeOf(ship: ShipState, tally: TorpedoTally): LossCause {
-  if ((ship.damage?.shellHits ?? 0) > 0 || tally.ships > 0) return 'guns'
+  if ((ship.damage?.shellHits ?? 0) > (ship.damage?.ownHits?.shells ?? 0) || tally.ships > 0) return 'guns'
   if (tally.submarines > 0) return 'submarines'
   if (ship.sunk?.how.startsWith('Scuttled')) return 'scuttled'
   if (tally.air === 0) return 'bombs'
