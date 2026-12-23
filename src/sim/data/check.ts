@@ -241,6 +241,17 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`airPractice: ${navy} has carriers and no entry from ${WAR_OPENS}.`)
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`airPractice: ${navy} has two entries from one day.`)
   }
+  // And its practice in massing carriers, the same.
+  for (const navy of new Set(Object.values(data.classes).filter(shipClass => shipClass.aircraft.flightDeck).map(shipClass => shipClass.navy))) {
+    const entries = Object.values(data.carrierPractice).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`carrierPractice: ${navy} has carriers and no entry from ${WAR_OPENS}.`)
+    if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`carrierPractice: ${navy} has two entries from one day.`)
+  }
+  for (const [id, entry] of Object.entries(data.carrierPractice)) {
+    if (entry.group > entry.together) problems.push(`carrierPractice/${id}: a group is more than it ever sent together.`)
+    const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
+    if (!names.includes(id)) problems.push(`carrierPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
+  }
   // Every navy with ships has its practice with merchant shipping from the war's first day, and one entry a day.
   for (const navy of new Set(Object.values(data.ships).map(ship => ship.navy))) {
     const entries = Object.values(data.shippingPractice).filter(entry => entry.navy === navy)

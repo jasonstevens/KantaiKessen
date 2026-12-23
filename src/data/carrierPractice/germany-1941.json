@@ -1,0 +1,11 @@
+{
+  "navy": "germany",
+  "from": "1941-12-07",
+  "group": 1,
+  "together": 1,
+  "destroyers": 6,
+  "sources": [
+    "None opened."
+  ],
+  "notes": "UNSURE: a placeholder. Germany has a class with a flight deck in the data, and no carrier."
+}

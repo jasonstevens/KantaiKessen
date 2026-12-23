@@ -1,0 +1,14 @@
+{
+  "navy": "japan",
+  "from": "1941-12-07",
+  "group": 6,
+  "together": 6,
+  "destroyers": 11,
+  "sources": [
+    "Wikipedia, \"Attack on Pearl Harbor\": https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+    "Wikipedia, \"1st Air Fleet\": https://en.wikipedia.org/wiki/1st_Air_Fleet",
+    "Wikipedia, \"Indian Ocean raid\": https://en.wikipedia.org/wiki/Indian_Ocean_raid",
+    "Wikipedia, \"Midway order of battle\": https://en.wikipedia.org/wiki/Midway_order_of_battle"
+  ],
+  "notes": "Sourced: six carriers in one force with 11 destroyers on 7 December 1941; five in one force in the Indian Ocean, April 1942; four in one at Midway."
+}
