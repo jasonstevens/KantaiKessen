@@ -194,7 +194,7 @@ describe('what the staff believes holds a base', () => {
     }
   })
 
-  it('does not change for men landed unseen, and rises by a thousand a transport seen going in', () => {
+  it('does not change for men landed unseen, and rises by six hundred a transport seen going in', () => {
     const state = war()
     const before = believedGarrison(state, world, 'allies', 'rabaul').men
     state.bases.find(base => base.id === 'rabaul')!.garrison.push({ unitId: 'unseen', men: 9000 })
@@ -204,7 +204,44 @@ describe('what the staff believes holds a base', () => {
     report(state, destination(at('rabaul'), 90, 10), { transport: 3, destroyer: 2 })
     hourOfEstimates(state, world)
     hourOfEstimates(state, world)
-    expect(believedGarrison(state, world, 'allies', 'rabaul')).toMatchObject({ men: before + 3000, from: 'landingSeen' })
+    expect(believedGarrison(state, world, 'allies', 'rabaul')).toMatchObject({ men: before + 1800, from: 'landingSeen' })
+  })
+
+  it('counts the men of transports at the last base they came to, and not at one they passed', () => {
+    const state = war('1941-12-08')
+    for (const id of ['vigan', 'lingayen']) state.estimates.allies.garrisons[id] = { men: 0, quality: 1, asOf: state.time, from: 'record' }
+    for (const id of ['vigan', 'lingayen']) state.bases.find(base => base.id === id)!.side = 'japan'
+    const seen = report(state, destination(at('vigan'), 270, 10), { transport: 5 })
+    hourOfEstimates(state, world)
+    expect(believedGarrison(state, world, 'allies', 'vigan').men).toBe(3000)
+    seen.position = destination(at('lingayen'), 300, 10)
+    hourOfEstimates(state, world)
+    expect(believedGarrison(state, world, 'allies', 'vigan').men).toBe(0)
+    expect(believedGarrison(state, world, 'allies', 'lingayen').men).toBe(3000)
+    // Where a landing was made after they came, they are taken to have made it.
+    state.bases.find(base => base.id === 'lingayen')!.taken = state.time
+    seen.position = destination(at('vigan'), 270, 10)
+    hourOfEstimates(state, world)
+    expect(believedGarrison(state, world, 'allies', 'lingayen').men).toBe(3000)
+  })
+
+  it('comes nearer the truth each day by patrols, where a road leads there from a garrison of the side\'s', () => {
+    for (const side of ['allies', 'japan'] as const) {
+      const state = war('1941-12-08')
+      const enemy = side === 'allies' ? 'japan' : 'allies'
+      const [from, to, far] = ['lingayen', 'vigan', 'aparri'].map(id => state.bases.find(base => base.id === id)!) as [SimState['bases'][number], SimState['bases'][number], SimState['bases'][number]]
+      Object.assign(from, { side, garrison: [{ unitId: 'some', men: 3000 }] })
+      for (const base of [to, far]) {
+        Object.assign(base, { side: enemy, garrison: [{ unitId: 'some', men: 1000 }] })
+        state.estimates[side].garrisons[base.id] = { men: 5000, quality: 1, asOf: state.time, from: 'landingSeen' }
+      }
+      dayOfEstimates(state, world)
+      expect(believedGarrison(state, world, side, 'vigan')).toMatchObject({ men: 4000, from: 'patrols' })
+      expect(believedGarrison(state, world, side, 'aparri')).toMatchObject({ men: 5000, from: 'landingSeen' })
+      from.garrison = []
+      dayOfEstimates(state, world)
+      expect(believedGarrison(state, world, side, 'vigan').men).toBe(4000)
+    }
   })
 
   it('comes a quarter of the way to the truth with each day\'s fighting', () => {
@@ -227,7 +264,7 @@ describe('what the staff believes holds a base', () => {
     report(state, destination(at('midway'), 90, 10), { transport: 2 })
     hourOfEstimates(state, world)
     baseFell(state, base, 'japan')
-    expect(state.estimates.allies.garrisons.midway).toMatchObject({ men: 2000, from: 'landingSeen' })
+    expect(state.estimates.allies.garrisons.midway).toMatchObject({ men: 1200, from: 'landingSeen' })
   })
 })
 
