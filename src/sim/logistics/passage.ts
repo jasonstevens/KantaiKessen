@@ -4,6 +4,8 @@ import { repairBill } from '../combat/damage/repair.ts'
 import { condition, ensureDamage, modelOf } from '../combat/damage/state.ts'
 import type { ShipModel, SystemKind } from '../combat/shipModel.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
+import { recordNow, repairsAs } from '../data/ports.ts'
+import type { Base } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
@@ -79,6 +81,12 @@ export function takeInHand(state: SimState, ship: ShipState, days: number): void
   if (days > 0 && ship.damage) ship.repair = { since: state.time, days, damage: ship.damage }
 }
 
+/** The kind of port a base repairs ships as today, as it has grown (`supply.ts`, `repairDays`). */
+function portAt(state: SimState, world: World, baseId: string): Base['port'] | undefined {
+  const [base, record] = [state.bases.find(each => each.id === baseId), world.data.bases[baseId]]
+  return record && (base ? repairsAs(recordNow(record, base, state.time)) : record.port)
+}
+
 /** The days it takes to patch a damaged ship for passage at a base. */
 export function patchDays(state: SimState, world: World, ship: Pick<ShipState, 'id' | 'side'>, damage: ShipDamage, baseId: string): number {
   const model = modelOf(world.data, ship.id)?.model
@@ -97,7 +105,7 @@ export function patchDays(state: SimState, world: World, ship: Pick<ShipState, '
   ]
   const largest = Math.max(...work)
   const helped = state.ships.some(other => other.base === baseId && other.side === ship.side && other.id !== ship.id && !other.sunk && !other.laidUp && classOf(world.data, other.id)?.type === 'repairShip')
-  const pace = world.data.bases[baseId]?.port === 'anchorage' && !helped ? ANCHORAGE_PACE : 1
+  const pace = portAt(state, world, baseId) === 'anchorage' && !helped ? ANCHORAGE_PACE : 1
   return Math.ceil(Math.max(1, (largest + (work.reduce((sum, days) => sum + days, 0) - largest) / 2) * pace))
 }
 
@@ -122,6 +130,7 @@ export function patchUp(model: ShipModel, damage: ShipDamage, time: SimTime): Sh
     girder: [],
     deliberate: [],
     shut: [],
+    tunnel: [],
     smokedOut: [],
     risersCut: {},
     decisions: [],
@@ -232,7 +241,7 @@ export function orderPassage(state: SimState, world: World, ship: ShipState, pat
 function leftToDo(state: SimState, world: World, ship: ShipState, model: ShipModel): number {
   const { passage, repair } = ship
   if (!repair) {
-    const port = world.data.bases[ship.base ?? '']?.port
+    const port = portAt(state, world, ship.base ?? '')
     return Math.max(0, ((passage?.before.until ?? ship.laidUp?.until ?? state.time) - (passage?.since ?? state.time)) / SECONDS_PER_DAY) / (port === 'fleetBase' ? 1 : port === 'harbour' ? 2 : 4)
   }
   const worked = Math.max(0, ((passage?.since ?? state.time) - repair.since) / SECONDS_PER_DAY - patchDays(state, world, ship, repair.damage, ship.base ?? ''))

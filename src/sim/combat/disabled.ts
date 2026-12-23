@@ -2,6 +2,7 @@ import { dangerous } from '../ai/keepClear.ts'
 import { nightAt, underHisAir } from '../ai/contest.ts'
 import { isAuto } from '../ai/battleAi.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
+import { portNow } from '../data/ports.ts'
 import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { divideWork, joinTaskForces, newTaskForce } from '../logistics/convoy.ts'
@@ -219,7 +220,7 @@ function portFor(state: SimState, world: World, force: TaskForce): { id: string;
   let best: { id: string; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== force.side || !record || record.port === 'anchorage' || base.ashore) continue
+    if (base.side !== force.side || !record || portNow(world.data, base, state.time) === 'anchorage' || base.ashore) continue
     const nmi = distanceNmi(force.position, record.position)
     if (!best || nmi < best.nmi) best = { id: base.id, nmi }
   }

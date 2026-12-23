@@ -1,3 +1,4 @@
+import { portNow } from '../data/ports.ts'
 import type { ShipType } from '../data/schema.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { foughtFor } from '../land/targets.ts'
@@ -86,7 +87,7 @@ function portsFor(state: SimState, world: World, side: Side, ship: ShipState, fr
   for (const { base, nmi } of basesNear(state, world, side, here)) {
     const record = world.data.bases[base.id]
     const way = nmi * BY_SEA
-    if (base === from || !record || record.port === 'anchorage' || way > reach || vacated(state, side, base.id)) continue
+    if (base === from || !record || portNow(world.data, base, state.time) === 'anchorage' || way > reach || vacated(state, side, base.id)) continue
     const his = threat(base)
     if (his === 'falling' || (his === 'air' && !falling)) continue
     ports.push({ base, at: record.position, days: wait + way / knots / 24 + mendsIn(state, world, ship, base.id), underAir: his === 'air' })

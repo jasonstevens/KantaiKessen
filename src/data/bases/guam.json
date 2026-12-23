@@ -22,6 +22,21 @@
     }
   ],
   "port": "harbour",
+  "ports": [
+    {
+      "from": "1945-02-19",
+      "navy": "unitedStates",
+      "port": "fleetBase",
+      "dockTons": 90000,
+      "depotTons": 68000,
+      "unloading": {
+        "over": "wharves",
+        "tonsPerDay": 10000
+      },
+      "fix": "estimated",
+      "why": "A sectional dock took the largest ships, and its tank farms and supply depots were nearly done."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -196,7 +211,9 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 345-352 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Orote in use on 29 July 1944, North Field's first strip on 3 February 1945.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
     "Ground: Wikipedia, \"Battle of Guam (1944)\" (https://en.wikipedia.org/wiki/Battle_of_Guam_(1944)), opened 22 December 2026: thick jungle and hills.",
-    "Unloading: P. A. Crowl, Campaign in the Marianas (U.S. Army in World War II, 1960), ch. 17 (https://www.ibiblio.org/hyperwar/USA/USA-P-Marianas/USA-P-Marianas-17.html), opened 22 December 2026: about 5,000 tons a day over the beaches in the first eight days."
+    "Unloading: P. A. Crowl, Campaign in the Marianas (U.S. Army in World War II, 1960), ch. 17 (https://www.ibiblio.org/hyperwar/USA/USA-P-Marianas/USA-P-Marianas-17.html), opened 22 December 2026: about 5,000 tons a day over the beaches in the first eight days.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 24 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-24.html), opened 23 December 2026: at the beginning of the Iwo Jima operation one big floating dock was taking ships of the largest size, another was being put together, and two took ships of up to 3,000 tons.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 28 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html), opened 23 December 2026: by March 1945 storage for 448,000 barrels of fuel oil."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 270 metres off, at the nearest open water. Its field for land aircraft was left out before 22 December 2026. The day Orote first flew aircraft under Japan was not found: 1 June 1944 is my estimate, from the record that the fields were being rushed to completion that spring. Of the two counts of guns, the lower is entered for each kind except the 25 mm (sixty by Colonel Takeda; four were taken). The 15 cm guns are entered as the 40-calibre pattern, their mark not being given. Only one defence battalion's guns are entered for the 9th and 14th together. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 270 metres off, at the nearest open water. Its field for land aircraft was left out before 22 December 2026. The day Orote first flew aircraft under Japan was not found: 1 June 1944 is my estimate, from the record that the fields were being rushed to completion that spring. Of the two counts of guns, the lower is entered for each kind except the 25 mm (sixty by Colonel Takeda; four were taken). The 15 cm guns are entered as the 40-calibre pattern, their mark not being given. Only one defence battalion's guns are entered for the 9th and 14th together. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated. Ports: Its day as a fleet base is a judgement: the landing on Iwo Jima, by which the source has its dock at work. Its rate of unloading then is that of its kind of port."
 }

@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 215.8,
     "beamM": 31.75,
-    "draughtM": 9.45
+    "depthM": 13.23,
+    "draughtM": 9.45,
+    "weatherDeckM": { "forward": 17.1, "amidships": 16.2, "aft": 13.2 }
   },
   "machinery": {
     "shaftHorsepower": 80000,
@@ -134,7 +136,9 @@
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Hyuga: Tabular Record of Movement\" (turret No. 5 lost to an explosion, 5 May 1942).",
-    "NavWeaps, \"Japan 14\"/45 (35.6 cm) 41st Year Type\"."
+    "NavWeaps, \"Japan 14\"/45 (35.6 cm) 41st Year Type\".",
+    "Wikipedia (Japanese), \"伊勢型戦艦\" (read 24 December 2026), quoting the navy's own tables of particulars: hull depth 43 ft 5 in (13.23 m).",
+    "Weather deck heights (read 24 December 2026): 7.6 m above the water forward, 6.7 amidships (the forecastle deck), 3.7 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file; aft it agrees with the printed depth. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "As rebuilt in 1934-37, before the conversion to hybrid carriers in 1943. Displacement in long tons: full load is Wikipedia's deep load after reconstruction; the standard figure is the round 36,000 usually given after reconstruction (reference books give 35,800 to 36,000). Deck armour is the total over machinery and magazines after the rebuild; turret face as built. The turrets of the after two pairs stood back to back in pairs, 3 firing over 4 and 5 over 6. Hyuga's turret 5 was wrecked by a breech explosion on 5 May 1942 and removed that month, four triple 25 mm mounts going on its barbette, so she fought from then with ten guns; the class file gives the ships with all six turrets. Turret stations are judged from profile drawings. Torpedo defence depth is an estimate: the bulges' width, taken as half the growth in beam from 28.65 m to 31.75 m. Layout: the count of boiler rooms assumes the navy's practice of a room to each boiler in ships built or reboilered in the 1930s, and the engine rooms one to a shaft; neither was checked against plans."
 }

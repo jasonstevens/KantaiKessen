@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 203.76,
     "beamM": 20.37,
-    "draughtM": 6.37
+    "draughtM": 6.37,
+    "weatherDeckM": { "forward": 12.8, "amidships": 10.9, "aft": 9.5 }
   },
   "machinery": {
     "shaftHorsepower": 130000,
@@ -131,7 +132,8 @@
     "Wikipedia (Japanese), \"妙高型重巡洋艦\", and the works it cites: the figures after the second modernisation (13,000 tons standard, 14,984 tons on trial, beam 20.37 m, draught 6.37 m, 33.3 knots, 2,214 tons of oil, 8,500 miles at 14 knots, crew 891, armour).",
     "Wikipedia, \"Myōkō-class cruiser\" and \"Japanese cruiser Myōkō\", and the works they cite: the second modernisation of 1939-41 (sixteen tubes, twin 25 mm mounts, larger bulges) and the 58 mm torpedo bulkhead.",
     "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
-    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun.",
+    "Weather deck heights (read 24 December 2026): 6.4 m above the water forward, 4.5 amidships, 3.1 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Myoko, Nachi, Haguro and Ashigara after their second modernisation (1939-41): four twin 12.7 cm mounts, four quadruple torpedo mounts with 24 Type 93 torpedoes (eight reloads), two catapults. The larger displacement figure is the trial displacement, the heaviest state in the sources used; no full-load figure was found, so it understates full load. The Japanese article gives 8,500 miles at 14 knots after the rebuild on less oil than as built, and notes Nachi measured only 7,000 miles at 13.9 knots as built: the endurance may be optimistic. Barbettes 75 mm above the deck, 25 mm below. No armoured conning tower. Turret 3 stands on the forecastle deck abaft turret 2, which fires over both it and turret 1. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure."
 }

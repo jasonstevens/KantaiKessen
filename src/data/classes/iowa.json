@@ -11,7 +11,8 @@
     "lengthM": 270.4,
     "beamM": 33.0,
     "depthM": 16.4,
-    "draughtM": 11.3
+    "draughtM": 11.3,
+    "weatherDeckM": { "forward": 20.6, "amidships": 16.4, "aft": 16.9 }
   },
   "machinery": {
     "shaftHorsepower": 212000,
@@ -105,7 +106,8 @@
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: Iowa 57,540 tons full, 32.5 knots estimated, eight boilers, nineteen quadruple 40 mm, two catapults, 151 officers and 2,637 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB61 class: 15,630 nmi at 14.8 knots on 8,084 tons of oil, as steamed in the war.",
     "NavWeaps, \"USA 16\"/50 (40.6 cm) Mark 7\" (navweaps.com/Weapons/WNUS_16-50_mk7.php, read 22 December 2026): about 130 rounds a gun.",
-    "US Navy, \"U.S.S. Iowa BB-61, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb61bogp1984v2 (read 23 December 2026): about 54 ft from the base line to the main deck amidships, measured by her length."
+    "US Navy, \"U.S.S. Iowa BB-61, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb61bogp1984v2 (read 23 December 2026): about 54 ft from the base line to the main deck amidships, measured by her length.",
+    "US Navy, \"U.S.S. Iowa BB-61, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb61bogp1984v2 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: about 67 ft forward and 55 ft aft (the main deck)."
   ],
   "notes": "The fit is Iowa's own; her sisters had twenty quadruple 40 mm. The belt stood behind 1.5 in of hull plating, which is not counted. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

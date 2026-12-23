@@ -4,19 +4,19 @@
  *
  *   node scripts/damageCases.ts [seeds] [case] [--brief]
  *
- * The cases the model was set by and those held out are scored apart, and each navy's within them. With a case's id
+ * The cases the model was set by and those held out are scored apart, and each navy's within them; the seventeen large ships torpedoed (`doc/torpedo-damage-design.md`) are a third set, held out too. With a case's id
  * only that one is run; --brief prints the scores and the cases that miss, not a line for every case.
  */
 import { parseArgs } from 'node:util'
 import { type CaseResult, mannerAgrees, resultOf, scoresOf, timeAgrees } from '../src/sim/combat/damageCaseRun.ts'
-import { DAMAGE_CASES } from '../src/sim/combat/damageCases.ts'
+import { DAMAGE_CASES, LARGE_SHIP_CASES } from '../src/sim/combat/damageCases.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: { brief: { type: 'boolean' } } })
 const seeds = Number(positionals[0] ?? 60)
 const only = positionals[1]
 const world = loadWorld()
-const cases = DAMAGE_CASES.filter(item => only === undefined || item.id === only)
+const cases = [...DAMAGE_CASES, ...LARGE_SHIP_CASES].filter(item => only === undefined || item.id === only)
 if (cases.length === 0) throw new Error(`There is no case "${only}".`)
 
 const began = performance.now()
@@ -42,14 +42,14 @@ function line(result: CaseResult): string {
 }
 
 const japanese = ({ item }: CaseResult): boolean => world.data.ships[item.ship]?.navy === 'japan'
-for (const [name, set] of [['Fitting set', results.filter(({ item }) => !item.heldOut)], ['Held-out set', results.filter(({ item }) => item.heldOut)]] as const) {
+for (const [name, set] of [['Fitting set', results.filter(({ item }) => !item.heldOut)], ['Held-out set', results.filter(({ item }) => item.heldOut && !LARGE_SHIP_CASES.includes(item))], ['Large ships torpedoed, held out', results.filter(({ item }) => LARGE_SHIP_CASES.includes(item))]] as const) {
   if (set.length === 0) continue
   console.log(`\n${name}, ${seeds} seeds`)
   for (const result of set) {
     const text = line(result)
     if (!values.brief || /LOSS|time$|manner$/.test(text)) console.log(`  ${text}`)
   }
-  for (const [who, some] of [['all', set], ['American', set.filter(result => !japanese(result))], ['Japanese', set.filter(japanese)]] as const) {
+  for (const [who, some] of [['all', set], ['Allied', set.filter(result => !japanese(result))], ['Japanese', set.filter(japanese)]] as const) {
     if (some.length === 0) continue
     const scores = scoresOf(some)
     console.log(`  ${who.padEnd(9)} ${String(scores.cases).padStart(2)} cases: loss score ${scores.loss.toFixed(3)}, time score ${scores.time.toFixed(2)}, manner score ${scores.manner.toFixed(2)}`)

@@ -12,6 +12,16 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1943-12-31",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "begun": "1943-05-23",
+      "fix": "recorded",
+      "why": "Its wharf, supply depot and repair unit were essentially complete."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -71,6 +81,7 @@
     "Wikipedia, \"Naval Base Milne Bay\" (https://en.wikipedia.org/wiki/Naval_Base_Milne_Bay): the seaplane base of July 1943 and floating dock of February 1944.",
     "Still from memory, with no source found: its seaplane station: UNSURE.",
     "Ground: Wikipedia, \"Battle of Milne Bay\" (https://en.wikipedia.org/wiki/Battle_of_Milne_Bay), opened 22 December 2026: jungle along a coastal track.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 26 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html), opened 23 December 2026: the first Seabees arrived on 23 May 1943, and what was first planned was essentially complete by the end of December, with a wharf 900 feet long, twenty warehouses and a destroyer repair unit.",
     "Wikipedia, \"No. 100 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._100_Squadron_RAAF): six Beauforts on a torpedo strike on 6 October 1942, eight in the Bismarck Sea, level bombing alone from March 1943; historyofwar.org, \"No.100 Squadron, RAAF\" (https://www.historyofwar.org/air/units/RAAF/100_wwII.html): its first torpedo attack from Milne Bay on 7 September 1942."
   ],
   "notes": "The guns' day is my estimate. Its torpedoes are the most each recorded strike took out; six is of 6 October, taken from the first strike a month before."

@@ -1,6 +1,6 @@
 # A start in 1944: design and research
 
-A design, not yet approved for building. Written on 23 December 2026 for the work order's last item ("more start
+A design, not yet approved for building but for section 4.9, ports by date, which the user approved on 23 December 2026 and is built. Written on 23 December 2026 for the work order's last item ("more start
 dates", `doc/build-order.md`). It argues for one date in 1944, says what a scenario for it must hold, sets out what
 was found of the forces on that day, and lists what is missing. It is written for a builder who knows only the
 repository and this page.
@@ -545,6 +545,13 @@ setup screen.
 
 ### 4.9 A port that changes by date (call 5)
 
+**Approved by the user on 23 December 2026** ("we absolutely have to let forward bases grow") and built the same day:
+each lagoon gets its real capacity from the date it really had it, but only while the right side holds it, and the
+player doesn't have to build anything. The rest of this document is still a design. What was built, with its rule for a
+base taken late, is in `simulation/logistics.md`, "Bases that grow"; the days are in `data/sources.md`. It differs from
+what follows in three ways: an entry may also give the base's docks, tanks, rate of unloading and a lesser grade for
+repairs; the list covers sixteen bases, three of them Japan's; and the staff judges an enemy's base by what it has seen.
+
 A base gains an optional `ports`: a list of `{ from, port, navy, why }` in date order. While the base is held by
 that navy's side on or after `from`, its port is that entry's, for room, repair and what the staff treats as a
 base for the fleet. The score keeps the base's own `port`, so history's ledger does not move.
@@ -558,7 +565,7 @@ bases design owns ports and how they unload; where this differs from it, it wins
 carriers"), but keeps them at harbours and fleet bases: Newcastle, Brisbane, Nouméa, Pearl Harbor. An anchorage has room for
 3,000 tons of oil and is sent none, and the tanks of one group (two Essexes, two Independences, three
 cruisers and thirteen destroyers) hold 32,000.
-Until this section is approved and built Majuro, Eniwetok, Manus and Ulithi can't be stations for them. Truk can, and is.
+Since this section was built Majuro, Eniwetok, Manus and Ulithi can be stations for them.
 
 ### 4.10 Constants
 

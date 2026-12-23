@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test'
+import { type Locator, type Page, expect, test } from '@playwright/test'
 import { ensureDamage, modelOf, openToSea } from '../src/sim/combat/damage/state.ts'
 import { dock } from '../src/sim/logistics/supply.ts'
 import type { SimState } from '../src/sim/state.ts'
@@ -44,14 +44,19 @@ for (const [width, height] of [[1440, 900], [1100, 680]] as const) for (const pr
     const base = await open(page)
     const row = base.getByRole('listitem').filter({ hasText: 'Marblehead' })
     const patch = row.getByRole('button', { name: 'Patch her' })
-    await expect(row).toContainText(/Patched for passage by \d+ December 1941, 12 knots/)
+    await expect(row).toContainText(/Could be patched by \d+ December 1941, for 12 knots/)
     await patch.scrollIntoViewIfNeeded()
+    // A switch that can be pressed is as bright as the panel's other buttons.
+    const look = (button: Locator) => button.evaluate(each => [getComputedStyle(each).color, getComputedStyle(each).opacity])
+    await expect(patch).toBeEnabled()
+    expect(await look(patch)).toEqual(await look(base.getByRole('button', { name: 'Select all' })))
     const before = await patch.boundingBox()
     const whole = await row.boundingBox()
     if (shots) await page.screenshot({ path: `${shots}/${projection}-offered-${width}.png` })
     await patch.click()
     const mend = row.getByRole('button', { name: 'Mend her here' })
     await expect(mend).toHaveAttribute('aria-pressed', 'true')
+    await expect(row).toContainText(/Patched for passage by \d+ December 1941, 12 knots/)
     await expect(row).toContainText('Being patched for passage')
     expect(await mend.boundingBox()).toEqual(before)
     expect((await row.boundingBox())?.height).toBe(whole?.height)
@@ -63,5 +68,6 @@ for (const [width, height] of [[1440, 900], [1100, 680]] as const) for (const pr
     const other = base.getByRole('listitem').filter({ hasText: 'Houston' })
     await expect(other).toContainText('She will be mended as soon as she could be patched.')
     await expect(other.getByRole('button', { name: 'Patch her' })).toBeDisabled()
+    expect((await look(other.getByRole('button', { name: 'Patch her' })))[1]).toBe('0.4')
   })
 }

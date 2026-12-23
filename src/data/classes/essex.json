@@ -11,7 +11,8 @@
     "lengthM": 265.8,
     "beamM": 28.3,
     "depthM": 16.6,
-    "draughtM": 8.7
+    "draughtM": 8.7,
+    "weatherDeckM": { "forward": 18.6, "amidships": 16.6, "aft": 16.8 }
   },
   "machinery": {
     "shaftHorsepower": 150000,
@@ -86,7 +87,8 @@
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 68-73: 27,100 tons standard and 36,380 full, 28 ft 7 in at most, 32.7 knots on trial, eight boilers, two catapults.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CV9 class: 15,200 nmi at 15 knots on 6,492 tons of oil, as steamed in the war.",
     "U.S.S. Franklin (CV13), War Damage Report No. 56 (ibiblio.org/hyperwar/USN/rep/WDR/WDR56/, read 22 December 2026): four firerooms and two enginerooms.",
-    "US Navy, \"U.S.S. Bunker Hill CV-17, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cv17bogp1946 (read 23 December 2026): about 54 ft 4 in from the base line to the main deck, the hangar's, amidships, measured by the frames."
+    "US Navy, \"U.S.S. Bunker Hill CV-17, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cv17bogp1946 (read 23 December 2026): about 54 ft 4 in from the base line to the main deck, the hangar's, amidships, measured by the frames.",
+    "US Navy, \"U.S.S. Bunker Hill CV-17, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cv17bogp1946 (read 24 December 2026): weather deck above the base line measured against the depth amidships already in this file: the forecastle deck 61 ft forward, the main (hangar) deck 55 ft aft. The base line is torn away at the bow and is carried on from amidships."
   ],
   "notes": "As the first ships completed; the long-bow ships and the later anti-aircraft fits are not told apart. The light guns are the lowest the class article gives for 40 mm. UNSURE, not found: 46 single 20 mm (the article's lowest is 55), the 1.5 in of the bridge and the 5.2 m of side protection, which the article describes without a depth."
 }

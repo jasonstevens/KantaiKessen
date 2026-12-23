@@ -11,7 +11,8 @@
     "lengthM": 225.9,
     "beamM": 24.6,
     "depthM": 16,
-    "draughtM": 6.1
+    "draughtM": 6.1,
+    "weatherDeckM": { "forward": 18.2, "amidships": 16.0, "aft": 16.0 }
   },
   "machinery": {
     "shaftHorsepower": 70000,
@@ -78,7 +79,8 @@
     "Wikipedia, \"USS Wasp (CV-7)\" (read 22 December 2026): 14,700 tons standard and 19,116 full; 741 ft 3 in by 80 ft 9 in, 20 ft; 70,000 shp on two shafts, six boilers, 29.5 knots; 12,000 nmi at 15 knots; no belt but over the steering gear (3.5 in, with 1.25 in of deck), 1.5 in on the conning tower; flight deck 727 ft; eight 5 in, sixteen 1.1 in; three lifts, two catapults on the flight deck and two in the hangar; 2,167 men in the war.",
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1942; shipscribe.com/pubs, read 22 December 2026): 14,700 tons standard.",
     "U.S.S. Wasp (CV7), Loss in Action, War Damage Report (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): a forward and an after engine room.",
-    "US Navy, \"U.S.S. Wasp CV-7, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cv7bogp1942 (read 23 December 2026): about 52 ft 6 in from the base line to the main deck, the hangar's, amidships, measured by the frames."
+    "US Navy, \"U.S.S. Wasp CV-7, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cv7bogp1942 (read 23 December 2026): about 52 ft 6 in from the base line to the main deck, the hangar's, amidships, measured by the frames.",
+    "US Navy, \"U.S.S. Wasp CV-7, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/cv7bogp1942 (read 24 December 2026): weather deck above the base line measured against the depth amidships already in this file: the forecastle deck 60 ft forward, the main (hangar) deck 52 ft 6 in aft."
   ],
   "notes": "The deck is the 1.25 in over the steering gear, the only armoured deck the article gives. UNSURE, not found: 2,400 tons of oil, thirty 20 mm in June 1942, three boiler rooms and the unit system."
 }

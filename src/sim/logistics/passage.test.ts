@@ -67,6 +67,25 @@ describe('a damaged ship patched for passage', () => {
     expect(applyCommand(state, world, 'allies', { type: 'SetSpeed', taskForceId: force.id, knots: 25 }).ok).toBe(false)
   })
 
+  it('leaves a thrown shaft stopped and its engines dead, with the tunnel it opened shut', () => {
+    const state = war()
+    const { model } = modelOf(world.data, 'houston')!
+    const room = model.compartments.find(each => each.kind === 'engineRoom')!
+    const ship = hurt(state, 'houston', 'surabaya', damage => {
+      openToSea(damage, room.index, 0.5)
+      damage.tunnel.push(room.index)
+      for (const system of model.systems) if (system.kind === 'turbine' && system.compartment === room.index) damage.systems[system.index] = 0
+    })
+    order(state, ship.id, true)
+    days(state, 8)
+    expect(ship.damage!.patched).toBeDefined()
+    expect(ship.damage!.tunnel).toEqual([])
+    expect(ship.damage!.breach[room.index]).toBe(0)
+    expect(model.systems.filter(each => each.kind === 'turbine' && each.compartment === room.index).every(each => ship.damage!.systems[each.index] === 0)).toBe(true)
+    // The other shafts take her home.
+    expect(steams(world, ship)).toBe(true)
+  })
+
   it('takes longer the worse she is hurt, and longer at a bare anchorage than with a repair ship there', () => {
     const state = war()
     const ship = hurt(state, 'marblehead', 'surabaya')

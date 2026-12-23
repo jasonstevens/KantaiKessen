@@ -46,6 +46,7 @@ export function describeMessage(message: MessageView): string {
     case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${message.detail && message.detail !== message.baseName ? `: ${message.detail}` : ''}.`
     case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${message.detail ? `: ${message.detail}` : ''}.`
+    case 'baseGrown': return `${message.baseName ?? 'A base'} ${message.detail ?? 'has grown'}.`
     case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
@@ -123,6 +124,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   airfieldBuilt: 'bases',
   baseBombed: 'air',
   baseCaptured: 'bases',
+  baseGrown: 'bases',
   baseLost: 'bases',
   battleBegins: 'engagement',
   battleEnds: 'engagement',
@@ -193,6 +195,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   airfieldBuilt: 'Airfield built',
   baseBombed: 'Base bombed',
   baseCaptured: 'Base captured',
+  baseGrown: 'Base grown',
   baseLost: 'Base lost',
   battleBegins: 'Battle begins',
   battleEnds: 'Battle ends',
@@ -266,6 +269,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   airfieldBuilt: 'routine',
   baseBombed: 'notable',
   baseCaptured: 'notable',
+  baseGrown: 'notable',
   baseLost: 'urgent',
   battleBegins: 'urgent',
   battleEnds: 'notable',

@@ -93,11 +93,13 @@ export function RecallLine({ recall, onKeep }: { recall: NonNullable<ShipView['r
   )
 }
 
-/** A ship's patching for passage in words: when she could sail and how fast, or why she can't be patched. */
+/** A ship's patching for passage in words: what it could come to until it is ordered, when it will be done once it is, or why it can't be. */
 export function passageNote(passage: NonNullable<ShipView['passage']>): string {
   if ('refused' in passage) return passage.refused
+  const by = formatTime(passage.ready).split(',')[0]
+  if (passage.state === undefined) return `Could be patched by ${by}, ${passage.knots > 0 ? `for ${passage.knots} knots` : 'to go in tow'}`
   const knots = passage.knots > 0 ? `${passage.knots} knots` : 'in tow'
-  return passage.state === 'patched' ? `Patched for passage, ${knots}; not mended` : `Patched for passage by ${formatTime(passage.ready).split(',')[0]}, ${knots}`
+  return passage.state === 'patched' ? `Patched for passage, ${knots}; not mended` : `Patched for passage by ${by}, ${knots}`
 }
 
 /**
@@ -109,7 +111,10 @@ export function PassageLine({ passage, onPatch }: { passage: NonNullable<ShipVie
   const set = !refused && passage.state !== undefined
   return (
     <span className="ship-laid-up ship-passage">
-      <span>{passageNote(passage)}</span>
+      <span className="passage-note">
+        <span>{passageNote(passage)}</span>
+        {!refused && passage.state !== 'patched' && <span aria-hidden="true">{passageNote({ ready: passage.ready, knots: passage.knots, ...(!set && { state: 'ordered' }) })}</span>}
+      </span>
       {onPatch && (
         <button
           type="button"

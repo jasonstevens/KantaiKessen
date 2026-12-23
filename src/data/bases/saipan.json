@@ -17,6 +17,16 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1945-02-28",
+      "navy": "unitedStates",
+      "port": "harbour",
+      "depotTons": 22700,
+      "fix": "estimated",
+      "why": "Its supply depot and its tank farm were built."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "recorded"
@@ -107,7 +117,9 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 337 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Aslito in American hands.",
     "C. W. Hoffman, The Seizure of Tinian (USMC, 1951), p. 148 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Tinian/index.html): Aslito working for fighters on 21 June 1944.",
     "Still from memory, with no source found: its oil (a round figure): UNSURE.",
-    "Ground: Wikipedia, \"Battle of Saipan\" (https://en.wikipedia.org/wiki/Battle_of_Saipan), opened 22 December 2026: mountainous, with caves and ravines under forest and brush; its defences were not finished, so none are counted."
+    "Ground: Wikipedia, \"Battle of Saipan\" (https://en.wikipedia.org/wiki/Battle_of_Saipan), opened 22 December 2026: mountainous, with caves and ravines under forest and brush; its defences were not finished, so none are counted.",
+    "Ports: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), chapter 28 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html), opened 23 December 2026: the naval supply depot completed in February 1945, the pipelines from the tanker moorings in March.",
+    "Ports: W. R. Carter, Beans, Bullets, and Black Oil (1953), chapter 24 (https://www.ibiblio.org/hyperwar/USN/BBBO/BBBO-24.html), opened 23 December 2026: a tank farm of 150,000 barrels of fuel oil."
   ],
-  "notes": "Where a battery's calibre is given but not its number of guns, the number is my estimate. No count of its anti-aircraft guns was found. Marpi Point's field, unfinished when the island fell, is left out."
+  "notes": "Where a battery's calibre is given but not its number of guns, the number is my estimate. No count of its anti-aircraft guns was found. Marpi Point's field, unfinished when the island fell, is left out. Ports: The end of February for its port is a judgement between the depot and the tank farm."
 }
