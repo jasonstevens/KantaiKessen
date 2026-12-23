@@ -7,6 +7,8 @@
     "least": 4,
     "most": 6
   },
+  "waitsForEscortDays": 0,
+  "escortCarriers": false,
   "tradeShare": {
     "oil": 0.5,
     "supplies": 0.32
@@ -17,5 +19,5 @@
     "Wikipedia, \"Take Ichi convoy\" (https://en.wikipedia.org/wiki/Take_Ichi_convoy): the average convoy was five ships.",
     "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit): the Navy released many of its tankers during 1943. United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 2: 1.75 million gross tons of civilian cargo ships in service in the summer of 1943, 1.5 million by its end."
   ],
-  "notes": "Half the tankers is a judgement. The trade's share of the cargo ships is the civilian ships in service over all there were at the date but the troopships, which here are transports (a quarter of the dry tonnage); and of that the two thirds (26.7 of 40.8 million tons moved in 1942) that brought in what this war has them carry. The rest worked the coasts."
+  "notes": "Half the tankers is a judgement. The trade's share of the cargo ships is the civilian ships in service over all there were at the date but the troopships, which here are transports (a quarter of the dry tonnage); and of that the two thirds (26.7 of 40.8 million tons moved in 1942) that brought in what this war has them carry. The rest worked the coasts. Convoys sailed without waiting for an escort: judgement, from their not being organised until November 1943."
 }

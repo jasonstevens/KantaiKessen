@@ -553,6 +553,27 @@ went in crashes, in weather, lost and with failed engines: the Japanese Navy cou
   (judgement). Crews are not in aircraft wrecked on the ground or put over the side. Those who come back wait for new aircraft, and are not new crews when they get them.
 - An aircraft lost on a search or a patrol is not reported. A strike's report says how many "were lost in accidents".
 
+### Fighters over convoys
+
+Until then a field's fighters went over a landing and over no other ships. Now, where the enemy's fields can reach a convoy (within some 420
+miles of one the side believes in use) and it lies within three quarters of a field's fighters' radius, one field keeps a
+patrol over it by day, a third of its ready fighters and no more than its air force sent (`fightersOver`, `src/data/airOperations/`; `coverWanted`, `staff.ts`):
+
+| | Over troops, or stores for a base being fought for | Over any other convoy |
+|---|---|---|
+| Japan | 18 | 2 |
+| Allies, 1942 | 8 | none |
+| Allies, from January 1943 | 16 | 8 |
+
+- **Sourced:** "some forty naval and sixty army planes operating on a definite schedule" for Japan's convoy to Lae, March 1943; "sometimes there were two planes,
+  almost always one" over its ordinary convoys (Interrogation Nav 45). For the Allies one P-40 for the Houston's convoy off Darwin,
+  February 1942; no cover for the boats off Buna, November 1942; sixteen fighters over Empress Augusta Bay, November 1943; and the order to the Allied air forces to
+  "provide fighter cover for convoys and naval task forces".
+- **Judgement:** 18 at a time out of those hundred, the Allies' 8s, and January 1943 as the date.
+- A landing comes first and is covered as before, then troops, then other convoys, the nearest first.
+- **Escort carriers.** Japan's went with its large convoys from 1944 (`logistics.md`). The Allies' were used off landings, and the staff
+  sends them there already; none is recorded with a merchant convoy in the Pacific in the sources opened.
+
 ## Seaplanes, tenders and transfers (with step 3b)
 
 - A seaplane carrier is a ship with her own floatplane squadron, flown off her catapults or hoisted out. A seaplane

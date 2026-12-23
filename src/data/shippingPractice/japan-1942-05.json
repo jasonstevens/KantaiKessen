@@ -7,6 +7,8 @@
     "least": 1,
     "most": 3
   },
+  "waitsForEscortDays": 0,
+  "escortCarriers": false,
   "tradeShare": {
     "oil": 0.38,
     "supplies": 0.31
@@ -16,5 +18,5 @@
     "Wikipedia, \"Take Ichi convoy\" (https://en.wikipedia.org/wiki/Take_Ichi_convoy): convoys were not routinely assembled until 1943.",
     "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit): the Army gave back 721,000 tons of ships to the civilians from April 1942. United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 2: the civilians' cargo ships in service rose to 2.45 million gross tons by October 1942, and were 1.8 to 2 million through most of 1943."
   ],
-  "notes": "As before but for the ships the Army gave back. The trade's share of the cargo ships is the civilian ships in service over all there were at the date but the troopships, which here are transports (a quarter of the dry tonnage); and of that the two thirds (26.7 of 40.8 million tons moved in 1942) that brought in what this war has them carry. The rest worked the coasts."
+  "notes": "As before but for the ships the Army gave back. The trade's share of the cargo ships is the civilian ships in service over all there were at the date but the troopships, which here are transports (a quarter of the dry tonnage); and of that the two thirds (26.7 of 40.8 million tons moved in 1942) that brought in what this war has them carry. The rest worked the coasts. Convoys sailed without waiting for an escort: judgement, from their not being organised until November 1943."
 }

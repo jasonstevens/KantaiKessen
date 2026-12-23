@@ -2,6 +2,8 @@ import { type TorpedoesFor, armsFor } from './torpedoStock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { lookFound } from '../intel/looks.ts'
+import { foughtFor } from '../land/targets.ts'
+import { dangerAt } from '../logistics/routing.ts'
 import type { SimState, World } from '../state.ts'
 import { objectivesOfShip, reportedObjectiveWeight } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -10,7 +12,7 @@ import { nearbyOf } from '../world/nearby.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { COUNTS_SHARE } from './attack.ts'
-import { LEAST_STRIKERS, type StrikeLimits, limitsFor, rested } from './effort.ts'
+import { LEAST_STRIKERS, type StrikeLimits, limitsFor, operationsFor, rested } from './effort.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns, torpedoesRunning } from './squadrons.ts'
@@ -341,8 +343,38 @@ function holdsTorpedoes(state: SimState, world: World, home: Home, info: HomeInf
 /** Those of a home's aircraft that go in for ships before its torpedo planes do. */
 const withoutTorpedoes = (ready: readonly Ready[]): Ready[] => ready.filter(each => each.aircraft.role === 'fighter' || each.aircraft.role === 'diveBomber')
 
+/** A force of a side's own that its fields' fighters are wanted over, the first ranks before the others, and the most of them at a time. */
+interface ToCover {
+  taskForce: TaskForce
+  rank: 0 | 1 | 2
+  most: number
+}
+
+/** Ships are covered where the danger from the enemy's fields is this much: some 420 miles from one in use (`logistics/routing.ts`). */
+const COVER_DANGER = 0.3
+
+/**
+ * The forces a side's fields put fighters over: a landing, always; and where the enemy's aircraft can reach them, those with
+ * troops or with stores for a base being fought for, and other convoys, as its air forces did by then (`src/data/airOperations/`).
+ */
+function coverWanted(state: SimState, world: World, side: Side): ToCover[] {
+  const { fightersOver } = operationsFor(state, world, side)
+  return state.taskForces.flatMap((taskForce): ToCover[] => {
+    if (taskForce.side !== side || taskForce.submerged !== undefined) return []
+    const { convoy, mission } = taskForce
+    const beach = taskForce.landing?.base ?? (mission?.kind === 'invade' || mission?.kind === 'reinforce' ? mission.base : undefined)
+    const at = beach === undefined ? undefined : world.data.bases[beach]?.position
+    if (at && (taskForce.landing || distanceNmi(taskForce.position, at) <= COVER_BEACH_NMI)) return [{ taskForce, rank: 0, most: Infinity }]
+    if (!at && !convoy) return []
+    const to = state.bases.find(base => base.id === convoy?.to)
+    const operation = at !== undefined || (to !== undefined && foughtFor(to))
+    const most = operation ? fightersOver.operation : fightersOver.convoy
+    return most > 0 && dangerAt(state, side, taskForce.position).fields >= COVER_DANGER ? [{ taskForce, rank: operation ? 1 : 2, most }] : []
+  })
+}
+
 /** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
-function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): boolean {
+function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[], toCover: readonly ToCover[]): boolean {
   const key = homeKey(home)
   const day = Math.floor(localDays(state.time, info.position.lon))
   const ready = readyAt(state, world, info, squadrons)
@@ -370,25 +402,30 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   }
   if (light.level !== 'day') return false
 
-  // Fighters over a landing in their reach, relieved as each patrol turns for home.
+  // Fighters over a landing, or else a convoy, in their reach, relieved as each patrol turns for home.
   if (info.kind === 'base' && !ours.some(flight => flight.mission === 'cap' && flight.target && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) {
-    let landing: { taskForce: TaskForce; nmi: number } | undefined
-    for (const taskForce of state.taskForces) {
-      if (taskForce.side !== info.side) continue
-      const beach = taskForce.landing?.base ?? (taskForce.mission?.kind === 'invade' || taskForce.mission?.kind === 'reinforce' ? taskForce.mission.base : undefined)
-      const at = beach === undefined ? undefined : world.data.bases[beach]?.position
-      if (!at || (!taskForce.landing && distanceNmi(taskForce.position, at) > COVER_BEACH_NMI)) continue
-      const nmi = distanceNmi(info.position, taskForce.position)
-      if (!landing || nmi < landing.nmi) landing = { taskForce, nmi }
+    const reach = Math.max(0, ...ready.map(each => (each.aircraft.role === 'fighter' && each.count > 0 ? each.aircraft.radiusNmi * COVER_RADIUS_SHARE : 0)))
+    let over: { cover: ToCover; nmi: number } | undefined
+    for (const cover of toCover) {
+      if (Math.abs(cover.taskForce.position.lat - info.position.lat) * 60 > reach) continue
+      const nmi = distanceNmi(info.position, cover.taskForce.position)
+      if (nmi > reach || (over && (cover.rank > over.cover.rank || (cover.rank === over.cover.rank && nmi >= over.nmi)))) continue
+      // One field's fighters are enough over a convoy; a landing has all that reach it.
+      if (cover.rank > 0 && state.flights.some(flight => flight.mission === 'cap' && flight.target?.taskForceId === cover.taskForce.id && flight.side === info.side && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) continue
+      over = { cover, nmi }
     }
-    if (landing) {
+    if (over) {
+      const { cover, nmi } = over
       const parts: FlightPart[] = []
+      let most = cover.most
       for (const each of ready) {
-        if (each.aircraft.role !== 'fighter' || each.aircraft.radiusNmi * COVER_RADIUS_SHARE < landing.nmi) continue
-        const count = Math.ceil(each.count * COVER_SHARE)
-        if (count > 0) parts.push({ squadronId: each.squadron.id, count })
+        if (each.aircraft.role !== 'fighter' || each.aircraft.radiusNmi * COVER_RADIUS_SHARE < nmi) continue
+        const count = Math.min(most, Math.ceil(each.count * COVER_SHARE))
+        if (count <= 0) continue
+        parts.push({ squadronId: each.squadron.id, count })
+        most -= count
       }
-      const flight = parts.length > 0 ? planFlight(state, world, info.side, { mission: 'cap', parts, target: { taskForceId: landing.taskForce.id, position: { ...landing.taskForce.position } }, staff: true }) : undefined
+      const flight = parts.length > 0 ? planFlight(state, world, info.side, { mission: 'cap', parts, target: { taskForceId: cover.taskForce.id, position: { ...cover.taskForce.position } }, staff: true }) : undefined
       // Those sent are not there for a strike's escort.
       if (flight !== undefined && typeof flight !== 'string') for (const part of parts) for (const each of ready) if (each.squadron.id === part.squadronId) each.count -= part.count
     }
@@ -509,6 +546,7 @@ export function airStaff(state: SimState, world: World): void {
     if (record.airfield) fields[base.side].push(record.position)
   }
   for (const taskForce of state.taskForces) presence[taskForce.side].push(taskForce.position)
+  const toCover: Record<Side, ToCover[]> = { allies: coverWanted(state, world, 'allies'), japan: coverWanted(state, world, 'japan') }
   for (const squadrons of byHome.values()) {
     const home = (squadrons[0] as Squadron).home
     const info = homeInfo(state, world, home)
@@ -516,7 +554,7 @@ export function airStaff(state: SimState, world: World): void {
     const other: Side = info.side === 'allies' ? 'japan' : 'allies'
     // By night the staff only brings its fighters down; its searches go at first light, before the sun is up.
     const light = lightAt(state.time, info.position)
-    const near = light.level === 'day' && runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
+    const near = light.level === 'day' && runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other], toCover[info.side])
     if (near) threatened.push({ home, info, squadrons })
     else standDown(state, home, light.level !== 'day')
     if (light.level !== 'day') setCap(state, home, 0)
