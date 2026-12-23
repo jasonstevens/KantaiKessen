@@ -54,7 +54,7 @@ the truth, or the enemy's then.
      ones you commanded count double towards the 40. That is 2 to 10 MB a war, stored once however many saves the war
      has. Reports are kept for all.
 5. **The war's replay, and its speeds.** At a month a second the whole war is 44 seconds (38 from the June 1942
-   start). That speed is a time-lapse: the front moving, the lanes, the sinkings mounting, the score against
+   start). That speed is a time-lapse: the front moving, the lanes, the sinkings mounting, the war beside
    history's. It cannot show a battle, which lasts less than one frame.
    - **Recommended: six speeds, by what a second covers: 8 hours, 1 day, 3 days, 1 week, 2 weeks, 1 month.** Stop
      anywhere and step from battle to battle; open any battle's own replay from there and come back.
@@ -326,7 +326,7 @@ also how a fault could be reproduced from a save. Neither is a replay.
   | Messages told to each side | new entries of `state.messages` | each tick |
   | Ships sunk | `ship.sunk` newly set | each tick |
   | Bases changing hands | each base's holder | each hour |
-  | The score | `ledgersNow`, for the truth and for each side's knowledge | each day |
+  | The war beside history (no score: the user took the score out of the game on 23 December 2026 (`doc/simulation/war.md`)) | `ledgersNow`, for the truth and for each side's knowledge | each day |
   | Readiness and surprise | `caughtAt`, `readyAt` (`unit/taskForce.ts:116`) | on change |
 
 - **The one thing it cannot see: who hit whom.** A salvo's hits are worked out and applied inside the tick, and the

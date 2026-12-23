@@ -32,7 +32,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
    repair, refit, reinforcement and withdrawal; garrisons, invasions, construction.
 9. **Theatre AI and staff.** Estimates, operation templates, each side's priorities, staff control of the player's
    delegated forces.
-10. **The war.** Score against history, endings, the war panel; tuning from headless wars.
+10. **The war.** The war beside history, endings, the war panel; tuning from headless wars.
 11. **UI optimisation and theming.** The end step (the user's call, 5 December 2026: "an end step of
     optimising the ui", "UI optimisation and theming"). What it covers is settled with the user part by part. Built: the
     messages strip, a task force's card and sheets with their icons, the chart's icon controls, the deck grey theme,
@@ -587,7 +587,8 @@ this list when it is fixed.
       class conversions (fast transports and minesweepers).
   - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
     Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
-- **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
+- **Step 10:** the war beside history, the ending and "War" are in (`doc/simulation/war.md`, "As built"). The score is out of the
+  game, a tool for the scripts only (the user, 23 December 2026).
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
 - **Step 12:** in the chart for 271 of the 340 classes, 2,095 ships, and all but one of the merchant types (22 December 2026), with dated fits where a refit changed a ship's
