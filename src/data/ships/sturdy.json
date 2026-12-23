@@ -4,18 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-12-29",
   "joins": {
-    "date": "1944-06-03",
+    "date": "1944-06-01",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "leaves": "1945-05-18",
+  "leaves": "1945-05-25",
   "fate": {
     "kind": "survived",
     "how": "Sold July 1957, broken up"
   },
   "sources": [
     "Wikipedia, \"HMS Sturdy (P248)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Sturdy (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), patrolgrams 24 and 30, read 23 December 2026."
   ],
-  "notes": "She reached Trincomalee from Aden on 3 June 1944; she left Trincomalee for Aden and a refit at home on 18 May 1945 (uboat.net)."
+  "notes": "She is given Trincomalee on 1 June 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 25 May 1945, the last day the chart has her in harbour at Trincomalee before going home. UNSURE, for the same reason."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-09-07",
   "joins": {
-    "date": "1945-02-25",
-    "base": "colombo",
-    "fix": "recorded"
+    "date": "1945-04-01",
+    "base": "fremantle",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Solent (P262)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Solent (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31 and patrolgram 30, read 23 December 2026."
   ],
-  "notes": "She called at Colombo for fuel on 25 February 1945 on passage from Aden, and reached Trincomalee on the 27th (uboat.net)."
+  "notes": "She is given Fremantle on 1 April 1945, an estimate. She came direct from the United Kingdom with Sleuth, and Hezlet's chart begins that day with the two in harbour there; the day she came is not found. UNSURE."
 }

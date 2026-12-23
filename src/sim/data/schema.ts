@@ -318,6 +318,20 @@ export const shippingPracticeSchema = z.strictObject({
   ...sourced,
 })
 
+/** How a navy massed its carriers, from a day until its next entry. */
+export const carrierPracticeSchema = z.strictObject({
+  navy,
+  /** The day this practice came in. */
+  from: date,
+  /** The carriers in one task force or task group. */
+  group: z.number().int().min(1),
+  /** The most it sent on one operation, in as many groups. */
+  together: z.number().int().min(1),
+  /** The destroyers with a whole group. */
+  destroyers: z.number().int().min(1),
+  ...sourced,
+})
+
 export const shipSchema = z.strictObject({
   name: z.string().min(1),
   class: id,
@@ -1142,6 +1156,7 @@ export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { marches: NonNullable<ScenarioNavy['marches']>; airGroups: ScenarioAirGroup[] }
 export type RangeTable = z.infer<typeof rangeTableSchema>
+export type CarrierPractice = z.infer<typeof carrierPracticeSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
 export type SurrenderPractice = z.infer<typeof surrenderPracticeSchema>
 export type Navy = (typeof NAVIES)[number]
@@ -1154,6 +1169,7 @@ export interface GameData {
   airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
   bases: Record<string, Base>
+  carrierPractice: Record<string, CarrierPractice>
   classes: Record<string, ShipClass>
   craft: Record<string, Craft>
   crews: Record<string, Crews>
@@ -1183,6 +1199,7 @@ export const DATA_KINDS = {
   airUnits: airUnitSchema,
   aircraft: aircraftSchema,
   bases: baseSchema,
+  carrierPractice: carrierPracticeSchema,
   classes: classSchema,
   craft: craftSchema,
   crews: crewsSchema,

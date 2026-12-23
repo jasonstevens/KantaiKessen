@@ -443,7 +443,7 @@ The careers are not enough to place a ship:
 
 | Ships | Rule | `fix` |
 | --- | --- | --- |
-| Battleships, carriers of every kind, cruisers | Each from her own record for the day: Japan's from combinedfleet.com (done, 3.3); American from the Dictionary of American Naval Fighting Ships or her war diary; British from naval-history.net or uboat.net, as the 1942 files did. | `recorded`, or `estimated` with the working in the notes for a ship at sea |
+| Battleships, carriers of every kind, cruisers | Each from her own record for the day: Japan's from combinedfleet.com (done, 3.3); American from the Dictionary of American Naval Fighting Ships or her war diary; British from naval-history.net, as the 1942 files did. | `recorded`, or `estimated` with the working in the notes for a ship at sea |
 | Destroyers and escorts named in an order of battle | With the group that order of battle puts them in (3.3, 3.4). | `estimated`; notes name the order of battle and its date |
 | Japan's destroyers | Each from her own record (done for 62, 3.3). | `recorded` where the record has the day |
 | Submarines | At sea on patrol where a patrol is on record for the day (`patrolFrom` set, so the staff keeps her on station); otherwise at her squadron's base. | `estimated` |
@@ -552,6 +552,12 @@ To enter, each from the record (15.3): Majuro, Eniwetok, Kwajalein, Manus, later
 By memory Majuro served from February 1944, Eniwetok from the spring, Manus from mid-1944 and Ulithi from October;
 the days and the grades are to research. The
 bases design owns ports and how they unload; where this differs from it, it wins.
+
+**The staff needs this too** (23 December 2026). It now masses its carriers by the record (`doc/ai.md`, "Massing
+carriers"), but keeps them at harbours and fleet bases: Newcastle, Brisbane, Nouméa, Pearl Harbor. An anchorage has room for
+3,000 tons of oil and is sent none, and the tanks of one group (two Essexes, two Independences, three
+cruisers and thirteen destroyers) hold 32,000.
+Until this section is approved and built Majuro, Eniwetok, Manus and Ulithi can't be stations for them. Truk can, and is.
 
 ### 4.10 Constants
 
@@ -922,4 +928,4 @@ All read on 23 December 2026. Wikipedia pages were read as their wikitext.
   merchant tonnage by month.
 - Hata, Izawa and Shores for Japan's naval air groups; Craven and Cate, *The Army Air Forces in World War II*,
   volume IV, for the American air forces. Both in copyright in part.
-- naval-history.net and uboat.net for the British and Dominion ships, as the 1942 files used.
+- naval-history.net for the British and Dominion ships, as the 1942 files used.

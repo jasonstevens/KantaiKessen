@@ -135,9 +135,9 @@
     },
     {
       "ship": "newcastle",
-      "where": "Eastern Mediterranean: lent with other Eastern Fleet ships for the Malta convoy operation Vigorous and torpedoed in it on 15 June; she reached Bombay for repair with convoy CM 29B on 21 July.",
+      "where": "Eastern Mediterranean: lent with other Eastern Fleet ships for the Malta convoy operation Vigorous and torpedoed in it on 15 June; she reached Bombay for repair on 30 July (Mason).",
       "arrives": {
-        "date": "1942-07-21",
+        "date": "1942-07-30",
         "base": "bombay"
       }
     },
@@ -199,7 +199,7 @@
     },
     {
       "ship": "paladin",
-      "where": "Mediterranean, lent for the Malta convoy from Alexandria; she came back to the Eastern Fleet at Trincomalee on 28 January 1944 (Wikipedia, citing English 2008, p. 29; uboat.net).",
+      "where": "Mediterranean, lent for the Malta convoy from Alexandria; she came back to the Eastern Fleet at Trincomalee on 28 January 1944 (Wikipedia, citing English 2008, p. 29).",
       "arrives": {
         "date": "1944-01-28",
         "base": "trincomalee"
@@ -249,8 +249,8 @@
       "ship": "cumberland",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-03-13",
-        "base": "colombo"
+        "date": "1944-03-18",
+        "base": "trincomalee"
       }
     },
     {
@@ -273,15 +273,15 @@
       "ship": "king-george-v",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-12-12",
-        "base": "colombo"
+        "date": "1944-12-15",
+        "base": "trincomalee"
       }
     },
     {
       "ship": "anson",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-06-30",
+        "date": "1945-06-15",
         "base": "colombo"
       }
     },
@@ -289,8 +289,8 @@
       "ship": "nigeria",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-03-24",
-        "base": "colombo"
+        "date": "1944-03-27",
+        "base": "trincomalee"
       }
     },
     {
@@ -313,8 +313,8 @@
       "ship": "phoebe",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-05-19",
-        "base": "colombo"
+        "date": "1944-06-02",
+        "base": "trincomalee"
       }
     },
     {
@@ -496,7 +496,6 @@
   ],
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
-    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
     "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942.",
     "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
   ],

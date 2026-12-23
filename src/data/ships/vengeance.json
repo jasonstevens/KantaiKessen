@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1945-01-15",
   "joins": {
-    "date": "1945-06-09",
+    "date": "1945-06-15",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,8 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Vengeance (R71)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Vengeance, her dated events (uboat.net/allies/warships/ship/3245.html), read 12 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_colossus.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_colossus.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 9 June 1945, the day she entered the harbour from Aden (uboat.net). Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
+  "notes": "She is given Trincomalee on 15 June 1945, an estimate: her squadron arrived in June 1945 (the war diary), neither the day nor the port given; the middle of the month stands. UNSURE. Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
 }

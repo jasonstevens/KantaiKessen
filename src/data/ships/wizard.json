@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-03-30",
   "joins": {
-    "date": "1945-07-12",
+    "date": "1945-07-15",
     "base": "colombo",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,9 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Wizard (R72)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Wizard (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Wizard\", Service Histories of Royal Navy Warships in World War 2.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She came out with the carrier Glory from Port Tewfik, arriving at Colombo on 12 July 1945, and went on to Trincomalee on the 15th (uboat.net) and Sydney in August (Mason). Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
+  "notes": "She is given Colombo on 15 July 1945, an estimate: she was on passage out in July and at Sydney in August (Mason); the middle of July stands. UNSURE."
 }

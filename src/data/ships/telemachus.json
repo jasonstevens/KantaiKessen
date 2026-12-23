@@ -4,18 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-10-25",
   "joins": {
-    "date": "1944-06-19",
+    "date": "1944-06-16",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "leaves": "1945-05-08",
+  "leaves": "1945-04-30",
   "fate": {
     "kind": "survived",
     "how": "Scrapped"
   },
   "sources": [
     "Wikipedia, \"HMS Telemachus (P321)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Telemachus (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 29 and patrolgram 24, read 23 December 2026."
   ],
-  "notes": "She reached Trincomalee from Aden on 19 June 1944; she left Trincomalee for Aden and a refit at home on 8 May 1945 (uboat.net)."
+  "notes": "She is given Trincomalee on 16 June 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 30 April 1945: she gave up a patrol from Fremantle about 20 March 1945, was repaired at Darwin and went by Trincomalee home to refit (Hezlet); the end of April is allowed for it. UNSURE."
 }

@@ -244,7 +244,7 @@ export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mi
     side: taskForce.side, at: raid ? taskForce.position : at, from: taskForce.position, arrive, leave: arrive + (oneNight ? ONE_NIGHT_SECONDS : SECONDS_PER_DAY), risk,
     speedKnots: oneNight ? Math.max(BARRIER_KNOTS, taskForce.speedKnots) : BARRIER_KNOTS,
     ships: typesOfShips(world, [taskForce, ...others].flatMap(each => each.shipIds.map(id => ({ id })))),
-    ...(raid && { carrierFighters: fightersAboard(state, world, taskForce.shipIds.map(id => ({ id }))) }),
+    ...(raid && { carrierFighters: fightersAboard(state, world, [taskForce, ...others].flatMap(each => each.shipIds.map(id => ({ id })))) }),
   })
   if (weighing.odds !== undefined && weighing.odds < NEED[risk] * STAY_SHARE) return `the enemy near it is now believed too strong (worth ${weighing.theirs} to its ${weighing.ours})`
   return undefined

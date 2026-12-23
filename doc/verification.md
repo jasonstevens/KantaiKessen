@@ -1591,6 +1591,63 @@ each held landing's enemy ships as believed against those truly there, and both 
 - **The staff's looks are rarer still**: nought or one an Allied war. It looks where a guess holds a plan, and fewer do.
 - The December wars were not run again.
 
+### Carriers massed, screens sent and carriers covered on their way (23 December 2026)
+
+Four wars from the beginning to 31 December 1944, the computer playing both sides, with the changes of `ai.md` ("Massing carriers", "A screen for
+every heavy ship", "Forward to the front"), on f76b756f, which has harbour scouting put right, overland marches and surrender. The controls are three
+earlier wars on b467ee12, which has none of these; the December one was stopped in May 1943. So the difference is of all that came between, not of the carriers alone.
+Four wars show faults, not balance.
+
+| | June 1 | June 2 | June 3 | December 1 | Control, June 1 | Control, June 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bases the Allies took in history by the day, and taken in the war: end of 1943 (21) | 12 | 12 | 9 | 6 | 10 | 10 |
+| End of June 1944 (32) | 20 | 18 | 19 | 21 | 14 | 16 |
+| End of 1944 (42; controls to 4 December, 40) | 27 | 30 | 29 | 32 | 15 | 21 |
+| Of those, still held at the end | 16 | 24 | 16 | 32 | 8 | 8 |
+| Days after history's, the middle one | 12 | 9 | 29 | 38 | 8 | 37 |
+| Standing, Japan ahead, all losses: September 1942 | 4 | -10 | 13 | 14 | -1 | -9 |
+| December 1942 | 6 | -31 | 29 | 10 | 13 | -1 |
+| March 1943 | -5 | -34 | 29 | 14 | 26 | 4 |
+| June 1943 | 12 | -31 | 42 | 29 | 17 | 7 |
+| September 1943 | 32 | -30 | 71 | 41 | 27 | 17 |
+| December 1943 | 53 | 28 | 116 | 70 | 50 | 55 |
+| March 1944 | 108 | 86 | 170 | 83 | 76 | 87 |
+| June 1944 | 166 | 155 | 250 | 124 | 125 | 157 |
+| September 1944 | 202 | 184 | 286 | 166 | 158 | 201 |
+| December 1944 | 303 | 281 | 392 | 294 | | |
+| Fleet and light carriers lost, Allied and Japanese | 2, 2 | 9, 4 | 1, 0 | 7, 1 | 3, 0 | 2, 0 |
+| Battleships and battlecruisers lost | 0, 0 | 1, 5 | 4, 1 | 2, 4 | 1, 3 | 1, 2 |
+
+Days on which a carrier's strike reached an enemy force with carriers: June 1 none; June 2 on 10 February, 15 March and 18 August 1944 (both sides that day); June 3
+on 2, 3 and 6 December 1944; December 1 on 7 and 8 July and 17 October 1944. One was the Allies', all the rest Japan's. The controls were not measured for it.
+
+- **More bases are taken, and the Marianas are reached** in all four wars, where the controls took 15 and 21 of 40. Many are lost again: in June 1 and 3 eleven and thirteen of them.
+- **The standing is no better.** It runs against history, in which Japan's fleet was sunk in 1944. Here it is not: Japan lost 7 carriers in four wars.
+- **What holds landings now is men, not carriers.** Of the entries for Allied landings held from July 1944, 613 of 679 in June 1 and 1,602 of 1,679 in June 3 were for men.
+  In December 1 at the end of 1943, 826 men could be brought together for the Solomons, while some 670,000 lay at Allied bases, most in India, Australia, New Zealand and Hawaii.
+- **Japan's battle fleet lies at Truk and is not attacked there.** Eight battleships lay there from June to December 1944 in June 1 and 3, and no carrier raid went to Truk in any of the four wars.
+  A raid is made on the nearest airfield, and nobody asks for a look at Truk, as a look is sent only for a plan that waits on one.
+- **Eighteen of the 19 Allied carriers lost had been hit by torpedoes alone**, most on passage or standing off a base. Four went within a hundred or so miles of Milne Bay in 15 days of
+  October 1943 (June 2), at least two of them from groups of one. The staff sent the next to the same water: it doesn't learn from a loss to a submarine. That was not wise. The nineteenth, Indomitable,
+  went to Saipan alone with two destroyers, which was no wiser. The two lost from groups of four with a full screen (Essex-class Yorktown and Wasp, December 1) were fair risks.
+
+The opening, 300 days from 8 June 1942 and 100 from 8 December 1941; before is main at 3ebf82ad, after is f76b756f:
+
+| | June 1 | June 2 | June 3 | December 1 | December 2 | December 3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standing, all losses: before | 21 | 13 | -11 | -14 | -16 | 24 |
+| After | -6 | -34 | 32 | 3 | -28 | -14 |
+| Bases changing hands to the Allies and to Japan: before | 3, 14 | 3, 15 | 2, 15 | 0, 51 | 0, 48 | 0, 52 |
+| After | 5, 16 | 6, 16 | 6, 18 | 0, 50 | 0, 49 | 0, 48 |
+| Guadalcanal taken by the Allies: before | 19 August | 19 August | 19 August | | | |
+| After | 28 August | 21 August | 20 August | | | |
+| Singapore taken by Japan: before | | | | 7 February | 8 February | 2 March |
+| After | | | | never, in the whole war | 9 February | 15 February |
+| Carriers lost, Allied and Japanese: before | 1, 0 | 0, 0 | 1, 1 | 1, 0 | 1, 0 | 1, 0 |
+| After | 0, 0 | 1, 1 | 0, 0 | 2, 0 | 1, 1 | 1, 1 |
+| Capital ships lost: before | 0, 0 | 2, 0 | 1, 3 | 0, 0 | 1, 1 | 3, 0 |
+| After | 0, 0 | 0, 4 | 3, 1 | 0, 0 | 0, 1 | 2, 0 |
+
 ### Submarines against fast forces (23 December 2026)
 
 In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart

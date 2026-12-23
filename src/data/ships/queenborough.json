@@ -4,9 +4,9 @@
   "navy": "australia",
   "commissioned": "1942-12-10",
   "joins": {
-    "date": "1944-03-09",
+    "date": "1944-03-15",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -19,8 +19,10 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Queenborough (G30)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMS Queenborough\" (uboat.net/allies/warships/ship/4501.html): commissioned 10 December 1942; in the Atlantic and Mediterranean in 1943; sailed from Aden 1 March 1944 escorting HMS Maidstone and arrived at Trincomalee on the 9th; to Aden with HMS Howe 24-28 July 1944, back at Colombo 3 August; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 29 October 1945. Her commissioning day was 15 September 1942 in this file; 10 December 1942 is uboat.net's and Wikipedia's.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Quilliam\", read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1944, read 23 December 2026.",
+    "Wikipedia, \"HMAS Queenborough (G30)\": her commissioning day, 10 December 1942."
   ],
-  "notes": "Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given Trincomalee on 15 March 1944, an estimate: she came out in March with Quilliam, and was at sea with the Eastern Fleet on the 21st for Operation Diplomat; the middle of the month stands. UNSURE."
 }

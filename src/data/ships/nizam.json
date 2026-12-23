@@ -14,8 +14,9 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Nizam (G38)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMAS Nizam\" (uboat.net/allies/warships/ship/4476.html): docked at Alexandria on 8 December 1941; Addu Atoll 21 January 1942 with Force L, Trincomalee 2 February; left Bombay 14 May 1942 for Kilindini and Alexandria (7 June) for Operation Vigorous; back at Colombo 28 July 1942, out again for Kilindini 4 August; Melbourne for refit 18 August 1943 by Diego Garcia (4 August); Colombo 17 November, out again for Kilindini 20 November, back at Trincomalee 10 January 1944; the British Pacific Fleet in 1945, off Japan on 15 August.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1942 and 1943, read 23 December 2026. Trincomalee on 2 February 1942; at Bombay to dock from 20 April, the Seychelles on 18 May and Kilindini on the 21st; Colombo with Force A on 28 July, left it on 4 August; Diego Garcia and Geraldton (13 August 1943) for a refit at Melbourne; Colombo on 17 November, left it for Kilindini on the 20th.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMAS Nizam\", read 23 December 2026."
   ],
-  "notes": "Out of the chart from 4 August 1942 to about 4 August 1943 (Madagascar, South Africa; at Addu Atoll 11-13 February 1943) and 20 November 1943 to 10 January 1944, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Out of the chart from 4 August 1942 to early August 1943 (Madagascar, South Africa) and 20 November 1943 to January 1944, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }
