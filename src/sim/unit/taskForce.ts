@@ -133,8 +133,8 @@ export interface TaskForce {
   cargo?: Cargo
   /** A convoy the staff runs: where it loaded, where it is bound, whether it is fuelling there after unloading, and whether it is coming back. */
   convoy?: { from: string; to: string; back?: boolean; topUp?: true }
-  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first. */
-  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean }
+  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is to leave it, and `then` where she goes on to. */
+  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean; leaves?: number; then?: { centre: Position; leaves?: number } }
   /** When a submarine force last attacked: it is held down for a while after. */
   attackedAt?: number
   /** When a submarine last fired on this force: it is alert for some hours after. */

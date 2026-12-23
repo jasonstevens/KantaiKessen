@@ -208,7 +208,7 @@ function openOrders(state: SimState, world: World, forces: GameData['scenarios']
 
 /**
  * Submarines at sea when the war opens are the staff's, as if it had sailed them (`dayOfPatrols`): on patrol where they
- * are, or where they were bound, until their time is up; or on their way back to the base they were bound for.
+ * are, or where they were bound, until the day they left by the record or their time is up; or on their way back to the base they were bound for.
  */
 function openPatrols(state: SimState, world: World, forces: GameData['scenarios'][string]['forces']): void {
   for (const [index, force] of forces.entries()) {
@@ -217,7 +217,7 @@ function openPatrols(state: SimState, world: World, forces: GameData['scenarios'
     if (boats?.submerged === undefined || home === undefined) continue
     const centre = typeof force.boundFor === 'object' ? force.boundFor : boats.position
     boats.staff = true
-    boats.patrol = { centre: { ...centre }, radiusNmi: PATROL_RADIUS_NMI, targets: boats.side === 'japan' ? 'warships' : 'merchants', home, ...(typeof force.boundFor === 'string' && { back: true }) }
+    boats.patrol = { centre: { ...centre }, radiusNmi: PATROL_RADIUS_NMI, targets: boats.side === 'japan' ? 'warships' : 'merchants', home, ...(typeof force.boundFor === 'string' && { back: true }), ...(force.patrolUntil !== undefined && { leaves: timeOfDate(force.patrolUntil) }), ...(force.patrolThen && { then: { centre: { ...force.patrolThen.position }, ...(force.patrolThen.until !== undefined && { leaves: timeOfDate(force.patrolThen.until) }) } }) }
     openSubmerged(state, world.data, boats)
     if (boats.patrol.back) continue
     // The record's speed is that of a boat keeping her station: she goes home at the speed the staff sails one.

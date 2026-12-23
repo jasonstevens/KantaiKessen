@@ -40,7 +40,7 @@ import type { LandMask } from './world/landMask.ts'
  * guns, fields, ground and unloading, and 37 was theirs before the two were joined); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 40
+export const STATE_FORMAT = 41
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

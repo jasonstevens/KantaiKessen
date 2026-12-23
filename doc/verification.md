@@ -1405,7 +1405,7 @@ faults, not balance.
 - **Raids**: 3 carriers lost on 58 raids, where it was 15 on 80. The three left were lost to bombs: Akagi, and Junyo and Hosho off
   Midway, where the staff believed nothing was flying until it was struck.
 - **Submarines still sink most carriers.** Of the 19 lost after the mends 16 were hit by torpedoes alone, most on passage and within
-  200 miles of Pearl Harbor or Nouméa. That is the submarines' rules and not the staff's raids, and was left alone.
+  200 miles of Pearl Harbor or Nouméa. That is the submarines' rules and not the staff's raids, and was left alone here (mended since: the next section).
 - **Runs in December**: 128 of 151 get there, where 40 of 114 did. How many sail still differs much from war to war, and that is not a fault in
   itself: before the mends, in seed 2, the long siege was Penang, for 166 days, where both sides had fighters and so neither held the day.
 - **Manila is not attacked in two of three December wars.** Traced and mended: the next section.
@@ -1451,6 +1451,71 @@ each; the days are those the base fell on, before and after. Six seeds show faul
   no steady shift, and does not rule out one towards Japan. **Open**: the 300-day rise has no
   cause found, and seeds 4 to 9 were not run past day 120.
 - **Cost**: 14 days of December take 67.7 s of processor time, where it was 76.8.
+
+### Submarines against fast forces (23 December 2026)
+
+In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart
+link by link, each set against recorded attacks, before anything was changed. The records are combinedfleet.com's tabular records of
+movement, of some thirty Japanese boats and of the carriers attacked, and JANAC's list at ibiblio.org for ships sunk; "judgement" marks what
+is not from them. What the rules are now is in `simulation/submarines.md`.
+
+| Link | The record | Before | After |
+| --- | --- | --- | --- |
+| Coming in touch: how wide a lane a boat finds a carrier force at 16 knots in | some 5 to 8 miles (judgement, from about 20 contacts off Hawaii, December and January 1941-42, and in the Solomons, August and September 1942) | 60 miles: nothing had to be found | 20 miles |
+| Of those found, fired on | 4 of about 20 | 6 in 100 | 16 in 100 |
+| So, the lane a carrier force is fired on in | 1 to 1.6 miles (judgement, from the two above) | 3.3 miles | 3.3 miles |
+| Torpedoes that struck, duds too | about 107 fired at carriers under way in 21 attacks, 18 or 19 in 100 struck | 21 in 100 | 20 in 100 |
+| Attacks with a hit | 10 of 21 | 75 in 100 | 51 in 100 |
+| What the hits do | Saratoga hit once and once, Wasp sunk by two or three | not touched: a carrier often capsizes on two to four hits | the same |
+| Boats lost to an attack on a carrier force | not worked out from the record | 20 in 100 | 18 in 100 |
+
+"Before" and "after" are `scripts/submarineBench.ts`: 4,000 passes of an American carrier force past one boat on her station, a day of 1942 for each.
+The other forces, and the lane each is fired on in:
+
+| Force | Before | After |
+| --- | --- | --- |
+| American carriers, 25 knots | 1.6 miles | 2.2 miles |
+| Japanese carriers, 16 knots | 3.4 miles | 1.8 miles |
+| Allied convoy, 9 knots | 50.8 miles | 18.3 miles |
+| Japanese convoy, 9 knots | 50.9 miles | 21.3 miles |
+
+**At fault, and mended**
+
+- A boat had a chance at any force within 40 miles whether or not she could have known of it, and each boat of a cluster had her own. She now has to
+  find it, and get to where it will pass.
+- Forces lying in Pearl Harbor and Nouméa were attacked at no knots from up to 39 miles off, and one lying stopped was tried for every hour. None in
+  its own port is attacked now.
+- Torpedoes hit one by one, so nearly every attack had a hit. The rate for a torpedo was right and is as it was; a spread now runs true or wide as one.
+- All of the boats round Oahu stayed there 30 days. By the record nine were sent to the west coast by 14 December and twelve more had left by the
+  17th; they now leave when they left (`patrolUntil`, `patrolThen`), as do those of Malaya and of June 1942.
+- Boats ran dry coming home, 31 of them by the 60th day of a June war, and lay at sea for the rest of it. Under water they were charged oil for the
+  surface speed they were ordered, and they turned back at two fifths of their fuel however far they had to go.
+
+**Wars** (`scripts/submarineWatch.ts`), seeds 1, 2 and 3. Three seeds show faults, not balance.
+
+| | December 1941, 120 days: before | After | Recorded | June 1942, 200 days: before | After | Recorded |
+| --- | --- | --- | --- | --- | --- | --- |
+| Allied carriers attacked by submarines | 8, 9, 5 | 1, 5, 1 | 1 | 5, 5, 2 | 2, 1, 2 | 3 |
+| Allied carriers sunk by them | 2, 3, 2 | 1, 0, 0 | 0 | 3, 3, 1 | 1, 0, 0 | 1 |
+| Japanese carriers sunk by them | 0, 0, 2 | 0, 0, 0 | 0 | 0, 0, 0 | 1, 0, 0 | 0 |
+| Allied merchant ships sunk by them | 18, 11, 16 | 20, 18, 15 | not found | 43, 60, 50 | 32, 25, 34 | not found |
+| Japanese merchant ships sunk by them | 27, 26, 41 | 36, 18, 14 | about 17 | 14, 22, 17 | 19, 18, 20 | 110 to 120 (an estimate) |
+| Other Allied warships sunk by them | 11, 6, 6 | 3, 3, 0 | not counted | 7, 6, 4 | 1, 0, 3 | not counted |
+| Other Japanese warships sunk by them | 8, 13, 7 | 5, 5, 3 | 2 | 1, 1, 1 | 0, 1, 2 | 8 |
+| Japanese submarines lost | 8, 4, 5 | 2, 5, 2 | 7 | 4, 3, 3 | 4, 5, 1 | 10 |
+| Allied submarines lost | 2, 2, 5 | 3, 24, 3 | 12 | 0, 1, 0 | 1, 0, 2 | 3 |
+| Allied submarines on station, on an average day | 39, 37, 36 | 40, 31, 41 | | 21, 20, 21 | 38, 38, 39 | |
+
+**Still wrong**
+
+- American boats sink about a sixth of the Japanese shipping they did from June to December 1942, with twice as many on station as before. They find
+  some 200 forces in a war and fire on 80 to 90, and the Mark 14 fails as it did. No class carries radar, which may be
+  part of it; that was not tried.
+- Japan's boats are lost at a third to a half of the record. Aircraft don't hunt submarines.
+- A carrier force is still fired on over two or three times the width of sea the record suggests, though few contacts are on record to say so.
+- The 24 Allied boats of December, seed 2, were not lost to these rules. Seven were sent from Manila Bay on the surface in one force with its other ships
+  and caught by aircraft, and eleven lay in Subic Bay under siege and were bombed there. That is the staff's evacuation of a port.
+- In December American carriers are now lost to aircraft and other torpedoes in the Java Sea (four in the three wars), where the staff sends them.
 
 ### Bases (22 December 2026)
 

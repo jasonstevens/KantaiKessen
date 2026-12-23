@@ -535,11 +535,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-09",
       "ships": [
         "i-1"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Her patrol area was the westernmost of the three in Kauai Channel, between Oahu and Kauai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-1.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Her patrol area was the westernmost of the three in Kauai Channel, between Oahu and Kauai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-1.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-2, Kauai Channel",
@@ -550,11 +551,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-09",
       "ships": [
         "i-2"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She reached her sector of Kauai Channel that day, between I-1 and I-3. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-2.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She reached her sector of Kauai Channel that day, between I-1 and I-3. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-2.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-3, eastern Kauai Channel",
@@ -565,11 +567,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-09",
       "ships": [
         "i-3"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She reached the easternmost sector of Kauai Channel that day. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-3.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She reached the easternmost sector of Kauai Channel that day. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-3.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-4, north-east of Oahu",
@@ -580,11 +583,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-09",
       "ships": [
         "i-4"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the north-east coast of Oahu, next to I-6. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-4.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the north-east coast of Oahu, next to I-6. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-4.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-5, north of Molokai",
@@ -595,11 +599,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-09",
       "ships": [
         "i-5"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North of Molokai, next to I-6. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-5.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North of Molokai, next to I-6. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-5.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-6, Kaiwi Channel",
@@ -610,11 +615,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-12",
       "ships": [
         "i-6"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the northern entrance of Kaiwi (Molokai) Channel, between I-4 and I-5. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-6.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the northern entrance of Kaiwi (Molokai) Channel, between I-4 and I-5. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-6.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-7, north of Oahu",
@@ -625,11 +631,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1942-01-09",
       "ships": [
         "i-7"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of Submarine Squadron 2, whose boats lay north-east and north-west of Oahu: north of the island. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-7.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of Submarine Squadron 2, whose boats lay north-east and north-west of Oahu: north of the island. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-7.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-8, north-west of Oahu",
@@ -655,11 +662,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 42.8,
+          "lon": -125.2
+        },
+        "until": "1941-12-22"
+      },
       "ships": [
         "i-9"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of Submarine Squadron 1, north of Oahu, in a line with I-15, I-17 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-9.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of Submarine Squadron 1, north of Oahu, in a line with I-15, I-17 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-9.htm). Ordered to the west coast of the United States on that day and stationed off Cape Blanco, the place there an estimate; she left it on the day given. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-10, south of Hawaii",
@@ -670,11 +685,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-12",
+      "patrolThen": {
+        "position": {
+          "lat": 32.6,
+          "lon": -118.0
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-10"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She came within 1,300 miles south of Oahu that day, after looking into Suva and Pago Pago, and two nights later was at 8N 152W. The position is 1,300 miles south of Oahu. combinedfleet.com, tabular record of movement (I-10.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She came within 1,300 miles south of Oahu that day, after looking into Suva and Pago Pago, and two nights later was at 8N 152W. The position is 1,300 miles south of Oahu. combinedfleet.com, tabular record of movement (I-10.htm). Ordered to the west coast of the United States on that day and stationed off San Diego, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-15, north of Oahu",
@@ -685,11 +708,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 37.7,
+          "lon": -123.6
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-15"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North of Oahu, in a line with I-9, I-17 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-15.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North of Oahu, in a line with I-9, I-17 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-15.htm). Ordered to the west coast of the United States on that day and stationed west of the Farallon Islands, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-16, west of Lanai",
@@ -700,11 +731,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-12",
       "ships": [
         "i-16"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget seven miles off Pearl Harbor at 00:42 and went to wait for it west of Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-16.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget seven miles off Pearl Harbor at 00:42 and went to wait for it west of Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-16.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-17, north-east of Oahu",
@@ -715,11 +747,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 40.4,
+          "lon": -125.0
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-17"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North-east of Oahu, in a line with I-9, I-15 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-17.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North-east of Oahu, in a line with I-9, I-15 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-17.htm). Ordered to the west coast of the United States on that day and stationed off Cape Mendocino, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-18, south of Lanai",
@@ -730,11 +770,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-12",
       "ships": [
         "i-18"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 02:15 and waited for it with the others off Lanai until the 9th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-18.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 02:15 and waited for it with the others off Lanai until the 9th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-18.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-19, north-east of Oahu",
@@ -745,11 +786,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 33.5,
+          "lon": -118.7
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-19"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She was 110 miles north-east of Oahu during the attack, and was sent after 10:40 towards a station 300 miles east of Maui. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-19.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She was 110 miles north-east of Oahu during the attack, and was sent after 10:40 towards a station 300 miles east of Maui. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-19.htm). Ordered to the west coast of the United States on that day and stationed off San Pedro, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-20, south of Lanai",
@@ -760,11 +809,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-12",
       "ships": [
         "i-20"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 02:57 and waited for it with the others south of Lanai until the 9th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-20.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 02:57 and waited for it with the others south of Lanai until the 9th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-20.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-21, north of Oahu",
@@ -775,11 +825,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 34.4,
+          "lon": -121.1
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-21"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Sent on ahead of the carriers, then assigned to patrol north of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-21.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Sent on ahead of the carriers, then assigned to patrol north of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-21.htm). Ordered to the west coast of the United States on that day and stationed off Point Arguello, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-22, west of Lanai",
@@ -790,11 +848,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-11",
       "ships": [
         "i-22"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of the Special Attack Unit; she launched her midget nine miles off Pearl Harbor at 01:16 and went to wait for it off Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-22.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of the Special Attack Unit; she launched her midget nine miles off Pearl Harbor at 01:16 and went to wait for it off Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-22.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-23, north of Hawaii",
@@ -805,11 +864,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-11",
+      "patrolThen": {
+        "position": {
+          "lat": 36.7,
+          "lon": -122.6
+        },
+        "until": "1941-12-22"
+      },
       "ships": [
         "i-23"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. With the carriers that day; ordered to the Advance Force and an area north of Hawaii. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-23.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. With the carriers that day; ordered to the Advance Force and an area north of Hawaii. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-23.htm). Ordered to the west coast of the United States on that day and stationed off Monterey Bay, the place there an estimate; she left it on the day given. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-24, west of Lanai",
@@ -820,11 +887,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-09",
       "ships": [
         "i-24"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 03:33 and waited for it that evening off Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-24.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 03:33 and waited for it that evening off Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-24.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-25, north-east of Oahu",
@@ -835,11 +903,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 46.2,
+          "lon": -124.8
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-25"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. The easternmost station of the line north-east of Oahu, next to I-17. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-25.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. The easternmost station of the line north-east of Oahu, next to I-17. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-25.htm). Ordered to the west coast of the United States on that day and stationed off the Columbia River, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-26, between Hawaii and San Francisco",
@@ -850,11 +926,19 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-14",
+      "patrolThen": {
+        "position": {
+          "lat": 48.3,
+          "lon": -125.4
+        },
+        "until": "1941-12-27"
+      },
       "ships": [
         "i-26"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She sank the Cynthia Olson that morning, which went down at 33-42N, 145-29W; she left her sinking about two hours after opening fire. Kept at that place, no later fix being given. combinedfleet.com, tabular record of movement (I-26.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She sank the Cynthia Olson that morning, which went down at 33-42N, 145-29W; she left her sinking about two hours after opening fire. Kept at that place, no later fix being given. combinedfleet.com, tabular record of movement (I-26.htm). Ordered to the west coast of the United States on that day and stationed off Cape Flattery, the place there an estimate; the boats there were short of fuel and their shelling of the coast given up on 27 December. (combinedfleet.com, her tabular record of movement.)"
     },
     {
       "name": "I-168, south-west of Oahu",
@@ -865,11 +949,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-168"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-68. 25 to 50 miles south-west of Oahu; ordered in to the harbour entrance on the 8th to look for the midgets' crews. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-168.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-68. 25 to 50 miles south-west of Oahu; ordered in to the harbour entrance on the 8th to look for the midgets' crews. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-168.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-169, south of Oahu",
@@ -880,11 +965,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-169"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-69. South-west of Oahu with I-68; off Barbers Point that night. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-169.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-69. South-west of Oahu with I-68; off Barbers Point that night. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-169.htm). The day she left her station is worked out from her return to Kwajalein on 27 or 28 December, with I-68, which left on the 17th (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-70, off Pearl Harbor",
@@ -910,11 +996,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-171"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-71. 25 to 50 miles south-east of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-171.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-71. 25 to 50 miles south-east of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-171.htm). The day she left her station is worked out from her return to Kwajalein on 27 or 28 December, with I-68, which left on the 17th (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-172, off Pearl Harbor",
@@ -925,11 +1012,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-172"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-72. Off the entrance of Pearl Harbor, between I-73 and I-70. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-172.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-72. Off the entrance of Pearl Harbor, between I-73 and I-70. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-172.htm). The day she left her station is worked out from her return to Kwajalein on 27 or 28 December, with I-68, which left on the 17th (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-73, off Pearl Harbor",
@@ -940,11 +1028,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-73"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the entrance of Pearl Harbor. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-73.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the entrance of Pearl Harbor. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-73.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-174, south of Niihau",
@@ -955,11 +1044,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-174"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-74. South of Niihau, to pick up airmen. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-174.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-74. South of Niihau, to pick up airmen. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-174.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-175, south-west of Oahu",
@@ -970,11 +1060,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "kwajalein",
+      "patrolUntil": "1941-12-17",
       "ships": [
         "i-175"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-75. 25 to 50 miles south-west of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-175.htm)."
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-75. 25 to 50 miles south-west of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-175.htm). The day she left her station is worked out from her shelling of Palmyra on 24 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-121, off Johore Strait",
@@ -985,11 +1076,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-10",
       "ships": [
         "i-121"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She laid mines north-east of Singapore on the 7th and then patrolled off the eastern entrance of Johore Strait; back at Camranh Bay on the 12th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-121.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She laid mines north-east of Singapore on the 7th and then patrolled off the eastern entrance of Johore Strait; back at Camranh Bay on the 12th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-121.htm). The day she left her station is worked out from her arrival at Camranh Bay on 12 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-122, off Johore Strait",
@@ -1000,11 +1092,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-12",
       "ships": [
         "i-122"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She laid mines north-east of Singapore on the 7th and then patrolled off the eastern entrance of Johore Strait with I-121. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-122.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She laid mines north-east of Singapore on the 7th and then patrolled off the eastern entrance of Johore Strait with I-121. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-122.htm). The day she left her station is worked out from her arrival at Camranh Bay on 14 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-123, for Camranh Bay",
@@ -1030,11 +1123,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-12",
       "ships": [
         "i-124"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She mined the approaches of Manila Bay on the 7th and went to an area south-west of Lubang Island, to report the weather and pick up airmen. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-124.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She mined the approaches of Manila Bay on the 7th and went to an area south-west of Lubang Island, to report the weather and pick up airmen. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-124.htm). The day she left her station is worked out from her arrival at Camranh Bay on 14 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-153, north of the Anambas",
@@ -1045,11 +1139,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-18",
       "ships": [
         "i-153"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-53. A station north of the Anambas Islands from the 7th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-153.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-53. A station north of the Anambas Islands from the 7th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-153.htm). The day she left her station is worked out from her arrival at Camranh Bay on 20 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-154, north-east of Kuantan",
@@ -1060,11 +1155,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-18",
       "ships": [
         "i-154"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-54. A patrol line north-east of Kuantan with I-55. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-154.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-54. A patrol line north-east of Kuantan with I-55. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-154.htm). The day she left her station is worked out from her arrival at Camranh Bay on 20 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-155, east of Kuantan",
@@ -1075,11 +1171,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-18",
       "ships": [
         "i-155"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-55. A patrol line east of Kuantan with the rest of Submarine Division 18. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-155.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-55. A patrol line east of Kuantan with the rest of Submarine Division 18. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-155.htm). The day she left her station is worked out from her arrival at Camranh Bay on 20 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-156, east of Malaya",
@@ -1090,11 +1187,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-18",
       "ships": [
         "i-156"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-56. Off the east coast of Malaya, where she attacked a Dutch submarine on the 7th; on the 11th she was at 5-08N, 104-32E. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-156.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-56. Off the east coast of Malaya, where she attacked a Dutch submarine on the 7th; on the 11th she was at 5-08N, 104-32E. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-156.htm). The day she left her station is worked out from her arrival at Camranh Bay on 20 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-157, off Trengganu",
@@ -1105,11 +1203,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-18",
       "ships": [
         "i-157"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-57. In the patrol line off Trengganu with I-58, I-62, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-157.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-57. In the patrol line off Trengganu with I-58, I-62, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-157.htm). The day she left her station is worked out from her arrival at Camranh Bay on 20 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-158, off Trengganu",
@@ -1120,11 +1219,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-18",
       "ships": [
         "i-158"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-58. In the patrol line off Trengganu with I-57, I-62, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-158.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-58. In the patrol line off Trengganu with I-57, I-62, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-158.htm). The day she left her station is worked out from her arrival at Camranh Bay on 20 December (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-162, off Trengganu",
@@ -1135,11 +1235,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-24",
       "ships": [
         "i-162"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-62. In the patrol line off Trengganu with I-57, I-58, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-162.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-62. In the patrol line off Trengganu with I-57, I-58, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-162.htm). The day she left her station is worked out from her arrival at Camranh Bay on 27 December, with I-66, which left on the 24th (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-164, off Trengganu",
@@ -1150,11 +1251,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-24",
       "ships": [
         "i-164"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-64. The easternmost place in the patrol line off Trengganu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-164.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-64. The easternmost place in the patrol line off Trengganu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-164.htm). The day she left her station is worked out from her arrival at Camranh Bay on 27 December, with I-66, which left on the 24th (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-165, off Trengganu",
@@ -1165,11 +1267,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-24",
       "ships": [
         "i-165"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-65. About 50 miles east of Trengganu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-165.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-65. About 50 miles east of Trengganu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-165.htm). The day she left her station is worked out from her arrival at Camranh Bay on 27 December, with I-66, which left on the 24th (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "I-166, off Trengganu",
@@ -1180,11 +1283,12 @@
       },
       "speedKnots": 5,
       "patrolFrom": "cam-ranh-bay",
+      "patrolUntil": "1941-12-24",
       "ships": [
         "i-166"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-66. In the patrol line off Trengganu with I-57, I-58, I-62 and I-64. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-166.htm)."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-66. In the patrol line off Trengganu with I-57, I-58, I-62 and I-64. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-166.htm). Left her station on that day (combinedfleet.com, her tabular record of movement)."
     },
     {
       "name": "RO-64 and RO-68, off Howland",
