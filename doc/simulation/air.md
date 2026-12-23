@@ -308,7 +308,7 @@ Carriers, floatplanes and flying boats are as they were.
 | A cruiser off Kota Bharu, 8 December 1941 | 7 Vildebeests, Kota Bharu | torpedoes; avoided | [Malt] |
 | Enterprise and Chester, 1 February 1942 | 7 and 8 from the Marshalls | bombs, no hits | [CN] |
 | Makassar Strait, 4 February 1942 | 60, Kendari | bombs | Wikipedia, "Battle of Makassar Strait" |
-| Exeter's force, 15 February 1942 | 23 and 27 G3Ms, 17 G4Ms | bombs, no hits | pacificwrecks.com, "Gaspar Strait Sortie" |
+| Exeter's force, 15 February 1942 | 23 and 27 G3Ms, 17 G4Ms | bombs from height; the G4Ms' weapon is not said; no hits | Wikipedia, "HMS Exeter (68)" |
 | Lexington, 20 February 1942 | 17 G4Ms, Rabaul | bombs, "since Type 91 aerial torpedoes had not yet arrived"; no hits | [Wk-4] |
 | Langley, 27 February 1942 | 16 G4Ms | bombs, 5 hits | Wikipedia, "Takao Air Group" |
 | Crace's cruisers, 7 May 1942 | 12 G4Ms, Rabaul | torpedoes, no hits | [Wk-4] |
@@ -343,8 +343,9 @@ arm had no torpedo aircraft (*Proceedings*, 1950). The 22nd Bombardment Group's 
   torpedoes on where ships worth them have been reported in reach since the day before.
 - **Who gets them**: the largest squadrons first, by sections of three; the rest of the strike goes with bombs, as at Force Z.
 
-A strike of 85 from Saigon on Force Z, thirty times over: 8.6 torpedo hits (12.1 when all took torpedoes; 8 on the day). Repulse is sunk in 70% (80% before) and
-Prince of Wales in 13% (27% before). She was left afloat after four to six hits as often as not before this too: that is the damage model's, not the strike's.
+A strike of 85 from Saigon on Force Z, thirty times over: 8.6 torpedo hits (12.1 when all took torpedoes; 8 on the day). Repulse was sunk in 70% (80% before) and
+Prince of Wales in 13% (27% before). Measured again on 24 December 2026, with another bench: 8.6 hits, Repulse sunk in 50% and Prince of Wales in 17%, the same before and after hits could fall
+on the ends of a ship and throw a shaft (`doc/torpedo-damage-design.md`). Prince of Wales is left afloat after four hits as a rule: that is the damage model's, not the strike's.
 
 **Bombs from height** needed no change: the attacks on ships at sea in `carrier-battles-record.md` make 4 hits by 225 aircraft where the model expects 4.6.
 

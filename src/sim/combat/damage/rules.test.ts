@@ -3,7 +3,7 @@ import { timeFromGmt } from '../../core/clock.ts'
 import { createState, type ShipDamage, type ShipState, type SimState } from '../../state.ts'
 import { fixWeather } from '../../world/weather.ts'
 import { loadWorld } from '../../world/testWorld.ts'
-import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, repairBill, stability } from '../damage.ts'
+import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, repairBill, stability, torpedoAlong } from '../damage.ts'
 import { repairDays } from '../../logistics/supply.ts'
 import { type Compartment, type ShipModel, type SystemKind, deckOf } from '../shipModel.ts'
 import { damageControlOf } from '../crews.ts'
@@ -172,6 +172,61 @@ describe('a torpedo', () => {
       run(each, 3600, 60)
       return each.ship.sunk !== undefined
     })).toBe(0)
+  })
+
+  it('that nothing aimed strikes her anywhere, the ends as often as the middle', () => {
+    const places = Array.from({ length: 1000 }, (_, index) => torpedoAlong(index / 1000))
+    expect(places.filter(along => along < 0.05).length).toBeGreaterThan(30)
+    expect(places.filter(along => along > 0.95).length).toBeGreaterThan(30)
+  })
+})
+
+describe('a shaft', () => {
+  const FOUR = 'prince-of-wales'
+  /** A torpedo to port, and the engine room at the head of that side's outer shaft. */
+  const struckAt = (id: string, along: number, says: { mine?: true; shaft?: boolean; tunnel?: boolean }): { each: Hull; room: Compartment; turns: () => boolean } => {
+    const each = hull(id)
+    applyTorpedoHit({ state: each.state, world }, each.ship, { along, from: 'port', warheadKg: 205, ...says })
+    const room = each.model.compartments.find(c => c.kind === 'engineRoom') as Compartment
+    const turbines = each.model.systems.filter(system => system.kind === 'turbine' && system.compartment === room.index)
+    return { each, room, turns: () => turbines.every(system => each.damage.systems[system.index] === 1) }
+  }
+
+  it('thrown with its tunnel open lets the sea into the engine room at its head, where no party can stop it and no pump gains', () => {
+    const { each, room, turns } = struckAt(FOUR, 0.95, { shaft: true, tunnel: true })
+    expect(turns()).toBe(false)
+    const open = each.damage.breach[room.index] as number
+    expect(open).toBeGreaterThan(0)
+    for (const party of each.damage.parties.slice(0, 2)) Object.assign(party, { compartment: room.index, task: 'flood' })
+    run(each, 3600)
+    expect(each.ship.sunk).toBeUndefined()
+    expect(each.damage.breach[room.index]).toBe(open)
+    expect(water(each, room)).toBeGreaterThan(room.floodableM3 * 0.95)
+    // The boiler room next abaft fills from it.
+    const beside = each.model.compartments.find(c => c.section === room.section + 1 && c.side === room.side && c.level === 'hold') as Compartment
+    expect(water(each, beside)).toBeGreaterThan(beside.floodableM3 / 2)
+  })
+
+  it('thrown with its tunnel whole stops its engines and leaves their room dry', () => {
+    const { each, room, turns } = struckAt(FOUR, 0.95, { shaft: true, tunnel: false })
+    expect(turns()).toBe(false)
+    run(each, 600)
+    expect(water(each, room)).toBe(0)
+  })
+
+  it('is thrown only right aft, by a torpedo, in a ship of two or more', () => {
+    const certain = { shaft: true, tunnel: true }
+    for (const { each } of [struckAt(FOUR, 0.5, certain), struckAt(FOUR, 0.95, { ...certain, mine: true }), struckAt('bogue', 0.95, certain)]) expect(each.damage.tunnel).toEqual([])
+    expect(struckAt('fletcher', 0.95, certain).each.damage.tunnel).toHaveLength(1)
+  })
+
+  it('keeps its tunnel open through a save', () => {
+    const { each, room } = struckAt(FOUR, 0.95, { shaft: true, tunnel: true })
+    const state = JSON.parse(JSON.stringify(each.state)) as SimState
+    const loaded: Hull = { ...each, state, ship: state.ships[0]!, damage: state.ships[0]!.damage! }
+    expect(loaded.damage.tunnel).toEqual([room.index])
+    for (const one of [each, loaded]) run(one, 1800)
+    expect(loaded.damage).toEqual(each.damage)
   })
 })
 

@@ -214,8 +214,8 @@ export const classSchema = z.strictObject({
   /** The state these figures describe: classes rebuilt between the wars are given as they went to war. */
   asOf: date,
   displacement: z.strictObject({ standardTons: z.number().positive(), fullLoadTons: z.number().positive() }),
-  /** `depthM` is the hull's, from the keel to the main deck (a carrier's hangar deck) at the side amidships, where a source gives it. The damage model doesn't use it yet (`doc/damage-design.md`, section 14). */
-  dimensions: z.strictObject({ lengthM: z.number().positive(), beamM: z.number().positive(), depthM: z.number().positive().optional(), draughtM: z.number().positive() }),
+  /** `depthM` is the hull's, from the keel to the main deck (a carrier's hangar deck) at the side amidships, where a source gives it. `weatherDeckM` is the height above the keel of the deck that keeps the sea out, at three points. The damage model uses neither yet (`doc/torpedo-damage-design.md`, sections 7 and 11). */
+  dimensions: z.strictObject({ lengthM: z.number().positive(), beamM: z.number().positive(), depthM: z.number().positive().optional(), draughtM: z.number().positive(), weatherDeckM: z.strictObject({ aft: z.number().positive(), amidships: z.number().positive(), forward: z.number().positive() }).optional() }),
   machinery: z.strictObject({
     shaftHorsepower: z.number().positive(),
     shafts: z.number().int().min(1).max(4),

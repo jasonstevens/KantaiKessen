@@ -1455,3 +1455,21 @@ Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, a
 `dimensions.depthM` in 82 class files. American: the navy's booklets of general plans on the Internet Archive (`https://archive.org/details/dd390bogp1944` and the like,
 public domain), read or measured sheet by sheet; Houston's damage report for the Cleveland class. Japanese: the Japanese Wikipedia's class articles, which quote the navy's tables of particulars. Which are printed, which
 measured, and what wasn't found: `doc/damage-design.md`, section 14.
+
+## Weather decks (24 December 2026)
+
+`dimensions.weatherDeckM` in 50 class files is the height above the keel, in metres, of the deck that keeps the sea out: forward, amidships and aft. Nothing in the
+game reads it yet. Hull depths (`depthM`) for the classes that lacked them and for which one was found went in with it. Each file says how its own were read:
+
+| How | Classes | Good to |
+| --- | --- | --- |
+| Heights printed on the navy's midship section | Lexington, Saratoga | exact amidships; which deck is the weather deck is judged |
+| Measured on the inboard profile of the navy's booklet of general plans (Internet Archive, public domain), by its frames or by a depth already known | Colorado, Essex, Iowa, Nevada, New Mexico, Northampton, Pennsylvania, Pensacola, Portland, Tennessee, Wasp, West Virginia | about a foot |
+| Printed hull depth, quoted by the Japanese Wikipedia from the navy's tables, and the ends from the outline in `art/plans` | Fuso, Ise, Nagato, Yamato | the depth exact, the ends about half a metre |
+| Measured on the outline in `art/plans` alone, laid on a draught | Aoba, Ark Royal, Furutaka, Illustrious, King George V, Kongo, Maya, Mogami, Myoko, Nelson, North Carolina, Renown, Repulse, Revenge, Rodney, Shokaku, Taiho, Takao, Tone, Warspite | about half a metre, and no better than the outline |
+
+The outlines were checked where a depth is printed: aft, Nagato, Fuso and Ise agree with it; Kongo's stands 1.7 m too high, so the printed figure is used; Yamato's is cut above
+the waterline, so only its differences are. Akagi (16.97 m, as built) and Kaga (15.45 m) have a depth and no weather deck.
+
+**Not found:** a printed depth for any British class; the ends of the New Orleans (the drawing's scale is uncertain), South Dakota and Yorktown classes; the British
+heavy cruisers; Hiryu, Soryu, Unryu and Hiyo; the light and escort carriers; the ends of the light cruisers and destroyers; New York and Wyoming.

@@ -2,7 +2,7 @@ import { createState, type ShipState, type SimState, type World } from '../state
 import { nextRandom } from '../core/random.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { fixWeather } from '../world/weather.ts'
-import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep, ensureDamage, gutted, modelOf } from './damage.ts'
+import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep, ensureDamage, gutted, modelOf, torpedoAlong } from './damage.ts'
 import type { CaseEvent, CaseManner, DamageCase } from './damageCases.ts'
 import { salvageable } from './disabled.ts'
 import { tableAt } from './gunnery.ts'
@@ -67,7 +67,7 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
   if (event.kind === 'torpedo' || event.kind === 'mine') {
     const warheadKg = kilograms(event.weapon) ?? torpedoOf(world, event.weapon)
     if (warheadKg === undefined) throw new Error(`${item.id}: no torpedo "${event.weapon}".`)
-    applyTorpedoHit(context, ship, { along: event.along ?? 0.1 + 0.8 * random(), from, readiness, warheadKg, ...(event.kind === 'mine' && { mine: true as const }) })
+    applyTorpedoHit(context, ship, { along: event.along ?? (event.kind === 'torpedo' ? torpedoAlong(random()) : 0.1 + 0.8 * random()), from, readiness, warheadKg, ...(event.shaft !== undefined && { shaft: event.shaft }), ...(event.tunnel !== undefined && { tunnel: event.tunnel }), ...(event.kind === 'mine' && { mine: true as const }) })
     return
   }
   const bombKg = kilograms(event.weapon)

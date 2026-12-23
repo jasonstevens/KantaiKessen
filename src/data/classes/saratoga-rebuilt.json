@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 274.7,
     "beamM": 34.1,
-    "draughtM": 9.9
+    "depthM": 11.9,
+    "draughtM": 9.9,
+    "weatherDeckM": { "forward": 19.8, "amidships": 17.3, "aft": 17.3 }
   },
   "machinery": {
     "shaftHorsepower": 180000,
@@ -85,7 +87,8 @@
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 68-73: Saratoga 901 ft 2 in by 111 ft 9 in, 32 ft 6 in at most; 48,552 tons full in 1945; 180,000 shp, sixteen boilers.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CV3: 8,420 nmi at 15.5 knots on 8,433 tons of oil, as steamed in the war.",
     "U.S.S. Saratoga (CV3), Torpedo Damage, January 11, 1942, War Damage Report (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): the belt tapering from 7 in to 5 in, and the liquid-filled torpedo protection.",
-    "Made from classes/lexington.json for what the refit did not change."
+    "Made from classes/lexington.json for what the refit did not change.",
+    "US Navy, \"U.S.S. Saratoga CV-3, Booklet of General Plans\", sheet 18, cross sections forward, public domain, https://archive.org/details/cv3bogp1944 (read 24 December 2026): heights at the side amidships printed on the midship section: second (hangar) deck 38 ft 11 1/2 in, middle half deck 48 ft 7 in, upper half deck 56 ft 11 in, main deck 65 ft 1/2 in, flight deck 74 ft. Her side is plated to the flight deck; the weather deck is taken as the upper half deck, where the openings for boats begin, and forward the main deck (judgement)."
   ],
   "notes": "The full load, length, beam and draught are those of 1945; in 1942 she was lighter by an amount not found. UNSURE, not found: nine quadruple 1.1 in and 32 20 mm in May 1942, and the 4 m of side protection. The boiler and engine rooms are lexington.json's."
 }

@@ -1,5 +1,5 @@
 import { shipRecord } from '../data/ships.ts'
-import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
+import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf, torpedoAlong } from '../combat/damage.ts'
 import { rangeYards } from '../combat/kinematics.ts'
 import { reliability, tntKg } from '../combat/torpedo.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
@@ -475,7 +475,7 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
     if (target.ship.sunk) break
     if (torpedo) {
       if (roll(state) < each && roll(state) < reliability(torpedo, state.time)) {
-        applyTorpedoHit(context, target.ship, { along: 0.1 + 0.8 * roll(state), from: roll(state) < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo), warned })
+        applyTorpedoHit(context, target.ship, { along: torpedoAlong(roll(state)), from: roll(state) < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo), warned })
         run.torpedoHits++
       }
       continue

@@ -11,7 +11,8 @@
     "lengthM": 190.2,
     "beamM": 34.8,
     "depthM": 14.1,
-    "draughtM": 10.4
+    "draughtM": 10.4,
+    "weatherDeckM": { "forward": 16.6, "amidships": 16.5, "aft": 14.1 }
   },
   "machinery": {
     "shaftHorsepower": 30000,
@@ -116,7 +117,8 @@
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB43: 9,680 nmi at 14.8 knots on 4,758 tons of oil, as steamed in the war.",
     "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): conning tower 5 in.",
     "Made from classes/tennessee.json for what the rebuilding did not change.",
-    "US Navy, \"U.S.S. Tennessee BB-43, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb43bogp1945 (read 23 December 2026): about 46 ft 5 in from the base line to the main deck amidships, measured by the frames."
+    "US Navy, \"U.S.S. Tennessee BB-43, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb43bogp1945 (read 23 December 2026): about 46 ft 5 in from the base line to the main deck amidships, measured by the frames.",
+    "US Navy, \"U.S.S. Tennessee BB-43, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb43bogp1945 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: 54 ft forward and amidships (the upper deck), 46 ft aft (the main deck)."
   ],
   "notes": "The deck is the main armoured deck over the magazines; over the machinery it was 5.5 in. The three floatplanes with one catapult are from two sources. INFERRED: the 6.5 m of side protection is tennessee.json's 5.3 m (as remembered from Friedman) and about half the 2.5 m a side by which her beam grew; no source read gives the depth. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

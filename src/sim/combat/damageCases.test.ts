@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { loadWorld } from '../world/testWorld.ts'
 import { type CaseResult, resultOf, scoresOf } from './damageCaseRun.ts'
-import { DAMAGE_CASES, type DamageCase } from './damageCases.ts'
+import { DAMAGE_CASES, type DamageCase, LARGE_SHIP_CASES } from './damageCases.ts'
 
 /**
  * The damage model against ships that were really hit (`doc/damage-design.md`, section 8.2), at a few seeds each:
@@ -41,6 +41,15 @@ describe('the recorded cases', () => {
         expect(known, `${item.id}: ${event.weapon}`).toBeTruthy()
       }
     })
+  })
+
+  it('of large ships torpedoed are all held out, each of a ship and weapons in the data', () => {
+    expect(new Set([...DAMAGE_CASES, ...LARGE_SHIP_CASES].map(item => item.id)).size).toBe(DAMAGE_CASES.length + LARGE_SHIP_CASES.length)
+    for (const item of LARGE_SHIP_CASES) {
+      expect(item.heldOut, item.id).toBe(true)
+      expect(world.data.ships[item.ship], item.id).toBeDefined()
+      for (const event of item.events) expect(world.data.torpedoes[event.weapon] ?? event.weapon.match(/^\d+ kg$/), `${item.id}: ${event.weapon}`).toBeTruthy()
+    }
   })
 
   // The bounds of the design's section 8.2: each was a known fault of the model before this one.

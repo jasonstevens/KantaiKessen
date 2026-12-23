@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 219.6,
     "beamM": 31.7,
-    "draughtM": 9.03
+    "depthM": 13.23,
+    "draughtM": 9.03,
+    "weatherDeckM": { "forward": 17.1, "amidships": 16.2, "aft": 13.2 }
   },
   "machinery": {
     "shaftHorsepower": 80000,
@@ -104,7 +106,9 @@
   "sources": [
     "Navypedia (navypedia.org), \"ISE battleships (1917 - 1918)\" (navypedia.org/ships/japan/jap_bb_ise.htm, from the Internet Archive's copy, read 22 December 2026): after the conversion of 1943: 35,350 tons standard and 38,676 full load, 219.6 m overall, 31.7 m beam, draught 9.03 m, eight boilers, 80,000 shp, 25.3 knots, 4,249 tons of oil, 7,870 nmi at 16 knots; belt 305 mm, main deck 97 mm between the end barbettes and upper deck 51 mm, barbettes 305 mm, turret faces 305 mm, conning tower 305 mm; four twin 36 cm, eight twin 12.7 cm, nineteen triple 25 mm; two catapults; complement 1,463; more 25 mm in 1944 and the catapults off that November.",
     "Wikipedia (Japanese), \"伊勢型戦艦\" and \"日向 (戦艦)\", and the works they cite (read 22 December 2026): all sixteen 14 cm removed at the conversion, eight twin 12.7 cm and nineteen triple 25 mm; 38,676 tons full load, 9.03 m; 31 triple and 11 single 25 mm later.",
-    "The rest as classes/ise.json, whose sources it shares."
+    "The rest as classes/ise.json, whose sources it shares.",
+    "Wikipedia (Japanese), \"伊勢型戦艦\" (read 24 December 2026), quoting the navy's own tables of particulars: hull depth 43 ft 5 in (13.23 m).",
+    "Weather deck heights (read 24 December 2026): 7.6 m above the water forward, 6.7 amidships (the forecastle deck), 3.7 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file; aft it agrees with the printed depth. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Ise and Hyuga as rebuilt in 1943: the two after turrets landed for a hangar and flight deck, and the whole 14 cm battery with them, for twice the 12.7 cm. The 22 aircraft the deck was built for never flew from them in action, and none are given here. The deck (140 mm) is the total of the two armoured decks as in the ise class; Navypedia's make 148 mm. Boiler and engine rooms and the torpedo defence depth are the ise class's, estimates there (UNSURE). Turret stations are judged from profile drawings. Belt, barbettes and turret faces are kept as the ise class has them (299 and 254 mm, Wikipedia); Navypedia's are 305 mm."
 }

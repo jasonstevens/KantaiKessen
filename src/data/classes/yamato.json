@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 263,
     "beamM": 38.9,
-    "draughtM": 10.4
+    "depthM": 18.965,
+    "draughtM": 10.4,
+    "weatherDeckM": { "forward": 20.1, "amidships": 19.0, "aft": 17.0 }
   },
   "machinery": {
     "shaftHorsepower": 150000,
@@ -119,7 +121,9 @@
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
     "NavWeaps, \"Japan 46 cm/45 (18.1\") Type 94\" (100 rounds a gun, 45 degrees).",
-    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yamato: Tabular Record of Movement\"."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yamato: Tabular Record of Movement\".",
+    "Wikipedia (Japanese), \"大和型戦艦\" (read 24 December 2026), quoting the navy's own tables of particulars: 18.965 m from the foot of the keel to the weather deck at the side amidships.",
+    "Weather deck heights (read 24 December 2026): forward 1.1 m above amidships, aft 2 m below it; measured on the outline kept in art/plans, waterline to deck, scaled by her length; the outline is cut above the waterline, so only the differences are used. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "As Yamato commissioned on 16 December 1941, which is why the class is dated then and not 8 December; Musashi followed in August 1942. Displacement in long tons (64,000 standard is the usual round figure; 71,659 full load). The deck is the 230 mm over the magazines (200 mm over machinery); barbettes 560 mm and conning tower 500 mm as the reference books usually give them. The four triple 15.5 cm turrets were two on the centreline, superfiring over the main turrets fore and aft, and one on each beam; they are not counted as anti-aircraft guns though they elevated to 55 degrees. Twelve boilers each in its own room, four abreast in three rows, and four engine rooms abreast, on record. Torpedo defence depth (5.1 m) is the figure usually quoted for the side protective system amidships and was not checked against the US Naval Technical Mission's drawings. Turret stations are judged from profile drawings."
 }
