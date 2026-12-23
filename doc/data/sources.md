@@ -1322,3 +1322,9 @@ found and not used, being of ports built or worked up later: Okinawa's 22,200 me
 `craft/lvt.json` and `craft/daihatsu.json` are from Wikipedia's articles on each. The six flotillas of tractors are the
 battalions whose numbers a volume of *U.S. Army in World War II* gives (Betio's 125, Makin's 48, Kwajalein's 360,
 Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, are estimates, said in each file.
+
+## Hull depths (23 December 2026)
+
+`dimensions.depthM` in 82 class files. American: the navy's booklets of general plans on the Internet Archive (`https://archive.org/details/dd390bogp1944` and the like,
+public domain), read or measured sheet by sheet; Houston's damage report for the Cleveland class. Japanese: the Japanese Wikipedia's class articles, which quote the navy's tables of particulars. Which are printed, which
+measured, and what wasn't found: `doc/damage-design.md`, section 14.
