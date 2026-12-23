@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
+    "depthM": 8.84,
     "draughtM": 4.8
   },
   "machinery": {
@@ -138,7 +139,8 @@
     "Wikipedia, \"Kuma-class cruiser\", and the works it cites: by 1941 the 8 cm guns had given way to twin 25 mm mounts and the 6.5 mm machine guns to 13.2 mm; a catapult between guns 5 and 6 on Kuma and Tama.",
     "M. J. Whitley, Cruisers of World War Two: An International Encyclopedia (1995). Full load 7,094 tons.",
     "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
-    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "Wikipedia (Japanese), \"球磨型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 29 ft 0 in (8.84 m); Kitakami drew 5.60 m at 7,041 tons in 1947."
   ],
   "notes": "Kuma, Tama and Kiso; their sisters Kitakami and Oi, converted to torpedo cruisers in 1941, are the class \"kitakami\". The full-load figure is Whitley's as recalled and was not checked against the book (Wikipedia's 5,832 tons is nearer the normal displacement). Fuel is the oil alone; 350 to 370 tons of coal were also carried for two mixed-firing boilers. Light anti-aircraft guns are two twin 25 mm and two single 13.2 mm, following the English article's statement for 1941; ship-by-ship fits are not in the sources used. Kuma and Tama carried a floatplane and catapult; Kiso had neither. Seven single shielded mounts: 1 and 2 on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard and 4 as port, by the navy's rule of odd numbers to starboard), 5 abaft the funnels, 6 on the after shelter deck firing over 7 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Engine rooms are the fore and aft rooms the Japanese article describes; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
 }

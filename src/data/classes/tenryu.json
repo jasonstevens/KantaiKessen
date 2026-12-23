@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 142.65,
     "beamM": 12.34,
+    "depthM": 7.47,
     "draughtM": 3.96
   },
   "machinery": {
@@ -110,7 +111,8 @@
     "Wikipedia, \"Tenryū-class cruiser\", and the works it cites: 4,350 long tons full load, crew 327, conning tower 51 mm, the layout of the guns.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Tenryu and Tatsuta (the refits and the armament fitted at each). Two single 13.2 mm machine guns by the fore funnel from 1937 were replaced by twin 25 mm mounts only at Truk in February 1942.",
     "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
-    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "Wikipedia (Japanese), \"天龍型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 24 ft 6 in (7.47 m)."
   ],
   "notes": "Tenryu and Tatsuta, little altered since 1919. Light anti-aircraft guns in December 1941 follow the tabular records (one 8 cm high-angle gun and two single 13.2 mm, the 25 mm twins coming in February 1942); the English Wikipedia article has the 25 mm fitted and the 8 cm gun landed in 1940. Fuel is the oil alone; 150 tons of coal were also carried for two mixed-firing boilers, which the English article says were converted to oil before the war. The torpedoes are given as the 6th Year Type for the 6th Year Type triple tubes; the Japanese article lists the older 53 cm Type 44 No. 2 as built, and what was aboard in 1941 is not in the sources used. Six reloads (12 torpedoes). Four single shielded mounts on the centreline: 1 on the forecastle, 2 abaft the bridge, 3 on the after deckhouse firing over 4 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0. No centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
 }

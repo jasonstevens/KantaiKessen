@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 118.5,
     "beamM": 10.8,
+    "depthM": 6.46,
     "draughtM": 3.76
   },
   "machinery": {
@@ -102,7 +103,8 @@
     "Wikipedia (Japanese), \"陽炎型駆逐艦\", and the works it cites: from 1943 the twin 25 mm became triples and a twin was added before the bridge, and No. 2 mount was landed for two triples, so that at the Battle of the Philippine Sea (June 1944) the class had four triple and one twin 25 mm, singles following (写真日本の軍艦11, p. 120); the Type 22 radar on the foremast from 1943, the Type 13 by June 1944.",
     "Wikipedia, \"Kagerō-class destroyer\", and the works it cites.",
     "Wikipedia (Japanese), \"陽炎型駆逐艦\", and the works it cites (read 22 December 2026): 2,752 tons full load, 118.5 m, 52,000 shp, three boilers, 35 knots, 622 tons of oil, 5,000 nmi at 18 knots, planned complement 239; two twin 25 mm; sixteen Type 93 torpedoes.",
-    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler."
+    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler.",
+    "Wikipedia (Japanese), \"陽炎型駆逐艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 6.46 m; mean draught full 4.02 m at 2,752.1 tons."
   ],
   "notes": "The class's first light fit of the war, Yukikaze's of May 1943 (her record of movement) and the mid-1943 fit of Navypedia: two triple 25 mm by the after funnel and a twin before the bridge. A triple counts as one mount of three barrels and is placed as the class's twins were, a side. Amatsukaze \"probably\" had the same fit in her repair at Kure of December 1942 to February 1943 (her record of movement), earlier than the class's asOf. The rest is the kagero class's."
 }

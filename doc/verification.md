@@ -1517,6 +1517,50 @@ What the Allied staff had at Truk every 30 days, carriers and capital ships, wit
   (Sandakan). Eleven were Japan's, five of them at Saigon. The design expects this to be rare before 1944. The staff counts every carrier the enemy may have,
   wherever it was last thought to be, against what are often a few cruisers.
 
+### Harbour scouting, put right (23 December 2026)
+
+The section above left two faults: Japan's landings held far longer, and harbours left too readily. Both were traced day by day in the four June wars,
+each held landing's enemy ships as believed against those truly there, and both came from the same thing: the unseen fleet put where it was not.
+
+- **What held the landings.** Holding Car Nicobar for the ships at Trincomalee was right: 26 points were there against 12 to 17 for Japan. The rest
+  was not. In seed 3 a force of 26 points was seen passing, was put at Nouméa, the nearest port, and drew the unseen fleet there with it:
+  Nouméa was believed to hold 50 to 77 points on days 79 to 96, with none there. Nauru stood held for it from day 67 to day 130. In seed 1 it was the
+  same: 47 to 56 points believed there, 10 there, days 76 to 89.
+- **Whether 14 days is too long.** For ships seen going in to a port, no. Of the worth last seen within 150 miles of a port, about half was within
+  250 miles of the place three days later, and still about half four weeks later (seeds 2 and 4, 33 sightings). For a force
+  seen passing it is: of that seen over 350 miles from any port, 2 to 13 in the hundred was there after a day.
+- **The mend**, both sides alike. A force last seen over 150 miles from any port of his is put in none: it stays on the plot where it was seen until it is
+  forgotten, at three days. Ships seen going in to a port count as so many ships there and draw no others; the same port's ships
+  seen again another day are not counted twice. The 14 days stand.
+- **Harbours.** Ships left Rabaul in seed 1 for 87 points of carriers, every one guessed: shares of a carrier at ten ports, Balboa and Simonstown
+  among them. Now only carriers seen, counted from the air or given by signals count, where they could come within two days.
+
+| June 1942 seed, 200 days | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Japan's landings held, plan-days: before any looks | 44 | 212 | 59 | 279 |
+| As first built | 304 | 310 | 391 | 238 |
+| Put right | 202 | 30 | 88 | 189 |
+| Nauru taken by Japan, day: as first built | 94 | 73 | 132 | 91 |
+| Put right (in history day 79) | 69 | 69 | 69 | 73 |
+| First Allied landing at Guadalcanal, day: as first built | 105 | 71 | 75 | 95 |
+| Put right (in history day 60) | 71 | 71 | 71 | 74 |
+| Standing on day 180, all losses: as first built | -19.3 | -32.4 | 19.5 | 1.8 |
+| Put right | 21 | 2.1 | 20.5 | 16.5 |
+| Harbours left: as first built | 2 | 0 | 0 | 0 |
+| Put right | 0 | 0 | 0 | 0 |
+| Looks flown, Allied and Japanese: as first built | 9, 2 | 1, 1 | 1, 3 | 4, 1 |
+| Put right | 0, 1 | 1, 1 | 0, 3 | 1, 1 |
+
+"As first built" is with Japan's damage control joined, which changed seed 4 alone.
+
+- **What still holds Japan's landings** is mostly cover from the air, not ships. Of the staff's daily weighings that refused one, over the four wars, 758 became
+  304: those refused for the enemy's ships went from 492 to 92, and those for want of cover alone from 266 to 212, most often at
+  Tulagi, Guadalcanal and on the coast of New Guinea.
+- **The guess is nearer.** At a port his ships were seen to use within a week, Japan's staff believed 35 points where 11 to 13 were, and now 10 where 9 to 15
+  are. The Allied staff had 44 where 10 to 11 were, and now 26 to 28 where 38 to 40 are, which is too few.
+- **The staff's looks are rarer still**: nought or one an Allied war. It looks where a guess holds a plan, and fewer do.
+- The December wars were not run again.
+
 ### Submarines against fast forces (23 December 2026)
 
 In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart

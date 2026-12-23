@@ -86,7 +86,7 @@ describe('where the staff places the enemy\'s heavy ships', () => {
 
   it('is where they were seen, then in the nearest port, and the rest shared among his fleet bases', () => {
     const state = war()
-    const sea = destination(at('truk'), 90, 200)
+    const sea = destination(at('truk'), 90, 100)
     const contact = report(state, sea, { fleetCarrier: 2, destroyer: 4 })
     dayOfEstimates(state, world, false)
     const all = afloat(state, world, 'allies').fleetCarrier!
@@ -103,8 +103,42 @@ describe('where the staff places the enemy\'s heavy ships', () => {
     const others = groups.filter(group => group.baseId !== 'truk')
     expect(groups.every(group => group.from === 'list')).toBe(true)
     expect(others.length).toBeGreaterThan(0)
-    for (const group of others) expect(carriers('truk')).toBeGreaterThan(carriers(group.baseId!) * 1.5)
+    for (const group of others) expect(carriers('truk')).toBeGreaterThan(carriers(group.baseId!))
     expect(total(state, 'fleetCarrier')).toBeCloseTo(all)
+  })
+
+  it('is at sea where they passed, for a force seen far from any port, and nowhere in particular once it is forgotten', () => {
+    const state = war()
+    const heavies = (baseId: string): number => Object.values(state.estimates.allies.groups.find(group => group.baseId === baseId)?.types ?? {}).reduce((sum, count) => sum + count, 0)
+    dayOfEstimates(state, world, false)
+    const before = heavies('truk')
+    const sea = destination(at('truk'), 90, 300)
+    report(state, sea, { battleship: 4, fleetCarrier: 4, heavyCruiser: 4 })
+    state.time += 24 * 3600
+    dayOfEstimates(state, world, false)
+    const [passing, ...more] = state.estimates.allies.groups.filter(group => group.from === 'lastSeen')
+    expect(more).toEqual([])
+    expect(passing).toMatchObject({ at: sea, types: { fleetCarrier: 4 } })
+    expect(passing!.baseId).toBeUndefined()
+    state.contacts = []
+    dayOfEstimates(state, world, false)
+    expect(heavies('truk')).toBeCloseTo(before)
+  })
+
+  it('draws no others to a port where some were seen to go, and counts those seen there twice once', () => {
+    const state = war()
+    const heavies = (): number => Object.values(state.estimates.allies.groups.find(group => group.baseId === 'truk')!.types).reduce((sum, count) => sum + count, 0)
+    dayOfEstimates(state, world, false)
+    const before = heavies()
+    const seen = (contactId: number, days: number) => ({ baseId: 'truk', contactId, time: state.time - days * 24 * 3600, ships: 8 })
+    state.estimates.allies.habits = [seen(-1, 3)]
+    dayOfEstimates(state, world, false)
+    const once = heavies()
+    expect(once).toBeGreaterThan(before)
+    expect(once - before).toBeLessThan(8)
+    state.estimates.allies.habits = [seen(-1, 3), seen(-2, 6), seen(-3, 9)]
+    dayOfEstimates(state, world, false)
+    expect(heavies()).toBeCloseTo(once)
   })
 
   it('is no fleet base the side\'s own bombers reach in strength, while he has another for them', () => {

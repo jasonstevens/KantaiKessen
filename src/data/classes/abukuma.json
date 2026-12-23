@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
+    "depthM": 8.84,
     "draughtM": 4.8
   },
   "machinery": {
@@ -137,7 +138,8 @@
     "Wikipedia (Japanese), \"長良型軽巡洋艦\", and the works it cites: 5,170 tons standard, 532 ft (162.15 m), beam 14.17 m, draught 4.80 m, 90,000 shp, 36 knots, 1,260 tons of oil and 350 of coal, 5,000 miles at 14 knots, belt 63.5 mm, deck up to 28.6 mm, crew 450; twin 25 mm mounts in place of the 13 mm twins by the outbreak of war and a quadruple 13 mm mount before the bridge (Yura had only the platform); five ships still carrying the air-driven Type 90 torpedo, and Abukuma alone refitted in 1941 with two quadruple mounts for the Type 93, her forward tubes removed.",
     "Wikipedia, \"Japanese cruiser Abukuma\", and the works it cites: quadruple mounts in place of the after twin mounts between March and May 1941, the forward twin mounts removed, sixteen Type 93 torpedoes including eight reloads.",
     "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
-    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "Wikipedia (Japanese), \"長良型軽巡洋艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 29 ft 0 in (8.84 m)."
   ],
   "notes": "Abukuma alone, the Nagara-class ship refitted in March-May 1941 as a destroyer squadron flagship with two quadruple Type 92 mounts for the Type 93 torpedo (one a side, aft) and eight reloads; her forward tubes were removed. The id is not a class name the navy used. Otherwise as the class \"nagara\", whose figures these are. Two 7.7 mm Lewis guns are left out, no data for them being in the sources used. Seven single shielded mounts: 1 and 2 on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard and 4 as port, by the navy's rule of odd numbers to starboard), 5 abaft the funnels, 6 on the after shelter deck firing over 7 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Boiler and engine rooms are taken as the Kuma class's (four and two), the machinery being the same design; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
 }

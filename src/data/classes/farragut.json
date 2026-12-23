@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 104.04,
     "beamM": 10.44,
+    "depthM": 6.1,
     "draughtM": 3.53
   },
   "machinery": {
@@ -109,7 +110,8 @@
   "crew": 160,
   "sources": [
     "Wikipedia, \"Farragut-class destroyer (1934)\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "US Navy, \"U.S.S. Aylwin DD-355, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/dd355bogp19xx (read 23 December 2026): 20 ft from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
   ],
   "notes": "Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

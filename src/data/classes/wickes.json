@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 95.83,
     "beamM": 9.42,
+    "depthM": 6.3,
     "draughtM": 2.8
   },
   "machinery": {
@@ -107,7 +108,8 @@
   "crew": 114,
   "sources": [
     "Wikipedia, \"Wickes-class destroyer\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "US Navy, \"U.S.S. Roper DD-147, Booklet of General Plans\", cross sections, public domain, https://archive.org/details/dd147bogp1941 (read 23 December 2026): 20 ft 8 in from the base line to the main deck at the side amidships, measured."
   ],
   "notes": "A flush-decker. Her anti-aircraft gun was a 3\"/23, for which the 3\"/50 on file stands. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

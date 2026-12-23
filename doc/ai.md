@@ -125,12 +125,13 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
-    last seen before that; where a look of the last seven days counted them (below); where signals intelligence puts
+    last seen before that, if it was within 150 miles, else the sea where it was seen passing, until it is forgotten after three days; where a look of the last seven days counted them (below); where signals intelligence puts
     them; and the rest shared among his fleet bases and the ports he has been seen to use, each navy's among those its ships
     use (`src/sim/data/ports.ts`); none at one a dozen of the side's own bombers that can sink ships reach, while he has another.
-    Each fleet base starts with an equal part, worth two heavy ships; each ship seen to go to a port in the last 60 days
-    adds one to its part on the day, and less each day after (23 December 2026; before that all of them were put
-    where the sightings were). So one sighting leans the guess and does not settle it.
+    A port has as many of them as were seen to go in to it, for less each day until 60 days have gone; ships seen going there again on another
+    day are taken for the same ones. The others are shared evenly among his fleet bases. So a force seen going into Nouméa is so
+    many ships at Nouméa, and draws no others there; and one seen passing far out at sea is put in no port (23 December 2026;
+    `verification.md`, "Harbour scouting, put right").
   - *What holds a base*: the formations the data has there on the day the war opened, men of a formation made from
     another counted once; 600 men a transport seen going in, the mean of the landings of the war read for it (1,000 until
     23 December 2026); and once the side's men are fighting there, a quarter of the way to the truth each day. What comes
@@ -157,8 +158,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     worth a battleship or more are thought to lie sends one of its own aircraft first: it strikes the ships if a quarter
     or more of what was expected is there and it is worth more than the aircraft ashore, else the field, and goes home if there is neither.
   - *Being looked at.* A side that finds the aircraft over its base is told, and for 14 days its staff weighs each day
-    what staying would risk: the ships and aircraft there against every carrier it believes the enemy has, but for those
-    seen in the last day over 1,000 miles away, as if they stood 200 miles off at dawn. Where that says no, the heavy ships and what
+    what staying would risk: the ships and aircraft there against the enemy's carriers it has seen, counted from the air or been given by signals
+    where they could come within two days (1,000 miles, and 500 more for each day since), as if they stood 200 miles off at dawn. Carriers only
+    supposed to be in some port count for nothing, so in 1942 a look at Truk frightens nobody. Where that says no, the heavy ships and what
     can go with them are to leave for the nearest port out of his reach, and none are sent back for 14 days. The computer's go the next
     day. The player's staff proposes it and stops the clock; they sail on Go, or the next day where fleet operations
     are left to the staff, unless held.

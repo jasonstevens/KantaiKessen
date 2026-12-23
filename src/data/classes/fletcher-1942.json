@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 114.8,
     "beamM": 12,
+    "depthM": 6.91,
     "draughtM": 4.2
   },
   "machinery": {
@@ -120,7 +121,8 @@
     "US Navy, Bureau of Ships, \"U.S.S. Sigsbee DD-502, Booklet of General Plans\" (12 January 1944), Internet Archive dd502bogp1944 (the drawing record's plan): five twin 40 mm, and seven 20 mm, four on the main deck abreast the after tube mount and three on the quarterdeck platform (a pair abreast and one on the centre line).",
     "Wikipedia, \"Fletcher-class destroyer\", and the works it cites, as remembered: the rest of the figures.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD445 class: 5,460 nmi at 15.7 knots on 556 tons of oil, as steamed in the war.",
-    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Fletcher 2,050 tons standard and 2,940 full, 35.2 knots on trial at 2,800 tons, 20 officers and 309 men."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Fletcher 2,050 tons standard and 2,940 full, 35.2 knots on trial at 2,800 tons, 20 officers and 309 men.",
+    "US Navy, \"U.S.S. Sigsbee DD-502, Booklet of General Plans\", plate 12, midship section, public domain, https://archive.org/details/dd502bogp1944 (read 23 December 2026): 22 ft 8 in from the base line to the main deck at the side amidships, measured; destroyerhistory.org's Fletcher page prints the same figure."
   ],
   "notes": "The first Fletchers as they joined the theatre in 1942 and the first months of 1943, before the 40 mm of 1943 (the class \"fletcher\"): the ships completed before February 1943 that joined before June 1943. Each comes to \"fletcher\" by a minor refit dated on her ship file. The fit given is the first ships' after the 1.1 in gave way to a twin 40 mm in June 1942: one twin 40 mm on the after deckhouse's gun platform and six 20 mm, two before and below the bridge and four amidships (Wikipedia after Friedman); the asOf is Fletcher's commissioning (30 June 1942), she carrying the twin 40 mm from the start (destroyerhistory.org). UNSURE, the ships' own differences: Nicholas, O'Bannon and Chevalier carried the quadruple 1.1 in in its place; some ships had a second twin 40 mm on the fantail in 1942; the twins abreast the after funnel came from February 1943 (Claxton was so fitted before she joined); and the 20 mm grew in number in service (seven, and up to thirteen in some ships, Wikipedia). Refits, a rule: no source found dates the refit of each early ship, so each opens on 1 July 1943, after the June 1943 directive, for her first stay at a yard after it (in the game a fleet base, Pearl Harbor or Sydney in the South Pacific, or the west coast), and takes 30 days, judged (UNSURE). Nicholas, whose own date is known, refits from December 1943 (Mare Island, December 1943 to January 1944, destroyerhistory.org). Everything else as the fletcher class, with its sources and caveats. Fuel, endurance and crew corrected 22 December 2026. Turret stations are measured from the plan traced for the class (art/plans/README.md). UNSURE, not found: two boiler and two engine rooms."
 }

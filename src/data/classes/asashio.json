@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 118.3,
     "beamM": 10.39,
+    "depthM": 6.3,
     "draughtM": 3.7
   },
   "machinery": {
@@ -93,7 +94,8 @@
     "Wikipedia (Japanese), \"朝潮型駆逐艦\", and the works it cites (read 22 December 2026): 2,635 tons full load, 50,000 shp, three boilers, 34.85 knots, 580 tons of oil, 4,000 nmi at 18 knots, 230 men; two twin 25 or 13 mm; sixteen torpedoes, believed altered from the Type 90 to the Type 93 before the war; one engine room, without the special type's centreline bulkhead.",
     "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 50 (fischer-tropsch.org, read 22 December 2026): 2,646 tons full load, 34 knots, 570 tons of oil, 4,500 nmi at 18 knots, 10.35 m beam; two quadruple mounts with a reload to each tube.",
     "Navypedia (navypedia.org), \"ASASHIO destroyers (1937 - 1938)\" (navypedia.org/ships/japan/jap_dd_asashio.htm, from the Internet Archive's copy, read 22 December 2026): 1,961 tons standard, 118.3 m, draught 3.69 m; two twin 25 mm.",
-    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler."
+    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler.",
+    "Wikipedia (Japanese), \"朝潮型駆逐艦\" (read 23 December 2026), quoting the navy's own tables of particulars: hull depth 6.30 m."
   ],
   "notes": "The light guns are two twin 25 mm for the class, though some ships had 13 mm as built. One engine room: both turbines were in the forward one, the after one holding only generators and auxiliaries, so it isn't counted. Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }
