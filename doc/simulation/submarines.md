@@ -69,7 +69,9 @@ Where the code is:
   the task (commerce or fleet) furthest below its navy's share, and to the area with most to be found for the days she could work there,
   divided among the boats already on it: what was found in an area lately, and sunk there, counts for it and is forgotten by half in 30
   days. She works a line across her area to and fro, and starts home while she has the oil for the way and a quarter more, or after 60 days, or
-  with her torpedoes gone. She goes to a much nearer port with oil if there is one. Then she refits (18 to 25 days, half as long again away from a fleet base or
+  with her torpedoes gone. She goes to a much nearer port with oil if there is one. A port that can't refit boats is
+  used only 800 miles clear of the enemy's airfields, unless there is no other. Her line stops 15 miles short of any base of the enemy's, and one that fires on her
+  sends her down. In port she refits (18 to 25 days, half as long again away from a fleet base or
   tender).
 - **Crews** are green until they have finished a patrol and veteran after five. A boat six months in commission when the war came starts
   trained.
