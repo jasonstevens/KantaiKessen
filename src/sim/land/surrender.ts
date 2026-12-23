@@ -144,9 +144,13 @@ const enemyThere = (state: SimState, base: BaseState): boolean => (base.ashore !
 /** Whether a beaten army has a garrison to fall back on that the enemy after it has not beaten too: half his strength, as for a garrison. */
 function hasRefuge(state: SimState, world: World, march: March): boolean {
   const to = state.bases.find(base => base.id === march.to && base.side === march.side)
+  if (!to) return false
+  // All its side has at the bases its roads lead on to from there, too.
+  const pocket = new Set(pocketOf(state, world, march.side, to.id))
+  const own = state.bases.reduce((sum, base) => sum + (pocket.has(base.id) ? strengthOf(world.data, base.garrison) : 0), 0)
   const enemy = state.bases.find(base => base.id === march.from)?.garrison ?? []
   const after = state.marches.reduce((sum, each) => sum + (each.road === march.road && each.side !== march.side ? strengthOf(world.data, each.troops) : 0), strengthOf(world.data, enemy))
-  return to !== undefined && strengthOf(world.data, to.garrison) >= FALLS * after
+  return own >= FALLS * after
 }
 
 /** Once a day, after the fight ashore: the garrisons and beaten armies that give up. */

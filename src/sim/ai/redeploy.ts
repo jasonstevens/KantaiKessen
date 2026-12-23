@@ -35,6 +35,10 @@ function plannedBase(state: SimState, world: World, unitId: string): string | un
   return world.data.groundUnits[unitId]?.stations.findLast(station => timeOfDate(station.from) <= state.time + PLAN_LEAD_SECONDS)?.base
 }
 
+/** Whether a formation's plan has a move for it still to come within the staff's lead, rather than where it was to be already. */
+const dueYet = (state: SimState, world: World, unitId: string): boolean =>
+  world.data.groundUnits[unitId]?.stations.some(station => timeOfDate(station.from) > state.time && timeOfDate(station.from) <= state.time + PLAN_LEAD_SECONDS) === true
+
 /** The formations of a side's garrisons that its plan has for a base, and that are not there. */
 export function plannedFor(state: SimState, world: World, side: Side, baseId: string): Set<string> {
   const planned = new Set<string>()
@@ -139,7 +143,10 @@ export function dayOfMoves(state: SimState, world: World, side: Side): void {
       // No base is left with nobody in it for the sake of the plan.
       if (menOf(from.garrison) <= troops.men || staysToHold(state, world, from, troops.unitId)) continue
       if (!to || to === from || to.side !== side || !canLeave(state, world, from, troops)) continue
-      if (moveByRoad(state, world, side, from, to, troops.unitId)) {
+      const way = wayByRoad(state, world, side, from.id, to.id)
+      // One that has marched on from where the plan last had it is not marched back there.
+      if (way && !dueYet(state, world, troops.unitId)) continue
+      if (way && moveByRoad(state, world, side, from, to, troops.unitId)) {
         sent++
         continue
       }

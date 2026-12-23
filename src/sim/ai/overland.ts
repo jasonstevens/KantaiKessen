@@ -26,6 +26,8 @@ const FOLLOW_UP_SECONDS = 45 * SECONDS_PER_DAY
 const PLANNED_SECONDS = 120 * SECONDS_PER_DAY
 /** A garrison marched out is found to have gone after so long, by patrols and from the air: Bataan's withdrawal, ordered on 24 December 1941, was plain on the 30th. */
 const FOUND_GONE_SECONDS = 6 * SECONDS_PER_DAY
+/** The men who stay at the base behind a march: it feeds those on the road. */
+const GUARD_MEN = 500
 /** A move by road that would take longer than this goes by sea. */
 const ROAD_MOVE_DAYS = 20
 
@@ -47,11 +49,11 @@ export function marchingOn(state: SimState, side: Side, base: BaseState): boolea
   return boundByRoad(state, side, base.id).some(march => !march.beaten) || (base.ashore?.side === side && base.ashore.byRoad !== undefined)
 }
 
-/** What a side's staff believes could come at a base of its own by road: the enemy at the bases next to it and on the roads to it, and those ashore there. */
-export function threatByRoad(state: SimState, world: World, side: Side, base: BaseState): number {
+/** What a side's staff believes could come at a base of its own by road: the enemy at the bases next to it and on the roads to it, and those ashore there. Those ashore at a base men are being sent to are not counted: they are who the men go to meet. */
+export function threatByRoad(state: SimState, world: World, side: Side, base: BaseState, but?: string): number {
   let threat = 0
   for (const road of roadsFrom(world.data, base.id)) {
-    const next = baseOf(state, road.to)
+    const next = road.to === but ? undefined : baseOf(state, road.to)
     if (next && next.side !== side) threat += believedAt(state, world, side, next)
     else if (next?.ashore && next.ashore.side !== side && foughtFor(next)) threat += ashoreAt(state, side, next)
   }
@@ -116,9 +118,9 @@ function orderMarch(state: SimState, world: World, side: Side, from: BaseState, 
   return true
 }
 
-/** Where a formation's next move by its side's plan takes it, if that is due within a time, or was due so lately. */
+/** Where a formation's next move by its side's plan takes it, if that is due within a time from now. Where it was to be before now is behind it. */
 function nextStation(state: SimState, world: World, unitId: string, within: number): string | undefined {
-  return world.data.groundUnits[unitId]?.stations.find(station => timeOfDate(station.from) > state.time - within && timeOfDate(station.from) <= state.time + within)?.base
+  return world.data.groundUnits[unitId]?.stations.find(station => timeOfDate(station.from) > state.time && timeOfDate(station.from) <= state.time + within)?.base
 }
 
 /** The enemy's bases that roads lead on to from an aim, that one among them. */
@@ -130,7 +132,7 @@ function beyond(state: SimState, world: World, side: Side, aim: string): Set<str
 
 /** What can march from a base: whole formations but for a rear party, those the plan has for the place or beyond it first, none it has for somewhere else soon, and no more than are wanted. */
 function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet<string>, wanted: number): { unitIds: string[]; strength: number; rear: number } | undefined {
-  const keep = Math.ceil(keptAt(state, world, base))
+  const keep = Math.max(Math.ceil(keptAt(state, world, base)), GUARD_MEN)
   const planned = (each: Troops): boolean | undefined => {
     const next = nextStation(state, world, each.unitId, PLANNED_SECONDS)
     return next === undefined || next === base.id ? undefined : chain.has(next)
@@ -189,7 +191,7 @@ function relieve(state: SimState, world: World, side: Side): void {
       const back = roadBetween(world.data, from.id, base.id)
       const going = back && pick(state, world, from, new Set([base.id]), short)
       // What stays has still to hold its own place against whoever has a road to it.
-      if (!going || worth(world, from.garrison) - going.strength < threatByRoad(state, world, side, from) || !allowed(state, side, 'march', base.id, true)) continue
+      if (!going || worth(world, from.garrison) - going.strength < threatByRoad(state, world, side, from, base.id) || !allowed(state, side, 'march', base.id, true)) continue
       if (orderMarch(state, world, side, from, back, going.unitIds, 'march', base, `Marching ${figure(going.strength)} men from ${nameOf(world, from.id)} to the fight at ${nameOf(world, base.id)}.`, going.rear)) short -= going.strength
     }
   }
