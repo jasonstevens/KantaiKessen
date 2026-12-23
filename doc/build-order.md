@@ -634,7 +634,8 @@ this list when it is fixed.
   each side's own picture of the enemy, right or wrong; operations weighed; bases fought for, with ships near them, met by
   night, and cover that pulls out; attack or hold ashore; runs by night, bombardments of an airfield, formations and
   squadrons moved forward; shipping routed by danger; the staff's plans, which the player can read and overrule; and the
-  landings of 8 December 1941 under way. What the wars then do, and where they depart, is in `doc/verification.md`.
+  landings of 8 December 1941 under way; carriers massed by their navy's practice at the date, and destroyers sent to heavy
+  ships that lie without a screen (23 December 2026). What the wars then do, and where they depart, is in `doc/verification.md`.
 - **Harbour scouting:** in (23 December 2026; stage 1 of `doc/intelligence-play-design.md`, "As built"; `doc/ai.md`, "Looking into
   harbours"): aircraft sent to look into an enemy harbour, by the player and both staffs; plans that say what they rest on; fleets
   moved from a harbour the enemy has looked at; and ships nobody has seen spread over his ports and believed less as weeks pass.

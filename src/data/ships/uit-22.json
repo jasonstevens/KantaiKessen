@@ -2,7 +2,7 @@
   "name": "UIT-22",
   "class": "liuzzi-transport",
   "navy": "germany",
-  "commissioned": "1943-09-10",
+  "commissioned": "1943-10-14",
   "joins": {
     "date": "1944-03-10",
     "base": "penang",
@@ -14,9 +14,9 @@
     "how": "Catalinas of 262 Squadron RAF south of the Cape of Good Hope, on passage to the East"
   },
   "sources": [
-    "uboat.net, \"UIT-22\" (uboat.net/boats/foreign_uit22.htm, read 12 December 2026): ex-Alpino Bagnolini, Liuzzi class; taken over at Bordeaux 9 September 1943, commissioned into German service 10 September 1943; sunk 11 March 1944 south of the Cape of Good Hope at 41.28S, 17.40E by South African aircraft, all 43 lost.",
     "Navypedia, \"UIT22\" (read through a mirror, read 12 December 2026): in German service 14 October 1943; sunk off Cape Town on 11 March 1944 by a Catalina of 262 Squadron.",
-    "Wikipedia, \"Italian submarine Alpino Bagnolini\" (read 12 December 2026): sailed as UIT-22 on 26 January 1944. uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): met by U-178, sunk by aircraft 11 March 1944."
+    "Wikipedia, \"Liuzzi-class submarine\" (read 23 December 2026): the Bagnolini sailed as UIT-22 on 26 January 1944 and was sunk off the Cape of Good Hope by Catalinas of 262 Squadron.",
+    "uboatarchive.net, War Diary of the Commander-in-Chief, U-boats (B.d.U. KTB, in translation), read 23 December 2026: sailed from Bordeaux 26 January 1944; to meet U-178 on 11 March 1944 south of the Cape."
   ],
-  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, her Italian service before it not entered. uboat.net gives 10 September 1943 as the day she was commissioned into German service; Navypedia gives a later transfer (14 October 1943). She was lost inside the chart before she reached a base in the East. She joins on the day she is judged to have come inside it, rounding the Cape of Good Hope (15°E), at Penang, the base the boats made for: the game can only bring a ship in at a base (UNSURE: the day is estimated, and she arrives at Penang where she was in fact far to the west). She was sunk at 17°40'E, just inside the chart, on 11 March 1944, so she is judged to have come inside it the day before."
+  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, 14 October 1943 (Navypedia), her Italian service before it not entered. She was lost inside the chart before she reached a base in the East. She joins on the day she is judged to have come inside it, rounding the Cape of Good Hope (15°E), at Penang, the base the boats made for: the game can only bring a ship in at a base (UNSURE: the day is estimated, and she arrives at Penang where she was in fact far to the west). She was sunk off the Cape on 11 March 1944, so she is judged to have come inside the chart the day before."
 }

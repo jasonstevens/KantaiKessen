@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-03-01",
   "joins": {
-    "date": "1944-11-22",
+    "date": "1944-11-30",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,9 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Ursa (R22)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Ursa (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Ursa\", Service Histories of Royal Navy Warships in World War 2.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, November and December 1944, read 23 December 2026."
   ],
-  "notes": "She came out with the escort carriers Striker and Fencer from Suez, by Aden, arriving at Trincomalee around 0930 on 22 November 1944 (uboat.net; Mason). Radar, from Navypedia: Type 272 as built."
+  "notes": "She is given Trincomalee on 30 November 1944, an estimate: Wikipedia, citing English, has her join in November; Mason has her on passage on the 22nd, and she was at sea with the fleet on 8 December (the war diary); the end of November stands. UNSURE."
 }

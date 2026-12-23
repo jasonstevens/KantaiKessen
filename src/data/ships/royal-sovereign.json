@@ -2,7 +2,7 @@
   "name": "Royal Sovereign",
   "class": "revenge",
   "navy": "britain",
-  "commissioned": "1916-04-18",
+  "commissioned": "1916-05-09",
   "leaves": "1942-05-22",
   "sensors": [
     {
@@ -24,8 +24,9 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Royal Sovereign\".",
-    "uboat.net, Allied Warships: HMS Royal Sovereign.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_royal_sovereign.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_royal_sovereign.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1942, read 23 December 2026.",
+    "Wikipedia, \"HMS Royal Sovereign (05)\" (read 23 December 2026): commissioned in May 1916, three weeks before 30 May (Preston, p. 35)."
   ],
-  "notes": "She leaves on 22 May 1942, the day she sailed from Bombay for Kilindini, her last time inside the chart: she left Kilindini on 1 September 1942 for Durban and a refit in the United States, and went home from there (uboat.net). Radar, from Navypedia: Types 273, 279 and 284 between late 1941 and mid-1942, for which 30 June stands."
+  "notes": "She leaves on 22 May 1942, the day she sailed from Bombay (the Eastern Fleet's war diary), her last time inside the chart: she sailed from Aden on 29 August 1942 for a refit at Durban, and from Durban for home on 15 October (Mason). Her commissioning day is worked back from \"three weeks\" before 30 May 1916 (Wikipedia). Radar, from Navypedia: Types 273, 279 and 284 between late 1941 and mid-1942, for which 30 June stands."
 }

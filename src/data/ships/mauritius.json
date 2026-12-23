@@ -2,7 +2,7 @@
   "name": "Mauritius",
   "class": "fiji",
   "navy": "britain",
-  "commissioned": "1941-01-01",
+  "commissioned": "1940-12-14",
   "leaves": "1943-03-06",
   "sensors": [
     {
@@ -29,8 +29,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Mauritius\".",
-    "uboat.net, Allied Warships: HMS Mauritius.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943, read 23 December 2026."
   ],
-  "notes": "She leaves on 6 March 1943, the day she sailed from Bombay for Kilindini, her last time inside the chart before she went to the Mediterranean for the landings in Sicily (uboat.net; Mason). Her passage home to refit, January to July 1942, is not modelled as an absence. Radar, from Navypedia: Type 279 as built, Type 284 in March 1942, Types 273 and 281 in May 1944; the last day of each refit's month stands for the day."
+  "notes": "Her commissioning day is the day Mason has her completed. She leaves on 6 March 1943, the day she sailed from Bombay for Kilindini, her last time inside the chart before she went to the Mediterranean for the landings in Sicily (the Eastern Fleet's war diary; Mason). Her passage home to refit, January to July 1942, is not modelled as an absence. Radar, from Navypedia: Type 279 as built, Type 284 in March 1942, Types 273 and 281 in May 1944; the last day of each refit's month stands for the day."
 }

@@ -4,9 +4,9 @@
   "navy": "australia",
   "commissioned": "1942-11-26",
   "joins": {
-    "date": "1943-08-19",
-    "base": "bombay",
-    "fix": "estimated"
+    "date": "1943-08-30",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,8 +19,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Quadrant (G11)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMS Quadrant\" (uboat.net/allies/warships/ship/4498.html): commissioned 26 November 1942; convoy JW 51A, then WS convoys to Durban in 1943; detached from WS 31 near Mauritius 4 August 1943; left Colombo 6 September 1943 for Kilindini; out again from November 1943 (Simonstown refit) to about March 1944; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 18 October 1945. Kindell's convoy lists on naval-history.net have her joining convoy BC 4 at Bombay on 19 August 1943.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943 and 1944, read 23 December 2026."
   ],
-  "notes": "UNSURE: she reached Bombay between 5 and 19 August 1943, the day not recorded; the 19th, the first day she is known there, is taken. Out of the chart in September-October 1943 (Kilindini, Aden) and from November 1943 to about March 1944 (South Africa, Mauritius). The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 30 August 1943, the day she arrived (the Eastern Fleet's war diary). She left Colombo for Kilindini on 6 September, was at Bombay on 8 October, and at Simonstown to refit on 16 December 1943. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

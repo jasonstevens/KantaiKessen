@@ -218,6 +218,19 @@ describe('weighing an operation', () => {
     }
   })
 
+  it('counts the fighters of a force\'s own carriers as its cover on the way, where they leave too few to hold the day', () => {
+    for (const [side, fighter, field] of [['allies', 'p-38g', 'rabaul'], ['japan', 'a6m2', 'espiritu-santo']] as const) {
+      const state = quiet()
+      state.estimates[side].groups = []
+      state.squadrons = [{ ...createWar(world, '1942-06-08', 3).squadrons[0]!, side, aircraft: fighter, strength: 60, home: { baseId: 'tulagi' } }]
+      state.estimates[side].fields = { [field]: { aircraft: 80, strikers: { aircraft: 80, reachNmi: 250, asOf: state.time }, asOf: state.time } }
+      const from = destination(at(field), bearingDegrees(at(field), GUADALCANAL), 60)
+      const arrive = first(START, from, false) + (distanceNmi(from, GUADALCANAL) / 12) * HOUR
+      const go = (carrierFighters: number): boolean => weigh(state, world, proposal(24, { side, ships: { transport: 1, fleetCarrier: 4 }, carrierFighters, speedKnots: 12, arrive, from, way: [from, GUADALCANAL] })).go
+      expect([go(0), go(40), go(150)]).toEqual([false, false, true])
+    }
+  })
+
   it('answers each risk order its own way', () => {
     const state = quiet()
     // Worth 8 against 8, then 10.

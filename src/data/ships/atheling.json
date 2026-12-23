@@ -6,7 +6,7 @@
   "joins": {
     "date": "1944-04-04",
     "base": "colombo",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -24,9 +24,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Atheling (D51)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Atheling, her dated events (uboat.net/allies/warships/ship/3273.html), read 12 December 2026.",
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Atheling\", read 12 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1944, read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 4 April 1944, the day convoy AJ 2, which she sailed with from Aden, arrived (uboat.net; Mason). Radar, from Navypedia: the American SK and SG as built."
+  "notes": "She is given Colombo on 4 April 1944, an estimate: she joined convoy AJ 2 at Aden on 28 March (Mason), seven days is allowed for the passage, and she was at Colombo by the 9th. UNSURE. Radar, from Navypedia: the American SK and SG as built."
 }

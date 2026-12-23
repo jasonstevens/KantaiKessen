@@ -2,7 +2,7 @@
   "name": "Capetown",
   "class": "capetown",
   "navy": "britain",
-  "commissioned": "1922-04-10",
+  "commissioned": "1922-04-11",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -15,7 +15,6 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Capetown\".",
-    "uboat.net, Allied Warships: HMS Capetown.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_carlisle.htm (read through the Internet Archive, 22 December 2026)."
   ],
   "notes": "Radar, from Navypedia: Type 273 late in 1943, for which 31 December stands, and no gunnery set."

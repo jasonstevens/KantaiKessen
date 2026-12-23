@@ -207,7 +207,8 @@ test('the chart morphs to the globe and back, and the projection chosen is remem
 /**
  * Points at a place on the chart until its readout shows. There is none mid-morph, and the morph runs past its 900 ms
  * when the frames are slow (the globe drawn without a graphics card), so a fixed wait is not enough; each try moves a
- * pixel, as a pointer that stays put sends no move.
+ * pixel, as a pointer that stays put sends no move. The morph takes 3 s with no graphics card and nothing else running, and 7 s with
+ * the processor slowed twentyfold (measured 23 December 2026), so 10 s was too little beside other jobs.
  */
 async function pointOnceMorphed(page: Page, x: number, y: number): Promise<void> {
   let nudge = 0
@@ -215,7 +216,7 @@ async function pointOnceMorphed(page: Page, x: number, y: number): Promise<void>
     nudge = 1 - nudge
     await page.mouse.move(x + nudge, y)
     await expect(page.locator('.chart-readout')).toBeVisible({ timeout: 250 })
-  }).toPass({ timeout: 10_000 })
+  }).toPass({ timeout: 30_000 })
 }
 
 /** The degrees of longitude in a readout such as "02°30′N 119°04′E", east positive. */
