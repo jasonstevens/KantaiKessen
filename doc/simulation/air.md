@@ -21,7 +21,7 @@
 
 ## As built (step 7)
 
-Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStrike`, `OrderBaseAttack`,
+Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearch`, `OrderStrike`, `OrderBaseAttack`,
 `CancelFlight`, `SetAirOrders`, `SetFlightOpsCourse`). Every rate below is a judgement fitted to the Midway bench
 (`doc/verification.md`), not a figure from a source, unless it says so.
 
@@ -30,6 +30,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   battleship gets a squadron of her class's floatplanes.
 - **Flights** (`flights.ts`): aircraft sent on a mission are one flight from the hangar to landing: arming,
   spotting, ready (warming up), launching, forming up, outbound or on station, returning, circling, landing.
+  A look into an enemy harbour (`look`, 23 December 2026) is one of these: one to three aircraft, armed as quickly as a
+  search's, that leave in time to be there by day (`detection.md`, "Looking into a harbour").
   Missions: search, combat air patrol, strike (on a contact) and raid (on a base's airfield or harbour).
 - **The flight deck cycle.** Arming: 5 minutes for a patrol, 10 for a search, 15 for fighters, 25 for dive
   bombers, 35 for torpedo and level bombers. A carrier's lifts bring up one aircraft each every 45 seconds;

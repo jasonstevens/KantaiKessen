@@ -2030,7 +2030,7 @@ changed. The choices:
   it is the picture the player already has in Intelligence, and it can be wrong as the real ones were.)
 - **c. Count every loss as it happens.** True, but it tells the player what they haven't seen.
 
-### 9.4 Open: the ships nobody has seen
+### 9.4 The ships nobody has seen (built 23 December 2026)
 
 `placeGroups` (3.1) puts the enemy's unseen heavy ships at his fleet bases by how often ships have been seen to go to each. If ships have
 been seen going to one only, all are there: "seven carriers, four light carriers, 11 battleships" at Truk, where two fleet and
@@ -2044,7 +2044,12 @@ answer, and is the user's to decide. A small mend that is fair without it:
   the weighing the longer it is, so that they make a staff careful but can't stop it for good.
 
 It would use only what the staff has already seen, the same for both sides. The player would read "thought to be" with the age
-of the last sighting. It is not built.
+of the last sighting.
+
+**As built**, with harbour scouting, which needs it: in June 1942 no Allied aircraft reaches Truk and no Japanese one Pearl Harbor, so no look can
+free a plan held for the ships guessed to be there. Every fleet base starts with a part worth two heavy ships, and any other port of his
+only once ships have been seen to go to it. A sighting's part shrinks evenly to nothing over 60 days. What the list places counts in full for
+14 days since any were seen there, then less, to a third at 42 days, and no lower (Claude's figures).
 
 ## 10. Not done, and where it will still depart from history
 

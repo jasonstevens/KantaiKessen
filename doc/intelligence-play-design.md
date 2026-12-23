@@ -1,13 +1,29 @@
 # Intelligence as play: design
 
-23 December 2026. A design, not a build: nothing in `src/` is changed by the branch that carries this file, and nothing
-in it is approved for building. It is written for a builder who knows only the repository and this document.
+23 December 2026. A design. **The user approved stage 1, looks (steps 1a, 1b and 1c of section 11), on 23 December 2026, and it is
+built** ("As built" below). Nothing of stages 2 to 5 is approved for building. It is written for a builder who knows only the repository and this document.
 
 Why it was written. `doc/intelligence-design.md` (22 December) models how news of the enemy reached an admiral: late,
 wrong, and far better for one side than the other. The user read a summary and said "I'm not convinced on intelligence
 yet". The reading taken here is that the earlier design is nearly all delay and error, which a player suffers and does
 not play. This document reworks intelligence round the decisions it gives the player, on both sides, and says what
 of the earlier design those decisions need.
+
+**As built: stage 1 (23 December 2026).** As sections 6.1, 8 and 12 have it, and call 8's one stop that belongs to it, but:
+
+- A look ordered at night, or that would arrive in the dark, waits on the ground and leaves to be there by day.
+- A look that cloud hid part of leaves its base a share of the ships nobody has seen: what was missed may be there.
+- `rests` holds the enemy's ships and not his fields, since a look at a field settles nothing a raid has not. `goIfAbsent` is worked out only for a plan held
+  for want of ships.
+- What a look finds at a port stands in place of the earlier sightings there.
+- `lookedAt` is set once the aircraft has passed over, not when it is first found on its way in.
+- Ships moved from a harbour are not sent back for 14 days (`vacated`), or the staff that places carriers would return them the next day.
+- `theatre-staff-design.md` 9.4 was built with it: without that a guess about a harbour no aircraft reaches still holds a plan for ever.
+- Not modelled: the guns of a base do not fire on a lone aircraft, and fighters on the ground are not sent up for one. A patrol may meet it. So
+  few looks are lost. No photographic types.
+- The Field Manual says nothing of looks yet.
+
+These are Claude's calls. The figures are in `verification.md`, "Harbour scouting".
 
 How to read it:
 
@@ -1242,7 +1258,7 @@ this one is the later and is meant to win, if the user agrees to calls 1, 6 and 
 
 ## 11. Build steps
 
-Nothing here is approved. Each stage raises `STATE_FORMAT`. By the repository's rule the build goes to Opus on a
+Stage 1 is approved and built (23 December 2026); nothing else here is approved. Each stage raises `STATE_FORMAT`. By the repository's rule the build goes to Opus on a
 written brief, and the split is the user's to approve; this document is the design half.
 
 **Stage 1: looks.** Needs nothing else. Three steps, the first worth having alone.

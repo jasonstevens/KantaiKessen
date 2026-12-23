@@ -37,6 +37,18 @@ Ships and bases sight ships; aircraft, submarines and intelligence come with the
 - **From the air** (22 December 2026): a search aircraft that finds a force closes once to tell its ships, course and speed, then
   holds it from further off. A contact keeps the track it has made good over its reports (`doc/simulation/air.md`,
   "Finding the target").
+- **Looking into a harbour** (23 December 2026; `src/sim/intel/looks.ts`). Ships in port are sighted by nobody passing;
+  one to three aircraft can be sent to look (`OrderLook`), out to the base, over it once and home. They leave in time
+  to be there by day, whenever they are ordered.
+  - *By eye*, told at once: how many ships, up to a third out, and about how many heavy ships of each type.
+  - *The film*, read two hours after the aircraft lands: every ship lying there by type, and the aircraft on the fields to within a tenth. An
+    aircraft that does not come home brings none. One type in four is taken for the class above, as in any aircraft's report, and
+    the eye and the film are wrong alike.
+  - *Cloud*: seven tenths or more hides it all; four tenths or more hides each ship with that chance, and the film gives "at least". By night nothing is seen.
+  - *It is seen too.* Lookouts, radar and patrols find the aircraft by the rules for any flight, a patrol within 30 miles as it does a search aircraft.
+    A side that has found it by the time it has passed over is told an aircraft was over the base and dropped nothing. One that has not is told nothing.
+  - What is on a film nobody has read is in the save and in neither side's view.
+  - Judgement: the ten miles from which ships are counted, the shares of cloud, the two hours and the tenth.
 - **Radar** finds a large ship at its set's recorded range and a smaller one nearer, in any light or weather, and
   gives no more than detected. A ship has a set from the day it was fitted (`sensors` in her file).
 - **Contacts.** One per enemy task force per side, holding where it was last reported (off by up to 8% of the

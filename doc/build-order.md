@@ -628,6 +628,10 @@ this list when it is fixed.
   night, and cover that pulls out; attack or hold ashore; runs by night, bombardments of an airfield, formations and
   squadrons moved forward; shipping routed by danger; the staff's plans, which the player can read and overrule; and the
   landings of 8 December 1941 under way. What the wars then do, and where they depart, is in `doc/verification.md`.
+- **Harbour scouting:** in (23 December 2026; stage 1 of `doc/intelligence-play-design.md`, "As built"; `doc/ai.md`, "Looking into
+  harbours"): aircraft sent to look into an enemy harbour, by the player and both staffs; plans that say what they rest on; fleets
+  moved from a harbour the enemy has looked at; and ships nobody has seen spread over his ports and believed less as weeks pass.
+  Stages 2 to 5 (warnings, radio, watchers, the code book) are not approved and not built.
 - **Ship gallery:** in, from the setup screen (`doc/interface.md`, "Ship gallery"): every class and kind of small
   craft with its figures, ships and fates, and each class's plan beside the game's overhead of her. Step 12's
   gallery for checking tracings is in part its "Wipe"; a page of every class at one scale is still to come.

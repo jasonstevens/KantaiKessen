@@ -2,7 +2,7 @@ import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import type { Weighing } from './risk.ts'
+import { type Weighing, restsOn } from './risk.ts'
 
 /** What a plan is for. One per line, in name order. */
 export const PLAN_KINDS = [
@@ -15,6 +15,7 @@ export const PLAN_KINDS = [
   'run',
   'station',
   'troopMove',
+  'withdraw',
 ] as const
 
 export type PlanKind = (typeof PLAN_KINDS)[number]
@@ -60,7 +61,8 @@ export function allowed(state: SimState, side: Side, kind: PlanKind, base: strin
 /** Notes an operation the staff holds back from, by its weighing: "Holding the landing on Guam. The enemy is believed...". */
 export function holdPlan(state: SimState, world: World, side: Side, kind: PlanKind, base: string, what: string, weighing: Weighing): void {
   const ruled = planFor(state, side, kind, base)?.ruling === 'hold'
-  notePlan(state, world, { side, kind, base, standing: 'held', why: `${ruled ? 'Held on your order' : 'Holding'}${ruled ? ': ' : ' '}${what}. ${weighing.why}`, weighing })
+  const rests = restsOn(state, world, weighing)
+  notePlan(state, world, { side, kind, base, standing: 'held', why: `${ruled ? 'Held on your order' : 'Holding'}${ruled ? ': ' : ' '}${what}. ${weighing.why}${rests ? ` ${rests}` : ''}`, weighing })
 }
 
 /** Puts a plan on the side's list, or brings the one it has up to date. The player is told of one the staff holds, once. */

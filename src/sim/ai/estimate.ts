@@ -9,6 +9,7 @@ import { PORTS_OF, holderNavy } from '../data/ports.ts'
 import type { GameData, Navy, ShipType } from '../data/schema.ts'
 import { type Claim, UNCOUNTED } from '../detect/claims.ts'
 import { FORGOTTEN_AFTER_SECONDS, type Contact } from '../detect/contacts.ts'
+import type { Look } from '../intel/looks.ts'
 import { menOf, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, Troops, World } from '../state.ts'
 import { SIDES, type Side } from '../unit/taskForce.ts'
@@ -40,8 +41,16 @@ export interface StaffEstimate {
   nights: Record<string, { dusk: SimTime; worth: number }[]>
   /** The contacts seen near a base with men aboard as it judges, by base, while they can still matter. */
   goingIn: Record<string, SeenGoingIn[]>
-  /** The ports it has put heavy ships last seen near them to, which it thinks he uses. */
+  /** The ports it has put heavy ships last seen near them to, or has counted them in, which it thinks he uses; each by the contact or the look it was. */
   habits: { baseId: string; contactId: number; time: SimTime; ships: number }[]
+  /** The last two looks into each enemy base, the newer first (`intel/looks.ts`). */
+  looks: Record<string, Look[]>
+  /** Its own bases the enemy has been seen to look at, and when. */
+  lookedAt: Record<string, SimTime>
+  /** When it last sent an aircraft to look into each enemy base. */
+  looksSent: Record<string, SimTime>
+  /** Its own bases its heavy ships were moved from after the enemy looked at them, and until when it sends none back. */
+  vacated: Record<string, SimTime>
 }
 
 export interface PlacedGroup {
@@ -50,8 +59,11 @@ export interface PlacedGroup {
   baseId?: string
   /** How many of each type; a share of a ship where the staff can't say which base holds her. */
   types: Partial<Record<ShipType, number>>
-  asOf: SimTime
-  from: 'contact' | 'lastSeen' | 'list' | 'signals'
+  /** When they were seen; for those placed by the list, when any were last seen to go to that base, or counted there, if ever. */
+  asOf?: SimTime
+  from: 'contact' | 'lastSeen' | 'list' | 'look' | 'signals'
+  /** Every base he might keep them at has been looked into lately, and they were not there. */
+  notFound?: true
 }
 
 export interface BelievedGarrison {
@@ -70,6 +82,8 @@ export interface BelievedField {
   strikers?: { aircraft: number; asOf: SimTime; reachNmi: number }
   /** The staff believes it out of use until then: its own ships shelled it enough. */
   outUntil?: SimTime
+  /** The aircraft were counted on the ground, on a film. */
+  counted?: true
 }
 
 interface SeenGoingIn {
@@ -85,6 +99,25 @@ const SEEN_TOGETHER_SECONDS = 24 * 3600
 /** A force seen within this long is still at sea where it was seen; after that it is thought to have gone in. */
 const AT_SEA_SECONDS = 12 * 3600
 const HABIT_SECONDS = 60 * SECONDS_PER_DAY
+/**
+ * Before any sighting every fleet base of his is as likely as another: each counts for as much as this many heavy ships
+ * seen to go to it (judgement). A sighting leans the guess and doesn't settle it, and it counts for less each day until
+ * it is forgotten.
+ */
+const UNSEEN_PART = 2
+/** What a look counted in a harbour is taken to be there still for this long (judgement: the ships at Rabaul were a quarter fewer after eight days). */
+export const LOOK_HOLDS_SECONDS = 7 * SECONDS_PER_DAY
+/** A contact this near a base before it was looked into may be of the ships counted there. */
+const SAME_SHIPS_NMI = 60
+/**
+ * Ships placed by the list alone count in full for so long after any were last seen to be at that base, and then for less
+ * and less, down to a share: a guess weeks old makes a staff careful and doesn't stop it (judgement).
+ */
+const GUESS_FULL_SECONDS = 14 * SECONDS_PER_DAY
+const GUESS_FADES_SECONDS = 28 * SECONDS_PER_DAY
+const GUESS_LEAST = 1 / 3
+/** The staff remembers for this long that the enemy looked at a base of its own (judgement: Truk was looked at in the first week of February 1944 and struck on the 17th). */
+export const LOOKED_AT_SECONDS = 14 * SECONDS_PER_DAY
 /** Signals intelligence of an operation places his carriers for this long. */
 const WARNING_SECONDS = 20 * SECONDS_PER_DAY
 /** The men a transport seen going in is taken to carry, and a landing no one saw coming. */
@@ -108,7 +141,7 @@ export const HEAVY_TYPES: readonly ShipType[] = ['battlecruiser', 'battleship', 
 const other = (side: Side): Side => (side === 'japan' ? 'allies' : 'japan')
 
 export function newEstimate(): StaffEstimate {
-  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [] }
+  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [], looks: {}, lookedAt: {}, looksSent: {}, vacated: {} }
 }
 
 /** As the war opens: his fields the scenario has aircraft at are known to be used, not by how many. */
@@ -159,12 +192,20 @@ function listedByNavy(data: GameData, scenarioId: string | undefined, side: Side
   return counts
 }
 
-/** The enemy's ships of each type a side has in its contacts of the last day, made out well enough to tell. */
-function seenLately(state: SimState, side: Side): Partial<Record<ShipType, number>> {
+/** The enemy's ships of each type a side has in its contacts and its looks of the last day, made out well enough to tell. */
+function seenLately(state: SimState, world: World, side: Side): Partial<Record<ShipType, number>> {
   const seen: Partial<Record<ShipType, number>> = {}
+  const add = (types: PlacedGroup['types'] | undefined): void => {
+    for (const [type, count] of Object.entries(types ?? {}) as [ShipType, number][]) seen[type] = (seen[type] ?? 0) + count
+  }
+  // Only a film is a count that can be held against a claim: a number made out by eye is a third too many as often as not.
+  const looks = Object.values(state.estimates[side].looks).flatMap(([look]) => (look?.film && state.time - look.time <= SEEN_TOGETHER_SECONDS ? [look] : []))
+  for (const look of looks) add(look.types)
   for (const contact of state.contacts) {
     if (contact.side !== side || state.time - contact.lastSeen > SEEN_TOGETHER_SECONDS) continue
-    for (const [type, count] of Object.entries(contact.estimate.types ?? {}) as [ShipType, number][]) seen[type] = (seen[type] ?? 0) + count
+    // Last seen before a harbour close by was looked into: she may be one of those counted there.
+    if (looks.some(look => contact.lastSeen <= look.time && distanceNmi(contact.position, world.data.bases[look.baseId]?.position ?? contact.position) <= SAME_SHIPS_NMI)) continue
+    add(contact.estimate.types)
   }
   return seen
 }
@@ -176,7 +217,7 @@ export function claimedSunk(state: SimState, side: Side, type: ShipType): number
 
 /** How many of each type a side's staff believes the enemy has afloat in the theatre. */
 export function afloat(state: SimState, world: World, side: Side): Partial<Record<ShipType, number>> {
-  const seen = seenLately(state, side)
+  const seen = seenLately(state, world, side)
   const counts: Partial<Record<ShipType, number>> = {}
   const onList = listed(world.data, state.scenario, side, state.time)
   for (const type of new Set([...Object.keys(onList), ...Object.keys(seen)]) as Set<ShipType>) {
@@ -188,7 +229,7 @@ export function afloat(state: SimState, world: World, side: Side): Partial<Recor
 
 /** Claims the count won't bear are struck out: the oldest first, those only claimed before those seen to sink. */
 function strikeByCount(state: SimState, world: World, side: Side): void {
-  const seen = seenLately(state, side)
+  const seen = seenLately(state, world, side)
   const onList = listed(world.data, state.scenario, side, state.time)
   for (const [type, count] of Object.entries(seen) as [ShipType, number][]) {
     while ((onList[type] ?? 0) - claimedSunk(state, side, type) < count) {
@@ -210,10 +251,22 @@ function signalled(state: SimState, world: World, side: Side, left: Partial<Reco
   return Object.keys(types).length > 0 ? [{ at: { ...at }, types, asOf: warned.time, from: 'signals' }] : []
 }
 
-/** The day's plot of the enemy's heavy ships: those seen, those that have gone in, those signals give away, and the rest at his fleet bases. */
+const heavyOf = (types: Partial<Record<ShipType, number>>): PlacedGroup['types'] => Object.fromEntries(HEAVY_TYPES.flatMap(type => ((types[type] ?? 0) > 0 ? [[type, types[type]]] : [])))
+const shipsIn = (types: PlacedGroup['types']): number => Object.values(types).reduce((sum, count) => sum + count, 0)
+
+/** The latest look into an enemy base, while what it counted is taken to be there. */
+function looked(state: SimState, side: Side, baseId: string): Look | undefined {
+  const look = state.estimates[side].looks[baseId]?.[0]
+  return look && state.time - look.time < LOOK_HOLDS_SECONDS ? look : undefined
+}
+
+/**
+ * The plot of the enemy's heavy ships: those seen or counted in a harbour, the latest first, those signals give away, and
+ * the rest at his bases.
+ */
 function placeGroups(state: SimState, world: World, side: Side): void {
   const estimate = state.estimates[side]
-  const left = Object.fromEntries(Object.entries(afloat(state, world, side)).filter(([type]) => HEAVY_TYPES.includes(type as ShipType))) as PlacedGroup['types']
+  const left = heavyOf(afloat(state, world, side))
   const groups: PlacedGroup[] = []
   const put = (group: PlacedGroup): void => {
     groups.push(group)
@@ -224,15 +277,15 @@ function placeGroups(state: SimState, world: World, side: Side): void {
     return base.side !== side && record && record.port !== 'anchorage' ? [{ id: base.id, record }] : []
   })
   estimate.habits = estimate.habits.filter(each => state.time - each.time < HABIT_SECONDS)
+  const seen: { time: SimTime; place: () => void }[] = []
   for (const contact of state.contacts) {
     if (contact.side !== side || !contact.estimate.types) continue
-    const types: PlacedGroup['types'] = {}
-    for (const [type, count] of Object.entries(contact.estimate.types) as [ShipType, number][]) if (count > 0 && HEAVY_TYPES.includes(type)) types[type] = count
-    const ships = Object.values(types).reduce((sum, count) => sum + count, 0)
+    const types = heavyOf(contact.estimate.types)
+    const ships = shipsIn(types)
     const age = state.time - contact.lastSeen
     if (ships === 0 || age > FORGOTTEN_AFTER_SECONDS) continue
     if (age <= AT_SEA_SECONDS) {
-      put({ at: { ...contact.position }, types, asOf: contact.lastSeen, from: 'contact' })
+      seen.push({ time: contact.lastSeen, place: () => put({ at: { ...contact.position }, types, asOf: contact.lastSeen, from: 'contact' }) })
       continue
     }
     let nearest: { id: string; at: Position; nmi: number } | undefined
@@ -240,36 +293,94 @@ function placeGroups(state: SimState, world: World, side: Side): void {
       const nmi = distanceNmi(contact.position, record.position)
       if (!nearest || nmi < nearest.nmi) nearest = { id, at: record.position, nmi }
     }
-    if (!nearest) continue
-    put({ at: { ...nearest.at }, baseId: nearest.id, types, asOf: contact.lastSeen, from: 'lastSeen' })
-    if (!estimate.habits.some(each => each.contactId === contact.id)) estimate.habits.push({ baseId: nearest.id, contactId: contact.id, time: state.time, ships })
+    // The port has been looked into since: what was counted there has her in it, if she went.
+    if (!nearest || (looked(state, side, nearest.id)?.time ?? -Infinity) >= contact.lastSeen) continue
+    const { id, at } = nearest
+    seen.push({ time: contact.lastSeen, place: () => put({ at: { ...at }, baseId: id, types, asOf: contact.lastSeen, from: 'lastSeen' }) })
+    if (!estimate.habits.some(each => each.contactId === contact.id)) estimate.habits.push({ baseId: id, contactId: contact.id, time: state.time, ships })
   }
+  for (const base of state.bases) {
+    const look = base.side === side ? undefined : looked(state, side, base.id)
+    const at = world.data.bases[base.id]?.position
+    if (!look || !at || shipsIn(heavyOf(look.types)) === 0) continue
+    // No more than are believed afloat, less those seen elsewhere since.
+    seen.push({
+      time: look.time, place: () => {
+        const types = heavyOf(Object.fromEntries(Object.entries(heavyOf(look.types)).map(([type, count]) => [type, Math.min(count, left[type as ShipType] ?? 0)])))
+        if (shipsIn(types) > 0) put({ at: { ...at }, baseId: base.id, types, asOf: look.time, from: 'look' })
+      },
+    })
+  }
+  for (const { place } of seen.sort((a, b) => b.time - a.time)) place()
   for (const group of signalled(state, world, side, left)) put(group)
-  // The rest lie at fleet bases, each navy's at those its ships use: as often as they have been seen to go to each.
-  const fleetBases = ports.filter(({ record }) => record.port === 'fleetBase').map(({ id, record }) => ({
-    id, record, navy: holderNavy(record, state.time), habit: estimate.habits.reduce((sum, each) => sum + (each.baseId === id ? each.ships : 0), 0), types: {} as PlacedGroup['types'],
-    // One the side's own bombers can reach in strength is no anchorage for a fleet, as its own staff would not lie at such a one.
-    bombed: strikeAircraftNear(state, world, side, record.position) >= HOLDS_THE_DAY,
-  }))
+  // The rest lie at his fleet bases, or where they have been seen to go: the more often, and the later, the likelier.
+  const bases = ports.flatMap(({ id, record }) => {
+    const habits = estimate.habits.filter(each => each.baseId === id)
+    if (record.port !== 'fleetBase' && habits.length === 0) return []
+    const look = looked(state, side, id)
+    const lastSeen = Math.max(-Infinity, ...habits.map(each => each.time), ...(estimate.looks[id] ?? []).flatMap(each => (shipsIn(heavyOf(each.types)) > 0 ? [each.time] : [])))
+    return [{
+      id, record, navy: holderNavy(record, state.time), types: {} as PlacedGroup['types'], lastSeen,
+      likely: (record.port === 'fleetBase' ? UNSEEN_PART : 0) + habits.reduce((sum, each) => sum + each.ships * (1 - (state.time - each.time) / HABIT_SECONDS), 0),
+      // One the side's own bombers can reach in strength is no anchorage for a fleet, as its own staff would not lie at such a one.
+      bombed: strikeAircraftNear(state, world, side, record.position) >= HOLDS_THE_DAY,
+      // What was there was counted, unless cloud hid part of it.
+      counted: look !== undefined && !look.partial,
+    }]
+  })
   const byNavy = Object.entries(listedByNavy(world.data, state.scenario, side, state.time)) as [Navy, Partial<Record<ShipType, number>>][]
+  const missing = new Set<string>()
   for (const [type, count] of Object.entries(left) as [ShipType, number][]) {
     const total = byNavy.reduce((sum, [, types]) => sum + (types[type] ?? 0), 0)
     for (const [navy, types] of byNavy) {
       const ships = total > 0 ? (count * (types[type] ?? 0)) / total : 0
       if (ships <= 0) continue
-      const own = fleetBases.filter(each => each.navy !== undefined && PORTS_OF[navy].includes(each.navy))
-      const open = own.filter(each => !each.bombed)
-      const bases = open.length > 0 ? open : own.length > 0 ? own : fleetBases
-      const all = bases.reduce((sum, each) => sum + each.habit, 0)
-      for (const base of bases) {
-        const share = ships * (all > 0 ? base.habit / all : 1 / bases.length)
+      const own = bases.filter(each => each.navy !== undefined && PORTS_OF[navy].includes(each.navy))
+      const all = own.length > 0 ? own : bases
+      const open = all.some(each => !each.bombed) ? all.filter(each => !each.bombed) : all
+      const unseen = open.filter(each => !each.counted)
+      const among = unseen.length > 0 ? unseen : open
+      const likely = among.reduce((sum, each) => sum + each.likely, 0)
+      for (const base of among) {
+        const share = ships * (likely > 0 ? base.likely / likely : 1 / among.length)
         if (share > 0) base.types[type] = (base.types[type] ?? 0) + share
+        if (unseen.length === 0) missing.add(base.id)
       }
     }
   }
-  for (const { id, record, types } of fleetBases) if (Object.keys(types).length > 0) groups.push({ at: { ...record.position }, baseId: id, types, asOf: state.time, from: 'list' })
+  for (const { id, record, types, lastSeen } of bases) if (Object.keys(types).length > 0) groups.push({ at: { ...record.position }, baseId: id, types, ...(lastSeen > -Infinity && { asOf: lastSeen }), from: 'list', ...(missing.has(id) && { notFound: true as const }) })
   estimate.groups = groups
 }
+
+/** How far a placement is believed when an operation is weighed: one by the list alone counts for less the longer nobody has seen a ship of his there. */
+export function believedShare(state: SimState, group: PlacedGroup): number {
+  if (group.from !== 'list') return 1
+  const over = state.time - (group.asOf ?? state.startTime) - GUESS_FULL_SECONDS
+  return over <= 0 ? 1 : Math.max(GUESS_LEAST, 1 - ((1 - GUESS_LEAST) * over) / GUESS_FADES_SECONDS)
+}
+
+/** What a side has seen of an enemy base goes into its picture, which is drawn again. The film of a look takes the place of what its crew counted by eye. */
+export function fileLook(state: SimState, world: World, side: Side, look: Look): void {
+  const estimate = state.estimates[side]
+  estimate.looks[look.baseId] = [look, ...(estimate.looks[look.baseId] ?? []).filter(each => each.id !== look.id)].sort((a, b) => b.time - a.time).slice(0, 2)
+  // What was thought of the base before is settled by what was there.
+  const ships = shipsIn(heavyOf(look.types))
+  estimate.habits = estimate.habits.filter(each => each.baseId !== look.baseId || each.time > look.time || (look.partial === true && each.contactId !== look.id))
+  if (ships > 0) estimate.habits.push({ baseId: look.baseId, contactId: look.id, time: look.time, ships })
+  if (look.aircraft !== undefined && (estimate.fields[look.baseId]?.asOf ?? -Infinity) <= look.time) {
+    const known = estimate.fields[look.baseId]
+    if (look.aircraft === 0 && !look.partial) delete estimate.fields[look.baseId]
+    else if (look.aircraft > 0) {
+      const { strikers, ...rest } = known ?? {}
+      estimate.fields[look.baseId] = { ...rest, aircraft: look.aircraft, asOf: look.time, counted: true, ...(strikers && { strikers: { ...strikers, aircraft: Math.min(strikers.aircraft, look.aircraft) } }) }
+    }
+  }
+  strikeByCount(state, world, side)
+  placeGroups(state, world, side)
+}
+
+/** Whether a side has moved its heavy ships from a base of its own because the enemy looked at it, and sends none back yet. */
+export const vacated = (state: SimState, side: Side, baseId: string): boolean => (state.estimates[side].vacated[baseId] ?? -Infinity) > state.time
 
 /** The men and worth the data stations at a base as the war opens, the men of a formation made from another counted once. */
 function onRecord(data: GameData, baseId: string, holder: Side, time: SimTime): Pick<BelievedGarrison, 'men' | 'quality'> {
@@ -365,7 +476,10 @@ export function fieldUsed(state: SimState, side: Side, baseId: string, aircraft:
   if (aircraft <= 0) return
   const { fields } = state.estimates[side]
   const known = fields[baseId]
-  if (!known || aircraft >= known.aircraft) fields[baseId] = { ...known, aircraft, asOf: state.time }
+  if (!known || aircraft >= known.aircraft) {
+    fields[baseId] = { ...known, aircraft, asOf: state.time }
+    delete (fields[baseId] as BelievedField).counted
+  }
   // Fewer than the most it has shown says it is still used.
   else known.asOf = state.time
 }
@@ -460,6 +574,13 @@ export function dayOfEstimates(state: SimState, world: World, fought = true): vo
       if (kept.length > 0) estimate.goingIn[id] = kept
       else delete estimate.goingIn[id]
     }
+    // A base that has changed hands is neither to be looked into nor known to have been.
+    for (const base of state.bases) {
+      if (base.side === side) delete estimate.looks[base.id]
+      else delete estimate.lookedAt[base.id]
+    }
+    for (const [id, time] of Object.entries(estimate.lookedAt)) if (state.time - time >= LOOKED_AT_SECONDS) delete estimate.lookedAt[id]
+    for (const [id, until] of Object.entries(estimate.vacated)) if (until <= state.time) delete estimate.vacated[id]
     strikeByCount(state, world, side)
     placeGroups(state, world, side)
     Object.assign(estimate, dangersOf(state, world, side))

@@ -9,7 +9,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { BOMBARD_FROM_NMI, NIGHT_WORK_KNOTS, fieldToShell } from './bombardment.ts'
 import { type Contest, STATION_FROM_NMI } from './contest.ts'
-import { fieldsInUse } from './estimate.ts'
+import { fieldsInUse, vacated } from './estimate.ts'
 import { DAY_DANGER_NMI, riskOrderFor, typesOfShips } from './risk.ts'
 import { RUN_SHIPS } from './runs.ts'
 import { carrierPracticeFor, screenFor } from './massing.ts'
@@ -235,7 +235,7 @@ export function dayOfHeavies(state: SimState, world: World, side: Side): void {
     const near = basesNear(state, world, side, at)
     const port = near.find(({ base, nmi }) => {
       const record = data.bases[base.id]
-      return nmi <= BOMBARD_FROM_NMI && record !== undefined && record.port !== 'anchorage' && !foughtFor(base) && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
+      return nmi <= BOMBARD_FROM_NMI && record !== undefined && record.port !== 'anchorage' && !foughtFor(base) && base.oilTons >= HEAVY_OIL_TONS && !vacated(state, side, base.id) && !underAir(state, world, side, record.position)
     })
     const record = port && data.bases[port.base.id]
     if (!port || !record) continue
@@ -274,7 +274,7 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
   const inReach = (base: BaseState): boolean => distanceNmi(data.bases[base.id]?.position ?? at, stagingAt) <= COVER_FROM_NMI
   const port = basesNear(state, world, side, at).find(({ base }) => {
     const record = data.bases[base.id]
-    return base !== target && inReach(base) && record !== undefined && record.port !== 'anchorage' && !foughtFor(base) && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
+    return base !== target && inReach(base) && record !== undefined && record.port !== 'anchorage' && !foughtFor(base) && base.oilTons >= HEAVY_OIL_TONS && !vacated(state, side, base.id) && !underAir(state, world, side, record.position)
   })?.base
   const record = port && data.bases[port.id]
   if (!port || !record) return

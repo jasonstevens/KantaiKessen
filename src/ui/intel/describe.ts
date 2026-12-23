@@ -64,6 +64,9 @@ export function describeMessage(message: MessageView): string {
     case 'flotillaAttacked': return `${message.detail}`
     case 'landingBegun': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'leavingAdvised': return message.detail ?? 'The staff proposes to move the fleet.'
+    case 'look': return message.detail ?? 'A harbour has been looked into.'
+    case 'lookedAt': return message.detail ?? 'An enemy aircraft has been over a base.'
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'reinforcementArrived': return `${message.detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
     case 'rendezvous': return `${message.detail ?? `${message.taskForceName}: rendezvous for oil.`}`
@@ -132,6 +135,9 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   flotillaAttacked: 'damage',
   landingBegun: 'bases',
   landingFought: 'bases',
+  leavingAdvised: 'bases',
+  look: 'contacts',
+  lookedAt: 'contacts',
   outOfFuel: 'movement',
   reinforcementArrived: 'ships',
   rendezvous: 'movement',
@@ -193,6 +199,9 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   flotillaAttacked: 'Small craft in action',
   landingBegun: 'Landing begun',
   landingFought: 'Fight ashore',
+  leavingAdvised: 'Fleet advised to leave',
+  look: 'Look into a harbour',
+  lookedAt: 'Enemy look at a base',
   outOfFuel: 'Task force out of fuel',
   reinforcementArrived: 'Troops arrived',
   rendezvous: 'Rendezvous for oil',
@@ -257,6 +266,9 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   flotillaAttacked: 'urgent',
   landingBegun: 'notable',
   landingFought: 'notable',
+  leavingAdvised: 'urgent',
+  look: 'notable',
+  lookedAt: 'notable',
   outOfFuel: 'urgent',
   reinforcementArrived: 'routine',
   rendezvous: 'routine',

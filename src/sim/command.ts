@@ -9,6 +9,7 @@ import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
 import type { FlightPart, Home, Load } from './air/types.ts'
+import { orderLook } from './intel/looks.ts'
 import type { BaseTarget, ShoreTarget } from './land/targets.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce, spell } from './logistics/convoy.ts'
@@ -63,6 +64,7 @@ export type Command =
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number; men?: number }
   | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
   | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
+  | { type: 'OrderLook'; squadronId: number; aircraft: number; baseId: string }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
@@ -340,6 +342,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!command.stop) return done(orderBombardment(state, world, taskForce, command.baseId, command.what))
       endBombardment(state, world, taskForce)
       return { ok: true }
+    }
+    case 'OrderLook': {
+      const flight = orderLook(state, world, side, { squadronId: command.squadronId, aircraft: command.aircraft, baseId: command.baseId })
+      return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }
     case 'OrderSearch': {
       const valid = [command.fromBearing, command.toBearing].every(bearing => Number.isFinite(bearing) && bearing >= 0 && bearing <= 360) && Number.isFinite(command.rangeNmi)
