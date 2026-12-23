@@ -59,6 +59,9 @@ export interface Standing {
   /** Merchant ships and transports lost, which history has no count of here. */
   merchantsLost: number
   enemyMerchantsLost: number
+  /** Men of the side's taken prisoner, and of the enemy's: a tally beside the score, which counts bases and ships alone. */
+  prisonersLost: number
+  prisonersTaken: number
   /** Points ahead of history for bases, for ships, and together. */
   basesScore: number
   shipsScore: number
@@ -158,6 +161,8 @@ export function standing(state: SimState, world: World, side: Side, all = false)
     enemyInHistory: then[enemy],
     merchantsLost: now.merchants[side],
     enemyMerchantsLost: now.merchants[enemy],
+    prisonersLost: state.prisoners[side],
+    prisonersTaken: state.prisoners[enemy],
     basesScore,
     shipsScore: Math.round(shipsScore * 10) / 10,
     score,

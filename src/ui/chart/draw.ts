@@ -1,5 +1,6 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
+import type { MarchView, RoadView } from '../../sim/marchView.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, TaskForceView } from '../../sim/view.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
@@ -17,6 +18,7 @@ import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WI
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece, OsmInView } from './land.ts'
+import { drawMarch, drawRoads } from './marches.ts'
 import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
 import { type SphereWeather, paintSphere } from './globeGl.ts'
 import { drawSpace } from './space.ts'
@@ -38,6 +40,11 @@ export interface ChartScene {
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
   raids: readonly RaidView[]
+  /** The side's armies on the road, and the enemy's in sight. */
+  marches: readonly MarchView[]
+  /** The roads between bases. */
+  roads: readonly RoadView[]
+  selectedMarchId: number | undefined
   /** The small craft layer: empty when it is switched off. */
   flotillas: readonly FlotillaView[]
   /** The war's time, for a contact's age. */
@@ -824,6 +831,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContactReach(context, view, path, contact, scene.time)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
   if (selected && layers.has('forces')) drawRoute(context, scene, selected, path)
+  if (layers.has('landRoutes')) drawRoads(context, view, path, scene.roads)
   if (layers.has('bases')) {
     // The fleet bases' flags over the badges of the lesser places round them.
     for (const base of scene.bases) if (base.port !== 'fleetBase') drawBase(context, scene, base)
@@ -836,6 +844,8 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     together.set(key, nth + 1)
     drawFlotilla(context, scene, flotilla, nth)
   }
+  // The side's armies go with its forces, and the enemy's with the contacts.
+  for (const march of scene.marches) if (layers.has(march.own ? 'forces' : 'contacts')) drawMarch(context, view, march, march.id === scene.selectedMarchId, names)
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContact(context, scene, contact)
   if (layers.has('forces')) for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
   // Strikes and raids are drawn as they go, over the ships close in (`strikes.ts`); other flights as one aircraft each.

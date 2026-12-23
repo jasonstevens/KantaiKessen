@@ -8,6 +8,7 @@ import { contactAge } from '../chart/draw.ts'
 import { formatNmi } from '../format.ts'
 import { CRAFT_KIND_LABELS, SHIP_TYPE_LABELS } from '../labels.ts'
 import { tip, whyTip } from '../help/tip.ts'
+import { ByLand, SiegeLines } from './ByLand.tsx'
 
 interface BaseStocksProps {
   /** Which half to show: its oil, supplies, merchant ships and small craft, or its troops and any fight ashore. */
@@ -20,6 +21,8 @@ interface BaseStocksProps {
   bases: readonly BaseView[]
   time: number
   onLandOrders: (attack: boolean | null) => void
+  /** Marches men there along a road, the whole garrison where every formation is named. */
+  onMarch: (to: string, units: string[]) => void
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number, men: number) => void
 }
 
@@ -91,7 +94,7 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
   )
 }
 
-const LAND_ORDERS = [
+export const LAND_ORDERS = [
   { label: 'Attack', attack: true, line: 'Your men attack each day until you say otherwise, whatever it costs. Those attacked are dug in.' },
   { label: 'Hold', attack: false, line: 'Your men hold where they are, dug in. If the enemy holds too, few are lost on either side.' },
   { label: 'Leave to the staff', attack: null, line: 'The staff attacks where it believes it has half as many men again as the enemy, and breaks off when one in eight is lost.' },
@@ -148,7 +151,7 @@ function Guns({ guns }: { guns: NonNullable<BaseView['guns']> }) {
 }
 
 /** What a base holds: oil and supplies, its garrison, the merchant ships and small craft lying there, and any fight ashore. */
-export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrders, onMoveFlotilla }: BaseStocksProps) {
+export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrders, onMarch, onMoveFlotilla }: BaseStocksProps) {
   const own = base.side === side
   const ashore = base.ashore
   return (
@@ -157,6 +160,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
         {ashore && ashore.side !== side && (ashore.heldOut ? <p className="hint">The enemy's old garrison holds out inland. The port and the field are in use.</p> : <p className="warning">The enemy is ashore here, and the garrison is fighting.</p>)}
         {ashore?.side === side && <p className="hint">Our troops are ashore here: {men(ashore.men ?? 0)}.</p>}
         <LandFight base={base} side={side} onLandOrders={onLandOrders} />
+        {(own || base.siege) && <SiegeLines siege={base.siege} />}
         {base.believed.ashore && <p>The staff believes he has {men(base.believed.ashore.men)} ashore{learnt(base.believed.ashore, time)}.</p>}
         {!own && base.believed.garrison && <p>Garrison believed {men(base.believed.garrison.men)}{learnt(base.believed.garrison, time)}.</p>}
         {!own && base.airfield && <p>{base.believed.field ? `Airfield believed in use: ${base.believed.field.aircraft} aircraft or more (${contactAge(time - base.believed.field.asOf)} ago).` : 'Airfield believed empty: nothing has been seen to fly from it lately.'}</p>}
@@ -167,6 +171,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             {base.garrison.map(troops => <li key={troops.unitId}>{troops.name}: {men(troops.men)}</li>)}
           </ul>
         )}
+        {(own || base.roads.length > 0) && <ByLand base={base} side={side} onMarch={onMarch} />}
         {own && base.guns && <Guns guns={base.guns} />}
       </section>
     ) : (

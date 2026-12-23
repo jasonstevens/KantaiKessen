@@ -30,7 +30,7 @@ const HUNGRY = 0.5
 const CARRIED_DAYS = 10
 const KEEP_DAYS = 3
 /** A man eats and shoots this much a day, in tons, as in the fight ashore. */
-const TONS_PER_MAN = 0.004
+export const TONS_PER_MAN = 0.004
 /** The share of a beaten garrison that does not get away: its wounded and stragglers. */
 const LEFT_BEHIND = 0.15
 /** The days to gather boats for a crossing against the enemy, and with one's own men already over. */
@@ -117,7 +117,7 @@ function blow(state: SimState, world: World, base: BaseState, side: Side): void 
   const broken: string[] = []
   for (const road of roadsFrom(world.data, base.id)) {
     if (state.roads[road.id] || base.ashore?.byRoad === road.to) continue
-    state.roads[road.id] = { blown: { by: side, at: state.time } }
+    state.roads[road.id] = { blown: { by: side, at: state.time, from: base.id } }
     if (road.route.rivers) broken.push(nameOf(world, road.to))
   }
   const at = world.data.bases[base.id]?.position

@@ -523,8 +523,8 @@ export interface SimState {
   bases: BaseState[]
   /** The armies on the road, the first to set out first (`land/march.ts`). */
   marches: March[]
-  /** The roads whose bridges are blown, by whom and when. */
-  roads: Record<string, { blown: { by: Side; at: SimTime } }>
+  /** The roads whose bridges are blown: by whom, when, and from which of its bases. */
+  roads: Record<string, { blown: { by: Side; at: SimTime; from: string } }>
   /** How many men of each side have been taken prisoner. */
   prisoners: Record<Side, number>
   /** The flag officers of both sides in the war so far, and what has become of them (`unit/admiral.ts`). */

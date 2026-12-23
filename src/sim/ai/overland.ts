@@ -65,8 +65,19 @@ function ashoreAt(state: SimState, side: Side, base: BaseState): number {
   return believed ? believed.men * believed.quality : 0
 }
 
-/** Whether a formation can go from a base for the plan's sake: what is left must still hold it against an enemy who has a road there. */
+/**
+ * Whether a formation can go from a base for the plan's sake. None does while the enemy is marching on it, or holds a base
+ * he has taken that a road leads from (a foot track is no road for an army): it goes when it is beaten, or falls back by
+ * the staff's own rule, never on history's day. Against any other enemy next door, what is left must still hold the place.
+ */
 export function canLeave(state: SimState, world: World, base: BaseState, troops: Troops): boolean {
+  const { side } = base
+  if (boundByRoad(state, side === 'allies' ? 'japan' : 'allies', base.id).some(march => seesMarch(state, world, side, march))) return false
+  for (const road of roadsFrom(world.data, base.id)) {
+    const next = baseOf(state, road.to)
+    const footTrack = (road.route.track?.nmi ?? 0) >= road.route.nmi
+    if (next && !footTrack && ((next.side !== side && next.taken !== undefined) || (next.side === side && ashoreAt(state, side, next) > 0))) return false
+  }
   const threat = threatByRoad(state, world, base.side, base)
   return threat <= 0 || worth(world, base.garrison) - worth(world, [troops]) >= threat
 }
