@@ -1052,7 +1052,7 @@ apart (`src/ui/shell/ForcesTree.tsx`, the grouping in `src/ui/shell/forceGroups.
   - "Convoys and escorts": a convoy the staff runs, or a force with transports, cargo ships or tankers in it.
   - "Home trade" (23 December 2026, my call): voyages of the home islands' trade, 70 or more of them for Japan. It is last, and closed as the
     war opens, so that they don't bury the convoys.
-  - A convoy sheltering from a typhoon says so in its panel's Cargo section: "Weather: Lying at Shanghai till a typhoon has passed".
+  - A convoy sheltering from a typhoon says so in its panel's Cargo section: "Sheltering: Lying at Shanghai till a typhoon has passed".
   - "Surface forces": every other.
   - A force that fits more than one goes to the first it fits of carriers, submarines only, convoys and escorts,
     surface (my call): a carrier escorting a convoy is a carrier force.

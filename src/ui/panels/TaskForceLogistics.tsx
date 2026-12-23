@@ -86,7 +86,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
           )}
           {taskForce.sheltering && (
             <>
-              <dt>Weather</dt>
+              <dt>Sheltering</dt>
               <dd>{taskForce.route.length > 0 ? 'Putting into' : 'Lying at'} {nameOf(taskForce.sheltering.base)} till a typhoon has passed</dd>
             </>
           )}
