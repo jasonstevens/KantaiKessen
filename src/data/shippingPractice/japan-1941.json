@@ -3,8 +3,18 @@
   "from": "1941-12-07",
   "escortsMost": 1,
   "routesByLosses": false,
+  "shipsPerSailing": {
+    "least": 1,
+    "most": 3
+  },
+  "tradeShare": {
+    "oil": 0.38,
+    "supplies": 0.18
+  },
   "sources": [
-    "United States Strategic Bombing Survey, Interrogations of Japanese Officials, Nav No. 11, Captain Atsushi Oi (https://www.ibiblio.org/hyperwar/AAF/USSBS/IJO/IJO-11.html): naval control of escort and routing was first undertaken seriously with the Combined Escort Fleet of 15 November 1943."
+    "United States Strategic Bombing Survey, Interrogations of Japanese Officials, Nav No. 11, Captain Atsushi Oi (https://www.ibiblio.org/hyperwar/AAF/USSBS/IJO/IJO-11.html): naval control of escort and routing was first undertaken seriously with the Combined Escort Fleet of 15 November 1943.",
+    "Wikipedia, \"Take Ichi convoy\" (https://en.wikipedia.org/wiki/Take_Ichi_convoy): convoys were not routinely assembled until 1943.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit): on 1 December 1941 the Army and Navy had 3,707,000 of 5,422,000 gross tons of cargo ships and 355,000 of 574,000 of tankers. United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 2: 1.5 million tons of the civilians' were in service."
   ],
-  "notes": "That one escort was the most a convoy had is a judgement. The user agreed on 22 December 2026 that Japan's staff guards its convoys as poorly as it did until November 1943."
+  "notes": "That one escort was the most a convoy had is a judgement. The user agreed on 22 December 2026 that Japan's staff guards its convoys as poorly as it did until November 1943. One to three ships a sailing is a judgement. The trade's share of the cargo ships is the civilian ships in service over all of them, and of that the two thirds (26.7 of 40.8 million tons moved in 1942) that brought in what this war has them carry; the rest worked the coasts."
 }

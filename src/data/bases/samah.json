@@ -28,8 +28,11 @@
   "oil": {
     "depotTons": 40000
   },
+  "suppliesPerDay": 2500,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Yulin Naval Base\" (https://en.wikipedia.org/wiki/Yulin_Naval_Base): 18.225, 109.529, 2 nautical miles away.",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: China sent 3,615,000 tons of iron ore in 1942, Hainan's with it. United States Strategic Bombing Survey, \"Coals and Metals in Japan's War Economy\" (https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Coals%20and%20Metals%20in%20Japan's%20War%20Economy.pdf), Appendix Table 3: Hainan's two mines dug 990,000 tons in the year from April 1942, a quarter of that of China's mines that shipped to Japan."
   ]
 }

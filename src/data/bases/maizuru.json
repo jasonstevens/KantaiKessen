@@ -18,8 +18,8 @@
   },
   "unloading": {
     "over": "wharves",
-    "tonsPerDay": 10000,
-    "fix": "generated"
+    "tonsPerDay": 18000,
+    "fix": "estimated"
   },
   "channel": [
     {
@@ -54,9 +54,15 @@
   "oil": {
     "depotTons": 300000
   },
+  "suppliesDepotTons": 670000,
+  "home": {
+    "suppliesPerDay": 12000
+  },
   "sources": [
     "Position checked against Wikipedia, \"Maizuru Naval Arsenal\" (https://en.wikipedia.org/wiki/Maizuru_Naval_Arsenal): 35.481, 135.374, less than a mile away.",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: 19.4 million tons of sixteen bulk goods came to Japan in 1942, which is 53,000 a day. United States Strategic Bombing Survey, \"Coals and Metals in Japan's War Economy\" (https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Coals%20and%20Metals%20in%20Japan's%20War%20Economy.pdf): 7,329,000 tons of coal went by sea from Hokkaido to Honshu in 1941, 20,000 a day. What this port's country uses is a share of the two together, by judgement: Report 54 has the strait ports taking a fifth or more of the soybeans, the Inland Sea a quarter, and the ports of the Japan Sea up to two fifths. The rate it unloads at is what its share needs, and about half as much again.",
+    "United States Strategic Bombing Survey, Report 53, \"The Effects of Strategic Bombing on Japan's War Economy\" (https://archive.org/details/effectsofstrateg53unit): 2.6 million tons of iron ore in store in the home islands in December 1941. United States Strategic Bombing Survey, \"Coals and Metals in Japan's War Economy\" (https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Coals%20and%20Metals%20in%20Japan's%20War%20Economy.pdf): 1,473,000 tons of coal in store as 1941 began. Its stores as the war opened are its share of the two."
   ]
 }

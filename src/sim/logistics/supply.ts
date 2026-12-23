@@ -61,8 +61,23 @@ export function roomOf(record: Base | undefined): { oilTons: number; suppliesTon
   const port = record?.port ?? 'anchorage'
   return {
     oilTons: Math.max(record?.oil?.depotTons ?? 0, DEPOT_TONS[port], (record?.oil?.perDay ?? 0) * 60) * ROOM,
-    suppliesTons: Math.max(DUMP_TONS[port], (record?.suppliesPerDay ?? 0) * 60) * ROOM,
+    suppliesTons: Math.max(record?.home ? (record.suppliesDepotTons ?? 0) : 0, DUMP_TONS[port], (record?.suppliesPerDay ?? 0) * 60) * ROOM,
   }
+}
+
+/** What the country behind a home port uses of its stock in a day, in tons. */
+export const homeUse = (record: Base | undefined, kind: 'oil' | 'supplies'): number => (kind === 'oil' ? record?.home?.oilPerDay : record?.home?.suppliesPerDay) ?? 0
+
+/** What comes out of the ground behind a port in a day, for its side's home ports, in tons. */
+export const outputOf = (record: Base | undefined, kind: 'oil' | 'supplies'): number => (kind === 'oil' ? record?.oil?.perDay : record?.suppliesFromTheGround && record.suppliesPerDay) || 0
+
+/** Oil fields taken from the enemy are a year coming back to all they gave, their wells fired and their plant wrecked as they fell. */
+const FIELDS_MENDED_SECONDS = 365 * SECONDS_PER_DAY
+
+/** The share of its oil a field gives: all of it to who had it first, and otherwise by how long since it last changed hands. */
+export function fieldsWork(state: SimState, record: Base, base: BaseState): number {
+  const since = base.taken ?? timeOfDate(record.owners.findLast((owner, index) => index > 0 && owner.side !== record.owners[index - 1]?.side && timeOfDate(owner.from) <= state.startTime)?.from ?? '1900-01-01')
+  return Math.min(1, Math.max(0, state.time - since) / FIELDS_MENDED_SECONDS)
 }
 
 /** What a task force's ships afloat can carry between them. */
@@ -337,16 +352,19 @@ export function dayOfSupply(state: SimState, world: World): void {
   const { data } = world
   const aircraft = new Map<string, number>()
   for (const squadron of state.squadrons) if ('baseId' in squadron.home) aircraft.set(squadron.home.baseId, (aircraft.get(squadron.home.baseId) ?? 0) + squadron.strength)
+  // Ore and coal are of use only to a side with a country on the chart to send them to.
+  const trading = new Set(state.bases.flatMap(base => (data.bases[base.id]?.home ? [base.side] : [])))
   for (const base of state.bases) {
     const record = data.bases[base.id]
     if (!record) continue
     const room = roomOf(record)
+    // The country's own needs come first (`trade.ts`): what is left is the forces'.
+    base.oilTons = Math.max(0, base.oilTons - homeUse(record, 'oil'))
+    base.suppliesTons = Math.max(0, base.suppliesTons - homeUse(record, 'supplies'))
     // A field's oil and a hinterland's supplies belong to whoever holds them; what came from outside the theatre came for its first owner.
     const local = record.owners.every(owner => owner.side === (record.owners[0] as Base['owners'][number]).side) || base.side === (record.owners[0] as Base['owners'][number]).side || OIL_FIELDS.has(base.id)
-    if (local) {
-      base.oilTons = Math.min(Math.max(room.oilTons, base.oilTons), base.oilTons + (record.oil?.perDay ?? 0))
-      base.suppliesTons = Math.min(Math.max(room.suppliesTons, base.suppliesTons), base.suppliesTons + (record.suppliesPerDay ?? 0))
-    }
+    if (local) base.oilTons = Math.min(Math.max(room.oilTons, base.oilTons), base.oilTons + (record.oil?.perDay ?? 0) * (OIL_FIELDS.has(base.id) ? fieldsWork(state, record, base) : 1))
+    if (record.suppliesFromTheGround ? trading.has(base.side) : local) base.suppliesTons = Math.min(Math.max(room.suppliesTons, base.suppliesTons), base.suppliesTons + (record.suppliesPerDay ?? 0))
     const planes = aircraft.get(base.id) ?? 0
     const men = menOf(base.garrison)
     const need = men * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT

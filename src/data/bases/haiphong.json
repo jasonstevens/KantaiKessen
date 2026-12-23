@@ -25,7 +25,10 @@
     "land": true,
     "seaplanes": false
   },
+  "suppliesPerDay": 1460,
+  "suppliesFromTheGround": true,
   "sources": [
-    "Still from memory, with no source found: its position, the kind of port it was and its airfield: UNSURE."
+    "Still from memory, with no source found: its position, the kind of port it was and its airfield: UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: Indochina sent 421,000 tons of coal, 55,000 of iron ore and 55,000 of phosphate in 1942, all taken as from the north."
   ]
 }

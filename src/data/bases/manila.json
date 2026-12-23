@@ -73,6 +73,8 @@
   "oil": {
     "depotTons": 100000
   },
+  "suppliesPerDay": 230,
+  "suppliesFromTheGround": true,
   "airWarning": {
     "from": "1941-10-01",
     "rangeNmi": 65
@@ -106,7 +108,8 @@
     "L. Morton, The Fall of the Philippines (US Army in World War II), p. 236 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-14.html): the Japanese in the city on 2 January 1942.",
     "R. R. Smith, Triumph in the Philippines (US Army in World War II), p. 306 (https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-16.html): resistance over on 3 March 1945.",
     "Still from memory, with no source found: its oil (a round figure): UNSURE.",
-    "Ground: Wikipedia, \"Metro Manila\" (https://en.wikipedia.org/wiki/Metro_Manila), opened 23 December 2026: a flat, low coastal plain of alluvium facing Manila Bay."
+    "Ground: Wikipedia, \"Metro Manila\" (https://en.wikipedia.org/wiki/Metro_Manila), opened 23 December 2026: a flat, low coastal plain of alluvium facing Manila Bay.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: the Philippines sent 85,000 tons of iron ore in 1943."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 320 metres off, at the nearest open water. Its radar's range is the distance off shore at which Iba plotted the first raids (75 statute miles). Iba was destroyed on the first day, which the record has no field for. The number and surface of the fields' runways were not found: one each, as estimated. Corregidor and Subic Bay have files of their own."
 }

@@ -40,10 +40,11 @@ import type { LandMask } from './world/landMask.ts'
  * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
  * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
  * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
- * its water and its hunger, and the men each side has had taken prisoner); a save from another format is refused,
+ * its water and its hunger, and the men each side has had taken prisoner; 46: ships of the home islands' trade and
+ * those of them in port between voyages, 44 and 45 being other branches'); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 43
+export const STATE_FORMAT = 46
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -434,6 +435,8 @@ export interface BaseState {
   suppliesTons: number
   /** Merchant ships lying there, by class: a count, until a convoy takes them to sea. */
   shipping: Record<string, number>
+  /** Those of the home trade lying in port after a voyage, and when each lot can sail again (`logistics/trade.ts`). */
+  turning?: { classId: string; count: number; until: SimTime }[]
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
   ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true; /** They came by road, from this base, which feeds them and which they go back to. */ byRoad?: string }

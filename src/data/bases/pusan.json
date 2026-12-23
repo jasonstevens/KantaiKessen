@@ -25,9 +25,12 @@
     "land": true,
     "seaplanes": false
   },
+  "suppliesPerDay": 9000,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Port of Busan\" (https://en.wikipedia.org/wiki/Port_of_Busan): 35.104, 129.079, 3 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: Korea sent 3.29 million tons in 1942: coal, iron ore, rice and other grain, iron and steel."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

@@ -25,8 +25,11 @@
     "land": false,
     "seaplanes": true
   },
+  "suppliesPerDay": 720,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Port of Keelung\" (https://en.wikipedia.org/wiki/Port_of_Keelung): 25.131, 121.743, 2 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: Formosa sent 134,000 tons of coal and 262,000 of rice in 1942; the coal and half the rice are taken as from here."
   ]
 }
