@@ -315,7 +315,7 @@ function castOff(force: TaskForce, shipId: string): void {
   force.route = []
 }
 
-const ALREADY_SINKING = 'She is already being sunk. Break off, or see it through.'
+const ALREADY_SINKING = 'She is already being sunk. Leave her to break it off.'
 const NOBODY_BY_HER = 'No ship is by her. Send one, and have it join her.'
 const NO_MEANS = 'Nothing by her has a torpedo or a gun to sink her with, and her men are off her.'
 const NOBODY_TO_TAKE_THEM_OFF = 'No ship is by her to take off her men.'
@@ -405,6 +405,9 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   const tower = towerNear(state, world, force, hull)
   if (!tower) return NO_TOWER
   if (hull.damage.abandoned !== undefined) reboard(state, world, hull, hull.damage)
+  // Men are aboard her again: what was fired at her is no guide to what is done if she is given up another time.
+  delete asked.tries
+  delete asked.crewAboard
   hull.damage.alongside = true
   if (tower.force !== force) {
     // She comes over with what she carries: with her craft and all where she was alone, else as a detachment of her force.
@@ -668,7 +671,11 @@ export function disabledShips(state: SimState, world: World): void {
     if (players) {
       if (asked.choice === 'standBy' && state.time < asked.deadline) {
         // The ships by her put a party back aboard once her fires are down.
-        if (hull.damage.abandoned !== undefined && force.shipIds.length > 1 && salvageable(world, hull)) reboard(state, world, hull, hull.damage)
+        if (hull.damage.abandoned !== undefined && force.shipIds.length > 1 && salvageable(world, hull)) {
+          reboard(state, world, hull, hull.damage)
+          delete asked.tries
+          delete asked.crewAboard
+        }
         continue
       }
       if (!asked.told) {

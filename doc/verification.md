@@ -860,6 +860,36 @@ disabled"). Carriers sunk and abandoned, with those still manned that couldn't f
 At Santa Cruz Japan lost no carrier; the bench still has them abandoned too readily. Ten seeds are few: differences of
 0.2 or 0.3 are chance.
 
+### Hulks sunk, left and towed (23 December 2026)
+
+Before and after sinking a hulk took torpedoes, guns or sea valves and could fail, and she could be left (`doc/simulation/damage.md`, "Ships
+disabled"). `node scripts/hulkWatch.ts 200 <war> <seed>`: wars of 200 days, both sides' staffs, seeds 1 to 3 from December 1941 and 1 to 5 from June 1942, added up.
+
+| | December, Allies | December, Japan | June, Allies | June, Japan |
+| --- | --- | --- | --- | --- |
+| Lay disabled | 401, 392 | 403, 410 | 517, 540 | 370, 452 |
+| Ordered sunk | 158, 82 | 246, 154 | 250, 164 | 213, 154 |
+| Scuttled | 136, 65 | 215, 143 | 207, 142 | 194, 140 |
+| Would not sink at a go | 0, 5 | 0, 4 | 0, 16 | 0, 5 |
+| Torpedoes used | 0, 81 | 0, 136 | 0, 232 | 0, 162 |
+| Left | 0, 87 | 0, 102 | 0, 116 | 0, 105 |
+| of those, found and sunk | 14 | 16 | 13 | 18 |
+| of those, still adrift at the end | 0 | 1 | 1 | 1 |
+| Taken in tow | 29, 25 | 39, 28 | 18, 15 | 12, 29 |
+| Towed home | 9, 9 | 34, 19 | 10, 7 | 9, 21 |
+| All ships sunk | 631, 616 | 416, 418 | 622, 689 | 370, 476 |
+
+Most of those left are merchant ships with nobody by them, which before were "scuttled by her own crew" however few were aboard; they founder within the day.
+Pensacola was left with the enemy coming after one torpedo, and Astoria was found by Yamakaze.
+
+Japan's losses in the June wars rose in four seeds of five (60, 63, 75, 83 and 89 to 85, 124, 73, 90 and 104). Most of it is seeds 1 and 2, where more
+of its ships were hit in the first place (125 lay disabled before, 209 after) and, in seed 2, a convoy met Perkins in December; in seeds 3 to 5 the ships disabled are
+245 before and 243 after. Five seeds can't say whether the rest is chance.
+
+`node scripts/scuttleCases.ts 40` sinks six hulks of the record, hurt as in the 98 cases, by the ships that did it:
+
+RESULTS
+
 ### Hangar fires fought (22 December 2026)
 
 Twenty seeds each, the sourced aircraft in both, before and after a carrier's hangar fire was fought before she was
