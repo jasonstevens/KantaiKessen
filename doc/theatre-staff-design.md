@@ -730,6 +730,10 @@ Rennell Island", read 23 December 2026; the last three measured from the data's 
   air staff weighs its targets by the same 100 miles (`strikeScore`).
 - *Hours under his aircraft with cover of the side's own don't count*, looked at hour by hour along the way for those further off
   than 170 miles. Transports still spend no bare hour within 170 miles, and beyond it no more than warships.
+  *Narrowed on 23 December 2026 (Claude's call):* the fighters ashore whose radius reaches a place count for a landing or a relief, which
+  the air staff does cover (`air/staff.ts`), and for warships by themselves only within 25 miles of the fighters' own field, the reach of
+  the patrol flown over it (`CAP_COVER_NMI`). Night forces had lain off by day, and gone, on the strength of patrols nobody flew
+  (`verification.md`, "Small warships lost early").
 - *Every move is weighed.* Ships sent to a station, heavy ships brought up, forces sent after a contact, troops moved and
   empty troopships are weighed for the way there. Going into a port of their own, they are weighed only until they are in it
   (`weighPassage`): a ferry was held for a fleet 65 hours off.

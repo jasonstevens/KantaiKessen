@@ -74,22 +74,6 @@
       ],
       "fix": "estimated",
       "notes": "Revenge joined convoy BA 10 (Bombay to Aden) on 5 December and left it on the 7th (Mason's table of her convoys). The position is a judgement: the convoy, six days on its passage, was some way west of 60 E by then, and she is put a few hours on her way back. UNSURE by a degree or two of longitude; she may still have been west of 60 E."
-    },
-    {
-      "name": "Destroyers from Hong Kong",
-      "side": "allies",
-      "position": {
-        "lat": 22.1,
-        "lon": 114.2
-      },
-      "speedKnots": 13,
-      "boundFor": "singapore",
-      "ships": [
-        "scout",
-        "thanet"
-      ],
-      "fix": "estimated",
-      "notes": "Scout and Thanet left Hong Kong on 8 December, hours after the attack on the mainland, by an arrangement Phillips and Hart had made on the 6th, and reached Singapore on the 13th. The hour isn't recorded: they are placed off the harbour as the war opens, at the speed that brings them in on the day."
     }
   ],
   "ports": [
@@ -118,9 +102,11 @@
     {
       "base": "hong-kong",
       "ships": [
+        "thanet",
+        "scout",
         "thracian"
       ],
-      "notes": "Destroyer, at her flotilla's base; the other two there left on the day (see \"Destroyers from Hong Kong\")."
+      "notes": "Destroyers, at their flotilla's base or last known port."
     },
     {
       "base": "colombo",
@@ -644,8 +630,7 @@
     "naval-history.net, Admiralty War Diaries: China Station (Vice-Admiral Layton), December 1941.",
     "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942.",
     "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
-    "Wikipedia, \"HMS Glasgow (C21)\" (read 23 December 2026).",
-    "Wikipedia, \"HMS Thanet (H29)\" (read 23 December 2026)."
+    "Wikipedia, \"HMS Glasgow (C21)\" (read 23 December 2026)."
   ],
   "notes": "Gambia had not yet commissioned. The instant is 0730 on 8 December in Singapore and 0530 in Ceylon. Arrival dates are those on which each ship first reached a base inside the chart. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

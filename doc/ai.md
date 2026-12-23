@@ -178,7 +178,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   low risk order, as much on medium, two thirds on high; the order is its fleet's, and a step bolder where the side's
   men on the base starve or are losing. Warships spend two, five or eight hours of daylight in reach of a field in
   use: within 170 miles of any, and as far as its ship-killers go where some have been seen, where an hour counts for less the further
-  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters don't count.
+  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters ashore don't count for a landing or a relief, wherever their
+  radius reaches; warships by themselves have that cover only within 25 miles of the fighters' own field, for the air staff flies none over them at sea.
   For carriers, half their fighters stay and each stops one of the aircraft believed able to sink ships; an hour with fewer than a dozen left is covered,
   and those left count as his carriers' aircraft would (`theatre-staff-design.md`, 3.2, "Carriers off a base"). Transports spend no bare hour within 170 miles
   and beyond it no more than warships, but where a dozen of the side's own fighters reach the place, or carriers go with fighters
