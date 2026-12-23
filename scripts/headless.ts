@@ -32,9 +32,10 @@ import { classOf } from '../src/sim/logistics/fuel.ts'
 import { sortieTons } from '../src/sim/logistics/supply.ts'
 import { tick } from '../src/sim/step.ts'
 import { commanderOf } from '../src/sim/unit/admiral.ts'
+import { LOST } from '../src/sim/war/comparison.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import { shipsOnLand } from '../src/sim/war/onLand.ts'
-import { LOST, standing } from '../src/sim/war/score.ts'
+import { scoreOf } from '../src/sim/war/scoreTool.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const days = Number(process.argv[2] ?? 1350)
@@ -103,9 +104,9 @@ function month(): void {
     console.log(`  ${side} lost: ${describe(lost[side])}`)
     console.log(`    in history: ${describe(was.lost[side])}`)
   }
-  const japan = standing(state, world, 'japan', true)
-  const seen = standing(state, world, 'japan')
-  console.log(`  Japan against history, on all losses: ${japan.score} (bases ${japan.basesScore}, ships ${japan.shipsScore}); on those it saw: ${seen.score} (ships ${seen.shipsScore}); merchant ships lost: allies ${japan.enemyMerchantsLost}, japan ${japan.merchantsLost}`)
+  const japan = scoreOf(state, world, 'japan', true)
+  const seen = scoreOf(state, world, 'japan')
+  console.log(`  Japan against history, on all losses: ${japan.score} (bases ${japan.basesScore}, ships ${japan.shipsScore}); on those it saw: ${seen.score} (ships ${seen.shipsScore}); merchant ships lost: allies ${japan.enemy.merchants}, japan ${japan.own.merchants}`)
   monthFrom = state.time
   taken = []
   lost = { allies: [], japan: [] }
@@ -389,7 +390,7 @@ for (let day = 0; day < days; day++) {
   }
   if ((day + 1) % 30 === 0 || day === days - 1 || state.ended) month()
   if (state.ended) {
-    console.log(`\nThe war ended on ${formatTime(state.ended.time)}${state.ended.beaten ? `, ${state.ended.beaten} beaten outright` : ''}: allies ${standing(state, world, 'allies').result} (${standing(state, world, 'allies').score}), japan ${standing(state, world, 'japan').result} (${standing(state, world, 'japan').score}).`)
+    console.log(`\nThe war ended on ${formatTime(state.ended.time)}${state.ended.beaten ? `, ${state.ended.beaten} beaten outright` : ''}: allies ${scoreOf(state, world, 'allies').result} (${scoreOf(state, world, 'allies').score}), japan ${scoreOf(state, world, 'japan').result} (${scoreOf(state, world, 'japan').score}).`)
     break
   }
 }

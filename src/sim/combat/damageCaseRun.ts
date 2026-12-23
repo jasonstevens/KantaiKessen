@@ -94,7 +94,7 @@ function mannerOf(world: World, ship: ShipState): CaseManner | undefined {
 }
 
 /** One run of a case; `watch`, for looking into one, is shown the ship after every step. */
-export function runCase(world: World, item: DamageCase, seed: number, watch?: (seconds: number, ship: ShipState) => void): CaseRun {
+export function runCase(world: World, item: DamageCase, seed: number, watch?: (seconds: number, ship: ShipState, state: SimState) => void): CaseRun {
   const record = world.data.ships[item.ship]
   if (!record) throw new Error(`${item.id}: no ship "${item.ship}" in the data.`)
   const side = record.navy === 'japan' ? 'japan' : 'allies'
@@ -126,7 +126,7 @@ export function runCase(world: World, item: DamageCase, seed: number, watch?: (s
       state.time += step
       seconds += step
       damageStep({ state, world }, ship, step)
-      watch?.(seconds, ship)
+      watch?.(seconds, ship, state)
       if (ship.sunk) break
       if (run.firesOut === undefined) {
         if (ship.damage?.fire.some(fire => fire > 0.05)) lastFire = seconds

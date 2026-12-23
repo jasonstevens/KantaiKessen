@@ -4,7 +4,7 @@ import { STATE_FORMAT, type SimState, type World, createState } from '../sim/sta
 import { advance } from '../sim/step.ts'
 import { SIDES, type Side } from '../sim/unit/taskForce.ts'
 import { buildView } from '../sim/view.ts'
-import { WAR_ENDS } from '../sim/war/score.ts'
+import { WAR_ENDS } from '../sim/war/ending.ts'
 import { inChart } from '../sim/world/extent.ts'
 import { nameAndDay } from './saves.ts'
 

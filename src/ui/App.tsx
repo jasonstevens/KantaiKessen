@@ -773,7 +773,7 @@ export function App() {
               }
               const disabled = taskForce.disabled
               if (message.kind === 'shipDisabled' && disabled && disabled.shipId === message.shipId) {
-                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label }) => ({ label, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
+                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: `${label}: ${cost}`, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {
