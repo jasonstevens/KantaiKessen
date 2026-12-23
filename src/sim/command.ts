@@ -343,7 +343,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       // At a base of the side's own, only the enemy's men ashore on it.
       if (base.side === side && (command.what !== 'troops' || !base.ashore)) return refuse('That is not an enemy base.')
       if (command.what === 'locks' && !record.canal) return refuse('There are no locks there.')
-      const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
+      if (command.what === 'patrol') {
+        if (!record.airfield) return refuse('There is no airfield there.')
+        const patrol = planFlight(state, world, side, { mission: 'cap', parts: command.squadrons, target: { baseId: command.baseId, what: 'patrol', position: { ...record.position } } })
+        return typeof patrol === 'string' ? refuse(patrol) : { ok: true }
+      }
+      const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, ...(command.approach && { approach: command.approach }), target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderBombardment': {
@@ -381,7 +386,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const later = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds + arms.seconds)
       const inTime = arms.torpedoes && (arms.seconds === 0 || sunAltitude(state.time + pace.deckSeconds + arms.seconds + (distanceNmi(from.position, later) / pace.knots) * 3600, later) > 0)
       const position = inTime ? later : bombs
-      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, ...(arms.torpedoes && { torpedoes: inTime ? 'all' as const : 'atHand' as const }), target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
+      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, ...(command.approach && { approach: command.approach }), ...(arms.torpedoes && { torpedoes: inTime ? 'all' as const : 'atHand' as const }), target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderTransfer': {

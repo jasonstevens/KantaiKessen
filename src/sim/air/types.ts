@@ -86,6 +86,8 @@ export interface FlightTarget {
   carriers?: true
   /** Where the flight is told it is: for a task force, the contact's reported position run on to the hour it arrives. */
   position: Position
+  /** Ships that stay about a landing: they are looked for where they were reported, not where their course would have taken them since. */
+  staying?: true
 }
 
 /** Aircraft sent out together on one mission, from the hangar until they are down again. */

@@ -118,7 +118,8 @@ function armFromHeld(state: SimState, world: World, flight: Flight, held: Held[]
 export function planStrike(state: SimState, world: World, side: Side, plan: StrikePlan): Flight[] | string {
   const first = squadronOf(state, plan.parts[0]?.squadronId ?? -1)
   const load = plan.target ? loadFor(plan.target) : 'ships'
-  const { held, flights: taken } = first ? takeHeld(state, first.home, plan.staff === true && plan.mission === 'strike') : { held: [], flights: [] }
+  // Those to be flown into ships are armed for that alone: the strike held for ships stands as it was.
+  const { held, flights: taken } = first && !plan.parts.some(part => part.special) ? takeHeld(state, first.home, plan.staff === true && plan.mission === 'strike') : { held: [], flights: [] }
   const flights = cutAndPlan(state, world, side, { ...plan, load: load ?? held[0]?.load ?? 'ships' })
   if (typeof flights === 'string') state.flights.push(...taken)
   else {

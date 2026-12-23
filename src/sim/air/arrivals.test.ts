@@ -39,7 +39,7 @@ describe('air units that arrive', () => {
     // VMSB-231 left the Lexington that December, long before it came to Guadalcanal.
     state.squadrons = state.squadrons.filter(each => each.name !== 'VMSB-231')
     // Those formed for special attack come only where it is authorised.
-    state.special = { authorised: state.time, asked: [], struck: {}, ledger: emptyLedger() }
+    state.special = { authorised: state.time, asked: [], struck: {}, flights: {}, prey: {}, ledger: emptyLedger() }
     const units = Object.entries(data.airUnits).sort((a, b) => a[1].from.localeCompare(b[1].from))
     for (const [id, unit] of units) {
       asOn(state, unit.from)

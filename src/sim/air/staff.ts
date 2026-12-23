@@ -1,5 +1,5 @@
 import { type TorpedoesFor, armsFor } from './torpedoStock.ts'
-import type { ShipType } from '../data/schema.ts'
+import type { ShipType, SpecialDefence } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { lookFound } from '../intel/looks.ts'
 import type { SimState, World } from '../state.ts'
@@ -15,6 +15,9 @@ import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } fro
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns, torpedoesRunning } from './squadrons.ts'
 import { holdStrike, planStrike, yetToGo } from './planStrike.ts'
 import { practiceFor } from './practice.ts'
+import { isAttacker, mayFlySpecial } from './special.ts'
+import { blanket, defenceFor } from './specialDefence.ts'
+import { flySpecial } from './specialStaff.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
 import { SEARCH_GROUP_NMI, type SearchGroup, gatherSearches, localDays, planDarkPhase, planSearch, searchDue } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
@@ -118,13 +121,29 @@ function keepUp(state: SimState, world: World, info: HomeInfo, home: Home, byHom
   let short = wanted - patrolUp(state, key, role, at.low === true)
   if (short <= 0) return
   const parts: FlightPart[] = []
-  for (const ready of readyAt(state, world, info, byHome.get(key) ?? [])) {
-    if (ready.aircraft.role !== role || short <= 0) continue
+  const squadrons = byHome.get(key) ?? []
+  // New crews kept for special attack don't go up where there are others to.
+  const kept = role === 'fighter' && othersPatrol(state, world, info, squadrons) ? keptForSpecial(state, world, info) : () => false
+  for (const ready of readyAt(state, world, info, squadrons)) {
+    if (ready.aircraft.role !== role || short <= 0 || kept(ready)) continue
     const count = Math.min(short, ready.count)
     parts.push({ squadronId: ready.squadron.id, count })
     short -= count
   }
   if (parts.length > 0) planFlight(state, world, info.side, { mission: 'cap', parts, staff: true, ...at })
+}
+
+/** Which of a field's aircraft are kept for special attack, once it is authorised: none before. */
+function keptForSpecial(state: SimState, world: World, info: HomeInfo): (each: Ready) => boolean {
+  return info.kind === 'base' && mayFlySpecial(state, world, info.side) ? each => isAttacker(each.squadron, each.aircraft) : () => false
+}
+
+/** Whether a field has fighters of its own besides those kept for special attack, up or down: its patrol is theirs. */
+function othersPatrol(state: SimState, world: World, info: HomeInfo, squadrons: readonly Squadron[]): boolean {
+  return info.kind === 'base' && mayFlySpecial(state, world, info.side) && squadrons.some(squadron => {
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    return squadron.strength > 0 && aircraft?.role === 'fighter' && !isAttacker(squadron, aircraft)
+  })
 }
 
 /** How many of a kind a home has on its standing patrol, high or low, or on their way to it. */
@@ -149,14 +168,16 @@ function innerPatrol(state: SimState, world: World, info: HomeInfo): number {
   return info.taskForce.shipIds.toSorted().find(id => diveBombers(id) >= wanted * 2) === info.ship.id ? wanted : 0
 }
 
-function setCap(state: SimState, home: Home, cap: number, inner = 0): void {
+function setCap(state: SimState, home: Home, cap: number, inner = 0, defence?: SpecialDefence['patrol']): void {
   const key = homeKey(home)
   const order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
+  const lowCap = defence ? Math.round(cap * defence.lowShare) : 0
   if (order) {
     order.cap = cap
+    if (defence) Object.assign(order, { lowCap, capFt: defence.capFt })
     if (inner > 0) order.inner = inner
     else delete order.inner
-  } else if (cap > 0) state.airOrders.push({ home: { ...home }, cap, ...(inner > 0 && { inner }) })
+  } else if (cap > 0) state.airOrders.push({ home: { ...home }, cap, ...(inner > 0 && { inner }), ...(defence && { lowCap, capFt: defence.capFt }) })
 }
 
 /**
@@ -303,13 +324,14 @@ const CARRIERS_FOUND = 1
  * A strike still being armed, spotted or launched is given a better target if one is reported before it goes: its crews
  * are briefed as they leave. At Santa Cruz the vanguard was reported at 07:17 and the carriers at 07:50, and it was "upon
  * receipt of the search planes' report of contact with enemy carriers" that the groups went, from 08:30, at the carriers
- * (Office of Naval Intelligence, Combat Narrative: The Battle of Santa Cruz Islands).
+ * (Office of Naval Intelligence, Combat Narrative: The Battle of Santa Cruz Islands). Aircraft to be flown into ships keep the
+ * target their staff chose (`specialStaff.ts`).
  */
 function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: readonly Flight[], best: Contact): void {
   const objectives = info.kind === 'base' ? [] : objectivesOfShip(state, world, info.ship.id)
   const score = strikeScore(state, info, objectives, best)
   for (const flight of ours) {
-    if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.target.taskForceId === best.taskForceId) continue
+    if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.parts.some(part => part.special) || flight.target.taskForceId === best.taskForceId) continue
     const sent = state.contacts.find(contact => contact.side === info.side && contact.taskForceId === flight.target?.taskForceId)
     if (sent && score < strikeScore(state, info, objectives, sent) * (hasCarriers(best.estimate) && !hasCarriers(sent.estimate) ? CARRIERS_FOUND : BETTER_TARGET)) continue
     const at = strikeAim(best, state.time, info.position, flight.knots, 0)
@@ -337,7 +359,9 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   const ours = state.flights.filter(flight => homeKey(flight.home) === key)
 
   // Fighters overhead while the enemy's aircraft, carriers or airfields are near.
-  const fighters = ready.filter(each => each.aircraft.role === 'fighter').reduce((sum, each) => sum + each.count, 0) + ours.filter(flight => flight.mission === 'cap').reduce((sum, flight) => sum + flightCount(flight), 0)
+  const kept = keptForSpecial(state, world, info)
+  const patrols = ready.filter(each => each.aircraft.role === 'fighter')
+  const fighters = (othersPatrol(state, world, info, squadrons) ? patrols.filter(each => !kept(each)) : patrols).reduce((sum, each) => sum + each.count, 0) + ours.filter(flight => flight.mission === 'cap').reduce((sum, flight) => sum + flightCount(flight), 0)
   const threatened = light.level === 'day' && (
     state.flights.some(flight => flight.side !== info.side && flight.detected !== undefined && isAirborne(flight) && distanceNmi(flight.position, info.position) < CAP_THREAT_NMI)
     || contacts.some(contact => contact.held && distanceNmi(contact.position, info.position) < CAP_THREAT_NMI)
@@ -345,21 +369,23 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
     || (info.kind === 'carrier' && enemyFields.some(field => distanceNmi(field, info.position) < CAP_THREAT_NMI))
   )
   const inner = threatened ? innerPatrol(state, world, info) : 0
+  // Once special attack has been met, more of them, higher, and some low.
+  const defence = threatened && enemyFields.some(field => distanceNmi(field, info.position) < CAP_THREAT_NMI) ? defenceFor(state, world, info.side)?.patrol : undefined
   if (fighters > 0) {
-    setCap(state, home, threatened ? Math.max(2, Math.ceil(fighters * (info.kind === 'carrier' ? 0.4 : 0.5))) : 0, inner)
+    setCap(state, home, threatened ? Math.max(2, Math.ceil(fighters * Math.max(defence?.share ?? 0, info.kind === 'carrier' ? 0.4 : 0.5))) : 0, inner, defence)
   }
   // Those of them not yet up are kept out of the strikes.
-  let kept = Math.max(0, inner - patrolUp(state, key, 'diveBomber', true))
+  let below = Math.max(0, inner - patrolUp(state, key, 'diveBomber', true))
   for (const each of ready) {
     if (each.aircraft.role !== 'diveBomber') continue
-    const taken = Math.min(kept, each.count)
+    const taken = Math.min(below, each.count)
     each.count -= taken
-    kept -= taken
+    below -= taken
   }
   if (light.level !== 'day') return false
 
   // Fighters over a landing in their reach, relieved as each patrol turns for home.
-  if (info.kind === 'base' && !ours.some(flight => flight.mission === 'cap' && flight.target && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) {
+  if (info.kind === 'base' && !ours.some(flight => flight.mission === 'cap' && flight.target?.taskForceId !== undefined && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) {
     let landing: { taskForce: TaskForce; nmi: number } | undefined
     for (const taskForce of state.taskForces) {
       if (taskForce.side !== info.side) continue
@@ -381,6 +407,12 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       if (flight !== undefined && typeof flight !== 'string') for (const part of parts) for (const each of ready) if (each.squadron.id === part.squadronId) each.count -= part.count
     }
   }
+
+  // Fighters over the enemy's fields that threaten the ships.
+  blanket(state, world, info, ready, ours)
+
+  // Those to be flown into ships, where that has been authorised: the strikes below are what is left.
+  if (info.kind === 'base' && mayFlySpecial(state, world, info.side)) flySpecial(state, world, home, info, ready, contacts, contact => strikeScore(state, info, [], contact))
 
   // A strike on the best report in reach, if it gets there before the sun sets: it may come home in the dark.
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
@@ -467,7 +499,9 @@ function keepHeld(state: SimState, world: World, home: Home, info: HomeInfo, squ
   if (sunAltitude(state.time + HOLD_BEFORE_DUSK_SECONDS, info.position) <= 0) return
   const key = homeKey(home)
   if (state.flights.some(flight => flight.mission === 'strike' && flight.armed && homeKey(flight.home) === key)) return
-  const free = readyAt(state, world, info, squadrons)
+  // New crews kept for special attack are not armed for anything else.
+  const special = keptForSpecial(state, world, info)
+  const free = readyAt(state, world, info, squadrons).filter(each => each.aircraft.role === 'fighter' || !special(each))
   // The low patrol's dive bombers are not armed for a strike before it is up.
   let kept = innerPatrol(state, world, info) - patrolUp(state, key, 'diveBomber', true)
   for (const each of free) {

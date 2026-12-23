@@ -4,8 +4,9 @@ import type { SimTime } from '../core/clock.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { flightCount } from './squadrons.ts'
-import type { Flight } from './types.ts'
+import { distanceNmi } from '../world/geometry.ts'
+import { available, flightCount } from './squadrons.ts'
+import type { Flight, Squadron } from './types.ts'
 
 /**
  * Special attack (`doc/kamikaze-design.md`): whether the side whose navy's practice has it has come to it, by the state
@@ -42,8 +43,11 @@ export interface SpecialAttack {
   met?: SimTime
   /** Ships such an aircraft has struck in the last few days, and when it last did: those that sink are counted. */
   struck: Record<string, SimTime>
-  /** The landing a massed raid is being gathered against, and when the last one went. */
-  massed?: { baseId: string; last?: SimTime }
+  /** When each field last sent a flight of them, by its key; and the flights sent at small prey, by task force, on a day. */
+  flights: Record<string, SimTime>
+  prey: Record<number, { day: number; flights: number }>
+  /** The landing massed raids are gathered against, since when, when the last one began and until when it goes on. */
+  massed?: { baseId: string; since: SimTime; last?: SimTime; until?: SimTime }
   ledger: SpecialLedger
 }
 
@@ -67,7 +71,7 @@ export function emptyLedger(): SpecialLedger {
 
 /** The account, begun if there is none. */
 export function specialOf(state: SimState): SpecialAttack {
-  return (state.special ??= { asked: [], struck: {}, ledger: emptyLedger() })
+  return (state.special ??= { asked: [], struck: {}, flights: {}, prey: {}, ledger: emptyLedger() })
 }
 
 const entries = new WeakMap<GameData, { from: number; practice: SpecialAttackPractice }[]>()
@@ -102,6 +106,9 @@ const ONE_WAY_SHARE = 0.8
 export const specialReach = (aircraft: Aircraft): number => (aircraft.carries === undefined ? Math.max(aircraft.radiusNmi, ONE_WAY_SHARE * aircraft.rangeNmi) : aircraft.radiusNmi)
 
 const COUNTED: ReadonlySet<AircraftRole> = new Set<AircraftRole>(['diveBomber', 'fighter', 'levelBomber', 'torpedoBomber'])
+
+/** Whether a squadron's aircraft are ones the staff sends so: its new crews', in a type that can be, and those that carry a piloted bomb. */
+export const isAttacker = (squadron: Pick<Squadron, 'experience'>, aircraft: Aircraft): boolean => aircraft.carries !== undefined || (squadron.experience === 'green' && COUNTED.has(aircraft.role) && canBeSpecial(aircraft))
 
 /** The three things it hangs on, with their figures (`doc/kamikaze-design.md`, 4.1). */
 export interface SpecialCase {
@@ -164,7 +171,10 @@ export function dayOfSpecialAttack(state: SimState, world: World): void {
   const first = found.landings[0]
   if (first === undefined) delete special.lineBroken
   else if (!special.lineBroken || !found.landings.includes(special.lineBroken.baseId)) special.lineBroken = { baseId: first, time: state.time }
-  if (special.authorised !== undefined) return
+  if (special.authorised !== undefined) {
+    gather(state, world, side, special, found.landings)
+    return
+  }
   if (special.askAgain !== undefined && state.time < special.askAgain) {
     special.asked = [...new Set([...special.asked, ...found.landings])].sort()
     return
@@ -184,6 +194,37 @@ export function dayOfSpecialAttack(state: SimState, world: World): void {
   }
   special.authorised = state.time
   tell(state, { side, kind: 'staffOrder', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `Special attack units are to be formed. ${words}`, staff: true })
+}
+
+/** The smallest of the ten massed raids off Okinawa had 54 and 67 special aircraft; they went 4 to 13 days apart (Wikipedia, "Operation Kikusui"). */
+export const MASS_LEAST = 60
+export const MASS_WAIT_DAYS = 10
+/** Judgement. It begins as the day's orders do, at nine in the morning in Japan: about two hours after sunrise. */
+export const MASS_HOURS = 6
+
+/** Whether raids are gathered against a landing: the one with most new crews based in reach, one way; and whether today one goes. */
+function gather(state: SimState, world: World, side: Side, special: SpecialAttack, landings: readonly string[]): void {
+  const day = Math.floor(state.time / DAY)
+  for (const [id, sent] of Object.entries(special.prey)) if (sent.day < day) delete special.prey[Number(id)]
+  const count = (baseId: string, of: (squadron: Squadron) => number): number => state.squadrons.reduce((sum, squadron) => {
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    const from = 'baseId' in squadron.home ? world.data.bases[squadron.home.baseId]?.position : undefined
+    const to = world.data.bases[baseId]?.position
+    return squadron.side === side && aircraft && from && to && isAttacker(squadron, aircraft) && distanceNmi(from, to) <= specialReach(aircraft) ? sum + of(squadron) : sum
+  }, 0)
+  const based = (baseId: string): number => count(baseId, squadron => squadron.establishment ?? squadron.strength)
+  const kept = special.massed && landings.includes(special.massed.baseId) && based(special.massed.baseId) >= MASS_LEAST
+  if (!kept) {
+    delete special.massed
+    const best = landings.map(id => ({ id, aircraft: based(id) })).toSorted((a, b) => b.aircraft - a.aircraft)[0]
+    if (!best || best.aircraft < MASS_LEAST) return
+    special.massed = { baseId: best.id, since: state.time }
+  }
+  const massed = special.massed as NonNullable<SpecialAttack['massed']>
+  const ready = count(massed.baseId, squadron => available(state, squadron))
+  if (ready < MASS_LEAST && (ready <= 0 || state.time - (massed.last ?? massed.since) < MASS_WAIT_DAYS * DAY)) return
+  massed.last = state.time
+  massed.until = state.time + MASS_HOURS * 3600
 }
 
 /** A commander's answer to the proposal, or a change of mind since. Returns why not, if it can't be given. */

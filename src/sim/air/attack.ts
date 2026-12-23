@@ -261,6 +261,26 @@ export function meetRetiring(state: SimState, world: World, raid: Flight, over: 
   met.patrolLost += result.patrolLost
 }
 
+/**
+ * A flight that is over a field as it forms up, or comes in to land, or that has come to stand over it, meets the other side's
+ * fighters that stand there: they are above it and have it in plain sight.
+ */
+export function meetOverField(state: SimState, world: World, flight: Flight): void {
+  const result: Interception = { engaged: 0, raidLost: 0, patrolLost: 0, levels: [] }
+  const screen: Screen = new Map()
+  for (const patrol of patrolsOver(state, flight.side, flight.position)) {
+    const levels = levelsOf(state, world, flight)
+    const free = freeFighters(state, patrol)
+    if (free <= 0 || flightCount(flight) <= 0) continue
+    // Two to each of them, if there are so many.
+    const engaged = Math.min(free, flightCount(flight) * 2)
+    const size = levels.reduce((sum, level) => sum + level.bombers + level.escorts, 0)
+    for (const level of levels) fight(state, world, flight, patrol, level.kind, chance(state, (engaged * (level.bombers + level.escorts)) / size), result, screen)
+    commit(state, world, patrol, flight, engaged, LOW_FT, state.time)
+  }
+  flight.parts = flight.parts.filter(part => part.count > 0 || flight.parts.every(each => each.count <= 0))
+}
+
 /** The fighter patrols of the other side over a place. */
 function patrolsOver(state: SimState, side: Side, at: { lat: number; lon: number }): Flight[] {
   return state.flights.filter(flight => flight.side !== side && flight.mission === 'cap' && flight.phase === 'onStation' && distanceNmi(flight.position, at) <= CAP_COVER_NMI)
@@ -784,7 +804,7 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
     hitLocks(state, world, base, hits)
     raid.report = `Claims ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}`} on the Panama Canal's locks; ${lost} aircraft lost over the target.`
     detail = `locks bombed by ${before} aircraft: ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}, and the canal is shut`}`
-  } else if (what !== 'airfield') {
+  } else if (what !== 'airfield' && what !== 'patrol') {
     const done = Math.round(sum(run => run.done ?? 0)).toLocaleString('en-GB')
     raid.report = `Bombed ${BOMBED[what].what}; ${lost} aircraft lost over the target.`
     detail = `${BOMBED[what].what} bombed by ${before} aircraft: ${done} ${BOMBED[what].done}`

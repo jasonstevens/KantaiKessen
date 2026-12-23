@@ -17,7 +17,7 @@ import { shortAircraft } from './airLabels.ts'
 /** What of a base a strike attacks. */
 export type BasePart = BaseTarget
 
-export const PART_LABELS: Record<BasePart, string> = { airfield: 'Airfield', guns: 'Guns', locks: 'Canal locks', ships: 'Harbour', stores: 'Stores', troops: 'Troops' }
+export const PART_LABELS: Record<BasePart, string> = { airfield: 'Airfield', guns: 'Guns', locks: 'Canal locks', patrol: 'Patrol over the field', ships: 'Harbour', stores: 'Stores', troops: 'Troops' }
 
 /** How far off a target is listed at all: past this it is no strike's business. */
 export const LISTED_NMI = 1000

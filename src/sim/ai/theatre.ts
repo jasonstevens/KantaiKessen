@@ -9,6 +9,7 @@ import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { boundByRoad, dayOfOverland, marchingOn, threatByRoad, wantedElsewhere } from './overland.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
+import { ON_STATION_NMI, dayOfPickets, picketStation } from './pickets.ts'
 import { dayOfHeavies, dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, worthOf } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
@@ -1459,6 +1460,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
     dayOfHeavies(state, world, side)
     dayOfScreens(state, world, side)
     dayOfOilers(state, world, side)
+    dayOfPickets(state, world, side)
 
     // An operation to bring the American carriers out, when Japan has the carriers for one.
     if (side === 'japan') drawOut(state, world, missions)
@@ -1701,12 +1703,21 @@ export function hourOfMissions(state: SimState, world: World): void {
     if (mission.kind === 'escort') {
       const other = state.taskForces.find(candidate => candidate.id === mission.taskForceId && candidate.side === side)
       // Its charge is gone, has landed its men and turned for home, or is too far for the oil left.
-      if (!other || low || (other.mission?.kind !== 'invade' && other.mission?.kind !== 'reinforce')) goHome(mission.home)
+      if (!other || low || (other.mission?.kind !== 'invade' && other.mission?.kind !== 'reinforce' && !(other.mission && other.shipIds.some(id => CARRIERS.has(classOf(data, id)?.type as ShipType))))) goHome(mission.home)
       else if (distanceNmi(taskForce.position, other.position) <= ESCORT_JOINS_NMI && !cannotJoin(state, taskForce, other)) joinTaskForces(state, world, taskForce, other)
       else if (taskForce.route.length === 0 || state.time % 7200 === 0) {
         if (!sailTo(world, taskForce, other.position)) goHome(mission.home)
         else taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, other.position) + toHome) * 1.2, 24)
       }
+      continue
+    }
+    if (mission.kind === 'picket') {
+      const station = low ? undefined : picketStation(state, world, taskForce, mission)
+      if (!station) goHome(mission.home)
+      else if ('join' in station) taskForce.mission = { kind: 'escort', taskForceId: station.join.id, home: mission.home }
+      else if (distanceNmi(taskForce.position, station.at) <= ON_STATION_NMI) keepWay(state, world, taskForce, station.at, station.facing, mission.home)
+      else if (!sailTo(world, taskForce, station.at)) goHome(mission.home)
+      else taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, station.at) + toHome) * 1.2, 24)
       continue
     }
     if (mission.kind === 'fuel') {

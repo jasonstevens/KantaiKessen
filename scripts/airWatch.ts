@@ -182,6 +182,8 @@ export function summary(bench: AirBench, records: SeedRecord[]): string[] {
     lines.push(`    of those that reached the guns: ${fell(runs)}; stopped ${among(runs, run => run.stopped !== undefined)}`)
     const stopped = runs.filter(run => run.stopped)
     lines.push(`    stopped by: ${GUN_CLASSES.map(name => `${name} ${among(stopped, run => run.stopped === name)}`).join(', ')}; of those stopped, did damage ${among(stopped, run => run.struck || run.near)}; of those that did not strike, close aboard ${among(runs.filter(run => !run.struck), run => run.near)}`)
+    const bombs = runs.filter(run => run.bomb)
+    if (bombs.length > 0) lines.push(`    piloted bombs let go: ${(bombs.length / seeds).toFixed(2)} a seed, ${fell(bombs)}`)
     for (const type of new Set(runs.map(run => run.type))) {
       const at = runs.filter(run => run.type === type)
       lines.push(`    at ${type}: ${among(runs, run => run.type === type)} of them, ${fell(at)}`)
