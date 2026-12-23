@@ -1082,6 +1082,21 @@ export const surrenderPracticeSchema = z.strictObject({
 })
 
 /**
+ * Men taken prisoner in history by one surrender or in one battle, for "War" to set beside the men this war has taken
+ * (`doc/simulation/war.md`). Only what an opened source gives a figure and a day for.
+ */
+export const prisonersSchema = z.strictObject({
+  /** Where they were taken, as a reader would name it. */
+  name: z.string().min(1),
+  /** The side the men fought on. */
+  side: z.enum(['allies', 'japan']),
+  /** The day they are counted from: the surrender's, or the last day the figure is for. */
+  date,
+  men: z.number().int().positive(),
+  ...sourced,
+})
+
+/**
  * A scenario is a folder, `src/data/scenarios/<start date>/`: `scenario.json` (this) and a file for each navy's
  * ships (`scenarioNavySchema`), so each navy's can be compiled on its own.
  */
@@ -1155,6 +1170,7 @@ export type NightLights = (typeof NIGHT_LIGHTS)[number]
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { marches: NonNullable<ScenarioNavy['marches']>; airGroups: ScenarioAirGroup[] }
+export type Prisoners = z.infer<typeof prisonersSchema>
 export type RangeTable = z.infer<typeof rangeTableSchema>
 export type CarrierPractice = z.infer<typeof carrierPracticeSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
@@ -1179,6 +1195,7 @@ export interface GameData {
   landRoutes: Record<string, LandRoute>
   merchants: Record<string, Merchant>
   nightFighting: Record<string, NightFighting>
+  prisoners: Record<string, Prisoners>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
@@ -1209,6 +1226,7 @@ export const DATA_KINDS = {
   landRoutes: landRouteSchema,
   merchants: merchantSchema,
   nightFighting: nightFightingSchema,
+  prisoners: prisonersSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,

@@ -22,7 +22,7 @@ import { tick } from '../src/sim/step.ts'
 import type { Side, TaskForce } from '../src/sim/unit/taskForce.ts'
 import { SIDES } from '../src/sim/unit/taskForce.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
-import { standing } from '../src/sim/war/score.ts'
+import { scoreOf } from '../src/sim/war/scoreTool.ts'
 import { type Position, distanceNmi } from '../src/sim/world/geometry.ts'
 import { type Light, lightAt } from '../src/sim/world/sky.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
@@ -268,8 +268,8 @@ function whereTheyLie(): void {
 /** For every 30 days: how Japan stands, the destroyers lost since the war opened, and who holds the bases asked for. */
 const months: string[] = []
 function month(): void {
-  const all = standing(state, world, 'japan', true)
-  const seen = standing(state, world, 'japan')
+  const all = scoreOf(state, world, 'japan', true)
+  const seen = scoreOf(state, world, 'japan')
   const destroyers = (side: Side): number => lost.filter(loss => loss.ship.side === side && loss.type === 'destroyer').length
   const held = holds.map(id => {
     const base = state.bases.find(each => each.id === id)

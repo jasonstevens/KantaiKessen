@@ -11,7 +11,7 @@ import { timeOfDate as parseDate } from '../src/sim/data/check.ts'
 import { menOf } from '../src/sim/logistics/supply.ts'
 import { tick } from '../src/sim/step.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
-import { standing } from '../src/sim/war/score.ts'
+import { scoreOf } from '../src/sim/war/scoreTool.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const given = process.argv.slice(2).filter(argument => !argument.startsWith('--'))
@@ -57,7 +57,7 @@ while (state.time < until && !state.ended) {
     }
   }
   if ((state.time - opened) % (30 * SECONDS_PER_DAY) === 0) {
-    const { basesScore, shipsScore } = standing(state, world, 'japan', true)
+    const { basesScore, shipsScore } = scoreOf(state, world, 'japan', true)
     console.log(`Day ${dayOf(state.time)}: Japan against history on bases ${basesScore}, on ships ${shipsScore}; prisoners: Allied ${state.prisoners.allies}, Japanese ${state.prisoners.japan}`)
   }
 }

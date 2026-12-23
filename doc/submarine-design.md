@@ -28,7 +28,8 @@ Four. Each has the default this design takes if there is no answer.
      (some 3 million of Japan's 6.4 million tons were needed for its imports [W]), and the tanker war not to happen.
    - It touches base stocks, which the bases design owns. Default taken: designed here, built last, and only with
      your yes.
-2. **Should merchant shipping sunk count in the score?** The score counts bases and warships. A side could lose its
+2. **Should merchant shipping sunk count in the score?** (No longer a call for the player's game: the user took the score out of the game on 23 December 2026 (`doc/simulation/war.md`),
+   and it is now a tool for the scripts.) The score counts bases and warships. A side could lose its
    whole merchant fleet and the standing would not move.
    - **Recommended: yes.** Japan's tonnage lost is set beside history's for the same date (the record has it by year)
      and counts one point for each 50,000 gross tons ahead or behind, so a million tons is worth two fleet carriers.
