@@ -1,3 +1,4 @@
+import { classInHistory, syncRebuilds, writtenRecord } from '../logistics/rebuild.ts'
 import { newBase } from '../logistics/supply.ts'
 import { shipRecord } from '../data/ships.ts'
 import { type BenchForce, benchState } from '../combat/bench.ts'
@@ -437,6 +438,12 @@ export const AIR_BENCHES: Record<string, AirBench> = {
 
 export function airBenchState(world: World, seed: number, bench: AirBench): SimState {
   const state = benchState(world, seed, bench.time, bench.forces)
+  // Each ship is as she was that day, rebuilt or refitted.
+  for (const { id } of state.ships) {
+    const fit = classInHistory(world.data, id, bench.time)
+    if (fit !== undefined && fit !== writtenRecord(world.data, id)?.class) state.rebuilt = { ...state.rebuilt, [id]: fit }
+  }
+  syncRebuilds(state, world)
   for (const { id, side, landed } of bench.bases) {
     const base = newBase(world.data, id, side, bench.time)
     if (landed) base.ashore = { side: side === 'japan' ? 'allies' : 'japan', troops: [{ unitId: '6th-marine-division', men: landed }], since: bench.time, suppliesTons: 1e5 }
