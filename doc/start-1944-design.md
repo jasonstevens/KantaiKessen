@@ -1,6 +1,6 @@
 # A start in 1944: design and research
 
-A design, not yet approved for building. Written on 23 December 2026 for the work order's last item ("more start
+A design, not yet approved for building but for section 4.9, ports by date, which the user approved on 23 December 2026 and is built. Written on 23 December 2026 for the work order's last item ("more start
 dates", `doc/build-order.md`). It argues for one date in 1944, says what a scenario for it must hold, sets out what
 was found of the forces on that day, and lists what is missing. It is written for a builder who knows only the
 repository and this page.
