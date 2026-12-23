@@ -20,11 +20,14 @@ interface IntelligencePanelProps {
   time: number
   onContact: (id: number) => void
   onJudge: (claimId: number, believed: boolean) => void
+  /** Why no aircraft can be sent to look into a base, if none can. */
+  whyNoLook: (baseId: string) => string | undefined
+  onLook: (baseId: string) => void
   onClose: () => void
 }
 
 /** Every contact the side holds, the latest seen first. */
-export function IntelligencePanel({ enemy, contacts, fleet, lost, time, onContact, onJudge, onClose }: IntelligencePanelProps) {
+export function IntelligencePanel({ enemy, contacts, fleet, lost, time, onContact, onJudge, whyNoLook, onLook, onClose }: IntelligencePanelProps) {
   return (
     <PanelFrame
       help="intelligence"
@@ -51,7 +54,7 @@ export function IntelligencePanel({ enemy, contacts, fleet, lost, time, onContac
           </li>
         ))}
       </ul>
-      <EnemyFleet fleet={fleet} time={time} onJudge={onJudge} />
+      <EnemyFleet fleet={fleet} time={time} onJudge={onJudge} whyNoLook={whyNoLook} onLook={onLook} />
       {lost.length > 0 && (
         <>
           <h3>Ships lost</h3>

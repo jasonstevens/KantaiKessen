@@ -32,6 +32,7 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   enemyShipSunk: 'slow',
   flightOperations: 'log',
   landingBegun: 'pause',
+  leavingAdvised: 'pause',
   reinforcementArrived: 'log',
   shipCrippled: 'slow',
   shipDisabled: 'pause',

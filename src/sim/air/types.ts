@@ -37,6 +37,7 @@ export interface Squadron {
 export const AIR_MISSIONS = [
   'baseAttack',
   'cap',
+  'look',
   'search',
   'strike',
   'transfer',

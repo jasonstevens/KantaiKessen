@@ -1,5 +1,6 @@
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
+import { lookFound } from '../intel/looks.ts'
 import type { SimState, World } from '../state.ts'
 import { objectivesOfShip, reportedObjectiveWeight } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -69,8 +70,9 @@ export function detectFlights(state: SimState, world: World): void {
       const radar = watcher.radarNmi * (count >= 6 ? FORMATION_RADAR : 1)
       if (nmi > Math.max(radar, night ? SIGHT_AIRCRAFT_NIGHT_NMI : SIGHT_AIRCRAFT_NMI) || (nmi > radar && !inPlainSight(state, world, watcher, flight))) continue
       foundBy(state, watcher, flight, nmi <= radar)
+      if (flight.mission === 'look') lookFound(state, world, watcher.side, flight)
       // A fighter patrol overhead goes after a snooper it can reach.
-      if (flight.mission === 'search' && nmi < 30) {
+      if ((flight.mission === 'look' || flight.mission === 'search') && nmi < 30) {
         const patrol = state.flights.find(other => other.side === watcher.side && other.mission === 'cap' && other.phase === 'onStation' && distanceNmi(other.position, watcher.position) < 5)
         if (patrol && roll(state) < snooperCaught(state, world, watcher, patrol, flight)) lose(state, flight, flight.parts.map((_, index) => index), 1)
       }
