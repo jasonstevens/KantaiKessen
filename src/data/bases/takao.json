@@ -28,9 +28,12 @@
   "oil": {
     "depotTons": 100000
   },
+  "suppliesPerDay": 740,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Port of Kaohsiung\" (https://en.wikipedia.org/wiki/Port_of_Kaohsiung): 22.613, 120.279, 2 nautical miles away.",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: Formosa sent 262,000 tons of rice and 105,000 of salt in 1942; half the rice, the salt and the iron ore are taken as from here."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 910 metres off, at the nearest open water."
 }

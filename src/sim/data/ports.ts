@@ -46,7 +46,7 @@ function workOut(record: Base, grown: Growth): { side: Side; from: number; after
   if (done) return done
   const { port, repairs, dockTons, depotTons, unloading } = grown
   const from = timeOfDate(grown.from)
-  const own = unloading ?? (record.unloading.fix === 'recorded' ? undefined : GENERATED_UNLOADING[port])
+  const own = unloading ?? (record.unloading.fix !== 'generated' ? undefined : GENERATED_UNLOADING[port])
   done = {
     side: sideOf(grown.navy),
     from,

@@ -1,27 +1,15 @@
 import { SECONDS_PER_DAY, formatTime } from '../../sim/core/clock.ts'
-import { SHIP_TYPES, type ShipType } from '../../sim/data/schema.ts'
-import type { Losses, Result, Standing } from '../../sim/war/score.ts'
+import { SHIP_TYPES } from '../../sim/data/schema.ts'
+import { type Comparison, type Losses, basesHeld } from '../../sim/war/comparison.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { PanelFrame } from '../panels/PanelFrame.tsx'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
 
-/** One per line, in name order. */
-export const RESULT_LABELS: Record<Result, string> = {
-  decisiveDefeat: 'Decisive defeat',
-  decisiveVictory: 'Decisive victory',
-  defeat: 'Defeat',
-  draw: 'Draw',
-  victory: 'Victory',
-}
-
-/** A score with its sign: ahead of history is "+". */
-export const signed = (points: number): string => `${points > 0 ? '+' : points < 0 ? '−' : ''}${Math.abs(points).toLocaleString('en-GB')}`
-
 interface WarPanelProps {
   /** The side the player commands, whose flag the panel flies. */
   side: Side
-  war: Standing
+  war: Comparison
   startTime: number
   time: number
   /** Whether the war is over, so the enemy's losses are all known. */
@@ -29,28 +17,30 @@ interface WarPanelProps {
   onClose: () => void
 }
 
-/** The types either column has a loss of, in the order ships are listed everywhere. */
-function typesLost(a: Losses, b: Losses): ShipType[] {
-  return SHIP_TYPES.filter(type => (a.byType[type] ?? 0) > 0 || (b.byType[type] ?? 0) > 0)
-}
+/** A count, or that history's is not on record. */
+export const counted = (men: number | undefined): string => men?.toLocaleString('en-GB') ?? 'Not on record'
 
-function LossRows({ now, then }: { now: Losses; then: Losses }) {
-  const types = typesLost(now, then)
-  if (types.length === 0) return <tr><td>None</td><td>0</td><td>0</td></tr>
+/** One part of the table: what it counts, then this war and history side by side. */
+export function CompareHead({ of }: { of: string }) {
   return (
-    <>
-      {types.map(type => (
-        <tr key={type}>
-          <td>{SHIP_TYPE_LABELS[type].many}</td>
-          <td>{now.byType[type] ?? 0}</td>
-          <td>{then.byType[type] ?? 0}</td>
-        </tr>
-      ))}
-    </>
+    <thead>
+      <tr><th scope="col">{of}</th><th scope="col">This war</th><th scope="col">In history</th></tr>
+    </thead>
   )
 }
 
-/** The war so far beside the war as it went: bases held, ships lost, and the score the two make. */
+export function CompareRow({ of, now, then }: { of: string; now: number | undefined; then: number | undefined }) {
+  return <tr><td>{of}</td><td>{counted(now)}</td><td>{counted(then)}</td></tr>
+}
+
+/** The types either column has a loss of, in the order ships are listed everywhere. */
+function LossRows({ now, then }: { now: Losses; then: Losses }) {
+  const types = SHIP_TYPES.filter(type => (now[type] ?? 0) > 0 || (then[type] ?? 0) > 0)
+  if (types.length === 0) return <CompareRow of="None" now={0} then={0} />
+  return types.map(type => <CompareRow key={type} of={SHIP_TYPE_LABELS[type].many} now={now[type] ?? 0} then={then[type] ?? 0} />)
+}
+
+/** The war so far beside the war as it went on the same date: bases held, ships lost and men taken prisoner. */
 export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanelProps) {
   const day = Math.floor((time - startTime) / SECONDS_PER_DAY) + 1
   return (
@@ -62,45 +52,37 @@ export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanel
       sub={`${formatTime(time).split(',')[0]}, day ${day.toLocaleString('en-GB')} of the war`}
       onClose={onClose}
     >
-      <h3>Against history</h3>
-      <dl className="war-score">
-        <dt>Bases</dt><dd>{signed(war.basesScore)}</dd>
-        <dt>Ships</dt><dd>{signed(war.shipsScore)}</dd>
-        <dt>Score</dt><dd>{signed(war.score)}</dd>
-        <dt>{over ? 'Result' : 'As it stands'}</dt><dd>{RESULT_LABELS[war.result]}</dd>
-      </dl>
-      <p className="hint">Each figure below is beside what it was on this date in history.</p>
+      <p className="hint">Your war beside the real one on the same date, to show where yours has gone differently.</p>
       <table className="war-table">
+        <CompareHead of="Bases" />
         <tbody>
-          <tr><th scope="col">Bases</th><th scope="col">This war</th><th scope="col">In history</th></tr>
-        </tbody>
-        <tbody>
-          <tr><td>You hold</td><td>{war.own.bases}</td><td>{war.ownInHistory.bases}</td></tr>
-          <tr><td>The enemy holds</td><td>{war.enemy.bases}</td><td>{war.enemyInHistory.bases}</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="col">Your ships lost</th><th scope="col">This war</th><th scope="col">In history</th></tr>
-        </tbody>
-        <tbody>
-          <LossRows now={war.own.lost} then={war.ownInHistory.lost} />
-          <tr><td>Merchant ships and transports</td><td>{war.merchantsLost}</td><td>Not on record</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="col">Enemy ships sunk</th><th scope="col">This war</th><th scope="col">In history</th></tr>
-        </tbody>
-        <tbody>
-          <LossRows now={war.enemy.lost} then={war.enemyInHistory.lost} />
-          <tr><td>Merchant ships and transports</td><td>{war.enemyMerchantsLost}</td><td>Not on record</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="col">Taken prisoner</th><th scope="col">This war</th><th scope="col">In history</th></tr>
-        </tbody>
-        <tbody>
-          <tr><td>Your men</td><td>{war.prisonersLost.toLocaleString('en-GB')}</td><td>Not on record</td></tr>
-          <tr><td>The enemy's men</td><td>{war.prisonersTaken.toLocaleString('en-GB')}</td><td>Not on record</td></tr>
+          <CompareRow of="You hold" now={basesHeld(war.own)} then={basesHeld(war.ownInHistory)} />
+          <CompareRow of="The enemy holds" now={basesHeld(war.enemy)} then={basesHeld(war.enemyInHistory)} />
         </tbody>
       </table>
-      {!over && <p className="hint">Enemy ships count only where your forces saw them go down, until the war is over.</p>}
+      <table className="war-table">
+        <CompareHead of="Your ships lost" />
+        <tbody>
+          <LossRows now={war.own.lost} then={war.ownInHistory.lost} />
+          <CompareRow of="Merchant ships and transports" now={war.own.merchants} then={war.ownInHistory.merchants} />
+        </tbody>
+      </table>
+      <table className="war-table">
+        <CompareHead of={over ? 'Enemy ships sunk' : 'Enemy ships seen to sink'} />
+        <tbody>
+          <LossRows now={war.enemy.lost} then={war.enemyInHistory.lost} />
+          <CompareRow of="Merchant ships and transports" now={war.enemy.merchants} then={war.enemyInHistory.merchants} />
+        </tbody>
+      </table>
+      {!over && <p className="hint">"This war" has only the ships your forces saw sink. "In history" has every ship the enemy lost, so your count can look low until the war is over.</p>}
+      <table className="war-table">
+        <CompareHead of="Taken prisoner" />
+        <tbody>
+          <CompareRow of="Your men" now={war.own.prisoners} then={war.ownInHistory.prisoners} />
+          <CompareRow of="The enemy's men" now={war.enemy.prisoners} then={war.enemyInHistory.prisoners} />
+        </tbody>
+      </table>
+      <p className="hint">History's prisoners are those of the main surrenders and battles, many in round figures. Smaller ones are not on record here.</p>
     </PanelFrame>
   )
 }

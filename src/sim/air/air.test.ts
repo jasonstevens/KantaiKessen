@@ -543,6 +543,9 @@ describe('the other air benches', () => {
     expect(causeOf(lost('Capsized', { shellHits: 0 }), { ...tally, ships: 1 })).toBe('guns')
     expect(causeOf(lost('Foundered', { shellHits: 0 }), { ...tally, submarines: 1 })).toBe('submarines')
     expect(causeOf(lost('Scuttled by Mustin', { shellHits: 0 }), tally)).toBe('scuttled')
+    // Her own side's shells sink her; only the enemy's lose her.
+    expect(causeOf(lost('Scuttled by Hammann', { shellHits: 90, ownHits: { shells: 90, torpedoes: 0 } }), tally)).toBe('scuttled')
+    expect(causeOf(lost('Scuttled by Hammann', { shellHits: 91, ownHits: { shells: 90, torpedoes: 0 } }), tally)).toBe('guns')
     expect(causeOf(lost('Capsized', { shellHits: 0 }), tally)).toBe('aircraft torpedoes')
     expect(causeOf(lost('Blown up by a magazine explosion', { shellHits: 0 }), tally)).toBe('bombs')
     expect(causeOf(lost('Foundered', { shellHits: 0 }), { ...tally, hits: 0, air: 0 })).toBe('bombs')

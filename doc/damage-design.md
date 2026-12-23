@@ -24,11 +24,10 @@ The four calls put to the user, and what the user answered on 22 December 2026.
    captains took most men off and left a few hundred to fight on (Northampton, Princeton, Houston, Franklin, the
    second day of Yorktown). The ship stays her side's, with fewer hands, and may yet be saved or towed. **The user:
    yes, a badly hurt ship keeps a salvage party aboard.**
-3. **Whether scuttling may fail is open.** Now a scuttled ship always sinks half an hour after the order. Hornet took
-   nine American torpedoes and 369 shells and stayed afloat. Section 4.14 has the scuttling ship fire real torpedoes,
-   with their real faults, at a hull that floods by the same rules as any other. **The user has asked for a good reason
-   for it and has not decided.** Until then scuttling is as it was, and 4.14 with its message and its tests is not
-   built; the rest is built so that it can be added.
+3. **Scuttling may fail.** A scuttled ship always sank half an hour after the order. Hornet took nine American torpedoes and
+   369 shells and stayed afloat. **The user asked first for a good reason for it, and on 23 December 2026 approved it for this one:**
+   with a crippled ship and the enemy near, the player chooses whether to tow her, sink her or leave her, and it is a real decision
+   because sinking her takes time and weapons and may fail. Section 4.14 is built, and section 15 says how.
 4. **Japan's damage control is specific weaknesses, named and dated, that improve over time, with no general penalty for
    being Japanese.** The design set it down from what the United States Naval Technical Mission wrote in 1946, the
    victor's account, used for the particular things it reports and not for its verdict. The user accepted that Japanese
@@ -53,7 +52,7 @@ Line numbers are of `src/sim/combat/damage.ts` at commit 8b77fa63 unless another
 | C7 | A carrier with aircraft aboard is lost to one or two bombs, and Japan's more readily before July 1942 than after | Each bomb adds `0.6 × aircraft` of fire to **every** hangar space at once. Two hits with a full hangar put all of it over 0.6; she is then "ablaze from end to end" and is given up after four hours, or after one hour without a fire main. Japanese ships after 1 July 1942 have the figure multiplied by 0.4 (`LINES_DRAINED`): a constant for a side and a date. The time a flight deck is out is another (1.5 hours a hole for the Allies, 4 for Japan) | 54-55, 63-64, 447, 468-473, 741-745 |
 | C8 | Petrol does nothing | There is an `aviationFuel` system and no rule that uses it. Lexington, Wasp, Taiho, Shokaku in 1944 and Kaga were lost to petrol or its vapour; Liscome Bay and Princeton to aircraft bombs in the ship | `shipModel.ts` 254 |
 | C9 | Ships are abandoned too readily, and all at once | `abandonShip` is raised at a list over 25 degrees, or water over 85% of the reserve, or 60% of the crew lost, or half her spaces burning with no power, or the hangar ablaze. A ship nobody is conning accepts it the same tick. Abandoning empties her of parties and puts her power to zero for good | 737-750 |
-| C10 | Scuttling always works | The hulk is sunk outright when `scuttleAt` comes | `disabled.ts` 320-327 |
+| C10 | Scuttling always works (mended 23 December 2026, section 15) | The hulk was sunk outright when `scuttleAt` came | `disabled.ts` |
 | C11 | Every ship has the same pumps | Three pumps of 0.15 m³ a second each, 27 tons a minute, destroyer or battleship. An early-war American destroyer's portable pumps moved about 2 tons a minute | 33, 205, 791 |
 | C12 | Magazines cook off in minutes | Heat rises by `fire / 480` a second: a magazine beside a fierce fire explodes in 8 to 20 minutes unless flooded. Monssen blew up the next forenoon, Princeton's bomb stowage after 5 h 45 min | 836-841 |
 | C13 | The repair bill counts hits | `shellHits × 0.5 + bombHits × 3 + torpedoHits × 12 + …` days | `logistics/supply.ts` 320-338 |
@@ -723,6 +722,8 @@ clears `abandoned`. Yorktown's second day is that.
 
 ### 4.14 Scuttling
 
+Built on 23 December 2026 with some departures: section 15.
+
 `disabled.ts` 320-327 sinks the hulk when `scuttleAt` comes. Instead, at `scuttleAt` the ship standing by does one
 of three things, the first she can:
 
@@ -1036,8 +1037,8 @@ None of these is yours yet. Each is the default the build will take.
 
 ## 13. As built (22 December 2026)
 
-Built on the branch `damage-build` in the order of section 7, one commit a step, by an Opus session. Not built: 4.14 and
-its message and tests (the user has not decided). Items 6 and 7 of `doc/japan-damage-control-design.md`, section 10, were
+Built on the branch `damage-build` in the order of section 7, one commit a step, by an Opus session. Not built then: 4.14 and
+its message and tests, which came on 23 December 2026 (section 15). Items 6 and 7 of `doc/japan-damage-control-design.md`, section 10, were
 built on 23 December 2026, but for the rule on lost repair parties, which was tried and left out (its section 11).
 `doc/simulation/damage.md` says how it works now and `doc/verification.md` how it does; the targets of section 8.2
 that it misses are listed there and nothing was moved to meet them.
@@ -1185,3 +1186,33 @@ So it is not better, and it is out. The two navies' destroyers do come level (40
    judgements by type and were settled with the old freeboard. They need sourcing too, from inclining tables.
 3. *Freeboard along her length.* One figure amidships is too little for a stern hit (Blue, Takao and Kitakami lived; the trial loses them 40%, 43% and 100%) and too much for a raised forecastle. The profiles would give it at three points.
 4. *Escort carriers and merchant hulls*, whose reserve is a guess by type and whose freeboard has no figure here.
+
+## 15. Sinking, leaving and finding a hulk, as built (23 December 2026)
+
+Built from 4.14 on the user's approval (section 1, call 3). `doc/simulation/damage.md`, "Ships disabled", says how it works now and
+`doc/verification.md`, "Hulks sunk, left and towed", what it does.
+
+**What the record says**, in pages opened on 23 December 2026:
+
+- *Hornet.* Mustin and Anderson came back about 19:05 and ceased fire at 21:40: "Nine torpedo hits were reported to have been made on the
+  port side. Apparently not all of the torpedoes detonated", and 369 rounds of 5-inch [W30]. Makigumo and Akigumo were sent "to evaluate for possible capture,
+  and otherwise, to dispose of it"; each fired two torpedoes, "three hits are claimed", and she sank (combinedfleet.com, both ships' records).
+- *Hiryu.* Makigumo's first torpedo "ran too deep"; the second hit. She left without waiting, and Hiryu sank about four hours after (combinedfleet.com).
+- *Chevalier.* One torpedo from La Vallette (Wikipedia). *Princeton.* Irwin gave up after torpedo malfunctions; Reno's torpedoes blew her up (Wikipedia).
+- *Northampton* was not scuttled.
+- *An enemy's hulk taken in tow or boarded at sea:* none in any page opened. Japan meant to look at Hornet for capture; no page opened says a
+  tow was tried, which Claude had taken as known. **So no side can take the other's hulk.** She is sunk.
+
+**Where it departs from 4.14.** All are Claude's calls.
+
+- *The staff tries again.* 4.14 struck sinking out once tried. Mustin and Anderson went on for two and a half hours, first with torpedoes and then with
+  guns; so the staff goes on while a torpedo is left, then fires its guns once, then leaves her. The enemy's coming ends it sooner.
+- *Sea valves also serve a ship with nothing by her but unarmed ships*, or nothing by her at all, while her own men are aboard.
+- *Leaving her* is a choice of its own, half an hour's work where her men are aboard, and can break off a sinking.
+- *The enemy's coming is reckoned in time.* His warships reported in the last three hours are taken to come at 25 knots, or at their reported speed if
+  more, from where they were last seen, to within 10 miles.
+- *Tubes with reloads* are loaded again after twenty minutes while the ship lies by the hulk.
+- *A hulk drifts* down the wind at 3% of its speed, and stops at the shore.
+- *Those who find her*, the enemy or her own side's warships after an hour, within 10 miles, fire four torpedoes and then their guns, and go on their
+  way. Forces under the player's own battle orders do not: they fire on her as the player tells them.
+- *No action is opened with a hulk nobody is aboard*, or every passing force would be held in battle by her.

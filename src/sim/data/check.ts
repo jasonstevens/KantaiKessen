@@ -371,6 +371,12 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!names.includes(id)) problems.push(`surrenderPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
   }
 
+  // Men taken prisoner are of this war, and each file is named for its place and the year.
+  for (const [id, { date }] of Object.entries(data.prisoners)) {
+    if (date < WAR_OPENS || date > '1945-08-15') problems.push(`prisoners/${id}: its day, ${date}, is not in the war.`)
+    if (!new RegExp(`-${date.slice(0, 4)}(-${date.slice(5, 7)})?$`).test(id)) problems.push(`prisoners/${id}: is named for its place and the year, or year and month, they were taken.`)
+  }
+
   for (const [id, craft] of Object.entries(data.craft)) {
     for (const mount of craft.guns) if (!data.guns[mount.gun]) problems.push(`craft/${id}: its gun "${mount.gun}" is not in guns/.`)
     if (craft.torpedoes && !data.torpedoes[craft.torpedoes.torpedo]) problems.push(`craft/${id}: its torpedo "${craft.torpedoes.torpedo}" is not in torpedoes/.`)

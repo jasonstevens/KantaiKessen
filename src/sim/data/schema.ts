@@ -315,6 +315,10 @@ export const shippingPracticeSchema = z.strictObject({
   escortsMost: z.number().int().min(0),
   /** Whether its routing staff moved convoys off waters where ships had been lost. */
   routesByLosses: z.boolean(),
+  /** The fewest and the most merchant ships it sailed together. A cargo waits for the fewest, within reason. */
+  shipsPerSailing: z.strictObject({ least: z.number().int().positive(), most: z.number().int().positive() }),
+  /** The share of its cargo ships, and of its tankers, left to bring its country what it lives on; the forces had the rest. Left out for one whose country is not on the chart. */
+  tradeShare: z.strictObject({ oil: z.number().min(0).max(1), supplies: z.number().min(0).max(1) }).optional(),
   ...sourced,
 })
 
@@ -751,8 +755,8 @@ export const baseSchema = z.strictObject({
     tonsPerDay: z.number().positive(),
     /** The oil it could take in a day, where that isn't what it goes in over gives (`logistics/unloading.ts`). */
     oilTonsPerDay: z.number().positive().optional(),
-    /** "recorded" where an opened source gives the rate; "generated" from the port's kind (`scripts/buildGround.ts`). */
-    fix: z.enum(['generated', 'recorded']),
+    /** "recorded" where an opened source gives the rate; "estimated" where worked out from one; "generated" from the port's kind (`scripts/buildGround.ts`). */
+    fix: z.enum(['estimated', 'generated', 'recorded']),
   }),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
   dockTons: z.number().positive().optional(),
@@ -805,6 +809,10 @@ export const baseSchema = z.strictObject({
   oil: z.strictObject({ perDay: z.number().positive().optional(), depotTons: z.number().positive().optional() }).optional(),
   /** The supplies (ammunition, stores, food) its hinterland or the world outside the theatre sends it, in tons a day. */
   suppliesPerDay: z.number().positive().optional(),
+  /** Those supplies come out of the ground there (ore, coal, rice, bauxite): they go to whoever holds it, and are of use only at his home ports (`logistics/trade.ts`). */
+  suppliesFromTheGround: z.literal(true).optional(),
+  /** What the country behind a home port uses each day, in tons, before its forces have any. */
+  home: z.strictObject({ oilPerDay: z.number().positive().optional(), suppliesPerDay: z.number().positive().optional() }).optional(),
   /** What its dumps held when the war opened, in tons of supplies (ammunition, aviation fuel, stores and food), where on record. */
   suppliesDepotTons: z.number().positive().optional(),
   /** Its air warning radar: when it began to work and how far it found aircraft. */
@@ -1111,6 +1119,21 @@ export const surrenderPracticeSchema = z.strictObject({
 })
 
 /**
+ * Men taken prisoner in history by one surrender or in one battle, for "War" to set beside the men this war has taken
+ * (`doc/simulation/war.md`). Only what an opened source gives a figure and a day for.
+ */
+export const prisonersSchema = z.strictObject({
+  /** Where they were taken, as a reader would name it. */
+  name: z.string().min(1),
+  /** The side the men fought on. */
+  side: z.enum(['allies', 'japan']),
+  /** The day they are counted from: the surrender's, or the last day the figure is for. */
+  date,
+  men: z.number().int().positive(),
+  ...sourced,
+})
+
+/**
  * A scenario is a folder, `src/data/scenarios/<start date>/`: `scenario.json` (this) and a file for each navy's
  * ships (`scenarioNavySchema`), so each navy's can be compiled on its own.
  */
@@ -1184,6 +1207,7 @@ export type NightLights = (typeof NIGHT_LIGHTS)[number]
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { marches: NonNullable<ScenarioNavy['marches']>; airGroups: ScenarioAirGroup[] }
+export type Prisoners = z.infer<typeof prisonersSchema>
 export type RangeTable = z.infer<typeof rangeTableSchema>
 export type CarrierPractice = z.infer<typeof carrierPracticeSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
@@ -1208,6 +1232,7 @@ export interface GameData {
   landRoutes: Record<string, LandRoute>
   merchants: Record<string, Merchant>
   nightFighting: Record<string, NightFighting>
+  prisoners: Record<string, Prisoners>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
@@ -1238,6 +1263,7 @@ export const DATA_KINDS = {
   landRoutes: landRouteSchema,
   merchants: merchantSchema,
   nightFighting: nightFightingSchema,
+  prisoners: prisonersSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,

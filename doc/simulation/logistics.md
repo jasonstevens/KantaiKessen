@@ -53,9 +53,10 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   in warships) and whole formations of the garrison (in transports), up to what its ships carry and the base has.
   A ship sunk takes her share with her. Entering one of the side's ports puts it ashore, at the port's rate
   ("Unloading" below).
-- **Staff convoys.** Once a day each side's staff sends up to two oil and two supply convoys: to the bases furthest
+- **Staff convoys.** Once a day each side's staff sends oil and supply convoys, about twelve ships of each: to the bases furthest
   below half of what a port their size should hold, from the base with more than four fifths of its own whose way
-  there is cheapest ("Routed by danger"), in up to six of the largest suitable ships lying there. A convoy
+  there is cheapest ("Routed by danger"), in the largest suitable ships lying there, as many together as
+  its navy sailed at the date (`shipsPerSailing` in `shippingPractice/`). A convoy
   unloads, comes home and is counted back in. The player's staff does this unless "Convoys" is unticked under "Left
   to the staff"; the enemy's always does. A route from the player takes a convoy out of the staff's hands. A base being
   fought for is sent them too (23 December 2026), though none loads there: not while the enemy ashore is as strong as its
@@ -155,6 +156,38 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   tons of oil. A convoy that has unloaded at a base with oil fuels there (300 tons an hour a ship) before it turns
   back. An oil convoy slows to 14 knots to fuel an escort below 70% from its cargo, and takes up its speed again
   once none is.
+
+## The home islands' trade (23 December 2026)
+
+The user's call: "yes to home trade" (`doc/submarine-design.md`, 4.17). `src/sim/logistics/trade.ts` and `turning.ts`; the numbers
+are Claude's calls unless a data file names a source. The rules are the same for both sides, but only Japan has its country on the chart.
+
+- **Use.** A base's `home` is what the country behind it uses of its oil and supplies in a day. `dayOfSupply` takes it before anything
+  else, down to nothing: an empty home port has none for its ships, garrison or convoys. Japan's six cargo ports use 73,000 tons a day
+  between them, and three oil ports 4,850.
+- **The forces' stores.** What the forces draw at such a port (cargoes, its garrison, its aircraft, magazines filled) is counted in the
+  country's use, not on top of it: shells and rations are made there of the goods it is brought. Until the evening of 23 December 2026
+  seven home ports also made 26,000 tons a day of war stores from nothing. Kure and Sasebo now get theirs by convoy.
+- **What is made.** A base marked `suppliesFromTheGround` gives its `suppliesPerDay` to whoever holds it, if that side has a home port.
+  It is ore, coal, rice, salt and bauxite, counted as supplies, there being no other stock. No garrison is sent it.
+- **Captured oil fields** come back in a straight line over a year from the day they last changed hands (`fieldsWork`). A side that has always
+  had a field has all of it.
+- **Which ships.** `tradeShare` in `shippingPractice/` is the share, by what they carry, of the side's cargo ships and of its tankers. Those on a
+  voyage and those in port after one count towards it. Troopships never go.
+- **A voyage.** Once a day, after the forces' convoys, each port with a cargo waiting is taken, the one with the most days of its output first:
+  - It goes to the home port that is nearest for how full it is, by the safest way, and not at all by one the enemy's airfields shut or into a
+    typhoon it would meet in its first two days.
+  - It goes in ships lying there: the smallest on a voyage under 1,000 miles, otherwise the biggest.
+  - Where there are too few, others come empty from the nearest port with some ("Ships for Dairen").
+  - It waits for as many ships' cargoes as its navy sailed together, but no more than 20 days.
+  - Ships of type `escort` go with it, one for each three merchant ships up to the navy's most, and never the fleet's destroyers.
+- **In a storm's way** a ship at sea puts into a port, as every convoy does (`doc/ai.md`, "Typhoons").
+- **In port.** Home from a voyage, a cargo ship is 18 days and a tanker 8 before it can sail again (`turning` on the base).
+- The trade goes on when the player unticks "Convoys": the ships are the country's. A player who gives one a route takes it over.
+- Its arrivals are not in the message log: there are a dozen a day.
+- `node scripts/tradeWatch.ts [days] [scenario] [--seed=1]` follows it through a war. What it showed is in `doc/verification.md`.
+- **Not in it:** Kyushu's coal and the rest of the coasting trade; the Army's and Navy's own traffic beyond the staff's convoys; what a lack of ore
+  or coal does to a country, whose ports only run empty.
 
 ## Rebuilds as an order (7 December 2026)
 
@@ -292,8 +325,8 @@ in `data/sources.md`, "Ports by date". The calls below are Claude's.
 
 - **The record.** A base's `ports` lists what it became, for which navy and from which day: its kind of port, and where they
   are known its docks, tanks, rate of unloading and the kind of port it repairs ships as. `recordNow` gives a base's record
-  as it stands today, and everything reads that: room, convoys, unloading, repairs, refits and the staffs. The score keeps
-  the port the base opened the war with.
+  as it stands today, and everything reads that: room, convoys, unloading, repairs, refits and the staffs. The end of the
+  war and the scripts' score keep the port the base opened the war with.
 - **When.** A base has what an entry gives from the entry's day, while that navy's side holds it. If its side took it later
   than in history, it has it as long after it was taken as history took: Majuro was taken on 31 January 1944 and was a fleet
   base on 13 February, so one taken on 1 May is a fleet base on 14 May. It is never sooner than in history, however early the
@@ -302,6 +335,8 @@ in `data/sources.md`, "Ports by date". The calls below are Claude's.
   it was taken. One taken back starts again.
 - **Its stock comes by sea.** The day it grows brings room and no oil. The staff's convoys keep it as they keep any port of its
   kind: 150,000 tons of oil wanted at a fleet base, 30,000 at a harbour, or six tenths of its recorded tanks where that is more.
+- **Beside the home trade.** Japan's trade has a share of its tankers and cargo ships (`tradeShare`), and the staff's convoys to
+  its forces, these lagoons among them, have the rest. The Allies have no home trade on the chart, and so all of theirs.
 - A lagoon where the oil lay in storage tankers takes 20,000 tons a day, ship to ship: what Ulithi issued in February 1945.
   The other rates of unloading are those of its kind of port, or given on its file.
 - **Repairs** go by the grade on the entry. Majuro, Eniwetok and Ulithi had repair ships and docks for a destroyer, so they repair

@@ -61,7 +61,7 @@ export function dangersOf(state: SimState, world: World, side: Side): { covers: 
     if (base.side !== side && record && portSeen(state, world, side, base) !== 'anchorage') dangers.push({ at: { ...record.position }, kind: 'port', size: 0.5, reachNmi: PORT_DANGER_NMI })
   }
   for (const ship of state.ships) {
-    if (ship.side !== side || !ship.sunk || state.time - ship.sunk.time > LOSS_MEMORY_SECONDS || (ship.damage?.shellHits ?? 0) > 0) continue
+    if (ship.side !== side || !ship.sunk || state.time - ship.sunk.time > LOSS_MEMORY_SECONDS || (ship.damage?.shellHits ?? 0) > (ship.damage?.ownHits?.shells ?? 0)) continue
     dangers.push({ at: { ...ship.sunk.position }, kind: 'loss', size: 0.3, reachNmi: LOSS_DANGER_NMI })
   }
   for (const contact of state.contacts) {

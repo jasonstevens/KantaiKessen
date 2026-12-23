@@ -40,7 +40,8 @@ that isn't built; 13 what stays unbuilt; 14 Claude's calls; 15 sources.
    theatre staff and the bases work are merged and one thing is settled for the American anchorages (call 5).
    Kamikazes are not needed to offer it: by the kamikaze design's own rule they come when the war brings them, about
    140 days in if it goes as it did. Section 12 has the reasons.
-3. **Score.** Recommended: **no change yet, and one war measured before the start is offered.** The ledger already
+3. **Score.** (No longer open: the user took the score out of the game on 23 December 2026 (`doc/simulation/war.md`),
+   so no war reads as a victory. History's ledger is now in `war/comparison.ts`.) Recommended: **no change yet, and one war measured before the start is offered.** The ledger already
    counts from the war's opening (`historyAt` in `war/score.ts`). From 6 June 1944 history costs Japan 276 points of
    ships and 116 points of bases, and the Allies 51 points of ships (data, section 6). So history sets Japan a low
    mark, which is what makes Japan worth playing from this date. The risk is that a Japan which keeps its fleet in

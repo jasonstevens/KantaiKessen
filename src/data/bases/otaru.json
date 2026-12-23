@@ -22,12 +22,16 @@
     "fix": "generated"
   },
   "oil": {
-    "perDay": 400,
+    "perDay": 650,
     "depotTons": 20000
   },
+  "suppliesPerDay": 8000,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Otaru\" (https://en.wikipedia.org/wiki/Otaru): 43.183, 141.000, 3 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its oil (a round figure): UNSURE.",
+    "United States Strategic Bombing Survey, \"Coals and Metals in Japan's War Economy\" (https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Coals%20and%20Metals%20in%20Japan's%20War%20Economy.pdf): 7,329,000 tons of coal went by sea from Hokkaido to Honshu in 1941, 20,000 a day. United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit): it went from Hakodate, Muroran and Kushiro to Tokyo Bay, and from Otaru and Rumoi to the ports of the Japan Sea. The share of each is a judgement.",
+    "United States Strategic Bombing Survey, Report 53, \"The Effects of Strategic Bombing on Japan's War Economy\" (https://archive.org/details/effectsofstrateg53unit), Table 20: the inner zone's wells gave 1.67 million barrels in the year from April 1942, 650 tons a day at 7 barrels to a ton. All of it is taken as from here; most came from Akita and Niigata, which are not on the chart."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }
