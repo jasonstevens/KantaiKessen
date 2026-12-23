@@ -23,7 +23,15 @@
   },
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "torpedoes": [
+      {
+        "navy": "japan",
+        "from": "1941-12-01",
+        "count": 61,
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 1000000
@@ -58,5 +66,5 @@
     "S. J. Cox, H-Gram 053, H-053-1, as reprinted by Naval Intelligence Professionals (https://www.navintpro.org/professional-articles/2020/09/22/h053.1-end-of-the-imperial-japanese-navy-july-september-1945/): 154 heavy anti-aircraft guns and 225 machine guns round the harbour on 18 July 1945.",
     "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
   ],
-  "notes": "The calibres of its guns are not given, and the start of 1945 is my estimate of their day: what it had earlier in the war was not found."
+  "notes": "The calibres of its guns are not given, and the start of 1945 is my estimate of their day: what it had earlier in the war was not found. Its torpedoes are judgement: a home station, given as many as Saigon."
 }

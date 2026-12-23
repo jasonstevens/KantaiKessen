@@ -292,6 +292,12 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (gun.from !== undefined && gun.until !== undefined && gun.from >= gun.until) problems.push(`${at}: ${gun.battery} is gone before it is manned.`)
       if (!holds(gun.navy, gun.from ?? WAR_OPENS)) problems.push(`${at}: ${gun.battery} is manned on ${gun.from ?? WAR_OPENS} by a side that does not hold the base.`)
     }
+    const torpedoes = base.airfield?.torpedoes ?? []
+    for (const [index, entry] of torpedoes.entries()) {
+      if (index > 0 && entry.from <= (torpedoes[index - 1] as typeof entry).from) problems.push(`${at}: its torpedoes are not in date order.`)
+      if (entry.until !== undefined && entry.until <= entry.from) problems.push(`${at}: its torpedoes are gone before they come.`)
+      if (!holds(entry.navy, entry.from < WAR_OPENS ? WAR_OPENS : entry.from)) problems.push(`${at}: has torpedoes on ${entry.from} for a side that does not hold the base.`)
+    }
     const fields = base.airfield?.fields
     if (fields) {
       const landFrom = base.airfield?.landFrom

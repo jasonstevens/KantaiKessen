@@ -44,7 +44,7 @@ import type { LandMask } from './world/landMask.ts'
  * may not sink her, or left adrift); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 47
+export const STATE_FORMAT = 50
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -462,6 +462,8 @@ export interface BaseState {
   convoyWaits?: SimTime
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
+  /** Aerial torpedoes flown off its field that had not been made up at a time (`air/torpedoStock.ts`). */
+  torpedoesDrawn?: { count: number; asOf: SimTime }
   /** When its airfield was last bombed; unset until it first is. */
   bombed?: SimTime
   /** When it last changed hands; unset while it has its first holder. */

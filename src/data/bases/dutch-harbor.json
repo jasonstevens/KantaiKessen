@@ -33,6 +33,14 @@
         "surface": "earth",
         "fix": "recorded"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "unitedStates",
+        "from": "1942-06-01",
+        "count": 8,
+        "fix": "estimated"
+      }
     ]
   },
   "oil": {
@@ -90,7 +98,8 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 174 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-23.html): its runway, 4,385 feet of gravel, and seaplane ramp.",
     "Wikipedia, \"Dutch Harbor\" (https://en.wikipedia.org/wiki/Dutch_Harbor): the Navy's air base there finished in September 1941.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 178 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-23.html): timber oil vats, 32,000 barrels.",
-    "Still from memory, with no source found: the kind of port it was and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its oil (a round figure): UNSURE.",
+    "Wikipedia, \"Martin B-26 Marauder\" (https://en.wikipedia.org/wiki/Martin_B-26_Marauder): four with torpedoes from Midway on 4 June 1942, and two torpedo squadrons in the Aleutians."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 300 metres off, at the nearest open water. No count of its anti-aircraft guns was found. The 155 mm batteries' years are not given: 1942 is my estimate. Its runway was meant for emergencies."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 300 metres off, at the nearest open water. No count of its anti-aircraft guns was found. The 155 mm batteries' years are not given: 1942 is my estimate. Its runway was meant for emergencies. Its torpedoes are judgement: one to each Marauder there."
 }

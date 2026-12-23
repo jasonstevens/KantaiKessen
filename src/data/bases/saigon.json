@@ -23,7 +23,15 @@
   },
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "torpedoes": [
+      {
+        "navy": "japan",
+        "from": "1941-12-01",
+        "count": 61,
+        "fix": "recorded"
+      }
+    ]
   },
   "oil": {
     "depotTons": 30000
@@ -31,7 +39,8 @@
   "sources": [
     "Position: the roads off Cap Saint-Jacques at the mouth of the Saigon River, as remembered from the Admiralty sailing directions.",
     "Wikipedia, \"Japanese invasion of French Indochina\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_French_Indochina): Japanese troops in the south from 28 July 1941.",
-    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield, its seaplane station and its oil (a round figure): UNSURE.",
+    "United States Strategic Bombing Survey, Interrogation Nav No. 77, Captain Sonokawa (https://ibiblio.org/hyperwar/AAF/USSBS/IJO/IJO-77.html): the 22nd Air Flotilla re-armed with torpedoes on 9 December 1941 and sent out 61 torpedo planes and 27 bombers on the 10th."
   ],
-  "notes": "UNSURE: the position is from memory. French Indochina was under Vichy administration with Japanese forces based there from July 1941; it is given as Japan's. The port itself lies 40 miles up the river, which the chart can't show; ships lie in the roads. Its airfields stand for those round Saigon (Tan Son Nhut, Thu Dau Mot, Soc Trang)."
+  "notes": "UNSURE: the position is from memory. French Indochina was under Vichy administration with Japanese forces based there from July 1941; it is given as Japan's. The port itself lies 40 miles up the river, which the chart can't show; ships lie in the roads. Its airfields stand for those round Saigon (Tan Son Nhut, Thu Dau Mot, Soc Trang). Its torpedoes are the 61 sent out at once."
 }

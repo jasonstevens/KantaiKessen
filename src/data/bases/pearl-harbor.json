@@ -83,6 +83,14 @@
         "surface": "grass",
         "fix": "estimated"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "unitedStates",
+        "from": "1941-12-01",
+        "count": 24,
+        "fix": "estimated"
+      }
     ]
   },
   "oil": {
@@ -1446,5 +1454,5 @@
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 133 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): Red Hill's store of 5.4 million barrels of fuel oil and 600,000 of diesel oil, filled by stages from 1942.",
     "Still from memory, with no source found: its oil (a round figure): UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 170 metres off, at the nearest open water. Its coast guns are those of the whole south and north shores of Oahu; Kaneohe has a file of its own. How many runways each field had was not found: one each, as estimated. Many 155 mm batteries of 1942 with no years on record are left out. The radar worked only from 4 to 7 in the morning before the war."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 170 metres off, at the nearest open water. Its coast guns are those of the whole south and north shores of Oahu; Kaneohe has a file of its own. How many runways each field had was not found: one each, as estimated. Many 155 mm batteries of 1942 with no years on record are left out. The radar worked only from 4 to 7 in the morning before the war. Its aerial torpedoes are judgement: the carriers' own depot."
 }

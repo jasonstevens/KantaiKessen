@@ -16,6 +16,7 @@ import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
 import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
+import { drawTorpedoes } from './torpedoStock.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
 import { drawSortie, sortieTons } from '../logistics/supply.ts'
 import { LOOK_NMI, leaves, lookCalledOff, lookHome, overBase } from '../intel/looks.ts'
@@ -294,6 +295,7 @@ export function cancelFlight(state: SimState, flight: Flight): void {
 
 /** The last of a flight is off: it circles to form up, on the fuel it took off with. */
 function formUp(state: SimState, world: World, flight: Flight): void {
+  drawTorpedoes(state, world, flight)
   flight.phase = 'formingUp'
   flight.phaseEnds = state.time + FORM_UP_SECONDS
   flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
@@ -842,6 +844,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const down = crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''
       if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
       lookHome(state, flight)
+      if (flight.armed) drawTorpedoes(state, world, flight, true)
       stand(state, flight, SERVICE_SECONDS)
       return
     }

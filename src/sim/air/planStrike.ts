@@ -6,6 +6,7 @@ import { type FlightPlan, armSeconds, planFlight } from './flights.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, LOOSE_SECONDS, loadFor, readyWith, takeHeld } from './readiness.ts'
 import { type HomeInfo, flightCount, homeInfo, homeKey, squadronOf } from './squadrons.ts'
+import { armAshore, holdsTorpedoes } from './torpedoStock.ts'
 import type { Flight, FlightPart, Load } from './types.ts'
 import { deckload } from './wind.ts'
 
@@ -14,7 +15,8 @@ import { deckload } from './wind.ts'
  * and by her navy's practice its deckloads go off each alone, together, or with the other carriers' of her force.
  */
 
-type StrikePlan = FlightPlan & { mission: 'baseAttack' | 'strike' }
+/** `torpedoes`: whether a field's aircraft that can carry them take what torpedoes it has (`armsFor`). */
+type StrikePlan = FlightPlan & { mission: 'baseAttack' | 'strike'; torpedoes?: boolean }
 
 /** A squadron's aircraft and what they do. */
 type Kind = FlightPart & { role: AircraftRole }
@@ -116,7 +118,14 @@ export function planStrike(state: SimState, world: World, side: Side, plan: Stri
   const { held, flights: taken } = first ? takeHeld(state, first.home, plan.staff === true && plan.mission === 'strike') : { held: [], flights: [] }
   const flights = cutAndPlan(state, world, side, { ...plan, load: load ?? held[0]?.load ?? 'ships' })
   if (typeof flights === 'string') state.flights.push(...taken)
-  else if (held.length > 0) for (const flight of flights) armFromHeld(state, world, flight, held, load)
+  else {
+    const before = held.map(each => ({ ...each }))
+    const info = first && homeInfo(state, world, first.home)
+    for (const flight of flights) {
+      if (held.length > 0) armFromHeld(state, world, flight, held, load)
+      if (info && plan.mission === 'strike') armAshore(state, world, info, flight, plan.torpedoes === true, before, armSeconds('torpedoBomber', 'strike'))
+    }
+  }
   return flights
 }
 
@@ -169,6 +178,8 @@ export function holdStrike(state: SimState, world: World, side: Side, parts: Fli
     return flight
   }
   const credit = [...held, ...before.map(each => ({ ...each }))]
+  const were = credit.map(each => ({ ...each }))
   if (credit.length > 0) armFromHeld(state, world, flight, credit, load)
+  if (load === 'ships') armAshore(state, world, info, flight, holdsTorpedoes(state, world, info, flight.parts), were, armSeconds('torpedoBomber', 'strike'))
   return flight
 }

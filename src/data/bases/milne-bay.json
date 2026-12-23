@@ -34,6 +34,21 @@
         "surface": "steelMat",
         "fix": "estimated"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "australia",
+        "from": "1942-09-07",
+        "count": 6,
+        "fix": "recorded"
+      },
+      {
+        "navy": "australia",
+        "from": "1943-03-01",
+        "until": "1943-04-01",
+        "count": 8,
+        "fix": "recorded"
+      }
     ]
   },
   "guns": [
@@ -55,7 +70,8 @@
     "Wikipedia, \"Gurney Airport\" (https://en.wikipedia.org/wiki/Gurney_Airport) and \"Battle of Milne Bay\".",
     "Wikipedia, \"Naval Base Milne Bay\" (https://en.wikipedia.org/wiki/Naval_Base_Milne_Bay): the seaplane base of July 1943 and floating dock of February 1944.",
     "Still from memory, with no source found: its seaplane station: UNSURE.",
-    "Ground: Wikipedia, \"Battle of Milne Bay\" (https://en.wikipedia.org/wiki/Battle_of_Milne_Bay), opened 22 December 2026: jungle along a coastal track."
+    "Ground: Wikipedia, \"Battle of Milne Bay\" (https://en.wikipedia.org/wiki/Battle_of_Milne_Bay), opened 22 December 2026: jungle along a coastal track.",
+    "Wikipedia, \"No. 100 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._100_Squadron_RAAF): six Beauforts on a torpedo strike on 6 October 1942, eight in the Bismarck Sea, level bombing alone from March 1943; historyofwar.org, \"No.100 Squadron, RAAF\" (https://www.historyofwar.org/air/units/RAAF/100_wwII.html): its first torpedo attack from Milne Bay on 7 September 1942."
   ],
-  "notes": "The guns' day is my estimate."
+  "notes": "The guns' day is my estimate. Its torpedoes are the most each recorded strike took out; six is of 6 October, taken from the first strike a month before."
 }

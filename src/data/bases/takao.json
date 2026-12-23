@@ -23,7 +23,15 @@
   },
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "torpedoes": [
+      {
+        "navy": "japan",
+        "from": "1941-12-01",
+        "count": 61,
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 100000
@@ -32,5 +40,5 @@
     "Position checked against Wikipedia, \"Port of Kaohsiung\" (https://en.wikipedia.org/wiki/Port_of_Kaohsiung): 22.613, 120.279, 2 nautical miles away.",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 910 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 910 metres off, at the nearest open water. Its torpedoes are judgement: the home of the Eleventh Air Fleet, given as many as the detachment it sent to Saigon had."
 }
