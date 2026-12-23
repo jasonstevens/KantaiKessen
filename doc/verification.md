@@ -1646,6 +1646,68 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### By road (23 December 2026)
+
+Stage 1 of `overland-design.md`, before (`b467ee12`) and after. `scripts/fallsWatch.ts`, wars from 8 December 1941 of 150 days with nobody
+playing; the day each place fell to Japan, seeds 1 to 6, – where it stood.
+
+| | History | Before | After |
+| --- | --- | --- | --- |
+| Kota Bharu | 1 | 7, 7, 7, 13, 7, 7 | 10, 8, 8, 13, 9, 9 |
+| Penang | 11 | 64, 33, –, –, 46, 34 | 16, 16, 22, 16, 15, 17 |
+| Port Swettenham | 34 | 32, 30, –, –, 43, 35 | –, 126, 96, 140, –, 105 |
+| Singapore | 69 | never | 61, 67, 67, 80, 81, 62 |
+| Hong Kong | 17 | 7 in all six | 13 in all six |
+| Manila | 25 | 17, 20, 18, 17, 24, 17 | 14, 30, 25, 14, 25, 25 |
+| Bataan | 122 | no base before | 115, 117, 117, 111, 113, 115 |
+| Corregidor | 149 | –, –, 146, 147, –, – | 138, 142, 138, 138, 146, 141 |
+| Moulmein | 54 | no base before | –, –, –, 68, –, 94 |
+| Rangoon | 90 | never | –, 134, 100, –, –, 96 |
+| Batavia | 87 | –, 94, 88, 103, 107, 80 | –, 78, 79, 88, 128, 83 |
+| Surabaya | 90 | 82, 83, 81, –, 112, 89 | 100, 81, 81, 86, 89, 81 |
+| Japan's bases against history's, mean of six, days 30, 60, 90, 120, 150 | 0 | 9, -1, -39, -32, -42 | 14, -8, -18, 4, -13 |
+| Men taken prisoner by day 150, Allied | not looked up | not modelled | 120,519 to 203,091 |
+| The same, Japanese | not looked up | not modelled | 2 to 22 |
+
+Two wars from 8 June 1942 of 200 days: Japan's bases against history's are the same every 30 days as before (4 on day 180 in both), and none of the twelve
+places above changed hands.
+
+What still departs from the record, and why:
+
+- **Port Swettenham holds for months.** The Allied staff sends most of Singapore's garrison up the road to it, and later more to Kuantan (rule 4). The
+  Japanese army from Penang is held there, and Singapore, thinned by those moves, falls to its landings: from the sea, not from the road.
+- **Burma is short of men.** Moulmein fell in two wars of six and Rangoon in three, late: the staff sends Bangkok's division to Malaya, as
+  history did, and little is left for the march over the hills.
+- **Manila can fall eleven days early** (two of six). Lingayen is given up on day 2 to landings of under 2,000 men at Vigan and Aparri, which the
+  staff takes for 6,000 each, a thousand to a transport seen. Manila itself is left to the enemy when its army goes to Bataan.
+- **Hong Kong gives up four days early**, as the design's hand figures had it, and Kota Bharu is still a week late.
+- **On Guadalcanal** an American garrison gave up in both June wars (2,339 men on day 98; 2,938 on day 155, and Tulagi's 3,438 three days later).
+  It was beaten and had had no ship for over two weeks. Before, it held out inland. The design expected none there. The rule is the one
+  that ends Wake and Java, so it was left.
+
+`scripts/marchBench.ts` plays the land campaigns alone, by the rules, against the design's hand figures and the record (seed 1):
+
+| Event | By the rules | By hand | Recorded |
+| --- | --- | --- | --- |
+| Manila taken | 5 January | 3 January | 2 January 1942 |
+| Bataan gives up | 31 March | 31 March | 9 April |
+| Corregidor gives up | never | 6 April | 6 May |
+| Hong Kong gives up | 21 December | 21 December | 25 December 1941 |
+| North-west Malaya lost | 19 December | 19 December | 17 December |
+| Port Swettenham | 16 January | 5 to 16 January | 11 January |
+| At the Johore strait | 3 February | 22 January to 2 February | 31 January |
+| Singapore gives up | 1 March; 16 February with the Guards by rail | 5 to 14 February | 15 February |
+| Moulmein | 6 February | 1 February | 31 January |
+| Rangoon | 24 February | 16 February | 8 March |
+| Batavia | 2 March | 2 March | 5 March |
+| Java's army gives up | 9 March | 8 March | 8 March |
+
+Corregidor stands in the bench because the two formations it is given are too worn by Bataan to land; in the whole wars fresh men come and it falls. Four
+are further than three days from the hand figures: Corregidor; Singapore without the Guards; and Moulmein and Rangoon, whose road is longer in the
+sources (334.5 miles, 96 of it track) than the design had it. `scripts/fightBench.ts` prints what it printed before.
+
+Processor time for `scripts/headless.ts`, seed 1, the mean of three each: 4 days from December 1941 29.4 seconds before and 27.9 after; 6 days from
+June 1942 29.7 and 30.0. The 150-day wars took 613 to 661 seconds before and 601 to 645 after. The marches cost nothing that shows.
 ### Earlier findings
 
 From the run of seed 1 before these changes:

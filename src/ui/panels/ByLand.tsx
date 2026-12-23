@@ -118,8 +118,8 @@ export function SiegeLines({ siege }: { siege: SiegeView | undefined }) {
     },
   ]
   return (
-    <ul className="plain-list siege-lines" aria-label="How the garrison stands">
-      {lines.map(each => <li key={each.name} className="siege-line">{each.text && <span {...tip(each.name, { line: each.line })}>{each.text}</span>}</li>)}
-    </ul>
+    <div className="siege-lines" role="group" aria-label="How the garrison stands">
+      {lines.map(each => <div key={each.name} className="siege-line">{each.text && <span {...tip(each.name, { line: each.line })}>{each.text}</span>}</div>)}
+    </div>
   )
 }

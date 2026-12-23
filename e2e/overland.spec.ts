@@ -75,7 +75,7 @@ test('men march by road from a base, and an army on the road is picked on the ch
 
   // Singapore's three lines: two with something to say, the third keeping its room.
   await garrisonOf('Singapore')
-  const lines = base.getByRole('list', { name: 'How the garrison stands' }).getByRole('listitem')
+  const lines = base.getByRole('group', { name: 'How the garrison stands' }).locator('.siege-line')
   await expect(lines).toHaveCount(3)
   await expect(lines.nth(0)).toHaveText('Cut off: no road open, no ship since the war opened.')
   await expect(lines.nth(1)).toHaveText(/^Water cut since \d+ January 1942\.$/)
