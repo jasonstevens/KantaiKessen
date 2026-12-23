@@ -1886,6 +1886,18 @@
       "where": "China Area Fleet, at Shanghai and on the Yangtze"
     }
   ],
+  "marches": [
+    {
+      "road": "canton--hong-kong",
+      "from": "canton",
+      "doneNmi": 45.3,
+      "troops": [
+        {
+          "unit": "ija-38th-division"
+        }
+      ]
+    }
+  ],
   "sources": [
     "combinedfleet.com, A. Tully and others, Tabular Records of Movement of the carriers Akagi, Kaga, Soryu, Hiryu, Shokaku, Zuikaku, Hosho, Ryujo, Zuiho, Shoho and Taiyo.",
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, Tabular Records of Movement of the battleships Kongo, Hiei, Kirishima, Haruna, Fuso, Yamashiro, Ise, Hyuga, Nagato, Mutsu and Yamato.",
@@ -1898,7 +1910,8 @@
     "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
     "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 6 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-6.html), read 22 December 2026: the Tanaka, Kanno and Kimura Detachments, their men, transports, sailing and landing.",
     "\"The Japanese landing at Kota Bharu, on December 7th 1941\" (https://www.oocities.org/dutcheastindies/kota_bharu.html), read 22 December 2026: two transports and the escorts withdrew north at 06:00; three full infantry battalions ashore by morning.",
-    "Wikipedia, \"Battle of Kota Bharu\", \"Battle of Guam (1941)\", \"Japanese invasion of Aparri\", \"Japanese invasion of Vigan\" and \"Japanese invasion of Legazpi\", read 22 December 2026: transports and men."
+    "Wikipedia, \"Battle of Kota Bharu\", \"Battle of Guam (1941)\", \"Japanese invasion of Aparri\", \"Japanese invasion of Vigan\" and \"Japanese invasion of Legazpi\", read 22 December 2026: transports and men.",
+    "Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), read 23 December 2026: the 38th Division crossed the Sham Chun River at 06:00 on 8 December 1941, 15 miles short of the harbour by the land mask."
   ],
   "notes": "Japan's battleships and carriers. Yamato had not commissioned (16 December 1941); Junyo and Unyo commissioned in May 1942. Three of the four forces are placed by estimate, each with its working: only the Main Body has a time and place on record that morning. Japan's 18 heavy and 20 light cruisers (the three Katori-class training cruisers among them) at 00:00 GMT on 8 December 1941. The tabular records give the day's events but almost no positions, so every force at sea but one is placed by estimate, each with its working; Sendai's is called recorded because the record puts her at the Kota Bharu beaches that morning. Ships whose records date their sailing 8 December without an hour (Ashigara, Maya, Kuma, Nagara, Tenryu, Tatsuta, Yubari) are placed in the port they sailed from. Kitakami is at her last known port. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

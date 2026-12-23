@@ -1,0 +1,34 @@
+{
+  "between": [
+    "batavia",
+    "surabaya"
+  ],
+  "nmi": 378,
+  "path": [
+    {
+      "lat": -6.103,
+      "lon": 106.876
+    },
+    {
+      "lat": -7.228,
+      "lon": 108.001
+    },
+    {
+      "lat": -7.228,
+      "lon": 112.718
+    },
+    {
+      "lat": -7.203,
+      "lon": 112.742
+    }
+  ],
+  "rivers": 1,
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Great Post Road\" (https://en.wikipedia.org/wiki/Great_Post_Road), read 23 December 2026: from Batavia by Bandung and Cirebon to Surabaya.",
+    "Wikipedia, \"Rail transport in Indonesia\" (https://en.wikipedia.org/wiki/Rail_transport_in_Indonesia), read 23 December 2026: the railways of Java.",
+    "Wikipedia, \"Battle of Java (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Java_(1942)), read 23 December 2026: the Solo bridged on the night of 4 March 1942."
+  ]
+}

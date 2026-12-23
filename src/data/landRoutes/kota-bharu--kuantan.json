@@ -1,0 +1,50 @@
+{
+  "between": [
+    "kota-bharu",
+    "kuantan"
+  ],
+  "nmi": 159.4,
+  "path": [
+    {
+      "lat": 6.199,
+      "lon": 102.279
+    },
+    {
+      "lat": 6.082,
+      "lon": 102.396
+    },
+    {
+      "lat": 5.908,
+      "lon": 102.479
+    },
+    {
+      "lat": 5.133,
+      "lon": 103.254
+    },
+    {
+      "lat": 4.957,
+      "lon": 103.354
+    },
+    {
+      "lat": 4.891,
+      "lon": 103.388
+    },
+    {
+      "lat": 4.074,
+      "lon": 103.388
+    },
+    {
+      "lat": 3.974,
+      "lon": 103.438
+    }
+  ],
+  "track": {
+    "nmi": 159.4
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), read 23 December 2026: the only land communications between Kelantan and the rest of Malaya were a single line railway and a fine-weather coastal track."
+  ],
+  "notes": "The railway ran inland to Gemas and touched no other base, so it is not counted."
+}

@@ -26,6 +26,7 @@
     "tonsPerDay": 2500,
     "fix": "generated"
   },
+  "water": "outside",
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -151,7 +152,8 @@
     "Major-General C. M. Maltby, Operations in Hong Kong from 8 to 25 December 1941 (Supplement to the London Gazette, 38190, 29 January 1948): the surrender on Christmas Day, and no radar.",
     "Wikipedia, \"Kai Tak Airport\" (https://en.wikipedia.org/wiki/Kai_Tak_Airport): a concrete runway planned but not laid when the war came.",
     "Still from memory, with no source found: its oil (a round figure): UNSURE.",
-    "Ground: Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), opened 22 December 2026: fought from the hills; its pillboxes were quickly passed, so none are counted."
+    "Ground: Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), opened 22 December 2026: fought from the hills; its pillboxes were quickly passed, so none are counted.",
+    "Water: Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), read 23 December 2026: \"With the main water reservoirs now controlled by the IJA and with artillery damage to pipes, water supplies began to run out\", 23 December 1941."
   ],
   "notes": "Another list (Battle of Hong Kong order of battle) makes Bokhara a 9.2-inch battery; the Royal Artillery's list is followed. The marks of the 4.7-inch and 4-inch guns are my estimate."
 }

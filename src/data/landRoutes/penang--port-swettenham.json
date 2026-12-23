@@ -1,0 +1,35 @@
+{
+  "between": [
+    "penang",
+    "port-swettenham"
+  ],
+  "nmi": 169.5,
+  "path": [
+    {
+      "lat": 5.406,
+      "lon": 100.371
+    },
+    {
+      "lat": 4.415,
+      "lon": 101.362
+    },
+    {
+      "lat": 3.006,
+      "lon": 101.362
+    },
+    {
+      "lat": 2.998,
+      "lon": 101.346
+    }
+  ],
+  "rivers": 3,
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), read 23 December 2026: the trunk road and railway bridges over the Krian, the main road bridge over the Perak blown in the night of 23 December, and the Slim River position.",
+    "Wikipedia, \"Battle of Slim River\" (https://en.wikipedia.org/wiki/Battle_of_Slim_River), read 23 December 2026: the road and rail bridges there.",
+    "Wikipedia, \"West Coast Line (Malaysia)\" (https://en.wikipedia.org/wiki/West_Coast_Line_(Malaysia)), read 23 December 2026: the railway."
+  ],
+  "notes": "Penang stands for north-west Malaya, as its garrison is the division that fought there, so the road starts on the mainland opposite and has no crossing. Port Swettenham stands for Kuala Lumpur."
+}

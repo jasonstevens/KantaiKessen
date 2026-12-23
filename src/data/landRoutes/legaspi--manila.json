@@ -1,0 +1,68 @@
+{
+  "between": [
+    "legaspi",
+    "manila"
+  ],
+  "nmi": 200.9,
+  "path": [
+    {
+      "lat": 13.137,
+      "lon": 123.765
+    },
+    {
+      "lat": 13.729,
+      "lon": 123.173
+    },
+    {
+      "lat": 13.729,
+      "lon": 123.123
+    },
+    {
+      "lat": 13.762,
+      "lon": 123.065
+    },
+    {
+      "lat": 13.963,
+      "lon": 122.865
+    },
+    {
+      "lat": 13.963,
+      "lon": 122.298
+    },
+    {
+      "lat": 13.896,
+      "lon": 122.231
+    },
+    {
+      "lat": 13.921,
+      "lon": 122.19
+    },
+    {
+      "lat": 13.929,
+      "lon": 122.098
+    },
+    {
+      "lat": 14.012,
+      "lon": 121.906
+    },
+    {
+      "lat": 14.129,
+      "lon": 121.765
+    },
+    {
+      "lat": 14.463,
+      "lon": 121.431
+    },
+    {
+      "lat": 14.463,
+      "lon": 120.915
+    }
+  ],
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Philippine National Railways\" (https://en.wikipedia.org/wiki/Philippine_National_Railways), read 23 December 2026: the line south from Manila to Legazpi.",
+    "Wikipedia, \"Philippines campaign (1941–1942)\" (https://en.wikipedia.org/wiki/Philippines_campaign_(1941–1942)), read 23 December 2026: 2,500 men of the 16th Division landed at Legazpi on 12 December 1941."
+  ]
+}

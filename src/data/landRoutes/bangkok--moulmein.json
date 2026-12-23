@@ -1,0 +1,44 @@
+{
+  "between": [
+    "bangkok",
+    "moulmein"
+  ],
+  "nmi": 334.5,
+  "path": [
+    {
+      "lat": 13.504,
+      "lon": 100.554
+    },
+    {
+      "lat": 15.438,
+      "lon": 100.554
+    },
+    {
+      "lat": 16.871,
+      "lon": 99.121
+    },
+    {
+      "lat": 16.874,
+      "lon": 97.961
+    },
+    {
+      "lat": 16.499,
+      "lon": 97.586
+    },
+    {
+      "lat": 16.491,
+      "lon": 97.611
+    }
+  ],
+  "track": {
+    "nmi": 96,
+    "at": "moulmein"
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Japanese invasion of Burma\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Burma), read 23 December 2026: the 55th Division, based in Bangkok, went by Rahaeng and Mae Sot over the Kawkareik Pass to Moulmein in January 1942.",
+    "Wikipedia, \"Tak, Thailand\" (https://en.wikipedia.org/wiki/Tak,_Thailand), read 23 December 2026: Rahaeng at 16.871 N 99.125 E, from which the track is counted."
+  ],
+  "notes": "The track is the way over the hills from Rahaeng to Moulmein, measured over the mask."
+}

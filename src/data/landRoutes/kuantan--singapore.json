@@ -1,0 +1,65 @@
+{
+  "between": [
+    "kuantan",
+    "singapore"
+  ],
+  "nmi": 165.8,
+  "path": [
+    {
+      "lat": 3.975,
+      "lon": 103.438
+    },
+    {
+      "lat": 3.975,
+      "lon": 103.396
+    },
+    {
+      "lat": 3.9,
+      "lon": 103.321
+    },
+    {
+      "lat": 3.741,
+      "lon": 103.321
+    },
+    {
+      "lat": 3.583,
+      "lon": 103.421
+    },
+    {
+      "lat": 2.925,
+      "lon": 103.429
+    },
+    {
+      "lat": 2.791,
+      "lon": 103.513
+    },
+    {
+      "lat": 2.458,
+      "lon": 103.838
+    },
+    {
+      "lat": 1.483,
+      "lon": 103.838
+    },
+    {
+      "lat": 1.47,
+      "lon": 103.836
+    }
+  ],
+  "track": {
+    "nmi": 89,
+    "at": "kuantan"
+  },
+  "crossing": {
+    "to": "singapore",
+    "causeway": true
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), read 23 December 2026: the only roads of importance in the east coast area joined Mersing, Endau and Kuantan with the interior.",
+    "Wikipedia, \"Endau\" (https://en.wikipedia.org/wiki/Endau), read 23 December 2026: 2.65 N 103.617 E.",
+    "Wikipedia, \"Battle of Singapore\" (https://en.wikipedia.org/wiki/Battle_of_Singapore), read 23 December 2026: the causeway to the island, blown on 31 January 1942 behind the last troops."
+  ],
+  "notes": "With no road along the coast, the way from Kuantan to Endau is counted as track, measured over the mask. Endau and Mersing lie on it."
+}
