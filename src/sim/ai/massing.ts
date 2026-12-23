@@ -92,7 +92,9 @@ export function carrierGroups(state: SimState, world: World, side: Side, base: B
     const some = (type: ShipType, number: number): ShipState[] => fit.filter(each => each.type === type).slice(0, number).map(each => each.ship)
     // With too few destroyers for all, each has its share of them.
     const destroyers = Math.min(screenFor(practice, carriers.length), Math.ceil(fit.filter(each => each.type === 'destroyer').length / (count - index)))
-    const { ships, loading } = outfit(world, left, fit, [...carriers, ...some('heavyCruiser', 2), ...some('lightCruiser', 1), ...some('destroyer', destroyers)], nmi, alone)
+    const screen = some('destroyer', destroyers)
+    const able = fit.filter(each => each.type !== 'destroyer' || screen.includes(each.ship))
+    const { ships, loading } = outfit(world, left, able, [...carriers, ...some('heavyCruiser', 2), ...some('lightCruiser', 1), ...screen], nmi, alone)
     const going = carriers.filter(ship => ships.includes(ship))
     if (going.length === 0) continue
     groups.push({ base, nmi, carriers: going, ships, loading })

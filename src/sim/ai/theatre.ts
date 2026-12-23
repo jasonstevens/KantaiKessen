@@ -8,7 +8,7 @@ import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
 import { dayOfHeavies, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
-import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength, fieldsInUse, worthOf } from './estimate.ts'
+import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength, fieldsInUse, worthOf, HEAVY_TYPES } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, type Proposal, type Types, type Weighing, addTypes, bolder, coveredByFighters, lengthOf, riskOrderFor, strikeAircraftNear, typesOfShips, weigh, worthAshore } from './risk.ts'
 import { gunsKnown } from '../combat/shore.ts'
@@ -122,6 +122,13 @@ const RAID_REACH_NMI = 2500
  * this far: they lie far beyond any other target (`doc/ai.md`).
  */
 const CANAL_RAID_WORTH = 4
+/**
+ * So is a harbour a look in the last few days has found heavy ships in, worth a battleship or more between them: weighed as
+ * this many times nearer than an airfield (judgement; the raid looks again before it strikes, `intel/staffLooks.ts`).
+ */
+const HARBOUR_RAID_WORTH = 3
+const HARBOUR_RAID_SHIPS = 5
+const HARBOUR_SEEN_SECONDS = 5 * SECONDS_PER_DAY
 const CANAL_RAID_REACH_NMI = 7500
 /** A force goes out after a contact seen within this long, from within this far, with this much more than it is thought to be. */
 const INTERCEPT_FRESH_SECONDS = 6 * 3600
@@ -861,6 +868,12 @@ function raidWorth(state: SimState, world: World, side: Side, target: BaseState)
   return worthAshore(aircraft) + state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === target.id ? worthOf(group.types) : 0), 0)
 }
 
+/** What the heavy ships a look has lately found in an enemy harbour are worth. */
+function shipsSeenIn(state: SimState, side: Side, base: BaseState): number {
+  const look = state.estimates[side].looks[base.id]?.[0]
+  return look && state.time - look.time <= HARBOUR_SEEN_SECONDS ? worthOf(Object.fromEntries(HEAVY_TYPES.map(type => [type, look.types[type] ?? 0]))) : 0
+}
+
 export function standOff(world: World, baseId: string, homeId: string, nmi: number): Position {
   const at = world.data.bases[baseId]?.position ?? { lat: 0, lon: 0 }
   const home = world.data.bases[homeId]?.position
@@ -1391,7 +1404,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
         if (base.side === side || !record?.airfield || raidWorth(state, world, side, base) <= 0) continue
         const reach = record.canal ? CANAL_RAID_REACH_NMI : RAID_REACH_NMI
         const port = basesNear(state, world, side, record.position)[0]
-        const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : 1)
+        const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : shipsSeenIn(state, side, base) >= HARBOUR_RAID_SHIPS ? HARBOUR_RAID_WORTH : 1)
         if (port && weighed !== undefined && port.nmi <= reach && port.nmi >= RAID_STANDOFF_NMI * 1.5 && (!best || weighed < best.weighed)) best = { base, weighed, reach }
       }
       if (best && raid(state, world, side, best.base, best.reach)) state.lastRaid[side] = state.time
