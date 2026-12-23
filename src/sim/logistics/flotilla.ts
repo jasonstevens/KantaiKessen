@@ -1,3 +1,4 @@
+import { mayFlySpecial } from '../air/special.ts'
 import { applyTorpedoHit } from '../combat/damage.ts'
 import { reliability, tntKg } from '../combat/torpedo.ts'
 import { nextRandom } from '../core/random.ts'
@@ -5,7 +6,7 @@ import { tell } from '../detect/messages.ts'
 import { putAshore } from '../land/invasion.ts'
 import { pressed } from '../land/targets.ts'
 import type { FlotillaState, ShipState, SimState, Troops, World } from '../state.ts'
-import { moveTaskForce } from '../unit/taskForce.ts'
+import { type TaskForce, moveTaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
@@ -24,6 +25,8 @@ const BOATS_FIND = 0.3
 const BOATS_IN_ATTACK = 6
 const BOAT_HITS = 0.05
 const BOAT_LOST_PER_SHIP = 0.012
+/** An explosive boat's charge goes off against the side and partly above the water: it does what this share of it would as a torpedo's (judgement). */
+const CONTACT_CHARGE_SHARE = 0.5
 
 /** Where a flotilla is. */
 export function flotillaPosition(state: SimState, world: World, flotilla: FlotillaState): Position | undefined {
@@ -152,13 +155,22 @@ export function hourOfFlotillas(state: SimState, world: World): void {
     const craft = data.craft[flotilla.craft]
     const torpedo = craft?.torpedoes && data.torpedoes[craft.torpedoes.torpedo]
     const record = flotilla.base === undefined ? undefined : data.bases[flotilla.base]
-    if (!craft?.torpedoes || !torpedo || !record || flotilla.count <= 0) continue
+    const charge = craft?.kind === 'explosiveMotorBoat' ? craft.chargeKg : undefined
+    if (!craft || !record || flotilla.count <= 0) continue
+    // Explosive boats go only where special attack is authorised, and none of them comes back.
+    if (charge !== undefined ? !mayFlySpecial(state, world, flotilla.side) : !craft.torpedoes || !torpedo) continue
     if (lightAt(state.time, record.position).daylight >= 0.5) continue
     const target = state.taskForces.find(taskForce => taskForce.side !== flotilla.side && taskForce.submerged === undefined && Math.abs(taskForce.position.lat - record.position.lat) < 1 && distanceNmi(taskForce.position, record.position) <= BOATS_REACH_NMI)
     if (!target || roll() > BOATS_FIND) continue
     const boats = Math.min(flotilla.count, BOATS_IN_ATTACK)
     const ships = target.shipIds.map(id => index.get(id)).filter(ship => ship !== undefined && !ship.sunk)
     if (ships.length === 0) continue
+    const guns = ships.filter(ship => ship !== undefined && classOf(data, ship.id)?.type !== 'submarine').length
+    if (charge !== undefined) {
+      explosiveBoats(state, world, flotilla, target, ships.filter(ship => ship !== undefined), { boats, charge, stopped: Math.min(0.5, guns * BOAT_LOST_PER_SHIP), off: record.name }, roll)
+      continue
+    }
+    if (!craft.torpedoes || !torpedo) continue
     const works = reliability(torpedo, state.time)
     let hits = 0
     for (let boat = 0; boat < boats; boat++) {
@@ -170,7 +182,6 @@ export function hourOfFlotillas(state: SimState, world: World): void {
         applyTorpedoHit({ state, world }, ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
       }
     }
-    const guns = ships.filter(ship => ship !== undefined && classOf(data, ship.id)?.type !== 'submarine').length
     let lost = 0
     for (let boat = 0; boat < boats; boat++) if (roll() < Math.min(0.5, guns * BOAT_LOST_PER_SHIP)) lost++
     flotilla.count -= lost
@@ -180,4 +191,20 @@ export function hourOfFlotillas(state: SimState, world: World): void {
     tell(state, { side: target.side, kind: 'flotillaAttacked', taskForceId: target.id, taskForceName: target.name, position: { ...target.position }, detail: `${target.name} was attacked by torpedo boats off ${record.name}${hits > 0 ? `, and hit ${hits === 1 ? 'once' : `${hits} times`}` : ', and not hit'}.` })
   }
   if (state.flotillas.some(flotilla => flotilla.count <= 0)) state.flotillas = state.flotillas.filter(flotilla => flotilla.count > 0)
+}
+
+/** Explosive boats go in on ships off their base: some are stopped by the ships' fire, and the rest hit or miss. All are gone. */
+function explosiveBoats(state: SimState, world: World, flotilla: FlotillaState, target: TaskForce, ships: readonly ShipState[], { boats, charge, stopped, off }: { boats: number; charge: number; stopped: number; off: string }, roll: () => number): void {
+  let hits = 0
+  for (let boat = 0; boat < boats; boat++) {
+    if (roll() < stopped || roll() > BOAT_HITS) continue
+    const ship = ships[Math.floor(roll() * ships.length)]
+    if (!ship) continue
+    hits++
+    applyTorpedoHit({ state, world }, ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: charge * CONTACT_CHARGE_SHARE })
+  }
+  flotilla.count -= boats
+  const sent = `${boats} explosive boat${boats === 1 ? '' : 's'}`
+  tell(state, { side: flotilla.side, kind: 'flotillaAttacked', baseId: flotilla.base, position: { ...target.position }, detail: `${flotilla.name} sent ${sent} at ships off ${off}: ${hits === 0 ? 'no hits seen' : hits === 1 ? 'one hit seen' : `${hits} hits seen`}. None came back.` })
+  tell(state, { side: target.side, kind: 'flotillaAttacked', taskForceId: target.id, taskForceName: target.name, position: { ...target.position }, detail: `${target.name} was attacked by explosive boats off ${off}${hits > 0 ? `, and hit ${hits === 1 ? 'once' : `${hits} times`}` : ', and not hit'}.` })
 }
