@@ -1723,6 +1723,18 @@ playing; the day each place fell to Japan, seeds 1 to 6, – where it stood.
 Two wars from 8 June 1942 of 200 days: Japan's bases against history's are the same every 30 days as before (4 on day 180 in both), and none of the twelve
 places above changed hands.
 
+Two of the wars again (150 days, seeds 1 and 2) once harbour scouting and Japan's damage control were merged in, whose guesses of unseen ships hold
+landings differently:
+
+| Seed | Kota Bharu | Penang | Port Swettenham | Singapore | Hong Kong | Manila | Bataan | Corregidor | Moulmein | Rangoon | Batavia | Surabaya | Bases on days 30, 60, 90, 120, 150 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 8 | – | 44 | 63 | 13 | 30 | 112 | 138 | – | 90 | 78 | 111 | 9, -12, -13, -3, -8 |
+| 2 | 8 | 15 | 82 | 65 | 13 | 30 | 111 | 144 | 130 | 90 | 77 | 110 | 14, -5, -6, 8, 2 |
+
+The Allies had 191,230 and 199,536 men taken prisoner by day 150, Japan none. In seed 1 the army from Singora came before Penang
+and was held there to the end, 9,379 men against 9,944, while landings took Port Swettenham and Singapore behind it. The findings below are
+from the six wars before the merge.
+
 What still departs from the record, and why:
 
 - **Port Swettenham holds for months.** The Allied staff sends most of Singapore's garrison up the road to it, and later more to Kuantan (rule 4). The
