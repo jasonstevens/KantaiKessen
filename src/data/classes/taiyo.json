@@ -31,6 +31,10 @@
     "conningTower": 0
   },
   "layout": {
+    "aviationFuel": [
+      "aft",
+      "forward"
+    ],
     "boilerRooms": 2,
     "engineRooms": 2,
     "unitMachinery": false,
@@ -73,5 +77,5 @@
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
     "combinedfleet.com, A. Tully, \"IJN Taiyo: Tabular Record of Movement\" and \"IJN Unyo: Tabular Record of Movement\"."
   ],
-  "notes": "The Nitta Maru class liners as converted; figures are Taiyo's (Kasuga Maru, the name she bore until 31 August 1942). Displacement in long tons: the second figure is the normal load, the only loaded figure Wikipedia gives, standing in for full load. Dimensions converted from Wikipedia's feet (591 ft 4 in, 73 ft 10 in, 25 ft 5 in). Armament is Taiyo's: six single 12 cm guns. Unyo (Yawata Maru) and Chuyo were completed with four twin 12.7 cm/40 Type 89 mounts instead and a crew of 850; they are not made a class of their own, the difference being in the anti-aircraft guns alone. Other sources give 8,500 nmi at 18 knots. Twenty-seven aircraft is 23 with 4 spares; she was used as an aircraft ferry. Flight deck as usually given (172 m by 23.5 m), one hangar, two lifts, no catapult, no armour. Layout figures are estimates for a liner's plant: four boilers taken as two rooms, two engine rooms, no centreline bulkhead and no torpedo protection."
+  "notes": "Petrol both forward and aft of her machinery, from the class's movement records (combinedfleet.com, read 23 December 2026): Unyo was hit in January 1944 \"in the forward gasoline tanks (under the bridge)\", Chuyo's \"av-gas tanks forward\" were by her forward magazine, and Taiyo's \"aft av-gas tank\" was struck on 18 August 1944 and \"erupted violently\". The Nitta Maru class liners as converted; figures are Taiyo's (Kasuga Maru, the name she bore until 31 August 1942). Displacement in long tons: the second figure is the normal load, the only loaded figure Wikipedia gives, standing in for full load. Dimensions converted from Wikipedia's feet (591 ft 4 in, 73 ft 10 in, 25 ft 5 in). Armament is Taiyo's: six single 12 cm guns. Unyo (Yawata Maru) and Chuyo were completed with four twin 12.7 cm/40 Type 89 mounts instead and a crew of 850; they are not made a class of their own, the difference being in the anti-aircraft guns alone. Other sources give 8,500 nmi at 18 knots. Twenty-seven aircraft is 23 with 4 spares; she was used as an aircraft ferry. Flight deck as usually given (172 m by 23.5 m), one hangar, two lifts, no catapult, no armour. Layout figures are estimates for a liner's plant: four boilers taken as two rooms, two engine rooms, no centreline bulkhead and no torpedo protection."
 }

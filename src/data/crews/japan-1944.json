@@ -22,6 +22,7 @@
       "cruiser": 1.1,
       "destroyer": 0.55
     },
+    "seaValveCounterFlooding": true,
     "stripped": false,
     "tanksProtected": true
   },
