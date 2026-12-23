@@ -461,6 +461,9 @@ this list when it is fixed.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     anti-submarine air patrols, and the conn of a submarine.
+  - **The home islands' trade (23 December 2026).** The user's call: "yes to home trade". Home ports use oil and supplies, resource ports
+    make them, and the ships left to the country carry them, alone or in convoy as Japan did at the date (`doc/simulation/logistics.md`,
+    "The home islands' trade"; `STATE_FORMAT` 46).
 - **Step 9, the theatre AI and staff:** done, as far as `doc/ai.md`'s "As built (step 9)" says. Each side's
   staff takes the bases history has it take, in order, with landings, covering forces, carrier raids, reliefs and
   intercepts, minding its fuel; the player can leave "Fleet operations" to it or hand it one task force. Pilots
