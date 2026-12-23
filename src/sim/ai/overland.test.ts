@@ -157,6 +157,22 @@ describe('the staff by road', () => {
     }
   })
 
+  it('sends a party, not a division, on a place nobody holds, unless the plan has the division beyond it', () => {
+    state.time = timeOfDate('1941-12-20')
+    const lingayen = hold('lingayen', 'japan', 12_000, 'ija-21st-division')
+    hold('vigan', 'japan', 0)
+    hold('subic-bay', 'allies', 0)
+    hold('manila', 'allies', 40_000)
+    believe('japan', 'manila', 40_000)
+    dayOfOverland(state, world, 'japan')
+    expect(state.marches.filter(march => march.from === 'lingayen').map(march => [march.to, menOf(march.troops)])).toEqual([['subic-bay', 800]])
+    expect(menOf(lingayen.garrison)).toBe(11_200)
+    hold('bangkok', 'japan', 13_000, 'ija-55th-division')
+    hold('moulmein', 'allies', 0)
+    dayOfOverland(state, world, 'japan')
+    expect(menOf(state.marches.find(march => march.to === 'moulmein')!.troops)).toBeGreaterThan(12_000)
+  })
+
   it('does not strip a base for one that counts for less, and sends what it can spare', () => {
     for (const [id, side] of [['singapore', 'allies'], ['singapore', 'japan']] as const) {
       const enemy = side === 'allies' ? 'japan' : 'allies'

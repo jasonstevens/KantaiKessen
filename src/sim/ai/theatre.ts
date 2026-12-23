@@ -81,7 +81,7 @@ const KEEP_MEN = 800
  */
 export const HOLD_LANDED_ON_SECONDS = 120 * SECONDS_PER_DAY
 /** Men wanted only to hold and build are a party out of a formation, where the smallest there is worth more than this many times what is wanted. */
-const DETACH_ABOVE = 2
+export const DETACH_ABOVE = 2
 /** Where no one base has the men, those within this of the target each send what they can spare, if together it is enough. */
 const TOGETHER_REACH_NMI = 1500
 /** The landing takes this many days of supplies for its men. */

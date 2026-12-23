@@ -10,7 +10,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { PORT_POINTS } from '../war/score.ts'
 import { MEN_FOR_EACH_OVERDUE, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, notePlan } from './plans.ts'
-import { FEWEST_MEN, LEAD_SECONDS, aims, couldBringBack, keptAt, nameOf } from './theatre.ts'
+import { DETACH_ABOVE, FEWEST_MEN, LEAD_SECONDS, aims, couldBringBack, keptAt, nameOf } from './theatre.ts'
 
 /**
  * What the staff does by road (`doc/ai.md`, "Overland"): falls back on prepared works, sends men to a fight, follows an
@@ -166,7 +166,13 @@ function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet
   for (const each of able) if ((worth(world, going) < wanted || due(each)) && (guard === 0 || worth(world, base.garrison) - worth(world, [...going, each]) >= guard)) going.push(each)
   let left = menOf(base.garrison) - menOf(going)
   // Too few would be left to hold it: the smallest formation stays, or a rear party of the only one.
-  const rear = Math.max(0, keep - left)
+  let rear = Math.max(0, keep - left)
+  // Nor does a whole formation march on a place a party would take, unless the plan has it there or beyond: the rest stay with the army.
+  const [only] = going
+  if (only && going.length === 1 && planned(only) !== true) {
+    const party = (Math.max(wanted, FEWEST_MEN) * only.men) / Math.max(1, worth(world, going))
+    if (only.men > party * DETACH_ABOVE) rear = Math.max(rear, Math.floor(only.men - Math.max(FEWEST_MEN, party)))
+  }
   left += rear
   const largest = Math.max(0, ...going.map(each => each.men))
   if (going.length === 0 || rear >= largest || menOf(going) - rear < FEWEST_MEN) return undefined

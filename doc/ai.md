@@ -378,7 +378,8 @@ Each day before its ships are given anything to do, where a side's "Troop moves"
   believes at hand: ashore there or next door, or holding a place next door he has taken.
 - **It marches** on an aim a road leads to with one and a half times what it believes is there, no sooner than twelve days
   before history's day less the march. With an army there already half is enough, and a beaten enemy is followed at once
-  whatever the odds. It leaves what the base behind needs, never under 500 men.
+  whatever the odds. It leaves what the base behind needs, never under 500 men, and
+  sends a party out of a formation worth more than twice what is wanted, unless the plan has that formation there or beyond.
 - **It brings men up:** formations the plan has for the place or beyond it first, by road from the bases behind, or by sea to
   the port behind the army up to 45 days ahead of their day. One already at a base behind marches up to the army within those
   45 days whether or not more men are wanted there yet, and goes on with it, and leaves 500 if nobody else would hold the place. One wanted elsewhere within 120 days isn't taken.
