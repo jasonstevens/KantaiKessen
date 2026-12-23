@@ -6,7 +6,7 @@ import type { BaseState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { contestFor } from './contest.ts'
-import { behindTheArmy, canLeave, moveByRoad, wayByRoad } from './overland.ts'
+import { behindTheArmy, canLeave, moveByRoad, upToTheArmy, wayByRoad } from './overland.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { type Weighing, addTypes, typesOfShips } from './risk.ts'
 import { wantsAt } from './runs.ts'
@@ -22,6 +22,8 @@ const PLAN_LEAD_SECONDS = 12 * SECONDS_PER_DAY
 const TROOP_MOVES_A_DAY = 2
 /** The ports behind an army that a formation's way to is weighed to, the nearest first. */
 const PORTS_TRIED = 3
+/** A guard left by those who have gone up to the army is not sent after them. */
+const FEWEST_MARCHED = 2000
 /** Fewer than this are not worth a convoy. */
 const FEWEST_GATHERED = 500
 
@@ -131,8 +133,13 @@ export function dayOfMoves(state: SimState, world: World, side: Side): void {
     if (from.side !== side || foughtFor(from) || contestFor(state, side, from.id)) continue
     for (const troops of [...from.garrison]) {
       if (sent >= TROOP_MOVES_A_DAY) return
-      // One the plan has for a place an army is marching on follows it: by sea to the nearest port behind it.
+      // One the plan has for a place an army is marching on follows it: by its own roads, or by sea to the nearest port behind it.
       const behind = behindTheArmy(state, world, side, troops.unitId)
+      const up = behind.includes(from) ? upToTheArmy(state, world, side, from, behind, troops.unitId) : undefined
+      if (up && troops.men >= FEWEST_MARCHED && !staysToHold(state, world, from, troops.unitId) && canLeave(state, world, from, troops)) {
+        if (moveByRoad(state, world, side, from, up, troops.unitId)) sent++
+        continue
+      }
       if (behind.length > 0 && !behind.includes(from) && menOf(from.garrison) > troops.men && !staysToHold(state, world, from, troops.unitId) && canLeave(state, world, from, troops) && !kept(from)) {
         const at = world.data.bases[from.id]?.position ?? { lat: 0, lon: 0 }
         const nmi = (base: BaseState): number => distanceNmi(at, world.data.bases[base.id]?.position ?? at)

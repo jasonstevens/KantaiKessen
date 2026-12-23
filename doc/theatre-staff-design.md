@@ -551,7 +551,7 @@ carrier, heavy cruiser):
 | `SINKS` (torpedoes, or their worth in bombs, the staff holds enough to sink one) | destroyer 1, light cruiser 2, light and escort carrier 2, heavy cruiser 3, fleet carrier 3, battlecruiser 4, battleship 5, others 1 | judgement |
 | `AT_SEA_HOURS` | 12 | judgement |
 | `HABIT_DAYS` | 60 | judgement |
-| `MEN_PER_TRANSPORT_SEEN` | 1,000 | judgement; the 11 transports of November 1942 carried 7,000 men, 640 each (sourced), and the game's transports carry 1,070 to 3,000 |
+| `MEN_PER_TRANSPORT_SEEN` | 600 since 23 December 2026, 1,000 before | the mean of seven landings (`data/sources.md`); the game's transports can carry 1,070 to 3,000 |
 | `UNSEEN_LANDING_MEN` | 1,000 | judgement |
 | `ASHORE_LEARN` | 0.25 a day | judgement |
 | `UNKNOWN_FIELD_AIRCRAFT` | 24 | judgement |
