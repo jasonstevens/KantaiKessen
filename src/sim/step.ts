@@ -12,6 +12,7 @@ import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
 import { sailOffRoute, turnIntoWind } from './air/wind.ts'
 import { dayOfReplacements } from './air/replacements.ts'
+import { dayOfSpecialAttack } from './air/special.ts'
 import { DISABLED_EVERY_SECONDS, disabledShips } from './combat/disabled.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
@@ -129,6 +130,7 @@ function theatre(state: SimState, world: World): void {
       dayOfRebuilds(state, world)
       dayOfAirArrivals(state, world)
       dayOfReplacements(state, world)
+      dayOfSpecialAttack(state, world)
       dayOfAdmirals(state, world)
       dayOfTheatre(state, world)
       dayOfLooks(state, world)

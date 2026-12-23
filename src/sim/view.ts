@@ -25,6 +25,7 @@ import { type DeckRates, deckOf } from './air/flights.ts'
 import { altitudeOf, stationOf } from './air/height.ts'
 import { practiceFor } from './air/practice.ts'
 import { type Readiness, isHeld, readinessOf } from './air/readiness.ts'
+import { type SpecialAttackView, specialView } from './air/special.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
@@ -772,6 +773,8 @@ export interface SideView {
   lost: LostShip[]
   /** The side's war beside history on the same date, and the war's ending once it has ended. */
   war: Comparison
+  /** Where its own side stands on special attack, for the side that can come to it: the enemy is told nothing of it. */
+  specialAttack?: SpecialAttackView
   ended?: { time: SimTime; beaten?: Side }
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
@@ -1405,6 +1408,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
     }),
     war: comparison(state, world, side),
+    ...specialView(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),
     lost: own.flatMap((ship): LostShip[] => {
       const record = shipRecord(world.data, ship.id)

@@ -1,0 +1,244 @@
+import { insideLine, sideOf, timeOfDate } from '../data/check.ts'
+import type { AircraftRole, GameData, SpecialAttackPractice } from '../data/schema.ts'
+import type { SimTime } from '../core/clock.ts'
+import { tell } from '../detect/messages.ts'
+import type { SimState, World } from '../state.ts'
+import type { Side } from '../unit/taskForce.ts'
+import { flightCount } from './squadrons.ts'
+import type { Flight } from './types.ts'
+
+/**
+ * Special attack (`doc/kamikaze-design.md`): whether the side whose navy's practice has it has come to it, by the state
+ * of its war, and the account kept of it. Who can is data: a navy with entries in `src/data/specialAttack/`, and only
+ * Japan's has. No date decides it.
+ */
+
+/** Judgement: long enough to hold a lost battle and what followed it (the Philippine Sea was 123 days before the first units were formed). */
+export const LOOK_BACK_DAYS = 180
+/** Judgement: enough sorties to be evidence. */
+export const LEAST_SENT = 150
+/** Judgement, guided by COMINCH P-009, chapter I: 220 of 300 lost on ordinary sorties. Past a half, a crew's second sortie is likelier than not its last. */
+export const LOSS_SHARE = 0.5
+/** Judgement: "many of their best pilots had been killed, and skilled replacements could not be trained fast enough" (Wikipedia, "Kamikaze"). */
+export const GREEN_SHARE = 0.6
+/** Judgement: how long after a refusal the staff may ask again. */
+export const ASK_AGAIN_DAYS = 30
+
+const DAY = 86400
+
+/** Special attack: whether the side whose practice has it has come to it, and what it has cost and done. */
+export interface SpecialAttack {
+  /** When the staff last put it to its commander, for which landing (a base's id), and when it may ask again. */
+  proposed?: SimTime
+  proposedFor?: string
+  askAgain?: SimTime
+  /** The bases inside the line where the enemy had landed when it last asked, or was not free to: only another makes it ask again. */
+  asked: string[]
+  /** Since when units may be formed. Unset: never authorised, or withdrawn. */
+  authorised?: SimTime
+  /** The first base inside the line the enemy landed on or took, of those it is on today, and when. */
+  lineBroken?: { baseId: string; time: SimTime }
+  /** When the other side's ships were first struck or closely missed by an aircraft flown at them on purpose. */
+  met?: SimTime
+  /** The landing a massed raid is being gathered against, and when the last one went. */
+  massed?: { baseId: string; last?: SimTime }
+  ledger: SpecialLedger
+}
+
+/** What came of it: `sorties` left, `expended` went in on ships, `returned` landed again; the rest what they did, and `claimed` what their own side believes. */
+export interface SpecialLedger {
+  sorties: number
+  expended: number
+  returned: number
+  /** Struck a ship; fell close aboard; shot down by the ships' guns, clear of any. */
+  crashed: number
+  nearMisses: number
+  shotDown: number
+  claimed: number
+  /** Ships sunk that such an aircraft had struck. */
+  sunk: number
+}
+
+export function emptyLedger(): SpecialLedger {
+  return { sorties: 0, expended: 0, returned: 0, crashed: 0, nearMisses: 0, shotDown: 0, claimed: 0, sunk: 0 }
+}
+
+/** The account, begun if there is none. */
+export function specialOf(state: SimState): SpecialAttack {
+  return (state.special ??= { asked: [], ledger: emptyLedger() })
+}
+
+const entries = new WeakMap<GameData, { from: number; practice: SpecialAttackPractice }[]>()
+
+/** The side that can come to special attack, if the data has one. */
+export function specialSide(data: GameData): Side | undefined {
+  const first = Object.values(data.specialAttack)[0]
+  return first && sideOf(first.navy)
+}
+
+/** How it is flown on a day: the latest entry on or before it, else the earliest. */
+export function specialPractice(data: GameData, time: SimTime): SpecialAttackPractice | undefined {
+  let list = entries.get(data)
+  if (!list) {
+    list = Object.values(data.specialAttack).map(practice => ({ from: timeOfDate(practice.from), practice })).sort((a, b) => b.from - a.from)
+    entries.set(data, list)
+  }
+  return (list.find(entry => entry.from <= time) ?? list.at(-1))?.practice
+}
+
+/** Whether a side may send special attackers now. */
+export function mayFlySpecial(state: SimState, world: World, side: Side): boolean {
+  return state.special?.authorised !== undefined && specialSide(world.data) === side
+}
+
+const COUNTED: ReadonlySet<AircraftRole> = new Set<AircraftRole>(['diveBomber', 'fighter', 'levelBomber', 'torpedoBomber'])
+
+/** The three things it hangs on, with their figures (`doc/kamikaze-design.md`, 4.1). */
+export interface SpecialCase {
+  sent: number
+  lost: number
+  /** The share of its aircraft in squadrons of new crews. */
+  green: number
+  /** The bases inside the line the enemy is ashore at or holds, the longest there first. */
+  landings: string[]
+  failing: boolean
+  newCrews: boolean
+  broken: boolean
+}
+
+/** How things stand for a side today, on its own records. */
+export function specialCase(state: SimState, world: World, side: Side, practice: SpecialAttackPractice): SpecialCase {
+  const since = Math.floor(state.time / DAY) - LOOK_BACK_DAYS
+  let sent = 0
+  let lost = 0
+  for (const each of state.strikeDays) {
+    if (each.side !== side || each.day <= since) continue
+    sent += each.sent
+    lost += each.lost
+  }
+  let aircraft = 0
+  let green = 0
+  for (const squadron of state.squadrons) {
+    const role = world.data.aircraft[squadron.aircraft]?.role
+    if (squadron.side !== side || !role || !COUNTED.has(role)) continue
+    aircraft += squadron.strength
+    if (squadron.experience === 'green') green += squadron.strength
+  }
+  // A base it holds with the enemy ashore, or one it has held that the enemy has taken.
+  const landings = state.bases.flatMap(base => {
+    const record = world.data.bases[base.id]
+    if (!record || !insideLine(practice.line, record.position)) return []
+    if (base.side === side ? base.ashore === undefined || base.ashore.side === side : base.taken === undefined) return []
+    return [{ id: base.id, since: base.side === side ? state.time : base.taken ?? state.time }]
+  }).sort((a, b) => a.since - b.since || a.id.localeCompare(b.id)).map(each => each.id)
+  const share = aircraft > 0 ? green / aircraft : 0
+  return { sent, lost, green: share, landings, failing: sent >= LEAST_SENT && lost / sent >= LOSS_SHARE, newCrews: share >= GREEN_SHARE, broken: landings.length > 0 }
+}
+
+/** The case for it in words: each of the three with its figure. */
+export function caseInWords(world: World, found: SpecialCase, landing: string): string {
+  return `Of ${found.sent} aircraft sent against ships in the last ${LOOK_BACK_DAYS} days, ${found.lost} did not return; ${Math.round(found.green * 100)} in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at ${world.data.bases[landing]?.name ?? landing}.`
+}
+
+/** Once a day: whether the side that can has come to it, and its staff's proposal. */
+export function dayOfSpecialAttack(state: SimState, world: World): void {
+  const day = Math.floor(state.time / DAY)
+  state.strikeDays = state.strikeDays.filter(each => each.day > day - LOOK_BACK_DAYS)
+  const side = specialSide(world.data)
+  const practice = specialPractice(world.data, state.time)
+  if (!side || !practice) return
+  const found = specialCase(state, world, side, practice)
+  if (!found.broken && !state.special) return
+  const special = specialOf(state)
+  const first = found.landings[0]
+  if (first === undefined) delete special.lineBroken
+  else if (!special.lineBroken || !found.landings.includes(special.lineBroken.baseId)) special.lineBroken = { baseId: first, time: state.time }
+  if (special.authorised !== undefined) return
+  if (special.askAgain !== undefined && state.time < special.askAgain) {
+    special.asked = [...new Set([...special.asked, ...found.landings])].sort()
+    return
+  }
+  // It has been put and not answered: it is not put again.
+  if (special.proposed !== undefined && special.askAgain === undefined) return
+  const landing = special.proposed === undefined ? special.lineBroken?.baseId : found.landings.find(id => !special.asked.includes(id))
+  if (landing === undefined || !found.failing || !found.newCrews || !found.broken) return
+  special.proposed = state.time
+  special.proposedFor = landing
+  special.asked = [...new Set([...special.asked, ...found.landings])].sort()
+  delete special.askAgain
+  const words = caseInWords(world, found, landing)
+  if (state.human === side) {
+    tell(state, { side, kind: 'specialAttackProposed', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `The staff proposes special attack: aircraft flown into the enemy's ships, their crews not to return. ${words}` })
+    return
+  }
+  special.authorised = state.time
+  tell(state, { side, kind: 'staffOrder', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `Special attack units are to be formed. ${words}`, staff: true })
+}
+
+/** A commander's answer to the proposal, or a change of mind since. Returns why not, if it can't be given. */
+export function setSpecialAttack(state: SimState, world: World, side: Side, authorised: boolean): string | undefined {
+  const special = state.special
+  if (specialSide(world.data) !== side || special?.proposed === undefined) return 'Special attack has not been proposed.'
+  if (authorised) {
+    special.authorised ??= state.time
+    delete special.askAgain
+    return undefined
+  }
+  delete special.authorised
+  delete special.massed
+  special.askAgain = state.time + ASK_AGAIN_DAYS * DAY
+  return undefined
+}
+
+/** Whether a flight is one sent against ships, at sea or in harbour. */
+function againstShips(flight: Flight): boolean {
+  return flight.mission === 'strike' || (flight.mission === 'baseAttack' && flight.target?.what === 'ships')
+}
+
+function specialCount(flight: Flight): number {
+  return flight.parts.reduce((sum, part) => sum + (part.special ? part.count : 0), 0)
+}
+
+/** A strike on ships has left: what it is, for the account when it ends. */
+export function strikeSent(state: SimState, flight: Flight): void {
+  if (!againstShips(flight)) return
+  flight.sent = { count: flightCount(flight), special: specialCount(flight) }
+  if (flight.sent.special > 0) specialOf(state).ledger.sorties += flight.sent.special
+}
+
+/** A strike on ships is over: `landed` if what is left of it is down again. */
+export function strikeEnded(state: SimState, flight: Flight, landed: boolean): void {
+  const sent = flight.sent
+  if (!sent) return
+  const day = Math.floor(state.time / DAY)
+  let entry = state.strikeDays.findLast(each => each.day === day && each.side === flight.side)
+  if (!entry) {
+    entry = { day, side: flight.side, sent: 0, lost: 0 }
+    state.strikeDays.push(entry)
+  }
+  entry.sent += sent.count
+  entry.lost += Math.max(0, sent.count - (landed ? flightCount(flight) : 0))
+  if (landed && sent.special > 0) specialOf(state).ledger.returned += specialCount(flight)
+  delete flight.sent
+}
+
+/** Where a side stands on it, for its own eyes. */
+export interface SpecialAttackView {
+  standing: 'authorised' | 'notProposed' | 'proposed' | 'refused'
+  /** Since when, and the landing it was put for, once it has been. */
+  since?: SimTime
+  landing?: string
+  /** The staff's case as it stands today, once it has been put. */
+  words?: string
+}
+
+/** The part of a side's view about it: nothing at all for a side that can't come to it. */
+export function specialView(state: SimState, world: World, side: Side): { specialAttack?: SpecialAttackView } {
+  if (specialSide(world.data) !== side) return {}
+  const special = state.special
+  const practice = specialPractice(world.data, state.time)
+  if (!practice || special?.proposed === undefined || special.proposedFor === undefined) return { specialAttack: { standing: 'notProposed' } }
+  const standing = special.authorised !== undefined ? 'authorised' : special.askAgain !== undefined ? 'refused' : 'proposed'
+  const since = special.authorised ?? (special.askAgain === undefined ? special.proposed : special.askAgain - ASK_AGAIN_DAYS * DAY)
+  return { specialAttack: { standing, since, landing: special.proposedFor, words: caseInWords(world, specialCase(state, world, side, practice), special.proposedFor) } }
+}

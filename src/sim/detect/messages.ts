@@ -57,6 +57,7 @@ export const MESSAGE_KINDS = [
   'shortOfFuel',
   'signalsIntelligence',
   'shoreFire',
+  'specialAttackProposed',
   'squadronReequipped',
   'staffOrder',
   'storesLow',

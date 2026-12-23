@@ -60,6 +60,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false },
     airPool: { allies: 0, japan: 0 },
     lastRaid: { allies: start, japan: start },
+    strikeDays: [],
     squadrons: [],
     flights: [],
     airActions: [],

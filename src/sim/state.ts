@@ -1,5 +1,6 @@
 import type { SimTime } from './core/clock.ts'
 import type { RandomState } from './core/random.ts'
+import type { SpecialAttack } from './air/special.ts'
 import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
@@ -44,9 +45,10 @@ import type { LandMask } from './world/landMask.ts'
  * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
  * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
  * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
- * ships were lately torpedoed by submarines); a save from another format is refused, not converted.
+ * ships were lately torpedoed by submarines; 54: special attack, whether Japan has come to it and what it has cost and done, the
+ * strikes each side has flown at ships and lost by the day, and aircraft crashing into ships, 52 and 53 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 51
+export const STATE_FORMAT = 54
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -590,6 +592,10 @@ export interface SimState {
   drawOut?: { base: string; time: number; known: boolean }
   /** The ships rebuilt or refitted in this war and the class each now is, by ship (`logistics/rebuild.ts`, `logistics/refit.ts`). */
   rebuilt?: Record<string, string>
+  /** Special attack: whether the side whose practice has it has come to it (`air/special.ts`). Unset until there is something to keep. */
+  special?: SpecialAttack
+  /** The aircraft each side sent against ships and did not get back, by the day their flights ended, for the last half year. */
+  strikeDays: { day: number; side: Side; sent: number; lost: number }[]
   squadrons: Squadron[]
   /** The air units that have come into the theatre during this war, by id (`air/arrivals.ts`). */
   airUnitsIn?: string[]
@@ -612,5 +618,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, strikeDays: [], squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

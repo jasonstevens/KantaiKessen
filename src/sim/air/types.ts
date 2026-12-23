@@ -68,6 +68,8 @@ export interface FlightPart {
   count: number
   /** What aircraft flying from a field that can carry a torpedo have on for ships (`torpedoStock.ts`); unset for any other. */
   arms?: 'bombs' | 'torpedoes'
+  /** To be flown into ships (`special.ts`): none of those that go in come back. */
+  special?: true
 }
 
 /** What bombers are armed with: torpedoes and armour-piercing bombs for ships at sea, or bombs for a target on land. */
@@ -143,6 +145,8 @@ export interface Flight {
   transferTo?: Home
   /** When its fuel is gone. */
   enduranceEnds?: SimTime
+  /** The aircraft of a strike on ships as it left, and those of them flown to crash; kept until it ends. */
+  sent?: { count: number; special: number }
   /** Still carrying its bombs or torpedoes. */
   armed: boolean
   /** When the other side found it, by radar or by eye. */

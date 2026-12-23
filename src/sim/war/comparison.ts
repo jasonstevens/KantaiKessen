@@ -4,6 +4,7 @@ import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { classInHistory } from '../logistics/rebuild.ts'
+import { specialSide } from '../air/special.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 
@@ -35,6 +36,40 @@ export interface Comparison {
   /** Both as they were on this date in history. */
   ownInHistory: Ledger
   enemyInHistory: Ledger
+  /** Special attack, once the side knows anything of it, beside what it was in history. */
+  special?: SpecialFigures
+}
+
+/**
+ * What special attack cost and did. The side that flew it knows what left, came home and went in, and what it claims; the
+ * side attacked, what struck its ships or fell close aboard, what it shot down and the ships it lost by it. Once the war is over each knows both.
+ */
+export interface SpecialFigures {
+  flown?: { sorties: number; returned: number; expended: number; claimed: number }
+  met?: { crashed: number; nearMisses: number; shotDown: number; sunk: number }
+  inHistory: typeof SPECIAL_IN_HISTORY
+}
+
+/**
+ * History's whole count, October 1944 to August 1945: 2,550 missions to the end of Okinawa (US Strategic Bombing Survey, Summary
+ * Report); 314 struck a ship, 160 fell close enough aboard to damage one and 46 ships sunk (COMINCH Information Bulletin No. 29, chapter II); and
+ * 2,525 airmen of the navy and 1,387 of the army killed (Wikipedia, "Kamikaze").
+ */
+export const SPECIAL_IN_HISTORY = { sorties: 2550, crashed: 314, nearMisses: 160, sunk: 46, airmen: 3912 } as const
+
+function specialFigures(state: SimState, world: World, side: Side): SpecialFigures | undefined {
+  const special = state.special
+  if (!special) return undefined
+  const { ledger } = special
+  const flier = specialSide(world.data)
+  const flown = (side === flier || state.ended !== undefined) && ledger.sorties > 0
+  const met = (side !== flier || state.ended !== undefined) && special.met !== undefined
+  if (!flown && !met) return undefined
+  return {
+    ...(flown && { flown: { sorties: ledger.sorties, returned: ledger.returned, expended: ledger.expended, claimed: ledger.claimed } }),
+    ...(met && { met: { crashed: ledger.crashed, nearMisses: ledger.nearMisses, shotDown: ledger.shotDown, sunk: ledger.sunk } }),
+    inHistory: SPECIAL_IN_HISTORY,
+  }
 }
 
 export const other = (side: Side): Side => (side === 'allies' ? 'japan' : 'allies')
@@ -106,7 +141,8 @@ export function ledgersNow(state: SimState, world: World, knownTo?: Side): Recor
 
 /** A side's war beside history. While the war goes on it counts only the enemy ships the side saw sink; once it is over, all of them. */
 export function comparison(state: SimState, world: World, side: Side): Comparison {
-  return setBeside(state, world, side, ledgersNow(state, world, state.ended ? undefined : side))
+  const special = specialFigures(state, world, side)
+  return { ...setBeside(state, world, side, ledgersNow(state, world, state.ended ? undefined : side)), ...(special && { special }) }
 }
 
 /** Ledgers of the war now, from one side, beside history's of the same date. */

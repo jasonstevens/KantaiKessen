@@ -5,6 +5,7 @@ import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, str
 import { PATROL_FT } from './air/height.ts'
 import { holdStrike, planStrike } from './air/planStrike.ts'
 import { isHeld } from './air/readiness.ts'
+import { setSpecialAttack } from './air/special.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { armsFor } from './air/torpedoStock.ts'
@@ -90,6 +91,7 @@ export type Command =
   | { type: 'SetNextInTurn'; fleetId: number; next: { admiralId: string; name: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
+  | { type: 'SetSpecialAttack'; authorised: boolean }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
   | { type: 'SetStaff'; what: keyof SimState['staff']; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
@@ -583,6 +585,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete taskForce.awaitingOil
       return warned(state, world, taskForce)
     }
+    case 'SetSpecialAttack': return done(setSpecialAttack(state, world, side, command.authorised))
     case 'SetSpeed': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')

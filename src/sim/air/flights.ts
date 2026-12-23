@@ -15,6 +15,7 @@ import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from '
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
 import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
+import { strikeEnded, strikeSent } from './special.ts'
 import type { StrikePace } from './aim.ts'
 import { drawTorpedoes } from './torpedoStock.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
@@ -299,6 +300,7 @@ function formUp(state: SimState, world: World, flight: Flight): void {
   flight.phase = 'formingUp'
   flight.phaseEnds = state.time + FORM_UP_SECONDS
   flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
+  strikeSent(state, flight)
 }
 
 /** A ship has entered port: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
@@ -443,6 +445,7 @@ function rehome(state: SimState, flight: Flight, home: Home): void {
 /** A flight's aircraft are lost: out of fuel, or with nowhere to come down. */
 function ditch(state: SimState, flight: Flight, why: string): void {
   const count = flightCount(flight)
+  strikeEnded(state, flight, false)
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
     if (squadron) squadron.strength = Math.max(0, squadron.strength - part.count)
@@ -593,6 +596,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   if (count <= 0) {
     // None left, but their torpedoes are still running.
     if (torpedoesRunning(state, flight)) return
+    strikeEnded(state, flight, false)
     state.flights = state.flights.filter(candidate => candidate !== flight)
     return
   }
@@ -845,6 +849,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
       lookHome(state, flight)
       if (flight.armed) drawTorpedoes(state, world, flight, true)
+      strikeEnded(state, flight, true)
       stand(state, flight, SERVICE_SECONDS)
       return
     }
