@@ -381,6 +381,23 @@ describe('what a side\'s staff does with its submarines', () => {
     expect(homeward(true)).not.toBe('kiska')
   })
 
+  it('breaks off a boat\'s refit when the enemy is ashore at her port, but can\'t move one that is hurt', () => {
+    const state = empty()
+    const surabaya = state.bases.find(each => each.id === 'surabaya')!
+    const [refitting, hurt] = ofType(state, 'allies', 'submarine', 2)
+    for (const boat of [refitting!, hurt!]) {
+      delete boat.elsewhere
+      boat.base = 'surabaya'
+      boat.laidUp = { until: state.time + 20 * SECONDS_PER_DAY, why: boat === hurt ? 'Under repair after depth charges' : 'Refit after patrol' }
+    }
+    hourOfPatrols(state, world)
+    expect(refitting!.laidUp).toBeDefined()
+    surabaya.ashore = { side: 'japan', troops: [{ men: 5000, name: 'Landing force' }], suppliesTons: 1000 } as unknown as typeof surabaya.ashore
+    hourOfPatrols(state, world)
+    expect(refitting!.laidUp).toBeUndefined()
+    expect(hurt!.laidUp).toBeDefined()
+  })
+
   it('sends stores to a garrison by night, landed for torpedoes left behind', () => {
     const state = empty('1943-01-10')
     const base = state.bases.find(each => each.side === 'japan' && each.id !== 'truk' && each.garrison.length > 0)!

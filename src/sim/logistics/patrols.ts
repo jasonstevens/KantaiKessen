@@ -60,6 +60,8 @@ const NEARER_BY_NMI = 800
 const PORT_OIL_TONS = 5000
 /** A refit takes this much longer where there is no fleet base or tender. */
 const NO_TENDER = 1.5
+/** Why a boat is laid up that nothing is wrong with. */
+const REFIT = 'Refit after patrol'
 /** A boat hurt by depth charges is this long in the yard. Judgement. */
 const HURT_DAYS = 60
 /** The stores a boat takes to a garrison, where her class has no figure: 20 to 30 tons for a fleet boat off Guadalcanal. */
@@ -166,7 +168,7 @@ export function endPatrol(state: SimState, world: World, boat: ShipState, base: 
   const days = Math.max(boat.patrolled ? practice.refitDays * (tendsBoats(state, world, base) ? 1 : NO_TENDER) : 0, boat.shaken ? HURT_DAYS : 0)
   if (boat.patrolled) boat.patrols = (boat.patrols ?? 0) + 1
   const until = state.time + days * SECONDS_PER_DAY
-  if (days > 0 && (boat.laidUp?.until ?? -Infinity) < until) boat.laidUp = { until, why: boat.shaken ? 'Under repair after depth charges' : 'Refit after patrol' }
+  if (days > 0 && (boat.laidUp?.until ?? -Infinity) < until) boat.laidUp = { until, why: boat.shaken ? 'Under repair after depth charges' : REFIT }
   delete boat.patrolled
   delete boat.shaken
 }
@@ -228,6 +230,8 @@ function landStores(state: SimState, world: World, boats: TaskForce, patrol: Pat
 
 /** Once an hour: patrols reach their stations, work their lines, and come home when their time, fuel or torpedoes are spent. */
 export function hourOfPatrols(state: SimState, world: World): void {
+  // With the enemy ashore a refit is broken off, so the boat can get away if the port falls.
+  for (const ship of state.ships) if (ship.laidUp?.why === REFIT && state.bases.some(base => base.id === ship.base && foughtFor(base))) delete ship.laidUp
   const data = world.data
   // What each side has found in the last hour, in the waters it was found in.
   for (const contact of state.contacts) if (state.time - contact.firstSeen < 3600 && !contact.estimate.types?.submarine) notedAt(state, world, contact.side, contact.position, 'seen')
