@@ -52,7 +52,7 @@ that were hit is in `doc/verification.md`.
 - **Compartments** are generated per class from its length, beam and `layout`: sections along the hull, each with a hold
   below the waterline (port, centre and starboard in a wide ship, the centre in halves where her class has a centreline
   bulkhead) and one space above it: 13 m long, or 10 m, one machinery space, in destroyers and escorts. A carrier has bomb stowage at both
-  ends of her machinery, and a fleet carrier her petrol too.
+  ends of her machinery, and a fleet carrier her petrol too; a smaller carrier's petrol is forward, but at both ends in the Taiyo class.
 - **Systems** sit in them. Boilers make steam; steam turns the engines and turbo-generators; power drives turrets,
   pumps, the fire main and steering. On the diesels alone, pumps and guns have a third of their power. Switchboards and
   cable runs are not modelled apart from the generators.
@@ -76,9 +76,11 @@ that were hit is in `doc/verification.md`.
   secured, they leak vapour that may explode hours later; purged, seldom. A cruiser's burns and makes no vapour.
   Armed aircraft and loose weapons in a burning hangar go off one by one.
 - **Crews** differ by navy and date only in what `src/data/crews/` says they had: pumps, foam, sprinklers, a looped
-  main, a school. Japan's entries are provisional (`doc/japan-damage-control-design.md`).
+  main, a school. Japan's three entries (1941, September 1942, August 1944) give her weaknesses one by one, each with a date and
+  a source, and nothing for being Japanese (the user's answer, 23 December 2026; `doc/japan-damage-control-design.md`).
 - **The damage control officer** sends two parties to the worst job before any go to the next, fires before floods, and
-  puts to the captain: counter-flooding, flooding a magazine with fire in it, jettisoning torpedoes, taking off all but a
+  puts to the captain: counter-flooding (of wing spaces only with power, but for Japan's, which open to the sea by valve; past 16° of list
+  the sea fills them no more than 0.55), flooding a magazine with fire in it, jettisoning torpedoes, taking off all but a
   salvage party, and abandoning ship. On a ship the player is conning each is an alert with a deadline, after which the
   ship decides; any other ship decides at once.
 - **A salvage party** (the user's answer, 22 December 2026: "yes, a badly hurt ship keeps a salvage party aboard") is

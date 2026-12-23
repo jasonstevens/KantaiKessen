@@ -146,8 +146,8 @@ export function officer(context: Context, ship: ShipState, shipClass: ShipClass,
   if (Math.abs(damage.list) >= 8 && Math.abs(settled) >= 8) {
     const low = settled > 0 ? 'starboard' : 'port'
     const high = low === 'starboard' ? 'port' : 'starboard'
-    // Wing tanks are flooded by valves and pumps that need power; an engine room or fireroom can always be let into the sea, as Atago's and Shinano's were.
-    const open = model.compartments.filter(c => c.level === 'hold' && (c.side === high ? state_.power > 0 : c.side === (high === 'port' ? 'centrePort' : 'centreStarboard')) && !damage.deliberate.includes(c.index) && fraction(model, damage, c.index) < 0.5).sort((a, b) => b.floodableM3 - a.floodableM3)
+    // Wing tanks are flooded by valves and pumps that need power, or in some navies by sea valves on reach rods that don't (W8); an engine room or fireroom can always be let into the sea, as Atago's and Shinano's were.
+    const open = model.compartments.filter(c => c.level === 'hold' && (c.side === high ? state_.power > 0 || control.seaValveCounterFlooding : c.side === (high === 'port' ? 'centrePort' : 'centreStarboard')) && !damage.deliberate.includes(c.index) && fraction(model, damage, c.index) < 0.5).sort((a, b) => b.floodableM3 - a.floodableM3)
     // The largest spaces that bring her back without rolling her the other way.
     const spaces: Compartment[] = []
     for (const c of open) {

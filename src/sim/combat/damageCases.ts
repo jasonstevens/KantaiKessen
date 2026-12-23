@@ -37,7 +37,9 @@ export interface CaseBefore {
   /** What a carrier had aboard that would burn, 0 to 1, and how many aircraft armed. */
   fireLoad?: number
   armed?: number
-  fuel?: 'inUse' | 'purged' | 'secured'
+  fuel?: 'empty' | 'inUse' | 'purged' | 'secured'
+  /** The record has her in a heavy sea; every other case is run in fair weather. */
+  heavySea?: true
   /** Caught with her doors and scuttles open. */
   unready?: boolean
   /** When ships came alongside with hoses, pumps and power, and when they left, in seconds after the first hit. */

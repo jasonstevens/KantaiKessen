@@ -717,7 +717,7 @@ Warrington, Panther and Nestor were, until 23 December 2026.
   damage design gives them (`doc/damage-design.md`, section 3.1): 16 on Lexington, 29 on Quincy, Astoria and
   Vincennes, 50 and 51 on destroyers, and its war history of Enterprise. The days the changes took effect are judgement: the
   orders are sourced, when the fleet had what was ordered is not.
-- **Japan** (1941, September 1942, August 1944) is **provisional** until the user has answered on
+- **Japan** (1941, September 1942, August 1944) is as the user approved it on 23 December 2026 from
   `doc/japan-damage-control-design.md`, whose section 6.3 gives every value and whose section 3 lists the sources: the
   U.S. Naval Technical Mission's reports S-84(N), S-01-8, S-01-3, S-06-1 and S-06-2, the movement records at
   combinedfleet.com, and, second hand, Japanese Wikipedia's pages on the carriers. The dates are judgement.

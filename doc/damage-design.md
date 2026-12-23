@@ -29,12 +29,12 @@ The four calls put to the user, and what the user answered on 22 December 2026.
    with their real faults, at a hull that floods by the same rules as any other. **The user has asked for a good reason
    for it and has not decided.** Until then scuttling is as it was, and 4.14 with its message and its tests is not
    built; the rest is built so that it can be added.
-4. **Japan's damage control is open.** The design set it down from what the United States Naval Technical Mission wrote
-   in 1946, the victor's account, used for the particular things it reports and not for its verdict. The user accepts
-   that Japanese damage control was bad, but wants a better basis than that report's particulars. The research done for
-   that is `doc/japan-damage-control-design.md`; its values (its section 10, items 1 to 5) are in `crews/`. **The user
-   has not yet answered on it**, so the entries are marked provisional, and every figure that is Japan's own is in that
-   data, so that the answer goes in without touching the code. Its two further rules and its ledger script are not built.
+4. **Japan's damage control is specific weaknesses, named and dated, that improve over time, with no general penalty for
+   being Japanese.** The design set it down from what the United States Naval Technical Mission wrote in 1946, the
+   victor's account, used for the particular things it reports and not for its verdict. The user accepted that Japanese
+   damage control was bad, but wanted a better basis than that report's particulars. That research is
+   `doc/japan-damage-control-design.md`, and **the user approved it on 23 December 2026**. Its values are in `crews/`,
+   and every figure that is Japan's own is in that data. Its section 11 says how its ledger and its two further rules came out.
 
 ## 2. Causes found in the code
 
@@ -384,7 +384,9 @@ twenty minutes" [EWH]). Hangar sprinklers that are on add `SPRINKLER_M3_PER_S = 
 **W8. Counter-flooding** of wing spaces needs power; machinery spaces can always be flooded from the sea, at the cost
 of what is in them. S: Yorktown, "damage control measures could not be taken because of loss of all power" [W25];
 Atago and Shinano flooded firerooms and engine rooms to right themselves [J3, J2]. The rest of the rule (8 degrees,
-two spaces, 60% of the room left) is as now.
+two spaces, 60% of the room left) is as now. Added 23 December 2026: a Japanese ship floods her wing spaces by sea valve,
+with no power (`seaValveCounterFlooding`), and in any ship a wing space let in from the sea takes no more than 0.55 of its
+room while she lists 16 degrees or more [J2] (`doc/japan-damage-control-design.md`, section 6.4).
 
 ### 4.3 Shell hits
 
@@ -651,6 +653,8 @@ export const crewsSchema = z.strictObject({
     loopedFireMain: z.boolean(),
     /** What her portable pumps move together, in cubic metres a minute, by size of ship. */
     portablePumps: bySize(z.number().min(0)),
+    /** Wing spaces are flooded from the sea by valves worked from a distance, and need no pump and no power (added 23 December 2026). */
+    seaValveCounterFlooding: z.boolean(),
     /** Paint, linoleum, wooden furniture and loose bedding taken out of ships. */
     stripped: z.boolean(),
     /** Petrol tanks walled in with concrete or water. */
@@ -772,6 +776,7 @@ and above the armored deck… open" [J2]. J for the sizes.
 | --- | --- | --- |
 | `src/data/crews/` (new) | The entries of 4.12: `unitedStates-1941`, `-1943`, `-1944`; `japan-1941`, `-1942`, `-1944`; one for each of `australia`, `britain`, `germany`, `netherlands`, `newZealand` from 1941, copied and marked UNSURE. Each names its sources and says in `notes` which figures are sourced and which judged | The builder of this design, from section 4.12 |
 | `classes/*.json`, `layout.gmM` (optional) | Taiho 2.13 [J2]. Independence 1.7 [W52]. Shinano 3.5 [J2] is in the data (this said she was not) | The builder |
+| `classes/*.json`, `layout.aviationFuel` (optional) | Where a carrier's petrol is about her machinery. `aft` and `forward` for the Taiyo class (their movement records; added 23 December 2026). Absent means as the model makes them: both in a fleet carrier, forward in a smaller | The builder, that one only |
 | `classes/*.json`, `layout.emergencyDiesels` (optional, a count) | 0 for the Benson and Gleaves classes ("1630-tonners have no emergency diesel" [W50]). Absent means as the model makes them now | The builder, those two only |
 | `torpedoes/*.json`, `tntFactor` (optional, default 1) | 1.5 for a torpex warhead [J2, W54]. Which entries are torpex, and from when, is for the owners of that data: the present files hold one warhead a torpedo, and the Mark 13's 183 kg and Mark 14's 303 kg are of different years. Until they say, `W = warheadKg` | Asked of the submarine and carrier battles jobs (section 6) |
 | `doc/data/sources.md` | A "Crews" section saying how the entries were made, and the entries of sections 3.1 and 4.12 by key | The builder |
@@ -1032,7 +1037,8 @@ None of these is yours yet. Each is the default the build will take.
 ## 13. As built (22 December 2026)
 
 Built on the branch `damage-build` in the order of section 7, one commit a step, by an Opus session. Not built: 4.14 and
-its message and tests (the user has not decided), and items 6 and 7 of `doc/japan-damage-control-design.md`, section 10.
+its message and tests (the user has not decided). Items 6 and 7 of `doc/japan-damage-control-design.md`, section 10, were
+built on 23 December 2026, but for the rule on lost repair parties, which was tried and left out (its section 11).
 `doc/simulation/damage.md` says how it works now and `doc/verification.md` how it does; the targets of section 8.2
 that it misses are listed there and nothing was moved to meet them.
 
