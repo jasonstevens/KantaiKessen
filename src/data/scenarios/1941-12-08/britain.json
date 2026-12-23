@@ -1,22 +1,22 @@
 {
   "forces": [
     {
-      "name": "Exeter and transport Karoa",
+      "name": "Exeter, recalled to Singapore",
       "side": "allies",
       "position": {
         "lat": 16,
         "lon": 92.8
       },
-      "speedKnots": 13,
+      "speedKnots": 22,
       "boundFor": "singapore",
       "ships": [
         "exeter"
       ],
       "fix": "estimated",
-      "notes": "Escorting the transport Karoa from Calcutta to Rangoon; ordered that day to make for Singapore at speed, where she arrived on 10 December. uboat.net maps her noon positions as 18-43N 89-48E on 7 December and 15-13N 93-44E on 8 December; the instant is about 0530 local on the 8th, three quarters of the way between them, and the speed is the run between the two noons."
+      "notes": "Covering a convoy in the Bay of Bengal, she was ordered on 7 December to leave it and make for Singapore at her best speed, and arrived at 1500 on the 10th (Vice-Admiral Layton's war diary). Where she left the convoy isn't recorded: she is placed where 22 knots by the north of Sumatra and the Malacca Strait brings her in at that hour, about 1,220 miles out. UNSURE by some 200 miles."
     },
     {
-      "name": "Danae and transport Ellenga",
+      "name": "Danae, convoy to Negapatam",
       "side": "allies",
       "position": {
         "lat": 6.3,
@@ -28,10 +28,10 @@
         "danae"
       ],
       "fix": "estimated",
-      "notes": "Danae met the transport Ellenga at 0830 (zone -7.5) on 7 December in 05-02N 99-53E, off Penang, and took her west across the Bay of Bengal, parting at 0700 on the 11th in 10-26N 80-52E off Ceylon (uboat.net). The position is by dead reckoning along that track round the north of Sumatra at the 12 knots it works out to."
+      "notes": "Danae left Singapore on 6 December and Penang on the 7th with a convoy for Negapatam, parted from it and reached Trincomalee on the 11th (Mason). Her track isn't recorded: the position is by dead reckoning from Penang round the north of Sumatra at 12 knots, which brings her to Trincomalee on the 11th. UNSURE."
     },
     {
-      "name": "Dragon, to meet troopship Erinpura",
+      "name": "Dragon, with troopship Erinpura",
       "side": "allies",
       "position": {
         "lat": 10,
@@ -43,7 +43,7 @@
         "dragon"
       ],
       "fix": "estimated",
-      "notes": "Dragon left Penang on 6 December to meet the troopship Erinpura in 10-00N 92-50E, in the Ten Degree Channel, and bring her to Singapore, where they arrived on 12 December (uboat.net). The hour of meeting isn't recorded: she is placed at the rendezvous, with an assumed speed."
+      "notes": "Dragon was bringing the troopship Erinpura to Malaya: on the afternoon of 10 December she was ordered to take her into Port Swettenham in place of Penang, for fear of air attack (Vice-Admiral Layton's war diary). Her place on the 8th isn't recorded: she is put some 55 hours' steaming at 12 knots short of Port Swettenham, in the Ten Degree Channel. UNSURE."
     },
     {
       "name": "Glasgow, Laccadive Islands patrol",
@@ -58,7 +58,7 @@
         "glasgow"
       ],
       "fix": "estimated",
-      "notes": "Glasgow left Colombo at 1730 on 6 December to search the Laccadives and go on to Bombay; shortly after midnight on 8/9 December she was in 15-20N 72-29E, where she sank the Indian patrol vessel Prabhavati in error (uboat.net). The position is by dead reckoning between the two, about 19 hours short of the second; her patrol track among the islands isn't recorded."
+      "notes": "At midnight on 8/9 December Glasgow sank the Indian patrol vessel Prabhavati in error, taking her for a submarine, and brought the survivors into Bombay later on the 9th (Wikipedia, after Collins, The Royal Indian Navy; Mason). Where isn't recorded: the position is by dead reckoning up the coast to Bombay at 13 knots, about 19 hours short of the sinking, which puts her among the Laccadives. UNSURE."
     },
     {
       "name": "Revenge, detached from convoy BA 10",
@@ -73,7 +73,7 @@
         "revenge"
       ],
       "fix": "estimated",
-      "notes": "Revenge took the transport Nevasa (convoy BA 10) out of Bombay for Aden on 4 December, left her early in the afternoon of the 7th and made for Colombo, arriving on 11 December (uboat.net). Where she turned back isn't recorded: the position is worked back from her arrival at about 15 knots and could be out by a degree or two of longitude; she may still have been just west of 60 E."
+      "notes": "Revenge joined convoy BA 10 (Bombay to Aden) on 5 December and left it on the 7th (Mason's table of her convoys). The position is a judgement: the convoy, six days on its passage, was some way west of 60 E by then, and she is put a few hours on her way back. UNSURE by a degree or two of longitude; she may still have been west of 60 E."
     }
   ],
   "ports": [
@@ -202,9 +202,9 @@
     },
     {
       "ship": "resolution",
-      "where": "Home waters, working up after her repairs in the United States.",
+      "where": "Home waters, working up after her repairs in the United States. She called at Mauritius on 19 March 1942; the Eastern Fleet's war diary first lists her at Addu Atoll on the 28th, back from exercises with the fleet, and she may have come in a day or two before.",
       "arrives": {
-        "date": "1942-03-23",
+        "date": "1942-03-28",
         "base": "addu-atoll"
       }
     },
@@ -266,7 +266,7 @@
     },
     {
       "ship": "fortune",
-      "where": "Mediterranean Fleet, at Alexandria. With Griffin and Decoy she left Alexandria for the Indian Ocean on 20 February 1942, by Aden, reaching Bombay on 1 March (uboat.net).",
+      "where": "Mediterranean Fleet, at Alexandria. With Griffin and Decoy she left Aden for the Indian Ocean on 23 February 1942 and reached Bombay on 1 March (the Eastern Fleet's war diary).",
       "arrives": {
         "date": "1942-03-01",
         "base": "bombay"
@@ -274,15 +274,15 @@
     },
     {
       "ship": "foxhound",
-      "where": "Mediterranean Fleet, at Alexandria. Transferred to the Eastern Fleet in early 1942; she was at Colombo by 23 March (uboat.net), the day of her arrival not traced. UNSURE.",
+      "where": "Mediterranean Fleet, at Alexandria. Transferred to the Eastern Fleet, she came from Aden to Bombay on 16 March 1942 and reached Colombo on the 18th (the Eastern Fleet's war diary).",
       "arrives": {
-        "date": "1942-03-20",
-        "base": "colombo"
+        "date": "1942-03-16",
+        "base": "bombay"
       }
     },
     {
       "ship": "griffin",
-      "where": "Mediterranean Fleet, at Alexandria. With Fortune and Decoy she left Alexandria for the Indian Ocean on 20 February 1942, by Aden, reaching Bombay on 1 March (uboat.net).",
+      "where": "Mediterranean Fleet, at Alexandria. With Fortune and Decoy she left Aden for the Indian Ocean on 23 February 1942 and reached Bombay on 1 March (the Eastern Fleet's war diary).",
       "arrives": {
         "date": "1942-03-01",
         "base": "bombay"
@@ -290,15 +290,15 @@
     },
     {
       "ship": "hotspur",
-      "where": "Mediterranean Fleet, at Alexandria. Detached for the Eastern Fleet on 23 February 1942 (Mason); the day she reached Ceylon is not traced, and is estimated at the pace of Fortune's group (Alexandria to Bombay in nine days). UNSURE.",
+      "where": "Mediterranean Fleet, at Alexandria. Detached for the Eastern Fleet on 23 February 1942 (Mason), she came with Arrow from Aden to Bombay on 5 March and reached Colombo on the 24th (the Eastern Fleet's war diary).",
       "arrives": {
         "date": "1942-03-05",
-        "base": "colombo"
+        "base": "bombay"
       }
     },
     {
       "ship": "decoy",
-      "where": "Mediterranean Fleet, at Alexandria. With Fortune and Griffin she left Alexandria for the Indian Ocean on 20 February 1942, by Aden, reaching Bombay on 1 March (uboat.net).",
+      "where": "Mediterranean Fleet, at Alexandria. With Fortune and Griffin she left Aden for the Indian Ocean on 23 February 1942 and reached Bombay on 1 March (the Eastern Fleet's war diary).",
       "arrives": {
         "date": "1942-03-01",
         "base": "bombay"
@@ -306,10 +306,10 @@
     },
     {
       "ship": "arrow",
-      "where": "Mediterranean Fleet, at Alexandria. Transferred to the Eastern Fleet in March 1942 (Mason); she was at Colombo by 23 March (uboat.net), the day of her arrival not traced. UNSURE.",
+      "where": "Mediterranean Fleet, at Alexandria. Transferred to the Eastern Fleet, she came with Hotspur from Aden to Bombay on 5 March 1942 and went on to Colombo (the Eastern Fleet's war diary).",
       "arrives": {
-        "date": "1942-03-20",
-        "base": "colombo"
+        "date": "1942-03-05",
+        "base": "bombay"
       }
     },
     {
@@ -627,10 +627,10 @@
   ],
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
-    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
     "naval-history.net, Admiralty War Diaries: China Station (Vice-Admiral Layton), December 1941.",
     "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942.",
-    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
+    "Wikipedia, \"HMS Glasgow (C21)\" (read 23 December 2026)."
   ],
   "notes": "Gambia had not yet commissioned. The instant is 0730 on 8 December in Singapore and 0530 in Ceylon. Arrival dates are those on which each ship first reached a base inside the chart. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }
