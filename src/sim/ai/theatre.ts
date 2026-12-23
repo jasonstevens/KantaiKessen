@@ -23,6 +23,7 @@ import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
+import { raidTarget } from '../intel/staffLooks.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
@@ -32,7 +33,7 @@ import { safestWay, sailSafely } from '../logistics/routing.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { BUILDERS, nextFieldWork } from '../land/fields.ts'
-import { foughtFor } from '../land/targets.ts'
+import { type BaseTarget, foughtFor } from '../land/targets.ts'
 import { OFF_BASE_NMI, addTroops, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { type Risk, doctrineOf, staffAppoints } from '../unit/admiral.ts'
@@ -1381,7 +1382,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
 }
 
 /** A carrier force strikes the base it stands off, once a day by daylight. */
-function strike(state: SimState, world: World, taskForce: TaskForce, baseId: string, nmi: number): void {
+function strike(state: SimState, world: World, taskForce: TaskForce, baseId: string, nmi: number, what: BaseTarget): void {
   for (const id of taskForce.shipIds) {
     const parts: FlightPart[] = []
     let strikers = 0
@@ -1396,7 +1397,7 @@ function strike(state: SimState, world: World, taskForce: TaskForce, baseId: str
         strikers += ready
       } else if (aircraft.role === 'fighter') parts.push({ squadronId: squadron.id, count: Math.floor(ready / 2) })
     }
-    if (strikers >= 6) applyCommand(state, world, taskForce.side, { type: 'OrderBaseAttack', squadrons: parts.filter(part => part.count > 0), baseId, what: world.data.bases[baseId]?.canal ? 'locks' : 'airfield' }, 'staff')
+    if (strikers >= 6) applyCommand(state, world, taskForce.side, { type: 'OrderBaseAttack', squadrons: parts.filter(part => part.count > 0), baseId, what }, 'staff')
   }
 }
 
@@ -1696,8 +1697,15 @@ export function hourOfMissions(state: SimState, world: World): void {
       mission.until ??= state.time + (mission.stay ?? RAID_SECONDS)
       const day = Math.floor(state.time / SECONDS_PER_DAY)
       if (mission.struck !== day && lightAt(state.time, taskForce.position).daylight >= 0.9) {
+        const what = raidTarget(state, world, taskForce, mission, target, day)
+        if (what === 'wait') continue
+        if (what === 'home') {
+          tellPullingOut(state, world, taskForce, target.id, 'the ships it came for are not there')
+          goHome(mission.home)
+          continue
+        }
         mission.struck = day
-        strike(state, world, taskForce, target.id, distanceNmi(taskForce.position, record.position))
+        strike(state, world, taskForce, target.id, distanceNmi(taskForce.position, record.position), what)
       }
       continue
     }

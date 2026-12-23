@@ -64,6 +64,19 @@ describe('water', () => {
     expect(water(heeled, c)).toBeGreaterThan(slopped * 3)
   })
 
+  it('let into a wing space from the sea comes no further than about half way once she lists 16 degrees', () => {
+    const share = (list: number): number => {
+      const { state, ship, model, damage } = hull('takao')
+      const wing = model.compartments.find(c => c.side === 'port' && c.level === 'hold') as Compartment
+      damage.deliberate.push(wing.index)
+      damage.list = list
+      for (let at = 0; at < 1200; at += 10) flow({ state, world }, ship, model, damage, NO_PUMPS, 10)
+      return (damage.flood[wing.index] as number) / wing.floodableM3
+    }
+    expect(share(10)).toBeGreaterThan(0.95)
+    expect(share(20)).toBeCloseTo(0.55, 1)
+  })
+
   it('takes over half an hour to fill a cruiser\'s fireroom by a shell\'s hole, and under three minutes by a torpedo\'s', () => {
     const time = (m2: number): number => {
       const { state, ship, model, damage } = hull('san-francisco')
@@ -305,6 +318,23 @@ describe('the officer', () => {
     }
     return [...kinds]
   }
+
+  it('floods a Japanese ship\'s wing spaces by sea valve with her power gone, and no other navy\'s', () => {
+    const spaces = (navy: 'japan' | 'unitedStates'): number => {
+      const each = hull('natori')
+      each.ship.conned = true
+      for (const system of each.model.systems) if (system.kind === 'generator' || system.kind === 'dieselGenerator') each.damage.systems[system.index] = 0
+      const { shipClass } = modelOf(world.data, 'natori')!
+      for (const c of each.model.compartments) if (c.side === 'starboard' && c.level === 'hold') each.damage.flood[c.index] = c.floodableM3
+      each.damage.list = stability(each.model, each.damage).list
+      const now = condition(shipClass, each.model, each.damage)
+      expect(now.power).toBe(0)
+      officer({ state: each.state, world }, each.ship, shipClass, each.model, each.damage, now, damageControlOf(world.data, navy, TIME))
+      return each.damage.decisions.flatMap(decision => (decision.kind === 'counterFlood' ? decision.compartments : [])).filter(index => each.model.compartments[index]!.side === 'port').length
+    }
+    expect(spaces('japan')).toBeGreaterThan(0)
+    expect(spaces('unitedStates')).toBe(0)
+  })
 
   it('asks to take off all but a salvage party from a ship listing 20 degrees and steady, and does not give her up', () => {
     expect(asked(0)).toContain('salvageParty')

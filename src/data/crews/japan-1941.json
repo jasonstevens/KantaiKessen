@@ -22,6 +22,7 @@
       "cruiser": 0.9,
       "destroyer": 0.45
     },
+    "seaValveCounterFlooding": true,
     "stripped": false,
     "tanksProtected": false
   },
@@ -32,5 +33,5 @@
     "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): no portable submersible pumps; \"wooden furniture, wood deck boards in crews spaces, wooden sheathing… and untreated beddings were common\".",
     "U.S. Strategic Bombing Survey, \"Interrogations of Japanese Officials\", Nav. No. 16, Cdr Okumiya (ibiblio.org/hyperwar, read 22 December 2026): after her hits at Santa Cruz aircraft \"couldn't land on board\" Shokaku."
   ],
-  "notes": "PROVISIONAL: the user has not yet answered on Japan's damage control (22 December 2026). From doc/japan-damage-control-design.md, section 6.3, whose reading of the sources this is. Sourced: a capital ship's hand pumps; that there were no submersible ones; nothing stripped; the single fire main; no school. Judgement: a destroyer's two hand pumps and a cruiser's four; that schooling is 0, the American figure of 1941, and not a little more; that the electric portable pumps, whose numbers aboard are not given, count for nothing. Hangars had carbon dioxide before the war, which needs a closed hangar and is not what the sprinklers' rule describes; Shokaku and Zuikaku had foam from their building, second hand, and are not given it earlier, the field being one value a navy. That a holed flight deck waited for a yard rests on Shokaku's at Santa Cruz alone."
+  "notes": "Approved by the user, 23 December 2026: weaknesses that are named, dated and improve over time, and no general penalty for being Japanese. From doc/japan-damage-control-design.md, section 6.3, whose reading of the sources this is. Sourced: a capital ship's hand pumps; that there were no submersible ones; nothing stripped; the single fire main; no school. Judgement: a destroyer's two hand pumps and a cruiser's four; that schooling is 0, the American figure of 1941, and not a little more; that the electric portable pumps, whose numbers aboard are not given, count for nothing. Hangars had carbon dioxide before the war, which needs a closed hangar and is not what the sprinklers' rule describes; Shokaku and Zuikaku had foam from their building, second hand, and are not given it earlier, the field being one value a navy. That a holed flight deck waited for a yard rests on Shokaku's at Santa Cruz alone."
 }

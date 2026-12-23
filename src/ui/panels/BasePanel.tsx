@@ -34,6 +34,8 @@ interface BasePanelProps {
   aircraftReady?: number | undefined
   /** The tab it opens on: "Ships" unless told otherwise. */
   openOn?: BaseTab
+  /** What is known of an enemy base from the air, and the order for a look at it. */
+  look?: ReactNode
   onClose: () => void
 }
 
@@ -115,6 +117,8 @@ export function BasePanel(props: BasePanelProps) {
         </form>
       )}
     >
+      {!own && props.look}
+      {own && base.believed.lookedAt !== undefined && <p className="base-looked-at">An enemy aircraft was overhead on {formatTime(base.believed.lookedAt).replace(', ', ' at ')}.</p>}
       {!own && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} onMarch={props.onMarch} />}
       {own && tab === 'ships' && (
         <>

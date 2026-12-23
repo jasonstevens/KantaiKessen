@@ -8,6 +8,8 @@ import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
 import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
+import { LookOrder } from './panels/LookOrder.tsx'
+import { lookForPlan, lookers, whyNoLook } from './panels/lookers.ts'
 import { MarchPanel } from './panels/MarchPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { WarEndDialog } from './war/WarEndDialog.tsx'
@@ -289,6 +291,13 @@ export function App() {
     setPlans(!plans)
   }
 
+  /** An enemy base's panel, where a look at it is ordered, with the chart on it. */
+  function lookAt(baseId: string): void {
+    select(undefined, baseId)
+    const base = view?.bases.find(candidate => candidate.id === baseId)
+    if (base) goTo(base.marker)
+  }
+
   /** The Field Manual page about the panel open now. */
   function contextPage(): ManualPageId | undefined {
     if (!view) return undefined
@@ -492,6 +501,7 @@ export function App() {
             squadrons={view.squadrons}
             searches={view.searches}
             enemyAir={view.enemyAir}
+            placed={view.enemyFleet.places}
             weather={view.weather}
             weatherNext={view.weatherNext}
             measuring={measuring}
@@ -623,6 +633,9 @@ export function App() {
               aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               onClose={() => select(undefined, undefined)}
               air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} name={selectedBase.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
+              {...(selectedBase.side !== view.side && {
+                look: <LookOrder base={selectedBase} places={view.enemyFleet.places.filter(place => place.baseId === selectedBase.id)} lookers={lookers(view, selectedBase)} why={whyNoLook(view, selectedBase)} time={view.time} onCommand={sim.send} />,
+              })}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
               onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
@@ -681,6 +694,8 @@ export function App() {
               contacts={view.contacts}
               fleet={view.enemyFleet}
               onJudge={(claimId, believed) => sim.send({ type: 'JudgeClaim', claimId, believed })}
+              whyNoLook={baseId => whyNoLook(view, view.bases.find(base => base.id === baseId))}
+              onLook={lookAt}
               lost={view.lost}
               time={view.time}
               onContact={id => {
@@ -696,6 +711,8 @@ export function App() {
               side={view.side}
               plans={view.plans}
               onRule={(planId, ruling) => sim.send({ type: 'RulePlan', planId, ruling })}
+              lookFor={plan => lookForPlan(view, plan)}
+              onLook={lookAt}
               onBase={id => {
                 const base = view.bases.find(candidate => candidate.id === id)
                 if (base) goTo(base.marker)
@@ -739,6 +756,14 @@ export function App() {
             choicesFor={message => {
               const due = message.kind === 'rotationDue' ? view.fleets.find(fleet => fleet.id === message.fleetId) : undefined
               if (due) return [{ label: `Open ${due.name}`, onChoose: () => openFleet(due.id) }]
+              const leaving = message.kind === 'leavingAdvised' ? view.plans.find(plan => plan.id === message.planId) : undefined
+              if (leaving) {
+                const rule = (ruling: 'go' | 'hold') => () => {
+                  sim.send({ type: 'RulePlan', planId: leaving.id, ruling })
+                  sim.dismissAlerts([message.id])
+                }
+                return leaving.standing === 'intended' ? [{ label: 'Go', onChoose: rule('go') }, { label: 'Hold', onChoose: rule('hold') }] : []
+              }
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
               if (!taskForce) return []
               const decision = taskForce.dryShip

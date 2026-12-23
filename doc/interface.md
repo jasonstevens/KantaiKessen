@@ -242,12 +242,24 @@
   seen", "Reported at", "Local time", "Course", "Speed", "First seen", and its ships once identified.
 - **"Intelligence"** in the top bar, with the number of contacts in sight: every contact, the latest seen first;
   choosing one goes to it.
-  - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat, and for
-    the heavy types where the staff places them and on what ground.
+  - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat.
+  - "Where they are" (23 December 2026): a line a place, the most ships first, with what the staff has there, on what
+    ground and how long ago ("Counted from the air 2 d ago", "By the list: nobody has seen them there"), and "Look",
+    which opens the base's panel; "Not found" where every harbour has been looked into and ships are missing.
   - "Ships claimed sunk", the latest first: the day, who claims her, what she was taken for, and "seen to sink" or
     "claimed". "Strike out" has the staff stop believing one; "Restore" has it believed whatever the count says.
 - **An enemy base's panel** gives what the staff believes: "Garrison believed 10,000 men (from the fighting, 3 d ago)."
   and whether its airfield is believed in use. A base of the player's with the enemy ashore gives his men the same way.
+- **Looks** (23 December 2026; `src/ui/panels/LookOrder.tsx`, `lookers.ts`). An enemy base's panel has "From the air": what the last two looks
+  found, or "Never looked at.", what the staff has there, and the order: the squadron (the nearest that can go is chosen), one to
+  three aircraft, when it would be there, and "Order a look". Where none can go it stays in its place, dimmed, and says why
+  ("Out of reach: No. 11 Squadron RAAF at Townsville can go 900 miles and it is 1,626."). A plan has "Find out" beside "Hold" and
+  "Go", which opens the panel of the base it rests on, dimmed with the reason where there is nothing to find or nobody to send.
+  - On the chart, with "Contacts": a ring round each enemy base where heavy ships are placed, solid for seen, dashed for
+    signals and dotted for the list, with its age in days once over a day old; far out only those with a carrier or a battleship.
+    A ring opens from a base once as the crew's count comes in. An eye stands beside a base of the player's the enemy has looked at, for 14 days.
+  - "Looks into harbours" is one more line of "Left to the staff".
+  - Three kinds of message: "Look into a harbour", "Enemy look at a base", and "Fleet advised to leave", which stops the clock and has "Go" and "Hold".
 - **"Messages"** under the chart: sightings, contacts lost, arrivals, ships fit to sail, task forces out of fuel.
   "Show" narrows it to "Contacts", "Movement" or "Ships"; "Hide" folds it away; a message goes to its place and
   selects what it speaks of.

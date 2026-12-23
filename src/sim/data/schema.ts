@@ -244,6 +244,8 @@ export const classSchema = z.strictObject({
     torpedoDefenceDepthM: z.number().min(0),
     /** Whether a centreline bulkhead divides the machinery spaces, which makes flooding one-sided. */
     centrelineBulkhead: z.boolean(),
+    /** Where a carrier's petrol tanks are about her machinery, where it is known; unset, at both ends in a fleet carrier and forward in a smaller. */
+    aviationFuel: z.array(z.enum(['aft', 'forward'])).nonempty().optional(),
     /** How many emergency diesel generators she has, where it is known; unset, one in a destroyer and two in any other. */
     emergencyDiesels: z.number().int().min(0).max(2).optional(),
     /** Her metacentric height at full load, in metres, where it is known; unset, a figure for her type. */
@@ -545,6 +547,8 @@ export const crewsSchema = z.strictObject({
     loopedFireMain: z.boolean(),
     /** What her portable pumps move together, in cubic metres a minute, by size of ship. */
     portablePumps: bySize(z.number().min(0)),
+    /** Wing spaces are flooded from the sea by valves worked from a distance, and need no pump and no power. */
+    seaValveCounterFlooding: z.boolean(),
     /** Paint, linoleum, wooden furniture and loose bedding taken out of ships. */
     stripped: z.boolean(),
     /** Petrol tanks walled in with concrete or water. */

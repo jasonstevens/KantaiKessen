@@ -6,6 +6,7 @@ import type { GameData } from './data/schema.ts'
 import { type StaffEstimate, newEstimate } from './ai/estimate.ts'
 import type { Contest } from './ai/contest.ts'
 import type { StaffPlan } from './ai/plans.ts'
+import type { LookOut } from './intel/looks.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import type { AdmiralState } from './unit/admiral.ts'
@@ -37,12 +38,12 @@ import type { LandMask } from './world/landMask.ts'
  * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans; 36: damage as `doc/damage-design.md`
  * has it: machinery spaces divided by a centreline bulkhead, holes above the waterline, the girder, petrol and ordnance, and
  * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
- * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: armies on the
- * road between bases, bridges blown, when each side's ships last called at a base, its water and its hunger, and the
- * men each side has had taken prisoner); a save from another format is refused,
+ * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
+ * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
+ * its water and its hunger, and the men each side has had taken prisoner); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 42
+export const STATE_FORMAT = 43
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -537,6 +538,8 @@ export interface SimState {
   estimates: Record<Side, StaffEstimate>
   /** The bases being fought over, as each side's staff sees it, by side and then base (`ai/contest.ts`). */
   contests: Contest[]
+  /** The looks into enemy bases ordered and not yet over with, their films among them (`intel/looks.ts`). */
+  looks: LookOut[]
   /** What each side's staff intends, holds back from or has ordered (`ai/plans.ts`). */
   plans: StaffPlan[]
   /** What each side has been told, the oldest first. */
@@ -558,7 +561,7 @@ export interface SimState {
   smoke: SmokePuff[]
   flotillas: FlotillaState[]
   /** What the human side's staff runs for it; the other side's staff runs everything. */
-  staff: { airMoves: boolean; convoys: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
+  staff: { airMoves: boolean; convoys: boolean; looks: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** Aircraft with crews each side has waiting to join its squadrons. */
   airPool: Record<Side, number>
   /** When each side's staff last sent its carriers on a raid. */
@@ -592,5 +595,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

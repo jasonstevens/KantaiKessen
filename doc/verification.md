@@ -266,35 +266,37 @@ With the design built, 200 seeds: as first built (22 December), then after the s
 - **The bounds on single ships** hold but for one. Chicago at Savo, Portland and Benham are never lost, New Orleans and Chevalier in 9%, Akizuki 23%; North Carolina never blows up;
   Shokaku at Santa Cruz is never lost. **Missed:** ten 1,000-pound bombs on a carrier of Shokaku's class with nothing aboard were to lose her in more than half, and never did in 24 seeds of the first build.
 
-**The ledger of both navies** (`doc/japan-damage-control-design.md`, sections 7 and 9), a further check that nothing was
-fitted to: its events by the same machinery, 30 seeds each. The script was a throwaway and is not in the repository.
-Weapons and places are the ledger's where it gives them and the builder's reading where it doesn't. As first built, then after the second round.
+**The ledger of both navies** (`doc/japan-damage-control-design.md`, sections 7, 9 and 11), a further check that nothing is
+fitted to: `node scripts/damageLedger.ts [seeds] [--events] [--jobs N]`, whose events are `src/sim/combat/damageLedger.ts`. 30 seeds, 23 December 2026.
+Where one figure stands the change of that day (the Taiyo class's petrol at both ends) didn't move it.
 
-| | Recorded lost | Model | Bound | With the two navies' crews exchanged, now |
+| | Recorded lost | Model | Bound | With the two navies' crews exchanged |
 | --- | --- | --- | --- | --- |
-| A1. Japanese cruisers of 6,500 tons and more, one or two torpedoes | 2 of 10 (20%) | 14%, 13% | 5 to 35% | 9% |
-| A2. American cruisers, one or two | 2 of 18 (11%) | 7%, 3% | 3 to 25% | 4% |
-| A3. Japanese cruisers under 5,500 tons, one or two | 7 of 12 (58%) | 37%, **24%** | 35 to 80% | 23% |
-| B. Three torpedoes or more, Japan and the United States | 11 of 11, 2 of 2 | 98% and 98%, 98% and 92% | 85% or more | 95%, 93% |
-| C. A destroyer, one torpedo anywhere: Fubuki | 71% | 73%, 58% | 55 to 85% | 58% |
-| C. The same: Kagero | 71% | 68 to 69%, 55 to 58% | 55 to 85% | 55 to 58% |
-| C. The same: Benson | 69 to 77% | **31 to 32%**, **40 to 51%** | 55 to 85% | 40 to 51% |
-| C. The same: Fletcher | 69 to 77% | **42 to 48%**, **26 to 36%** | 55 to 85% | 26 to 36% |
-| D. Japanese carriers, one or two | 5 of 12 (42%) | **24%**, **23%** | 25 to 60% | 25% |
-| D. American carriers, one or two | 2 of 7 (29%) | **6%**, 26% | 10 to 50% | 23% |
-| E. All cruiser events, Japan | 25 of 38 (66%) | **54%**, **49%** | 55 to 75% | 45% |
-| E. All cruiser events, United States | 6 of 23 (26%) | 27%, 24% | 20 to 40% | 24% |
+| A1. Japanese cruisers of 6,500 tons and more, one or two torpedoes | 2 of 10 (20%) | 11% | 5 to 35% | 8% |
+| A2. American cruisers, one or two | 2 of 18 (11%) | **2%** | 3 to 25% | 3% |
+| A3. Japanese cruisers under 5,500 tons, one or two | 7 of 12 (58%) | **23%** | 35 to 80% | 20% |
+| B. Three torpedoes or more, Japan and the United States | 11 of 11, 2 of 2 | 95%, 92% | 85% or more | 95%, 93% |
+| C. A destroyer, one torpedo anywhere: Fubuki | 71% | 58% | 55 to 85% | 58% |
+| C. The same: Kagero | 71% | 55 to 58% | 55 to 85% | 55 to 58% |
+| C. The same: Benson | 69 to 77% | **40 to 51%** | 55 to 85% | 40 to 51% |
+| C. The same: Fletcher | 69 to 77% | **26 to 36%** | 55 to 85% | 26 to 36% |
+| C. American destroyers hit where the Bureau says | 15 of 23; by the torpedo alone 9 of 23 (39%) | 28% | none set | 28% |
+| D. Japanese carriers, one or two | 5 of 12 (42%) | **14%** before, 30% after | 25 to 60% | 36% |
+| D. American carriers, one or two | 2 of 7 (29%) | 22% | 10 to 50% | 19% |
+| D. Of those lost, by petrol or explosives: Japan, the United States | all but one | **65%** before, 82% after; 91% | 67% or more | |
+| E. All cruiser events, Japan | 25 of 38 (66%) | **47%** | 55 to 75% | 44% |
+| E. All cruiser events, United States | 7 of 23 (30%) | 23% | 20 to 40% | 23% |
 
-- **In bold, outside its bound.** No factor differs by navy; exchanging the crews moves nothing by more than four points.
-- **American destroyers.** Amidships, 10 seeds at each of twelve places, one torpedo loses a Benson in 68%, a Fletcher in 48% and a Sims in 91%. The record by the Bureau's
-  summaries is about 10 of 13 for all classes; of the two Fletchers among them Strong was lost and La Vallette saved. Near an end none is lost to the hit but by her magazine.
-  About half of those hit there were in the record, but by ramming, scuttling, a magazine or weather weeks on. That, and the ships in the 69 to 77% hit by more than one
-  weapon, is why the ledger's figure isn't reached. Nothing found in the reports supports sinking more of them at the ends.
-- **Carriers** now go by petrol and stowed weapons: 51 of the Americans' 55 losses and 75 of the Japanese 84. Taiyo in August 1944, Unyo in September and Hiyo (as Junyo) are still never lost: their hits were
-  aft or in an engine room, and the one petrol group a converted carrier is given is forward. No source was found for where theirs was.
-- **Light cruisers** of Japan's are lost less than before, further from the record. Their reserve of buoyancy rose with every warship's.
-- Two torpedoes "aft" or "amidships" are put a tenth of her length apart. Put at one frame, as they first were by mistake, they
-  break nearly every such ship in two: A1 28%, A3 43%, D 33% and E 60% for Japan.
+- **In bold, outside its bound.** No factor differs by navy; exchanging the crews moves nothing by more than six points. The two navies' destroyers are
+  also further apart than the ten points allowed (57% and 33% with torpex): it is where the hulls break, not the crews.
+- The figures of 22 December came from a throwaway script with some hits read wrongly from the record; the events were gone over again against it.
+- **Carriers.** Taiyo in August 1944 and Unyo in September, never or seldom lost before, now go by the after petrol tanks their movement records give them.
+  Taiyo's hit of September 1942, which she survived, now loses her more often than not. Hiyo is still never lost.
+- **What is out and why** (Japan's small cruisers, American destroyers amidships, Hiyo, the larger American cruisers), with what was tried and left out, is in the
+  design's section 11.
+- **The two rules of the design's section 6.4**, each alone. Counter-flooding by sea valve changes no ledger event, case or air bench, and is in. The lost
+  repair party made good only by schooling moves the ledger by a point at most, Hiei from 68% to 92% and San Francisco, who was saved, from 41% to 55%, and is out.
+
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
@@ -1465,6 +1467,55 @@ and 57.7 on day 300 with the first alone; that was the open question above.
 The mean is 9. So most of the rise was submarines sinking too much. Guadalcanal is Allied on day 300 in four of the seven. In three wars from 8 December
 1941, seeds 1 to 3, Manila fell on days 17 to 20, Surabaya on 82, 83 and 81, Batavia not by day 100, on 94 and on 88, and Penang on 64, 33 and
 not by day 100; the standing on day 90 was -43, -16.4 and -23.
+
+### Harbour scouting (23 December 2026)
+
+Seven wars before and after the looks and the ships nobody has seen (`doc/intelligence-play-design.md`, "As built";
+`doc/theatre-staff-design.md`, 9.4), by `scripts/staffWatch.ts`: seeds 1 to 4 for 200 days from 8 June 1942, seeds 1 to 3 for 120 days from
+8 December 1941. The computer plays both sides.
+
+| | June 1 | June 2 | June 3 | June 4 | December 1 | December 2 | December 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standing, all losses, day 180 or 120: before | 10.1 | -3 | 22.5 | 11.7 | -42.3 | -7 | -34.6 |
+| After | -19.3 | -32.4 | 19.5 | -0.5 | -27.2 | -6.7 | -11.8 |
+| First men ashore at Guadalcanal, day: before | 65 | 69 | none | 83 | none | none | none |
+| After | 105 | 71 | 75 | 101 | none | none | none |
+| Looks flown, Allied and Japanese | 9, 2 | 1, 1 | 1, 3 | 8, 1 | 4, 0 | 15, 1 | 18, 2 |
+| Lost | 0, 0 | 1, 0 | 0, 2 | 0, 0 | 1, 0 | 0, 0 | 1, 0 |
+
+What the Allied staff had at Truk every 30 days, carriers and capital ships, with what lay there in brackets:
+
+| Day | June 1 before | June 1 after | June 2 before | June 2 after | June 3 before | June 3 after | June 4 before | June 4 after |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 30 | 1.4 (0), 1.1 (0) | 1.2 (0), 1.2 (0) | 1.4 (0), 1.1 (0) | 1.4 (0), 1.4 (0) | 1.4 (0), 1.1 (0) | 0.9 (0), 0.9 (0) | 1.4 (0), 1.4 (0) | 1.2 (0), 1.2 (0) |
+| 60 | 0.0 (1), 11.0 (0) | 0.0 (1), 2.4 (0) | 1.4 (5), 1.4 (0) | 2.3 (1), 3.7 (0) | 0.0 (1), 1.4 (0) | 4.0 (1), 3.8 (0) | 1.4 (1), 1.4 (0) | 2.9 (1), 2.9 (0) |
+| 90 | 11.0 (2), 11.0 (0) | 3.3 (1), 3.3 (0) | 11.0 (5), 11.0 (2) | 5.0 (1), 3.6 (0) | 1.4 (5), 1.4 (0) | 3.6 (5), 3.6 (0) | 1.4 (2), 1.4 (0) | 2.1 (3), 2.1 (0) |
+| 120 | 12.0 (5), 12.0 (2) | 2.1 (5), 2.1 (0) | 12.0 (5), 12.0 (2) | 2.1 (1), 1.9 (0) | 1.5 (5), 1.5 (2) | 5.6 (5), 5.6 (8) | 1.5 (5), 1.5 (0) | 1.4 (5), 1.4 (0) |
+| 150 | 8.0 (1), 12.0 (2) | 1.4 (5), 1.4 (0) | 1.5 (5), 1.5 (2) | 4.0 (1), 3.7 (0) | 0.0 (1), 1.5 (2) | 0.0 (1), 5.0 (8) | 1.5 (5), 1.5 (0) | 2.4 (5), 2.4 (0) |
+| 180 | 1.6 (6), 1.5 (2) | 1.1 (5), 1.0 (4) | 13.0 (6), 12.0 (2) | 4.6 (4), 3.9 (0) | 13.0 (1), 12.0 (0) | 4.9 (1), 3.8 (5) | 13.0 (5), 12.0 (2) | 1.3 (3), 1.2 (0) |
+
+- **The guess no longer swings.** Before, it put 11 to 13 carriers at Truk on seven of the 24 days, when one to six lay there; the most is now 5.6, when five did.
+  Japan's staff had five or six carriers and 13 to 16 battleships at Pearl Harbor on seven of the 24, and now has never more than 2.2 and 6.3.
+- **It is no better at how many are in the wrong place**: 6.8 to 8.4 Allied-placed carriers on an average day against 7.5 to 8.1 before. Spread thin over
+  eight bases they are as wrong in number, and stop fewer plans.
+- **Guadalcanal** is landed on in all four June wars, where one never was. It is later in two of the other three. Seed 1's plan, read day by
+  day, was held at first for want of men, and later for want of cover from the air against 84 aircraft believed in reach and for ships seen near Truk, not for a guess alone.
+- **No look reaches Truk or Pearl Harbor in 1942**, so what freed these plans is the spreading and the fading, not a look. Truk is 1,052 miles from Port
+  Moresby and a Catalina's radius is 900.
+- **Looks are few**: at most one a week for a side, where the design hoped for a few. A staff sends one only for a plan that would go if
+  the ships were not there. Nearly every one is seen by the enemy.
+- **What became of the plans.** A look was sent for 42 plans held back; nine of them were ordered within six days of it, seven Allied and two Japanese. Twelve were held on what a look had found, all Allied. Of 66 looks five did not come home.
+- **No carrier raid looked first** in the seven wars: no look was flown from a ship. That rule is held by a test alone.
+- **Japan's landings are held more in June wars, and that is a cost of the spreading.** Plans held, and the days they stood so, seeds 1 to 4: before 8 (44),
+  15 (212), 8 (59) and 9 (279); after 19 (304), 9 (310), 13 (391) and 12 (276). In December wars, seeds 1 to 3: before 43 (468), 60 (564) and 41 (570);
+  after 39 (383), 69 (631) and 64 (598). Read day by day in June seed 1, there are two causes. A guess of a carrier and a battleship at
+  Trincomalee held Car Nicobar until it had faded, and the landing went on day 26. Nauru, Ocean Island and Tulagi were held from day 67 by Allied heavy ships
+  seen one to four days before at Espiritu Santo and Nouméa, which is a sighting and not a guess.
+- **The standing fell in all four June wars**, from a mean of 10.3 to -8.2, and rose in all three December wars, from -28 to -15.2. The cause was not traced, and seven wars are too few
+  to say how much is chance.
+- **Harbours left.** The staff proposed twelve moves in the seven wars: ten were done, one was ordered as its war ended (Palembang) and one was still only intended
+  (Sandakan). Eleven were Japan's, five of them at Saigon. The design expects this to be rare before 1944. The staff counts every carrier the enemy may have,
+  wherever it was last thought to be, against what are often a few cruisers.
 
 ### Submarines against fast forces (23 December 2026)
 
