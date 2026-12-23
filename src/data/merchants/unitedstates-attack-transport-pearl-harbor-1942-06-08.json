@@ -1,10 +1,12 @@
 {
   "navy": "unitedStates",
   "class": "attack-transport",
-  "count": 6,
+  "count": 4,
   "base": "pearl-harbor",
   "scenario": "1942-06-08",
   "sources": [
-    "Entered from memory, with no source open: UNSURE."
-  ]
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships"
+  ],
+  "notes": "Counted by name: Republic, U. S. Grant, Wharton and William Ward Burrows, on the runs from the west coast to Hawaii and the outlying islands. INFERRED: that they were at that end of it."
 }

@@ -1,0 +1,13 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 8,
+  "base": "pearl-harbor",
+  "from": "1944-04-01",
+  "sources": [
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships",
+    "R. W. Coakley and R. M. Leighton, Global Logistics and Strategy 1943-1945 (1968; archive.org/details/GlobalLogisticsAndStrategy1943-1945, read 24 December 2026), p. 403: 45 attack transports in all Pacific areas on 1 May 1944"
+  ],
+  "notes": "Counted by name: Cavalier, Comet, Frederick Funston, Fremont, James O'Hara, Knox, Leon and War Hawk, at Pearl Harbor between 14 March and the end of April 1944."
+}

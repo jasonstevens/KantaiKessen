@@ -19,8 +19,14 @@ import { fitShips, outfit, standOff } from './theatre.ts'
  */
 
 const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
-/** A single carrier goes with no fewer destroyers than this, where they are to be had. */
-const SCREEN_ONE = 4
+/**
+ * A carrier force is given no fewer destroyers than this however few its carriers, where they are to be had, and goes against the
+ * enemy with no fewer: a force round one carrier had six or seven in the raids of February 1942 (and one had four, one ten), and
+ * six or seven off Guadalcanal in August (`src/data/carrierPractice/unitedStates-1941.json`).
+ */
+const SCREEN_ONE = 6
+/** And makes a passage with no fewer than this. */
+const PASSAGE_ONE = 4
 /** One group is enough where it is believed worth this many times what it may meet; against more, all that may go do. */
 const ENOUGH_ODDS = 2
 /** Groups on passage leave with at least this share of their screen; fewer carriers than a group, with all of it. */
@@ -63,7 +69,7 @@ export interface CarrierGroup {
 }
 
 /** The destroyers so many carriers of a navy go with. */
-export const screenFor = (practice: CarrierPractice, carriers: number): number => Math.max(Math.min(SCREEN_ONE, practice.destroyers), Math.ceil((practice.destroyers * Math.min(carriers, practice.group)) / practice.group))
+export const screenFor = (practice: CarrierPractice, carriers: number, fewest = SCREEN_ONE): number => Math.max(Math.min(fewest, practice.destroyers), Math.ceil((practice.destroyers * Math.min(carriers, practice.group)) / practice.group))
 
 export interface Choice {
   types?: ReadonlySet<ShipType>
@@ -73,10 +79,12 @@ export interface Choice {
   alone?: boolean
   /** Of one navy only. */
   oneNavy?: boolean
+  /** To go against the enemy: with too few destroyers for all, the first groups have whole screens and not each its share. */
+  whole?: boolean
 }
 
 /** The groups the carriers lying fit at a base with aircraft to fly could sail in, to go so far and back: the largest carriers dealt between them, and the port's cruisers and destroyers. */
-export function carrierGroups(state: SimState, world: World, side: Side, base: BaseState, flies: ReadonlySet<string>, nmi: number, { types = CARRIERS, most = Infinity, alone = false, oneNavy = false }: Choice = {}): CarrierGroup[] {
+export function carrierGroups(state: SimState, world: World, side: Side, base: BaseState, flies: ReadonlySet<string>, nmi: number, { types = CARRIERS, most = Infinity, alone = false, oneNavy = false, whole = false }: Choice = {}): CarrierGroup[] {
   const { data } = world
   let fit = fitShips(state, data, base.id, side)
   const all = fit.filter(each => types.has(each.type) && flies.has(each.ship.id))
@@ -97,7 +105,8 @@ export function carrierGroups(state: SimState, world: World, side: Side, base: B
   for (const [index, carriers] of parts.entries()) {
     const some = (type: ShipType, number: number): ShipState[] => fit.filter(each => each.type === type).slice(0, number).map(each => each.ship)
     // With too few destroyers for all, each has its share of them.
-    const destroyers = Math.min(screenFor(practice, carriers.length), Math.ceil(fit.filter(each => each.type === 'destroyer').length / (count - index)))
+    const wanted = screenFor(practice, carriers.length)
+    const destroyers = whole ? wanted : Math.min(wanted, Math.ceil(fit.filter(each => each.type === 'destroyer').length / (count - index)))
     const screen = some('destroyer', destroyers)
     const able = fit.filter(each => each.type !== 'destroyer' || screen.includes(each.ship))
     const { ships, loading } = outfit(world, left, able, [...carriers, ...some('heavyCruiser', 2), ...some('lightCruiser', 1), ...screen], nmi, alone)
@@ -125,18 +134,19 @@ export function fitForPassage(state: SimState, world: World, groups: readonly Ca
   if (navy === undefined) return false
   const practice = carrierPracticeFor(world, navy, state.time)
   const whole = groups.reduce((sum, group) => sum + group.carriers.length, 0) >= practice.group
-  return groups.every(group => {
-    const destroyers = group.ships.filter(ship => classOf(world.data, ship.id)?.type === 'destroyer').length
-    return destroyers >= screenFor(practice, group.carriers.length) * (whole ? PASSAGE_SCREEN : 1)
-  })
+  return groups.every(group => destroyersIn(world, group) >= (whole ? screenFor(practice, group.carriers.length) * PASSAGE_SCREEN : screenFor(practice, group.carriers.length, PASSAGE_ONE)))
 }
 
+const destroyersIn = (world: World, group: CarrierGroup): number => group.ships.filter(ship => classOf(world.data, ship.id)?.type === 'destroyer').length
+
 /**
- * Whether groups are fit to go so far from their port against the enemy: with the screen a passage wants, and, further than a
- * carrier by herself is sent, a whole group between them.
+ * Whether groups are fit to go so far from their port against the enemy: with the screen a passage wants and no fewer than a carrier
+ * by herself has, and, further than she is sent, a whole group between them.
  */
 export function fitForward(state: SimState, world: World, groups: readonly CarrierGroup[]): boolean {
-  return fitForPassage(state, world, groups) && (groups.every(group => group.nmi <= ALONE_NMI) || leastOf(state, world, groups) !== undefined)
+  const navy = world.data.ships[groups[0]?.carriers[0]?.id ?? '']?.navy
+  const fewest = navy ? Math.min(SCREEN_ONE, carrierPracticeFor(world, navy, state.time).destroyers) : 0
+  return fitForPassage(state, world, groups) && groups.every(group => destroyersIn(world, group) >= fewest) && (groups.every(group => group.nmi <= ALONE_NMI) || leastOf(state, world, groups) !== undefined)
 }
 
 /** How many of some groups, the first first, are a whole group by their navy's practice; undefined where all of them are fewer. */

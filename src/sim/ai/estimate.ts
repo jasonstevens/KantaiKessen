@@ -3,6 +3,7 @@ import { squadronOf } from '../air/squadrons.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
+import { classOf } from '../logistics/fuel.ts'
 import { type Danger, dangersOf } from '../logistics/routing.ts'
 import { FAST_TROOPS } from '../data/lift.ts'
 import { PORTS_OF, holderNavy } from '../data/ports.ts'
@@ -53,6 +54,19 @@ export interface StaffEstimate {
   vacated: Record<string, SimTime>
   /** Where its own heavy ships were torpedoed by submarines while that is remembered, the first first. */
   torpedoed: { at: Position; time: SimTime }[]
+  /** Its carriers' last raid on each enemy base, while that is remembered. */
+  raids: Record<string, RaidMade>
+}
+
+/** What a side's carriers did on a raid and what it cost them, in what ships are worth. */
+export interface RaidMade {
+  time: SimTime
+  /** Its ships, until they are all in port again and what became of them is counted. */
+  ships?: string[]
+  /** What was believed there as it sailed, and what of that the airmen claim to have destroyed. */
+  expected: number
+  gained: number
+  cost: number
 }
 
 export interface PlacedGroup {
@@ -126,6 +140,14 @@ export const LOOKED_AT_SECONDS = 14 * SECONDS_PER_DAY
  * North Carolina on 15 September, in the same waters).
  */
 const TORPEDOED_SECONDS = 15 * SECONDS_PER_DAY
+/** A raid by its carriers is remembered for this long, what it found and what it cost counting for less and less (judgement). */
+const RAID_REMEMBERED_SECONDS = 120 * SECONDS_PER_DAY
+/** A raid whose ships aren't all in port again by now is counted as it stands. */
+const RAID_OUT_SECONDS = 30 * SECONDS_PER_DAY
+/** What a ship brought home damaged costs of what she is worth (judgement). */
+const HURT_SHARE = 0.5
+/** Raids on bases within this of each other go through the same waters. */
+const RAID_WATERS_NMI = 300
 /** Signals intelligence of an operation places his carriers for this long. */
 const WARNING_SECONDS = 20 * SECONDS_PER_DAY
 /**
@@ -153,7 +175,7 @@ export const HEAVY_TYPES: readonly ShipType[] = ['battlecruiser', 'battleship', 
 const other = (side: Side): Side => (side === 'japan' ? 'allies' : 'japan')
 
 export function newEstimate(): StaffEstimate {
-  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [], looks: {}, lookedAt: {}, looksSent: {}, vacated: {}, torpedoed: [] }
+  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [], looks: {}, lookedAt: {}, looksSent: {}, vacated: {}, torpedoed: [], raids: {} }
 }
 
 /** As the war opens: his fields the scenario has aircraft at are known to be used, not by how many. */
@@ -665,7 +687,59 @@ export function dayOfEstimates(state: SimState, world: World, fought = true): vo
     placeGroups(state, world, side)
     Object.assign(estimate, dangersOf(state, world, side))
     estimate.torpedoed = estimate.torpedoed.filter(each => state.time - each.time < TORPEDOED_SECONDS)
+    countRaids(state, world, side)
   }
+}
+
+/** Counts what each raid of a side's carriers has cost it in ships once they are in port, and forgets the old ones. */
+function countRaids(state: SimState, world: World, side: Side): void {
+  const { raids } = state.estimates[side]
+  for (const [id, raid] of Object.entries(raids)) {
+    if (state.time - raid.time >= RAID_REMEMBERED_SECONDS) {
+      delete raids[id]
+      continue
+    }
+    if (!raid.ships) continue
+    const ids = new Set(raid.ships)
+    const ships = state.ships.filter(ship => ids.has(ship.id))
+    if (state.time - raid.time < RAID_OUT_SECONDS && ships.some(ship => !ship.sunk && ship.base === undefined)) continue
+    for (const ship of ships) {
+      const type = classOf(world.data, ship.id)?.type
+      if (type && (ship.sunk || ship.damage)) raid.cost += WARSHIP_VALUE[type] * (ship.sunk ? 1 : HURT_SHARE)
+    }
+    delete raid.ships
+  }
+}
+
+/** Aircraft from one of a raid's carriers have struck its base: what they claim, and what of them was lost, in what ships are worth. */
+export function raidStruck(state: SimState, side: Side, baseId: string, shipId: string, gained: number, cost: number): void {
+  const raid = state.estimates[side].raids[baseId]
+  if (!raid?.ships?.includes(shipId)) return
+  raid.gained += gained
+  raid.cost += cost
+}
+
+/** Whether a raid of the side's carriers is still out. */
+export const raidIsOut = (state: SimState, side: Side): boolean => Object.values(state.estimates[side].raids).some(raid => raid.ships !== undefined)
+
+/**
+ * What a side's staff has learnt of raiding a base: the share of what is believed there it can expect to destroy, by its last raid on it,
+ * and what raids there or on bases near cost, each for less the older it is. A raid that found nothing says nothing against one on
+ * what has been seen there since.
+ */
+export function raidLearnt(state: SimState, world: World, side: Side, baseId: string): { share: number; cost: number } {
+  const { looks, raids } = state.estimates[side]
+  const at = world.data.bases[baseId]?.position
+  const weightOf = (raid: RaidMade): number => 1 - (state.time - raid.time) / RAID_REMEMBERED_SECONDS
+  let share = 1
+  const own = raids[baseId]
+  if (own && !(own.gained === 0 && (looks[baseId]?.[0]?.time ?? 0) > own.time)) share = 1 - weightOf(own) * (1 - Math.min(1, own.gained / Math.max(0.01, own.expected)))
+  let cost = 0
+  for (const [id, raid] of Object.entries(raids)) {
+    const there = world.data.bases[id]?.position
+    if (at && there && distanceNmi(at, there) <= RAID_WATERS_NMI) cost = Math.max(cost, raid.cost * weightOf(raid))
+  }
+  return { share, cost }
 }
 
 /** The worth of the ships in a group, or any count of types, in a fight. */

@@ -43,10 +43,11 @@ import type { LandMask } from './world/landMask.ts'
  * its water and its hunger, and the men each side has had taken prisoner; 47: a hulk sunk by torpedoes, guns or sea valves that
  * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
  * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: where each side's
- * heavy ships were lately torpedoed by submarines); a save from another format is refused,
+ * heavy ships were lately torpedoed by submarines; 53: what each side's last carrier raid on a base found and cost, 50 to 52
+ * being other branches'); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 49
+export const STATE_FORMAT = 53
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
