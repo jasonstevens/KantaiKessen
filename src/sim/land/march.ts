@@ -143,9 +143,9 @@ export function openMarch(state: SimState, world: World, roadId: string, from: s
 
 /**
  * Sends formations of a base's garrison along a road to another, all of them where none is named; or men ashore on an
- * enemy's base back along the road they came by. Returns the army on the road, or why it can't go.
+ * enemy's base back along the road they came by. `rear`: so many of the largest formation stay behind. Returns the army on the road, or why it can't go.
  */
-export function startMarch(state: SimState, world: World, side: Side, baseId: string, to: string, unitIds?: readonly string[]): March | string {
+export function startMarch(state: SimState, world: World, side: Side, baseId: string, to: string, unitIds?: readonly string[], rear = 0): March | string {
   const base = baseOf(state, baseId)
   const road = roadBetween(world.data, baseId, to)
   if (!base || !baseOf(state, to)) return 'No such base.'
@@ -159,9 +159,12 @@ export function startMarch(state: SimState, world: World, side: Side, baseId: st
   if (units.some(each => !each)) return 'Those troops are not all at that base.'
   if (new Set(units).size !== units.length) return 'The same troops were named twice.'
   const going = (units as Troops[]).map(each => ({ ...each }))
+  const largest = going.toSorted((a, b) => b.men - a.men)[0]
+  const behind: Troops[] = largest && rear > 0 && rear < largest.men ? [{ unitId: largest.unitId, men: rear }] : []
+  if (largest && behind.length > 0) largest.men -= rear
   const men = menOf(going)
   const share = men / Math.max(1, menOf(there))
-  const left = there.filter(each => !going.some(gone => gone.unitId === each.unitId))
+  const left = [...there.filter(each => !going.some(gone => gone.unitId === each.unitId)), ...behind]
   if (own) {
     const tons = Math.min(base.suppliesTons, men * TONS_PER_MAN * CARRIED_DAYS)
     base.suppliesTons -= tons
@@ -246,6 +249,8 @@ export function fallBack(state: SimState, world: World, base: BaseState): boolea
   base.garrison = []
   const march = setOut(state, side, base.id, road, troops, tons)
   march.beaten = true
+  const refuge = baseOf(state, road.to)
+  if (refuge) refuge.refuge = state.time
   blow(state, world, base, side)
   const at = world.data.bases[base.id]?.position
   const told = { kind: 'garrisonFellBack', baseId: base.id, ...(at && { position: { ...at } }) } as const

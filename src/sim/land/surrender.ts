@@ -5,7 +5,7 @@ import { tell } from '../detect/messages.ts'
 import { STARVING, addTroops, menOf, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, March, SimState, Troops, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { capture } from './invasion.ts'
+import { FALLS, capture } from './invasion.ts'
 import { atCrossing } from './march.ts'
 import { isCutOff, lastShipAt, marchCutOff, pocketOf } from './roads.ts'
 import { foughtFor, lose } from './targets.ts'
@@ -141,6 +141,14 @@ function dayOfWater(state: SimState, world: World, base: BaseState): void {
 /** Whether there is someone for a garrison to give up to: an enemy fighting for its base, or an army of his at its water. */
 const enemyThere = (state: SimState, base: BaseState): boolean => (base.ashore !== undefined && foughtFor(base)) || atCrossing(state, base.id, other(base.side)).length > 0
 
+/** Whether a beaten army has a garrison to fall back on that the enemy after it has not beaten too: half his strength, as for a garrison. */
+function hasRefuge(state: SimState, world: World, march: March): boolean {
+  const to = state.bases.find(base => base.id === march.to && base.side === march.side)
+  const enemy = state.bases.find(base => base.id === march.from)?.garrison ?? []
+  const after = state.marches.reduce((sum, each) => sum + (each.road === march.road && each.side !== march.side ? strengthOf(world.data, each.troops) : 0), strengthOf(world.data, enemy))
+  return to !== undefined && strengthOf(world.data, to.garrison) >= FALLS * after
+}
+
 /** Once a day, after the fight ashore: the garrisons and beaten armies that give up. */
 export function dayOfSurrender(state: SimState, world: World): void {
   for (const base of state.bases) {
@@ -164,7 +172,7 @@ export function dayOfSurrender(state: SimState, world: World): void {
     if (why && wouldGiveUp(state, world, base.garrison, base.side) && isCutOff(state, world, base.side, base)) giveUp(state, world, base, why)
   }
   for (const march of [...state.marches]) {
-    if (!march.beaten || state.bases.find(base => base.id === march.from)?.side === march.side || !wouldGiveUp(state, world, march.troops, march.side) || !marchCutOff(state, world, march)) continue
+    if (!march.beaten || state.bases.find(base => base.id === march.from)?.side === march.side || !wouldGiveUp(state, world, march.troops, march.side) || !marchCutOff(state, world, march) || hasRefuge(state, world, march)) continue
     giveUpMarch(state, world, march, 'It was cut off, and the enemy held the base it had left')
   }
 }

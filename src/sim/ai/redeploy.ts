@@ -6,6 +6,7 @@ import type { BaseState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { contestFor } from './contest.ts'
+import { behindTheArmy, canLeave, moveByRoad, wayByRoad } from './overland.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { type Weighing, addTypes, typesOfShips } from './risk.ts'
 import { wantsAt } from './runs.ts'
@@ -19,6 +20,8 @@ import { HOLD_LANDED_ON_SECONDS, LANDING_KNOTS, STAGING_REACH_NMI, basesNear, es
 /** The staff's lead for a move: as for a landing. */
 const PLAN_LEAD_SECONDS = 12 * SECONDS_PER_DAY
 const TROOP_MOVES_A_DAY = 2
+/** The ports behind an army that a formation's way to is weighed to, the nearest first. */
+const PORTS_TRIED = 3
 /** Fewer than this are not worth a convoy. */
 const FEWEST_GATHERED = 500
 
@@ -57,7 +60,7 @@ export function dueToLeave(state: SimState, world: World, base: BaseState): numb
   let most = 0
   for (const troops of base.garrison) {
     const to = menOf(base.garrison) > troops.men && !staysToHold(state, world, base, troops.unitId) ? plannedBase(state, world, troops.unitId) : undefined
-    if (to !== undefined && to !== base.id && state.bases.some(each => each.id === to && each.side === base.side && !foughtFor(each))) most = Math.max(most, troops.men)
+    if (to !== undefined && to !== base.id && canLeave(state, world, base, troops) && !wayByRoad(state, world, base.side, base.id, to) && state.bases.some(each => each.id === to && each.side === base.side && !foughtFor(each))) most = Math.max(most, troops.men)
   }
   return most
 }
@@ -124,10 +127,23 @@ export function dayOfMoves(state: SimState, world: World, side: Side): void {
     if (from.side !== side || foughtFor(from) || contestFor(state, side, from.id)) continue
     for (const troops of [...from.garrison]) {
       if (sent >= TROOP_MOVES_A_DAY) return
+      // One the plan has for a place an army is marching on follows it: by sea to the nearest port behind it.
+      const behind = behindTheArmy(state, world, side, troops.unitId)
+      if (behind.length > 0 && !behind.includes(from) && menOf(from.garrison) > troops.men && !staysToHold(state, world, from, troops.unitId) && canLeave(state, world, from, troops) && !kept(from)) {
+        const at = world.data.bases[from.id]?.position ?? { lat: 0, lon: 0 }
+        const nmi = (base: BaseState): number => distanceNmi(at, world.data.bases[base.id]?.position ?? at)
+        if (behind.sort((a, b) => nmi(a) - nmi(b)).slice(0, PORTS_TRIED).some(base => move(state, world, side, from, base, troops.unitId))) sent++
+        continue
+      }
       const to = state.bases.find(base => base.id === plannedBase(state, world, troops.unitId))
       // No base is left with nobody in it for the sake of the plan.
       if (menOf(from.garrison) <= troops.men || staysToHold(state, world, from, troops.unitId)) continue
-      if (!to || to === from || to.side !== side || foughtFor(to) || kept(from)) continue
+      if (!to || to === from || to.side !== side || !canLeave(state, world, from, troops)) continue
+      if (moveByRoad(state, world, side, from, to, troops.unitId)) {
+        sent++
+        continue
+      }
+      if (foughtFor(to) || kept(from)) continue
       if (move(state, world, side, from, to, troops.unitId)) sent++
     }
   }

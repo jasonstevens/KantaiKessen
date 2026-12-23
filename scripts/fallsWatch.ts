@@ -27,6 +27,8 @@ const dayOf = (time: number): string => ((time - opened) / SECONDS_PER_DAY).toFi
 const holders = new Map(state.bases.map(base => [base.id, base.side]))
 const fell = new Map<string, { time: number; how: string }>()
 const garrisons = new Map<string, number>()
+const marches = new Set<number>()
+let lastMessage = 0
 const until = opened + Number(days) * SECONDS_PER_DAY
 const began = process.cpuUsage()
 
@@ -42,13 +44,25 @@ while (state.time < until && !state.ended) {
     }
     garrisons.set(base.id, menOf(base.garrison))
   }
+  if (log) {
+    for (const march of state.marches) {
+      if (marches.has(march.id)) continue
+      marches.add(march.id)
+      console.log(`${formatTime(state.time)} (day ${dayOf(state.time)}) ${march.side} march: ${menOf(march.troops)} men from ${march.from} to ${march.to}${march.beaten ? ', beaten' : ''}`)
+    }
+    for (const message of state.messages) {
+      if (message.id <= lastMessage) continue
+      lastMessage = message.id
+      if (message.side === 'allies' && ['garrisonSurrendered', 'waterCut'].includes(message.kind)) console.log(`${formatTime(state.time)} (day ${dayOf(state.time)}) ${message.detail}`)
+    }
+  }
   if ((state.time - opened) % (30 * SECONDS_PER_DAY) === 0) {
     const { basesScore, shipsScore } = standing(state, world, 'japan', true)
-    console.log(`Day ${dayOf(state.time)}: Japan against history on bases ${basesScore}, on ships ${shipsScore}`)
+    console.log(`Day ${dayOf(state.time)}: Japan against history on bases ${basesScore}, on ships ${shipsScore}; prisoners: Allied ${state.prisoners.allies}, Japanese ${state.prisoners.japan}`)
   }
 }
 
-console.log(`\n${scenario}, seed ${seed}, ${days} days, ${(process.cpuUsage(began).user / 1e6).toFixed(0)} s of processor time`)
+console.log(`\n${scenario}, seed ${seed}, ${days} days, ${(process.cpuUsage(began).user / 1e6).toFixed(0)} s of processor time; prisoners: Allied ${state.prisoners.allies}, Japanese ${state.prisoners.japan}`)
 for (const id of named) {
   const record = world.data.bases[id]
   const first = fell.get(id)

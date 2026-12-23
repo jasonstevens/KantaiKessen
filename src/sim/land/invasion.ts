@@ -55,7 +55,7 @@ const CRAFT_LOSS_MOST = 0.5
 const TONS_PER_MAN = 0.004
 const DAILY_LOSS = 0.05
 /** A garrison with country behind it loses the base when it is worth less than this share of the men attacking it, and falls back with so many days' supplies. */
-const FALLS = 0.5
+export const FALLS = 0.5
 const FELL_BACK_DAYS = 14
 /** Where neither side attacks, patrols and shelling cost each this share of the other's strength. */
 const QUIET_LOSS = 0.002
@@ -156,6 +156,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   }
   delete base.landedOn
   delete base.leftEmpty
+  delete base.refuge
   delete base.noSupplies
   delete base.waterFrom
   delete base.waterCut

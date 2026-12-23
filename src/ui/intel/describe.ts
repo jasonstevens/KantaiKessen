@@ -50,8 +50,10 @@ export function describeMessage(message: MessageView): string {
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
     case 'bombardment': return `${message.taskForceName ? `${message.taskForceName} at ` : ''}${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'bridgesBlown': return `${message.baseName ?? 'A base'}: our men have blown the bridges ${message.detail}.`
     case 'canalOpen': return 'The Panama Canal is open again.'
     case 'canalShut': return `The Panama Canal's locks are damaged: the canal is shut until about ${message.detail ?? 'their repair'}.`
+    case 'columnArrived': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'contactIdentified': return `Contact ${message.contactId} identified: ${estimate}.`
     case 'contactLost': return `Contact ${message.contactId} lost (${estimate}).`
     case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
@@ -62,6 +64,8 @@ export function describeMessage(message: MessageView): string {
     case 'flightLost': return `${home}: ${message.detail}`
     case 'flightOperations': return message.detail === 'resumed' ? `${message.taskForceName} has taken up its route again after flight operations.` : message.detail === 'done' ? `${message.taskForceName} has finished flight operations.` : `${message.taskForceName} has turned into the wind for flight operations: ${message.detail}.`
     case 'flotillaAttacked': return `${message.detail}`
+    case 'garrisonFellBack': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'garrisonSurrendered': return `${message.detail}`
     case 'landingBegun': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
@@ -95,6 +99,7 @@ export function describeMessage(message: MessageView): string {
     case 'submarineOnStation': return `${shipName(message)} is on station.`
     case 'taskForceArrived': return `${message.taskForceName} has reached the end of its route.`
     case 'typhoon': return message.detail ?? 'A typhoon is near.'
+    case 'waterCut': return `${message.baseName ?? 'A base'}: its water has been cut: ${message.detail}`
   }
 }
 
@@ -118,8 +123,10 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   battleBegins: 'engagement',
   battleEnds: 'engagement',
   bombardment: 'bases',
+  bridgesBlown: 'bases',
   canalOpen: 'bases',
   canalShut: 'bases',
+  columnArrived: 'bases',
   contactIdentified: 'contacts',
   contactLost: 'contacts',
   contactSighted: 'contacts',
@@ -130,6 +137,8 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   flightLost: 'air',
   flightOperations: 'air',
   flotillaAttacked: 'damage',
+  garrisonFellBack: 'bases',
+  garrisonSurrendered: 'bases',
   landingBegun: 'bases',
   landingFought: 'bases',
   outOfFuel: 'movement',
@@ -163,6 +172,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   submarineOnStation: 'submarines',
   taskForceArrived: 'movement',
   typhoon: 'movement',
+  waterCut: 'bases',
 }
 
 /** What each kind is called in "Alert settings". One per line, in name order. */
@@ -179,8 +189,10 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   battleBegins: 'Battle begins',
   battleEnds: 'Battle ends',
   bombardment: 'Bombardment',
+  bridgesBlown: 'Bridges blown',
   canalOpen: 'Canal open',
   canalShut: 'Canal shut',
+  columnArrived: 'Army arrived by road',
   contactIdentified: 'Contact identified',
   contactLost: 'Contact lost',
   contactSighted: 'Enemy force sighted',
@@ -191,6 +203,8 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   flightLost: 'Aircraft lost',
   flightOperations: 'Into the wind for flight operations',
   flotillaAttacked: 'Small craft in action',
+  garrisonFellBack: 'Garrison fell back',
+  garrisonSurrendered: 'Garrison surrendered',
   landingBegun: 'Landing begun',
   landingFought: 'Fight ashore',
   outOfFuel: 'Task force out of fuel',
@@ -224,6 +238,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   submarineOnStation: 'Submarine on station',
   taskForceArrived: 'Task force arrived',
   typhoon: 'Typhoon',
+  waterCut: 'Water cut',
 }
 
 /** How much a message matters: the log marks each by it. */
@@ -243,8 +258,10 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   battleBegins: 'urgent',
   battleEnds: 'notable',
   bombardment: 'notable',
+  bridgesBlown: 'routine',
   canalOpen: 'notable',
   canalShut: 'urgent',
+  columnArrived: 'notable',
   contactIdentified: 'notable',
   contactLost: 'routine',
   contactSighted: 'notable',
@@ -255,6 +272,8 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   flightLost: 'notable',
   flightOperations: 'routine',
   flotillaAttacked: 'urgent',
+  garrisonFellBack: 'notable',
+  garrisonSurrendered: 'urgent',
   landingBegun: 'notable',
   landingFought: 'notable',
   outOfFuel: 'urgent',
@@ -288,4 +307,5 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   submarineOnStation: 'routine',
   taskForceArrived: 'routine',
   typhoon: 'notable',
+  waterCut: 'urgent',
 }

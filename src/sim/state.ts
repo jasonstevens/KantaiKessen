@@ -462,6 +462,8 @@ export interface BaseState {
   lastShip?: Partial<Record<Side, SimTime>>
   /** Its garrison marched out and left it with nobody in it, then (`land/march.ts`). */
   leftEmpty?: SimTime
+  /** When a garrison beaten elsewhere last came to it, or set out for it, by road. */
+  refuge?: SimTime
   /** Since when it has had no supplies left at the day's end. */
   noSupplies?: SimTime
   /** Since when the enemy ashore has been strong enough to be across its water, and since when that is cut (`land/surrender.ts`). */
