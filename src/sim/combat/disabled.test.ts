@@ -10,7 +10,10 @@ import { loadWorld } from '../world/testWorld.ts'
 import { benchState } from './bench.ts'
 import { ensureDamage, modelOf } from './damage.ts'
 import { gutted } from './damage/state.ts'
-import { disabledShips, staffChoice } from './disabled.ts'
+import { cannotJoin, joinTaskForces } from '../logistics/convoy.ts'
+import { disabledOutlook, disabledShips, staffChoice } from './disabled.ts'
+import { damageTick, updateEngagements } from './engagement.ts'
+import { SCUTTLE_CASES, runScuttle } from './scuttleCases.ts'
 
 const world = loadWorld()
 /** North of the Solomons, a day's tow from Rabaul. */
@@ -21,10 +24,13 @@ describe('a disabled ship', () => {
   let force: TaskForce
   const ship = (id: string): ShipState => state.ships.find(each => each.id === id)!
   const behind = (): TaskForce | undefined => state.taskForces.find(each => each.disabled)
-  /** The five-minute look, over a number of minutes. */
+  /** The five-minute look, over a number of minutes, with her damage carried forward between. */
   const wait = (minutes: number): void => {
     for (let past = 0; past < minutes; past += 5) {
-      state.time += 300
+      for (let minute = 0; minute < 5; minute++) {
+        state.time += 60
+        damageTick(state, world, 60)
+      }
       disabledShips(state, world)
     }
   }
@@ -64,9 +70,16 @@ describe('a disabled ship', () => {
     const [, escort] = left.shipIds
     expect(applyCommand(state, world, 'allies', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'scuttle' }).ok).toBe(false)
     expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'scuttle' }).ok).toBe(true)
+    // Nothing is fired until her men are off, half an hour after; then a torpedo every five minutes, out of the escort's tubes.
     wait(20)
-    expect(ship('zuiho').sunk).toBeUndefined()
-    wait(15)
+    expect(left.disabled!.tries).toBeUndefined()
+    wait(10)
+    const loaded = (): number => (ship(escort!).tubes ?? []).reduce((sum, count) => sum + count, 0)
+    const after = loaded()
+    expect(left.disabled!.tries).toMatchObject([{ means: 'torpedoes', fired: 1 }])
+    wait(5)
+    expect(loaded()).toBe(after - 1)
+    wait(300)
     expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled by /)
     expect(left.disabled).toBeUndefined()
     expect(left.shipIds).toEqual([escort])
@@ -102,22 +115,161 @@ describe('a disabled ship', () => {
 
   it('is dealt with by the staff where the player gives no answer, and by the enemy at once in his own time', () => {
     state.human = 'allies'
+    // With no port to bring her to, whatever her fires do.
+    state.bases = []
     abandon('zuiho')
     ship('zuiho').damage!.fire.fill(0.9)
     wait(50)
     expect(ship('zuiho').sunk).toBeUndefined()
-    wait(60)
+    wait(360)
     expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled/)
     expect(state.messages.some(message => message.kind === 'shipDisabled' && message.side === 'allies')).toBe(false)
   })
 
-  it('is finished off sooner with the enemy near', () => {
+  const enemyAt = (nmi: number): void => {
+    state.contacts.push({ id: 99, side: 'japan', taskForceId: 12345, position: { lat: AT.lat - nmi / 60, lon: AT.lon }, lastSeen: state.time, held: false, estimate: { count: 4 } } as unknown as SimState['contacts'][number])
+  }
+
+  it('is given up sooner with the enemy near, and sunk if there is time before he could come', () => {
     state.human = 'allies'
     abandon('zuiho')
     ship('zuiho').damage!.fire.fill(0.9)
-    state.contacts.push({ id: 99, side: 'japan', taskForceId: 12345, position: AT, lastSeen: state.time, held: false, estimate: { count: 4 } } as unknown as SimState['contacts'][number])
-    wait(55)
-    expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled/)
+    enemyAt(55)
+    wait(20)
+    expect(behind()!.disabled!.scuttleAt).toBeDefined()
+  })
+
+  it('is left where he could be on the ship standing by her before she could be sunk', () => {
+    state.human = 'allies'
+    abandon('zuiho')
+    ship('zuiho').damage!.fire.fill(0.9)
+    enemyAt(20)
+    wait(20)
+    const hulk = behind()!
+    expect(hulk).toMatchObject({ name: 'Zuiho, adrift', shipIds: ['zuiho'], disabled: { choice: 'leave' } })
+    expect(ship('zuiho').sunk).toBeUndefined()
+    // The destroyer that stood by her has gone home as a force of her own.
+    expect(state.taskForces.some(each => each !== hulk && each !== force && each.shipIds.length === 1)).toBe(true)
+  })
+
+  describe('that will not sink', () => {
+    /** She has been fired at with what there was, and it did nothing. */
+    const survive = (): TaskForce => {
+      abandon('zuiho')
+      wait(5)
+      const left = behind()!
+      const escort = ship(left.shipIds[1]!)
+      escort.tubes = classOf(world.data, escort.id)!.torpedoes.map(() => 0)
+      escort.rounds = classOf(world.data, escort.id)!.main.map((_, index) => (index === 0 ? 1 : 0))
+      expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'scuttle' }).ok).toBe(true)
+      wait(120)
+      return left
+    }
+
+    it('has the question put again, with what was tried', () => {
+      const left = survive()
+      expect(left.disabled!.scuttleAt).toBeUndefined()
+      expect(left.disabled!.tries).toMatchObject([{ means: 'guns', failed: true }])
+      expect(state.messages.filter(message => message.kind === 'shipDisabled').at(-1)!.detail).toMatch(/^She will not sink\. \d+ rounds/)
+      // With nothing left to sink her with, that is refused, and leaving her is not.
+      expect(disabledOutlook(state, world, left)!.refused).toMatchObject({ scuttle: expect.any(String) })
+      expect(disabledOutlook(state, world, left)!.refused.leave).toBeUndefined()
+    })
+
+    it('is left by a staff that has nothing more to sink her with', () => {
+      const left = survive()
+      wait(60)
+      expect(left.shipIds).not.toContain('zuiho')
+      expect(behind()!.disabled!.left).toBeDefined()
+    })
+  })
+
+  describe('left adrift', () => {
+    const leave = (): TaskForce => {
+      abandon('zuiho')
+      wait(5)
+      const left = behind()!
+      expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'leave' }).ok).toBe(true)
+      return behind()!
+    }
+
+    it('drifts, takes no orders, and asks nothing more', () => {
+      const hulk = leave()
+      const { position } = hulk
+      const asked = state.messages.filter(message => message.kind === 'shipDisabled').length
+      wait(600)
+      expect(hulk.position).not.toEqual(position)
+      expect(state.messages.filter(message => message.kind === 'shipDisabled')).toHaveLength(asked)
+      expect(applyCommand(state, world, 'japan', { type: 'SetRoute', taskForceId: hulk.id, destination: { lat: -4, lon: 155 } })).toMatchObject({ ok: false })
+      expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: hulk.id, decisionId: hulk.disabled!.id, choice: 'scuttle' })).toMatchObject({ ok: false })
+    })
+
+    it('can be gone back for: ships that join her lie by her, and she can be towed', () => {
+      const hulk = leave()
+      const other = state.taskForces.find(each => each !== hulk && each !== force)!
+      wait(30)
+      expect(cannotJoin(state, other, hulk)).toBeUndefined()
+      joinTaskForces(state, world, other, hulk)
+      wait(5)
+      expect(hulk.disabled!.left).toBeUndefined()
+      expect(hulk.name).toBe('Zuiho, disabled')
+      expect(state.messages.at(-1)!.kind).toBe('shipDisabled')
+      expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: hulk.id, decisionId: hulk.disabled!.id, choice: 'tow' })).toEqual({ ok: true })
+    })
+
+    it('is fired on by the enemy\'s warships that come on her, to sink her, with no action fought', () => {
+      const hulk = leave()
+      state.taskForces = [hulk]
+      const enemy = benchState(world, 3, state.time, [{ side: 'allies', name: 'Finders', position: AT, heading: 0, speedKnots: 0, ships: ['fletcher', 'nicholas'] }])
+      const found = { ...enemy.taskForces[0]!, id: state.nextId++ }
+      for (const each of enemy.ships) each.taskForceId = found.id
+      state.ships = [...state.ships, ...enemy.ships]
+      state.taskForces.push(found)
+      state.contacts.push({ id: 98, side: 'allies', taskForceId: hulk.id, level: 'identified', by: 'visual', firstSeen: state.time, lastSeen: state.time, held: true, position: AT, estimate: { count: 1 } } as SimState['contacts'][number])
+      updateEngagements(state, world)
+      expect(state.engagements).toHaveLength(0)
+      wait(5)
+      expect(ship('zuiho').damage!.finishing).toMatch(/^Found adrift and sunk by (Fletcher|Nicholas)$/)
+      wait(60)
+      // A torpedo a look, and then shells, out of the finders' own; and if she is still afloat they go on their way.
+      expect(enemy.ships.flatMap(each => each.tubes ?? []).reduce((sum, count) => sum + count, 0)).toBeLessThan(10)
+      expect(hulk.disabled!.finders!.shots).toMatchObject([{ means: 'torpedoes', fired: 4 }, { means: 'guns' }])
+    })
+
+    it('has her men taken off first, where they are still aboard', () => {
+      const { model } = modelOf(world.data, 'zuiho')!
+      const damage = ensureDamage(ship('zuiho'), model)
+      for (const system of model.systems) if (system.kind === 'boiler') damage.systems[system.index] = 0
+      wait(5)
+      const left = behind()!
+      expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'leave' }).ok).toBe(true)
+      wait(25)
+      expect(damage.abandoned).toBeUndefined()
+      wait(5)
+      expect(damage.abandoned).toBeDefined()
+      expect(behind()!.shipIds).toEqual(['zuiho'])
+    })
+  })
+
+  it('is sunk by her own sea valves where nothing by her can fire on her', () => {
+    const { model } = modelOf(world.data, 'zuiho')!
+    const damage = ensureDamage(ship('zuiho'), model)
+    for (const system of model.systems) if (system.kind === 'boiler') damage.systems[system.index] = 0
+    force.shipIds = ['zuiho']
+    state.taskForces = [force]
+    state.human = 'allies'
+    state.bases = []
+    wait(240)
+    expect(ship('zuiho').sunk!.how).toBe('Scuttled by her own crew')
+  })
+
+  it('sinks or floats as the hulks of the record did: Akagi soon, and Hornet not for hours', () => {
+    const runs = (id: string) => Array.from({ length: 12 }, (_, seed) => runScuttle(world, SCUTTLE_CASES.find(each => each.id === id)!, seed + 1)).filter(run => !run.goneBefore)
+    const middle = (id: string): number => runs(id).map(run => run.hours ?? Infinity).sort((a, b) => a - b)[Math.floor(runs(id).length / 2)]!
+    expect(middle('akagi')).toBeLessThan(2)
+    // Mustin and Anderson ceased fire on her two and a half hours after they began, and she was still afloat.
+    expect(middle('hornet')).toBeGreaterThan(2.5)
+    expect(runs('hornet').some(run => run.failed > 0)).toBe(true)
   })
 
   describe('still manned, with no machinery left', () => {
@@ -136,7 +288,7 @@ describe('a disabled ship', () => {
       wreck('zuiho')
       wait(50)
       expect(ship('zuiho').damage!.abandoned).toBeUndefined()
-      wait(60)
+      wait(360)
       expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled by /)
     })
 

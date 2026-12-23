@@ -40,10 +40,12 @@ import type { LandMask } from './world/landMask.ts'
  * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
  * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
  * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
- * its water and its hunger, and the men each side has had taken prisoner; 48: when ships bound for a base were last stopped); a save from another format is refused,
- * not converted.
+ * its water and its hunger, and the men each side has had taken prisoner; 47: a hulk sunk by torpedoes, guns or sea valves that
+ * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
+ * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
+ * stopped); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 48
+export const STATE_FORMAT = 49
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -232,6 +234,12 @@ export interface ShipDamage {
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true
+  /** Of the shells and torpedoes that have hit her, those her own side fired to sink her. */
+  ownHits?: { shells: number; torpedoes: number }
+  /** Her sea valves were opened to sink her. */
+  seaValves?: true
+  /** Who is sinking her, while it is being done to a hulk, as her loss is told: "Scuttled by Mustin". */
+  finishing?: string
   /** Since when all but a salvage party have been off her: she is still her side's, with fewer hands. */
   salvageParty?: SimTime
   /** When her side was last told she had been hit, and whether it has been told she is crippled. */
@@ -434,6 +442,10 @@ export interface BaseState {
   suppliesTons: number
   /** Merchant ships lying there, by class: a count, until a convoy takes them to sea. */
   shipping: Record<string, number>
+  /** Those of the home trade lying in port after a voyage, and when each lot can sail again (`logistics/trade.ts`). */
+  turning?: { classId: string; count: number; until: SimTime }[]
+  /** At a port whose country uses supplies: the tons its forces have drawn there that aren't yet counted in what the country uses (`logistics/supply.ts`). */
+  drawn?: number
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
   ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true; /** They came by road, from this base, which feeds them and which they go back to. */ byRoad?: string }

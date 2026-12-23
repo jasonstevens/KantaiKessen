@@ -26,6 +26,7 @@ describe('the forces list\'s groups', () => {
 
   it('puts a convoy, or a force with merchant ships and no carrier, among the convoys and escorts', () => {
     expect(forceGroup(force(['destroyer'], { from: 'a', to: 'b' }))).toBe('convoy')
+    expect(forceGroup(force(['cargoShip', 'escort'], { from: 'a', to: 'b', trade: 'cargo' }))).toBe('trade')
     for (const merchant of merchants) {
       expect(forceGroup(force([merchant]))).toBe('convoy')
       expect(forceGroup(force(['submarine', merchant]))).toBe('convoy')

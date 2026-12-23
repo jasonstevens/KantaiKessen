@@ -139,6 +139,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   base.suppliesTons -= carried
   const pressed = base.ashore?.ordered
   base.shipping = {}
+  delete base.turning
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.
   base.oilTons = Math.round(base.oilTons / 2)
   // And a garrison that has a field in use blows it up before it goes; one with nobody at it falls as it is.

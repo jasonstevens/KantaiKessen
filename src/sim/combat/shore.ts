@@ -51,6 +51,9 @@ export function yardsOff(world: World, baseId: string, from: Position): number {
   return record ? Math.max(NEAREST_YARDS, distanceNmi(record.marker ?? record.position, from) * YARDS_PER_NMI) : Infinity
 }
 
+/** No coast gun reaches this far (120,000 yards), so forces further off are not measured, in degrees of latitude. */
+const FURTHEST_DEGREES = 1
+
 /** The guns of a base that fire on ships and work. */
 const coastGuns = (state: SimState, world: World, base: BaseState): Battery[] => gunsOf(state, world, base).filter(each => each.record.role !== 'antiAircraft' && each.working > 0)
 
@@ -185,8 +188,9 @@ export function minuteOfShore(state: SimState, world: World): void {
     const base = state.bases.find(each => each.id === id)
     const record = world.data.bases[id]
     if (!base || !record) continue
+    const { lat } = record.marker ?? record.position
     const near = state.taskForces
-      .filter(taskForce => taskForce.side !== base.side && taskForce.shipIds.length > 0)
+      .filter(taskForce => Math.abs(taskForce.position.lat - lat) < FURTHEST_DEGREES && taskForce.side !== base.side && taskForce.shipIds.length > 0)
       .map(taskForce => ({ taskForce, yards: yardsOff(world, id, taskForce.position) }))
       .sort((a, b) => a.yards - b.yards || a.taskForce.id - b.taskForce.id)
     if (near.length === 0) continue

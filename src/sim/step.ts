@@ -1,4 +1,4 @@
-import { dayOfWar } from './war/score.ts'
+import { dayOfWar } from './war/ending.ts'
 import { dayOfOrdersAshore } from './ai/ashore.ts'
 import { hourOfContest } from './ai/contest.ts'
 import { dayOfEstimates, hourOfEstimates } from './ai/estimate.ts'
@@ -33,6 +33,7 @@ import { hourOfFuel, submergedKnots } from './logistics/fuel.ts'
 import { hourOfFuelWatch } from './logistics/reach.ts'
 import { hourOfRendezvous } from './logistics/rendezvous.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
+import { dayOfTrade } from './logistics/trade.ts'
 import type { SimState, World } from './state.ts'
 import { dayOfAdmirals, hourOfAdmirals } from './unit/admiral.ts'
 import { hourOfFleets } from './unit/fleetCommand.ts'
@@ -123,6 +124,7 @@ function theatre(state: SimState, world: World): void {
       dayOfSurrender(state, world)
       dayOfEstimates(state, world)
       dayOfConvoys(state, world)
+      dayOfTrade(state, world)
       dayOfPatrols(state, world)
       dayOfRebuilds(state, world)
       dayOfAirArrivals(state, world)
@@ -145,6 +147,7 @@ function openingDay(state: SimState, world: World): void {
   for (const taskForce of state.taskForces) if (taskForce.mission && staffRunsOperations(state, taskForce.side)) taskForce.staff = true
   dayOfEstimates(state, world, false)
   dayOfConvoys(state, world)
+  dayOfTrade(state, world)
   dayOfPatrols(state, world)
   dayOfAdmirals(state, world)
   dayOfTheatre(state, world)

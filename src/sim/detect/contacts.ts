@@ -13,6 +13,7 @@ import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { nearbyOf } from '../world/nearby.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
 import { sightedAgain } from './claims.ts'
@@ -68,6 +69,8 @@ export const LOST_AFTER_SECONDS = 900
 export const FORGOTTEN_AFTER_SECONDS = 72 * 3600
 /** Nothing is sighted or found by radar further off than this, in degrees of latitude, so pairs further apart are skipped. */
 export const FURTHEST_DEGREES = 0.6
+/** The same in degrees of longitude for any place within that of a latitude, with a tenth over: a cheap test before the distance is worked out. */
+const furthestDegreesEast = (lat: number): number => (FURTHEST_DEGREES * 1.1) / Math.max(0.01, Math.cos(((Math.min(89, Math.abs(lat)) + FURTHEST_DEGREES) * Math.PI) / 180))
 
 /** A reported position is off by up to this share of the range it was reported from. */
 const POSITION_ERROR: Record<ContactLevel, number> = { detected: 0.08, classified: 0.03, identified: 0.01 }
@@ -159,11 +162,15 @@ interface Sighting {
  * The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. `glow`: it is
  * fighting by night, so its gunfire, searchlights, fires or star shell show from further than its ships would.
  */
-function sight(state: SimState, side: Side, observers: Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
+function sight(state: SimState, side: Side, observers: readonly Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
   let best: Sighting | undefined
   let conditions: { light: ReturnType<typeof lightAt>; weather: ReturnType<typeof weatherAt> } | undefined
+  const { lat, lon } = target.position
+  const furthestEast = furthestDegreesEast(lat)
   for (const observer of observers) {
-    if (Math.abs(observer.position.lat - target.position.lat) > FURTHEST_DEGREES) continue
+    if (Math.abs(observer.position.lat - lat) > FURTHEST_DEGREES) continue
+    const east = Math.abs(observer.position.lon - lon)
+    if (east > furthestEast && 360 - east > furthestEast) continue
     const rangeNmi = distanceNmi(observer.position, target.position)
     if (rangeNmi > FURTHEST_DEGREES * 60) continue
     conditions ??= { light: lightAt(state.time, target.position), weather: weatherAt(state.seed, state.time, target.position) }
@@ -206,17 +213,19 @@ function estimateOf(state: SimState, world: World, target: TaskForce, level: Con
 export function detect(state: SimState, world: World): void {
   const ships = shipsById(state)
   for (const side of SIDES) {
-    const observers = observersOf(state, world, side)
+    const observing = nearbyOf(observersOf(state, world, side), FURTHEST_DEGREES, furthestDegreesEast)
     for (const target of state.taskForces) {
-      if (target.side === side) continue
+      // A boat that is down is not seen.
+      if (target.side === side || target.submerged) continue
+      const observers = observing(target.position)
+      if (observers.length === 0) continue
       const types = Object.keys(typesOf(world.data, target)) as ShipType[]
       if (types.length === 0) continue
-      // A boat that is down is not seen.
       let glows: boolean | undefined
       const glow = (): boolean => (glows ??= glowing(state, target.shipIds.flatMap(id => ships.get(id) ?? []), target.position))
-      const sighting = target.submerged ? undefined : sight(state, side, observers, target, types, glow)
-      let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
+      const sighting = sight(state, side, observers, target, types, glow)
       if (!sighting) continue
+      let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       // An aircraft's report is out by its own navigation as well: more the further it has flown.
       const flown = sighting.flight ? distanceNmi(homeInfo(state, world, sighting.flight.home)?.position ?? sighting.flight.position, sighting.flight.position) : 0
       const error = sighting.rangeNmi * POSITION_ERROR[sighting.level] + (sighting.flight ? 5 + 0.04 * flown : 0)

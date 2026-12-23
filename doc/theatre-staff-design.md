@@ -2022,7 +2022,10 @@ Each has the answer this document took, so the build can start; a different answ
     `doc/verification.md`.
 25. The ranges of section 8 are what to expect, not targets to tune to.
 
-### 9.3 Open: the score the player sees
+### 9.3 Settled: the score the player saw
+
+**Settled 23 December 2026:** the user took the score out of the game (`doc/simulation/war.md`). "War" still counts only the enemy ships seen
+to sink, and says so beside history's figure. What follows is the question as it was put.
 
 While a war goes on "War" counts the enemy ships the player's side saw sink, and sets them against all that history sank. So
 each side is shown too low, by 56 to 88 points for Japan after 600 days in the three wars measured, and jumps up on the last day. Nothing was

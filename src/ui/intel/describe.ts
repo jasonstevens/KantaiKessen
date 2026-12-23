@@ -82,7 +82,7 @@ export function describeMessage(message: MessageView): string {
     case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${message.detail ? ` as ${message.detail}` : ''}.`
     case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
     case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${message.detail ? ` as ${message.detail}` : ''}.`
-    case 'shipDisabled': return `${message.detail ?? 'A ship is disabled.'} Sink her, take her in tow, or stand by her.`
+    case 'shipDisabled': return `${message.detail ?? 'A ship is disabled.'} Take her in tow, stand by her, sink her or leave her.`
     case 'shipRunningDry': return `${message.taskForceName}: ${message.detail ?? 'a ship is running dry.'} Leave her with an escort to wait for oil, take her in tow, or slow so she can be fuelled.`
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
     case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}${message.detail ? ` ${message.detail}` : ''}.`

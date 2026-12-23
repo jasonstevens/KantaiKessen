@@ -191,7 +191,7 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
               </select>
             </label>
             <h3>How he will fight</h3>
-            <dl className="war-score">
+            <dl className="figure-list">
               <dt>Breaks off below</dt><dd>{Math.round(admiral.doctrine.retireRatio * 100)}% of the enemy's strength</dd>
               <dt>By night</dt><dd>{admiral.doctrine.night === 'seek' ? 'Seeks action' : admiral.doctrine.night === 'avoid' ? 'Avoids action' : 'As by day'}</dd>
               <dt>Seeks carrier battle at</dt><dd>{Math.round(admiral.doctrine.seekOdds * 100)}% of the enemy's carriers</dd>
@@ -219,7 +219,7 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
       )}
       {tab === 'character' && (
         <section aria-label="Character">
-          <dl className="war-score">
+          <dl className="figure-list">
             <dt>Aggression</dt><dd>{admiral.traits.aggression}: {TRAIT_WORDS[admiral.traits.aggression]}</dd>
             <dt>Prudence</dt><dd>{admiral.traits.prudence}: {TRAIT_WORDS[admiral.traits.prudence]}</dd>
             <dt>Nerve</dt><dd>{admiral.traits.nerve}: {TRAIT_WORDS[admiral.traits.nerve]}</dd>

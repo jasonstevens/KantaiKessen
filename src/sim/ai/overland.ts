@@ -7,7 +7,7 @@ import { foughtFor } from '../land/targets.ts'
 import { menOf, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, March, SimState, Troops, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { PORT_POINTS } from '../war/score.ts'
+import { PORT_WORTH } from '../war/ending.ts'
 import { MEN_FOR_EACH_OVERDUE, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, notePlan } from './plans.ts'
 import { DETACH_ABOVE, FEWEST_MEN, LEAD_SECONDS, aims, couldBringBack, keptAt, nameOf } from './theatre.ts'
@@ -141,8 +141,8 @@ function beyond(state: SimState, world: World, side: Side, aim: string): Set<str
   return chain
 }
 
-/** What a base counts for, by its port: as the war's score has it. */
-const pointsOf = (world: World, base: BaseState): number => PORT_POINTS[world.data.bases[base.id]?.port ?? 'anchorage']
+/** What a base counts for, by its port. */
+const worthOf = (world: World, base: BaseState): number => PORT_WORTH[world.data.bases[base.id]?.port ?? 'anchorage']
 
 /**
  * What a base is to keep, in men of the first quality, when men are asked of it for another. For one that counts for less
@@ -150,7 +150,7 @@ const pointsOf = (world: World, base: BaseState): number => PORT_POINTS[world.da
  * on if the fight there is lost, and against what he could land on it by sea. It isn't stripped to hold a lesser place.
  */
 function guardFor(state: SimState, world: World, side: Side, from: BaseState, other: BaseState): number {
-  if (pointsOf(world, from) <= pointsOf(world, other)) return 0
+  if (worthOf(world, from) <= worthOf(world, other)) return 0
   return Math.max(threatByRoad(state, world, side, from), couldBringBack(state, world, side, from) / MEN_FOR_EACH_OVERDUE)
 }
 

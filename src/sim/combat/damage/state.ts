@@ -291,9 +291,10 @@ export function shipPosition(state: SimState, ship: ShipState): Position | undef
 }
 
 /** A ship goes down: she leaves her task force and both sides are told what they saw. */
-export function sinkShip(context: Context, ship: ShipState, how: string): void {
+export function sinkShip(context: Context, ship: ShipState, cause: string): void {
   const { state, world } = context
   if (ship.sunk) return
+  const how = ship.damage?.finishing ?? cause
   const position = { ...(shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position) ?? { lat: 0, lon: 0 }) }
   ship.sunk = { time: state.time, position, how }
   // The men aboard go with her: all who are left, or the fifth of them who were her salvage party.

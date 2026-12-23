@@ -132,7 +132,9 @@ export interface TaskForce {
   /** What its ships carry, and what they could when it was loaded: a ship lost since has taken her share with her. */
   cargo?: Cargo
   /** A convoy the staff runs: where it loaded, where it is bound, whether it is fuelling there after unloading, and whether it is coming back. */
-  convoy?: { from: string; to: string; back?: boolean; topUp?: true }
+  convoy?: { from: string; to: string; back?: boolean; topUp?: true; /** It is in its country's trade (`logistics/trade.ts`): on a voyage with a cargo and back, or light on its way to where one waits. */ trade?: 'cargo' | 'light' }
+  /** A convoy making for a port to lie there till a typhoon has passed, or lying there (`ai/weatherAvoid.ts`). */
+  sheltering?: { base: string }
   /** A submarine's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is to leave it, and `then` where she goes on to. */
   patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean; leaves?: number; then?: { centre: Position; leaves?: number } }
   /** When a submarine force last attacked: it is held down for a while after. */
@@ -204,12 +206,33 @@ export interface Tow {
 
 /** One per line, in name order. */
 export const DISABLED_CHOICES = [
+  'leave',
   'scuttle',
   'standBy',
   'tow',
 ] as const
 
 export type DisabledChoice = (typeof DISABLED_CHOICES)[number]
+
+/** What a hulk is sunk with. One per line, in name order. */
+export type ScuttleMeans =
+  | 'guns'
+  | 'seaValves'
+  | 'torpedoes'
+
+/** One go at sinking a hulk (`combat/scuttling.ts`). */
+export interface ScuttleTry {
+  means: ScuttleMeans
+  /** The side of her that is fired at. */
+  from: 'port' | 'starboard'
+  /** Torpedoes or rounds fired, and how many of them went off. */
+  fired: number
+  worked: number
+  /** When the last was fired, or when open sea valves will have filled her. */
+  last: SimTime
+  /** She was still afloat an hour after. */
+  failed?: true
+}
 
 /** A ship lying disabled that this force is with, and what is being done with her (`combat/disabled.ts`). */
 export interface DisabledShip {
@@ -222,8 +245,18 @@ export interface DisabledShip {
   /** Its side has been asked. */
   told?: true
   choice?: DisabledChoice
-  /** When she will be sunk, once that is ordered. */
+  /** When the first shot is fired at her, or her sea valves are opened, once she is ordered sunk. Gone if she will not sink. */
   scuttleAt?: SimTime
+  /** Men of hers were still aboard when she was ordered sunk, and can open her sea valves. */
+  crewAboard?: true
+  /** The goes there have been at sinking her, the latest last. */
+  tries?: ScuttleTry[]
+  /** When the last of her men will be off her and she is left, once that is ordered. */
+  leaveAt?: SimTime
+  /** Since when she has been adrift with nobody aboard or by her. */
+  left?: SimTime
+  /** Those who came on her adrift, and what they have fired at her. */
+  finders?: { taskForceId: number; shots: ScuttleTry[] }
 }
 
 /** One per line, in name order. */

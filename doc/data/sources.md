@@ -936,9 +936,11 @@ or protected tanks, as TAIC found.
   went in one force and together, from Wikipedia's orders of battle and articles on the battles, read that day and named in each file.
   Judgement or memory, marked in the notes: the day of Japan's change of 1944, that American groups of two held to November
   1943, the destroyers of an American group in late 1943 and of the British force. Germany's is a placeholder.
-- **How each navy guarded its merchant shipping** (`shippingPractice/`, 8 files, 22 December 2026): one file a navy and
+- **How each navy guarded its merchant shipping** (`shippingPractice/`, 12 files, 22 and 23 December 2026): one file a navy and
   date. Japan's change of 15 November 1943 is from the interrogation of Captain Oi (USSBS, Nav No. 11). The numbers of
-  escorts are judgement, and no source was opened for any other navy.
+  escorts are judgement, and no source was opened for any other navy. The ships in a sailing are sourced for Japan from July
+  1943 (Wikipedia on the Hi and Take Ichi convoys) and judgement otherwise. `tradeShare` is worked out from the Survey's Report 54: the
+  civilians' tons in service over all of Japan's.
 - **Air units that arrive** (`airUnits/`, 134 units; 79 of them from memory on 6 December 2026, sourced and 55 added
   on 22 December 2026). 21 have their day, base and strength on record, 99 lack some of it and say what, and 14 are
   still wholly from memory: eight of the Japanese army's sentai and brigades, the R Area Air Force's two, VMSB-141,
@@ -993,7 +995,19 @@ or protected tanks, as TAIC found.
 
 ## Step 8: stocks, rebuilds and stations
 
-- **Base oil and supplies** (`oil`, `suppliesPerDay` on 53 bases): from memory, with no source open: UNSURE. They
+- **The home islands' trade** (`home`, `suppliesFromTheGround` and `suppliesPerDay` on 24 bases, 23 December 2026). Read for it, all of the United States
+  Strategic Bombing Survey but the last:
+  - Report 54, "The War Against Japanese Transportation": imports by commodity and origin (Figure 18), ships in service and tons moved
+    (Figure 2), and who had the ships on 1 December 1941. 19.4 million tons came in 1942.
+  - Report 53, "The Effects of Strategic Bombing on Japan's War Economy": oil used in the inner zone (Table C-49), made in it and in the south
+    (Table 20), and the iron ore in store.
+  - "Coals and Metals in Japan's War Economy": Hokkaido's coal by sea, coal in store, the mines' output.
+  - The Pacific War Online Encyclopedia, "Oil": the needs of Japan's Army, Navy and civilians.
+  - **Sourced:** what each country sent in 1942 (1943 for the Philippines, Malaya and the East Indies), the sum the home ports use, and the oil the
+    country used beside the Navy, by its share of the needs. **Judgement:** which port stands for which part of a country, how the use is shared
+    among the home ports, and the rate each unloads at (`fix: "estimated"`).
+    The seven home ports' own `suppliesPerDay`, from memory, are gone: what the forces draw there is part of that use.
+- **Base oil and supplies** (the rest of `oil` and `suppliesPerDay`): from memory, with no source open: UNSURE. They
   are still so on 22 December 2026. They are of the right order (Palembang's fields far above Tarakan's, Pearl
   Harbor's tank farm) and no better.
 - **Rebuilds** (`rebuilds` on 17 ships, 7 December 2026): the day each is open from, the days it takes and its
@@ -1387,6 +1401,10 @@ Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, a
   game's land mask by `scripts/buildLandRoutes.ts` (`fix: "generated"`). A road's number of big rivers is counted only where a page names them.
 - **Whether an army surrenders** (`src/data/surrenderPractice/`, by navy and day), and the share of a beaten force's men
   taken: Wikipedia's articles on the battles each file names. That a share marks a change from a day is a judgement, and says so.
+- **Men taken prisoner in history** (`src/data/prisoners/`, 31 files, 23 December 2026): the English Wikipedia's articles on the battles each file
+  names, every one opened that day, and only where the page gives a figure and a day can be put to it. Where a page has two figures the file says which
+  was taken. Civilians and, where a page tells them apart, labourers are left out. Looked for and not found: Timor, the southern Philippines
+  and the south of Sumatra. Burma's figures there join the missing or the Chinese to the prisoners, and are not used.
 - **Water from outside** (`water` in a base's file): Singapore and Hong Kong, only where a page says that the
   place's water lay beyond what its garrison held or failed under attack.
 - **Bataan, Canton and Moulmein** are bases for the armies that marched from or fell back to them, each with its sources in its file; the

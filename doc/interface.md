@@ -224,7 +224,7 @@
     another base or ship (`doc/simulation/air.md`).
   - Base: facilities, stores, air groups, ships in port, the repair queue, garrison.
   - Intelligence: contacts, the enemy's known order of battle, sinkings claimed and confirmed.
-  - War: losses, bases, score against history.
+  - War: bases, ships lost and prisoners, beside history.
 - **Messages (bottom)** (`src/ui/shell/MessageLog.tsx`; the user's call, 5 December 2026): a strip across the
   foot of the window, under the forces tree and the chart, with the latest message and how many are unread ("Damage", "Air", "Contacts" and "Other"). "All
   messages", or a count, lifts the whole log over the chart, by day, with a button for each group and how many it
@@ -429,9 +429,12 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
 - **Ship lists** note a damaged ship's state, and a decision waiting.
 - **"Intelligence"** lists "Ships lost".
 - **"War"** in the top bar opens the war beside history in the context panel: bases each side holds, "Your
-  ships lost" and "Enemy ships sunk" by type, each under "This war" and "In history", and "Against history"
-  with the score for "Bases", "Ships" and together, and the result "As it stands" (`doc/simulation/war.md`).
-  When the war ends, "The war is over" says how, with the result, "New war" and "Close"; "Close" opens "War".
+  ships lost" and "Enemy ships seen to sink" by type, and "Taken prisoner", each under "This war" and "In history"
+  on the same date. Its first line says what it is for. While the war is on, a line under the enemy's ships says that
+  only those seen to sink are counted, beside all he lost in history; once it is over they are all counted, under "Enemy ships sunk".
+  There is no score, result or grade (the user's decision, 23 December 2026: `doc/simulation/war.md`).
+  When the war ends, "The war is over" says how, and gives beside history the day it ended, the bases each side holds, the
+  carriers and battleships each has lost and the men taken, with "New war" and "Close"; "Close" opens "War".
 - **Messages and alerts:** battle begins and ends, ship hit (at most one every five minutes a ship), ship
   crippled, captain's decision needed, ship sunk and enemy ship sunk. A message about a ship opens her panel.
 
@@ -738,6 +741,8 @@ From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spe
 - **Stocks** gives "Supplies last" (at the last week's flying) and "Unloading" (tons a day, and over what). A flotilla that
   can carry men has "Troops (men)" beside "Supplies (tons)", and "Land on …" among its places when an enemy base is within
   half its endurance.
+  A home port has "The country uses" (tons of oil and supplies a day, counted in "Supplies last"), and a resource port "For the home islands" (tons a
+  day). Merchant ships in port between voyages are counted under the rest (23 December 2026).
 - **Garrison** has the table of guns and the ground; **Air operations** the fields in use and being built, and the
   room on them.
 - **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
@@ -759,7 +764,7 @@ From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spe
   "Cut off: ships can't get through. None for 28 days." or "Cut off: 4 days of supplies, no ship for 28 days."
 - **Alerts**, in "Bases and landings": an army has come before a base, a garrison has fallen back, bridges blown, water cut, a
   garrison has surrendered with how many and why.
-- **"War"** shows the men taken prisoner on each side.
+- **"War"** shows the men taken prisoner on each side, beside history's where a figure is on record.
 
 ## Step 8 as built
 
@@ -1041,11 +1046,14 @@ apart (`src/ui/shell/ForcesTree.tsx`, the grouping in `src/ui/shell/forceGroups.
 
 - The task forces at sea are in groups, in this order, each a list that can be closed, with its count, open as the
   war opens, and left out when it has nothing in it: "Carrier forces", "Surface forces", "Convoys and escorts",
-  "Submarines". Then "Air groups", "Ships in port" and "Outside the theatre" (closed until wanted, as before).
+  "Submarines", "Home trade". Then "Air groups", "Ships in port" and "Outside the theatre" (closed until wanted, as before).
   - "Carrier forces": a task force with an aircraft carrier of any size (fleet, light or escort; a seaplane carrier
     doesn't count, my call).
   - "Submarines": a force of submarines only.
   - "Convoys and escorts": a convoy the staff runs, or a force with transports, cargo ships or tankers in it.
+  - "Home trade" (23 December 2026, my call): voyages of the home islands' trade, 70 or more of them for Japan. It is last, and closed as the
+    war opens, so that they don't bury the convoys.
+  - A convoy sheltering from a typhoon says so in its panel's Cargo section: "Sheltering: Lying at Shanghai till a typhoon has passed".
   - "Surface forces": every other.
   - A force that fits more than one goes to the first it fits of carriers, submarines only, convoys and escorts,
     surface (my call): a carrier escorting a convoy is a carrier force.
@@ -1179,11 +1187,13 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   destination to fuel a force"; and the nearest place to fuel. An order taken with a warning shows a card
   "Order given: short of fuel" in the alerts. The alerts "Ship running dry" (stops the clock as installed, for the
   player's own forces) and "Task force short of fuel" (Movement) carry the same buttons.
-- **A disabled ship (22 December 2026).** On the card of the force lying by her, in the same style as a ship running dry:
-  "{ship} lies disabled. Unanswered by {time} GMT, the staff will decide.", with "Tow her with {ship} at {n} knots",
-  "Stand by her and help fight her damage" and "Take off her men and sink her". The tow button is greyed, with why under
-  it, while she can't be towed. Under tow the card offers "Cast off the tow and stand by her" and the sinking. The alert
-  "Ship disabled" carries the same buttons. The rules are in `doc/simulation/damage.md`, "Ships disabled".
+- **A disabled ship (22 December 2026; four choices, 23 December).** On the card of the force lying by her: "{ship} lies
+  disabled. Unanswered by {time} GMT, the staff will decide."; then what is known of the enemy ("Enemy warships 45 nmi off, seen 30 min
+  ago: they could be here in 55 min."); then four buttons, always the same four in the same places, "Tow her", "Stand by her", "Sink her" and "Leave her",
+  each with a line beside it: the ship that would tow her, the port and the hours; the torpedoes it would take of those there are, the minutes, and
+  that she may not sink; and "The enemy could be here first" where he could. A choice that can't be made is greyed with why in place of its line.
+  While she is being sunk the card counts what has been fired, and she can still be left. The alert "Ship disabled" has a button for
+  each choice that can be made, with its cost ("Sink her: 4 torpedoes, 45 min"). The rules are in `doc/simulation/damage.md`, "Ships disabled".
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
   longest radius among its striking squadrons) and radar (pale blue dotted, "Radar {n} nmi"); a base with fighters
   and no strikers shows "Fighter radius {n} nmi" instead. A ring with nothing behind it is left out. The enemy's

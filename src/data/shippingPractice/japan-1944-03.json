@@ -1,0 +1,20 @@
+{
+  "navy": "japan",
+  "from": "1944-03-01",
+  "escortsMost": 4,
+  "routesByLosses": true,
+  "shipsPerSailing": {
+    "least": 10,
+    "most": 20
+  },
+  "tradeShare": {
+    "oil": 0.5,
+    "supplies": 0.33
+  },
+  "sources": [
+    "United States Strategic Bombing Survey, Interrogations of Japanese Officials, Nav No. 11, Captain Atsushi Oi (https://www.ibiblio.org/hyperwar/AAF/USSBS/IJO/IJO-11.html): the Combined Escort Fleet was organised on 15 November 1943; its convoys were moved between routes as losses were met on them.",
+    "Wikipedia, \"Take Ichi convoy\" (https://en.wikipedia.org/wiki/Take_Ichi_convoy): after February 1944 convoys were made large, of ten to twenty ships.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 2: 1.45 million gross tons of civilian cargo ships in service in March 1944, 1.3 million in July."
+  ],
+  "notes": "Four escorts to a convoy is a judgement: the source gives no number. The trade's share of the cargo ships is the civilian ships in service over all there were at the date but the troopships, which here are transports (a quarter of the dry tonnage); and of that the two thirds (26.7 of 40.8 million tons moved in 1942) that brought in what this war has them carry. The rest worked the coasts."
+}

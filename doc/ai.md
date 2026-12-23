@@ -407,8 +407,18 @@ would come within 120 nmi of a storm's gales (and never nearer than 270 nmi of i
 tries courses away from the storm, 40° and 80° either side, to a point about 200 nmi beyond that, by sea, scores
 each by how close it would still pass and favours the storm's navigable semicircle (its left in the north, right in
 the south), and sends the force there and then on to where it was going. On the player's side, a force the staff
-runs that is turned away is told ("turned away from a typhoon in its path."). Forces the player commands are the
-player's to keep clear: the messages warn of each storm.
+runs that is turned away is told ("turned away from a typhoon in its path."), but not for a ship of the home islands' trade. A force already turned away is steered afresh
+every third hour (hourly until 23 December 2026, when it was half the time a war with a storm took).
+
+Convoys, both sides' and the trade's, put into port instead (23 December 2026; Claude's rule). One that would be
+turned away makes for the nearest harbour or fleet base of its side's that is within a day's sail, that it can reach
+without meeting the storm's gales. It lies there, sheltered as ships in port are, and looks every third hour whether
+it could sail for two days without coming near a storm; then it goes on by the safest way. With no such port it is
+turned away as a warship is. Before, ships in the East China Sea were steered round and round the storms of September:
+some bound from Shanghai to Moji were found off the Philippines, others out of fuel in the Sea of Japan, and 230 were
+at sea at once.
+
+Forces the player commands are the player's to keep clear: the messages warn of each storm.
 
 ### Carriers keep clear
 

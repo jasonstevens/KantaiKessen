@@ -21,9 +21,12 @@
     "tonsPerDay": 2500,
     "fix": "generated"
   },
+  "suppliesPerDay": 12000,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Muroran\" (https://en.wikipedia.org/wiki/Muroran): 42.317, 140.967, 2 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "United States Strategic Bombing Survey, \"Coals and Metals in Japan's War Economy\" (https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USAAF/United%20States%20Strategic%20Bombing%20Survey/USSBS%20Coals%20and%20Metals%20in%20Japan's%20War%20Economy.pdf): 7,329,000 tons of coal went by sea from Hokkaido to Honshu in 1941, 20,000 a day. United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit): it went from Hakodate, Muroran and Kushiro to Tokyo Bay, and from Otaru and Rumoi to the ports of the Japan Sea. The share of each is a judgement."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 1220 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }
