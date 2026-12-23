@@ -1718,8 +1718,22 @@ The recorded quarters are the yearly tons of `doc/submarine-design.md`, 3.1, spr
 - **Japan's fleet doesn't starve in port.** Its oil at home ends within 3% of what it was without the trade.
 - **Allied boats lost** are as few as they were.
 
-**Time.** `scripts/headless.ts`, seed 1, in billions of instructions, which other work on the machine doesn't change: 4 days from December 1941 400 before and 392 after; 6 days from June 1942
-442 and 485. Long wars took no more time from December, and 35 to 45% more from June (timed beside other work), where a fifth of the ships had been at sea before. Half of what the trade first
+**660 days from 8 December 1941**, seed 1, to 28 September 1943, on the same main:
+
+| | Before | After | Recorded |
+| --- | --- | --- | --- |
+| Landed at home in 1942, million tons | 0 | 16.7 | 19.4 |
+| In 1943 to 28 September | 0 | 11.0 | about 12 (16.4 in the year) |
+| Oil at home at the end, million tons | 3.6 | 2.4 | not found |
+| Sunk by submarines, thousand gross tons: 1942 | not kept apart | 714 | about 670 |
+| 1943, three quarters | not kept apart | 419 | about 1,125 |
+| Japanese merchant ships lost, and to submarines | 307, 86 | 421, 249 | |
+| Allied boats lost | 14 | 12 | |
+| Ships at sea on an average day of the last month | 24 | 145 | |
+| Standing on all losses at the end | 118 | 136 | |
+
+**Time.** `scripts/headless.ts`, seed 1, on main at `9632b5ce`, in billions of instructions, which other work on the machine doesn't change: 4 days from December 1941 413 before and 418 after; 6 days
+from June 1942 451 and 497. Long wars took no more time from December, and 35 to 45% more from June (timed beside other work), where a fifth of the ships had been at sea before. Half of what the trade first
 cost was the staff steering its ships round typhoons afresh every hour; that is now every third hour, and the trade waits in port. The rest is more forces to move, to look for and to route.
 
 **Still wrong**
@@ -1727,7 +1741,8 @@ cost was the staff steering its ships round typhoons afresh every hour; that is 
 - Home stores rise, from 4.0 to 7.2 million tons in 300 days, where Japan's iron ore in store fell. The home ports' 26,000 tons a day of war stores are from memory, come from nothing, and are not
   taken from what is landed.
 - Ore and coal count as supplies, so a resource port's garrison can live on what waits there.
-- Ships at sea rise to about 230 in September and October 1942 in all three seeds, with no more landed for it.
+- Ships at sea rise to about 230 in September and October 1942 in all three seeds. In the one looked at a typhoon in the East China Sea had turned dozens away, and some then went home the long
+  way round Japan. History's lay in port till it had passed.
 - Kyushu's coal and the Army's and Navy's own traffic are not sailed.
 
 ### Bases (22 December 2026)
