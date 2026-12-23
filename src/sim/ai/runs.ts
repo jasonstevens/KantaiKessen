@@ -2,7 +2,7 @@ import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
-import { shipCalled } from '../land/roads.ts'
+import { shipCalled, shipStopped } from '../land/roads.ts'
 import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
@@ -166,6 +166,7 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
     const hopeless = nmi > OFF_BASE_NMI && lightAt(state.time + (nmi / knots) * 3600, at).daylight >= 0.5
     if (why !== undefined || hopeless) {
       if (why !== undefined) tellPullingOut(state, world, taskForce, mission.base, why)
+      if (!mission.off) shipStopped(state, mission.base, side, 'turnedBack')
       turnBack()
     }
   }

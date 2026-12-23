@@ -5,9 +5,10 @@ import { tell } from '../detect/messages.ts'
 import { STARVING, addTroops, menOf, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, March, SimState, Troops, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
+import { type CutOff, cutOff, marchCutOff } from './cutOff.ts'
 import { FALLS, capture } from './invasion.ts'
 import { atCrossing } from './march.ts'
-import { isCutOff, lastShipAt, marchCutOff, pocketOf } from './roads.ts'
+import { pocketOf } from './roads.ts'
 import { foughtFor, lose } from './targets.ts'
 
 /**
@@ -75,18 +76,21 @@ function cannotGoOn(state: SimState, base: BaseState): string | undefined {
   return undefined
 }
 
-/** How long a side's men at a base have been without a ship, in words. */
-function cutOffFor(state: SimState, world: World, side: Side, base: BaseState): string {
-  const last = lastShipAt(state, side, base.side === side ? pocketOf(state, world, side, base.id) : [base.id])
-  return last <= state.startTime ? 'no ship since the war opened' : `no ship since ${dateOf(last)}`
+/** How a side's men are cut off, in words: how long without a ship, and whether none can get through or the supplies are running out. */
+function cutOffWords(base: BaseState, cut: CutOff): string {
+  const ship = cut.since === undefined ? 'no ship since the war opened' : `no ship since ${dateOf(cut.since)}`
+  if (cut.why === 'ships') return `${ship}, and none could get through`
+  if (base.waterCut !== undefined) return `${ship}, and no water`
+  const days = Math.floor(cut.daysLeft)
+  return `${ship}, and ${cut.daysLeft <= 0 ? 'no supplies' : days < 1 ? 'less than a day of supplies' : `${days} ${days === 1 ? 'day' : 'days'} of supplies`} left`
 }
 
 /** A garrison gives up, whole: its men are prisoners and its base goes to the enemy ashore there or at its water. */
-export function giveUp(state: SimState, world: World, base: BaseState, why: string): void {
+export function giveUp(state: SimState, world: World, base: BaseState, cut: CutOff, why: string): void {
   const side = base.side
   const men = menOf(base.garrison)
   const at = world.data.bases[base.id]?.position
-  const detail = `The garrison of ${nameOf(world, base.id)} has surrendered: ${figure(men)} men. It was cut off (${cutOffFor(state, world, side, base)}), and ${why}.`
+  const detail = `The garrison of ${nameOf(world, base.id)} has surrendered: ${figure(men)} men. It was cut off (${cutOffWords(base, cut)}), and ${why}.`
   state.prisoners[side] += men
   base.garrison = []
   const winner = other(side)
@@ -102,8 +106,9 @@ export function giveUp(state: SimState, world: World, base: BaseState, why: stri
 
 /** A beaten garrison, on a day it is attacked, gives up if its army does and it is cut off. Returns whether it did. */
 export function givesUpBeaten(state: SimState, world: World, base: BaseState): boolean {
-  if (!wouldGiveUp(state, world, base.garrison, base.side) || !isCutOff(state, world, base.side, base)) return false
-  giveUp(state, world, base, 'it was beaten')
+  const cut = wouldGiveUp(state, world, base.garrison, base.side) ? cutOff(state, world, base.side, base) : undefined
+  if (!cut) return false
+  giveUp(state, world, base, cut, 'it was beaten')
   return true
 }
 
@@ -161,10 +166,11 @@ export function dayOfSurrender(state: SimState, world: World): void {
     dayOfWater(state, world, base)
     const { ashore } = base
     // Men who have lost their base and hold out in the hills.
-    if (ashore?.fellBack && wouldGiveUp(state, world, ashore.troops, ashore.side) && isCutOff(state, world, ashore.side, base)) {
+    const inland = ashore?.fellBack && wouldGiveUp(state, world, ashore.troops, ashore.side) ? cutOff(state, world, ashore.side, base) : undefined
+    if (ashore && inland) {
       const men = menOf(ashore.troops)
       const at = world.data.bases[base.id]?.position
-      const detail = `The men who fell back inland from ${nameOf(world, base.id)} have surrendered: ${figure(men)} men. They had lost their base and were cut off (${cutOffFor(state, world, ashore.side, base)}).`
+      const detail = `The men who fell back inland from ${nameOf(world, base.id)} have surrendered: ${figure(men)} men. They had lost their base and were cut off (${cutOffWords(base, inland)}).`
       state.prisoners[ashore.side] += men
       delete base.ashore
       delete base.defence
@@ -173,7 +179,8 @@ export function dayOfSurrender(state: SimState, world: World): void {
     }
     if (menOf(base.garrison) === 0 || !enemyThere(state, base)) continue
     const why = cannotGoOn(state, base)
-    if (why && wouldGiveUp(state, world, base.garrison, base.side) && isCutOff(state, world, base.side, base)) giveUp(state, world, base, why)
+    const cut = why && wouldGiveUp(state, world, base.garrison, base.side) ? cutOff(state, world, base.side, base) : undefined
+    if (why && cut) giveUp(state, world, base, cut, why)
   }
   for (const march of [...state.marches]) {
     if (!march.beaten || state.bases.find(base => base.id === march.from)?.side === march.side || !wouldGiveUp(state, world, march.troops, march.side) || !marchCutOff(state, world, march) || hasRefuge(state, world, march)) continue

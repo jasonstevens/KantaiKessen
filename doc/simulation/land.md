@@ -89,7 +89,7 @@ the fighting ashore, and "it probably needs to be per base"; how it is described
 ## By road
 
 Built 23 December 2026: stage 1 of `doc/overland-design.md`, which has the record and the reasons (`src/sim/land/roads.ts`,
-`march.ts`, `surrender.ts`). The same rules serve both sides, and none draws a random number.
+`march.ts`, `cutOff.ts`, `surrender.ts`). The same rules serve both sides, and none draws a random number.
 
 - **Roads** join bases (`src/data/landRoutes/`), each with its miles, any part of it that is only a foot track, its big
   rivers, whether it has a railway, and whether it ends at water to cross. A road is open to a side that holds its other end
@@ -106,8 +106,14 @@ Built 23 December 2026: stage 1 of `doc/overland-design.md`, which has the recor
   losses. It blows the bridges behind it: the first army to follow waits three quarters of a day at each river and makes 12 miles a day.
   The bridges of the road its enemy came by are not blown, since he holds them.
 - **The ground is turned**, not stormed: men who came by road face a garrison that is not dug in, unless it has prepared works.
-- **Cut off** is having no road open to any port that a ship of the side's has called at in the last seven days. A
-  ship calls when it comes in, leaves, lands or embarks; one lying there doesn't, nor does a submarine alone.
+- **Cut off** (`src/sim/land/cutOff.ts`; the user's call, 23 December 2026) is no road open to any port that a ship of the side's has called at in the last
+  seven days, for one of two causes. A quiet base that no ship was sent to, with stores in hand, is not cut off.
+  - **Ships can't get through** to any port its roads lead to: in that week one bound there was sunk or turned back, or stores were held
+    because the enemy's airfields shut every way; or the staff holds a relief or a run there; or, with nothing on its way, it would hold a cargo ship and two
+    destroyers lying there for a day, by its own weighing of the enemy's heavy ships and aircraft in reach.
+  - **Its supplies are running out:** under seven days are left at what the base uses, or its water is cut.
+
+  A ship calls when it comes in, leaves, lands or embarks; one lying there doesn't, nor does a submarine alone.
 - **Giving up.** The commander on the spot decides; the player neither orders nor forbids it (the user's call, 23 December
   2026). It takes an army that does surrender (`src/data/surrenderPractice/`, by navy and day), a garrison that is cut off, an
   enemy at hand, and one of three causes: it is beaten; its water comes from outside (`water` in the base's file:

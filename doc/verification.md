@@ -1964,6 +1964,87 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### When a garrison is cut off (24 December 2026)
+
+The rule the user changed on 23 December 2026 (`overland-design.md`, 4.7): only where ships can't get through or supplies are running out,
+and not merely because no ship has called. `scripts/fallsWatch.ts`, before (`5b962396`) and after (`146a97cd`); 150 days from 8 December
+1941, seeds 1 to 6. The day each place fell to Japan, – where it stood.
+
+| | History | Before | After |
+| --- | --- | --- | --- |
+| Port Swettenham | 34 | 54, 55, 56, 51, 54, 26 | 56, 59, 55, –, 56, 24 |
+| Singapore | 69 | 83, 86, 85, 80, 83, 87 | 85, 88, 84, –, 86, 89 |
+| Hong Kong | 17 | 13 in all six | 13 in all six |
+| Manila | 25 | 37, 36, 36, 60, 37, 37 | 37, 36, 36, 37, 37, 37 |
+| Bataan | 122 | 122, –, 123, 67, 123, 124 | –, 124, 126, –, 117, 124 |
+| Corregidor | 149 | 138 in all six | 142, 138, 138, –, 138, 138 |
+| Moulmein | 54 | 66, 65, 68, 65, 67, 71 | 66, 67, 65, 68, 68, 69 |
+| Rangoon | 90 | –, 102, 88, 130, 88, 88 | 99, 103, –, –, 101, 102 |
+| Batavia | 87 | 78, 78, 98, 81, 79, 97 | 90, 90, 85, –, 77, 79 |
+| Surabaya | 90 | 111, 111, 96, 85, 112, 91 | 87, 99, 118, 85, 110, 115 |
+| Japan's bases against history's, mean of six, days 30, 60, 90, 120, 150 | 0 | -3, 1, -16, 12, -4 | -3, -3, -24, 5, -18 |
+| The same without seed 4 | 0 | -3, 1, -20, 11, -4 | -3, 0, -20, 16, -4 |
+
+The wars took 611 seconds of processor time each before and 613 after.
+
+**Seed 4 after went badly for Japan, and by chance.** Between days 37 and 48 it lost some 30 transports, tankers and cargo ships, and by day 50 most of its landings
+were waiting for men; Port Swettenham, Singapore, Bataan, Corregidor and Batavia all stood. No surrender was refused there: nobody besieged them, or the
+fight at Port Swettenham went the other way. As a control, the same war was begun again with every ship's tanks one, two and three
+thousandths emptier, to day 125: under the new rule Singapore fell in all three, on days 80, 83 and 76; under the old it fell on days 84 and 83 in two, and in the
+third Port Swettenham and Singapore stood.
+
+**Bataan stood in seed 1** because no Japanese came to it: on day 130 it was cut off by both causes, with no supplies, and no enemy ashore to give up to. In seed 2 before
+it stood too.
+
+Garrisons that gave up, the day and the men, – where none did:
+
+| | Before | After |
+| --- | --- | --- |
+| Wake | 9: 178, 19: 240, 9: 155, 19: 181, 9: 122, 9: 115 | 9: 178, 20: 14, 9: 155, –, 9: 122, – |
+| Hong Kong | 13,134 to 13,281 in all six | 13,142 to 13,281 in all six |
+| Singapore | 47,501, 48,469, 45,351, 49,161, 50,529, 50,718 | 41,855, 44,939, 47,007, –, 48,619, 48,984 |
+| Bataan | 46,982, –, 47,582, 20,724, 46,765, 46,665 | –, 46,996, 47,057, –, 47,520, 46,236 |
+| Corregidor | 3,473 to 3,549 in all six | 3,451, 3,593, 3,560, –, 3,538, 3,516 |
+| Java, at the bases or on the road | all six | five of six (not seed 4) |
+| Kuching | 10, 9, 18, –, 12, 9 | –, –, 18, 17, –, 9 |
+| Bali | 62, 62, 62, 75, 62, 66 | –, 62, 66, 72, 69, 67 |
+| Tulagi, June seeds 1 to 3 | 182: 4,190, –, 89: 6,824 | 115: 4,412, –, 90: 7,345 |
+| Guadalcanal, June seeds 1 to 3 | – | 114: 3,399, –, – |
+| Johnston Island, June seeds 1 to 3 | 60: 117, 60: 111, 60: 120 | 61: 46, 61: 33, 61: 49 |
+
+Where Wake shows –, it was taken by assault, on days 22 and 10. Of the surrenders after, 131 say that no ship could get through and 9 that supplies or water were
+out; 35 were armies on the road.
+
+With main's home trade and scuttling merged in, December seeds 1 to 3 again, main alone (`f7e72afe`) before and with the rule (`78631cea`) after. The other tables here stand on the older code.
+
+| | Before | After |
+| --- | --- | --- |
+| Port Swettenham | 55, 57, 55 | 55 in all three |
+| Singapore | 84, 86, 84 | 84 in all three |
+| Hong Kong | 13 in all three | 13 in all three |
+| Manila | 37, 32, 36 | 37, 37, 36 |
+| Bataan | 123, 115, – | –, 123, 123 |
+| Corregidor | 138, 138, 141 | 138 in all three |
+| Moulmein | 68, 72, 65 | 65, 69, 67 |
+| Rangoon | 149, –, – | –, 102, 144 |
+| Batavia | 108, 83, 105 | 86, 77, 78 |
+| Surabaya | 83, 84, 89 | 83, 110, – |
+| Japan's bases, mean of three, days 30, 60, 90, 120, 150 | -2, -2, -13, 5, -8 | -2, 3, -9, 7, -10 |
+
+Three wars from 8 June 1942 of 200 days: Japan's bases against history's on days 30, 60, 90, 120, 150 and 180 were 0, 6, 4, 0, 0, 0; 0, 6, 4, 0, 0, -2;
+and 0, 6, 8, 2, 0, 0 before, and 0, 4, 6, 4, 6, 0; 0, 4, 2, 0, 0, -4; and 0, 4, 6, 2, 2, 2 after.
+
+Garrisons followed day by day:
+
+- **Tulagi, the case that raised the question** (June seed 3, on the code that had it: day 94, 3,049 tons, 113 days' worth, no ship for 18 days). Its air was the Allies' own, and their staff's weighing
+  would have let a convoy go on every day of it: not cut off. With the new rule put into that code it didn't give up then. That war took another course, and Tulagi fell on day 101
+  after losing two thirds of its men, its last 1,420 giving up with no ship able to get through.
+- **Tulagi in today's June wars** still gives up in two of three, with months of stores, for the other cause: the Japanese fleet lay an hour or so away and its convoy was
+  sunk (seed 3), or a relief force was turned back the evening before (seed 1).
+- **Guadalcanal** (June seed 1): convoys sunk or turned back on days 89, 91 and 94, supplies falling from 13 days to none, and 3,399 men gave up on day 114.
+- **Midway** (June seed 2, on the code that had it: day 134, 652 men). No ship had called for 44 days, and 9 days of supplies were left. The staff would have held a new convoy, believing
+  twelve carriers near, but one was still on its way: by the new rule it isn't cut off until that is lost or turned back, or less than a week's supplies are left. On today's code it gives up under neither rule.
+
 ### By road: the staff's faults mended (23 December 2026)
 
 What the measurements below ("By road") found wrong with the staffs, traced and mended for both sides (`doc/ai.md`, "Overland").
@@ -2005,8 +2086,8 @@ What still departs from the record:
 - **Cut-off garrisons in the Solomons** gave up in some June wars, before and after. Two were followed ship by ship. On Guadalcanal (the war
   of day 98 below) supply convoys of 9,500 tons sailed from Brisbane and Sydney and were sunk or turned back off the island, and the garrison had been without
   stores for nine days: cut off indeed. On Tulagi (day 94, seed 3, after) 4,740 men had 3,000 tons and no ship had called for 18
-  days, as they wanted none; 10,000 enemy came, and they gave up within two days. The rule (no ship for a week, and beaten) did as designed. It can't tell a
-  garrison nobody could reach from one nobody needed to.
+  days, as they wanted none; 10,000 enemy came, and they gave up within two days. The rule (no ship for a week, and beaten) did as designed. It couldn't tell a
+  garrison nobody could reach from one nobody needed to; the user has since changed it (above).
 
 ### By road (23 December 2026)
 

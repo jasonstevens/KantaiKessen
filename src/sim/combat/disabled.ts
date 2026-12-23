@@ -5,6 +5,7 @@ import { tell } from '../detect/messages.ts'
 import { divideWork, joinTaskForces, newTaskForce } from '../logistics/convoy.ts'
 import { TOW_KNOTS, classOf, inTow, shipsById } from '../logistics/fuel.ts'
 import { endRendezvous } from '../logistics/rendezvous.ts'
+import { carryingTo, shipStopped } from '../land/roads.ts'
 import { splitCargo } from '../logistics/supply.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../state.ts'
 import { flagshipFor } from '../unit/admiral.ts'
@@ -296,6 +297,8 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
 function bringHome(state: SimState, world: World, force: TaskForce): void {
   const port = portFor(state, world, force)
   // A convoy that has had to lie by a ship is one no longer: it takes what it carries to the port it makes for.
+  const to = carryingTo(force)
+  if (to !== undefined) shipStopped(state, to, force.side, 'turnedBack')
   delete force.convoy
   if (force.staff) {
     if (port) force.mission = { kind: 'retire', base: port.id }
