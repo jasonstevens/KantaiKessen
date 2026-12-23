@@ -2431,30 +2431,56 @@ turned to meet one**; what falls outside is given with the cause found.
 
 | Bench | Seeds | Measured | Bracket | Record |
 | --- | --- | --- | --- | --- |
-| `taffy3`, 25 October 1944 | 200 | Of five, 49 in 100 struck and 12 fell close aboard; 45 stopped by the guns | 25 to 60 struck | Two of five struck, two shot down |
-| | | An escort carrier lost in 1 seed of 100 | **10 to 50** | St. Lo |
-| `ormocBay`, 7 December 1944 | 40 | 13.7 of 21.1 reached the guns; 4.1 struck 2.9 ships | **5 to 14 struck** | Eight struck six ships |
-| | | 0.65 ships lost (Lamson, Ward, Mahan the likeliest) | **1 to 5** | Two |
-| `kikusui1`, 6 April 1945 | 8 | 280 sent, 39 in 100 reached the guns | 35 to 60 | |
-| | | Of those, 55 in 100 struck, 15 close aboard | **18 to 35**, 10 to 25 | April: 25 and 18 |
-| | | 32 in 100 went for destroyers and smaller | **65 to 95** | |
-| `ohka12April`, 12 April 1945 | 24 | 41 in 100 let go | **5 to 35** | 13 attacked of 74 flown |
-| | | 44 in 100 of those struck | 15 to 45 | 4 of 13 |
+| `taffy3`, 25 October 1944 | 200 | Of five, 43 in 100 struck and 16 fell close aboard; 41 stopped by the guns | 25 to 60 struck | Two of five struck, two shot down |
+| | | An escort carrier lost in 1 seed of 200 | **10 to 50** | St. Lo |
+| `ormocBay`, 7 December 1944 | 48 | 13.2 of 20.8 reached the guns; 4.1 struck | **5 to 14 struck** | Eight struck six ships |
+| | | 0.8 ships lost | **1 to 5** | Two |
+| `kikusui1`, 6 April 1945 | 24 | 281 sent, 40 in 100 reached the guns | 35 to 60 | |
+| | | Of those, 31 in 100 struck, 17 close aboard | 18 to 35, 10 to 25 | April: 25 and 18 |
+| | | 64 in 100 went for destroyers and smaller | **65 to 95** | 86 off Okinawa, 61 in the Philippines |
+| | | 2.8 ships lost, 2.5 of them destroyers | | Three destroyers, and three ships not in the bench |
+| | | 19 in 100 of those sent did damage | | 18.6 over the whole campaign |
+| `ohka12April`, 12 April 1945 | 48 | 35 in 100 let go | 5 to 35 | That day at least four of nine (Mannert L. Abele, Jeffers, Stanly twice) |
+| | | 37 in 100 of those struck | 15 to 45 | 4 of 13 |
 
 Outside in bold. Why:
 
 - **St. Lo.** Her fires were beaten by her crew in minutes in most seeds: the 1944 American crews' damage control is good and there was little armed in the
   hangar. What sank her was her own torpedoes and bombs below.
-- **Ormoc.** Old destroyer classes carry only their December 1941 guns in the data, the landing craft that took part of the attack aren't in it, and
-  fewer got past the fighters than did.
-- **6 April: struck too often.** Colorado, Tennessee, New Mexico and the Gleaves and Mahan classes also have only their 1941 guns, with no 40 mm. The
-  destroyers alone were struck by 37 in 100, just over the bracket.
-- **6 April: too few at small ships.** The landing's transports, destroyer transports and landing craft, most of the ships there, are not in the data, so
-  the battleships are what is left to choose.
-- **The Ohka** was let go a little too often. The cause was not looked for further.
+- **Ormoc.** The landing craft that took part of the attack aren't in the data, and fewer got past the fighters than did.
+
+### Why too many struck, cause by cause (24 December 2026)
+
+First built, 55 in 100 of those that reached the guns off Okinawa struck. Each suspected cause was tried by itself, `kikusui1`, 16 seeds each:
+
+| Changed | Struck, of 100 | Close aboard | Stopped | At destroyers and smaller |
+| --- | --- | --- | --- | --- |
+| Each ship as rebuilt by then (the bench had Tennessee and West Virginia as of 1941) | 52 | 12 | 39 | 27 |
+| and the light guns of 1943-45 | 44 | 13 | 54 | 28 |
+| and those, with fighters over the gunfire ships and the pickets | 40 | 17 | 48 | 49 |
+| and those, with crews that turn aside to the nearest ship | 38 | 18 | 43 | 66 |
+| and those, with the guns as well served as in 1945 | 33 | 16 | 59 | 62 |
+| and fighters over them too | 30 | 19 | 55 | 71 |
+
+Tried on the light guns' row and not taken up: no sharing of fire among those that come together (35, the most any change to that could do); every neighbour
+firing as if she were the target (36; the record has each a third as good as the ship attacked, and the rule 0.3); half as wide an aim again (37); twice the lag on
+the controls (43); a slower run by a fifth (39). None has a record that says the present figure is wrong.
+
+- **Light guns.** The largest single cause with a record. Some 140 American ships kept their guns of December 1941 for the whole war; 21 dated fits are
+  now in the data (`doc/data/sources.md`). The earlier account here, that Tennessee had only her guns of 1941 in the data, was wrong: the data had her
+  rebuilt and the bench did not use it.
+- **Whom they go for.** 61 in 100 went for destroyers and smaller in the Philippines and 86 off Okinawa, "partly due to opportunity". The rule already had
+  crews turn aside to another force by their experience; it now holds within a force too, by the same chances.
+- **How well the guns were served.** The rounds for one aircraft were the Philippines' (COMINCH P-009). The fleet's totals for 1945 are 1,508 of 40 mm against 2,272, and
+  4,398 of 20 mm against 8,972. They come into force on the 99th day after such attack is first met, with the other answers.
+- **Fighters over them.** In the bench nothing stood over the gunfire ships or the pickets, and 757 of the 875 that reached the guns in eight seeds were there. **No rule puts carriers'
+  fighters over another force**, in the bench or the war; it is worth three in the 100 and is left for the user, below.
+- **Merchant ships' guns** are right as they are: the data's Liberty ship has the armed guard's typical 3-inch gun and eight 20 mm.
+- **The Ohka.** The bracket was made from the whole campaign (13 of 74), in which whole flights were shot down on the way (all 18 on 21 March). On 12 April
+  itself at least four of nine were let go, so 41 in 100 was no fault.
 
 Of the aircraft the guns stopped at `taffy3`, 5-inch stopped 6 in 100, 40 mm and the like 59 and 20 mm 35 (the record: 19 and 3 for the heavier, 50 and 27).
-25 in 100 of those stopped still did damage (the record 28). The five older carrier benches, 12 seeds each, print the same to the last figure as before this work. Without fighters over Kyushu's fields 77 to 84 in 100 reached the guns on 6 April.
+25 in 100 of those stopped still did damage (the record 28). The five older carrier benches, 12 seeds each, move by no more than seeds do, with each ship as she was that day (Ryujo sunk in 75 of 100, 92 before; Japan's carriers lost at Midway 3.1, 2.9 before). Without fighters over Kyushu's fields 77 to 84 in 100 reached the guns on 6 April.
 
 ### In whole wars: it never came (24 December 2026)
 

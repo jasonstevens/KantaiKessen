@@ -590,10 +590,12 @@ what the user decided. Who may do it is data (`src/data/specialAttack/`, Japan's
   A flight that finds nothing turns for home, and one past its petrol is lost in the sea.
 - **Ships met on the way.** A special flight strikes the first ships it sees within reach of its course if they are worth it, which
   is what puts pickets in the way of raids.
-- **The ship chosen.** The one nearest that its pilots take for the best; new crews mistake what they see as any do.
+- **The ship chosen.** Each is told off for one of those worth most. A crew that turns aside (`TURNS_ASIDE`: half of new ones, a quarter of trained, a tenth of veterans)
+  takes the nearest instead, as every one does that fighters have been at.
 - **The run** (`crash.ts`). Each aircraft is a section of its own, on its own bearing, coming down at 20 to 45 degrees from high or 5
   to 10 from low. There is no chance to hit. Its ship's guns, and her near neighbours', fire at it second by second for as long as it is in
-  each class's reach, and the record's rounds for one aircraft stopped give what they are likely to do. Ships share their fire among those
+  each class's reach, and the record's rounds for one aircraft stopped give what they are likely to do: the Philippines' rounds at first, and
+  the better ones of 1945 from the 99th day after the side first met it (`gunnery` in `src/data/specialDefence/`). Ships share their fire among those
   coming at once. One stopped far out falls clear; one stopped close in may still come down on her. One not stopped comes down about its
   mark, spread by its speed (stiff controls), its crew, cloud and fighters on it, and by her turning. What it meets there, her deck, her side
   or the water, is geometry.
@@ -601,7 +603,8 @@ what the user decided. Who may do it is data (`src/data/specialAttack/`, Japan's
 - **The Ohka** (`pilotedBomb`). A G4M2e lets it go 8 miles off and turns for home; it is flown on at 502 knots by the same rules. The guns
   have it in reach for a few seconds. Its warhead's fuze needs armour, so it can go through a thin ship without bursting.
 - **What it does to a ship** is in `doc/simulation/damage.md`, "Aircraft that crash into ships".
-- **What each side is told.** The attacker counts what its escorts claim, which is more than struck; with no one left to come home it hears nothing.
+- **What each side is told.** The attacker counts what its escorts claim, which is more than struck; with no one left to come home it hears nothing
+  (the escorts were there to "report on the results", Wikipedia, "Kamikaze"; off Okinawa 2 flights in 100 have none left).
   The attacked side is told its attackers were suicide aircraft, and the first time that they meant it, and never how
   Japan stands to it.
 - **The account** (`state.special.ledger`): sorties, expended, returned, struck, close aboard, shot down, claimed, and ships sunk within three
