@@ -48,6 +48,8 @@ function malaya(): { state: SimState; army: Position } {
   singapore.ashore = { side: 'japan', troops: [{ unitId: 'ija-18th-division', men: 20_000 }], since: state.time - 7 * SECONDS_PER_DAY, suppliesTons: 5000 }
   singapore.waterCut = state.time - SECONDS_PER_DAY
   for (const base of state.bases) if (base.side === 'allies') delete base.lastShip
+  // Men of ours who came to Penang by the road, and can go back by it.
+  at('penang').ashore = { side: 'allies', troops: [{ unitId: '22nd-indian-brigade', men: 2000 }], since: state.time - SECONDS_PER_DAY, suppliesTons: 200, byRoad: 'port-swettenham' }
   state.roads[theirs.road] = { blown: { by: 'allies', from: 'penang', at: state.time - SECONDS_PER_DAY } }
   return { state, army: placeOf(world.data, ours!) }
 }
@@ -73,6 +75,11 @@ test('men march by road from a base, and an army on the road is picked on the ch
     await base.getByRole('tab', { name: 'Garrison' }).click()
   }
 
+  const clickArmy = async (globe = false): Promise<void> => {
+    const at = await pagePoint(page, world.data.bases['singapore']!.position, army, globe)
+    await page.mouse.click(at.x, at.y)
+  }
+
   // Singapore's three lines: two with something to say, the third keeping its room.
   await garrisonOf('Singapore')
   const lines = base.getByRole('group', { name: 'How the garrison stands' }).locator('.siege-line')
@@ -91,8 +98,7 @@ test('men march by road from a base, and an army on the road is picked on the ch
     await garrisonOf('Singapore')
     await page.waitForTimeout(600)
     await shoot(page, `roads-${projection.toLowerCase()}`)
-    const at = await pagePoint(page, world.data.bases['singapore']!.position, army, globe)
-    await page.mouse.click(at.x, at.y)
+    await clickArmy(globe)
     await expect(column.getByRole('heading', { level: 2 })).toHaveText('Kuantan to Singapore')
   }
   await expect(column).toContainText('5,000')
@@ -109,6 +115,17 @@ test('men march by road from a base, and an army on the road is picked on the ch
   await expect(column).toContainText('Marching.')
   // Not at the water, so the three orders for a crossing are there and dimmed.
   for (const button of await column.getByRole('group', { name: 'Orders at the water' }).getByRole('button').all()) await expect(button).toBeDisabled()
+
+  // An enemy base with men of ours before it has what is known of it from the air and the road back, both.
+  const penang = await pagePoint(page, world.data.bases['singapore']!.position, world.data.bases['penang']!.position, false)
+  await page.mouse.click(penang.x, penang.y)
+  await expect(base.getByRole('heading', { level: 2 })).toContainText('Penang')
+  await expect(base.getByRole('heading', { name: 'From the air' })).toBeVisible()
+  await expect(base.getByRole('button', { name: 'March back' }).and(base.locator(':enabled'))).toHaveCount(1)
+  await shoot(page, 'enemy-base-top')
+  await base.getByRole('heading', { name: 'By land' }).scrollIntoViewIfNeeded()
+  await shoot(page, 'enemy-base')
+  await clickArmy()
 
   // Kuantan's roads: one formation is marched to Port Swettenham, the other left.
   await column.getByRole('button', { name: 'Kuantan', exact: true }).click()
