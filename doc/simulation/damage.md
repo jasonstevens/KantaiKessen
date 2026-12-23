@@ -35,7 +35,7 @@ There are no hit points: a ship's state is its compartments and systems.
   flood a magazine, jettison torpedoes, depth charges or aircraft, stop or slow to fight fires, abandon ship,
   reboard with a salvage party. Each arrives as an alert (its kind is in alert settings) with the officer's
   recommendation; one left unanswered past its deadline is decided by the ship.
-- **Admiral's decisions:** stand ships by to help (hoses, power, taking off crew), tow, scuttle.
+- **Admiral's decisions:** stand ships by to help (hoses, power, taking off crew), tow, scuttle, leave.
 - **Time.** Damage plays out over hours: a ship can be saved or lost long after the battle that hit it.
 - **Repair.** The repair bill is the list of damaged compartments and systems. Each item is marked as fixable by
   the crew at sea, by a forward base (repair ship, floating dock) or only by a home yard; time comes from the
@@ -94,7 +94,7 @@ that were hit is in `doc/verification.md`.
   is the largest piece of work and half the rest, at a fleet base's yard: 90 days for the first hold laid open, 20 for each more, 15 for a
   section of machinery flooded, 30 for a lost end, 60 for a cut girder, 12 a bomb, 8 a space burnt out (15 for hangar), 3 a shell to 60
   at most, 5 to 30 a system destroyed, and storm damage's own days. A harbour takes twice as long, an anchorage four times.
-- **Not built:** scuttling that can fail (the user has not decided; design, 4.14), smoke as such, oil moved from tank to
+- **Not built:** smoke as such, oil moved from tank to
   tank, jettisoning aircraft or depth charges, slowing to fight fires, Britain's and other navies' own practice (they
   copy the American entry of 1941).
 - **Judgement, not record:** many of the rates; each says so where it stands. The classes' `layout` figures are still
@@ -111,8 +111,11 @@ attack among them. The rules and figures are Claude's calls.
   destroyer or escort to stand by her where the force has one, and any admiral aboard her shifts his flag. Until
   something is done with her that force can't be given a route.
 - **Her admiral is asked** (the alert "Ship disabled", which stops the clock as installed), with an hour to answer:
-  - **Sink her.** Her men are taken off, and half an hour later the ship standing by finishes her, or her own crew does
-    where there is none.
+  - **Sink her.** Half an hour to take off her men and stand clear. Then what is by her is used, the first there is: torpedoes, up to four, one
+    every five minutes; else guns, 30 rounds every five minutes to 180; else, where men of hers were aboard, her own sea valves, which fill her
+    holds in two hours. Torpedoes come out of the tubes and shells out of the magazines of the ship that fires. None misses, but
+    each torpedo has its type's own faults (`torpedoes.md`), and what goes off does to her what it would to any ship. An hour
+    after the last, if she is afloat, "She will not sink" and the question is put again. She can be ordered sunk again, at once.
   - **Tow her.** The heaviest ship within 25 miles that could tow her takes her in tow for the nearest port: a cruiser
     or smaller, at least a fifth of her weight, able to make 12 knots, not in action or towing already. They make 8
     knots, or 5 where the tower is much the lighter. An abandoned ship can be towed only if a party can go back aboard:
@@ -120,18 +123,29 @@ attack among them. The rules and figures are Claude's calls.
     No ship is taken in tow while she burns, manned or not (23 December 2026): Hornet's line was passed once her fires were out.
   - **Stand by her.** The ship with her passes over hoses, pumps and power: she has a working fire main and one more
     pump. A party goes back aboard an abandoned ship as soon as one can. The question comes again after six hours.
+  - **Leave her.** At once, or in half an hour where her men have to be taken off. The ships by her are free, and she is a force of her
+    own, "{ship}, adrift", that takes no orders. It can be ordered in the middle of sinking her.
+  - Each choice says what it takes and whether the enemy could be there first: his nearest warships reported in the last three hours, coming at 25 knots.
+- **A hulk adrift** goes down the wind at 3% of its speed until she meets land. She burns, floods and meets heavy weather by the
+  ordinary rules. Submarines and aircraft may attack her as any other. Warships that see her within 10 miles sink her if they can, with four torpedoes and then their guns, whichever
+  side they are of, though her own side's not in the first hour nor with the enemy near. Her side can go back: ships that join her
+  lie by her again, and the question is put afresh; a ship within 25 miles can take her in tow without. The staff tows in a large hulk
+  that is fit for it when one of its ships comes back within that distance and the enemy has gone. No side can take the other's hulk: no case was found.
 - **The staff** decides for the forces it runs, for the enemy, and for a player who doesn't answer. It tows a ship when a
   port is within 900 miles, none of the enemy's ships has been seen within 60 miles in three hours, and she isn't
   nearer an enemy airfield (inside 250 miles) than her own port. With a carrier of its own within 100 miles able to fly, and no enemy carrier known of within
   300 miles in the last day, it tows her from under the enemy's airfields and up to 1,400 miles, as Franklin, Houston and
   Canberra were (the distances are judgement). A ship burnt out and with no machinery left it tows only with such a carrier
-  to cover her, and casts off one that comes to that in tow: nobody tried a tow for the four at Midway. Otherwise it sinks an abandoned ship after an hour, or
+  to cover her, and casts off one that comes to that in tow: nobody tried a tow for the four at Midway. Otherwise it gives up an abandoned ship after an hour, or
   a quarter of an hour with the enemy near, and an abandoned destroyer always. A large ship
   afloat that could be towed but is still burning it waits on for up to twelve hours, unless she is alight from end to end or
   settling. A ship still manned it stands by for
   a day first, three hours with the enemy near; but one whose fires are down and whose every boiler or every engine is
   destroyed, not merely flooded or smoked out, can't be got under way by her own people, and if no tow could bring her in
-  she is sunk like an abandoned one.
+  she is given up like an abandoned one.
+- **Giving her up** is the same for both sides. The staff sinks her, going on while there is a torpedo by her and then firing its guns once; and it leaves her
+  where nothing can sink her, where all that has failed, or where the enemy's warships could be on the ships by her before they had done.
+  It breaks off sinking her when they could be there in half an hour.
 - **She steams again** if her people get her machinery going, and the force with her is free.
-- **Not built:** taking off a crew as men who are saved or lost, a tow parting in heavy weather, and the enemy boarding
-  a hulk.
+- **Not built:** taking off a crew as men who are saved or lost, a tow parting in heavy weather, a tug
+  sent out for a hulk, and her side's not knowing where a hulk it left has drifted, or that she has sunk.

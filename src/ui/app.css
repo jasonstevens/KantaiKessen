@@ -2168,6 +2168,34 @@ button.front-go:disabled {
   flex-direction: column;
   align-items: stretch;
 }
+/* A disabled ship: the four choices stand still whatever can be chosen, so every line has its room kept. */
+.disabled-ship .warning {
+  min-height: 4.5em;
+}
+.disabled-ship .disabled-enemy {
+  min-height: 3em;
+}
+.disabled-choices {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.disabled-choices li {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.disabled-choices button:disabled {
+  opacity: 0.4;
+}
+.disabled-choices .hint {
+  min-height: 4.2em;
+  font-size: 12px;
+  line-height: 1.4;
+}
 .fuel-meet {
   display: flex;
   align-items: flex-end;

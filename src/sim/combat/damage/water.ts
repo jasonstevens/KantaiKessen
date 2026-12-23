@@ -181,6 +181,9 @@ export function pourRisers(context: Context, model: ShipModel, damage: ShipDamag
   }
 }
 
+/** Every sea valve open, her holds are full in this long (judgement). */
+export const SEA_VALVES_SECONDS = 7200
+
 /** Carries the water in a ship forward: in, from space to space, and out. `pumps` is what hers can lift in the time. */
 export function flow(context: Context, ship: ShipState, model: ShipModel, damage: ShipDamage, pumps: { fixedM3: number; portableM3: number }, seconds: number): void {
   const add = (index: number, m3: number): void => {
@@ -192,6 +195,7 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
   for (const c of model.compartments) {
     const { index } = c
     if (c.level === 'hold') {
+      if (damage.seaValves) add(index, (c.floodableM3 / SEA_VALVES_SECONDS) * seconds)
       if ((damage.breach[index] as number) > 0) add(index, INFLOW * (damage.breach[index] as number) * seconds)
       // Its valves are shut once it is full: what leaks from it after that is not made good from the sea.
       if (damage.deliberate.includes(index) && !damage.shut.includes(index)) {
