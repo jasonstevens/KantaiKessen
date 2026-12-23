@@ -949,7 +949,7 @@ or protected tanks, as TAIC found.
   tasks, days out and in port and the miles from an airfield are judgement; Japan's single torpedo at a merchant ship is from memory. Germany's
   and the Netherlands' are judgement.
 - **Patrol areas** (`patrolAreas/`, 44, 24 December 2026): centres and widths are Claude's points in waters the record names.
-- **What each navy hunted submarines with** (`antiSubmarine/`, 22 files, and `aswWeapons/`, 6, 24 December 2026): charges and their settings from
+- **What each navy hunted submarines with** (`antiSubmarine/`, 25 files, and `aswWeapons/`, 6, 24 December 2026): charges and their settings from
   NavWeaps; what a pattern or an aircraft's attack did, and how often a screen finds a boat, from the Operations Evaluation Group's Report No. 51 (Sternhell and Thorndike, 1946,
   ibiblio.org/hyperwar), Tables 8 and 10 and chapters 10 and 12. How often an escort holds her on a pass is judgement, set to that report's
   hunts. The Commonwealth and Dutch navies have the American figures.
