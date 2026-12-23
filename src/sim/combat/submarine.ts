@@ -3,6 +3,7 @@ import { speedMade } from '../air/advance.ts'
 import { inPort } from '../air/wind.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
+import { portNow } from '../data/ports.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { claim, claimOnHits } from '../detect/claims.ts'
@@ -481,7 +482,7 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
       const record = world.data.bases[base.id]
       if (base.side !== boats.side || !record) return []
       const home = base.id === patrol.home
-      return home || (record.port !== 'anchorage' && !foughtFor(base)) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
+      return home || (portNow(world.data, base, state.time) !== 'anchorage' && !foughtFor(base)) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
     })
     .sort((a, b) => a.nmi - b.nmi)
   boats.route = []

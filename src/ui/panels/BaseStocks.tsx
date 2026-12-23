@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { formatTime } from '../../sim/core/clock.ts'
 import type { GroundKind, GunRole } from '../../sim/data/schema.ts'
 import { UNLOADING_LABELS } from '../../sim/logistics/unloading.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
@@ -152,6 +153,9 @@ function Guns({ guns }: { guns: NonNullable<BaseView['guns']> }) {
   )
 }
 
+const REPAIRS_AS: Record<BaseView['port'], string> = { anchorage: 'By her own crew only', fleetBase: 'A yard for any work', harbour: 'A harbour’s, twice a yard’s time' }
+const PORT_WORDS: Record<BaseView['port'], string> = { anchorage: 'An anchorage', fleetBase: 'A fleet base', harbour: 'A harbour' }
+
 /** What a base holds: oil and supplies, its garrison, the merchant ships and small craft lying there, and any fight ashore. */
 export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrders, onMarch, onMoveFlotilla }: BaseStocksProps) {
   const own = base.side === side
@@ -203,6 +207,18 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             )}
             <dt>Unloading</dt>
             <dd>{tons(base.unloading.tonsPerDay)} a day {UNLOADING_LABELS[base.unloading.over]}</dd>
+            {base.repairs && (
+              <>
+                <dt>Repairs</dt>
+                <dd>{REPAIRS_AS[base.repairs.as]}{base.repairs.dockTons !== undefined && `, docks to ${tons(base.repairs.dockTons)}`}</dd>
+              </>
+            )}
+            {base.grows && (
+              <>
+                <dt>Becomes</dt>
+                <dd>{PORT_WORDS[base.grows.port]} on {formatTime(base.grows.time).split(',')[0]}, if still held</dd>
+              </>
+            )}
           </dl>
           {(base.shipping.length > 0 || base.turning > 0) && (
             <>

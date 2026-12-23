@@ -1,6 +1,7 @@
 import { type Page, expect, test } from '@playwright/test'
 import { applyCommand } from '../src/sim/command.ts'
 import type { SimState } from '../src/sim/state.ts'
+import { timeOfDate } from '../src/sim/data/check.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import { destination } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
@@ -117,4 +118,45 @@ test('a beaten garrison inland is told of, and its base works on', async ({ page
   await panel.getByRole('tab', { name: 'Garrison' }).click()
   await expect(panel).toContainText('The enemy\'s old garrison holds out inland. The port and the field are in use.')
   await shoot(page, 'inland')
+})
+
+test('a base\'s panel says what it is and is to become, and a message comes when it does', async ({ page }) => {
+  const world = loadWorld()
+  const state = createWar(world, '1942-06-08', 1)
+  state.human = 'allies'
+  // Majuro taken on its day, half an hour before it becomes a fleet base, with a destroyer in the lagoon.
+  const majuro = state.bases.find(base => base.id === 'majuro')!
+  Object.assign(majuro, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [] })
+  state.time = timeOfDate('1944-02-13') - 1800
+  // Nothing flies to stop the clock.
+  state.squadrons = []
+  state.flights = []
+  const ship = state.ships.find(each => each.base === 'pearl-harbor' && world.data.classes[world.data.ships[each.id]!.class]?.type === 'destroyer')!
+  ship.base = 'majuro'
+  await loadWar(page, state, 'allies', 'Majuro grows')
+
+  const globe = page.getByRole('button', { name: 'Globe' })
+  if (shots) await globe.click()
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Majuro/ }).click()
+  const panel = page.getByRole('complementary', { name: 'Base' })
+  await expect(panel).toContainText('Anchorage')
+  await expect(panel).toContainText('fleet base from 13 February 1944')
+  await shoot(page, 'grows')
+  await panel.getByRole('tab', { name: 'Stocks' }).click()
+  await expect(panel).toContainText('By her own crew only')
+  await expect(panel).toContainText('A fleet base on 13 February 1944, if still held')
+  await shoot(page, 'grows-stocks')
+
+  await page.getByRole('button', { name: '1 hr a second' }).click()
+  await expect(panel).toContainText('docks to 3,500 tons')
+  await expect(panel).not.toContainText('Becomes')
+  await page.getByRole('button', { name: 'Stop' }).click()
+  await shoot(page, 'grown')
+  if (shots) {
+    await page.getByRole('button', { name: 'Mercator' }).click()
+    await shoot(page, 'grown-flat')
+  }
+  await page.getByRole('button', { name: 'All messages' }).click()
+  await expect(page.getByText(/Majuro is now a fleet base, with room for 150,000 tons of oil/).first()).toBeVisible()
+  await shoot(page, 'grown-message')
 })

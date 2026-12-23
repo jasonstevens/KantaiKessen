@@ -44,7 +44,8 @@ import type { LandMask } from './world/landMask.ts'
  * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
  * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
  * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
- * ships were lately torpedoed by submarines); a save from another format is refused, not converted.
+ * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
+ * shafts thrown by a torpedo, 53 to 56 being other branches'); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 57
 

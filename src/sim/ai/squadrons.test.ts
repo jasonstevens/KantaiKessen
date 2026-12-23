@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
-import { hasStrip } from '../land/fields.ts'
+import { hasStrip, roomNow } from '../land/fields.ts'
 import type { SimState } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -77,6 +77,14 @@ describe('squadrons sent forward', () => {
     for (const field of baseOf(early, 'guadalcanal').fields!) field.open = false
     dayOfSquadrons(early, world, 'allies')
     expect(transfers(early).filter(each => each.to === 'guadalcanal')).toEqual([])
+  })
+
+  it('go as many as the field has room for, where a group is too large for it', () => {
+    const large = war()
+    strip(large, 'espiritu-santo')
+    put(large, 'espiritu-santo', 300)
+    dayOfSquadrons(large, world, 'allies')
+    expect(large.flights.flatMap(flight => flight.parts.map(part => part.count))).toEqual([roomNow(world, baseOf(large, 'guadalcanal'))])
   })
 
   it('come up in hops from a harbour further back, which keeps twelve fighters, and are not kept at a stop', () => {
