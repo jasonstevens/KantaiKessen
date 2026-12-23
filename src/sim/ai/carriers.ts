@@ -15,7 +15,7 @@ import { STANDARD_DOCTRINE, doctrineOf } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { shortestWay } from './contest.ts'
-import { type CarrierGroup, type Choice, anotherWay, carrierGroups, fitForPassage, flyingFrom, goBy } from './massing.ts'
+import { type CarrierGroup, type Choice, anotherWay, carrierGroups, fitForPassage, fitForward, flyingFrom, goBy, standClear } from './massing.ts'
 import { CARRIERS_FROM_NMI, aims, basesNear, cruise, fightersAboard, fitShips, keepWay, nameOf, order, sail, standOff } from './theatre.ts'
 
 /**
@@ -209,7 +209,7 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
         if (nmi > HUNT_FROM_NMI) break
         const found = groupsAt(state, world, side, base, flies, nmi)
         const ours = weightOfAll(world, found, flies)
-        if (ours <= 0 || ours < theirs * seekOdds()) continue
+        if (ours <= 0 || ours < theirs * seekOdds() || !fitForward(state, world, found)) continue
         const area = basesNear(state, world, side, contact.position)[0]?.base.id ?? base.id
         const weighing = weighCarriers(state, world, side, found, base, runOn(contact, state.time, 3600), HUNT_SECONDS / 4)
         if (!allowed(state, side, 'carriers', area, weighing.go)) {
@@ -274,11 +274,12 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
       // Carriers lying in the base itself put to sea: they fight from its far side, towards the port they will fall back on.
       const home = base.id === id ? refuge(state, world, side, at, fields)?.id : (rear ?? base.id)
       if (home === undefined) continue
-      const stand = standOff(world, id, home, CONTEST_STANDOFF_NMI)
+      const clear = standClear(state, world, side, id, home, CONTEST_STANDOFF_NMI)
+      const stand = clear ?? standOff(world, id, home, CONTEST_STANDOFF_NMI)
       // Not against carriers it would not seek battle with, nor under his airfields.
       const leg = Math.max(nmi, distanceNmi(at, data.bases[home]?.position ?? at) / 2)
       const found = groupsAt(state, world, side, base, flies, leg)
-      const could = found.length > 0 && weightOfAll(world, found, flies) >= covering * seekOdds() && !fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)
+      const could = clear !== undefined && fitForPassage(state, world, found) && weightOfAll(world, found, flies) >= covering * seekOdds() && !fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)
       const weighing = could ? weighCarriers(state, world, side, found, base, stand, CONTEST_WEIGHED_SECONDS) : undefined
       const fights = weighing !== undefined && allowed(state, side, 'carriers', id, weighing.go)
       if (weighing && !fights) holdPlan(state, world, side, 'carriers', id, `the carriers' attack on the landing at ${nameOf(world, id)}`, weighing)
@@ -438,7 +439,9 @@ export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, 
   if (!base || base.side !== taskForce.side) return true
   // A base his aircraft have lately bombed has his carriers within their reach of it: the force closes in to find them.
   const bombed = state.messages.some(message => message.kind === 'baseBombed' && message.side === taskForce.side && message.baseId === base.id && state.time - message.time <= BOMBED_SECONDS)
-  const stand = standOff(world, base.id, mission.home, bombed ? CLOSE_STANDOFF_NMI : CONTEST_STANDOFF_NMI)
+  const stand = standClear(state, world, taskForce.side, base.id, mission.home, bombed ? CLOSE_STANDOFF_NMI : CONTEST_STANDOFF_NMI)
+  // A submarine has torpedoed one of the side's wherever it might stand.
+  if (!stand) return true
   // Its days on station are counted from when it gets there.
   // A landing it had warning of is waited for as long as the warning holds.
   const warned = state.drawOut?.known && state.drawOut.base === base.id ? state.drawOut.time + WARNING_SECONDS : 0

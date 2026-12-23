@@ -10,7 +10,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { bearingDegrees, destination, distanceNmi, interpolate, type Position } from '../world/geometry.ts'
 import { isLand } from '../world/landMask.ts'
 import type { Weighing } from './risk.ts'
-import { fitShips, outfit } from './theatre.ts'
+import { fitShips, outfit, standOff } from './theatre.ts'
 
 /**
  * How the staff masses its carriers (`doc/ai.md`, "Massing carriers"): so many to a group, each with its own screen,
@@ -29,6 +29,12 @@ const PASSAGE_SCREEN = 0.5
 const VARIED_ABOVE_NMI = 800
 const VARIED_SHARE = 0.15
 const VARIED_LONGER = 1.15
+
+/** Fewer carriers than a group go no further than this from their port against the enemy (judgement). */
+const ALONE_NMI = 1000
+/** The water a submarine has torpedoed a heavy ship in reaches this far round, and carriers stand off by so many degrees to keep out of it (judgement). */
+const BOAT_NMI = 100
+const ASIDE = [45, -45, 90, -90]
 
 const practices = new WeakMap<GameData, Map<Navy, { from: SimTime; practice: CarrierPractice }[]>>()
 
@@ -110,7 +116,7 @@ export function flyingFrom(state: SimState, side: Side): Set<string> {
 }
 
 /** How many of an operation's groups go, weighed with the first of them: that one alone where the enemy is believed to have little to meet it, or all where he has more. */
-export const groupsWanted = (weighing: Weighing, groups: readonly unknown[]): number => (weighing.go && (weighing.odds ?? Infinity) >= ENOUGH_ODDS ? Math.min(1, groups.length) : groups.length)
+export const groupsWanted = (weighing: Weighing, groups: readonly unknown[], least = 1): number => (weighing.go && (weighing.odds ?? Infinity) >= ENOUGH_ODDS ? Math.min(least, groups.length) : groups.length)
 
 /** Whether groups are fit to make a passage: together and with half a screen or more, or fewer than a group with the whole of theirs. */
 export function fitForPassage(state: SimState, world: World, groups: readonly CarrierGroup[]): boolean {
@@ -123,6 +129,41 @@ export function fitForPassage(state: SimState, world: World, groups: readonly Ca
     const destroyers = group.ships.filter(ship => classOf(world.data, ship.id)?.type === 'destroyer').length
     return destroyers >= screenFor(practice, group.carriers.length) * (whole ? PASSAGE_SCREEN : 1)
   })
+}
+
+/**
+ * Whether groups are fit to go so far from their port against the enemy: with the screen a passage wants, and, further than a
+ * carrier by herself is sent, a whole group between them.
+ */
+export function fitForward(state: SimState, world: World, groups: readonly CarrierGroup[]): boolean {
+  return fitForPassage(state, world, groups) && (groups.every(group => group.nmi <= ALONE_NMI) || leastOf(state, world, groups) !== undefined)
+}
+
+/** How many of some groups, the first first, are a whole group by their navy's practice; undefined where all of them are fewer. */
+export function leastOf(state: SimState, world: World, groups: readonly CarrierGroup[]): number | undefined {
+  const navy = world.data.ships[groups[0]?.carriers[0]?.id ?? '']?.navy
+  if (navy === undefined) return undefined
+  const { group: whole } = carrierPracticeFor(world, navy, state.time)
+  let carriers = 0
+  for (const [index, group] of groups.entries()) {
+    carriers += group.carriers.length
+    if (carriers >= whole) return index + 1
+  }
+  return undefined
+}
+
+/**
+ * Where carriers stand off a base: towards their home, or by so much to either side of that where a submarine has lately torpedoed
+ * one of the side's heavy ships there. Undefined where it has everywhere they might stand.
+ */
+export function standClear(state: SimState, world: World, side: Side, baseId: string, homeId: string, nmi: number): Position | undefined {
+  const usual = standOff(world, baseId, homeId, nmi)
+  const { torpedoed } = state.estimates[side]
+  const clear = (at: Position): boolean => torpedoed.every(each => distanceNmi(each.at, at) > BOAT_NMI)
+  if (clear(usual)) return usual
+  const at = world.data.bases[baseId]?.position ?? usual
+  const bearing = bearingDegrees(at, usual)
+  return ASIDE.map(turn => destination(at, (bearing + turn + 360) % 360, nmi)).find(each => clear(each) && !isLand(world.mask, each.lat, each.lon))
 }
 
 /** Another way than the usual one to a port, so that no boat can lie in wait on the line between the two: by a point off it, chosen by lot. Undefined where the usual one is to be kept. */

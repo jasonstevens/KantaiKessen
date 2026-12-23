@@ -4,7 +4,8 @@ import { airfields, refuge } from '../ai/carriers.ts'
 import { type StaffPlan, notePlan, planFor } from '../ai/plans.ts'
 import { type Weighing, doubted, riskOrderFor, typesOfShips, weigh, worthAshore } from '../ai/risk.ts'
 import { fitShips, nameOf, order, outfit, sail, staffRunsOperations, take } from '../ai/theatre.ts'
-import { squadronOf } from '../air/squadrons.ts'
+import { isHeld } from '../air/readiness.ts'
+import { available, squadronOf } from '../air/squadrons.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -24,6 +25,8 @@ import { lookerFor, orderLook } from './looks.ts'
 
 /** The staff looks into one base no more often than this (judgement): each look tells the enemy what it is thinking of. */
 const STAFF_LOOK_EVERY_SECONDS = 3 * SECONDS_PER_DAY
+/** What a look found is new enough for a raid to sail on for this long, and one that found nothing out is not flown again sooner (judgement). */
+const RAID_LOOK_SECONDS = 5 * SECONDS_PER_DAY
 /** What a raid on a base looked at is weighed as: his carriers this far off at dawn, for the day. */
 const RAID_FROM_NMI = 200
 const RAID_DAY_SECONDS = 12 * 3600
@@ -69,6 +72,20 @@ function sendLooks(state: SimState, world: World, side: Side): void {
     const by = lookerFor(state, world, side, baseId)
     if (by) orderLook(state, world, side, { squadronId: by.squadronId, aircraft: 1, baseId, staff: true })
   }
+}
+
+/**
+ * Whether a raid on the ships in a base waits for a look into it: one is on its way or not yet read, or can be sent now. It waits
+ * no longer once one has come to nothing, and goes on what the staff believes.
+ */
+export function lookFirst(state: SimState, world: World, side: Side, baseId: string): boolean {
+  const { looks, looksSent } = state.estimates[side]
+  const seen = looks[baseId]?.[0]?.time ?? -Infinity
+  if (state.time - seen <= RAID_LOOK_SECONDS) return false
+  if (state.looks.some(out => out.side === side && out.baseId === baseId)) return true
+  if (state.time - (looksSent[baseId] ?? -Infinity) < RAID_LOOK_SECONDS || !staffLooksOut(state, side)) return false
+  const by = lookerFor(state, world, side, baseId)
+  return by !== undefined && typeof orderLook(state, world, side, { squadronId: by.squadronId, aircraft: 1, baseId, staff: true }) !== 'string'
 }
 
 const heaviesAt = (state: SimState, world: World, side: Side, baseId: string): { all: ShipState[]; heavy: ShipState[] } => {
@@ -170,7 +187,14 @@ export function raidTarget(state: SimState, world: World, taskForce: TaskForce, 
     const squadron = state.squadrons
       .filter(each => 'shipId' in each.home && taskForce.shipIds.includes(each.home.shipId) && (world.data.aircraft[each.aircraft]?.radiusNmi ?? 0) >= distanceNmi(taskForce.position, record.position) && world.data.aircraft[each.aircraft]?.role !== 'fighter')
       .sort((a, b) => Number(world.data.aircraft[b.aircraft]?.role === 'floatplane') - Number(world.data.aircraft[a.aircraft]?.role === 'floatplane') || a.id - b.id)
-      .find(each => typeof orderLook(state, world, side, { squadronId: each.id, aircraft: 1, baseId: target.id, staff: true }) !== 'string')
+      .find(each => {
+        // Where all its bombers are held armed for ships, one of them is told off to look.
+        const held = available(state, each) > 0 ? undefined : state.flights.filter(isHeld).flatMap(flight => flight.parts).find(part => part.squadronId === each.id && part.count > 1)
+        if (held) held.count -= 1
+        const looks = typeof orderLook(state, world, side, { squadronId: each.id, aircraft: 1, baseId: target.id, staff: true }) !== 'string'
+        if (held && !looks) held.count += 1
+        return looks
+      })
     return squadron ? 'wait' : 'airfield'
   }
   // Its aircraft is on its way there still.

@@ -326,7 +326,15 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - Every 14 days, carriers in port raid the enemy airfield nearest them where something is believed to be, standing
     170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
-    (`doc/simulation/canal.md`). A harbour a look has found heavy ships in within five days, worth a battleship or more, is weighed as three times nearer.
+    (`doc/simulation/canal.md`).
+  - The enemy's fleet in harbour comes before any airfield (`raidHarbour` in `src/sim/ai/theatre.ts`, 23 December 2026), by the same rule for both sides: a port within
+    2,500 miles where heavy ships worth a battleship or more are believed to lie, the most worth for how far off they are first. All the fleet and light
+    carriers go of the port in reach that can send the most of them, with a whole group by their navy's practice at least; escort carriers are too slow for it. An aircraft looks first where one can reach, and the raid waits for it, the plan saying so; where none
+    can, or the last sent came to nothing, it goes on what the staff believes, as the raid on Truk in February 1944 went on one flight's
+    photographs. It is weighed as any raid is, with the ships there among those that may meet it, and looks again before it strikes.
+  - The first raid comes 14 days after the war opens. Until 23 December 2026 none of these raids had ever been sent: the clock of the last one started at 0, which
+    is 1970, and the war's time runs below it. Nor would they have struck. A carrier within reach of an enemy field holds every bomber armed for
+    ships at sea, and the raid counted only those standing by. It now sends the held ones too (`strike`), and one of them to look (`raidTarget`).
 - **Each hour** (`hourOfMissions`): a force makes for its place, does its work (lands, lies off, launches a strike
   once a day by daylight, chases), and comes home when it is done, when the base it was bound for has changed
   hands, or when a ship of it has only the fuel to get back. A force in action is fought by the battle AI and
@@ -340,6 +348,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   up to eight in a force, two forces a day for a side, those with none first, from the nearest port with some over.
   A port keeps what its own heavy ships want and two more, gives no more than half of what is left, and none kept
   for a base being fought for; a navy's fleet bases keep two in five of its destroyers. Before, a battleship or a carrier alone in a port lay there for the rest of the war.
+- **The fleet's oilers** (`dayOfOilers` in `src/sim/ai/stations.ts`, 23 December 2026). A port with fast carriers lying fit wants an oiler or a
+  tanker for each group it can send. Where it lacks one the staff sends an oiler a day from the nearest port with some over, with two escorts
+  if there are any. Before, no oiler ever followed the fleet: in the June wars ten carriers lay at Nouméa from April to September 1944
+  while a dozen oilers lay at Pearl Harbor, for their destroyers could go to Truk but not back.
 - **The first day.** The staff's day runs once as the war opens, so what is due on the opening day is ordered on it.
   Forces at sea then with orders on record carry them out (`mission` in the scenario's files): the landings at Aparri,
   Vigan, Guam, Legaspi and Makin. On the player's side they do so until the player takes command.
@@ -462,6 +474,11 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   - Groups within 60 miles of each other are weighed together when they are asked to seek battle, and so are those raiding one base.
   - Their fighters cover what goes with them on the way there as well as off the beach, where they would leave fewer
     than a dozen of his ship-killers unstopped. Until then a landing with carriers was held for want of fighters on the way.
+- **Not alone far forward, nor where a submarine has just struck** (`fitForward` and `standClear` in `src/sim/ai/massing.ts`, 23 December 2026; both sides).
+  - Carriers sail against the enemy with the screen a passage wants: half of it for a whole group, all of it for fewer. Fewer than a group go no more
+    than 1,000 miles from their port on a raid, to cover a landing or after a contact. To a landing on one of the side's own bases they still go from any distance.
+  - For 15 days a staff remembers where a submarine torpedoed one of its heavy ships. Carriers don't stand within 100 miles of there: they stand off the
+    base 45 or 90 degrees round to either side, and where all of that is as bad they don't go, or go home. Those already on station move at once.
 - **After carriers that are sighted** ("hunt"). A contact classified or better, reported in the last 12 hours,
   with carriers in it, has carriers sent after it: first a carrier force already at sea on a raid or standing
   off a base, then the carriers of the nearest base within 1,200 nautical miles (two and a half days'

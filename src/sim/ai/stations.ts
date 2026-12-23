@@ -373,6 +373,56 @@ export function dayOfScreens(state: SimState, world: World, side: Side): void {
   }
 }
 
+/** An oiler goes with so many escorts, where there are any, at this speed. */
+const OILER_ESCORTS = 2
+const OILER_KNOTS = 14
+const FAST_CARRIERS: ReadonlySet<ShipType> = new Set(['fleetCarrier', 'lightCarrier'])
+
+/**
+ * An oiler for each group of fast carriers a port can send, up to what its navy sends together (`doc/ai.md`, "The fleet's
+ * oilers"): one a day, from the nearest port with some it has no carriers for. Without one their destroyers can't go far out
+ * and back, so the carriers don't either (`outfit`).
+ */
+export function dayOfOilers(state: SimState, world: World, side: Side): void {
+  const { data } = world
+  const ports = state.bases.flatMap(base => {
+    const record = data.bases[base.id]
+    if (base.side !== side || !record || foughtFor(base)) return []
+    const all = fitShips(state, data, base.id, side)
+    const carriers = all.filter(each => FAST_CARRIERS.has(each.type))
+    const navy = carriers[0] && data.ships[carriers[0].ship.id]?.navy
+    const practice = navy && carrierPracticeFor(world, navy, state.time)
+    const wants = practice ? Math.ceil(Math.min(carriers.length, practice.together) / practice.group) : 0
+    const oilers = all.filter(each => each.type === 'oiler')
+    return wants > 0 || oilers.length > 0 ? [{ base, record, all, oilers, wants }] : []
+  })
+  const typeOf = new Map(state.ships.map(ship => [ship.id, classOf(data, ship.id)?.type]))
+  /** Those that lie there fit for sea, belong there and are out, or are on their way, and the tankers in port. */
+  const has = (id: string): number => state.ships.filter(ship => ship.side === side && !ship.sunk && !ship.laidUp && ship.base === id && typeOf.get(ship.id) === 'oiler').length
+    + state.taskForces.filter(each => each.side === side && each.mission && (each.mission.kind === 'retire' ? each.mission.base : 'home' in each.mission ? each.mission.home : undefined) === id).reduce((sum, each) => sum + each.shipIds.filter(ship => typeOf.get(ship) === 'oiler').length, 0)
+    + Object.entries(state.bases.find(each => each.id === id)?.shipping ?? {}).reduce((sum, [classId, count]) => sum + (data.classes[classId]?.type === 'oiler' ? count : 0), 0)
+  const short = ports.filter(port => port.wants > 0).map(port => ({ ...port, lacks: port.wants - has(port.base.id) })).filter(port => port.lacks > 0)
+    .sort((a, b) => b.lacks - a.lacks || a.base.id.localeCompare(b.base.id))
+  for (const port of short) {
+    const navy = holderNavy(port.record, state.time)
+    const sources = ports.filter(each => each !== port && each.oilers.length > each.wants).map(each => ({ ...each, nmi: distanceNmi(each.record.position, port.record.position) })).sort((a, b) => a.nmi - b.nmi || a.base.id.localeCompare(b.base.id))
+    for (const from of sources) {
+      const oiler = from.oilers.find(({ ship }) => {
+        const own = data.ships[ship.id]?.navy
+        return own !== undefined && (navy === undefined || PORTS_OF[own].includes(navy))
+      })
+      if (!oiler) continue
+      const ships = [oiler.ship, ...from.all.filter(each => each.type === 'escort').slice(0, OILER_ESCORTS).map(each => each.ship)]
+      if (!mayMove(state, world, side, from.base, port.record.position, ships, OILER_KNOTS)) continue
+      const force = formTaskForce(state, world, side, from.base.id, ships, `${nameOf(world, port.base.id)} oiler`)
+      if (typeof force === 'string') continue
+      order(state, world, force, { kind: 'retire', base: port.base.id }, `The staff has sent an oiler from ${nameOf(world, from.base.id)} to ${nameOf(world, port.base.id)}, for the carriers there.`)
+      sail(state, world, force, port.record.position, from.base.id, OILER_KNOTS)
+      return
+    }
+  }
+}
+
 /** Whether one more of a navy's ships of a type may leave its fleet bases. */
 function maySpare(state: SimState, world: World, side: Side, ship: ShipState, type: ShipType, going: readonly ShipState[]): boolean {
   const navy = world.data.ships[ship.id]?.navy

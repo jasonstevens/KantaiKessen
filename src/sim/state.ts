@@ -43,10 +43,10 @@ import type { LandMask } from './world/landMask.ts'
  * its water and its hunger, and the men each side has had taken prisoner; 47: a hulk sunk by torpedoes, guns or sea valves that
  * may not sink her, or left adrift; 48: ships of the home islands' trade, those of them in port between voyages, what its forces draw
  * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
- * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it); a save from another format is
- * refused, not converted.
+ * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
+ * ships were lately torpedoed by submarines); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 50
+export const STATE_FORMAT = 51
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -581,7 +581,7 @@ export interface SimState {
   staff: { airMoves: boolean; convoys: boolean; looks: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** Aircraft with crews each side has waiting to join its squadrons. */
   airPool: Record<Side, number>
-  /** When each side's staff last sent its carriers on a raid. */
+  /** When each side's staff last sent its carriers on a raid; the war's start until it has. */
   lastRaid: Record<Side, number>
   /**
    * The last operation Japan's staff mounted to bring the American carriers to battle (`doc/ai.md`, "Drawing out the
@@ -612,5 +612,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }
