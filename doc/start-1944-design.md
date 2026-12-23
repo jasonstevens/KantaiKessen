@@ -443,7 +443,7 @@ The careers are not enough to place a ship:
 
 | Ships | Rule | `fix` |
 | --- | --- | --- |
-| Battleships, carriers of every kind, cruisers | Each from her own record for the day: Japan's from combinedfleet.com (done, 3.3); American from the Dictionary of American Naval Fighting Ships or her war diary; British from naval-history.net or uboat.net, as the 1942 files did. | `recorded`, or `estimated` with the working in the notes for a ship at sea |
+| Battleships, carriers of every kind, cruisers | Each from her own record for the day: Japan's from combinedfleet.com (done, 3.3); American from the Dictionary of American Naval Fighting Ships or her war diary; British from naval-history.net, as the 1942 files did. | `recorded`, or `estimated` with the working in the notes for a ship at sea |
 | Destroyers and escorts named in an order of battle | With the group that order of battle puts them in (3.3, 3.4). | `estimated`; notes name the order of battle and its date |
 | Japan's destroyers | Each from her own record (done for 62, 3.3). | `recorded` where the record has the day |
 | Submarines | At sea on patrol where a patrol is on record for the day (`patrolFrom` set, so the staff keeps her on station); otherwise at her squadron's base. | `estimated` |
@@ -922,4 +922,4 @@ All read on 23 December 2026. Wikipedia pages were read as their wikitext.
   merchant tonnage by month.
 - Hata, Izawa and Shores for Japan's naval air groups; Craven and Cate, *The Army Air Forces in World War II*,
   volume IV, for the American air forces. Both in copyright in part.
-- naval-history.net and uboat.net for the British and Dominion ships, as the 1942 files used.
+- naval-history.net for the British and Dominion ships, as the 1942 files used.

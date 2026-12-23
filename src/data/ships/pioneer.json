@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1945-02-08",
   "joins": {
-    "date": "1945-04-23",
+    "date": "1945-04-22",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,8 +20,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Pioneer (R76)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Pioneer, her dated events (uboat.net/allies/warships/ship/3240.html), read 12 December 2026.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_colossus.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Trincomalee on 23 April 1945, the day she arrived from Suez (uboat.net); she reached Fremantle on 6 May and Sydney after. Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
+  "notes": "She is given Trincomalee on 22 April 1945, an estimate: she left home on 30 March 1945 (Wikipedia), and the 23 days Formidable took on the same passage are allowed. UNSURE. Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
 }

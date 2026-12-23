@@ -4,16 +4,16 @@
   "navy": "britain",
   "commissioned": "1944-12-09",
   "joins": {
-    "date": "1945-07-22",
+    "date": "1945-07-29",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"HMS Scotsman (P243)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Scotsman (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), patrolgram 24, read 23 December 2026."
   ],
-  "notes": "She reached Trincomalee from Aden on 22 July 1945 (uboat.net), and sailed on 30 July for Subic Bay."
+  "notes": "She is given Trincomalee on 29 July 1945, an estimate: she left the Clyde on 11 June 1945 and called there on her way to Subic Bay (Wikipedia); the day is not found, and the seven weeks Hezlet's chart gives Stygian for the same passage are allowed. UNSURE."
 }

@@ -20,9 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Rocket (H92)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Rocket (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rocket\", Service Histories of Royal Navy Warships in World War 2.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1944, read 23 December 2026."
   ],
-  "notes": "She came out with Queen Elizabeth, Valiant and Illustrious from Aden, arriving at Trincomalee around 1230 on 28 January 1944 (uboat.net). Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with Queen Elizabeth, Valiant and Illustrious, arriving at Trincomalee on 28 January 1944 (the Eastern Fleet's war diary). Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

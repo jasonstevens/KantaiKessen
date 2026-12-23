@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1942-11-03",
   "joins": {
-    "date": "1945-06-02",
+    "date": "1945-06-15",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Sea Nymph (P223)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Sea Nymph (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31, read 23 December 2026."
   ],
-  "notes": "She first reached Aden on 14 April 1945 but went back to Port Said for a new battery, Colombo's yards being full; she left Aden again on 22 May and reached Trincomalee on 2 June 1945 (uboat.net)."
+  "notes": "She is given Trincomalee on 15 June 1945, an estimate: she called there on her way to Subic Bay (Wikipedia), where she was newly arrived when she caught fire on 13 July 1945 (Hezlet); four weeks is allowed for the passage. UNSURE. She sailed for home, damaged, on 31 July (Hezlet)."
 }

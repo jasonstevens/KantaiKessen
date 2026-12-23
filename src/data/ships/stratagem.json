@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-10-09",
   "joins": {
-    "date": "1944-06-10",
+    "date": "1944-06-01",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Stratagem (P234)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Stratagem (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), patrolgram 24, read 23 December 2026."
   ],
-  "notes": "She reached Trincomalee from Aden on 10 June 1944 (uboat.net)."
+  "notes": "She is given Trincomalee on 1 June 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
 }

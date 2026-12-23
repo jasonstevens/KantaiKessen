@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1940-09-23",
   "joins": {
-    "date": "1944-03-24",
-    "base": "colombo",
+    "date": "1944-03-27",
+    "base": "trincomalee",
     "fix": "recorded"
   },
   "sensors": [
@@ -38,8 +38,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Nigeria (60)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Nigeria, her dated events (uboat.net/allies/warships/ship/4029.html), read 12 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Nigeria\", read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 24 March 1944, the day she arrived from Aden (uboat.net). Radar, from Navypedia: Type 279 as built, Types 272 and 284 in November 1941, Types 273 and 281 in September 1943; the last day of each refit's month stands for the day."
+  "notes": "She joins at Trincomalee on 27 March 1944, the day Mason has her join her squadron. Radar, from Navypedia: Type 279 as built, Types 272 and 284 in November 1941, Types 273 and 281 in September 1943; the last day of each refit's month stands for the day."
 }

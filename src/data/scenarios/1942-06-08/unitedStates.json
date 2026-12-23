@@ -878,14 +878,14 @@
         "perkins",
         "flusser"
       ],
-      "notes": "With Task Force 44 (Rear Admiral Crace), which exercised off Brisbane on 3-5 June and returned to Brisbane and Moreton Bay on the 5th; it next sailed on 23 June for a sweep of the Coral Sea (uboat.net, from the Australian war diaries). Chicago had left Sydney on 1 June after the midget submarine attack."
+      "notes": "With Task Force 44 (Rear Admiral Crace), whose cruisers and five of its destroyers exercised in Moreton Bay on 3 June and returned to Brisbane on the 4th; it next sailed on 23 June for a sweep of the Coral Sea (HMAS Canberra's war diary). Chicago had been in Sydney for the midget submarine attack of 31 May. Wikipedia has Salt Lake City back at Pearl Harbor on 26 May; the diary, which names her at Brisbane, is followed. UNSURE."
     },
     {
       "base": "fremantle",
       "ships": [
         "phoenix"
       ],
-      "notes": "Last known port. She took convoy SU 4D out of Fremantle on 17 May and turned back for Fremantle on the 20th; her next recorded movement is from Fremantle with a troop convoy in July."
+      "notes": "Last known port: she lay at Fremantle on 17 May 1942, having helped bring a convoy from the Middle East (DANFS). Where she was on the day isn't found. UNSURE."
     },
     {
       "base": "pearl-harbor",
@@ -1934,9 +1934,10 @@
     "Wikipedia ship articles, with the sources they cite: USS Pensacola (CA-24), USS Salt Lake City (CA-25), USS Northampton (CA-26), USS Chester (CA-27), USS Louisville (CA-28), USS Chicago (CA-29), USS Portland (CA-33), USS Indianapolis (CA-35), USS New Orleans (CA-32), USS Astoria (CA-34), USS Minneapolis (CA-36), USS San Francisco (CA-38), USS Vincennes (CA-44), USS Raleigh (CL-7), USS Detroit (CL-8), USS Richmond (CL-9), USS Trenton (CL-11), USS Marblehead (CL-12), USS Concord (CL-10), USS Milwaukee (CL-5), USS Phoenix (CL-46), USS Boise (CL-47), USS Honolulu (CL-48), USS Nashville (CL-43), USS St. Louis (CL-49), USS Helena (CL-50), USS Atlanta (CL-51), USS San Diego (CL-53).",
     "Robert J. Cressman, The Official Chronology of the U.S. Navy in World War II (ibiblio.org/hyperwar/USN/USN-Chron), 4-10 June 1942: Mikuma sunk and Task Force 16 turning east on the 6th, Yorktown sinking in 30-36 N, 176-34 W and Fulton taking off her survivors on the 7th, Saratoga meeting Task Force 16 on the 10th.",
     "Office of Naval Intelligence, Combat Narratives: The Aleutians Campaign, chapter 1 (ibiblio.org/hyperwar/USN/Aleutians): the main body of Task Force 8 about 400 miles south-east of Kodiak, and Theobald's visit to Kodiak in Nashville.",
-    "uboat.net, Allied Warships, the pages for USS Chicago, USS Salt Lake City and USS Phoenix, from the Australian and British war diaries: Task Force 44 at Brisbane on 2-5 and 23 June 1942; Phoenix and convoy SU 4D from Fremantle, 17-20 May 1942.",
+    "Dictionary of American Naval Fighting Ships, the Navy's own edition (history.navy.mil), read 23 December 2026: Chicago, Phoenix and Raleigh.",
     "US Naval History and Heritage Command photograph of USS Chester off Mare Island Navy Yard following overhaul, 6 August 1942.",
-    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
+    "HMAS Canberra's war diary (Australian War Memorial), as Bruce Constable summarises it in \"USN and RAN cruisers of Task Force 44\" (flickr.com/photos/41311545@N05/8376946138, read 23 December 2026): on 3 June 1942 she left Brisbane for exercises in Moreton Bay with Australia, Hobart, Chicago, Salt Lake City, Henley, Helm, Bagley, Mugford and Perkins, returning next day; on 23 June all the cruisers left Brisbane for a sweep into the Coral Sea."
   ],
   "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, mid-afternoon in Hawaii. Lexington (Coral Sea, 8 May) and Yorktown (sunk at dawn on 7 June) are not placed, nor Arizona and Oklahoma. Wasp, North Carolina, Washington, South Dakota and the other Atlantic ships had not reached the chart: Wasp and North Carolina passed the Panama Canal on 10 June. Both forces at sea are estimated, and Task Force 1's make-up at the instant is uncertain; see their notes. United States heavy and light cruisers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, about 1330 in Hawaii, 1000 on 8 June at Brisbane. Houston (Sunda Strait, 1 March) is not placed. Every force at sea is estimated. Detroit and Phoenix are at last known ports for want of a record; Chester's overhaul dates and San Francisco's convoy dates are uncertain; see their notes. Salt Lake City is put with Task Force 44 at Brisbane on the Australian war diaries, against the Dictionary of American Naval Fighting Ships, which has her guarding the Hawaiian islands during Midway. Juneau, San Juan and Quincy came to the Pacific after this date. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-11-05",
   "joins": {
-    "date": "1945-02-10",
-    "base": "trincomalee",
+    "date": "1945-02-08",
+    "base": "colombo",
     "fix": "estimated"
   },
   "sensors": [
@@ -20,9 +20,10 @@
   },
   "sources": [
     "Wikipedia, \"HMS Virago (R75)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Virago (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Virago\", Service Histories of Royal Navy Warships in World War 2.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Saumarez\", read 23 December 2026.",
+    "Wikipedia, \"HMS Saumarez (G12)\" (read 23 December 2026): with Formidable at Colombo on 8 February 1945."
   ],
-  "notes": "She was at Scapa Flow and Rosyth on 1 and 2 January 1945 (uboat.net) and came out by the Mediterranean in January (Mason); she sailed from Trincomalee with Force 62 on 22 February (uboat.net). The day she arrived is not traced: the estimate follows the rest of her flotilla, which reached Colombo between 4 and 8 February. UNSURE. Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
+  "notes": "She came out by the Mediterranean in January 1945 with Formidable and Saumarez (Mason, \"HMS Saumarez\"), and is given Colombo on 8 February 1945, an estimate, the day the two reached it (Wikipedia, \"HMS Saumarez (G12)\"). UNSURE."
 }

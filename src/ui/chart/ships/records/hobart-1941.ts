@@ -8,17 +8,17 @@ import { perth } from './perth.ts'
  * Australia) with her own differences, each part that is not as that plan draws it `offPlan`:
  *
  * - her catapult and Walrus were landed at Sydney in June 1941 and not put back in the war (the Sea Power Centre's
- *   history of her; uboat.net), so neither is drawn; the seaplane crane is kept as the plan draws it, no source found
- *   saying whether it went with them;
+ *   history of her; Wikipedia, after Cassells and Bastock), so neither is drawn; the seaplane crane is kept as the
+ *   plan draws it, no source found saying whether it went with them;
  * - Perth's changes of her Cockatoo refit of 1941 are not Hobart's: her quadruple 0.5-inch machine guns stand where
  *   the plan draws them, abreast the bridge, and she has none of Perth's Oerlikons;
- * - the four-barrelled pom-pom mounted at Colombo in December 1941 (uboat.net) is drawn on the quarterdeck abaft Y
- *   turret, where the Australian War Memorial's photograph of her of 8 June 1943 (C227586) has "a quadruple 2 pounder
+ * - the pom-pom fitted at Colombo in December 1941 (Keith Barry's diary, kept aboard) is drawn, four-barrelled, on the
+ *   quarterdeck abaft Y turret, where the Australian War Memorial's photograph of her of 8 June 1943 (C227586) has "a quadruple 2 pounder
  *   AA mounting on the quarterdeck"; its exact place there is estimated.
  *
  * Her third quadruple 0.5-inch mount stood in a place no source found gives, and is not drawn; nor is her radar.
  */
-const colombo = 'uboat.net, HMAS Hobart: at Colombo, 19 to 22 December 1941, the dockyard mounted "a four barrelled pom-pom which she had taken with her (in a crate) from Alexandria"; placed on the quarterdeck after the Australian War Memorial\'s photograph of 8 June 1943 (C227586), its exact place there estimated'
+const colombo = 'Keith Barry, diary kept aboard HMAS Hobart (diggerhistory.info): at Colombo, 20 and 21 December 1941, "a Multiple Pom Pom gun" was fitted "onto the Quarter Deck"; drawn quadruple and placed after the Australian War Memorial\'s photograph of 8 June 1943 (C227586), its exact place there estimated'
 
 /** Perth's own changes of 1941 and her aircraft gear, which Hobart didn't have. */
 function isPerthOnly(p: Part): boolean {
