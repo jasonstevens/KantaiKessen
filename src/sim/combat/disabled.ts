@@ -64,13 +64,13 @@ const HEAVY_TOW_KNOTS = 5
 const ENEMY_NEAR_NMI = 60
 const ENEMY_SEEN_SECONDS = 3 * 3600
 /**
- * How long a ship is stood by where his aircraft can come by day. The record is of a small one given up in a couple of hours, and of
- * a large one kept company till dark: Whipple and Edsall fired on the Langley two hours and three-quarters after she was hit;
- * destroyers stayed by the Hiei from dawn until she was given up at half past three with the light going, and by the Ryujo and the
- * Princeton for the afternoon; the Mutsuki was sunk by bombers lying by a crippled transport. One crippled after dark has
- * the night to raise steam in, and is given up in time for those by her to be gone before it is light.
+ * How long a ship is stood by where his aircraft can come by day: till it has been dark a while, in which she may raise steam or be taken in tow.
+ * Destroyers stayed by the Hiei from dawn until she was given up at half past three, and by the Ryujo and the Princeton for the afternoon; the
+ * Umikaze, wrecked by bombers, was towed in to Rabaul by the Asashio. A small one hit again as she lies is not worth the ship by her: the Mutsuki
+ * was sunk lying by a crippled transport. One crippled after dark has the night, and is given up in time for those by her to be gone before it is light.
  */
-const SMALL_UNDER_AIR_SECONDS = 2 * 3600
+const DARK_A_WHILE_SECONDS = 2 * 3600
+const HIT_AGAIN_SECONDS = 2 * 3600
 const GONE_BEFORE_DAWN_SECONDS = 3 * 3600
 /** An abandoned ship's men are taken off and she is sunk without more waiting: the Langley was, half an hour after the last of them left her. */
 const ABANDONED_UNDER_AIR_SECONDS = 1800
@@ -292,10 +292,10 @@ function underHisAircraft(state: SimState, world: World, force: TaskForce, hull:
 /** When a crippled ship lying under his aircraft is given up, if she has neither got under way nor been taken in tow. */
 function standsByUntil(world: World, force: TaskForce, hull: ShipState, since: SimTime): SimTime {
   const { dusk, dawn } = nightAt(since, force.position)
-  const least = since + SMALL_UNDER_AIR_SECONDS
-  // Crippled by day: a small one is given up in that, a large one when it has been dark as long. By night, before it is light.
-  if (since < dusk) return isSmall(world, hull) ? least : dusk + SMALL_UNDER_AIR_SECONDS
-  return Math.max(least, dawn - GONE_BEFORE_DAWN_SECONDS)
+  if (isSmall(world, hull) && (hull.damage?.toldHit ?? -Infinity) > since + DISABLED_EVERY_SECONDS) return since + HIT_AGAIN_SECONDS
+  // Crippled by day, when it has been dark a while; by night, before it is light.
+  if (since < dusk) return dusk + DARK_A_WHILE_SECONDS
+  return Math.max(since + DARK_A_WHILE_SECONDS, dawn - GONE_BEFORE_DAWN_SECONDS)
 }
 
 /** What the staff does with a disabled ship: undefined while it waits to see. */

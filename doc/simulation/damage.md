@@ -144,11 +144,12 @@ attack among them. The rules and figures are Claude's calls.
   destroyed, not merely flooded or smoked out, can't be got under way by her own people, and if no tow could bring her in
   she is given up like an abandoned one.
 - **Under his aircraft** (24 December 2026): where he is believed to have fields or carriers in reach by day, or has bombed her within the day, and no carrier of
-  her own side covers her, she isn't stood by for a day. A small ship (under 4,000 tons) crippled by day is given up after two hours, a large one two hours after dark; one
-  crippled by night three hours before it is light. An abandoned one is sunk after half an hour. The record is of both navies doing so: Whipple and Edsall
-  fired on the Langley two hours and three-quarters after she was hit; four destroyers and more stayed by the Hiei from dawn to half past three, through seventy
-  sorties, while the rest of her force was sent off at a quarter past eight; Arashio and Asashio lay by the Mikuma and were bombed there; destroyers stayed seven hours by the Princeton
-  (sources in `doc/verification.md`, "Patched for passage"). The hours are judgement from those.
+  her own side covers her, she isn't stood by for a day. Crippled by day she is given up two hours after dark; by night, three hours before it is light. A small ship (under 4,000 tons)
+  hit again as she lies is given up two hours after she was crippled. An abandoned one is sunk after half an hour. The record is of both navies doing so: Whipple and Edsall
+  fired on the Langley half an hour after the last of her men had left her; destroyers stayed by the Hiei from dawn to half past three, through seventy
+  sorties, while the rest of her force was sent off at a quarter past eight; Arashio and Asashio lay by the Mikuma and were bombed there; a destroyer and cruisers stayed seven hours by the Princeton;
+  Asashio towed the Umikaze, wrecked by bombers, in to Rabaul (sources in `doc/verification.md`, "Patched for passage"). The hours are judgement from those. A small ship was first given up after two hours
+  in any case; in the test wars that sank ships that would have got under way (42 small ones scuttled in four wars, for 16).
 - **Giving her up** is the same for both sides. The staff sinks her, going on while there is a torpedo by her and then firing its guns once; and it leaves her
   where nothing can sink her, where all that has failed, or where the enemy's warships could be on the ships by her before they had done.
   It breaks off sinking her when they could be there in half an hour.

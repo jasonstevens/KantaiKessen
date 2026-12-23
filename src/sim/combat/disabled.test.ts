@@ -139,7 +139,7 @@ describe('a disabled ship', () => {
     expect(behind()!.disabled!.scuttleAt).toBeDefined()
   })
 
-  it('is not stood by for a day where his aircraft can come back: a small one for two hours, a large one till after dark', () => {
+  it('is not stood by for a day where his aircraft can come back: till after dark, and a small one hit again as she lies for two hours', () => {
     // 27 October, 00:00 GMT: mid-morning north of the Solomons.
     const cripple = (id: string): TaskForce => {
       const damage = ensureDamage(ship(id), modelOf(world.data, id)!.model)
@@ -149,12 +149,13 @@ describe('a disabled ship', () => {
       force.shipIds = [id, 'yukikaze']
       return force
     }
-    const choiceAfter = (id: string, hours: number, bombed: boolean): string | undefined => {
+    const choiceAfter = (id: string, hours: number, bombed: boolean, again = false): string | undefined => {
       const by = cripple(id)
       ship(id).damage!.bombHits = bombed ? 1 : 0
       ship(id).damage!.toldHit = state.time
       const { time } = state
       state.time += hours * 3600
+      if (again) ship(id).damage!.toldHit = time + 3600
       const choice = staffChoice(state, world, by, ship(id), by.disabled!)
       state.time = time
       return choice
@@ -162,12 +163,12 @@ describe('a disabled ship', () => {
     state.bases = []
     // No carrier of her side is there to cover her.
     state.ships = state.ships.filter(each => each.id !== 'shokaku' && each.id !== 'zuiho')
-    expect(choiceAfter('akizuki', 3, false)).toBe('standBy')
-    expect(choiceAfter('akizuki', 1, true)).toBe('standBy')
-    expect(choiceAfter('akizuki', 3, true)).toBe('scuttle')
-    expect(choiceAfter('kumano', 3, true)).toBe('standBy')
+    expect(choiceAfter('akizuki', 14, false)).toBe('standBy')
+    expect(choiceAfter('akizuki', 3, true)).toBe('standBy')
+    expect(choiceAfter('akizuki', 14, true)).toBe('scuttle')
+    expect(choiceAfter('akizuki', 3, true, true)).toBe('scuttle')
+    expect(choiceAfter('kumano', 3, true, true)).toBe('standBy')
     expect(choiceAfter('kumano', 14, true)).toBe('scuttle')
-    expect(choiceAfter('kumano', 14, false)).toBe('standBy')
   })
 
   it('is left where he could be on the ship standing by her before she could be sunk', () => {

@@ -2341,7 +2341,7 @@ Claude's judgement, set beside the record here. Each case is from Wikipedia's ar
   Banckert and Witte de With, bombed, were scuttled there in March 1942 (all W).
 - *Standing by.* The Hiei's destroyers stayed with her from dawn on 13 November 1942 through some seventy sorties, till she was given up at 15:30 (CF). The Langley was hit at 11:40, left at 13:58 and fired on by her
   destroyers from 14:29. Two destroyers lay by the Mikuma, and one was hit there. The Princeton, hit about 10:00, had a destroyer and cruisers by her till she was torpedoed by her own side from 17:06. The Mutsuki was sunk by bombers beside a crippled
-  transport, and the Natsugumo by dive bombers when she went to help the Murakumo (all W).
+  transport, and the Natsugumo by dive bombers when she went to help the Murakumo. The Umikaze, wrecked by B-17s, was towed in to Rabaul by the Asashio (all W).
 - *Nagumo* turned for home over his losses in the second wave, what the Americans might have left to strike him with, and the hours it would take to go again (W, "Attack on Pearl Harbor").
 
 **The patch in the model**, days at an anchorage and with a fleet base's or a repair ship's help: New Orleans 12 and 9 (11 in the record), Pensacola 8 and 6 (about 5), Portland 14 and 11 (went sooner, in tow),
