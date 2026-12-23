@@ -5,6 +5,7 @@ import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, landingOn, pullsOut, tellPullingOut } from './contest.ts'
 import { hourOfBombard, turnsBack } from './bombardment.ts'
+import { boundByRoad, dayOfOverland, marchingOn, threatByRoad } from './overland.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
 import { dayOfHeavies, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
@@ -54,7 +55,7 @@ import { SAFE_NMI, STATION_OIL_TONS, airfields, dayOfCarriers, hourOfHunt, outOf
 const INVASIONS_AT_ONCE = 8
 const INVASIONS_A_DAY = 3
 /** It starts on a base this long before the day it fell. */
-const LEAD_SECONDS = 12 * SECONDS_PER_DAY
+export const LEAD_SECONDS = 12 * SECONDS_PER_DAY
 /** Builders are sent to a base this long before the first day of work on its next field: the passage. */
 const BUILDERS_AHEAD_SECONDS = 21 * SECONDS_PER_DAY
 /**
@@ -263,9 +264,9 @@ export function take(fit: { ship: ShipState; type: ShipType }[], types: Readonly
 
 /**
  * The bases a side means to take, the longest due first: those it took in the war, from a few days before the day
- * each fell, and any of its own the enemy has taken that history never saw fall.
+ * each fell, and any of its own the enemy has taken that history never saw fall. `lead`: how long before their day.
  */
-export function aims(state: SimState, world: World, side: Side): { base: BaseState; due: number }[] {
+export function aims(state: SimState, world: World, side: Side, lead = LEAD_SECONDS): { base: BaseState; due: number }[] {
   const wanted: { base: BaseState; due: number }[] = []
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
@@ -277,7 +278,7 @@ export function aims(state: SimState, world: World, side: Side): { base: BaseSta
       if (owner.side === side && index > 0) due = Math.min(due ?? Infinity, Math.max(state.startTime, timeOfDate(owner.from)))
     })
     if (due === undefined && record.owners.every(owner => owner.side === side)) due = state.startTime
-    if (due !== undefined && due - LEAD_SECONDS <= state.time) wanted.push({ base, due })
+    if (due !== undefined && due - lead <= state.time) wanted.push({ base, due })
   }
   return wanted.sort((a, b) => a.due - b.due || a.base.id.localeCompare(b.base.id))
 }
@@ -439,7 +440,8 @@ export function openingMission(state: SimState, world: World, taskForce: TaskFor
 export function expedition(state: SimState, world: World, base: BaseState, target: string, need: number, kind: 'invade' | 'reinforce', part = false, planned: ReadonlySet<string> = new Set(), detach = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
   const all = menOf(base.garrison)
   if (keepsItsMen(state, base, kind)) return undefined
-  const keep = keptAt(state, world, base)
+  // An enemy with a road to it is not to find it stripped by the ships.
+  const keep = Math.max(keptAt(state, world, base), Math.min(all, threatByRoad(state, world, base.side, base) / MEN_FOR_EACH_OVERDUE))
   // The fewest formations that are enough: the smallest that covers what is still wanted, else the largest and on.
   const units: Troops[] = []
   const stay: Troops[] = []
@@ -1105,7 +1107,7 @@ function wantsBuilders(state: SimState, world: World, base: BaseState): boolean 
 }
 
 /** The men the staff leaves at a base: some at a port, none at an anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. */
-function keptAt(state: SimState, world: World, base: BaseState): number {
+export function keptAt(state: SimState, world: World, base: BaseState): number {
   const record = world.data.bases[base.id]
   const men = menOf(base.garrison)
   const work = record && nextFieldWork(record, base, state.time)
@@ -1296,7 +1298,7 @@ export function hourOfWaitingLandings(state: SimState, world: World): void {
     const out = state.taskForces.filter(each => each.side === side && each.mission?.kind === 'invade')
     if (plan.standing !== 'held' || plan.ruling || !staffRunsOperations(state, side) || out.length >= INVASIONS_AT_ONCE) continue
     const aim = aims(state, world, side).find(each => each.base.id === plan.base)
-    if (aim) landOn(state, world, side, aim.base, aim.due, [])
+    if (aim && !marchingOn(state, side, aim.base)) landOn(state, world, side, aim.base, aim.due, [])
   }
 }
 
@@ -1308,7 +1310,10 @@ export function dayOfTheatre(state: SimState, world: World): void {
   for (const side of ['allies', 'japan'] as const) {
     if (staffRunsConvoys(state, side)) rescue(state, world, side)
     if (!staffRunsOperations(state, side)) {
-      if (staffMovesTroops(state, side)) dayOfMoves(state, world, side)
+      if (staffMovesTroops(state, side)) {
+        dayOfOverland(state, world, side)
+        dayOfMoves(state, world, side)
+      }
       continue
     }
     ferryLift(state, world, side)
@@ -1327,11 +1332,13 @@ export function dayOfTheatre(state: SimState, world: World): void {
       taskForce.route = []
     }
 
+    // By road first: what it does takes no ships, and no landing is made where an army is marching.
+    if (staffMovesTroops(state, side)) dayOfOverland(state, world, side)
     dayOfRuns(state, world, side)
 
     // A base with the enemy ashore is sent men: by transport, where they don't go in by night (`runs.ts`).
     for (const base of state.bases) {
-      if (base.side !== side || !base.ashore || !foughtFor(base) || contestFor(state, side, base.id)?.runs || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
+      if (base.side !== side || !base.ashore || !foughtFor(base) || contestFor(state, side, base.id)?.runs || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id) || boundByRoad(state, side, base.id).length > 0) continue
       launch(state, world, side, base, Math.max(500, Math.round(menOf(base.ashore.troops) * 0.5)), 'reinforce')
     }
 
@@ -1341,7 +1348,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
     const promised: Short['promised'] = []
     for (const { base, due } of aims(state, world, side)) {
       if (landings >= INVASIONS_AT_ONCE || begun >= INVASIONS_A_DAY) break
-      if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id)) continue
+      if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id) || marchingOn(state, side, base)) continue
       if (landOn(state, world, side, base, due, promised)) {
         landings++
         begun++

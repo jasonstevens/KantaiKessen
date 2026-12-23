@@ -38,10 +38,12 @@ import type { LandMask } from './world/landMask.ts'
  * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans; 36: damage as `doc/damage-design.md`
  * has it: machinery spaces divided by a centreline bulkhead, holes above the waterline, the girder, petrol and ordnance, and
  * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
- * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the staffs' plans rest on); a save from another format is refused,
+ * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
+ * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
+ * its water and its hunger, and the men each side has had taken prisoner); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 42
+export const STATE_FORMAT = 43
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -434,7 +436,7 @@ export interface BaseState {
   shipping: Record<string, number>
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
-  ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true }
+  ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true; /** They came by road, from this base, which feeds them and which they go back to. */ byRoad?: string }
   /** How its garrison is fighting them. */
   defence?: LandForce
   /** Its fields for land aircraft, in use or to be built (`land/fields.ts`). */
@@ -457,10 +459,48 @@ export interface BaseState {
   bombed?: SimTime
   /** When it last changed hands; unset while it has its first holder. */
   taken?: SimTime
+  /** When a ship of each side last came in or went out, or put men or stores ashore or took men off: unset, not since the war opened (`land/roads.ts`). */
+  lastShip?: Partial<Record<Side, SimTime>>
+  /** Its garrison marched out and left it with nobody in it, then (`land/march.ts`). */
+  leftEmpty?: SimTime
+  /** When a garrison beaten elsewhere last came to it, or set out for it, by road. */
+  refuge?: SimTime
+  /** Since when it has had no supplies left at the day's end. */
+  noSupplies?: SimTime
+  /** Since when the enemy ashore has been strong enough to be across its water, and since when that is cut (`land/surrender.ts`). */
+  waterFrom?: SimTime
+  waterCut?: SimTime
   /** When the enemy last put men ashore on it under its present holder; unset until he does. */
   landedOn?: SimTime
   /** The Panama Canal's locks, where it holds them, shut: the hits on them, when they shut, and until when (`logistics/canal.ts`). */
   canalShut?: { hits: number; since: SimTime; until: SimTime }
+}
+
+/** An army on the road between two bases (`land/march.ts`). */
+export interface March {
+  id: number
+  side: Side
+  /** The road, by its id in the data, and the bases it left and is going to. */
+  road: string
+  from: string
+  to: string
+  troops: Troops[]
+  suppliesTons: number
+  /** Miles done from `from`. */
+  doneNmi: number
+  began: SimTime
+  /** Stopped until then: rivers to bridge, or boats to gather at a crossing. */
+  heldUntil?: SimTime
+  /** Since when it has been at the water, where the road ends at a crossing. */
+  atWater?: SimTime
+  /** Halted by order. */
+  halted?: true
+  /** Falling back beaten: it gives up if it is cut off. */
+  beaten?: true
+  /** At a crossing, its staff would have it wait for the men coming up behind it (`ai/ashore.ts`). */
+  waits?: true
+  /** The order to cross or to hold at a crossing, as `LandForce.ordered`. */
+  ordered?: boolean
 }
 
 /** The whole truth of a war. Plain data only, so it can be saved and restored as it is. */
@@ -482,6 +522,12 @@ export interface SimState {
   taskForces: TaskForce[]
   ships: ShipState[]
   bases: BaseState[]
+  /** The armies on the road, the first to set out first (`land/march.ts`). */
+  marches: March[]
+  /** The roads whose bridges are blown: by whom, when, and from which of its bases. */
+  roads: Record<string, { blown: { by: Side; at: SimTime; from: string } }>
+  /** How many men of each side have been taken prisoner. */
+  prisoners: Record<Side, number>
   /** The flag officers of both sides in the war so far, and what has become of them (`unit/admiral.ts`). */
   admirals: AdmiralState[]
   /** The fleets each side has formed, the first formed first (`unit/fleet.ts`). */
@@ -549,5 +595,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

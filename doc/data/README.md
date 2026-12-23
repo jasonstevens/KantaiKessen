@@ -22,7 +22,7 @@ from GNB II's files. Rough counts:
 | `crews/` | navy and date | 10 | damage control training and equipment; gunnery, radar and pilots are to come |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
-As compiled so far: 365 classes, 2,430 ships, 236 bases, 222 ground units, 19 craft, 169 flotillas and 251 stocks of
+As compiled so far: 365 classes, 2,430 ships, 239 bases, 222 ground units, 19 craft, 169 flotillas and 251 stocks of
 merchant ships; `crews/` is begun, for damage control only (night fighting has its own `nightFighting/`). There is no `weather/`: the weather is each war's own, generated
 (`doc/simulation/weather.md`).
 

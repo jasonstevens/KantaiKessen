@@ -3,7 +3,8 @@
 - Each base has an owner, a garrison strength, stores, coastal guns and anti-aircraft guns.
 - Ground units are named historical formations with a strength, available by date. An invasion is a transport task
   force landing them over hours under whatever fire the defenders can bring; the fight ashore is resolved daily
-  from strengths, supply, and air and naval support. The game doesn't model ground manoeuvre.
+  from strengths, supply, and air and naval support. The game doesn't model ground manoeuvre, but for armies that march
+  from one base to the next ("By road" below).
 - A captured base changes owner. Airfield sites (data) can be built up over time by the holder, as Henderson Field
   was.
 
@@ -82,8 +83,41 @@ the fighting ashore, and "it probably needs to be per base"; how it is described
   works, and is from then on a force ashore on an enemy base like any other, to be fed, taken off, or hunted down. On an
   islet there is nowhere to go, and the fight is to the last man.
 - The same rule serves both sides. The base's panel says what the ground is, under "Garrison".
-- **Not modelled:** surrender. Singapore, Corregidor and Hong Kong gave up with most of their men alive; here such a
-  garrison holds out inland or fights on.
+- **First it tries the road, and it may give up.** Since 23 December 2026 a garrison beaten so falls back along a road if one
+  is open, or gives up if it is cut off and its army does; only then does it hold out inland ("By road" below).
+
+## By road
+
+Built 23 December 2026: stage 1 of `doc/overland-design.md`, which has the record and the reasons (`src/sim/land/roads.ts`,
+`march.ts`, `surrender.ts`). The same rules serve both sides, and none draws a random number.
+
+- **Roads** join bases (`src/data/landRoutes/`), each with its miles, any part of it that is only a foot track, its big
+  rivers, whether it has a railway, and whether it ends at water to cross. A road is open to a side that holds its other end
+  while no enemy army is on it.
+- **An army marches** 15 nautical miles a day on road, 7 on track and 120 by rail between two bases of its own, with up to ten
+  days' supplies. Past those it goes at half the pace and wastes as any men unfed do. It never passes an enemy
+  ahead of it; of two that meet head on, the weaker turns back.
+- **It arrives** at a base of its own as part of the garrison; at an enemy's that nobody holds, it takes it; at one that is
+  held, it is the enemy ashore, with none lost on a beach. From then it draws on the base behind it by the road.
+- **At water** it stops for five days to gather boats (one day if its side is over already) and goes across against the
+  beach's fire, as many a day as the boats carry. The boats serve the next army. The staff's army, too weak alone, waits there for
+  men coming up. A causeway is walked over by men falling back.
+- **A beaten garrison falls back** by an open road to a base of its side's, prepared works first, leaving 15% of its men and more by its
+  losses. It blows the bridges behind it: the first army to follow waits three quarters of a day at each river and makes 12 miles a day.
+  The bridges of the road its enemy came by are not blown, since he holds them.
+- **The ground is turned**, not stormed: men who came by road face a garrison that is not dug in, unless it has prepared works.
+- **Cut off** is having no road open to any port that a ship of the side's has called at in the last seven days. A
+  ship calls when it comes in, leaves, lands or embarks; one lying there doesn't, nor does a submarine alone.
+- **Giving up.** The commander on the spot decides; the player neither orders nor forbids it (the user's call, 23 December
+  2026). It takes an army that does surrender (`src/data/surrenderPractice/`, by navy and day), a garrison that is cut off, an
+  enemy at hand, and one of three causes: it is beaten; its water comes from outside (`water` in the base's file:
+  Singapore and Hong Kong) and was cut two days ago, by an enemy a quarter as strong ashore for five days; or it has had
+  no supplies for thirty. The base changes hands with all in it. A beaten army on the road gives up when it is cut off, the
+  enemy holds the base it left and no garrison is there to fall back on. A Japanese garrison never does.
+- **Prisoners** are counted by side (`state.prisoners`) and shown apart in "War". They change no score, which counts bases and
+  ships only.
+- **Not modelled yet** (the design's stages 2 to 4): supply over tracks, rain, New Guinea, armies on the road as targets for ships
+  and aircraft, and garrisons taken off by sea.
 
 ## Reefs and the beach
 

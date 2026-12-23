@@ -1,0 +1,38 @@
+{
+  "between": [
+    "lingayen",
+    "manila"
+  ],
+  "nmi": 115,
+  "path": [
+    {
+      "lat": 16.048,
+      "lon": 120.263
+    },
+    {
+      "lat": 15.323,
+      "lon": 120.987
+    },
+    {
+      "lat": 14.49,
+      "lon": 120.987
+    },
+    {
+      "lat": 14.456,
+      "lon": 120.946
+    },
+    {
+      "lat": 14.465,
+      "lon": 120.921
+    }
+  ],
+  "rivers": 2,
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 10 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-10.html), read 23 December 2026: the bridges over the Agno, at Bayambang and Villasis, made ready for destruction.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 12 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-12.html), read 23 December 2026: the Calumpit bridges over the Pampanga.",
+    "Wikipedia, \"Philippine National Railways\" (https://en.wikipedia.org/wiki/Philippine_National_Railways), read 23 December 2026: the line from Manila to Dagupan and San Fernando."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "between": [
+    "bataan",
+    "manila"
+  ],
+  "nmi": 70.2,
+  "path": [
+    {
+      "lat": 14.434,
+      "lon": 120.486
+    },
+    {
+      "lat": 14.742,
+      "lon": 120.486
+    },
+    {
+      "lat": 14.817,
+      "lon": 120.561
+    },
+    {
+      "lat": 14.817,
+      "lon": 120.794
+    },
+    {
+      "lat": 14.626,
+      "lon": 120.986
+    },
+    {
+      "lat": 14.484,
+      "lon": 120.986
+    },
+    {
+      "lat": 14.442,
+      "lon": 120.894
+    },
+    {
+      "lat": 14.467,
+      "lon": 120.886
+    }
+  ],
+  "rivers": 2,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 12 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-12.html), read 23 December 2026: the Calumpit bridges over the Pampanga, over which the forces east of it had to pass.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 13 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-13.html), read 23 December 2026: the single steel bridge over the Culo below Layac Junction, where every road into Bataan joined, blown behind the last of the army."
+  ]
+}

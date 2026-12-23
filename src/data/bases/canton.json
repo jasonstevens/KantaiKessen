@@ -1,0 +1,44 @@
+{
+  "name": "Canton (Whampoa)",
+  "position": {
+    "lat": 23.044,
+    "lon": 113.508
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "harbour",
+  "ground": {
+    "kind": "open",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
+  "airfield": {
+    "land": true,
+    "seaplanes": false,
+    "fields": [
+      {
+        "name": "Tien Ho",
+        "navy": "japan",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
+  },
+  "sources": [
+    "Position: Wikipedia, \"Port of Guangzhou\" (https://en.wikipedia.org/wiki/Port_of_Guangzhou), read 23 December 2026: 23.094 N 113.438 E, 5 nautical miles away; the chart's land mask has no water open to the sea nearer.",
+    "Wikipedia, \"Canton Operation\" (https://en.wikipedia.org/wiki/Canton_Operation), read 23 December 2026: taken by Japan in October 1938.",
+    "Wikipedia, \"Guangzhou\" (https://en.wikipedia.org/wiki/Guangzhou), read 23 December 2026: Japanese from October 1938.",
+    "Wikipedia, \"Guangzhou Tianhe Airport\" (https://en.wikipedia.org/wiki/Guangzhou_Tianhe_Airport), read 23 December 2026: the airfield at Tien Ho.",
+    "Still unsourced: how many runways it had: UNSURE."
+  ],
+  "notes": "Not retaken before the war's end on any page read. Ships lie in the river below Whampoa."
+}

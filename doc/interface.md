@@ -740,6 +740,24 @@ From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spe
   room on them.
 - **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
 
+## By land (23 December 2026)
+
+From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spec.ts` checks it on the globe and the flat chart.
+
+- **"Land routes"** in "Show on the chart", on by default: thin lines for roads, dashed for tracks, short of the water
+  at a crossing, and an orange cross where bridges are blown. They are drawn from 14 pixels a degree in.
+- **Armies on the road** are boxes crossed corner to corner, blue with their men for one's own and red for an enemy's in sight. One's own go with
+  "Your forces and routes", an enemy's with "Contacts". A click on one's own opens its panel: men, days of supplies, the day it will be there,
+  what holds it up, and "Halt", "Go on" and "Turn back". "Attack", "Hold" and "Leave to the staff" are for a crossing.
+  Every button is always there, dimmed with its reason when it doesn't apply.
+- **"By land"** on a base's Garrison tab lists each base a road leads to, its holder, miles and days, and whether the bridges are
+  blown. "March" opens the formations to tick, below all the roads so that no button moves, and says what is left; with all ticked it reads "Withdraw" and says the base will be
+  given up.
+- **Three lines** above it keep their room when blank: "Cut off", "Water cut" and "No supplies", each explained on hover.
+- **Alerts**, in "Bases and landings": an army has come before a base, a garrison has fallen back, bridges blown, water cut, a
+  garrison has surrendered with how many and why.
+- **"War"** shows the men taken prisoner on each side.
+
 ## Step 8 as built
 
 - **Base panel:** "Stocks" (oil and supplies against the room for them), "Garrison",
@@ -1094,7 +1112,7 @@ Built from the layer mockups (search sectors, range rings, lost contacts, the so
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
 - **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
+  "Bases", "Your forces and routes", "Small craft", "Land routes", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
   "Range rings", "Weather labels", "Wind", "Clear cloud round the pointer", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
   2026: "can I also please get a change made so that we can toggle off and on the wind display markers? Honestly
   probably turn them off by default in the layer dialog. We should also add a toggle for the tropics and the labels on

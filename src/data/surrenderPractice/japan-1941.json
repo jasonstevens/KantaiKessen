@@ -1,0 +1,15 @@
+{
+  "navy": "japan",
+  "from": "1941-12-07",
+  "capitulates": false,
+  "prisoners": 0.01,
+  "sources": [
+    "Wikipedia, \"Senjinkun military code\" (https://en.wikipedia.org/wiki/Senjinkun_military_code), read 23 December 2026: issued to every soldier on 8 January 1941, it forbade retreat or surrender.",
+    "Wikipedia, \"Japanese prisoners of war in World War II\" (https://en.wikipedia.org/wiki/Japanese_prisoners_of_war_in_World_War_II), read 23 December 2026: the Imperial Navy issued no such code and expected the same; the Geneva Convention signed and not ratified, as surrender was contrary to its soldiers' beliefs.",
+    "Wikipedia, \"Battle of Tarawa\" (https://en.wikipedia.org/wiki/Battle_of_Tarawa), read 23 December 2026: 17 of 3,636 Japanese taken alive.",
+    "Wikipedia, \"Battle of Attu\" (https://en.wikipedia.org/wiki/Battle_of_Attu), read 23 December 2026: 28 taken, over 2,351 killed.",
+    "Wikipedia, \"Battle of Kwajalein\" (https://en.wikipedia.org/wiki/Battle_of_Kwajalein), read 23 December 2026: 51 of 3,500 taken at Roi-Namur.",
+    "Wikipedia, \"Battle of Iwo Jima\" (https://en.wikipedia.org/wiki/Battle_of_Iwo_Jima), read 23 December 2026: 216 of about 21,000 taken."
+  ],
+  "notes": "The share is fitted to those four battles: 0.5, 1.2, 1.5 and 1.0 per cent."
+}

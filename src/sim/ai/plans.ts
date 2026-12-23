@@ -11,7 +11,9 @@ export const PLAN_KINDS = [
   'bombard',
   'carriers',
   'convoy',
+  'fallBack',
   'landing',
+  'march',
   'run',
   'station',
   'troopMove',
@@ -32,6 +34,8 @@ export interface StaffPlan {
   why: string
   weighing?: Weighing
   taskForceIds: number[]
+  /** Its armies on the road. */
+  marchIds?: number[]
   /** The squadrons on their way there, by name, stops on the way counted. */
   squadrons?: string[]
   /** A landing kept in port until then, to have more of its way by night. */
@@ -66,7 +70,7 @@ export function holdPlan(state: SimState, world: World, side: Side, kind: PlanKi
 }
 
 /** Puts a plan on the side's list, or brings the one it has up to date. The player is told of one the staff holds, once. */
-export function notePlan(state: SimState, world: World, plan: Pick<StaffPlan, 'base' | 'kind' | 'side' | 'standing' | 'why'> & { weighing?: Weighing; taskForceIds?: number[] }): StaffPlan {
+export function notePlan(state: SimState, world: World, plan: Pick<StaffPlan, 'base' | 'kind' | 'side' | 'standing' | 'why'> & { weighing?: Weighing; marchIds?: number[]; taskForceIds?: number[] }): StaffPlan {
   let kept = planFor(state, plan.side, plan.kind, plan.base)
   const before = kept?.standing
   if (kept) {
@@ -79,10 +83,11 @@ export function notePlan(state: SimState, world: World, plan: Pick<StaffPlan, 'b
       else delete kept.weighing
     }
     kept.taskForceIds = [...new Set([...kept.taskForceIds, ...(plan.taskForceIds ?? [])])]
+    if (plan.marchIds) kept.marchIds = [...new Set([...(kept.marchIds ?? []), ...plan.marchIds])]
     delete kept.sails
     kept.renewed = state.time
   } else {
-    kept = { id: state.nextId++, side: plan.side, kind: plan.kind, base: plan.base, standing: plan.standing, why: plan.why, ...(plan.weighing && { weighing: plan.weighing }), taskForceIds: plan.taskForceIds ?? [], since: state.time, renewed: state.time }
+    kept = { id: state.nextId++, side: plan.side, kind: plan.kind, base: plan.base, standing: plan.standing, why: plan.why, ...(plan.weighing && { weighing: plan.weighing }), taskForceIds: plan.taskForceIds ?? [], ...(plan.marchIds && { marchIds: [...plan.marchIds] }), since: state.time, renewed: state.time }
     state.plans.push(kept)
   }
   const at = world.data.bases[plan.base]?.position
@@ -99,7 +104,9 @@ export function dayOfPlans(state: SimState): void {
       const mission = at.get(id)?.mission
       return mission !== undefined && (mission.kind !== 'retire' || mission.base === plan.base) && !(mission.kind === 'run' && mission.back) && !(mission.kind === 'bombard' && mission.fired)
     })
-    if (plan.standing === 'ordered' && plan.taskForceIds.length === 0 && !((plan.squadrons?.length ?? 0) > 0)) {
+    // An army is on it until it is off the road; and one that has turned back is not.
+    if (plan.marchIds) plan.marchIds = plan.marchIds.filter(id => state.marches.some(march => march.id === id))
+    if (plan.standing === 'ordered' && !plan.marchIds?.length && plan.taskForceIds.length === 0 && !((plan.squadrons?.length ?? 0) > 0)) {
       plan.standing = 'done'
       plan.since = state.time
     }
@@ -120,6 +127,12 @@ export function rulePlan(state: SimState, side: Side, planId: number, ruling: 'g
   if (plan.standing === 'done') return 'That is done.'
   if (ruling === null) delete plan.ruling
   else plan.ruling = ruling
+  // An army on the road halts where it is, and goes on when it is let go.
+  for (const march of state.marches) {
+    if (march.side !== side || !plan.marchIds?.includes(march.id)) continue
+    if (ruling === 'hold') march.halted = true
+    else delete march.halted
+  }
   if (ruling !== 'hold') return undefined
   for (const taskForce of state.taskForces) {
     const { mission } = taskForce
@@ -128,7 +141,7 @@ export function rulePlan(state: SimState, side: Side, planId: number, ruling: 'g
     taskForce.route = []
   }
   plan.taskForceIds = plan.taskForceIds.filter(id => state.taskForces.some(taskForce => taskForce.id === id && taskForce.landing))
-  if (plan.standing === 'ordered' && plan.taskForceIds.length === 0 && !((plan.squadrons?.length ?? 0) > 0)) {
+  if (plan.standing === 'ordered' && !plan.marchIds?.length && plan.taskForceIds.length === 0 && !((plan.squadrons?.length ?? 0) > 0)) {
     plan.standing = 'held'
     plan.since = state.time
   }

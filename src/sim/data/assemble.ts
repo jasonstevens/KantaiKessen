@@ -11,7 +11,7 @@ function idOf(path: string): string {
  * files are trusted as the tests have already held them.
  */
 export function assembleData(files: Record<string, unknown>, validate: boolean): GameData {
-  const data: GameData = { admirals: {}, airPractice: {}, airUnits: {}, aircraft: {}, bases: {}, carrierPractice: {}, classes: {}, craft: {}, crews: {}, flotillas: {}, groundUnits: {}, guns: {}, merchants: {}, nightFighting: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, shippingPractice: {}, torpedoes: {}, whatIfs: {} }
+  const data: GameData = { admirals: {}, airPractice: {}, airUnits: {}, aircraft: {}, bases: {}, carrierPractice: {}, classes: {}, craft: {}, crews: {}, flotillas: {}, groundUnits: {}, guns: {}, landRoutes: {}, merchants: {}, nightFighting: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, shippingPractice: {}, surrenderPractice: {}, torpedoes: {}, whatIfs: {} }
   const scenarioNavies: Record<string, ScenarioNavy[]> = {}
   const airGroups: Record<string, ScenarioAirGroup[]> = {}
   const paths = Object.keys(files).sort()
@@ -28,7 +28,7 @@ export function assembleData(files: Record<string, unknown>, validate: boolean):
     if (kind === 'scenarios') {
       const [start, file] = rest as [string, string]
       if (file === 'scenario.json') {
-        data.scenarios[start] = { ...(read(scenarioSchema) as Scenario), forces: [], ports: [], laidUp: [], elsewhere: [], airGroups: [] }
+        data.scenarios[start] = { ...(read(scenarioSchema) as Scenario), forces: [], ports: [], laidUp: [], elsewhere: [], marches: [], airGroups: [] }
       } else if (file === 'air.json') {
         ;(airGroups[start] ??= []).push(...(read(scenarioAirSchema) as { groups: ScenarioAirGroup[] }).groups)
       } else {
@@ -49,6 +49,7 @@ export function assembleData(files: Record<string, unknown>, validate: boolean):
       scenario.ports.push(...part.ports)
       scenario.laidUp.push(...part.laidUp)
       scenario.elsewhere.push(...part.elsewhere)
+      scenario.marches.push(...(part.marches ?? []))
     }
   }
   for (const [start, groups] of Object.entries(airGroups)) {

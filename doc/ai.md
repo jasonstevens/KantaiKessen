@@ -365,6 +365,26 @@ in reach, and may land the rest elsewhere. Small runs of men into Lingayen had h
 22 December 2026: a base newly taken holds its men for the 120 days too, as `doc/theatre-staff-design.md` (R5) has it.
 What that did to the opening is in `doc/verification.md` ("The theatre staff, step by step").
 
+### Overland
+
+Built 23 December 2026 (`src/sim/ai/overland.ts`; `overland-design.md`, 4.11; Claude's calls but where it says the user's).
+Each day before its ships are given anything to do, where a side's "Troop moves" are the staff's:
+
+- **It falls back on prepared works** (Bataan) with a whole garrison worth less than one and a half times the strongest enemy it
+  believes at hand: ashore there or next door, or holding a place next door he has taken.
+- **It marches** on an aim a road leads to with one and a half times what it believes is there, no sooner than twelve days
+  before history's day less the march. With an army there already half is enough, and a beaten enemy is followed at once
+  whatever the odds. It leaves what the base behind needs, never under 500 men.
+- **It brings men up:** formations the plan has for the place or beyond it first, by road from the bases behind, or by sea to
+  the port behind the army up to 45 days ahead of their day. One wanted elsewhere within 120 days isn't taken.
+- **It sends men by road to a fight** at the next base, before ships are asked for, from what isn't needed against the enemy
+  at other roads.
+- **It lands nowhere an army of its own is marching.**
+- **It retreats by no date** (the user's yes, 23 December 2026). No plan takes a formation off a base the enemy is marching
+  on, or that has a road to one he has taken or is fighting for. It goes when it is beaten, or on its works. Other moves go by road where that takes
+  under 20 days.
+- Each is a plan in "The staff's plans". "Hold" halts an army already on the road, and letting go sends it on.
+
 ### Typhoons
 
 Added 13 December 2026 (`src/sim/ai/weatherAvoid.ts`). Each hour the staff looks a day ahead, every two hours along

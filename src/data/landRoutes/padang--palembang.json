@@ -1,0 +1,35 @@
+{
+  "between": [
+    "padang",
+    "palembang"
+  ],
+  "nmi": 321.7,
+  "path": [
+    {
+      "lat": -1.004,
+      "lon": 100.362
+    },
+    {
+      "lat": -2.579,
+      "lon": 101.954
+    },
+    {
+      "lat": -2.587,
+      "lon": 104.729
+    },
+    {
+      "lat": -2.362,
+      "lon": 104.954
+    },
+    {
+      "lat": -2.329,
+      "lon": 104.954
+    }
+  ],
+  "rivers": 1,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Invasion of Sumatra\" (https://en.wikipedia.org/wiki/Invasion_of_Sumatra), read 23 December 2026: the advance from Palembang held at the river at Moearatebo in March 1942, in flood."
+  ]
+}

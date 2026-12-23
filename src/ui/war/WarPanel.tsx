@@ -92,6 +92,13 @@ export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanel
           <LossRows now={war.enemy.lost} then={war.enemyInHistory.lost} />
           <tr><td>Merchant ships and transports</td><td>{war.enemyMerchantsLost}</td><td>Not on record</td></tr>
         </tbody>
+        <tbody>
+          <tr><th scope="col">Taken prisoner</th><th scope="col">This war</th><th scope="col">In history</th></tr>
+        </tbody>
+        <tbody>
+          <tr><td>Your men</td><td>{war.prisonersLost.toLocaleString('en-GB')}</td><td>Not on record</td></tr>
+          <tr><td>The enemy's men</td><td>{war.prisonersTaken.toLocaleString('en-GB')}</td><td>Not on record</td></tr>
+        </tbody>
       </table>
       {!over && <p className="hint">Enemy ships count only where your forces saw them go down, until the war is over.</p>}
     </PanelFrame>

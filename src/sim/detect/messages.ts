@@ -18,8 +18,10 @@ export const MESSAGE_KINDS = [
   'battleBegins',
   'battleEnds',
   'bombardment',
+  'bridgesBlown',
   'canalOpen',
   'canalShut',
+  'columnArrived',
   'contactIdentified',
   'contactLost',
   'contactSighted',
@@ -30,6 +32,8 @@ export const MESSAGE_KINDS = [
   'flightLost',
   'flightOperations',
   'flotillaAttacked',
+  'garrisonFellBack',
+  'garrisonSurrendered',
   'landingBegun',
   'landingFought',
   'leavingAdvised',
@@ -66,6 +70,7 @@ export const MESSAGE_KINDS = [
   'submarineOnStation',
   'taskForceArrived',
   'typhoon',
+  'waterCut',
 ] as const
 
 export type MessageKind = (typeof MESSAGE_KINDS)[number]

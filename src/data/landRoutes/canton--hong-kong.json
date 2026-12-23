@@ -1,0 +1,34 @@
+{
+  "between": [
+    "canton",
+    "hong-kong"
+  ],
+  "nmi": 60.3,
+  "path": [
+    {
+      "lat": 23.042,
+      "lon": 113.504
+    },
+    {
+      "lat": 22.384,
+      "lon": 114.17
+    },
+    {
+      "lat": 22.284,
+      "lon": 114.162
+    },
+    {
+      "lat": 22.288,
+      "lon": 114.162
+    }
+  ],
+  "rivers": 1,
+  "crossing": {
+    "to": "hong-kong"
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), read 23 December 2026: the 38th Division gathered north of the Sham Chun River, whose bridges the garrison had destroyed, and the mainland was given up over the harbour by ferry and boat."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "between": [
+    "aparri",
+    "vigan"
+  ],
+  "nmi": 93.3,
+  "path": [
+    {
+      "lat": 18.362,
+      "lon": 121.628
+    },
+    {
+      "lat": 18.354,
+      "lon": 121.178
+    },
+    {
+      "lat": 17.537,
+      "lon": 120.362
+    }
+  ],
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"MacArthur Highway\" (https://en.wikipedia.org/wiki/MacArthur_Highway), read 23 December 2026: the road round the north of Luzon from Aparri by Laoag to Vigan."
+  ]
+}
