@@ -250,6 +250,8 @@
     place has "Look", which opens the base's panel, always in its room and dimmed with its reason where none can go.
   - "Ships claimed sunk", the latest first: the day, who claims her, what she was taken for, and "seen to sink" or
     "claimed". "Strike out" has the staff stop believing one; "Restore" has it believed whatever the count says.
+- **A base's port** (23 December 2026) is a tile on its panel: what it is, and for one of ours that is to grow, what it is to become and when. "Stocks"
+  has the same, with how it unloads and repairs. A message under "Bases and landings" comes on the day.
 - **An enemy base's panel** gives what the staff believes: "Garrison believed 10,000 men (from the fighting, 3 d ago)."
   and whether its airfield is believed in use. A base of the player's with the enemy ashore gives his men the same way.
 - **Looks** (23 December 2026; `src/ui/panels/LookOrder.tsx`, `lookers.ts`). An enemy base's panel has "From the air": what the last two looks

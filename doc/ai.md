@@ -274,8 +274,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   staff keeps men there to hunt it and sends the rest on.
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
-    over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his
-    fleet bases, or that the side's own aircraft hold (more of them within 200 miles of it than he has within 800), else
+    over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from the
+    fleet bases his heavy ships are placed at, or that the side's own aircraft hold (as below, "Forward to the front"), else
     the nearest with the oil. Kiska, five miles off, is no place for a fleet; Saigon is.
   - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
     aim that have men to spare), and to those a relief, builders or a planned move would come from, where there are too
@@ -479,14 +479,16 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   happened within 1,600 miles in the last 60 days: a base changing hands, an aim of the side's falling due
   (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off (a
   quarter at the edge). A port is by a front with a score of 1 or more (capped at 3, so one busy front is not
-  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles, none of his
-  fleet bases within 1,000 and no base lately lost within 900. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
+  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles and none of his
+  fleet bases within 1,000 that the staff places heavy ships at, or the air over it held by the side's own aircraft (more of them within 200 miles than
+  his ship-killers believed within reach), and no base lately lost within 900. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
   the distance, and stays while its own port is worth seven tenths of that.
   Where landings are held for want of ships or aircraft, a port with none of them within 2,500 miles counts three tenths, and a group does not stay at one while
   another has them; and a port is taken for choice where its oil would fill half the tanks of the carriers there and coming. A port more than 4,500 miles off is
   reached by way of the nearest fleet base. They go together, a group or more with at least half its screen; fewer than a group
   only with all of theirs. Those short of one wait for the destroyers they are sent. A passage of more than 800 miles is by a point off the usual way, up to 15% of its length to
-  either side by lot, where that is no more dangerous. Carriers are kept at no anchorage: none has the oil. Each navy keeps to its own command's ports: the American carriers
+  either side by lot, where that is no more dangerous. Carriers are kept at no anchorage: none has the oil. One that has become
+  a base for the fleet (`simulation/logistics.md`, "Bases that grow") is a port like any other once its convoys have been in: Majuro, Eniwetok, Manus, Ulithi, Tawi-Tawi, Lingga. Each navy keeps to its own command's ports: the American carriers
   to American, Australian and New Zealand ones, the British to British, Dutch, Australian and New Zealand ones.
 - The staff's own large landings still take carriers with them (above), and so does each raid.
 - **Drawing out the carriers** (`drawOut` in `src/sim/ai/theatre.ts`; the user, of what was wanted: "the
