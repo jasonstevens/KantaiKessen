@@ -1,11 +1,12 @@
 import { type Page, expect, test } from '@playwright/test'
 import { SECONDS_PER_DAY } from '../src/sim/core/clock.ts'
+import { dailyUse } from '../src/sim/logistics/supply.ts'
 import type { BaseState, SimState } from '../src/sim/state.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import type { Position } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { startMarch } from '../src/sim/land/march.ts'
-import { placeOf } from '../src/sim/land/roads.ts'
+import { placeOf, pocketOf, shipStopped } from '../src/sim/land/roads.ts'
 import { project } from '../src/ui/chart/projection.ts'
 import { loadWar } from './support/loadWar.ts'
 
@@ -24,7 +25,10 @@ const shoot = async (page: Page, name: string): Promise<void> => {
 
 const world = loadWorld()
 
-/** Malaya after four weeks: men on the road from Kuantan to Singapore, an enemy army before Port Swettenham, and Singapore invested, cut off and without water. */
+/**
+ * Malaya after four weeks: men on the road from Kuantan to Singapore, an enemy army before Port Swettenham, and Singapore invested, cut off and
+ * without water. No ship has come to Rangoon or Hong Kong either: the one is short of supplies, and the other, with the enemy ashore, is not.
+ */
 function malaya(): { state: SimState; army: Position } {
   const state = createWar(world, '1941-12-08', 1)
   state.human = 'allies'
@@ -48,6 +52,13 @@ function malaya(): { state: SimState; army: Position } {
   singapore.ashore = { side: 'japan', troops: [{ unitId: 'ija-18th-division', men: 20_000 }], since: state.time - 7 * SECONDS_PER_DAY, suppliesTons: 5000 }
   singapore.waterCut = state.time - SECONDS_PER_DAY
   for (const base of state.bases) if (base.side === 'allies') delete base.lastShip
+  for (const id of pocketOf(state, world, 'allies', 'singapore')) shipStopped(state, id, 'allies', 'turnedBack')
+  at('moulmein').side = 'japan'
+  at('moulmein').garrison = [{ unitId: 'ija-5th-division', men: 5000 }]
+  at('rangoon').garrison = [{ unitId: '17th-indian-division', men: 5000 }]
+  at('rangoon').suppliesTons = 4.5 * dailyUse(state, at('rangoon'))
+  at('hong-kong').suppliesTons = 10_000
+  at('hong-kong').ashore = { side: 'japan', troops: [{ unitId: 'ija-18th-division', men: 300 }], since: state.time - SECONDS_PER_DAY, suppliesTons: 100 }
   // Men of ours who came to Penang by the road, and can go back by it.
   at('penang').ashore = { side: 'allies', troops: [{ unitId: '22nd-indian-brigade', men: 2000 }], since: state.time - SECONDS_PER_DAY, suppliesTons: 200, byRoad: 'port-swettenham' }
   state.roads[theirs.road] = { blown: { by: 'allies', from: 'penang', at: state.time - SECONDS_PER_DAY } }
@@ -86,12 +97,26 @@ test('men march by road from a base, and an army on the road is picked on the ch
   await garrisonOf('Singapore')
   const lines = base.getByRole('group', { name: 'How the garrison stands' }).locator('.siege-line')
   await expect(lines).toHaveCount(3)
-  await expect(lines.nth(0)).toHaveText('Cut off: no road open, no ship since the war opened.')
+  await expect(lines.nth(0)).toHaveText('Cut off: ships can\'t get through. None for 28 days.')
   await expect(lines.nth(1)).toHaveText(/^Water cut since \d+ January 1942\.$/)
   await expect(lines.nth(2)).toHaveText('')
   expect((await lines.nth(2).boundingBox())!.height).toBeGreaterThan(10)
   await lines.nth(0).scrollIntoViewIfNeeded()
-  await shoot(page, 'siege')
+  // On the globe and then the flat chart: cut off for want of supplies, and not cut off at all with supplies in hand, though no ship has come.
+  for (const projection of ['Globe', 'Mercator']) {
+    await page.getByRole('button', { name: projection }).click()
+    await garrisonOf('Singapore')
+    await lines.nth(0).scrollIntoViewIfNeeded()
+    await shoot(page, `siege-${projection.toLowerCase()}`)
+    await garrisonOf('Rangoon')
+    await expect(lines.nth(0)).toHaveText('Cut off: 4 days of supplies, no ship for 28 days.')
+    await lines.nth(0).scrollIntoViewIfNeeded()
+    await shoot(page, `stores-${projection.toLowerCase()}`)
+    await garrisonOf('Hong Kong')
+    await expect(lines).toHaveText(['', '', ''])
+    await lines.nth(0).scrollIntoViewIfNeeded()
+    await shoot(page, `quiet-${projection.toLowerCase()}`)
+  }
 
   // The army is picked on the globe first, then on the flat chart, with the chart centred on Singapore.
   for (const [projection, globe] of [['Globe', true], ['Mercator', false]] as const) {
