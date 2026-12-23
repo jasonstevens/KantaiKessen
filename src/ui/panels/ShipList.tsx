@@ -112,10 +112,10 @@ export function shipTitle(ship: ShipView): string {
   return `${SHIP_PREFIXES[ship.navy]} ${ship.name}`.trim()
 }
 
-/** What a task force is listed and charted as: a force of one ship is her own title. */
+/** What a task force is listed and charted as: a force of one ship is her own title, and says so if she is a hulk adrift. */
 export function forceTitle(taskForce: TaskForceView): string {
   const ship = taskForce.ships.length === 1 ? taskForce.ships[0] : undefined
-  return ship ? shipTitle(ship) : taskForce.name
+  return ship ? `${shipTitle(ship)}${taskForce.disabled?.left === undefined ? '' : ', adrift'}` : taskForce.name
 }
 
 /** A ship's fuel as a share of what her tanks hold. */

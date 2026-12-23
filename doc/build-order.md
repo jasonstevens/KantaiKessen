@@ -610,7 +610,7 @@ this list when it is fixed.
 - **Damage:** rebuilt from the record of 98 ships that were hit (22 December 2026; `doc/simulation/damage.md`,
   `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
   (`crews/`), and a repair bill in the months the yards took. Japan's entries are approved, and a ledger of
-  both navies tries the model (23 December 2026). Open: whether scuttling may fail.
+  both navies tries the model (23 December 2026). Sinking a hulk may fail, and she may be left (23 December 2026).
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
   ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force

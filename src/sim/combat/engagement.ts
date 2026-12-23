@@ -1,4 +1,4 @@
-import { type ForceShips, chooseTarget, forceAi, guideOf, steer, torpedoTarget } from '../ai/battleAi.ts'
+import { type ForceShips, chooseTarget, forceAi, guideOf, isAuto, steer, torpedoTarget } from '../ai/battleAi.ts'
 import { radarFit } from '../detect/contacts.ts'
 import { claimAfterAction, struckInAction, watchStruck } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
@@ -191,6 +191,8 @@ export function updateEngagements(state: SimState, world: World): void {
     for (const b of theirs) {
       if (Math.abs(lat - b.position.lat) > 1.1) continue
       const nmi = distanceNmi(a.position, b.position)
+      // There is no action to be fought with a hulk nobody is aboard: those who come on her sink her (`disabled.ts`). Only a force under the player's own orders fires on her by them.
+      if ((a.disabled?.left !== undefined && isAuto(state, b)) || (b.disabled?.left !== undefined && isAuto(state, a))) continue
       if (nmi > (together(a.id, b.id) ? RELEASE_NMI : ENGAGE_NMI)) continue
       const brokenAt = state.brokenOff[pairKey(a.id, b.id)]
       if (brokenAt !== undefined) {
