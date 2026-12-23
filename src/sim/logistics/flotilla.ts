@@ -10,7 +10,7 @@ import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts
 import { findRoute } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
 import { classOf, shipsById } from './fuel.ts'
-import { menOf, roomOf } from './supply.ts'
+import { menOf, stockRoom } from './supply.ts'
 
 /**
  * Small craft (`doc/simulation/logistics.md`): a flotilla is so many craft of a kind in one place, at a base, in
@@ -118,7 +118,7 @@ export function moveFlotillas(state: SimState, world: World, seconds: number): v
       continue
     }
     flotilla.base = base.id
-    base.suppliesTons = Math.min(Math.max(base.suppliesTons, roomOf(world.data.bases[base.id]).suppliesTons), base.suppliesTons + sea.suppliesTons)
+    base.suppliesTons = Math.min(Math.max(base.suppliesTons, stockRoom(state, world.data, base).suppliesTons), base.suppliesTons + sea.suppliesTons)
   }
 }
 

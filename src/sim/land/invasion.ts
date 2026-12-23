@@ -3,11 +3,12 @@ import { PATROL_RADIUS_NMI, staffRunsSubmarines } from '../combat/submarine.ts'
 import { baseFell, landingSeen, thrownBack } from '../ai/estimate.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
+import { portNow } from '../data/ports.ts'
 import type { Craft, CraftKind, ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { newTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
-import { OFF_BASE_NMI, STARVING, addTroops, menOf, roomOf, settleCargo, strengthOf } from '../logistics/supply.ts'
+import { OFF_BASE_NMI, STARVING, addTroops, menOf, stockRoom, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, FlotillaState, SimState, Troops, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -71,7 +72,7 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   const base = state.bases.find(candidate => candidate.id === baseId)
   if (!record || !base) return 'No such base.'
   const own = base.side === taskForce.side
-  if (own && !foughtFor(base) && record.port !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
+  if (own && !foughtFor(base) && portNow(world.data, base, state.time) !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
   settleCargo(state, world.data, taskForce)
   const stores = (own || base.ashore?.side === taskForce.side) && (taskForce.cargo?.suppliesTons ?? 0) > 0
   if (!taskForce.cargo || (menOf(taskForce.cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
@@ -113,7 +114,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
     let nearest: { id: string; nmi: number; at: typeof position } | undefined
     for (const other of state.bases) {
       const there = world.data.bases[other.id]
-      if (other.side !== from || other === base || !there || there.port === 'anchorage') continue
+      if (other.side !== from || other === base || !there || portNow(world.data, other, state.time) === 'anchorage') continue
       const nmi = distanceNmi(position, there.position)
       if (!nearest || nmi < nearest.nmi) nearest = { id: other.id, nmi, at: there.position }
     }
@@ -225,7 +226,7 @@ export function putAshore(state: SimState, world: World, base: BaseState, side: 
   if (base.side === side) {
     // The base has fallen since: the rest walk ashore.
     addTroops(base.garrison, wave)
-    base.suppliesTons = Math.min(Math.max(base.suppliesTons, roomOf(data.bases[base.id]).suppliesTons), base.suppliesTons + landed)
+    base.suppliesTons = Math.min(Math.max(base.suppliesTons, stockRoom(state, data, base).suppliesTons), base.suppliesTons + landed)
     return
   }
   if (menOf(base.garrison) <= 0) {

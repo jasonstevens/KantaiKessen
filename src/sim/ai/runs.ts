@@ -1,5 +1,6 @@
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
+import { portNow } from '../data/ports.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { shipCalled } from '../land/roads.ts'
@@ -180,7 +181,7 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
     return
   }
   // With nobody left to fight there it goes in to the port, as any force does.
-  if (base.side === side && !foughtFor(base) && world.data.bases[base.id]?.port !== 'anchorage') {
+  if (base.side === side && !foughtFor(base) && portNow(world.data, base, state.time) !== 'anchorage') {
     enterPort(state, world, taskForce, base)
     return
   }

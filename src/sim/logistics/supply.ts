@@ -1,6 +1,7 @@
 import { modelOf, repairBill } from '../combat/damage.ts'
 import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
 import { liftOf } from '../data/lift.ts'
+import { type BaseNow, grewSince, recordNow, recordsSoFar, repairsAs } from '../data/ports.ts'
 import type { Aircraft, Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { dayOfFields, openFields } from '../land/fields.ts'
@@ -43,7 +44,8 @@ const REARM_SHARE = 0.01
 
 /** A base as a war opens at a time: its tanks and dumps as recorded, or by the size of its port. */
 export function newBase(data: GameData, id: string, side: Side, time = timeOfDate(WAR_OPENS)): BaseState {
-  const record = data.bases[id]
+  const written = data.bases[id]
+  const record = written && recordNow(written, { side }, time)
   const port = record?.port ?? 'anchorage'
   const base: BaseState = { id, side, oilTons: record?.oil?.depotTons ?? DEPOT_TONS[port], suppliesTons: record?.suppliesDepotTons ?? DUMP_TONS[port], shipping: {}, garrison: [] }
   const fields = record && openFields(record, base, time)
@@ -63,6 +65,12 @@ export function roomOf(record: Base | undefined): { oilTons: number; suppliesTon
     oilTons: Math.max(record?.oil?.depotTons ?? 0, DEPOT_TONS[port], (record?.oil?.perDay ?? 0) * 60) * ROOM,
     suppliesTons: Math.max(DUMP_TONS[port], (record?.suppliesPerDay ?? 0) * 60) * ROOM,
   }
+}
+
+/** And how much one can hold as it stands today. */
+export function stockRoom(state: SimState, data: GameData, base: BaseState): ReturnType<typeof roomOf> {
+  const record = data.bases[base.id]
+  return roomOf(record && recordNow(record, base, state.time))
 }
 
 /** What a task force's ships afloat can carry between them. */
@@ -154,7 +162,8 @@ export function unload(state: SimState, world: World, taskForce: TaskForce, base
   settleCargo(state, world.data, taskForce)
   const cargo = taskForce.cargo
   if (!cargo) return
-  const record = world.data.bases[base.id]
+  const written = world.data.bases[base.id]
+  const record = written && recordNow(written, base, state.time)
   base.oilTons = Math.min(roomOf(record).oilTons, base.oilTons + cargo.oilTons)
   base.suppliesTons = Math.min(suppliesRoom(state, record, base), base.suppliesTons + cargo.suppliesTons)
   addTroops(base.garrison, cargo.troops)
@@ -332,14 +341,26 @@ function arrivals(state: SimState, data: GameData): void {
   }
 }
 
+const PORT_WORDS: Readonly<Record<Base['port'], string>> = { anchorage: 'an anchorage', fleetBase: 'a fleet base', harbour: 'a harbour' }
+
+/** What a base has grown into, in words. Its new tanks are empty until convoys fill them. */
+function grownInto(record: BaseNow): string {
+  const room = roomOf(record)
+  const tons = (count: number): string => (Math.round(count / 1000) * 1000).toLocaleString('en-GB')
+  return `is now ${PORT_WORDS[record.port]}, with room for ${tons(room.oilTons)} tons of oil and ${tons(room.suppliesTons)} of supplies for convoys to bring`
+}
+
 /** What happens to every base once a day: what comes in, what is used, what is built. */
 export function dayOfSupply(state: SimState, world: World): void {
   const { data } = world
   const aircraft = new Map<string, number>()
   for (const squadron of state.squadrons) if ('baseId' in squadron.home) aircraft.set(squadron.home.baseId, (aircraft.get(squadron.home.baseId) ?? 0) + squadron.strength)
   for (const base of state.bases) {
-    const record = data.bases[base.id]
-    if (!record) continue
+    const written = data.bases[base.id]
+    if (!written) continue
+    const grew = grewSince(written, base, state.time - SECONDS_PER_DAY, state.time)
+    if (grew) tell(state, { side: base.side, kind: 'baseGrown', baseId: base.id, detail: grownInto(recordNow(written, base, state.time)), position: { ...written.position } })
+    const record = recordNow(written, base, state.time)
     const room = roomOf(record)
     // A field's oil and a hinterland's supplies belong to whoever holds them; what came from outside the theatre came for its first owner.
     const local = record.owners.every(owner => owner.side === (record.owners[0] as Base['owners'][number]).side) || base.side === (record.owners[0] as Base['owners'][number]).side || OIL_FIELDS.has(base.id)
@@ -404,18 +425,27 @@ export function hourOfPort(state: SimState, data: GameData): void {
   }
 }
 
+/** How many times a yard's days a repair takes, by the kind of port. One per line, in name order. */
+const PACE: Readonly<Record<Base['port'], number>> = {
+  anchorage: 4,
+  fleetBase: 1,
+  harbour: 2,
+}
+
 /** How long a ship's damage takes to make good at a base, in days; 0 for none worth a yard. */
 export function repairDays(state: SimState, world: World, ship: ShipState, baseId: string): number {
   const damage = ship.damage
-  const record = world.data.bases[baseId]
+  const base = state.bases.find(each => each.id === baseId)
+  const written = world.data.bases[baseId]
   const found = modelOf(world.data, ship.id)
-  if (!damage || !record || !found) return 0
+  if (!damage || !written || !found) return 0
   const { shipClass, model } = found
   const work = repairBill(model, damage)
   if (work < 1) return 0
   // A fleet base's yard does the work at its pace; a harbour takes twice as long, and an anchorage has only a ship's own men.
-  let pace = record.port === 'fleetBase' ? 1 : record.port === 'harbour' ? 2 : 4
-  if (record.dockTons !== undefined && shipClass.displacement.standardTons > record.dockTons) pace *= 1.5
+  // It is no slower for having grown: where no docks are on record it isn't known what was too big for the place.
+  const grown = base ? recordsSoFar(written, base, state.time) : [written]
+  let pace = Math.min(...grown.map(each => PACE[repairsAs(each)] * (each.dockTons !== undefined && shipClass.displacement.standardTons > each.dockTons ? 1.5 : 1)))
   const repairShip = state.ships.some(other => other.base === baseId && other.side === ship.side && !other.sunk && !other.laidUp && classOf(world.data, other.id)?.type === 'repairShip')
   if (repairShip) pace = Math.max(1, pace * 0.6)
   return Math.min(365, Math.ceil(work * pace))

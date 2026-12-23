@@ -1,3 +1,4 @@
+import { portNow, recordNow } from './data/ports.ts'
 import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.ts'
 import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
@@ -248,11 +249,11 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
       if (inBattle(state, taskForce.id)) return refuse('The task force is in battle: it can enter port once the firing has died away.')
       settleCargo(state, world.data, taskForce)
-      const hours = hoursToUnload(state, world, taskForce, record)
+      const hours = hoursToUnload(state, world, taskForce, recordNow(record, base, state.time))
       delete taskForce.landing
       const { name } = taskForce
       enterPort(state, world, taskForce, base)
-      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[record.unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
+      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[recordNow(record, base, state.time).unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
     }
     case 'FireTorpedoes': {
       const ship = findShip(state, side, command.shipId)
@@ -517,7 +518,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         return { ok: true }
       }
       const home = state.bases
-        .filter(base => base.side === side && world.data.bases[base.id] !== undefined && world.data.bases[base.id]?.port !== 'anchorage')
+        .filter(base => base.side === side && world.data.bases[base.id] !== undefined && portNow(world.data, base, state.time) !== 'anchorage')
         .map(base => ({ id: base.id, nmi: distanceNmi(taskForce.position, (world.data.bases[base.id] as NonNullable<(typeof world.data.bases)[string]>).position) }))
         .sort((a, b) => a.nmi - b.nmi)[0]?.id
       if (mission.kind === 'retire') {
