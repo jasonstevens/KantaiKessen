@@ -29,12 +29,12 @@ The four calls put to the user, and what the user answered on 22 December 2026.
    with their real faults, at a hull that floods by the same rules as any other. **The user has asked for a good reason
    for it and has not decided.** Until then scuttling is as it was, and 4.14 with its message and its tests is not
    built; the rest is built so that it can be added.
-4. **Japan's damage control is open.** The design set it down from what the United States Naval Technical Mission wrote
-   in 1946, the victor's account, used for the particular things it reports and not for its verdict. The user accepts
-   that Japanese damage control was bad, but wants a better basis than that report's particulars. The research done for
-   that is `doc/japan-damage-control-design.md`; its values (its section 10, items 1 to 5) are in `crews/`. **The user
-   has not yet answered on it**, so the entries are marked provisional, and every figure that is Japan's own is in that
-   data, so that the answer goes in without touching the code. Its two further rules and its ledger script are not built.
+4. **Japan's damage control is specific weaknesses, named and dated, that improve over time, with no general penalty for
+   being Japanese.** The design set it down from what the United States Naval Technical Mission wrote in 1946, the
+   victor's account, used for the particular things it reports and not for its verdict. The user accepted that Japanese
+   damage control was bad, but wanted a better basis than that report's particulars. That research is
+   `doc/japan-damage-control-design.md`, and **the user approved it on 23 December 2026**. Its values are in `crews/`,
+   and every figure that is Japan's own is in that data. Its section 11 says how its ledger and its two further rules came out.
 
 ## 2. Causes found in the code
 

@@ -76,7 +76,8 @@ that were hit is in `doc/verification.md`.
   secured, they leak vapour that may explode hours later; purged, seldom. A cruiser's burns and makes no vapour.
   Armed aircraft and loose weapons in a burning hangar go off one by one.
 - **Crews** differ by navy and date only in what `src/data/crews/` says they had: pumps, foam, sprinklers, a looped
-  main, a school. Japan's entries are provisional (`doc/japan-damage-control-design.md`).
+  main, a school. Japan's three entries (1941, September 1942, August 1944) give her weaknesses one by one, each with a date and
+  a source, and nothing for being Japanese (the user's answer, 23 December 2026; `doc/japan-damage-control-design.md`).
 - **The damage control officer** sends two parties to the worst job before any go to the next, fires before floods, and
   puts to the captain: counter-flooding, flooding a magazine with fire in it, jettisoning torpedoes, taking off all but a
   salvage party, and abandoning ship. On a ship the player is conning each is an alert with a deadline, after which the
