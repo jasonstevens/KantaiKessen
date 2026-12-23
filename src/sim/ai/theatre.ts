@@ -215,6 +215,8 @@ const TIMED_FROM_NMI = 400
 const TIMED_SLOWEST_KNOTS = 8
 
 const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+/** Those that keep up with a raid. An escort carrier makes 16 to 19 knots. */
+const FAST_CARRIERS: ReadonlySet<ShipType> = new Set(['fleetCarrier', 'lightCarrier'])
 const LIGHT_CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'lightCarrier'])
 const HEAVY: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship'])
 /** Ships that don't go to sea without destroyers. */
@@ -930,19 +932,33 @@ export function fightersAboard(state: SimState, world: World, ships: readonly Pi
 
 /**
  * The groups of carriers a side could send against a base (`massing.ts`): those of the nearest port that has some with an
- * air group aboard, and, up to what their navy sends together, of others no further off than `gather`; `light`: no fleet carrier.
+ * air group aboard, and, up to what their navy sends together, of others no further off than `gather`; `light`: no fleet carrier;
+ * `whole`: those of the port in reach that can send the most, a group of its navy's at least.
  */
 function carriersFor(state: SimState, world: World, side: Side, target: BaseState, { reach = CARRIERS_FROM_NMI, light = false, gather = 0, whole = false }: CarriersFrom = {}): CarrierGroup[] {
   const record = world.data.bases[target.id]
   if (!record) return []
   const flies = flyingFrom(state, side)
+  if (whole) {
+    // Of the ports in reach, the one that can send the most: the nearest may have a carrier or two while the fleet lies further back.
+    const from = (port: BaseState, nmi: number): CarrierGroup[] => {
+      const found = carrierGroups(state, world, side, port, flies, nmi, { types: FAST_CARRIERS })
+      const going = fitForward(state, world, found) ? found : found.filter(group => fitForward(state, world, [group]))
+      return leastOf(state, world, going) === undefined ? [] : going
+    }
+    const sent = (groups: CarrierGroup[]): number => groups.reduce((sum, each) => sum + each.carriers.length, 0)
+    return basesNear(state, world, side, record.position).filter(({ nmi }) => nmi <= reach && nmi >= RAID_STANDOFF_NMI * 1.5)
+      .reduce<CarrierGroup[]>((best, { base, nmi }) => {
+        const found = from(base, nmi)
+        return sent(found) > sent(best) ? found : best
+      }, [])
+  }
   const groups: CarrierGroup[] = []
   let most = Infinity
   for (const { base, nmi } of basesNear(state, world, side, record.position)) {
     if (nmi > (groups.length > 0 ? Math.min(reach, gather) : reach) || most <= 0) break
     if (nmi < RAID_STANDOFF_NMI * 1.5) continue
     const found = carrierGroups(state, world, side, base, flies, nmi, { most, ...(light && { types: LIGHT_CARRIERS }) })
-    if (whole && leastOf(state, world, found) === undefined) continue
     if (groups.length === 0 && found[0]) most = carrierPracticeFor(world, world.data.ships[found[0].carriers[0]?.id ?? '']?.navy ?? 'unitedStates', state.time).together
     most -= found.reduce((sum, each) => sum + each.carriers.length, 0)
     groups.push(...found)
@@ -956,7 +972,7 @@ interface CarriersFrom {
   reach?: number
   light?: boolean
   gather?: number
-  /** Only from a port with a whole group of them. */
+  /** Fast carriers alone, from the port that can send the most of them. */
   whole?: boolean
 }
 

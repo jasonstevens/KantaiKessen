@@ -148,6 +148,20 @@ describe('massing carriers', () => {
     }
   })
 
+  it('goes for a harbour from the port that can send the most fast carriers, not the nearest with some', () => {
+    const state = massed('allies', '1944-06-15', 'noumea', 8, 60)
+    for (const id of ['noumea', 'espiritu-santo']) Object.assign(state.bases.find(each => each.id === id)!, { side: 'allies', oilTons: 200_000, shipping: { 'american-tanker': 4 } })
+    let carriers = 2
+    let destroyers = 16
+    for (const ship of state.ships) if (ship.base === 'noumea' && ship.side === 'allies' && !ship.sunk && !ship.laidUp) if ((DECKS.includes(typeOf(ship.id)) && carriers-- > 0) || (typeOf(ship.id) === 'destroyer' && destroyers-- > 0)) ship.base = 'espiritu-santo'
+    state.squadrons = state.squadrons.filter(each => 'shipId' in each.home)
+    Object.assign(state.estimates.allies, { fields: {}, groups: [{ at: at('truk'), baseId: 'truk', types: { battleship: 2 }, asOf: state.time, from: 'lastSeen' }] })
+    raidHarbour(state, world, 'allies')
+    const sent = state.taskForces.filter(each => each.mission?.kind === 'raid')
+    expect(sent.length).toBeGreaterThan(0)
+    for (const force of sent) expect(force.mission).toMatchObject({ base: 'truk', home: 'noumea' })
+  })
+
   it('is weighed a fortnight after the war opens or the last raid, not before', () => {
     const sent = (days: number): boolean => {
       const state = massed('allies', '1944-02-10', 'espiritu-santo', 6, 40)
