@@ -42,7 +42,7 @@ export const MANUAL_PAGES = {
   supply: { title: 'Bases and supply', group: 'fleet', summary: 'Bases hold oil and supplies, brought by convoys and drawn by every ship that fuels there.', keywords: ['logistics', 'oil', 'convoy', 'stocks', 'loading'] },
   refit: { title: 'Repair, refit and rebuild', group: 'fleet', summary: 'Damaged ships are repaired in a yard; refits come due and can be put off; a rebuild cannot be undone.', keywords: ['yard', 'laid up', 'repair'] },
   invasions: { title: 'Invasions', group: 'fleet', summary: 'Troops landed close to an enemy base fight for it, helped by ships offshore and hurt by dug-in defenders.', keywords: ['landing', 'troops', 'beach'] },
-  score: { title: 'Score and the end of the war', group: 'war', summary: 'You are measured against what really happened by the same date, and the war ends in August 1945 or sooner.', keywords: ['victory', 'points', 'end'] },
+  score: { title: 'History and the end of the war', group: 'war', summary: 'Your war is set beside what really happened by the same date, and the war ends in August 1945 or sooner.', keywords: ['history', 'end'] },
   chart: { title: 'The chart', group: 'chart', summary: 'The globe and the flat chart, their layers, the weather and the ruler.', keywords: ['globe', 'mercator', 'layers', 'weather', 'ruler', 'zoom'] },
 } as const satisfies Record<string, ManualPageEntry>
 

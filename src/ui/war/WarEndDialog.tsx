@@ -1,30 +1,71 @@
 import { formatTime } from '../../sim/core/clock.ts'
-import type { Standing } from '../../sim/war/score.ts'
+import type { ShipType } from '../../sim/data/schema.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import { SIDE_LABELS } from '../labels.ts'
-import { RESULT_LABELS, signed } from './WarPanel.tsx'
+import { type Comparison, type Ledger, basesHeld } from '../../sim/war/comparison.ts'
+import { WAR_ENDS } from '../../sim/war/ending.ts'
+import { CompareHead, CompareRow } from './WarPanel.tsx'
 
 interface WarEndDialogProps {
-  war: Standing
+  war: Comparison
   ended: { time: number; beaten?: Side }
   onClose: () => void
   onNewWar: () => void
 }
 
-/** The war's ending: how it ended, the result and the score. */
+const dateOf = (time: number): string => formatTime(time).split(',')[0]!
+
+/** How many of some types of ship a side has lost. */
+const lostOf = ({ lost }: Ledger, ...types: ShipType[]): number => types.reduce((sum, type) => sum + (lost[type] ?? 0), 0)
+
+/** A side's big ships lost, this war beside history. */
+function BigShips({ of, now, then }: { of: string; now: Ledger; then: Ledger }) {
+  return (
+    <table className="war-table">
+      <CompareHead of={of} />
+      <tbody>
+        <CompareRow of="Fleet and light carriers" now={lostOf(now, 'fleetCarrier', 'lightCarrier')} then={lostOf(then, 'fleetCarrier', 'lightCarrier')} />
+        <CompareRow of="Battleships and battlecruisers" now={lostOf(now, 'battleship', 'battlecruiser')} then={lostOf(then, 'battleship', 'battlecruiser')} />
+      </tbody>
+    </table>
+  )
+}
+
+/** The war's ending: how it ended, and the war in short beside history. */
 export function WarEndDialog({ war, ended, onClose, onNewWar }: WarEndDialogProps) {
-  const date = formatTime(ended.time).split(',')[0]
+  const date = dateOf(ended.time)
+  const early = ended.time < WAR_ENDS
   return (
     <div className="dialog-backdrop">
       <div className="dialog" role="dialog" aria-label="The war is over">
         <h2>The war is over</h2>
         <p>
           {ended.beaten === undefined
-            ? `${date}: the war ends.`
-            : `${date}: ${SIDE_LABELS[ended.beaten]} ${ended.beaten === 'allies' ? 'have' : 'has'} no carrier or battleship left and ${ended.beaten === 'allies' ? 'have' : 'has'} lost half ${ended.beaten === 'allies' ? 'their' : 'its'} ports.`}
+            ? `${date}: the war ends, on the day it ended in history.`
+            : `${date}: ${ended.beaten === 'allies' ? 'the Allies have no carrier or battleship left and have lost half their ports' : 'Japan has no carrier or battleship left and has lost half its ports'}.`}
         </p>
-        <p className="war-result">{RESULT_LABELS[war.result]}</p>
-        <p className="hint">Against history: {signed(war.score)} (bases {signed(war.basesScore)}, ships {signed(war.shipsScore)}). "War" has the figures.</p>
+        <table className="war-table">
+          <CompareHead of="The war" />
+          <tbody>
+            <tr><td>Ended</td><td>{date}</td><td>{dateOf(WAR_ENDS)}</td></tr>
+          </tbody>
+        </table>
+        <table className="war-table">
+          <CompareHead of="Bases" />
+          <tbody>
+            <CompareRow of="You hold" now={basesHeld(war.own)} then={basesHeld(war.ownInHistory)} />
+            <CompareRow of="The enemy holds" now={basesHeld(war.enemy)} then={basesHeld(war.enemyInHistory)} />
+          </tbody>
+        </table>
+        <BigShips of="Your big ships lost" now={war.own} then={war.ownInHistory} />
+        <BigShips of="Enemy big ships sunk" now={war.enemy} then={war.enemyInHistory} />
+        <table className="war-table">
+          <CompareHead of="Taken prisoner" />
+          <tbody>
+            <CompareRow of="Your men" now={war.own.prisoners} then={war.ownInHistory.prisoners} />
+            <CompareRow of="The enemy's men" now={war.enemy.prisoners} then={war.enemyInHistory.prisoners} />
+          </tbody>
+        </table>
+        <p className="hint">{early ? `History's figures are for ${date} too. ` : ''}"War" has every type of ship.</p>
         <div className="dialog-buttons">
           <button type="button" onClick={onNewWar}>New war</button>
           <button type="button" onClick={onClose}>Close</button>

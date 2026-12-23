@@ -2880,9 +2880,10 @@ button.link {
   margin: 12px 8px;
 }
 
-/* The "War" panel: this war beside history. */
+/* "War" and the war's end: this war beside history. The two columns of figures keep one width from table to table. */
 .war-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 13px;
 }
@@ -2895,6 +2896,7 @@ button.link {
 
 .war-table th:first-child,
 .war-table td:first-child {
+  width: 50%;
   text-align: left;
 }
 
@@ -2904,7 +2906,8 @@ button.link {
   font-variant-numeric: tabular-nums;
 }
 
-.war-score {
+/* Named figures in two columns, the figures at the right. */
+.figure-list {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 2px 12px;
@@ -2912,16 +2915,10 @@ button.link {
   font-size: 13px;
 }
 
-.war-score dd {
+.figure-list dd {
   margin: 0;
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.war-result {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 8px 0;
 }
 
 /* Deck grey's surfaces: every bar and panel carries the grain, and those over the chart are raised and riveted. */
