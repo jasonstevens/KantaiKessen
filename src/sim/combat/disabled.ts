@@ -1,5 +1,7 @@
 import { dangerous } from '../ai/keepClear.ts'
+import { nightAt, underHisAir } from '../ai/contest.ts'
 import { isAuto } from '../ai/battleAi.ts'
+import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { divideWork, joinTaskForces, newTaskForce } from '../logistics/convoy.ts'
@@ -61,6 +63,19 @@ const HEAVY_TOW_KNOTS = 5
 /** The enemy's warships are about if one of his forces was seen this near in the last hours. */
 const ENEMY_NEAR_NMI = 60
 const ENEMY_SEEN_SECONDS = 3 * 3600
+/**
+ * How long a ship is stood by where his aircraft can come by day. The record is of a small one given up in a couple of hours, and of
+ * a large one kept company till dark: Whipple and Edsall fired on the Langley two hours and three-quarters after she was hit;
+ * destroyers stayed by the Hiei from dawn until she was given up at half past three with the light going, and by the Ryujo and the
+ * Princeton for the afternoon; the Mutsuki was sunk by bombers lying by a crippled transport. One crippled after dark has
+ * the night to raise steam in, and is given up in time for those by her to be gone before it is light.
+ */
+const SMALL_UNDER_AIR_SECONDS = 2 * 3600
+const GONE_BEFORE_DAWN_SECONDS = 3 * 3600
+/** An abandoned ship's men are taken off and she is sunk without more waiting: the Langley was, half an hour after the last of them left her. */
+const ABANDONED_UNDER_AIR_SECONDS = 1800
+/** A large ship has two destroyers by her where the force has as many again to go on with: Arashio and Asashio by the Mikuma, and two by the Ryujo. */
+const STAND_BY_LARGE = 2
 /** The staff won't tow a ship further than this to port, nor one within this distance of an enemy airfield further than to a port as near. */
 const TOW_FURTHEST_NMI = 900
 const ENEMY_AIR_NMI = 250
@@ -137,17 +152,17 @@ function reboard(state: SimState, world: World, ship: ShipState, damage: ShipDam
   damage.parties = [0, 1].map(() => ({ compartment: deck, strength: 0.6, task: 'idle' as const }))
 }
 
-/** The force's destroyer or escort to stand by a disabled ship: one with torpedoes to finish her with before one without. */
-function standsBy(world: World, taskForce: TaskForce, ships: Map<string, ShipState>, hullId: string): ShipState | undefined {
-  let best: { ship: ShipState; score: number } | undefined
+/** The force's destroyers or escorts to stand by a disabled ship, one or for a large ship two: those with torpedoes to finish her with before those without. */
+function standsBy(world: World, taskForce: TaskForce, ships: Map<string, ShipState>, hull: ShipState): ShipState[] {
+  const able: { ship: ShipState; score: number }[] = []
   for (const id of taskForce.shipIds) {
     const ship = ships.get(id)
     const type = classOf(world.data, id)?.type
-    if (id === hullId || !ship || ship.sunk || (type !== 'destroyer' && type !== 'escort') || inTow(taskForce, id) || isDisabled(world, ship)) continue
-    const score = ((ship.tubes ?? [1]).some(count => count > 0) ? 2 : 0) - (ship.damage ? 1 : 0)
-    if (!best || score > best.score) best = { ship, score }
+    if (id === hull.id || !ship || ship.sunk || (type !== 'destroyer' && type !== 'escort') || inTow(taskForce, id) || isDisabled(world, ship)) continue
+    able.push({ ship, score: ((ship.tubes ?? [1]).some(count => count > 0) ? 2 : 0) - (ship.damage ? 1 : 0) })
   }
-  return best?.ship
+  const count = !isSmall(world, hull) && able.length >= 2 * STAND_BY_LARGE ? STAND_BY_LARGE : 1
+  return able.sort((a, b) => b.score - a.score).slice(0, count).map(each => each.ship)
 }
 
 /** The ship that would tow her: the heaviest near enough that isn't herself hurt, towing or in a fight, short of a carrier. */
@@ -187,10 +202,14 @@ function enemyNear(state: SimState, side: Side, force: TaskForce): boolean {
   return state.contacts.some(contact => contact.side === side && state.time - contact.lastSeen < ENEMY_SEEN_SECONDS && distanceNmi(contact.position, force.position) < ENEMY_NEAR_NMI)
 }
 
+/** Whether one of his carriers was made out within a day's reach of a force in the last day. */
+function hisCarrierNear(state: SimState, force: TaskForce): boolean {
+  return state.contacts.some(({ side, lastSeen, position, estimate }) => side === force.side && state.time - lastSeen < ENEMY_CARRIER_SEEN_SECONDS && ((estimate.types?.fleetCarrier ?? 0) + (estimate.types?.lightCarrier ?? 0) > 0) && distanceNmi(position, force.position) < ENEMY_CARRIER_NMI)
+}
+
 /** Whether a carrier of a force's side that can still fly is near enough to cover it, and the enemy has none known of that could reach it. */
 function coveredFromAir(state: SimState, world: World, force: TaskForce): boolean {
-  const known = state.contacts.some(({ side, lastSeen, position, estimate }) => side === force.side && state.time - lastSeen < ENEMY_CARRIER_SEEN_SECONDS && ((estimate.types?.fleetCarrier ?? 0) + (estimate.types?.lightCarrier ?? 0) > 0) && distanceNmi(position, force.position) < ENEMY_CARRIER_NMI)
-  if (known) return false
+  if (hisCarrierNear(state, force)) return false
   const near = new Set(state.taskForces.filter(other => other.side === force.side && distanceNmi(other.position, force.position) <= COVER_NMI).map(other => other.id))
   return state.ships.some(ship => ship.taskForceId !== undefined && near.has(ship.taskForceId) && !ship.sunk && classOf(world.data, ship.id)?.aircraft.flightDeck !== undefined && (ship.damage?.deckOutUntil ?? -Infinity) <= state.time && !isDisabled(world, ship))
 }
@@ -264,6 +283,21 @@ function couldBringIn(state: SimState, world: World, force: TaskForce, near: boo
 const SMALL_TONS = 4000
 const isSmall = (world: World, hull: ShipState): boolean => (modelOf(world.data, hull.id)?.model.displacementTons ?? 0) < SMALL_TONS
 
+/** Whether his aircraft are to be looked for by day where a force lies by a cripple: he is believed to have fields or carriers in reach, or has bombed her within the day, with no carrier of its own side's to cover it. */
+function underHisAircraft(state: SimState, world: World, force: TaskForce, hull: ShipState): boolean {
+  if (coveredFromAir(state, world, force)) return false
+  return underHisAir(state, world, force.side, force.position) || hisCarrierNear(state, force) || (hull.damage !== undefined && hull.damage.bombHits > 0 && state.time - (hull.damage.toldHit ?? -Infinity) < SECONDS_PER_DAY)
+}
+
+/** When a crippled ship lying under his aircraft is given up, if she has neither got under way nor been taken in tow. */
+function standsByUntil(world: World, force: TaskForce, hull: ShipState, since: SimTime): SimTime {
+  const { dusk, dawn } = nightAt(since, force.position)
+  const least = since + SMALL_UNDER_AIR_SECONDS
+  // Crippled by day: a small one is given up in that, a large one when it has been dark as long. By night, before it is light.
+  if (since < dusk) return isSmall(world, hull) ? least : dusk + SMALL_UNDER_AIR_SECONDS
+  return Math.max(least, dawn - GONE_BEFORE_DAWN_SECONDS)
+}
+
 /** What the staff does with a disabled ship: undefined while it waits to see. */
 export function staffChoice(state: SimState, world: World, force: TaskForce, hull: ShipState, asked: DisabledShip): DisabledChoice | undefined {
   const damage = hull.damage as ShipDamage
@@ -273,9 +307,10 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
   if (asked.tries?.length) return sinkOrLeave(state, world, force, hull, asked)
   const reachable = couldBringIn(state, world, force, near)
   const small = isSmall(world, hull)
+  const underAir = underHisAircraft(state, world, force, hull)
   const tower = towerNear(state, world, force, hull)
   if (damage.abandoned !== undefined) {
-    if (waited < (near ? STAFF_WAITS_NEAR_SECONDS : STAFF_WAITS_SECONDS)) return undefined
+    if (waited < (near ? STAFF_WAITS_NEAR_SECONDS : underAir ? ABANDONED_UNDER_AIR_SECONDS : STAFF_WAITS_SECONDS)) return undefined
     if (!small && reachable && tower && salvageable(world, hull)) return 'tow'
     // Fires burn down, and floating ships can be boarded again; one settling, alight from end to end, or out of reach of a port or a tow, won't be.
     const model = modelOf(world.data, hull.id)?.model
@@ -289,7 +324,7 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
   // Still manned: her own people may get steam up again, and she is given up only when they have not. With no machinery
   // left and no tow there is nothing to wait for, and she isn't left for the enemy: Akagi, burnt out, was sunk by her own destroyers within the day.
   if (machineryGone(world, hull) && waited >= (near ? STAFF_WAITS_NEAR_SECONDS : STAFF_WAITS_SECONDS)) return sinkOrLeave(state, world, force, hull, asked)
-  if (waited < (near ? 3 : 24) * 3600) return 'standBy'
+  if (waited < (near ? 3 : 24) * 3600 && !(underAir && state.time >= standsByUntil(world, force, hull, asked.since))) return 'standBy'
   return sinkOrLeave(state, world, force, hull, asked)
 }
 
@@ -436,12 +471,11 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   return undefined
 }
 
-/** A disabled ship leaves her force, with a destroyer to stand by her, and her side is asked what to do with her. */
+/** A disabled ship leaves her force, with a destroyer or two to stand by her, and her side is asked what to do with her. */
 function leaveBehind(state: SimState, world: World, taskForce: TaskForce, hull: ShipState, ships: Map<string, ShipState>): void {
   const name = nameOf(world, hull.id)
   let force = taskForce
-  const escort = standsBy(world, taskForce, ships, hull.id)
-  const leaving = [hull, ...(escort ? [escort] : [])]
+  const leaving = [hull, ...standsBy(world, taskForce, ships, hull)]
   // Where those are all there is, the force itself lies by her.
   if (leaving.length < taskForce.shipIds.length) {
     const position = shipPosition(state, hull) ?? taskForce.position

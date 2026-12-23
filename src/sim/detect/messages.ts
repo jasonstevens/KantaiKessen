@@ -48,6 +48,7 @@ export const MESSAGE_KINDS = [
   'shipDisabled',
   'shipFit',
   'shipHit',
+  'shipPatched',
   'shipRebuilt',
   'shipRecalled',
   'shipRefitted',

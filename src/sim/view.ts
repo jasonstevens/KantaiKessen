@@ -11,6 +11,7 @@ import { type FleetView, fleetViews, forceFleetView } from './fleetView.ts'
 export type { FleetView } from './fleetView.ts'
 import { RANK_NAMES, commanderOf, travellingTo } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
+import { passageOffered, patchedKnots, steams } from './logistics/passage.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Comparison, comparison } from './war/comparison.ts'
 import { shipRecord } from './data/ships.ts'
@@ -129,6 +130,11 @@ export interface ShipView {
    * it takes (once in hand, how many are left) and when she comes out; and whether her side has put it off until she next sails.
    */
   refit?: { class: string; as: string; days: number; until?: SimTime; deferred?: true }
+  /**
+   * Laid up, or patched and waiting to sail: when she would be patched for passage or closed up if it were ordered now, or why she can't be; `state` once it is.
+   * `knots`: what she could make then, 0 for one that must be towed.
+   */
+  passage?: { ready: SimTime; knots: number; state?: 'ordered' | 'patched' } | { refused: string }
   /** Her recall from the theatre, once her side has heard of it and while she is still here: its day, and whether her side keeps her. */
   recall?: { time: SimTime; kept?: true }
   lengthM: number
@@ -1009,6 +1015,18 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
   return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
 }
 
+/** Her patching for passage as the interface shows it: for a ship in a yard's hands with damage, one being closed up, and one patched. */
+function passageOf(state: SimState, world: World, ship: ShipState): Pick<ShipView, 'passage'> {
+  if (ship.base === undefined || ship.sunk || ship.elsewhere || ship.refitting) return {}
+  if (!ship.laidUp) {
+    if (ship.damage?.patched === undefined) return {}
+    return { passage: { ready: ship.damage.patched, knots: steams(world, ship) ? patchedKnots(state, world, { shipIds: [ship.id] }) : 0, state: 'patched' } }
+  }
+  const offer = passageOffered(state, world, ship)
+  if ('refused' in offer) return ship.repair || ship.passage ? { passage: offer } : {}
+  return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }) } }
+}
+
 function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
   const record = shipRecord(world.data, ship.id)
   const shipClass = record && world.data.classes[record.class]
@@ -1068,6 +1086,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     ...(ship.settled && ship.settled.until > state.time && { settled: ship.settled.how }),
     ...(rebuilds.length > 0 && { rebuilds }),
     ...(refit && { refit }),
+    ...passageOf(state, world, ship),
     ...(recall && { recall }),
   }
 }
@@ -1225,7 +1244,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         shipIds: [...taskForce.shipIds],
         route: taskForce.route.map(waypoint => ({ ...waypoint })),
         ships,
-        maxSpeedKnots: maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS,
+        maxSpeedKnots: Math.min(maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS, patchedKnots(state, world, taskForce)),
         rangeNmi: range,
         fuel: { ...outlook, ...(outlook.reaches === false && taskForce.speedKnots > 0 && { warning: describeShortfall(world.data, taskForce, outlook) }), ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
         oilerForce: isOilerForce(state, world.data, taskForce),

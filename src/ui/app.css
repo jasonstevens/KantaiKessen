@@ -748,6 +748,15 @@ dd {
   gap: 6px;
 }
 
+/* The words wrap in their own column, so the switch stays where it is whatever they say. */
+.ship-passage {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+  min-height: 2.6em;
+}
+
 /* A refit's put-off switch and a recall's keep switch: both labels one over the other, so each is the same size either way. */
 .refit-defer,
 .recall-keep {

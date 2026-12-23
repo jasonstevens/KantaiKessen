@@ -59,7 +59,7 @@
   - Intelligence: coastwatcher report; signals intelligence.
   - Invasion: landing begun; landing opposed; fight ashore decided.
   - Movement: task force arrived; task force short of fuel; ship running dry; rendezvous for oil; convoy arrived; submarine on station.
-  - Ships: reinforcement arrived; ship recalled; ship withdrawn; repair or refit finished.
+  - Ships: reinforcement arrived; ship recalled; ship withdrawn; repair or refit finished; ship patched for passage.
   As first installed: for the player's own forces, sighting an enemy force, a detected raid, a battle beginning and
   a ship disabled pause; damage and sinkings slow to 1×; the rest show only. For staff forces, sinkings and bases lost show only
   and everything else is log only.
@@ -1187,6 +1187,10 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   destination to fuel a force"; and the nearest place to fuel. An order taken with a warning shows a card
   "Order given: short of fuel" in the alerts. The alerts "Ship running dry" (stops the clock as installed, for the
   player's own forces) and "Task force short of fuel" (Movement) carry the same buttons.
+- **A damaged ship in port (24 December 2026).** In her base's ship list, under her class: "Patched for passage by {day}, {n} knots" ("in tow" for one that
+  can't steam), with the switch "Patch her". Once that is ordered the switch says "Mend her here", which gives her back to the yard, and the line under it "Being patched for
+  passage; fit for sea {day}". The switch keeps its place and size either way; the words wrap in a column of their own. Where she can't be patched it is dimmed, with why in place of
+  the words. When she is ready an alert says "Patched for passage", with her speed; she can then be formed into a task force, and one that can't steam only with a ship to tow her.
 - **A disabled ship (22 December 2026; four choices, 23 December).** On the card of the force lying by her: "{ship} lies
   disabled. Unanswered by {time} GMT, the staff will decide."; then what is known of the enemy ("Enemy warships 45 nmi off, seen 30 min
   ago: they could be here in 55 min."); then four buttons, always the same four in the same places, "Tow her", "Stand by her", "Sink her" and "Leave her",

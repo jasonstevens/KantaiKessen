@@ -31,6 +31,7 @@ import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForc
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { safestWay, sailSafely } from '../logistics/routing.ts'
+import { patchedKnots } from '../logistics/passage.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { BUILDERS, nextFieldWork } from '../land/fields.ts'
@@ -310,7 +311,7 @@ export function order(state: SimState, world: World, taskForce: TaskForce, missi
  */
 export function cruise(state: SimState, world: World, taskForce: TaskForce, nmi: number, ceiling: number): number {
   const index = shipsById(state)
-  const top = Math.min(taskForce.cargo?.oilTons ? WITH_OILER_KNOTS : ceiling, maxSpeedKnots(world.data, taskForce) ?? ceiling)
+  const top = Math.min(taskForce.cargo?.oilTons ? WITH_OILER_KNOTS : ceiling, maxSpeedKnots(world.data, taskForce) ?? ceiling, patchedKnots(state, world, taskForce))
   if (taskForce.cargo?.oilTons) return top
   for (const knots of [24, 20, 18, 16, 14, 12]) {
     if (knots > top) continue

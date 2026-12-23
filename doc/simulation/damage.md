@@ -108,7 +108,7 @@ attack among them. The rules and figures are Claude's calls.
 - **Who.** A ship that is abandoned and afloat, or that can't make 5 knots (or 40% of her best, if that is less). She is
   dealt with once no gun has fired in the action for ten minutes.
 - **She is left behind.** Her force sails on. She lies where she is as a force of her own, "{ship}, disabled", with a
-  destroyer or escort to stand by her where the force has one, and any admiral aboard her shifts his flag. Until
+  destroyer or escort to stand by her where the force has one (two by a large ship, where it has four), and any admiral aboard her shifts his flag. Until
   something is done with her that force can't be given a route.
 - **Her admiral is asked** (the alert "Ship disabled", which stops the clock as installed), with an hour to answer:
   - **Sink her.** Half an hour to take off her men and stand clear. Then what is by her is used, the first there is: torpedoes, up to four, one
@@ -143,6 +143,12 @@ attack among them. The rules and figures are Claude's calls.
   a day first, three hours with the enemy near; but one whose fires are down and whose every boiler or every engine is
   destroyed, not merely flooded or smoked out, can't be got under way by her own people, and if no tow could bring her in
   she is given up like an abandoned one.
+- **Under his aircraft** (24 December 2026): where he is believed to have fields or carriers in reach by day, or has bombed her within the day, and no carrier of
+  her own side covers her, she isn't stood by for a day. A small ship (under 4,000 tons) crippled by day is given up after two hours, a large one two hours after dark; one
+  crippled by night three hours before it is light. An abandoned one is sunk after half an hour. The record is of both navies doing so: Whipple and Edsall
+  fired on the Langley two hours and three-quarters after she was hit; four destroyers and more stayed by the Hiei from dawn to half past three, through seventy
+  sorties, while the rest of her force was sent off at a quarter past eight; Arashio and Asashio lay by the Mikuma and were bombed there; destroyers stayed seven hours by the Princeton
+  (sources in `doc/verification.md`, "Patched for passage"). The hours are judgement from those.
 - **Giving her up** is the same for both sides. The staff sinks her, going on while there is a torpedo by her and then firing its guns once; and it leaves her
   where nothing can sink her, where all that has failed, or where the enemy's warships could be on the ships by her before they had done.
   It breaks off sinking her when they could be there in half an hour.

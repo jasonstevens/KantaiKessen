@@ -1,4 +1,4 @@
-import { modelOf, repairBill } from '../combat/damage.ts'
+import { modelOf } from '../combat/damage.ts'
 import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
 import { liftOf } from '../data/lift.ts'
 import type { Aircraft, Base, GameData, Navy } from '../data/schema.ts'
@@ -10,6 +10,7 @@ import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, shipsById } from './fuel.ts'
+import { takeInHand, workOwed } from './passage.ts'
 import { dayOfRecalls } from './recall.ts'
 
 /**
@@ -443,7 +444,7 @@ export function repairDays(state: SimState, world: World, ship: ShipState, baseI
   const found = modelOf(world.data, ship.id)
   if (!damage || !record || !found) return 0
   const { shipClass, model } = found
-  const work = repairBill(model, damage)
+  const work = workOwed(model, damage)
   if (work < 1) return 0
   // A fleet base's yard does the work at its pace; a harbour takes twice as long, and an anchorage has only a ship's own men.
   let pace = record.port === 'fleetBase' ? 1 : record.port === 'harbour' ? 2 : 4
@@ -453,9 +454,10 @@ export function repairDays(state: SimState, world: World, ship: ShipState, baseI
   return Math.min(365, Math.ceil(work * pace))
 }
 
-/** A ship come into port with damage is taken in hand: laid up until it is made good. */
+/** A ship come into port with damage is taken in hand: laid up until it is made good, unless she is patched and sent on (`passage.ts`). */
 export function dock(state: SimState, world: World, ship: ShipState, baseId: string): void {
   const days = repairDays(state, world, ship, baseId)
+  takeInHand(state, ship, days)
   delete ship.damage
   if (days > 0) ship.laidUp = { until: state.time + days * SECONDS_PER_DAY, why: 'Under repair' }
 }
