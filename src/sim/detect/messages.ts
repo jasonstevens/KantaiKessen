@@ -121,7 +121,12 @@ export interface Message {
   proposal?: { withId?: number; fromBase?: string; name: string; at: Position }
 }
 
-/** A side's log keeps this many messages; older ones go. */
+/** Whether a message asks the player something they have not yet answered: the special attack the staff proposed (`air/special.ts`). */
+function awaitsAnswer(state: SimState, message: Message): boolean {
+  return message.kind === 'specialAttackProposed' && state.special?.proposed === message.time && state.special.askAgain === undefined && state.special.authorised === undefined
+}
+
+/** A side's log keeps this many messages; older ones go, but one that awaits an answer stays until it has it. */
 const LOG_LENGTH = 400
 
 export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
@@ -129,7 +134,7 @@ export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): vo
   state.messages.push({ id: state.nextId++, time: state.time, ...message, ...(staff && { staff: true }) })
   const own = state.messages.filter(candidate => candidate.side === message.side)
   if (own.length > LOG_LENGTH) {
-    const drop = own[0] as Message
+    const drop = own.find(candidate => !awaitsAnswer(state, candidate)) ?? (own[0] as Message)
     state.messages.splice(state.messages.indexOf(drop), 1)
   }
 }

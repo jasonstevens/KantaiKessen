@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { insideLine, timeOfDate } from '../data/check.ts'
+import { tell } from '../detect/messages.ts'
 import { type SimState, createState } from '../state.ts'
 import { buildView } from '../view.ts'
 import { createWar } from '../war/scenario.ts'
@@ -97,6 +98,24 @@ describe('special attack: the player who is Japan', () => {
     expect(buildView(state, world, 'japan').specialAttack).toMatchObject({ standing: 'proposed', landing: 'leyte' })
     expect(applyCommand(state, world, 'japan', { type: 'SetSpecialAttack', authorised: true }).ok).toBe(true)
     expect(state.special!.authorised).toBe(state.time)
+  })
+
+  it('finds the question in the log until they answer it, however much comes after', () => {
+    const state = ripe('1944-10-20')
+    state.human = 'japan'
+    dayOfSpecialAttack(state, world)
+    const fill = (): void => {
+      for (let each = 0; each < 1000; each++) {
+        state.time += 60
+        tell(state, { side: 'japan', kind: 'look' })
+      }
+    }
+    const asked = (): boolean => state.messages.some(message => message.kind === 'specialAttackProposed')
+    fill()
+    expect(asked()).toBe(true)
+    applyCommand(state, world, 'japan', { type: 'SetSpecialAttack', authorised: false })
+    fill()
+    expect(asked()).toBe(false)
   })
 
   it('may refuse, and is asked again only for another landing and after a time', () => {
