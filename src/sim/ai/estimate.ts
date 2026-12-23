@@ -140,7 +140,7 @@ export const LOOKED_AT_SECONDS = 14 * SECONDS_PER_DAY
  * North Carolina on 15 September, in the same waters).
  */
 const TORPEDOED_SECONDS = 15 * SECONDS_PER_DAY
-/** A raid by its carriers is remembered for this long, what it found and what it cost counting for less and less (judgement). */
+/** A raid by its carriers is remembered for this long, what it found and what it cost counting in full for half of it and then for less and less (judgement). */
 const RAID_REMEMBERED_SECONDS = 120 * SECONDS_PER_DAY
 /** A raid whose ships aren't all in port again by now is counted as it stands. */
 const RAID_OUT_SECONDS = 30 * SECONDS_PER_DAY
@@ -724,13 +724,13 @@ export const raidIsOut = (state: SimState, side: Side): boolean => Object.values
 
 /**
  * What a side's staff has learnt of raiding a base: the share of what is believed there it can expect to destroy, by its last raid on it,
- * and what raids there or on bases near cost, each for less the older it is. A raid that found nothing says nothing against one on
+ * and what raids there or on bases near cost, each for less once it is old. A raid that found nothing says nothing against one on
  * heavy ships counted there since.
  */
 export function raidLearnt(state: SimState, world: World, side: Side, baseId: string): { share: number; cost: number } {
   const { looks, raids } = state.estimates[side]
   const at = world.data.bases[baseId]?.position
-  const weightOf = (raid: RaidMade): number => 1 - (state.time - raid.time) / RAID_REMEMBERED_SECONDS
+  const weightOf = (raid: RaidMade): number => Math.min(1, 2 * (1 - (state.time - raid.time) / RAID_REMEMBERED_SECONDS))
   let share = 1
   const own = raids[baseId]
   const look = looks[baseId]?.[0]

@@ -686,7 +686,8 @@ describe('what the last carrier raid taught', () => {
     for (const side of ['allies', 'japan'] as const) {
       expect(raidLearnt(raided(4, 10), world, side, 'jaluit').share).toBe(1)
       expect(raidLearnt(raided(1, 1), world, side, 'jaluit').share).toBeLessThan(0.3)
-      expect(raidLearnt(raided(1, 100), world, side, 'jaluit').share).toBeGreaterThan(0.8)
+      expect(raidLearnt(raided(1, 110), world, side, 'jaluit').share).toBeGreaterThan(0.8)
+      expect(raidLearnt(raided(0, 45), world, side, 'jaluit').share).toBe(0)
       expect(raidLearnt(raided(1, 1, 9), world, side, 'truk')).toEqual({ share: 1, cost: 0 })
     }
   })
