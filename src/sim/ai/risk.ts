@@ -1,14 +1,14 @@
 import { COVER_BEACH_NMI } from '../air/staff.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import type { ShipType } from '../data/schema.ts'
-import type { SimTime } from '../core/clock.ts'
+import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Risk } from '../unit/admiral.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
-import { type PlacedGroup, fieldsInUse, worthOf } from './estimate.ts'
+import { type PlacedGroup, believedShare, fieldsInUse, worthOf } from './estimate.ts'
 
 /**
  * Weighing an operation (`doc/ai.md`, "Weighing"): what a force would meet where it is sent, by the staff's picture of
@@ -56,7 +56,16 @@ export interface Weighing {
   wantsShips?: true
   /** It is held for want of cover against aircraft, which carriers could give. */
   wantsAir?: true
+  /** For one held: the placed ships that counted against it, the heaviest first. */
+  rests?: { baseId?: string; at: Position; from: PlacedGroup['from']; asOf?: SimTime; worth: number }[]
+  /** For one held: it would go if the ships placed by the list alone, and those not seen for some days, were not there. */
+  goIfAbsent?: true
 }
+
+/** A placement older than this may no longer hold (judgement). */
+export const STALE_SECONDS = 3 * SECONDS_PER_DAY
+/** Whether a look could tell the staff that a group is not where it has it: one placed by the list alone, or seen some days ago. */
+export const doubted = (time: SimTime, group: Pick<PlacedGroup, 'asOf' | 'from'>): boolean => group.from === 'list' || (group.from !== 'signals' && time - (group.asOf ?? -Infinity) > STALE_SECONDS)
 
 /** An enemy force is reckoned to make this good on its way to meet one of ours, and one in port to need so long to sail. */
 const MEET_KNOTS = 22
@@ -215,8 +224,11 @@ interface Meeting {
   ourAir: number
 }
 
-/** Weighs an operation by the staff's picture alone: no enemy ship or aircraft is looked at. */
-export function weigh(state: SimState, world: World, proposal: Proposal): Weighing {
+/** What each weighing was of, while the staff has it in hand: for `restsOn`. Never saved, and nothing in the war turns on whether it is still here. */
+const weighed = new WeakMap<Weighing, { proposal: Proposal; meeting: Meeting['meeting'] }>()
+
+/** Weighs an operation by the staff's picture alone: no enemy ship or aircraft is looked at. `groups`: where the enemy's heavy ships are taken to be, where that is not as the picture has them. */
+export function weigh(state: SimState, world: World, proposal: Proposal, groups?: readonly PlacedGroup[]): Weighing {
   const { at, arrive, from, side, leave, risk } = proposal
   const estimate = state.estimates[side]
   const { way } = proposal
@@ -286,7 +298,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   const meets = (place: Position, there: SimTime, until: SimTime): Meeting => {
     const since = Math.max(firstSeen, there - BOUND_KNOWN_HOURS * 3600)
     const hours = (until - since) / 3600
-    const near = estimate.groups.flatMap(group => {
+    const near = (groups ?? estimate.groups).flatMap(group => {
       const off = distanceNmi(group.at, place) / MEET_KNOTS
       return off + (group.baseId === undefined ? 0 : ALARM_HOURS) <= hours ? [{ group, hours: off }] : []
     })
@@ -295,7 +307,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
     const meeting = near.flatMap(({ group, hours: off }) => {
       const types = { ...group.types }
       for (const type of ['escortCarrier', 'fleetCarrier', 'lightCarrier'] as const) if (types[type]) types[type] = (types[type] * daylight) / CARRIER_DAY_HOURS
-      const worth = worthOf(types)
+      const worth = worthOf(types) * believedShare(state, group)
       return worth > 0 ? [{ group, worth, hours: off }] : []
     })
     // His ships would be under the side's own aircraft too, by the same measure as his carriers' are counted.
@@ -345,5 +357,37 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   if (aircraft > 0) parts.push(`it would spend ${daylightHours} ${daylightHours === 1 ? 'hour' : 'hours'} of daylight in reach of ${aircraft} aircraft or more${aircraft < HOLDS_THE_DAY ? ', too few to stop it' : bareHours === 0 ? ', with cover of its own' : underAir ? '' : lift && bare.close > 0 ? ', and transports go nowhere near a field without cover by day' : `, ${round(bareHours)} of them without cover, and ${HOURS_UNDER_AIR[risk]} is the most it should`}`)
   const all = parts.join('; ')
   const why = `${all.charAt(0).toUpperCase()}${all.slice(1)}.`
-  return { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(ourAir > 0 && { ourAir: round(ourAir) }), ...(ashore > 0 && { ashore: round(ashore) }), ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!enough && { wantsShips: true as const }), ...(!underAir && { wantsAir: true as const }) }
+  const weighing: Weighing = { ours: round(ours), theirs: round(theirs), aircraft, daylightHours, ...(ourAir > 0 && { ourAir: round(ourAir) }), ...(ashore > 0 && { ashore: round(ashore) }), ...(theirs > 0 && { odds: round(ours / theirs) }), go, why, ...(!enough && { wantsShips: true as const }), ...(!underAir && { wantsAir: true as const }) }
+  weighed.set(weighing, { proposal, meeting })
+  return weighing
+}
+
+/** So many days, in words. */
+const daysOld = (seconds: number): string => {
+  const days = Math.round(seconds / SECONDS_PER_DAY)
+  return days <= 1 ? 'a day' : `${NUMBERS[days] ?? days} days`
+}
+
+/**
+ * Notes on the weighing of an operation held back what of the enemy's it rests on, and whether it would go if what the
+ * staff only supposes were not so. Returns that in words, to follow its reason, or nothing.
+ */
+export function restsOn(state: SimState, world: World, weighing: Weighing): string {
+  const kept = weighed.get(weighing)
+  if (!kept || kept.meeting.length === 0) return ''
+  weighing.rests = kept.meeting.map(({ group, worth }) => ({ ...(group.baseId !== undefined && { baseId: group.baseId }), at: { ...group.at }, from: group.from, ...(group.asOf !== undefined && { asOf: group.asOf }), worth: round(worth) }))
+  const doubtful = kept.meeting.map(each => each.group).find(group => doubted(state.time, group))
+  if (!doubtful || !weighing.wantsShips) return ''
+  const { side } = kept.proposal
+  if (weigh(state, world, kept.proposal, state.estimates[side].groups.filter(group => !doubted(state.time, group))).go) weighing.goIfAbsent = true
+  const at = doubtful.baseId === undefined ? undefined : plainName(world, doubtful.baseId)
+  const age = doubtful.asOf === undefined ? undefined : daysOld(state.time - doubtful.asOf)
+  const share = believedShare(state, doubtful)
+  const parts: string[] = []
+  if (doubtful.from === 'look') parts.push(`That is from a look at ${at} ${age} old.`)
+  else if (doubtful.notFound) parts.push('His harbours have been looked into and they were not found: they are placed there for want of anywhere better.')
+  else parts.push(age === undefined ? `They are placed at ${at} by the list: nobody has seen a heavy ship there.` : `They are only thought to be at ${at}: heavy ships were last seen there, or making for it, ${age} ago.`)
+  if (share < 0.95) parts.push(`A guess so old counts for ${share > 0.6 ? 'less' : share > 0.4 ? 'about half' : 'a third'}.`)
+  if (weighing.goIfAbsent) parts.push('If they are not there the staff would go.')
+  return parts.join(' ')
 }

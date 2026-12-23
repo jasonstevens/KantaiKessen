@@ -161,7 +161,7 @@ export function dayAir(state: SimState, world: World, side: Side, baseId: string
   const theirs = fieldsInUse(state, side).reduce((sum, { base, aircraft }) => {
     const field = world.data.bases[base.id]?.position
     return field !== undefined && distanceNmi(field, at) <= DAY_DANGER_NMI ? sum + aircraft : sum
-  }, 0) >= HOLDS_THE_DAY || state.estimates[side].groups.some(group => group.from !== 'list' && state.time - group.asOf <= CARRIERS_PLACED_SECONDS && [...CARRIERS].some(type => (group.types[type] ?? 0) >= 0.5) && distanceNmi(group.at, at) <= CARRIER_REACH_NMI)
+  }, 0) >= HOLDS_THE_DAY || state.estimates[side].groups.some(group => group.from !== 'list' && state.time - (group.asOf ?? -Infinity) <= CARRIERS_PLACED_SECONDS && [...CARRIERS].some(type => (group.types[type] ?? 0) >= 0.5) && distanceNmi(group.at, at) <= CARRIER_REACH_NMI)
   const ours = coveredByFighters(state, world, side, at, DAY_DANGER_NMI) || state.taskForces.some(taskForce =>
     taskForce.side === side && taskForce.mission !== undefined && taskForce.mission.kind !== 'retire' && 'base' in taskForce.mission && taskForce.mission.base === baseId && taskForce.shipIds.some(id => CARRIERS.has(classOf(world.data, id)?.type as ShipType)))
   return theirs ? (ours ? 'both' : 'theirs') : ours ? 'ours' : 'neither'

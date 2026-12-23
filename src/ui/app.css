@@ -1969,6 +1969,46 @@ button.front-go:disabled {
   grid-column: 1;
 }
 
+.enemy-fleet .enemy-place {
+  grid-template-columns: 1fr 6.5rem;
+}
+
+.enemy-place > span {
+  grid-column: 1;
+}
+
+.enemy-place > .claim-judge {
+  grid-row: 1 / span 3;
+}
+
+.look-order p {
+  margin: 0 0 6px;
+}
+
+/* The order for a look: the same shape whether or not an aircraft can go. */
+.look-form {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem;
+  gap: 6px 8px;
+}
+
+.look-form select {
+  width: 100%;
+}
+
+.look-form button {
+  grid-column: 1 / -1;
+}
+
+.look-order .look-note {
+  min-height: 3.9em;
+  margin-top: 6px;
+}
+
+.base-looked-at {
+  margin: 0 0 8px;
+}
+
 /* The same room for either word, whatever the claim's standing. */
 .claim-judge {
   grid-column: 2;
@@ -5430,6 +5470,10 @@ button.what-if-toggle.chosen {
 }
 .staff-plan-ruling button {
   width: 72px;
+}
+.staff-plan-ruling .staff-plan-look {
+  width: 84px;
+  margin-left: auto;
 }
 
 /* The orders to men ashore: three buttons, always there and each its own size whichever is pressed. */

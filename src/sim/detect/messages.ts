@@ -32,6 +32,9 @@ export const MESSAGE_KINDS = [
   'flotillaAttacked',
   'landingBegun',
   'landingFought',
+  'leavingAdvised',
+  'look',
+  'lookedAt',
   'outOfFuel',
   'reinforcementArrived',
   'rendezvous',
@@ -89,6 +92,8 @@ export interface Message {
   taskForceName?: string
   contactId?: number
   baseId?: string
+  /** The staff's plan it proposes. */
+  planId?: number
   shipId?: string
   estimate?: Estimate
   by?: 'aircraft' | 'radar' | 'visual'

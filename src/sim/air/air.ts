@@ -1,5 +1,6 @@
 import type { SimState, World } from '../state.ts'
 import { repairAirfields } from '../land/fields.ts'
+import { stepLooks } from '../intel/looks.ts'
 import { stepFlights } from './flights.ts'
 import { airStaff, detectFlights, keepPatrols } from './staff.ts'
 
@@ -14,6 +15,7 @@ export function airStep(state: SimState, world: World, seconds: number): void {
   if (state.time % WATCH_EVERY_SECONDS === 0) {
     detectFlights(state, world)
     keepPatrols(state, world)
+    stepLooks(state, world)
   }
   if (state.time % STAFF_EVERY_SECONDS === 0) airStaff(state, world)
   if (state.time % 3600 === 0) repairAirfields(state, 1)

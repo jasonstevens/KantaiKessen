@@ -26,11 +26,11 @@ import { BASE_LOOKOUT_M, type ContactLevel, LEVEL_RANK, lookoutHeightM, radarRan
 /** An aircraft's report puts a ship up a class about one time in four: a destroyer a cruiser, a cruiser a battleship. */
 const HEAVIER: Partial<Record<ShipType, ShipType>> = { destroyer: 'lightCruiser', heavyCruiser: 'battleship', lightCruiser: 'heavyCruiser' }
 
-/** A count of ships by type as an aircraft reports it. Which types it gets wrong is fixed for a contact, so the report doesn't flicker. */
-function garbled(types: Partial<Record<ShipType, number>>, contactId: number): Partial<Record<ShipType, number>> {
+/** A count of ships by type as an aircraft reports it. Which types it gets wrong is fixed for a contact or a look, so the report doesn't flicker. */
+export function garbled(types: Partial<Record<ShipType, number>>, reportId: number): Partial<Record<ShipType, number>> {
   const reported: Partial<Record<ShipType, number>> = {}
   Object.entries(types).forEach(([type, count], index) => {
-    const as = (contactId * 7 + index * 3) % 4 === 0 ? HEAVIER[type as ShipType] ?? (type as ShipType) : (type as ShipType)
+    const as = (reportId * 7 + index * 3) % 4 === 0 ? HEAVIER[type as ShipType] ?? (type as ShipType) : (type as ShipType)
     reported[as] = (reported[as] ?? 0) + count
   })
   return reported
@@ -171,7 +171,7 @@ function sight(state: SimState, side: Side, observers: Observer[], target: TaskF
     let by: 'aircraft' | 'radar' | 'visual' = 'visual'
     if (observer.flight) {
       // From the air a force is seen as far as the air is clear, and its ships told apart from nearer in; never by name.
-      const reach = airSightNmi(state, observer.position, observer.flight.mission === 'search')
+      const reach = airSightNmi(state, observer.position, observer.flight.mission === 'search' || observer.flight.mission === 'look')
       if (rangeNmi <= reach) {
         level = rangeNmi <= reach * 0.4 ? 'classified' : 'detected'
         if (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level]) best = { level, by: 'aircraft', rangeNmi, flight: observer.flight }

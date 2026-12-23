@@ -28,6 +28,8 @@ interface ChartProps {
   battle: BattleView
   selectedShipId: string | undefined
   bases: readonly BaseView[]
+  /** Where the staff places the enemy's heavy ships. */
+  placed: SideView['enemyFleet']['places']
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
   raids: readonly RaidView[]
@@ -326,7 +328,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius * clearingGrowth(view.camera.scale) } : undefined }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, placed: props.placed, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius * clearingGrowth(view.camera.scale) } : undefined }, pixelRatio)
   })
 
 

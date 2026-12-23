@@ -18,6 +18,7 @@ import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater
 import type { StrikePace } from './aim.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
 import { drawSortie, sortieTons } from '../logistics/supply.ts'
+import { LOOK_NMI, leaves, lookCalledOff, lookHome, overBase } from '../intel/looks.ts'
 
 /** A lift brings one aircraft up, or strikes one below, in this long. */
 const LIFT_SECONDS = 45
@@ -96,7 +97,7 @@ function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
 /** How long a type takes to fuel and arm for a mission. */
 export function armSeconds(role: AircraftRole, mission: AirMission): number {
   if (mission === 'cap') return 300
-  if (mission === 'search' || mission === 'transfer') return 600
+  if (mission === 'look' || mission === 'search' || mission === 'transfer') return 600
   if (role === 'fighter' || role === 'floatplane') return 900
   return role === 'diveBomber' ? 1500 : 2100
 }
@@ -280,7 +281,10 @@ function stand(state: SimState, flight: Flight, serviceSeconds: number): void {
 
 /** Calls a flight off: one not yet launched stands down, and one in the air turns for home. */
 export function cancelFlight(state: SimState, flight: Flight): void {
-  if (flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready') stand(state, flight, flight.phase === 'arming' ? 0 : 600)
+  if (flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready') {
+    lookCalledOff(state, flight)
+    stand(state, flight, flight.phase === 'arming' ? 0 : 600)
+  }
   else if (flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation') {
     flight.phase = 'returning'
     flight.waypoints = []
@@ -603,6 +607,11 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     if (flight.phase === 'arming') {
       // A held strike waits for its order, off the deck.
       if (flight.hold || state.time < (flight.phaseEnds ?? 0)) return
+      // One sent to look at a harbour that has been kept on the field too long to see it by day waits for the next.
+      if (flight.mission === 'look') {
+        flight.phaseEnds = leaves(state, world, flight, state.time)
+        if (flight.phaseEnds > state.time) return
+      }
       // A deck launches by day; a field or a catapult at any hour.
       if (info.kind === 'carrier') {
         if (lightAt(state.time, info.position).level === 'night') return
@@ -748,6 +757,13 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         turnHome(flight)
         return
       }
+      if (flight.mission === 'look') {
+        // One pass over the base, and home (`intel/looks.ts`).
+        const there = fly(flight, target.position, seconds)
+        if (distanceNmi(flight.position, target.position) <= LOOK_NMI) overBase(state, world, flight)
+        if (there) turnHome(flight)
+        return
+      }
       if (flight.mission === 'cap') {
         // Fighters sent to patrol over a force of their own side's: they make for where it is now.
         const over = state.taskForces.find(taskForce => taskForce.id === target.taskForceId && taskForce.side === flight.side)
@@ -825,6 +841,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const crashed = info.kind === 'carrier' && lightAt(state.time, info.position).level === 'night' ? landInTheDark(state, flight) : 0
       const down = crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''
       if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
+      lookHome(state, flight)
       stand(state, flight, SERVICE_SECONDS)
       return
     }

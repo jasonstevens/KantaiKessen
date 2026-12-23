@@ -159,7 +159,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
         <LandFight base={base} side={side} onLandOrders={onLandOrders} />
         {base.believed.ashore && <p>The staff believes he has {men(base.believed.ashore.men)} ashore{learnt(base.believed.ashore, time)}.</p>}
         {!own && base.believed.garrison && <p>Garrison believed {men(base.believed.garrison.men)}{learnt(base.believed.garrison, time)}.</p>}
-        {!own && base.airfield && <p>{base.believed.field ? `Airfield believed in use: ${base.believed.field.aircraft} aircraft or more (${contactAge(time - base.believed.field.asOf)} ago).` : 'Airfield believed empty: nothing has been seen to fly from it lately.'}</p>}
+        {!own && base.airfield && <p>{base.believed.field ? `Airfield believed in use: ${base.believed.field.counted ? `about ${base.believed.field.aircraft} aircraft counted on it` : `${base.believed.field.aircraft} aircraft or more`} (${contactAge(time - base.believed.field.asOf)} ago).` : 'Airfield believed empty: nothing has been seen to fly from it lately.'}</p>}
         <p className="hint">{GROUND_WORDS[base.ground.kind]}{base.ground.works ? ' Our men have fortified works here, which are worth three times their number while they hold them.' : ''}</p>
         {own && base.garrison.length === 0 && <p className="hint">No troops here.</p>}
         {own && (

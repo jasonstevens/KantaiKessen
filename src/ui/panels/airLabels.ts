@@ -53,6 +53,7 @@ export const ROLE_COLOURS: Record<AircraftRole, string> = {
 export const MISSION_LABELS: Record<AirMission, string> = {
   baseAttack: 'Raid',
   cap: 'Combat air patrol',
+  look: 'Look',
   search: 'Search',
   strike: 'Strike',
   transfer: 'Transfer',
