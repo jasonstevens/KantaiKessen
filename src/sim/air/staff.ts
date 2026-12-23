@@ -10,6 +10,7 @@ import { nearbyOf } from '../world/nearby.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { COUNTS_SHARE } from './attack.ts'
+import { LEAST_STRIKERS, type StrikeLimits, limitsFor, rested } from './effort.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns, torpedoesRunning } from './squadrons.ts'
@@ -179,20 +180,29 @@ function worth(contact: Contact): number {
   return ships.reduce((sum, { each, count }) => (each >= most * COUNTS_SHARE ? sum + each * count : sum), 0)
 }
 
-/** The strike a home can send at a place: everything that carries a weapon and reaches it, and fighters to go with it. */
-function strikeParts(ready: Ready[], nmi: number, escortShare: number): FlightPart[] {
+/** The order a home's bombers are taken in for ships, when not all are wanted: those made to hit them, and of those the ones that reach least, so that the rest are there for what is further off. */
+const takenFirst = (a: Ready, b: Ready): number => Number(a.aircraft.role === 'levelBomber') - Number(b.aircraft.role === 'levelBomber') || a.aircraft.radiusNmi - b.aircraft.radiusNmi || a.squadron.id - b.squadron.id
+
+/** The strike a home can send at a place: what carries a weapon and reaches it, as many as are needed (all, without `limits`), and fighters to go with it. */
+function strikeParts(ready: Ready[], nmi: number, escortShare: number, limits?: StrikeLimits): FlightPart[] {
   const parts: FlightPart[] = []
   let strikers = 0
-  for (const each of ready) {
+  const wanted = limits?.strikers ?? Infinity
+  for (const each of Number.isFinite(wanted) ? ready.toSorted(takenFirst) : ready) {
     if (each.aircraft.role === 'fighter' || each.aircraft.role === 'floatplane' || each.aircraft.role === 'flyingBoat' || (!each.aircraft.bombs && !each.aircraft.torpedo) || each.aircraft.radiusNmi < nmi) continue
-    parts.push({ squadronId: each.squadron.id, count: each.count })
-    strikers += each.count
+    const count = Math.min(each.count, wanted - strikers)
+    if (count <= 0) continue
+    parts.push({ squadronId: each.squadron.id, count })
+    strikers += count
   }
-  if (strikers < 6) return []
+  if (strikers < LEAST_STRIKERS) return []
+  let escorts = strikers * (limits?.escortsEach ?? Infinity)
   for (const each of ready) {
     if (each.aircraft.role !== 'fighter' || each.aircraft.radiusNmi < nmi) continue
-    const count = Math.floor(each.count * escortShare)
-    if (count > 0) parts.push({ squadronId: each.squadron.id, count })
+    const count = Math.min(Math.floor(each.count * escortShare), escorts)
+    if (count <= 0) continue
+    parts.push({ squadronId: each.squadron.id, count })
+    escorts -= count
   }
   return parts
 }
@@ -227,31 +237,31 @@ function slowest(state: SimState, world: World, parts: readonly FlightPart[]): n
  * The strike a home would send at a contact and where: who goes settles how fast it flies and how long the deck takes,
  * which move the aim, which settles who reaches it. Nothing if none can, or it would get there after sunset.
  */
-function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean): { parts: FlightPart[]; at: Position; torpedoes?: TorpedoesFor } | undefined {
+function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean, limits: StrikeLimits): { parts: FlightPart[]; at: Position; torpedoes?: TorpedoesFor } | undefined {
   // Level bombers' torpedoes take time to put on: where that would lose the day, or the target, they take bombs.
-  const all = strikeParts(ready, distanceNmi(info.position, contact.position), 0)
+  const all = strikeParts(ready, distanceNmi(info.position, contact.position), 0, limits)
   const arms = armsFor(state, world, info, all, contact.estimate)
-  const withTorpedoes = arms.torpedoes ? strikeReaching(state, world, info, ready, contact, held, arms.seconds) : undefined
+  const withTorpedoes = arms.torpedoes ? strikeReaching(state, world, info, ready, contact, held, arms.seconds, limits) : undefined
   if (withTorpedoes) return { ...withTorpedoes, torpedoes: 'all' }
-  const strike = strikeReaching(state, world, info, ready, contact, held, 0)
+  const strike = strikeReaching(state, world, info, ready, contact, held, 0, limits)
   return strike && { ...strike, ...(arms.torpedoes && { torpedoes: 'atHand' }) }
 }
 
 /** The strike that would reach a contact by day, leaving so much later than its deck or field would have it. */
-function strikeReaching(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean, later: number): { parts: FlightPart[]; at: Position } | undefined {
+function strikeReaching(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean, later: number, limits: StrikeLimits): { parts: FlightPart[]; at: Position } | undefined {
   const share = escortShare(info)
   let at = contact.position
   let parts: FlightPart[] = []
   let arrives = 0
   for (let pass = 0; pass < 3; pass++) {
-    parts = strikeParts(ready, distanceNmi(info.position, at), share)
+    parts = strikeParts(ready, distanceNmi(info.position, at), share, limits)
     if (parts.length === 0) return undefined
     const pace = strikePace(deckOf(info), rolesOf(state, world, parts), 'strike', held)
     at = strikeAim(contact, state.time, info.position, pace.knots, pace.deckSeconds + later)
     arrives = state.time + pace.deckSeconds + later + (distanceNmi(info.position, at) / pace.knots) * 3600
   }
   // Those who fall short of the aim as it was last settled stay behind.
-  parts = strikeParts(ready, distanceNmi(info.position, at), share)
+  parts = strikeParts(ready, distanceNmi(info.position, at), share, limits)
   return parts.length === 0 || sunAltitude(arrives, at) <= 0 ? undefined : { parts, at }
 }
 
@@ -266,15 +276,17 @@ function strikeScore(state: SimState, info: HomeInfo, objectives: ReturnType<typ
   return (worth(contact) * ((contact.speedKnots ?? Infinity) <= LYING_KNOTS ? LYING_SHARE : 1)) / ((100 + nmi) * nearer)
 }
 
-/** The report a home's next strike goes on: the best worth it, if any is. */
-function bestTarget(state: SimState, world: World, home: Home, info: HomeInfo, contacts: readonly Contact[]): Contact | undefined {
+/** The report a home's next strike goes on, and what it is held to: the best worth it, if any is, of those that what is already on its way won't deal with. */
+function bestTarget(state: SimState, world: World, home: Home, info: HomeInfo, contacts: readonly Contact[], enemyFields: readonly Position[]): { contact: Contact; limits: StrikeLimits } | undefined {
   const objectives = 'shipId' in home ? objectivesOfShip(state, world, home.shipId) : []
-  let best: { contact: Contact; score: number } | undefined
+  let best: { contact: Contact; limits: StrikeLimits; score: number } | undefined
   for (const contact of contacts) {
     const score = strikeScore(state, info, objectives, contact)
-    if (score > (best?.score ?? 0)) best = { contact, score }
+    if (score <= (best?.score ?? 0)) continue
+    const limits = limitsFor(state, world, info.side, contact, SHIP_WORTH, enemyFields, info.kind !== 'base')
+    if (limits.strikers >= LEAST_STRIKERS) best = { contact, limits, score }
   }
-  return best?.contact
+  return best
 }
 
 /**
@@ -386,13 +398,13 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
   const striking = ours.some(flight => flight.mission === 'strike' && flight.armed && !isHeld(flight))
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
-  const found = bestTarget(state, world, home, info, contacts)
-  const best = found && waitsOnScouts(state, world, info, found, contacts) ? undefined : found
+  const found = bestTarget(state, world, home, info, contacts, enemyFields)
+  const best = found && waitsOnScouts(state, world, info, found.contact, contacts) ? undefined : found?.contact
   if (striking && best) takeBetterTarget(state, world, info, ours, best)
   if (!striking) {
-    if (best) {
-      const free = withHeld(state, world, ready, ours, true)
-      const strike = aimedStrike(state, world, info, holdsTorpedoes(state, world, home, info, best) ? withoutTorpedoes(free) : free, best, ours.some(isHeld))
+    if (found && best) {
+      const free = rested(state, world, withHeld(state, world, ready, ours, true))
+      const strike = aimedStrike(state, world, info, holdsTorpedoes(state, world, home, info, best) ? withoutTorpedoes(free) : free, best, ours.some(isHeld), found.limits)
       if (strike) {
         planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, ...(strike.torpedoes && { torpedoes: strike.torpedoes }), target: { taskForceId: best.taskForceId, position: strike.at, ...(hasCarriers(best.estimate) && { carriers: true }) }, staff: true })
         return threatened
@@ -409,7 +421,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       }
       if (nearest) {
         // Half of each squadron goes: the rest are kept armed for ships that are reported.
-        const parts = strikeParts(withHeld(state, world, ready, ours).map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
+        const parts = strikeParts(rested(state, world, withHeld(state, world, ready, ours)).map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
         const arrives = parts.length === 0 ? 0 : state.time + deckSeconds(deckOf(info), rolesOf(state, world, parts), 'baseAttack') + (nearest.nmi / slowest(state, world, parts)) * 3600
         if (parts.length > 0 && sunAltitude(arrives, nearest.position) > 0) {
           const flight = planStrike(state, world, info.side, { mission: 'baseAttack', parts, target: { baseId: nearest.id, what: nearest.land ? 'airfield' : 'ships', position: { ...nearest.position } }, staff: true })

@@ -1,0 +1,9 @@
+{
+  "navy": "unitedStates",
+  "from": "1941-12-07",
+  "bomberSortiesAMonth": 2.1,
+  "sources": [
+    "Office of Statistical Control, \"Army Air Forces Statistical Digest, World War II\" (December 1945), tables 93 (airplanes on hand) and 122 (combat sorties, Far East Air Forces): https://archive.org/details/ArmyAirForcesStatisticalDigestWorldWarII"
+  ],
+  "notes": "Bombers of the Far East Air Forces, June to December 1942: 3,965 sorties by heavy, medium and light bombers over 1,903 aircraft-months on hand; the figure is carried back to the war's opening, for which there is no count of aircraft worth using. The months' figures were read off the scan. It stands for the Navy and Marines ashore too, whose own count was not opened."
+}

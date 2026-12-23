@@ -84,7 +84,7 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
   bound for) that lies within three quarters of their radius, sending the next patrol as one turns for home; sends fighters up when
   a raid is seen or the enemy is within 300 miles; flies morning searches when the enemy could be within
   1,200 miles, and from a force at sea a second search after noon (a force that came up during the forenoon
-  has not yet looked round it); sends a strike at the best contact report under three hours old, with four hours of daylight
+  has not yet looked round it); sends what is needed ("What a target is worth sending" below) at the best contact report under three hours old, with four hours of daylight
   left; and sends half of a base's bombers against the nearest enemy airfield once a day, keeping the rest armed for
   ships that are reported (with all of them on the dawn raid, the bombers at Saigon let Prince of Wales and
   Repulse pass). It runs the other side's air
@@ -473,6 +473,58 @@ Not built in it:
 
 - The field is where the base is: a base has no position for its airfield apart from its harbour's, so the bombs
   fall about it (at Midway the strip on Eastern Island was a mile and a half east).
+
+## Air operations: what is sent, lost and kept back (24 December 2026)
+
+The user approved this section's four parts on 24 December 2026 ("Yes, please do that"): send what the target needs; lose
+aircraft and crews in operations; put fighters over convoys; and find why bypassed fields still flew in force. The figures
+and the ways of doing it are Claude's calls. Special attack is apart from it.
+
+### What a target is worth sending
+
+Until then a staff sent everything that reached at the one best report, again and again: some 25 to 35 aircraft at a lone
+freighter or a small warship, from each field that heard of her. Now (`src/sim/air/effort.ts`, `staff.ts`):
+
+- **Bombers for each ship** a strike would go for: 9 for a merchantman, a destroyer or anything smaller, 12 for a light cruiser, 18 for a heavy
+  one, 36 for a battleship, all there are for a carrier. Ships in company that it isn't sent for count for half as much. Fewer than
+  6 are never sent.
+- **A carrier sends twice that**, and all she can at ships not made out, which may be carriers.
+- **Fighters to go with them**: one to each bomber, two where the enemy has a carrier there or a field within 200 miles; never
+  more than the share of the home's fighters that went before.
+- **No second flight at what the first will deal with**: the bombers any home of the side has on their way are taken off the number,
+  until they have been in. If the ship is still there she is struck again.
+- **A field's bombers tire.** Each has 4 sorties in hand and gets back so many a month (`src/data/airOperations/`): 2.1 for each on hand
+  in 1942, 2.4 and 4.3 in the halves of 1943, 4.0 in 1944 and 5.5 in 1945. With none in hand a squadron flies no strike or raid of the
+  staff's. Searches count against it and are never refused.
+- The player's own orders are never cut. Their sorties count.
+
+What was sent, from the sources opened:
+
+| Target | Sent |
+|---|---|
+| Langley, seaplane tender, and two destroyers, 27 February 1942 | 16 bombers, 15 fighters |
+| Pecos, oiler, 1 March 1942 | 18 dive bombers, then 18 (from carriers) |
+| Koolama, coaster, 20 February 1942 | 1 flying boat |
+| De Haven, destroyer, 1 February 1943 | 6 dive bombers |
+| Armidale, corvette, 1 December 1942 | 14 bombers, then 13 aircraft |
+| Mutsuki, destroyer, stopped by a transport, 25 August 1942 | 8 B-17 |
+| Two destroyers, 28 July 1943 | 15 B-25 |
+| Five destroyers, November 1942 | 7 B-17 |
+| Myoko and Kumano, heavy cruisers, 14 September 1942 | 10 B-17 |
+| Chicago and her force, 29 and 30 January 1943 | 32 torpedo bombers, then 11 |
+| Convoy to Buna, July 1942 | 5 B-26, 7 A-24, 8 B-17 |
+| Marblehead and Houston's force, 4 February 1942 | 60 bombers |
+| Hermes and a destroyer, 9 April 1942 | 85 dive bombers, 9 fighters (from carriers) |
+| Prince of Wales and Repulse, 10 December 1941 | 85 bombers |
+| Shipping off Guadalcanal, 7 April 1943 | 67 dive bombers, 110 fighters |
+| Shipping in Oro Bay, 11 April 1943 | 22 dive bombers, 72 fighters |
+
+The American bombers' own staff would not have them sent at "small detachments of cruisers and destroyers at long range because
+of the improbability of obtaining hits... except by employment of more planes than the target was worth", and put 18 to 20 at a
+carrier; "only six formations went over their targets with more than six aircraft" from 31 July to 15 November 1942 (*The Army Air
+Forces in World War II*, volume IV, chapter 3). The numbers by type are judgement from the table. So are the half for ships in company, the
+carrier's double and the 4 sorties in hand, which is what Japan's bombers flew in the eight days of I-Go, April 1943. The monthly
+figures are counted from the *Army Air Forces Statistical Digest*; Japan's 4.0 is judgement, for no count of its sorties was found.
 
 ## Seaplanes, tenders and transfers (with step 3b)
 

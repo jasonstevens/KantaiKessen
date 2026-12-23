@@ -1,0 +1,9 @@
+{
+  "navy": "unitedStates",
+  "from": "1943-07-01",
+  "bomberSortiesAMonth": 4.3,
+  "sources": [
+    "Office of Statistical Control, \"Army Air Forces Statistical Digest, World War II\" (December 1945), tables 93 (airplanes on hand) and 122 (combat sorties, Far East Air Forces): https://archive.org/details/ArmyAirForcesStatisticalDigestWorldWarII"
+  ],
+  "notes": "Bombers of the Far East Air Forces, July to December 1943: 20,284 over 4,667. The months' figures were read off the scan. It stands for the Navy and Marines ashore too, whose own count was not opened."
+}

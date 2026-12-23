@@ -27,6 +27,8 @@ export interface Squadron {
   /** Days it has met the enemy since its crews were last judged, and the last such day. */
   actions?: number
   lastAction?: number
+  /** The sorties its aircraft have flown and not yet rested from, as of a time (`effort.ts`). */
+  flown?: { sorties: number; asOf: SimTime }
   /** Taking over a newer type: none of it flies until this time. */
   reequipping?: SimTime
   /** Aircraft back from a flight and being struck below, refuelled and checked: how many, and until when. */

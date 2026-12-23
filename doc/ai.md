@@ -100,6 +100,9 @@ Added 5 December 2026, from the benches and the headless wars:
   practice, strikes only on a report with a course and speed, holds a deckload armed for ships while the enemy is near,
   sends it at a field its raid has left working when no ships are heard of, and passes over a force lying stopped for one
   under way.
+- Added 24 December 2026, approved by the user that day ("Yes, please do that"; `doc/simulation/air.md`, "Air operations: what is
+  sent, lost and kept back"): both sides' staffs send at ships what the target needs and not all that reaches, send no second
+  flight at what the first will deal with, and rest a field's bombers. The player's own orders are never cut.
 - No strike is flown at submarines, and submarines dive as a raid comes in: it attacks only the one time in ten
   it catches a boat on the surface. Before, air strikes with torpedoes sank some 40 Allied boats in 200 days.
 

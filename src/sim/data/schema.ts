@@ -580,6 +580,15 @@ export const crewsSchema = z.strictObject({
  * How a navy's carriers worked their aircraft from a day (`doc/simulation/air.md`): their searches, their strikes and
  * their patrols. A navy's practice on a day is its latest entry on or before it.
  */
+export const airOperationsSchema = z.strictObject({
+  navy,
+  /** The day these figures hold from. */
+  from: date,
+  /** The sorties a field's bomber flew in a month, over all there were on hand, fit to fly or not. */
+  bomberSortiesAMonth: z.number().positive(),
+  ...sourced,
+})
+
 export const airPracticeSchema = z.strictObject({
   navy,
   /** The day this practice came in. */
@@ -1196,6 +1205,7 @@ export const rangeTableSchema = z.strictObject({
 export type Admiral = z.infer<typeof admiralSchema>
 export type AdmiralRank = (typeof ADMIRAL_RANKS)[number]
 export type AirUnit = z.infer<typeof airUnitSchema>
+export type AirOperations = z.infer<typeof airOperationsSchema>
 export type AirPractice = z.infer<typeof airPracticeSchema>
 export type Aircraft = z.infer<typeof aircraftSchema>
 export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
@@ -1232,6 +1242,7 @@ export type ShipType = (typeof SHIP_TYPES)[number]
 /** Every kind of data, each entry under its id (its file's name). */
 export interface GameData {
   admirals: Record<string, Admiral>
+  airOperations: Record<string, AirOperations>
   airPractice: Record<string, AirPractice>
   airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
@@ -1263,6 +1274,7 @@ export interface GameData {
  */
 export const DATA_KINDS = {
   admirals: admiralSchema,
+  airOperations: airOperationsSchema,
   airPractice: airPracticeSchema,
   airUnits: airUnitSchema,
   aircraft: aircraftSchema,

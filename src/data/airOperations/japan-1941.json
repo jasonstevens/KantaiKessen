@@ -1,0 +1,10 @@
+{
+  "navy": "japan",
+  "from": "1941-12-07",
+  "bomberSortiesAMonth": 4.0,
+  "sources": [
+    "Office of Statistical Control, \"Army Air Forces Statistical Digest, World War II\" (December 1945), tables 93 (airplanes on hand) and 122 (combat sorties, Far East Air Forces): https://archive.org/details/ArmyAirForcesStatisticalDigestWorldWarII",
+    "Wikipedia, \"Operation I-Go\", revision 1375584976: https://en.wikipedia.org/wiki/Operation_I-Go"
+  ],
+  "notes": "UNSURE: judgement. No count of Japanese sorties beside aircraft on hand was found. It is given what the American bombers of the same fields flew in 1944, when they were well supplied. In its great effort of April 1943 (I-Go) Japan's bombers in the Solomons went out on four days of eight, which is what a field has in hand here (`src/sim/air/effort.ts`), not what it could keep up."
+}

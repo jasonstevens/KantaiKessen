@@ -9,6 +9,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { lightAt } from '../world/sky.ts'
 import { SQUALL_SIGHT_NMI, squallOver } from '../world/squall.ts'
 import { weatherAt } from '../world/weather.ts'
+import { sortieFlown } from './effort.ts'
 import { FALLBACK_NMI, HUNT_LEGS_NMI, briefLeader, huntLegs, offWayNmi } from './navigation.ts'
 import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
@@ -296,6 +297,7 @@ export function cancelFlight(state: SimState, flight: Flight): void {
 /** The last of a flight is off: it circles to form up, on the fuel it took off with. */
 function formUp(state: SimState, world: World, flight: Flight): void {
   drawTorpedoes(state, world, flight)
+  sortieFlown(state, world, flight)
   flight.phase = 'formingUp'
   flight.phaseEnds = state.time + FORM_UP_SECONDS
   flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
@@ -431,9 +433,10 @@ function rehome(state: SimState, flight: Flight, home: Home): void {
     const squadron = squadronOf(state, part.squadronId)
     if (!squadron || part.count <= 0) continue
     squadron.strength = Math.max(0, squadron.strength - part.count)
+    const share = part.count / Math.max(1, squadron.strength + part.count)
     // What a squadron is brought back up to goes with its aircraft.
     if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - part.count)
-    const moved = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [] }
+    const moved = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [], ...(squadron.flown && { flown: { sorties: squadron.flown.sorties * share, asOf: squadron.flown.asOf } }) }
     state.squadrons.push(moved)
     part.squadronId = moved.id
   }

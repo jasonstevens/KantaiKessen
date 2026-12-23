@@ -47,7 +47,7 @@ import type { LandMask } from './world/landMask.ts'
  * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
  * shafts thrown by a torpedo, 53 to 56 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 57
+export const STATE_FORMAT = 60
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

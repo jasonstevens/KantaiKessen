@@ -984,6 +984,14 @@ or protected tanks, as TAIC found.
   now have sources where any was found ("Bases" at the
   end), the ship sets not.
 
+### Air operations (24 December 2026)
+
+`airOperations/`, by navy and the day it holds from. The American entries are counted from the *Army Air Forces Statistical Digest,
+World War II* (Office of Statistical Control, December 1945; archive.org's scan): the Far East Air Forces' bombers' combat sorties
+(table 122) over the bombers they had on hand at each month's end (table 93). Japan's is judgement, for no count of its
+sorties beside its aircraft was found. "Naval Aviation Combat Statistics" (OPNAV-P-23V A129), which has the Navy's figures, could not
+be opened: the Navy's site refused every request, and the other two that hold it don't admit Claude. `doc/simulation/air.md`, "Air operations", has the rules.
+
 ## Guns and range tables
 
 - **Source:** each gun's file holds what is published for it: calibre, shells, muzzle velocity, rate of fire, its
