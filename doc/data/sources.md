@@ -925,6 +925,10 @@ or protected tanks, as TAIC found.
   figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
   Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
   placeholders copied from the American one of 1941.
+- **How each navy massed its carriers** (`carrierPractice/`, 8 files, 23 December 2026): one file a navy and date. How many
+  went in one force and together, from Wikipedia's orders of battle and articles on the battles, read that day and named in each file.
+  Judgement or memory, marked in the notes: the day of Japan's change of 1944, that American groups of two held to November
+  1943, the destroyers of an American group in late 1943 and of the British force. Germany's is a placeholder.
 - **How each navy guarded its merchant shipping** (`shippingPractice/`, 8 files, 22 December 2026): one file a navy and
   date. Japan's change of 15 November 1943 is from the interrogation of Captain Oi (USSBS, Nav No. 11). The numbers of
   escorts are judgement, and no source was opened for any other navy.

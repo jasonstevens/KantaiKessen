@@ -553,6 +553,12 @@ By memory Majuro served from February 1944, Eniwetok from the spring, Manus from
 the days and the grades are to research. The
 bases design owns ports and how they unload; where this differs from it, it wins.
 
+**The staff needs this too** (23 December 2026). It now masses its carriers by the record (`doc/ai.md`, "Massing
+carriers"), but keeps them at harbours and fleet bases: Newcastle, Brisbane, Nouméa, Pearl Harbor. An anchorage has room for
+3,000 tons of oil and is sent none, and the tanks of one group (two Essexes, two Independences, three
+cruisers and thirteen destroyers) hold 32,000.
+Until this section is approved and built Majuro, Eniwetok, Manus and Ulithi can't be stations for them. Truk can, and is.
+
 ### 4.10 Constants
 
 None new. The design adds data shapes and three rules (4.2 lost on the day, 4.3 names, 4.4 landed).

@@ -12,7 +12,8 @@ import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse, vacated } from './estimate.ts'
 import { DAY_DANGER_NMI, riskOrderFor, typesOfShips } from './risk.ts'
 import { RUN_SHIPS } from './runs.ts'
-import { COVER_FROM_NMI, basesNear, fitShips, nameOf, order, outfit, sail, sparing, weighPassage } from './theatre.ts'
+import { carrierPracticeFor, screenFor } from './massing.ts'
+import { COVER_FROM_NMI, SCREENED, SCREEN_MOST, SCREEN_WANTED, basesNear, fitShips, nameOf, order, outfit, sail, sparing, weighPassage } from './theatre.ts'
 
 /**
  * Where the gunships lie (`doc/ai.md`, "A contested base"): each side's staff keeps cruisers and destroyers at the
@@ -299,6 +300,76 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
     order(state, world, force, { kind: 'retire', base: port.id }, `The staff has sent heavy ships from ${nameOf(world, from.id)} to ${nameOf(world, port.id)}, to cover a landing on ${nameOf(world, target.id)}.`)
     sail(state, world, force, record.position, from.id, 18)
     return
+  }
+}
+
+/** Destroyers are sent to heavy ships that have less than this share of the screen they want, no more to a port in one force than this, by no more forces of a side's in a day. */
+const SCREEN_SHORT = 0.5
+const SCREEN_SENT = 8
+const SCREENS_A_DAY = 2
+/** A port keeps these besides what its own heavy ships want, and no more than this share of what is over leaves it at once: there are convoys to guard and runs to make. */
+const SCREEN_KEEPS = 2
+const SCREEN_SPARED = 0.5
+const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+
+/** The destroyers the heavy ships of a navy lying fit at a port want to go to sea with: as its carriers' groups have them, and so many for each of the others. */
+function screenWanted(state: SimState, world: World, fit: readonly { ship: ShipState; type: ShipType }[]): number {
+  const carriers = fit.filter(each => CARRIERS.has(each.type))
+  const others = Math.min(SCREEN_MOST, (fit.filter(each => SCREENED.has(each.type)).length - carriers.length) * SCREEN_WANTED)
+  const navy = carriers[0] && world.data.ships[carriers[0].ship.id]?.navy
+  if (navy === undefined) return others
+  const practice = carrierPracticeFor(world, navy, state.time)
+  const together = Math.min(carriers.length, practice.together)
+  const over = together % practice.group
+  return others + Math.floor(together / practice.group) * practice.destroyers + (over > 0 ? screenFor(practice, over) : 0)
+}
+
+/**
+ * Destroyers for heavy ships that lie in port for want of a screen (`doc/ai.md`, "A screen for every heavy ship"): sent to
+ * them, those with none first, from the nearest ports with some to spare. None sail without (`outfit`), so a battleship
+ * or a carrier alone in a port would lie there for the rest of the war.
+ */
+export function dayOfScreens(state: SimState, world: World, side: Side): void {
+  const { data } = world
+  const ports = state.bases.flatMap(base => {
+    const record = data.bases[base.id]
+    if (base.side !== side || !record || foughtFor(base)) return []
+    const all = fitShips(state, data, base.id, side)
+    const destroyers = all.filter(each => each.type === 'destroyer')
+    const wants = screenWanted(state, world, all)
+    return wants > 0 || destroyers.length > 0 ? [{ base, record, all, destroyers, wants }] : []
+  })
+  const short = ports.filter(port => port.wants > 0 && port.destroyers.length < port.wants * SCREEN_SHORT)
+    .sort((a, b) => a.destroyers.length / a.wants - b.destroyers.length / b.wants || b.wants - a.wants || a.base.id.localeCompare(b.base.id))
+  const taken = new Set<string>()
+  let sent = 0
+  for (const port of short) {
+    if (sent >= SCREENS_A_DAY) return
+    // Those on their way there are waited for.
+    if (state.taskForces.some(each => each.side === side && each.mission?.kind === 'retire' && each.mission.base === port.base.id && each.shipIds.some(id => classOf(data, id)?.type === 'destroyer'))) continue
+    const navy = holderNavy(port.record, state.time)
+    const sources = ports.filter(each => each !== port && !taken.has(each.base.id)).map(each => ({ ...each, nmi: distanceNmi(each.record.position, port.record.position) })).sort((a, b) => a.nmi - b.nmi || a.base.id.localeCompare(b.base.id))
+    for (const from of sources) {
+      const over = from.destroyers.length - from.wants - SCREEN_KEEPS
+      const most = Math.min(SCREEN_SENT, port.wants - port.destroyers.length, Math.ceil(over * SCREEN_SPARED))
+      if (most <= 0) continue
+      const chosen: ShipState[] = []
+      for (const { ship, type } of from.destroyers) {
+        const own = data.ships[ship.id]?.navy
+        if (chosen.length >= most || own === undefined || (navy !== undefined && !PORTS_OF[own].includes(navy)) || !maySpare(state, world, side, ship, type, chosen)) continue
+        chosen.push(ship)
+      }
+      if (chosen.length === 0) continue
+      const { ships, loading } = outfit(world, from.base, from.all.filter(each => each.type === 'oiler' || chosen.includes(each.ship)), chosen, from.nmi / 2)
+      if (!ships.some(ship => chosen.includes(ship)) || !mayMove(state, world, side, from.base, port.record.position, ships, 18)) continue
+      const force = formTaskForce(state, world, side, from.base.id, ships, `${nameOf(world, port.base.id)} screen`, loading)
+      if (typeof force === 'string') continue
+      order(state, world, force, { kind: 'retire', base: port.base.id }, `The staff has sent destroyers from ${nameOf(world, from.base.id)} to ${nameOf(world, port.base.id)}, to screen the heavy ships there.`)
+      sail(state, world, force, port.record.position, from.base.id, 18)
+      taken.add(from.base.id)
+      sent++
+      break
+    }
   }
 }
 

@@ -849,6 +849,9 @@ because they stop the largest losses of 1.4 and 1.5 at once, and every later mea
 | `ENEMY_WATERS_NMI` | 300 | judgement |
 | `AFTER_A_LOSS_DAYS` | 7 | judgement |
 
+R3's "sends for destroyers first" was built on 23 December 2026 (`dayOfScreens`, `ai/stations.ts`; `doc/ai.md`), after the
+long wars showed what its absence did: in one, every fit Japanese capital ship lay in port with no destroyer in April 1944.
+
 Tests: a submarine contact off a port holding two battleships sends nothing; a convoy contact sends three or more
 ships with two destroyers or nothing; a port with two cruisers and no destroyer forms no covering force; no oiler is
 formed for a stranded submarine, and one for a stranded cruiser 500 miles out sails with an escort; a base taken

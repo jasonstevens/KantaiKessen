@@ -6,7 +6,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfContests } from './contest.ts'
-import { dayOfStations, gatherHeavies, stationFor } from './stations.ts'
+import { dayOfScreens, dayOfStations, gatherHeavies, stationFor } from './stations.ts'
 import { fitShips } from './theatre.ts'
 
 const world = loadWorld()
@@ -140,5 +140,62 @@ describe('a landing held for want of ships', () => {
     expect(types).toContain('destroyer')
     gatherHeavies(state, world, 'japan', target!, staging!)
     expect(going()).toHaveLength(1)
+  })
+})
+
+describe('heavy ships in port without a screen', () => {
+  /** Every ship of the navy's put to sea or out of reach but these, each fuelled in its port. */
+  function lying(side: Side, ports: Record<string, readonly [ShipType, number][]>): SimState {
+    const state = createWar(world, '1942-06-08', 3)
+    state.squadrons = []
+    state.taskForces = []
+    state.contests = []
+    for (const each of ['allies', 'japan'] as const) state.estimates[each].groups = []
+    const navy = side === 'japan' ? 'japan' : 'unitedStates'
+    const free = state.ships.filter(ship => ship.side === side && !ship.sunk && !ship.elsewhere && world.data.ships[ship.id]?.navy === navy)
+    for (const ship of state.ships) {
+      delete ship.taskForceId
+      ship.laidUp = { until: state.time + 1e9, why: 'Under repair' }
+    }
+    for (const [base, wanted] of Object.entries(ports)) {
+      for (const [type, count] of wanted) {
+        for (let left = count; left > 0; left--) {
+          const [ship] = free.splice(free.findIndex(each => typeOf(each.id) === type), 1)
+          delete ship!.laidUp
+          delete ship!.damage
+          ship!.base = base
+          ship!.fuelTons = classOf(world.data, ship!.id)!.fuel.tons
+        }
+      }
+    }
+    return state
+  }
+  const screens = (state: SimState): string[][] => state.taskForces.filter(each => each.mission?.kind === 'retire').map(each => [(each.mission as { base: string }).base, ...each.shipIds.map(id => typeOf(id) ?? '')])
+
+  it('are sent destroyers from the nearest port with some over, on both sides', () => {
+    for (const [side, far, near] of [['japan', 'kobe', 'truk'], ['allies', 'auckland', 'noumea']] as const) {
+      const state = lying(side, { [far]: [['battleship', 2]], [near]: [['destroyer', 12]] })
+      dayOfScreens(state, world, side)
+      expect(screens(state)).toEqual([[far, 'destroyer', 'destroyer', 'destroyer', 'destroyer']])
+      // Those on their way are waited for.
+      dayOfScreens(state, world, side)
+      expect(screens(state)).toHaveLength(1)
+    }
+  })
+
+  it('are sent none that a port needs for its own, or the last it has', () => {
+    for (const [side, far, near] of [['japan', 'kobe', 'truk'], ['allies', 'auckland', 'noumea']] as const) {
+      for (const [destroyers, battleships] of [[2, 0], [6, 2]] as const) {
+        const state = lying(side, { [far]: [['battleship', 2]], [near]: [['destroyer', destroyers], ['battleship', battleships]] })
+        dayOfScreens(state, world, side)
+        expect(screens(state)).toEqual([])
+      }
+    }
+  })
+
+  it('are left alone where they have half the screen they want', () => {
+    const state = lying('japan', { kobe: [['battleship', 2], ['destroyer', 2]], truk: [['destroyer', 12]] })
+    dayOfScreens(state, world, 'japan')
+    expect(screens(state)).toEqual([])
   })
 })
