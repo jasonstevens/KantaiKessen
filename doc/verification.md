@@ -863,7 +863,7 @@ At Santa Cruz Japan lost no carrier; the bench still has them abandoned too read
 ### Hulks sunk, left and towed (23 December 2026)
 
 Before and after sinking a hulk took torpedoes, guns or sea valves and could fail, and she could be left (`doc/simulation/damage.md`, "Ships
-disabled"). `node scripts/hulkWatch.ts 200 <war> <seed>`: wars of 200 days, both sides' staffs, seeds 1 to 3 from December 1941 and 1 to 5 from June 1942, added up.
+disabled"). `node scripts/hulkWatch.ts 200 <war> <seed>`: wars of 200 days, both sides' staffs, seeds 1 to 3 from December 1941 and 1 to 5 from June 1942, added up. Both run on main as it was at `3ebf82ad`, before the late war's first part and the re-sourced ship facts.
 
 | | December, Allies | December, Japan | June, Allies | June, Japan |
 | --- | --- | --- | --- | --- |
@@ -885,6 +885,24 @@ Pensacola was left with the enemy coming after one torpedo, and Astoria was foun
 Japan's losses in the June wars rose in four seeds of five (60, 63, 75, 83 and 89 to 85, 124, 73, 90 and 104). Most of it is seeds 1 and 2, where more
 of its ships were hit in the first place (125 lay disabled before, 209 after) and, in seed 2, a convoy met Perkins in December; in seeds 3 to 5 the ships disabled are
 245 before and 243 after. Five seeds can't say whether the rest is chance.
+
+Seed 1 again after merging main at `9632b5ce`, against that main without the change:
+
+| | December, Allies | December, Japan | June, Allies | June, Japan |
+| --- | --- | --- | --- | --- |
+| Lay disabled | 148, 123 | 165, 137 | 96, 130 | 95, 100 |
+| Ordered sunk | 55, 20 | 91, 61 | 42, 31 | 55, 27 |
+| Scuttled | 52, 19 | 77, 61 | 40, 27 | 44, 23 |
+| Would not sink at a go | 0, 3 | 0, 1 | 0, 4 | 0, 0 |
+| Torpedoes used | 0, 46 | 0, 62 | 0, 54 | 0, 29 |
+| Left | 0, 29 | 0, 30 | 0, 33 | 0, 23 |
+| of those, found and sunk | 1 | 10 | 2 | 4 |
+| Taken in tow | 7, 7 | 14, 12 | 5, 3 | 5, 4 |
+| Towed home | 3, 4 | 7, 9 | 3, 2 | 3, 2 |
+| All ships sunk | 218, 211 | 174, 141 | 108, 151 | 94, 105 |
+
+The pattern is the same: fewer scuttled, about as many left, few towed home. One seed says nothing of the losses. The 98 damage cases (`scripts/damageCases.ts`, 60 seeds)
+come out the same to the last figure before and after.
 
 `node scripts/scuttleCases.ts 40` sinks six hulks of the record, hurt as in the 98 cases, by the ships that did it:
 
