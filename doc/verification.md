@@ -1504,7 +1504,15 @@ What the Allied staff had at Truk every 30 days, carriers and capital ships, wit
   the ships were not there. Nearly every one is seen by the enemy.
 - **What became of the plans.** A look was sent for 42 plans held back; nine of them were ordered within six days of it, seven Allied and two Japanese. Twelve were held on what a look had found, all Allied. Of 66 looks five did not come home.
 - **No carrier raid looked first** in the seven wars: no look was flown from a ship. That rule is held by a test alone.
-- **Harbours left.** Eleven in the seven wars, ten of them Japan's: Saigon five times, Rabaul twice, Manila, Balikpapan, Palembang and, for the Allies, Madang once each. The design expects this to be rare before 1944. The staff counts every carrier the enemy may have,
+- **Japan's landings are held more in June wars, and that is a cost of the spreading.** Plans held, and the days they stood so, seeds 1 to 4: before 8 (44),
+  15 (212), 8 (59) and 9 (279); after 19 (304), 9 (310), 13 (391) and 12 (276). In December wars, seeds 1 to 3: before 43 (468), 60 (564) and 41 (570);
+  after 39 (383), 69 (631) and 64 (598). Read day by day in June seed 1, there are two causes. A guess of a carrier and a battleship at
+  Trincomalee held Car Nicobar until it had faded, and the landing went on day 26. Nauru, Ocean Island and Tulagi were held from day 67 by Allied heavy ships
+  seen one to four days before at Espiritu Santo and Nouméa, which is a sighting and not a guess.
+- **The standing fell in all four June wars**, from a mean of 10.3 to -8.2, and rose in all three December wars, from -28 to -15.2. The cause was not traced, and seven wars are too few
+  to say how much is chance.
+- **Harbours left.** The staff proposed twelve moves in the seven wars: ten were done, one was ordered as its war ended (Palembang) and one was still only intended
+  (Sandakan). Eleven were Japan's, five of them at Saigon. The design expects this to be rare before 1944. The staff counts every carrier the enemy may have,
   wherever it was last thought to be, against what are often a few cruisers.
 
 ### Submarines against fast forces (23 December 2026)
