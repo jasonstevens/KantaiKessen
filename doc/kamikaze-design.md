@@ -1208,6 +1208,13 @@ Where it differs from the sections above, all Claude's calls:
 - **No screen answers the proposal yet**, so a player who is Japan is told of it and nothing is formed.
 - **The score** (4.12) is not in the game; the ledger is in the war's comparison, which no screen shows yet.
 
-**Open, for the user: in whole wars it does not come.** In the two wars run to August 1945 Japan never met the rule of section 1: about a tenth of the aircraft
-it sent at ships were lost, not half, and under half its aircraft were in squadrons of new crews, not six in ten. The figures and the cause are in
-`doc/verification.md`, "In whole wars: it never came". Nothing was changed to bring it on.
+- **Crews turn aside** to the nearest ship within a force as they do to another force (`TURNS_ASIDE`), so more go for small ships.
+- **The guns are better served in time** (`gunnery` in `src/data/specialDefence/`): the Philippines' rounds for one aircraft at first, the fleet's of 1945 from the 99th day.
+- **The Ohka's bracket** in section 9 compared one day with a whole campaign (`doc/verification.md`).
+- **A proposal not yet answered** stays in the message log however full it is.
+- **A flight with no survivors reports nothing**, as built: escorts were sent to report on the results, and they are what comes back. That Japan also judged by
+  radio or watchers was not found in a source.
+
+**In whole wars it does not come.** In the two wars run to August 1945 Japan never met the rule of section 1: about a tenth of the aircraft it sent at ships were
+lost, not half, and under half its aircraft were in squadrons of new crews, not six in ten. The rule stays as approved. The cause is in air operations at
+large, and what is recommended is in `doc/verification.md`, "Why it never comes".

@@ -2505,7 +2505,46 @@ to 25 October 1944, by what they were sent at (11,392, a few more than the war's
 
 COMINCH's 220 lost of 300, which the rule's half was guided by, are raids on forces under fighters. The rule counts every aircraft sent at any ship, as it was
 approved, and most of these go at ships with no fighters over them. Counting only strikes on carrier forces would not have been enough
-either in that half year. **The rule was left as approved**; what to do about it is for the user (`doc/kamikaze-design.md`, "As built").
+either in that half year. **The rule stays as approved**; the cause is traced next.
+
+### Why it never comes: Japan's strikes on ships (24 December 2026)
+
+Traced flight by flight for 45 days from the second war's save of 25 October 1944 (state format 54, before the light guns; the same save with them
+gave the same picture, 144 lost of 2,548):
+
+| Where the target was | Aircraft sent | Lost | To fighters | To guns |
+| --- | --- | --- | --- | --- |
+| No enemy carrier or fighter field near | 1,063 | 25 (2 in 100) | 0 | 25 |
+| An enemy fighter field near | 1,363 | 82 (6 in 100) | 64 | 18 |
+| An enemy carrier near | 91 | 34 (37 in 100) | 30 | 4 |
+| All | 2,517 | 141 (6 in 100) | 94 | 47 |
+
+- **Who sends them, and at what.** Land bases left behind the front: Tinian (797 aircraft), Wewak (670), Wotje (294), Guam (230), Truk (142). They go at convoys of
+  one to four ships and lone ships in their reach: 179 aircraft in two flights at a destroyer and a freighter bound for Saipan, 113 at one freighter adrift. The 2,517
+  aircraft made 47 hits.
+- **What defends the targets.** Nothing but their own guns. Allied carriers keep their fighters over their own force, land bases only over themselves and landings,
+  and a convoy sails unescorted if no escort is free in three days.
+- **Against fighters the losses are right.** At carriers 35 in 100 of those that arrived were lost in the half year. COMINCH's P-009 works from 300 sorties with 220 lost, 60 in 100 of
+  them to fighters, for raids on forces under patrol. In April 1943 Japan's own offensive, "I-Go", lost 55 of roughly 680, 8 in 100, so a tenth is no
+  freak where the target is weakly held.
+- **Too many are sent.** The US Navy counted 7,500 to 8,000 aircraft that got through to attack its ships in the whole war (COMINCH, *Antiaircraft Action Summary*,
+  October 1945). The model's Japan sends 11,392 in this one half year. Off Leyte the enemy flew under 100 sorties a day (USSBS, Pacific summary).
+- **Nothing wears its air arm but the enemy.** Of some 50,000 aircraft Japan lost, under 40 in 100 were in combat, and of 27,000 American, 8,700 (USSBS). In the model a flight by day loses
+  none to weather, engines or landing. So Japan's squadrons stay stronger and older than they did, which bears on the rule's new crews too.
+
+**It is not one small fault, so nothing was built.** It changes the whole war for both sides (in six days the Allies sent 1,197 at ships and lost none, 725 of them at one
+starved harbour). Recommended, in this order, each measured by itself:
+
+1. **What a target is worth.** `strikeParts` (`src/sim/air/staff.ts`) sends all that can reach at anything worth more than nothing, every time. Send what the target needs, as
+   the staff already reckons for the escort share, and keep the rest for what is worth more.
+2. **Losses in operations**, for every sortie of both sides, by crew, weather and field. The totals above are sourced; a rate for each sortie is not yet, and must
+   be found first (the *Army Air Forces Statistical Digest* and naval aviation's combat statistics give sorties beside losses).
+3. **Cover for ships in reach of enemy bombers**: fighters from fields and carriers over convoys and other forces, and convoys that wait for an escort there, or go round. This
+   is also what is missing over the gunfire ships and the pickets of 6 April.
+4. **Fields left behind** are never starved of petrol or beaten down enough to stop: Wewak, Tinian and Wotje still flew in force at the end of 1944. Not traced here.
+
+1 and 2 pull against each other for the rule: fewer sent at freighters raises the share lost, while losses in operations raise it directly and bring new crews. Whether both
+bring the rule to pass in late 1944 can't be said without building them. The rule itself stays as approved.
 
 ### What follows, in a late war (24 December 2026)
 

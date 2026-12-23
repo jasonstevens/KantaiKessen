@@ -573,6 +573,6 @@ them in the code or in `doc/kamikaze-design.md`.
 - **The other side's answers** (`air/specialDefence.ts`, `ai/pickets.ts`; `src/data/specialDefence/`) count from the day its own ships were
   first struck or closely missed. At once: a larger share of its fighters on patrol, at 20,000 feet, a quarter of them kept low. After 50 days: half on
   patrol, half of a carrier's fighters over the enemy's fields that threaten its ships, and four destroyers 50 miles out from each
-  carrier force that has eight. After 150 days: pairs of destroyers on up to fifteen stations round a landing, where there are the ships.
+  carrier force that has eight. After 99 days: guns served as well as in 1945. After 150 days: pairs of destroyers on up to fifteen stations round a landing, where there are the ships.
 - **Pickets** steam up and down on their stations, go home when the threat is gone, and rejoin a carrier force that goes out of its reach.
 - **Explosive boats** go only where special attack is authorised (`doc/simulation/logistics.md`).
