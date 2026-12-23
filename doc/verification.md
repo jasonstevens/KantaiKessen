@@ -1718,6 +1718,22 @@ The recorded quarters are the yearly tons of `doc/submarine-design.md`, 3.1, spr
 - **Japan's fleet doesn't starve in port.** Its oil at home ends within 3% of what it was without the trade.
 - **Allied boats lost** are as few as they were.
 
+**On main at `9632b5ce`** (carriers massed, screens for heavy ships), as merged; December seeds 1, 2 and 3, June seed 1:
+
+| | December 1941, 150 days: before | After | June 1942, 300 days: before | After |
+| --- | --- | --- | --- | --- |
+| Japanese merchant ships at sea, on an average day of the last month | 41, 41, 59 | 144, 151, 170 | 19 | 130 |
+| Landed at home from abroad a day, the last month: supplies, thousand tons | 0 | 39, 41, 40 | 0 | 39 |
+| Oil at home at the end, million tons | 3.8, 3.9, 3.7 | 3.9, 3.7, 3.8 | 4.6 | 4.6 |
+| Japanese merchant ships lost | 131, 131, 81 | 132, 127, 122 | 91 | 192 |
+| Of them to submarines, ships | 32, 29, 26 | 34, 56, 51 | 35 | 119 |
+| The same, thousand gross tons | 212, 173, 161 | 199, 304, 294 | 238 | 650 |
+| Allied boats lost | 10, 6, 4 | 5, 3, 5 | 0 | 3 |
+| Bases that fell to Japan | 82, 78, 81 | 75, 83, 82 | | |
+| Standing on all losses at the end | 21, -59, -5 | -53, 15, 21 | -16 | -29 |
+
+One December war in three goes badly for Japan with the trade and without it, in different seeds.
+
 **660 days from 8 December 1941**, seed 1, to 28 September 1943, on the same main:
 
 | | Before | After | Recorded |
