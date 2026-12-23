@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-05-26",
   "joins": {
-    "date": "1945-02-04",
-    "base": "colombo",
-    "fix": "recorded"
+    "date": "1945-02-15",
+    "base": "trincomalee",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,9 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Volage (R41)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Volage (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Volage\", Service Histories of Royal Navy Warships in World War 2.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026."
   ],
-  "notes": "She came out with the escort carriers Slinger and Speaker from Aden, arriving at Colombo around 1230 on 4 February 1945 (uboat.net). She was refitted at Durban, out of the theatre, from April to July 1945 and then came back (Mason); the data has one stay, so she is kept in the theatre between. UNSURE. Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
+  "notes": "She is given Trincomalee on 15 February 1945, an estimate: she joined the East Indies Fleet in February (the war diary; Wikipedia), the day not given; the middle of the month stands. She was refitted at Durban, out of the theatre, from April to July 1945 and then came back (Mason); the data has one stay, so she is kept in the theatre between. UNSURE. Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
 }

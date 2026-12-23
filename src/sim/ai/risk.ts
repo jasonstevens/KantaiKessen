@@ -280,16 +280,17 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
     if (searched) firstSeen = Math.min(firstSeen, time)
     daylightHours += share
     if (share === 0 || there < HOLDS_THE_DAY) continue
+    // Its own fighters are cover where they leave too few to hold the day, on the way there as much as at the place.
+    const itsOwn = stay > 0 && killers - stay < HOLDS_THE_DAY
     if (coveredByFighters(state, world, side, position, Infinity, there)) {
-      if (lift && time < arrive && distanceNmi(position, at) > COVER_BEACH_NMI) onWay += share * Math.min(1, there / CARRIER_AIRCRAFT)
+      if (lift && !itsOwn && time < arrive && distanceNmi(position, at) > COVER_BEACH_NMI) onWay += share * Math.min(1, there / CARRIER_AIRCRAFT)
       continue
     }
     if (withCarriers && killers > stay) {
       past = Math.max(past, killers - stay)
       open++
     }
-    // Its own fighters are cover where they leave too few to hold the day.
-    if (stay > 0 && killers - stay < HOLDS_THE_DAY) continue
+    if (itsOwn) continue
     if (share >= 1) bare.close++
     else bare.far += share
   }

@@ -4,18 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-10-06",
   "joins": {
-    "date": "1944-04-26",
+    "date": "1944-04-30",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "leaves": "1945-04-09",
+  "leaves": "1945-03-31",
   "fate": {
     "kind": "survived",
     "how": "Scrapped"
   },
   "sources": [
     "Wikipedia, \"HMS Spiteful (P227)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Spiteful (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), patrolgrams 24 and 28, read 23 December 2026."
   ],
-  "notes": "She reached Trincomalee from Aden on 26 April 1944; she left Trincomalee for Aden and a refit at home on 9 April 1945 (uboat.net)."
+  "notes": "She is given Trincomalee on 30 April 1944, an estimate: Wikipedia has her arrive in April, and Hezlet's chart shows her in harbour from 1 May. UNSURE. She leaves on 31 March 1945: the chart has her gone from Fremantle for Trincomalee and home after 28 February 1945, and a month is allowed for the passage. UNSURE."
 }

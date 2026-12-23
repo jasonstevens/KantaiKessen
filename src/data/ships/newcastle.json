@@ -3,7 +3,7 @@
   "class": "southampton",
   "navy": "britain",
   "commissioned": "1937-03-05",
-  "leaves": "1945-05-07",
+  "leaves": "1945-04-30",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -24,8 +24,9 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Newcastle\".",
-    "uboat.net, Allied Warships: HMS Newcastle.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_southampton.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_southampton.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Newcastle\", read 23 December 2026."
   ],
-  "notes": "She leaves on 7 May 1945, the day she sailed from Colombo for Suez and home (uboat.net). Her repairs in the United States, September 1942 to the summer of 1943, and her refit at Simonstown in 1944 are not modelled as absences. Radar, from Navypedia: Type 273 in January 1942, Types 281 and 284 in November 1942; the last day of each refit's month stands for the day."
+  "notes": "She leaves on 30 April 1945, an estimate: the war diary has her leave the station in March, and Mason has her sail from Fremantle for home in April and reach Devonport on 23 May; the end of April stands. UNSURE. Her repairs in the United States, September 1942 to the summer of 1943, and her refit at Simonstown in 1944 are not modelled as absences. Radar, from Navypedia: Type 273 in January 1942, Types 281 and 284 in November 1942; the last day of each refit's month stands for the day."
 }

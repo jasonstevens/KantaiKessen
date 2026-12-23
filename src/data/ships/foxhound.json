@@ -3,7 +3,7 @@
   "class": "f-class",
   "navy": "britain",
   "commissioned": "1935-06-06",
-  "leaves": "1942-04-09",
+  "leaves": "1942-04-24",
   "sensors": [
     {
       "sensor": "rn-type-271",
@@ -16,9 +16,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Foxhound (H69)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Foxhound (uboat.net/allies/warships), the dated events of her service, among them \"Operations by the Eastern Fleet from 29 March to 13 April 1942\".",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Foxhound\", Service Histories of Royal Navy Warships in World War 2.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_e_f.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_e_f.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1942, and the Commander-in-Chief's reports of proceedings, read 23 December 2026."
   ],
-  "notes": "With Force B of the Eastern Fleet, she sailed from Addu Atoll for Kilindini, out of the theatre, at 0200 on 9 April 1942 (uboat.net); she is not traced back into it before she left the Indian Ocean; convoys off South and West Africa after (Mason, Wikipedia). UNSURE: convoy calls at Bombay or Colombo in mid-1942 are not traced. Radar, from Navypedia: Type 271 in 1941 or 1942 on almost all the class; the last of 1942 stands for it."
+  "notes": "She sailed from Colombo with Force A of the Eastern Fleet at 0700 on 24 April 1942 for the Seychelles, out of the theatre, reaching them on 1 May (the Eastern Fleet's war diary); she is not traced back into it before she left the Indian Ocean; convoys off South and West Africa after (Mason, Wikipedia). UNSURE: convoy calls at Bombay or Colombo in mid-1942 are not traced. Radar, from Navypedia: Type 271 in 1941 or 1942 on almost all the class; the last of 1942 stands for it."
 }

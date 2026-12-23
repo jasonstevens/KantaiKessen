@@ -2,7 +2,7 @@
   "name": "Hermes",
   "class": "hermes",
   "navy": "britain",
-  "commissioned": "1923-07-07",
+  "commissioned": "1924-02-19",
   "sensors": [],
   "fate": {
     "kind": "sunk",
@@ -11,8 +11,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Hermes\".",
-    "uboat.net, Allied Warships: HMS Hermes.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_hermes.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_hermes.htm (read through the Internet Archive, 22 December 2026).",
+    "Wikipedia, \"HMS Hermes (95)\" (read 23 December 2026): commissioned 19 February 1924 (the text; the summary box has the 18th)."
   ],
-  "notes": "First commissioned for trials on 18 February 1924 by some accounts; 7 July 1923 is the date she first commissioned at Devonport to finish fitting out. Radar, from Navypedia: no set is listed for her, so the one the data gave her is gone."
+  "notes": "Her building was finished in July 1923 (Mason); she was commissioned on 19 February 1924 (Wikipedia)."
 }

@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1940-10-01",
   "joins": {
-    "date": "1944-12-12",
-    "base": "colombo",
+    "date": "1944-12-15",
+    "base": "trincomalee",
     "fix": "recorded"
   },
   "sensors": [
@@ -40,8 +40,8 @@
   "sources": [
     "Wikipedia, \"HMS King George V (41)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Wikipedia, \"HMS King George V (41)\", its refit table after Chesneau p. 50, and Navypedia, \"King George V battleships (1940-1942)\", Modernizations: her refit at Liverpool, February to July 1944 (Navypedia dates it 7/1944), which took out her Type 273 and Type 284 and fitted Types 274 and 277 (Type 279B, two more Type 282, a Type 285 and a Type 293 also fitted, not in the data).",
-    "uboat.net, Allied Warships: HMS King George V, her dated events (uboat.net/allies/warships/ship/4070.html), read 12 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_king_george_v.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_king_george_v.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS King George V\", read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 12 December 1944, the day she arrived from Suez (uboat.net), going on to Trincomalee on the 15th. She joins the theatre in the king-george-v-1944 class, her fit after her refit at Liverpool, February to July 1944. Her Type 273 and Type 284 and the sets that replaced them are from her own record, the day the refit ended standing for the day; the earlier day they were fitted is still the rule's. Radar, from Navypedia: Types 279 and 284 as built; Type 273 late in 1941; Type 277 in July 1944, with the Type 274 of her refit table."
+  "notes": "She joins at Trincomalee on 15 December 1944 (Wikipedia, citing Chesneau). Mason has her at Colombo on the 19th and Trincomalee on the 21st, but has her two escorts out, Whirlwind and Wrangler, with the fleet by the 17th. She joins the theatre in the king-george-v-1944 class, her fit after her refit at Liverpool, February to July 1944. Her Type 273 and Type 284 and the sets that replaced them are from her own record, the day the refit ended standing for the day; the earlier day they were fitted is still the rule's. Radar, from Navypedia: Types 279 and 284 as built; Type 273 late in 1941; Type 277 in July 1944, with the Type 274 of her refit table."
 }

@@ -9,7 +9,8 @@ import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { carriersIn, dayOfCarriers } from './carriers.ts'
 import { timeOfDate } from '../data/check.ts'
-import { drawOut, hourOfMissions } from './theatre.ts'
+import { notePlan } from './plans.ts'
+import { CARRIERS_FROM_NMI, drawOut, hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
 const at = (baseId: string): Position => world.data.bases[baseId]!.position
@@ -205,6 +206,26 @@ describe('the staff\'s carriers', () => {
     for (const squadron of state.squadrons) {
       if (squadron.side === 'japan' && 'baseId' in squadron.home && squadron.strength > 0 && state.bases.find(base => base.id === (squadron.home as { baseId: string }).baseId)?.side === 'japan') expect(distanceNmi(at(squadron.home.baseId), at(to))).toBeGreaterThanOrEqual(600)
     }
+  })
+
+  it('leave a busy port for one from which they could go with the landings that wait for ships', () => {
+    const lying = (held: boolean): string | undefined => {
+      const state = createWar(world, '1941-12-08', 4)
+      inPort(state, 'enterprise', 'pearl-harbor')
+      // Bases have changed hands near Pearl Harbor and off New Guinea.
+      for (const [id, side] of [['johnston-island', 'allies'], ['palmyra', 'allies'], ['midway', 'allies'], ['lae', 'japan'], ['salamaua', 'japan'], ['finschhafen', 'japan']] as const) {
+        const base = state.bases.find(candidate => candidate.id === id)
+        if (base) Object.assign(base, { side, taken: state.time })
+      }
+      if (held) notePlan(state, world, { side: 'allies', kind: 'landing', base: 'lae', standing: 'held', why: 'For want of ships.', weighing: { ours: 5, theirs: 40, aircraft: 0, daylightHours: 0, go: false, why: '', wantsShips: true } })
+      dayOfCarriers(state, world, 'allies')
+      const force = state.taskForces.find(taskForce => taskForce.shipIds.includes('enterprise'))
+      return force?.mission?.kind === 'retire' ? force.mission.base : undefined
+    }
+    expect(lying(false)).toBeUndefined()
+    const to = lying(true)
+    expect(to).toBeDefined()
+    expect(distanceNmi(at(to!), at('lae'))).toBeLessThanOrEqual(CARRIERS_FROM_NMI)
   })
 
   it('keep to the ports of their own navy\'s command', () => {

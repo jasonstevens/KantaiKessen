@@ -83,8 +83,7 @@
     "testDepthM": 150
   },
   "sources": [
-    "Wikipedia, \"Type VII submarine\" (read 12 December 2026), and the works it cites: VIIF 1,084 t surfaced and 1,181 t submerged, 77.63 m by 7.30 m by 4.91 m, 2,800 or 3,200 hp of diesels and 750 hp of motors, 17.6 and 7.6 knots, 199 t of fuel, 14,700 nm at 10 knots and 75 nm at 4 knots submerged, test depth 150 m, complement 46-52, four bow tubes and one stern; an extra 10.5 m compartment for torpedoes as cargo; two of the four sent to supply the Monsun boats at Penang.",
-    "uboat.net, \"Type VIIF\" (uboat.net/types/viif.htm, read 12 December 2026): the same figures, 17.6 and 7.9 knots; 14 torpedoes as an attack boat and up to 39 carried as a transport; no deck gun."
+    "Wikipedia, \"Type VII submarine\" (read 12 December 2026), and the works it cites: VIIF 1,084 t surfaced and 1,181 t submerged, 77.63 m by 7.30 m by 4.91 m, 2,800 or 3,200 hp of diesels and 750 hp of motors, 17.6 and 7.6 knots, 199 t of fuel, 14,700 nm at 10 knots and 75 nm at 4 knots submerged, test depth 150 m, complement 46-52, four bow tubes and one stern; an extra 10.5 m compartment for torpedoes as cargo; two of the four sent to supply the Monsun boats at Penang."
   ],
   "notes": "U-1062, which brought torpedoes out to Penang in 1944. No deck gun; her anti-aircraft guns are not on record and the late fit of the Type VII boats, one 3.7 cm and two twin 2 cm, is given (UNSURE). Her fourteen torpedoes of her own are split four in the bow tubes and eight reloads, one in the stern tube and one reload (UNSURE); the torpedoes she carried as cargo for other boats are not modelled. Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room."
 }

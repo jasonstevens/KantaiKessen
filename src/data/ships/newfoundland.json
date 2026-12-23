@@ -6,7 +6,7 @@
   "joins": {
     "date": "1945-04-06",
     "base": "colombo",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -39,9 +39,8 @@
   "sources": [
     "Wikipedia, \"HMS Newfoundland (C59)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Navypedia, \"Fiji light cruisers (11, 1940 - 1943)\" (Internet Archive copy of 16 June 2025): her armament as completed and her modernizations.",
-    "uboat.net, Allied Warships: HMS Newfoundland, her dated events (uboat.net/allies/warships/ship/4036.html), read 12 December 2026.",
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Newfoundland\", read 12 December 2026.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 6 April 1945, the day she arrived from Suez with Implacable (uboat.net, Implacable's history); she reached Sydney on 20 April (Mason). She was completed in January 1943 with nine 6-inch guns and no X turret, and is on the fiji-nine-gun class (Navypedia; Wikipedia, \"Fiji-class cruiser\"). Radar, from Navypedia: Types 272, 281 and 284 as built; Types 274 and 277 in November 1944; the last day of each refit's month stands for the day."
+  "notes": "She is given Colombo on 6 April 1945, an estimate: she sailed on 26 March for the Pacific by Colombo, the Cocos Islands and Fremantle and reached Sydney on 20 April (Mason), and two weeks is allowed from Colombo to Sydney. UNSURE. She was completed in January 1943 with nine 6-inch guns and no X turret, and is on the fiji-nine-gun class (Navypedia; Wikipedia, \"Fiji-class cruiser\"). Radar, from Navypedia: Types 272, 281 and 284 as built; Types 274 and 277 in November 1944; the last day of each refit's month stands for the day."
 }

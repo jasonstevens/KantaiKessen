@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-04-28",
   "joins": {
-    "date": "1944-11-22",
+    "date": "1944-12-15",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -25,9 +25,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Striker (D12)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Striker, her dated events (uboat.net/allies/warships/ship/3270.html), read 12 December 2026.",
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Striker\", read 23 December 2026.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_attacker.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Trincomalee on 22 November 1944, the day she arrived from Suez with Fencer (uboat.net). Radar, from Navypedia: the American SC and SG as built. She carried aircraft to the fleet and had no squadron of her own (Mason), so she is given none."
+  "notes": "She is given Trincomalee on 15 December 1944, an estimate: Mason has her at Suez in November, in the Indian Ocean in December and at Sydney on 7 January 1945; the middle of the month stands. UNSURE. Radar, from Navypedia: the American SC and SG as built. She carried aircraft to the fleet and had no squadron of her own (Mason), so she is given none."
 }

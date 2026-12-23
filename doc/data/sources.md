@@ -336,8 +336,8 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
 ## Ships, classes and where they were
 
 - **Sources:** each file names its own. In the main: NavWeaps for guns and torpedoes; combinedfleet.com's tabular
-  records of movement for Japanese ships; the CinCPac reports, DANFS and ships' histories for US ships; uboat.net,
-  naval-history.net and the Australian war diaries for British, Australian, New Zealand and Dutch ships; and the
+  records of movement for Japanese ships; the CinCPac reports, DANFS and ships' histories for US ships;
+  naval-history.net (Mason's service histories and the Admiralty's war diaries) for British, Australian, New Zealand and Dutch ships; and the
   class and ship articles of Wikipedia with the books they cite (Conway's, Lacroix and Wells, Friedman, Whitley,
   Campbell) for specifications. Several sites could not be read when the files were compiled (the Navy's own DANFS
   pages, Navypedia, NavSource), so some class figures are as remembered from the books, each flagged in its notes.
@@ -509,8 +509,8 @@ Each says in its notes what was not found.
 - naval-history.net, G. B. Mason's service histories, for British ships.
 - Navypedia's class pages, read through the Internet Archive (the site itself could not be read): radar. Each file
   names its page.
-- uboat.net's robots.txt shuts out readers such as Claude, so it was not used here. Older notes still cite it from
-  before.
+- uboat.net's robots.txt shuts out readers such as Claude, so it was not used here. The older notes that cited it have
+  since been put on other sources ("Off uboat.net", below).
 
 **What was done**
 
@@ -603,8 +603,8 @@ read under another client's name. The saved pages were deleted, and every one of
 works listed above, whose robots.txt files allow it (23 December 2026). Where they give another day or port, theirs
 stands. Where they give no day, the nearest thing they support stands (a month, a first sailing, a chart), marked UNSURE
 with the reason. No ship had to be dropped. The Royal Navy Research Archive's pages for single submarines name uboat.net
-among their own sources, so no day was taken from them, only that Visigoth was of the East Indies Fleet. Files from
-before this job still cite uboat.net; the war diaries and the patrolgrams would serve for many of them.
+among their own sources, so no day was taken from them, only that Visigoth was of the East Indies Fleet. The files
+from before this job that cited it were done next ("Off uboat.net", below).
 
 **Hezlet's charts** are drawn to the day, but as much as eight days from the war diary where a boat is in both (Tactician
 7 and 12 October 1943, Storm 14 and 22 February 1944). A day read from one is an estimate and is marked UNSURE.
@@ -639,6 +639,51 @@ Fencer, Patroller, Rajah, Ranee, Slinger, Smiter, Striker, Tracker and Vindex (M
 
 **A ship lost after she had left the theatre** is not counted among history's losses: Laforey, Lightning, Abdiel,
 Warrington, Panther and Nestor were, until 23 December 2026.
+
+## Off uboat.net (23 December 2026)
+
+uboat.net's robots.txt shuts out Claude by name, so nothing in the data may rest on it. The user approved replacing every
+fact that did on 23 December 2026: 182 ship files, 12 classes, the notes and sources of both scenarios, Hobart's drawing
+record. Each fact was looked up in a source whose robots.txt allows it, and no file names uboat.net now. A source that only
+repeats uboat.net (many sentences of Wikipedia's submarine articles do) was not counted.
+
+**Read for this**
+
+- naval-history.net: the war diaries of the Eastern Fleet, the China Station (Vice-Admiral Layton, December 1941) and the
+  British Pacific Fleet, and Mason's service histories.
+- Hezlet's "British and Allied Submarine Operations in World War II" and its patrolgrams, for the submarines.
+- uboatarchive.net: the war diary of the Commander-in-Chief, U-boats, to January 1945, and the diaries of U-178, U-188,
+  U-511, U-533 and UIT-24.
+- combinedfleet.com for the boats Japan took over; the "Chronik des Seekrieges"; netherlandsnavy.nl for Tromp; DANFS at
+  history.navy.mil for the American cruisers; Wikipedia, English and German, for commissioning days and U-boat types.
+- For Hobart's pom-pom, the diary of one of her crew, Keith Barry (diggerhistory.info).
+
+**What changed**
+
+- **Arrivals:** 62 changed in day, port or certainty. 39 that were "recorded" are now "estimated", mostly submarines read from
+  Hezlet's charts and escort carriers and destroyers whose day is only bracketed. The largest moves: Solent (Colombo,
+  25 February 1945, to Fremantle, 1 April), Ameer (2 to 27 June 1944), Striker (22 November to 15 December 1944),
+  Glory (12 to 31 July 1945), the UIT boats (10 September to 25 October 1943).
+- **Leavings:** 18. Taurus now leaves on 5 May 1944, and her second stay, from June 1945, is no longer in the data;
+  Foxhound and Decoy leave on 24 April 1942 (were 9 April), Express on 4 April (was the 15th).
+- **Commissioning days:** 10 put right.
+- **8 December 1941:** Exeter is alone, making 22 knots for Singapore as she had been ordered on the 7th (she was at 13 with a
+  transport); Tromp is off the Natunas; K XVIII is fit on 15 January 1942 (was the 4th). Hotspur, Arrow and Foxhound arrive at
+  Bombay, in March 1942; Resolution at Addu Atoll on 28 March (was the 23rd).
+- **8 June 1942:** Australia is at Brisbane with Task Force 44 (was Sydney), Arunta at Sydney (was Melbourne), K XI at Bombay (was
+  Karachi). Adelaide's refit ends on 31 July (was the 11th); Newcastle reaches Bombay on 30 July (was the 21st).
+- **Classes:** no figure changed.
+
+**Not found, and estimated**
+
+- The day several submarines, escort carriers and destroyers reached the theatre; each file says what it was judged from.
+- The ends of the dockings of K XII, K XIV and O 19 in June 1942: the end of June is given for each.
+- The noon positions of Exeter, Danae, Dragon, Glasgow, Revenge and Tromp round 8 December 1941: each is dead reckoning
+  from a port or an hour in a source, marked UNSURE.
+- The places on 8 June 1942 of Stuart, Arunta, Voyager, Swan, Warrego, K XV and Phoenix.
+- What anti-aircraft guns Hobart was given at Alexandria in July 1941: the remark is taken out.
+
+**dutchsubmarines.com** now refuses Claude (403). It was not read here; what earlier jobs took from it still stands.
 
 ## Radar
 
@@ -887,6 +932,10 @@ or protected tanks, as TAIC found.
   figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
   Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
   placeholders copied from the American one of 1941.
+- **How each navy massed its carriers** (`carrierPractice/`, 8 files, 23 December 2026): one file a navy and date. How many
+  went in one force and together, from Wikipedia's orders of battle and articles on the battles, read that day and named in each file.
+  Judgement or memory, marked in the notes: the day of Japan's change of 1944, that American groups of two held to November
+  1943, the destroyers of an American group in late 1943 and of the British force. Germany's is a placeholder.
 - **How each navy guarded its merchant shipping** (`shippingPractice/`, 8 files, 22 December 2026): one file a navy and
   date. Japan's change of 15 November 1943 is from the interrogation of Captain Oi (USSBS, Nav No. 11). The numbers of
   escorts are judgement, and no source was opened for any other navy.
@@ -1039,13 +1088,14 @@ another way. A ship's source line says which rule put her through.
 ## The German U-boats in the East (12 December 2026)
 
 The user, 12 December 2026: "add the real German ships first". History, not a what-if: only boats that came inside
-the chart after 8 December 1941. Read from uboat.net (each boat's page and patrol list, and its pages on the Monsun
-boats), Wikipedia and the works it cites, combinedfleet.com (I-503, I-504), Navypedia (the UIT boats) and NavWeaps
-(the 10.5 cm SK C/32, the G7e).
+the chart after 8 December 1941. Read from uboatarchive.net (the war diary of the Commander-in-Chief, U-boats, which lists
+each boat's entering and leaving port, and the boats' own), Wikipedia and the works it cites, combinedfleet.com (I-501
+to I-506, RO-500), Navypedia (the UIT boats) and NavWeaps (the 10.5 cm SK C/32, the G7e).
 
 - **Which boats:** those that reached a base of their side in the East (Penang, Batavia, Singapore, Kure), and those
   lost inside the chart on the way there (U-533, U-198, U-852, U-859, UIT-22); and the Italian boats Germany took
-  over in the East in September 1943 (UIT-23, UIT-24, UIT-25), from the day they became German.
+  over in the East (UIT-23, UIT-24, UIT-25), from 25 October 1943, when the Japanese, who had seized them in
+  September, handed them over at Singapore (UIT-24's war diary).
 - **`joins`:** the day she reached her first base in the East, which the record gives (`recorded`). A boat lost before
   she reached one joins on the day she is judged to have rounded the Cape (15°E), at Penang (`estimated`): the game
   brings a ship in only at a base. Boats that patrolled off South Africa and Madagascar and went home, and the earlier

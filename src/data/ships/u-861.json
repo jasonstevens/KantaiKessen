@@ -4,19 +4,19 @@
   "navy": "germany",
   "commissioned": "1943-09-02",
   "joins": {
-    "date": "1944-09-23",
+    "date": "1944-09-22",
     "base": "penang",
     "fix": "recorded"
   },
-  "leaves": "1945-01-15",
+  "leaves": "1945-01-14",
   "fate": {
     "kind": "survived",
     "date": "1945-05-09",
     "how": "Surrendered at Trondheim, home from the East; sunk in Operation Deadlight"
   },
   "sources": [
-    "uboat.net, \"U-861\" (uboat.net/boats/u861.htm) and her patrols (uboat.net/boats/patrols/u861.html), read 12 December 2026: Type IXD2, commissioned 2 September 1943; from Kiel 20 April 1944 to Penang 23 September 1944; Singapore and Surabaya after; from Surabaya 15 January 1945 to Trondheim 19 April 1945; surrendered there 9 May 1945; sunk in Operation Deadlight 31 December 1945.",
-    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): reached Penang 22 September 1944. uboat.net, \"Evacuation\" (uboat.net/ops/monsun4.htm, read 12 December 2026): left Jakarta 14 January 1945, arrived in Norway 18 April 1945."
+    "uboatarchive.net, War Diary of the Commander-in-Chief, U-boats (B.d.U. KTB, in translation), read 23 December 2026: entered Penang 22 September 1944; sailed from Batavia 14 January 1945.",
+    "Wikipedia, \"German submarine U-861\" (read 23 December 2026): commissioned 2 September 1943; surrendered at Trondheim in May 1945."
   ],
-  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. She leaves on the day she sailed from Surabaya for home. Her patrol list is taken where it and the Monsun summary differ by a day."
+  "notes": "She joins on the day she reached her first base in the East, by the U-boat command's war diary; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. She leaves on the day she sailed from Batavia for home, by the same diary."
 }
