@@ -1,4 +1,4 @@
-import { boatsIn, dive } from '../combat/submarine.ts'
+import { DOWN_SECONDS, boatsIn, dive } from '../combat/submarine.ts'
 import { loseBoat, shake } from '../combat/submarineHunt.ts'
 import { antiSubmarineFor, crewOf, practiceOf } from '../combat/submarinePractice.ts'
 import { nextRandom } from '../core/random.ts'
@@ -33,8 +33,6 @@ const PATROL_KNOTS = 110
 const CAUGHT = 0.25
 const WARNED_CAUGHT = 0.5
 const GREEN_CAUGHT = 1.5
-/** She stays under this long after. */
-export const DOWN_SECONDS = 1800
 
 /** The roles that fly against submarines from a field; from a carrier's deck any but fighters do. */
 const FROM_FIELDS: ReadonlySet<AircraftRole> = new Set(['floatplane', 'flyingBoat', 'levelBomber'])

@@ -47,6 +47,8 @@ const LEAST_DAYS = 5
 const FOUND_COUNTS = { seen: 0.5, seenMost: 8, hit: 2, hitMost: 4 }
 /** What was found in an area counts for half as much after so long. */
 const FORGETS_SECONDS = 30 * SECONDS_PER_DAY
+/** A line keeps this far off an enemy's base. Judgement. */
+const OFF_GUNS_NMI = 15
 /** The boats of a pack work lines this far apart, and those of a picket line stations. Judgement. */
 const PACK_APART_NMI = 20
 const PICKET_APART_NMI = 30
@@ -125,11 +127,17 @@ function lineOf(state: SimState, world: World, side: Side, centre: Position, rad
     }
     way = nearest ? bearingDegrees(centre, nearest.at) : 0
   }
-  const middle = alongNmi === 0 ? centre : destination(centre, way, alongNmi)
+  // Clear of the guns of the enemy's bases.
+  const enemy = state.bases.flatMap(base => (base.side === side ? [] : (world.data.bases[base.id]?.position ?? [])))
+  const clear = (to: Position): Position => {
+    const base = enemy.find(each => distanceNmi(each, to) < OFF_GUNS_NMI)
+    return base ? destination(base, bearingDegrees(base, to), OFF_GUNS_NMI) : to
+  }
+  const middle = clear(alongNmi === 0 ? centre : destination(centre, way, alongNmi))
   const at = isLand(world.mask, middle.lat, middle.lon) ? centre : middle
   const end = (bearing: number): Position => {
     for (let nmi = radiusNmi; nmi > 5; nmi *= 0.7) {
-      const to = destination(at, bearing, nmi)
+      const to = clear(destination(at, bearing, nmi))
       if (!isLand(world.mask, to.lat, to.lon) && segmentIsClear(world.mask, at, to)) return to
     }
     return at

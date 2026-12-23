@@ -10,11 +10,12 @@ import { notedAt } from '../logistics/patrols.ts'
 import type { ShipState, SimState, Spread, SubmarineAction, World } from '../state.ts'
 import type { Approach, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
+import { seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { lightAt } from '../world/sky.ts'
 import { condition, modelOf, sinkShip } from './damage.ts'
 import { enterBattle } from './engagement.ts'
 import { YARDS_PER_NMI, bearingTo, moveShip, offsetNmi, rangeYards, relativePosition, turnTo } from './kinematics.ts'
-import { MERCHANT_TYPES, TYPE_NAMES, WARSHIP_VALUE, boatsIn, dive, submarineLog } from './submarine.ts'
+import { KEEPS_BATTERY, MERCHANT_TYPES, TYPE_NAMES, WARSHIP_VALUE, boatsIn, dive, submarineLog } from './submarine.ts'
 import { giveUp, meet } from './submarineAi.ts'
 import { beginHunt, escortsFind } from './submarineHunt.ts'
 import { crewOf, practiceOf } from './submarinePractice.ts'
@@ -128,7 +129,7 @@ const salvoKind = (type: ShipType): 'capital' | 'cruiser' | 'escort' | 'merchant
 function conn(state: SimState, world: World, action: SubmarineAction, boats: TaskForce, target: TaskForce, boat: ShipState, shipClass: ShipClass, seconds: number): void {
   const own = boat.battle
   if (!own) return
-  const best = action.surfaced ? Math.min(SURFACED_KNOTS, shipClass.machinery.maxSpeedKnots) : (shipClass.submerged?.maxSpeedKnots ?? 8)
+  const best = action.surfaced ? Math.min(SURFACED_KNOTS, shipClass.machinery.maxSpeedKnots) : (boat.battery ?? 1) > KEEPS_BATTERY ? (shipClass.submerged?.maxSpeedKnots ?? 8) : (shipClass.submerged?.atKnots ?? 3)
   if (action.done) {
     // Away from him: on the surface as fast as she will go, below as quietly as she can.
     own.orderedHeading = clearOfLand(world, own.position, (bearingTo(own.position, target.position) + 180) % 360)
@@ -356,7 +357,12 @@ export function moveInSubmarineActions(state: SimState, world: World, seconds: n
         if (lead) Object.assign(boat.battle, { orderedHeading: lead.orderedHeading, orderedSpeed: lead.orderedSpeed })
       }
       const now = condition(found.shipClass, found.model, boat.damage)
+      const before = boat.battle.position
       moveShip(boat.battle, found.shipClass, boat.fuelTons > 0 || boats.submerged ? Math.min(now.maxSpeedKnots, boats.submerged ? (found.shipClass.submerged?.maxSpeedKnots ?? 8) : Infinity) : 0, now.steering, seconds)
+      if (boat.battle.position !== before && distanceNmi(before, boat.battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, boat.battle.position)) {
+        boat.battle.position = before
+        boat.battle.speedKnots = 0
+      }
     }
     const lead = index.get(action.boatId)?.battle ?? boatsIn(state, boats)[0]?.battle
     if (lead) {

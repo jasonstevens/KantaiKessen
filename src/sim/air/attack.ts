@@ -1,4 +1,5 @@
-import { DOWN_SECONDS, caughtUp } from './antiSubmarine.ts'
+import { DOWN_SECONDS } from '../combat/submarine.ts'
+import { caughtUp } from './antiSubmarine.ts'
 import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
 import { rangeYards } from '../combat/kinematics.ts'

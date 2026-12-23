@@ -10,7 +10,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { isLand } from '../world/landMask.ts'
 import { lightAt } from '../world/sky.ts'
 import { offsetNmi, relativePosition, turnTo } from './kinematics.ts'
-import { DEPTH_EVERY_SECONDS, WARSHIP_VALUE, boatsIn, chooseDepth, dive, MERCHANT_TYPES, mustCharge, runBattery, submarineLog } from './submarine.ts'
+import { DEPTH_EVERY_SECONDS, KEEPS_BATTERY, WARSHIP_VALUE, boatsIn, chooseDepth, dive, MERCHANT_TYPES, mustCharge, runBattery, submarineLog } from './submarine.ts'
 import { openSubmarineAction } from './submarineAction.ts'
 import { beginHunt, escortsWith, evade } from './submarineHunt.ts'
 import { practiceOf } from './submarinePractice.ts'
@@ -172,7 +172,8 @@ function steerApproach(state: SimState, world: World, boats: TaskForce, seconds:
   const nmi = distanceNmi(boats.position, at)
   const under = shipClass.submerged
   const best = shipClass.machinery.maxSpeedKnots - 1
-  const below = Math.min(...boatsIn(state, boats).map(boat => boat.battery ?? 1)) > 0.5 ? (under?.maxSpeedKnots ?? 8) * CLOSES_AT : (under?.atKnots ?? 3)
+  const fresh = Math.min(...boatsIn(state, boats).map(boat => boat.battery ?? 1)) > KEEPS_BATTERY
+  const below = fresh ? (under?.maxSpeedKnots ?? 8) * CLOSES_AT : (under?.atKnots ?? 3)
   if (contact.held && nmi <= PLOTS_WITHIN_NMI && heading !== undefined) approach.plotted += seconds
   if (night) approach.surface ??= nextRandom(state.random, state.seed, 'submarine') < practice.nightSurface
   else delete approach.surface
@@ -202,7 +203,7 @@ function steerApproach(state: SimState, world: World, boats: TaskForce, seconds:
   approach.phase = 'closing'
   if (heading !== undefined && knots > 0.5) {
     // Her best speed under water lasts her an hour or so: kept for the last of it.
-    const sprint = nmi <= PLOTS_WITHIN_NMI ? (under?.maxSpeedKnots ?? 8) : below
+    const sprint = nmi <= PLOTS_WITHIN_NMI && fresh ? (under?.maxSpeedKnots ?? 8) : below
     const near = nearestCourse(boats.position, at, heading, knots, sprint)
     const direct = meet(boats.position, at, heading, knots, night && approach.surface ? best : below)
     if (direct && direct.hours <= MEETS_WITHIN_HOURS && !(up && !approach.surface && direct.hours > 2)) {

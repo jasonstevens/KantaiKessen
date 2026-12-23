@@ -13,6 +13,10 @@ import { practiceOf } from './submarinePractice.ts'
  * `submarineHunt.ts`, her patrols `logistics/patrols.ts` and the aircraft that look for her `air/antiSubmarine.ts`.
  */
 
+/** An aircraft or a base's guns keep her down this long. */
+export const DOWN_SECONDS = 1800
+/** With less in her battery than this a boat keeps to her slowest: she will need it to get away. Judgement. */
+export const KEEPS_BATTERY = 0.5
 /** How far round its centre a patrol hunts unless it is told otherwise. */
 export const PATROL_RADIUS_NMI = 60
 /** A battery is charged in this many hours on the surface. */
