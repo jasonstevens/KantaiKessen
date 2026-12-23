@@ -1466,6 +1466,47 @@ The mean is 9. So most of the rise was submarines sinking too much. Guadalcanal 
 1941, seeds 1 to 3, Manila fell on days 17 to 20, Surabaya on 82, 83 and 81, Batavia not by day 100, on 94 and on 88, and Penang on 64, 33 and
 not by day 100; the standing on day 90 was -43, -16.4 and -23.
 
+### Harbour scouting (23 December 2026)
+
+Seven wars before and after the looks and the ships nobody has seen (`doc/intelligence-play-design.md`, "As built";
+`doc/theatre-staff-design.md`, 9.4), by `scripts/staffWatch.ts`: seeds 1 to 4 for 200 days from 8 June 1942, seeds 1 to 3 for 120 days from
+8 December 1941. The computer plays both sides.
+
+| | June 1 | June 2 | June 3 | June 4 | December 1 | December 2 | December 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standing, all losses, day 180 or 120: before | 10.1 | -3 | 22.5 | 11.7 | -42.3 | -7 | -34.6 |
+| After | -19.3 | -32.4 | 19.5 | -0.5 | -27.2 | -6.7 | -11.8 |
+| First men ashore at Guadalcanal, day: before | 65 | 69 | none | 83 | none | none | none |
+| After | 105 | 71 | 75 | 101 | none | none | none |
+| Looks flown, Allied and Japanese | 9, 2 | 1, 1 | 1, 3 | 8, 1 | 4, 0 | 15, 1 | 18, 2 |
+| Lost | 0, 0 | 1, 0 | 0, 2 | 0, 0 | 1, 0 | 0, 0 | 1, 0 |
+
+What the Allied staff had at Truk every 30 days, carriers and capital ships, with what lay there in brackets:
+
+| Day | June 1 before | June 1 after | June 2 before | June 2 after | June 3 before | June 3 after | June 4 before | June 4 after |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 30 | 1.4 (0), 1.1 (0) | 1.2 (0), 1.2 (0) | 1.4 (0), 1.1 (0) | 1.4 (0), 1.4 (0) | 1.4 (0), 1.1 (0) | 0.9 (0), 0.9 (0) | 1.4 (0), 1.4 (0) | 1.2 (0), 1.2 (0) |
+| 60 | 0.0 (1), 11.0 (0) | 0.0 (1), 2.4 (0) | 1.4 (5), 1.4 (0) | 2.3 (1), 3.7 (0) | 0.0 (1), 1.4 (0) | 4.0 (1), 3.8 (0) | 1.4 (1), 1.4 (0) | 2.9 (1), 2.9 (0) |
+| 90 | 11.0 (2), 11.0 (0) | 3.3 (1), 3.3 (0) | 11.0 (5), 11.0 (2) | 5.0 (1), 3.6 (0) | 1.4 (5), 1.4 (0) | 3.6 (5), 3.6 (0) | 1.4 (2), 1.4 (0) | 2.1 (3), 2.1 (0) |
+| 120 | 12.0 (5), 12.0 (2) | 2.1 (5), 2.1 (0) | 12.0 (5), 12.0 (2) | 2.1 (1), 1.9 (0) | 1.5 (5), 1.5 (2) | 5.6 (5), 5.6 (8) | 1.5 (5), 1.5 (0) | 1.4 (5), 1.4 (0) |
+| 150 | 8.0 (1), 12.0 (2) | 1.4 (5), 1.4 (0) | 1.5 (5), 1.5 (2) | 4.0 (1), 3.7 (0) | 0.0 (1), 1.5 (2) | 0.0 (1), 5.0 (8) | 1.5 (5), 1.5 (0) | 2.4 (5), 2.4 (0) |
+| 180 | 1.6 (6), 1.5 (2) | 1.1 (5), 1.0 (4) | 13.0 (6), 12.0 (2) | 4.6 (4), 3.9 (0) | 13.0 (1), 12.0 (0) | 4.9 (1), 3.8 (5) | 13.0 (5), 12.0 (2) | 1.3 (3), 1.2 (0) |
+
+- **The guess no longer swings.** Before, it put 11 to 13 carriers at Truk on seven of the 24 days, when one to six lay there; the most is now 5.6, when five did.
+  Japan's staff had five or six carriers and 13 to 16 battleships at Pearl Harbor on seven of the 24, and now has never more than 2.2 and 6.3.
+- **It is no better at how many are in the wrong place**: 6.8 to 8.4 Allied-placed carriers on an average day against 7.5 to 8.1 before. Spread thin over
+  eight bases they are as wrong in number, and stop fewer plans.
+- **Guadalcanal** is landed on in all four June wars, where one never was. It is later in two of the other three. Seed 1's plan, read day by
+  day, was held at first for want of men, and later for want of cover from the air against 84 aircraft believed in reach and for ships seen near Truk, not for a guess alone.
+- **No look reaches Truk or Pearl Harbor in 1942**, so what freed these plans is the spreading and the fading, not a look. Truk is 1,052 miles from Port
+  Moresby and a Catalina's radius is 900.
+- **Looks are few**: at most one a week for a side, where the design hoped for a few. A staff sends one only for a plan that would go if
+  the ships were not there. Nearly every one is seen by the enemy.
+- **What became of the plans.** A look was sent for 42 plans held back; nine of them were ordered within six days of it, seven Allied and two Japanese. Twelve were held on what a look had found, all Allied. Of 66 looks five did not come home.
+- **No carrier raid looked first** in the seven wars: no look was flown from a ship. That rule is held by a test alone.
+- **Harbours left.** Eleven in the seven wars, ten of them Japan's: Saigon five times, Rabaul twice, Manila, Balikpapan, Palembang and, for the Allies, Madang once each. The design expects this to be rare before 1944. The staff counts every carrier the enemy may have,
+  wherever it was last thought to be, against what are often a few cruisers.
+
 ### Submarines against fast forces (23 December 2026)
 
 In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart

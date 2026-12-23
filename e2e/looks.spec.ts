@@ -4,10 +4,11 @@ import { holdPlan } from '../src/sim/ai/plans.ts'
 import { weigh } from '../src/sim/ai/risk.ts'
 import { SECONDS_PER_DAY } from '../src/sim/core/clock.ts'
 import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
-import { lookFound, orderLook, overBase, lookerFor } from '../src/sim/intel/looks.ts'
+import { lookerFor, orderLook } from '../src/sim/intel/looks.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
 import type { SimState } from '../src/sim/state.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
+import { destination } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { loadWar } from './support/loadWar.ts'
 
@@ -101,7 +102,7 @@ test('a harbour of the side\'s own that the enemy has looked at is proposed to b
   test.setTimeout(120_000)
   const state = createWar(world, '1942-06-08', 3)
   state.human = 'japan'
-  // His fleet is in Rabaul, he is thought to have a great many carriers, and one of his scouts is passing over.
+  // His fleet is in Rabaul, he is thought to have a great many carriers, and one of his aircraft is on its way in to look.
   for (const type of ['battleship', 'heavyCruiser', 'destroyer'] as const) {
     for (const ship of state.ships.filter(each => each.side === 'japan' && !each.sunk && !each.laidUp && classOf(world.data, each.id)?.type === type).slice(0, 4)) {
       ship.base = 'rabaul'
@@ -112,24 +113,29 @@ test('a harbour of the side\'s own that the enemy has looked at is proposed to b
   const by = lookerFor(state, world, 'allies', 'rabaul')!
   const flight = orderLook(state, world, 'allies', { squadronId: by.squadronId, aircraft: 1, baseId: 'rabaul' })
   if (typeof flight === 'string') throw new Error(flight)
-  flight.position = at('rabaul')
+  flight.position = destination(at('rabaul'), 200, 40)
   flight.phase = 'outbound'
-  overBase(state, world, flight)
-  lookFound(state, world, 'japan', flight)
-  expect(state.plans.some(plan => plan.kind === 'withdraw' && plan.side === 'japan')).toBe(true)
-  await quiet(page)
+  await quiet(page, { leavingAdvised: 'pause' })
   await loadWar(page, state, 'japan', 'Looked at')
-  const plansButton = page.getByRole('group', { name: 'Left to the staff' }).getByRole('button', { name: /^The staff's plans/ })
-  await plansButton.click()
+  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: /^10 min/ }).click()
+
+  const alert = page.getByRole('alert').filter({ hasText: 'The enemy has looked at Rabaul' })
+  await expect(alert).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('button', { name: 'Stop', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(alert.getByRole('button', { name: 'Hold', exact: true })).toBeVisible()
+  await shoot(page, 'leaving-alert')
+
+  await page.getByRole('group', { name: 'Left to the staff' }).getByRole('button', { name: /^The staff's plans/ }).click()
   const plan = page.getByRole('complementary', { name: "The staff's plans" }).getByRole('listitem').filter({ hasText: 'The enemy has looked at Rabaul' })
   await expect(plan).toContainText('Intended')
   await expect(plan.getByRole('button', { name: 'Find out' })).toBeDisabled()
-  await shoot(page, 'leaving')
   const go = plan.getByRole('button', { name: 'Go' })
+  await expect(go).toHaveAttribute('aria-pressed', 'false')
   const before = await go.boundingBox()
-  await go.click()
-  await expect(plan.getByRole('button', { name: 'Go' })).toHaveAttribute('aria-pressed', 'true')
-  expect(await plan.getByRole('button', { name: 'Go' }).boundingBox()).toEqual(before)
+  await alert.getByRole('button', { name: 'Go', exact: true }).click()
+  await expect(alert).toBeHidden()
+  await expect(go).toHaveAttribute('aria-pressed', 'true')
+  expect(await go.boundingBox()).toEqual(before)
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: /^1 hr/ }).click()
   await expect(plan).toContainText('Ordered', { timeout: 60_000 })
 })

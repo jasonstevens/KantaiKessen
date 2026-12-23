@@ -9,15 +9,15 @@ import type { ShipType } from '../data/schema.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
-import type { Side } from '../unit/taskForce.ts'
+import type { Mission, Side } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { createWar } from '../war/scenario.ts'
-import { distanceNmi } from '../world/geometry.ts'
+import { destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
 import { FILM_SECONDS, type Look, lookFound, lookHome, lookerFor, orderLook, overBase, stepLooks } from './looks.ts'
-import { dayOfLooks, thinkOfLeaving, weighStaying } from './staffLooks.ts'
+import { dayOfLooks, raidTarget, thinkOfLeaving, weighStaying } from './staffLooks.ts'
 
 const world = loadWorld()
 const DAY = SECONDS_PER_DAY
@@ -422,5 +422,37 @@ describe('a harbour the enemy has looked at', () => {
       dayOfLooks(state, world)
       expect(state.plans.find(each => each.id === plan.id)!.standing === 'ordered').toBe(ruling === 'go')
     }
+  })
+})
+
+describe('a carrier raid on ships in harbour', () => {
+  /** A carrier force 200 miles off Rabaul, where battleships are supposed to be, once it has asked what to strike and its look is over. */
+  function offRabaul(found: Look['types'] | undefined, field: number, more: Partial<Extract<Mission, { kind: 'raid' }>> = {}) {
+    const state = war()
+    const force = state.taskForces.find(each => each.side === 'allies' && each.shipIds.some(id => classOf(world.data, id)?.type === 'fleetCarrier'))!
+    force.position = destination(at('rabaul'), 135, 150)
+    const mission: Extract<Mission, { kind: 'raid' }> = { kind: 'raid', base: 'rabaul', home: 'pearl-harbor', ...more }
+    const target = state.bases.find(base => base.id === 'rabaul')!
+    state.estimates.allies.groups = [{ at: at('rabaul'), baseId: 'rabaul', types: { battleship: 4 }, from: 'list' }]
+    const first = raidTarget(state, world, force, mission, target, 1)
+    const [out] = state.looks
+    const home = out && state.flights.find(flight => flight.id === out.flightId)!.home
+    const again = raidTarget(state, world, force, mission, target, 1)
+    state.looks = []
+    if (found) fileLook(state, world, 'allies', { ...look(state, 'rabaul', found), film: undefined } as unknown as Look)
+    state.estimates.allies.fields = field > 0 ? { rabaul: { aircraft: field, asOf: state.time } } : {}
+    return { first, again, fromShip: home !== undefined && 'shipId' in home, then: raidTarget(state, world, force, mission, target, 1) }
+  }
+
+  it('waits for one of its own aircraft to look, and strikes the ships only if they are there', () => {
+    expect(offRabaul({ battleship: 3 }, 10)).toEqual({ first: 'wait', again: 'wait', fromShip: true, then: 'ships' })
+    expect(offRabaul({}, 10).then).toBe('airfield')
+    expect(offRabaul({}, 0).then).toBe('home')
+    // Nothing was made out: the field, as if it had not looked.
+    expect(offRabaul(undefined, 10).then).toBe('airfield')
+  })
+
+  it('stays for the landing it came to cover, whatever is in the harbour', () => {
+    expect(offRabaul({}, 0, { on: 1 }).then).toBe('airfield')
   })
 })
