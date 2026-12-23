@@ -8,14 +8,15 @@
     "base": "colombo",
     "fix": "recorded"
   },
-  "leaves": "1944-12-03",
+  "leaves": "1944-12-05",
   "fate": {
     "kind": "survived",
     "how": "Scrapped February"
   },
   "sources": [
     "Wikipedia, \"HMS Tally-Ho\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Tally-Ho (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943, read 23 December 2026.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 30 and patrolgram 29, read 23 December 2026."
   ],
-  "notes": "She reached Colombo from Aden on 14 October 1943; she left Trincomalee for Aden and a refit at home on 3 December 1944, and came out again only after the war (uboat.net)."
+  "notes": "She reached Colombo from Aden on 14 October 1943 (the Eastern Fleet's war diary). She leaves on 5 December 1944: Hezlet's chart has her in harbour at Trincomalee to that day and then gone home to refit. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
 }

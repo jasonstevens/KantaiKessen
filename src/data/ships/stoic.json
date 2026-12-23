@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-06-29",
   "joins": {
-    "date": "1944-02-16",
-    "base": "colombo",
-    "fix": "recorded"
+    "date": "1944-02-21",
+    "base": "trincomalee",
+    "fix": "estimated"
   },
   "leaves": "1944-12-31",
   "fate": {
@@ -15,7 +15,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Stoic (P231)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Stoic (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 29 and patrolgrams 24 and 28, read 23 December 2026."
   ],
-  "notes": "She reached Colombo from Aden on 16 February 1944; she left Trincomalee for Aden and a refit at home on 31 December 1944 (uboat.net)."
+  "notes": "She is given Trincomalee on 21 February 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 31 December 1944: the chart has her end her patrol from Fremantle on 23 December, bound for Trincomalee and home; the end of the month stands. UNSURE."
 }

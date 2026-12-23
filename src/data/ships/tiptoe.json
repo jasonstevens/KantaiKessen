@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-05-10",
   "joins": {
-    "date": "1945-03-01",
+    "date": "1945-02-24",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Tiptoe (P332)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Tiptoe (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), patrolgram 29, read 23 December 2026."
   ],
-  "notes": "She reached Trincomalee from Aden with Trump on 1 March 1945 (uboat.net)."
+  "notes": "She is given Trincomalee on 24 February 1945, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
 }
