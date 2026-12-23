@@ -8,7 +8,7 @@ import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfConvoys, hourOfConvoys } from './convoy.ts'
 import { shippingPracticeFor } from './routing.ts'
-import { SECONDS_PER_DAY, dayOfSupply, fieldsWork, homeUse, outputOf } from './supply.ts'
+import { SECONDS_PER_DAY, dayOfSupply, drawSupplies, fieldsWork, homeUse, outputOf } from './supply.ts'
 import { dayOfTrade } from './trade.ts'
 import { loadOf } from './turning.ts'
 
@@ -38,7 +38,21 @@ describe('what the home islands use and what is made for them', () => {
     yokosuka.suppliesTons = 100
     dayOfSupply(state, world)
     expect(yokosuka.oilTons).toBe(0)
-    expect(yokosuka.suppliesTons).toBeLessThanOrEqual(record.suppliesPerDay!)
+    expect(yokosuka.suppliesTons).toBe(0)
+  })
+
+  it('counts what the forces draw at a home port in what its country uses, and not on top of it', () => {
+    const state = createWar(world, '1941-12-08', 5)
+    state.squadrons = []
+    const kobe = baseOf(state, 'kobe')
+    kobe.garrison = []
+    const use = homeUse(world.data.bases.kobe, 'supplies')
+    const before = kobe.suppliesTons
+    drawSupplies(world.data, kobe, use * 1.5)
+    dayOfSupply(state, world)
+    expect(before - kobe.suppliesTons).toBeCloseTo(use * 1.5)
+    dayOfSupply(state, world)
+    expect(before - kobe.suppliesTons).toBeCloseTo(use * 2)
   })
 
   it('makes ore and rice for whoever has a home port to send them to, and for nobody else', () => {

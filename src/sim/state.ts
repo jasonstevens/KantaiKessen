@@ -437,6 +437,8 @@ export interface BaseState {
   shipping: Record<string, number>
   /** Those of the home trade lying in port after a voyage, and when each lot can sail again (`logistics/trade.ts`). */
   turning?: { classId: string; count: number; until: SimTime }[]
+  /** At a port whose country uses supplies: the tons its forces have drawn there that aren't yet counted in what the country uses (`logistics/supply.ts`). */
+  drawn?: number
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
   ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true; /** They came by road, from this base, which feeds them and which they go back to. */ byRoad?: string }

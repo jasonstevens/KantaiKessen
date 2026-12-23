@@ -1,4 +1,5 @@
 import { fitShips, sparing } from '../ai/theatre.ts'
+import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
 import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
 import { holderNavy } from '../data/ports.ts'
@@ -14,7 +15,7 @@ import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } fro
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
 import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
-import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { OFF_BASE_NMI, capacityOf, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { lieInPort } from './turning.ts'
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
@@ -145,7 +146,7 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   const suppliesTons = Math.min(want.suppliesTons, capacity.suppliesTons, base.suppliesTons)
   if (oilTons > 0 || suppliesTons > 0 || men > 0) {
     base.oilTons -= oilTons
-    base.suppliesTons -= suppliesTons
+    drawSupplies(world.data, base, suppliesTons)
     // What an attack ashore began with is less those taken away from it: they are no loss.
     if (base.defence?.began !== undefined) base.defence.began *= 1 - men / Math.max(1, menOf(base.garrison))
     base.garrison = base.garrison.filter(each => !units.includes(each))
@@ -458,12 +459,26 @@ function sailHome(state: SimState, world: World, taskForce: TaskForce, to: Posit
   return way !== undefined
 }
 
+/** Whether a convoy that has put into a port for a storm sails on, and with that its way: once it would meet none in the first two days of it. */
+function leavesShelter(state: SimState, world: World, taskForce: TaskForce): boolean {
+  if (state.time % (AFRESH_HOURS * 3600) !== 0) return false
+  const { convoy } = taskForce
+  const bound = convoy && world.data.bases[convoy.back ? convoy.from : convoy.to]
+  if (bound && distanceNmi(taskForce.position, bound.position) > ALONGSIDE_NMI && sailHome(state, world, taskForce, bound.position) && stormOnWay(state, taskForce.position, taskForce.route, taskForce.speedKnots)) {
+    taskForce.route = []
+    return false
+  }
+  delete taskForce.sheltering
+  return true
+}
+
 /** Convoys that have come to the end of a leg: unload, fuel where the port has oil, and turn back; or enter port at home. */
 export function hourOfConvoys(state: SimState, world: World): void {
   for (const taskForce of [...state.taskForces]) {
     const convoy = taskForce.convoy
     if (convoy && !convoy.back && taskForce.route.length > 0) fuelEscorts(state, world, taskForce)
     if (!convoy || taskForce.unloading || taskForce.route.length > 0 || taskForce.outOfFuel || heldByDisabled(taskForce)) continue
+    if (taskForce.sheltering && (!leavesShelter(state, world, taskForce) || taskForce.route.length > 0)) continue
     if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
     if (convoy.topUp) {
       const there = state.bases.find(candidate => candidate.id === convoy.to && candidate.side === taskForce.side)

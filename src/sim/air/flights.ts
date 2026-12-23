@@ -635,7 +635,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         flight.phase = 'launching'
         if (info.kind === 'base') {
           const drawing = partsOf(state, world, flight).filter(part => !fromWater(part.aircraft) || !tended(state, world, info.base.id, info.side))
-          drawSortie(info.base, drawing.reduce((sum, part) => sum + part.count * sortieTons(world.data, part.aircraft, flight.armed === true), 0))
+          drawSortie(world.data, info.base, drawing.reduce((sum, part) => sum + part.count * sortieTons(world.data, part.aircraft, flight.armed === true), 0))
         }
       }
       flight.moved = 0

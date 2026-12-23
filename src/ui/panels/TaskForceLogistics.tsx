@@ -84,6 +84,12 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
               <dd>{convoy.trade === 'light' ? `Going empty to ${nameOf(convoy.from)}, to load for the home islands` : convoy.back ? `Returning to ${nameOf(convoy.from)}` : `Bound for ${nameOf(convoy.to)}`}</dd>
             </>
           )}
+          {taskForce.sheltering && (
+            <>
+              <dt>Weather</dt>
+              <dd>{taskForce.route.length > 0 ? 'Putting into' : 'Lying at'} {nameOf(taskForce.sheltering.base)} till a typhoon has passed</dd>
+            </>
+          )}
           {cargo && cargo.oilTons > 0 && (
             <>
               <dt>Oil carried</dt>

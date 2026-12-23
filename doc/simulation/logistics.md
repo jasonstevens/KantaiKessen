@@ -164,6 +164,9 @@ are Claude's calls unless a data file names a source. The rules are the same for
 - **Use.** A base's `home` is what the country behind it uses of its oil and supplies in a day. `dayOfSupply` takes it before anything
   else, down to nothing: an empty home port has none for its ships, garrison or convoys. Japan's six cargo ports use 73,000 tons a day
   between them, and three oil ports 4,850.
+- **The forces' stores.** What the forces draw at such a port (cargoes, its garrison, its aircraft, magazines filled) is counted in the
+  country's use, not on top of it: shells and rations are made there of the goods it is brought. Until the evening of 23 December 2026
+  seven home ports also made 26,000 tons a day of war stores from nothing. Kure and Sasebo now get theirs by convoy.
 - **What is made.** A base marked `suppliesFromTheGround` gives its `suppliesPerDay` to whoever holds it, if that side has a home port.
   It is ore, coal, rice, salt and bauxite, counted as supplies, there being no other stock. No garrison is sent it.
 - **Captured oil fields** come back in a straight line over a year from the day they last changed hands (`fieldsWork`). A side that has always
@@ -172,11 +175,12 @@ are Claude's calls unless a data file names a source. The rules are the same for
   voyage and those in port after one count towards it. Troopships never go.
 - **A voyage.** Once a day, after the forces' convoys, each port with a cargo waiting is taken, the one with the most days of its output first:
   - It goes to the home port that is nearest for how full it is, by the safest way, and not at all by one the enemy's airfields shut or into a
-    typhoon it would meet in its first day.
+    typhoon it would meet in its first two days.
   - It goes in ships lying there: the smallest on a voyage under 1,000 miles, otherwise the biggest.
   - Where there are too few, others come empty from the nearest port with some ("Ships for Dairen").
   - It waits for as many ships' cargoes as its navy sailed together, but no more than 20 days.
   - Ships of type `escort` go with it, one for each three merchant ships up to the navy's most, and never the fleet's destroyers.
+- **In a storm's way** a ship at sea puts into a port, as every convoy does (`doc/ai.md`, "Typhoons").
 - **In port.** Home from a voyage, a cargo ship is 18 days and a tanker 8 before it can sail again (`turning` on the base).
 - The trade goes on when the player unticks "Convoys": the ships are the country's. A player who gives one a route takes it over.
 - Its arrivals are not in the message log: there are a dozen a day.

@@ -280,9 +280,16 @@ export function sortieTons(data: GameData, aircraft: Aircraft, armed: boolean): 
 /** An airborne torpedo weighed about this many times its warhead. */
 const TORPEDO_TO_WARHEAD = 4
 
+/** The forces take supplies from a base. What they take at a home port is part of what its country uses, made there of the goods it is brought. */
+export function drawSupplies(data: GameData, base: BaseState, tons: number): void {
+  const taken = Math.min(base.suppliesTons, tons)
+  base.suppliesTons -= taken
+  if (taken > 0 && homeUse(data.bases[base.id], 'supplies') > 0) base.drawn = (base.drawn ?? 0) + taken
+}
+
 /** Aircraft take off from a field: their fuel and weapons come out of its stores, down to nothing. */
-export function drawSortie(base: BaseState, tons: number): void {
-  base.suppliesTons = Math.max(0, base.suppliesTons - tons)
+export function drawSortie(data: GameData, base: BaseState, tons: number): void {
+  drawSupplies(data, base, tons)
   base.flownTons = (base.flownTons ?? 0) + tons
 }
 
@@ -362,7 +369,12 @@ export function dayOfSupply(state: SimState, world: World): void {
     const room = roomOf(record)
     // The country's own needs come first (`trade.ts`): what is left is the forces'.
     base.oilTons = Math.max(0, base.oilTons - homeUse(record, 'oil'))
-    base.suppliesTons = Math.max(0, base.suppliesTons - homeUse(record, 'supplies'))
+    // What the forces have drawn is counted in its use, and not on top of it.
+    const use = homeUse(record, 'supplies')
+    const drawn = base.drawn ?? 0
+    base.suppliesTons = Math.max(0, base.suppliesTons - Math.max(0, use - drawn))
+    if (drawn > use) base.drawn = drawn - use
+    else delete base.drawn
     // A field's oil and a hinterland's supplies belong to whoever holds them; what came from outside the theatre came for its first owner.
     const local = record.owners.every(owner => owner.side === (record.owners[0] as Base['owners'][number]).side) || base.side === (record.owners[0] as Base['owners'][number]).side || OIL_FIELDS.has(base.id)
     if (local) base.oilTons = Math.min(Math.max(room.oilTons, base.oilTons), base.oilTons + (record.oil?.perDay ?? 0) * (OIL_FIELDS.has(base.id) ? fieldsWork(state, record, base) : 1))
@@ -376,7 +388,7 @@ export function dayOfSupply(state: SimState, world: World): void {
       base.garrison = base.garrison.filter(each => each.men > 0)
       if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
     }
-    base.suppliesTons = Math.max(0, base.suppliesTons - need)
+    drawSupplies(data, base, need)
     // A week's flying, each day of it counting less as it goes by.
     if (base.flownTons !== undefined) base.flownTons *= 6 / 7
     if ((base.flownTons ?? 0) < 0.1) delete base.flownTons
@@ -417,7 +429,7 @@ export function hourOfPort(state: SimState, data: GameData): void {
     if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined) {
       const cost = shipClass.displacement.standardTons * REARM_SHARE
       if (base.suppliesTons >= cost) {
-        base.suppliesTons -= cost
+        drawSupplies(data, base, cost)
         fillMagazines(ship)
       }
     }
