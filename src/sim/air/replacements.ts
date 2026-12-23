@@ -102,9 +102,12 @@ export function dayOfReplacements(state: SimState, world: World): void {
       const join = Math.min(Math.floor(state.airPool[side]), establishment - squadron.strength, Math.max(1, Math.ceil(establishment * JOIN_A_DAY)))
       if (join <= 0) break
       state.airPool[side] -= join
-      squadron.newCrews = ((squadron.newCrews ?? 0) * squadron.strength + join) / (squadron.strength + join)
+      // Crews a submarine picked up come back to their own squadron with the new aircraft.
+      const back = Math.min(join, squadron.rescued ?? 0)
+      if (back > 0) squadron.rescued = (squadron.rescued ?? 0) - back
+      squadron.newCrews = ((squadron.newCrews ?? 0) * squadron.strength + join - back) / (squadron.strength + join)
       // What the old hands had learnt is spread over more crews.
-      const old = squadron.strength / (squadron.strength + join)
+      const old = (squadron.strength + back) / (squadron.strength + join)
       squadron.seasoning = (squadron.seasoning ?? 0) * old
       squadron.actions = (squadron.actions ?? 0) * old
       squadron.strength += join

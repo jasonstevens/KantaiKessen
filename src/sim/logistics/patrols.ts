@@ -280,6 +280,9 @@ export function hourOfPatrols(state: SimState, world: World): void {
 function hourOfLifeguards(state: SimState, world: World): void {
   for (const boats of state.taskForces) {
     if (boats.patrol?.task === 'lifeguard' && !state.taskForces.some(force => force.side === boats.side && force.mission?.kind === 'raid' && force.mission.base === boats.patrol?.to)) {
+      const { pickedUp, to } = boats.patrol
+      if (pickedUp !== undefined && to !== undefined) tell(state, { side: boats.side, kind: 'airmenPickedUp', taskForceId: boats.id, taskForceName: boats.name, baseId: to, position: { ...boats.position }, aircraft: pickedUp })
+      delete boats.patrol.pickedUp
       delete boats.patrol.task
       delete boats.patrol.to
       if (!offHerRoute(boats)) boats.route = []

@@ -12,7 +12,7 @@ import { lightAt } from '../world/sky.ts'
 import { offsetNmi, relativePosition, turnTo } from './kinematics.ts'
 import { DEPTH_EVERY_SECONDS, WARSHIP_VALUE, boatsIn, chooseDepth, dive, MERCHANT_TYPES, mustCharge, runBattery, submarineLog } from './submarine.ts'
 import { openSubmarineAction } from './submarineAction.ts'
-import { evade } from './submarineHunt.ts'
+import { beginHunt, escortsWith, evade } from './submarineHunt.ts'
 import { practiceOf } from './submarinePractice.ts'
 import { loadedIn, reloadBoat } from './submarineTubes.ts'
 
@@ -48,6 +48,8 @@ const ACTION_WITHIN_NMI = 3
 /** An enemy that will pass her under water within this is worth closing: long torpedo range. */
 const PASSES_WITHIN_NMI = 2.5
 const FRESH_SECONDS = 600
+/** An enemy's escorts come out this far for a boat they hold on the surface. Judgement. */
+const DRIVEN_OFF_NMI = 6
 /** She plots an enemy she has within this, as she closes. */
 const PLOTS_WITHIN_NMI = 8
 
@@ -176,6 +178,13 @@ function steerApproach(state: SimState, world: World, boats: TaskForce, seconds:
   else delete approach.surface
   const flat = mustCharge(state, boats)
   const forcedDown = (boats.keptDown ?? -Infinity) > state.time
+
+  // Held by his radar or his lookouts while she is up, with escorts to spare: they come for her.
+  if (!boats.submerged && nmi <= DRIVEN_OFF_NMI && state.contacts.some(each => each.side === target.side && each.taskForceId === boats.id && each.held) && escortsWith(state, world, target).length > 0) {
+    target.submarineAlert = state.time
+    beginHunt(state, world, boats, target, boats.position, 'seen')
+    return giveUp(state, world, boats, target.id, 'driven off')
+  }
 
   // Close enough, with a fresh report: the attack.
   if (!flat && state.time - contact.lastSeen <= FRESH_SECONDS && distanceNmi(boats.position, target.position) <= ACTION_WITHIN_NMI && !state.engagements.some(engagement => engagement.taskForceIds.includes(target.id))) {

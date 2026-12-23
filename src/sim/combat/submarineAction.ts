@@ -35,8 +35,8 @@ const FIRES_AT_YARDS = { under: 1500, surfaced: 3000 }
 const SOLVED = 0.6
 const SNAP_SOLVED = 0.3
 const SNAP_YARDS = 4000
-/** Too near for her torpedoes to arm. */
-const TOO_NEAR_YARDS = 550
+/** Nearer than this her torpedoes might not arm, he coming to meet them. */
+const TOO_NEAR_YARDS = 750
 /** Her solution is whole after so many minutes of plotting, by her crew. Judgement. */
 const SOLVES_MINUTES = { green: 20, trained: 15, veteran: 10 }
 /** What she has plotted as she closed counts for no more than this much of it. */

@@ -12,6 +12,7 @@ export const MESSAGE_KINDS = [
   'airUnitArrived',
   'aircraftSighted',
   'airfieldBuilt',
+  'airmenPickedUp',
   'baseBombed',
   'baseCaptured',
   'baseLost',

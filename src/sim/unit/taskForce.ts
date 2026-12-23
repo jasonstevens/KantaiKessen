@@ -220,6 +220,8 @@ export interface Patrol {
   /** The way by sea from her station home, in nautical miles. */
   homeNmi?: number
   sailed?: SimTime
+  /** Air crews she has picked up on lifeguard. */
+  pickedUp?: number
   /** The stores she has aboard for it, in tons. */
   stores?: number
   until?: number

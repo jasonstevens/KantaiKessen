@@ -5,7 +5,8 @@ import { classOf } from '../logistics/fuel.ts'
 import { hasStrip } from '../land/fields.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import type { Position } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
+import { lightAt } from '../world/sky.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
 import type { Flight, FlightPart, FlightPhase, Home, Squadron } from './types.ts'
 import { pressed } from '../land/targets.ts'
@@ -217,6 +218,18 @@ export function torpedoesRunning(state: SimState, flight: Flight): boolean {
   return flight.attack !== undefined && flight.attack.ended === undefined && state.torpedoes.some(torpedo => torpedo.air?.flightId === flight.id)
 }
 
+/** A crew lost by day this near a boat on lifeguard is picked up one time in so many. Judgement. */
+const LIFEGUARD_NMI = 60
+const PICKED_UP_ONE_IN = 4
+
+/** Whether a crew shot down is picked up by a submarine stationed for it: it goes back to its squadron. */
+function pickedUp(state: SimState, flight: Flight): boolean {
+  const near = state.taskForces.find(boats => boats.side === flight.side && boats.patrol?.task === 'lifeguard' && boats.patrol.onStation && !boats.hunted && distanceNmi(boats.position, flight.position) <= LIFEGUARD_NMI)
+  if (!near?.patrol || lightAt(state.time, flight.position).daylight < 0.5 || nextRandom(state.random, state.seed, 'submarine') * PICKED_UP_ONE_IN >= 1) return false
+  near.patrol.pickedUp = (near.patrol.pickedUp ?? 0) + 1
+  return true
+}
+
 /** Takes aircraft out of a flight for good, from the parts given, each chosen by how many it has. Returns how many went. */
 export function lose(state: SimState, flight: Flight, indices: number[], count: number): number {
   let lost = 0
@@ -231,7 +244,10 @@ export function lose(state: SimState, flight: Flight, indices: number[], count: 
       if (pick < 0) {
         part.count--
         const squadron = squadronOf(state, part.squadronId)
-        if (squadron) squadron.strength = Math.max(0, squadron.strength - 1)
+        if (squadron) {
+          squadron.strength = Math.max(0, squadron.strength - 1)
+          if (pickedUp(state, flight)) squadron.rescued = (squadron.rescued ?? 0) + 1
+        }
         lost++
         break
       }

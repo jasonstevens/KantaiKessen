@@ -22,6 +22,8 @@ export interface Squadron {
   /** The share of its crews that came as replacements since it was last judged, 0 to 1. */
   newCrews?: number
   experience: Experience
+  /** Crews of its lost aircraft picked up by a submarine, to come back to it with its next replacements. */
+  rescued?: number
   /** Days its crews have flown together since they were last judged: green crews become trained with enough of them. */
   seasoning?: number
   /** Days it has met the enemy since its crews were last judged, and the last such day. */
