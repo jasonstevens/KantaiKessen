@@ -2,72 +2,87 @@
 
 - Submarines are real units: surfaced, at periscope depth or deep; a battery that limits submerged speed and time.
 - The admiral gives them patrol areas and target priorities (warships or merchant ships: each navy's historical
-  doctrine is its default). Their attacks are their own unless the player takes the conn.
+  doctrine is its default). Their attacks are their own.
 - Escorts search by sonar and attack with depth charges (resolved per pass from sonar, weapon and crew by date);
   aircraft attack surfaced boats.
 
-## As built (step 8)
+## As built (24 December 2026)
 
-Code in `src/sim/combat/submarine.ts`; orders `SetPatrol` and `SetStaff`. Every rate is a judgement (my call).
+Approved by the user on 24 December 2026 ("start all four"), having been told what it brings: tactics that change over
+time by navy, crews that gain experience, a proper approach and attack instead of a dice roll, and the torpedo's faults
+corrected on their real dates. The rules are the same for both sides; what differs between them is data, by navy and
+date. Every number here is Claude's judgement unless a source is named; the data files name theirs. How it measures
+against the record is in `doc/verification.md`, "The submarine war".
 
-- **A submarine force** is a task force of nothing but submarines. It never joins a gun action. It dives by day
-  within 300 nautical miles of an enemy base or on its station, at any hour within 20 of an enemy force, and for six
-  hours after it attacks; down, it is not seen at all, and makes only its battery speed. A battery lasts what the
-  class's data gives (`submerged` in `classes/`) and charges in six hours on the surface; a flat one brings her up.
-  There is one depth, not periscope depth and deep.
-- **Attacks** are worked out once an hour, not torpedo by torpedo, in the four links a real one had (23 December 2026;
-  Claude's calls but where a record is named, and `doc/verification.md`, "Submarines against fast forces", sets each beside it).
-  - **Finding.** The force's way for the next hour is run out in five-minute steps past the boat, who works her station
-    to and fro as she looks. By day, on her station or within 300 miles of an enemy base, she is under water: she puts
-    up a periscope every half hour, which shows her masts over the horizon in the weather of the day (13 miles or so in
-    clear air), and hears screws at 6 miles. With a carrier's aircraft over the force she keeps deep and has only what she
-    hears, as I-11 and I-19 (twice) first had the carriers they went for. On the surface her lookouts see as any ship's
-    do. A merchant ship's smoke shows 5 miles beyond her masts.
-  - **Getting to it.** She gets in if the force comes at any time within 3,000 yards of where she could be by then,
-    closing under water at half her best speed there (I-26 made 4 knots after Saratoga, I-168 three after Yorktown). So a
-    force of 16 or 25 knots must come nearly over her. A force with no carrier and fewer than four escorts she can close
-    on the surface where she is up, or follow and get ahead of by night if she makes 1.6 times its speed.
-  - **The screen.** Each destroyer or escort is one more to get past (her chance is divided by 1 plus a fifth for each).
-    A force a boat has fired on is alert for six hours, and another boat's chance is a quarter of what it was. A force
-    making 10 knots or more that she fails to get in on has gone by, and she has no second approach at it for six hours.
-    One kept out by the screen is found by it three times in ten and hunted.
-  - **Firing.** She picks the ship worth most to what she hunts (merchant ships or warships first), and fires six
-    torpedoes at a heavy ship or three at a lesser one. Her solution is good less often the faster the target (55 times in
-    100 at 15 knots, never under 40); then the torpedoes hit the more, and otherwise the whole spread goes wide. Over many
-    attacks one in three hits a ship lying still and one in five a force at 16 knots, as before; but they hit and miss
-    together. Each then works or fails by its type's recorded faults and their dates (`torpedoes/`), so the Mark 14 is
-    poor until 1943. Hits go through the same damage model as any torpedo. Both sides are told.
-  - A force lying in one of its own ports is not attacked.
-  - **What it replaced.** From 5 December 2026 a boat on her station had a chance at anything within 40 miles, seen or not,
-    whatever lay between: carriers lying in Pearl Harbor and Noumea were torpedoed from 30 miles off, and those
-    leaving port had a dozen boats' chances to run.
-- **Escorts.** Each destroyer and escort of the force attacked, and each flotilla with depth charges in company,
-  has a chance of killing a boat it hunts: for Allied escorts 3% to October 1942, 6% to October 1943, 12% after; for
-  Japanese 1.5% to June 1943, 2.5% to June 1944, 4% after. Her own side learns only that she is overdue.
-- **Patrols.** `SetPatrol` gives a submarine force a station (a centre and a radius) and what to hunt. The staff
-  sails up to four boats a day for each side from those lying fuelled in port, each to the station least watched
-  within 35% of her endurance, keeps her there 30 days or until her torpedoes are spent or her fuel is down to
-  the way home (a third more than the straight line, and a tenth of her endurance in hand), and brings her home at the
-  speed she came out at, or the fastest her fuel will do. Until 23 December 2026 she turned back at 40% of her fuel
-  whatever the way, and boats sent to far stations lay dry on the way home: 31 of them by the 60th day of a June war.
-  Under water she burns the oil that charges her battery again, taken as what her speed there would cost on the surface;
-  she had been charged for the surface speed she was ordered while she made two or three knots. The stations are 13 a side, points of my choosing in the waters each navy's boats worked
-  (`PATROL_AREAS`). Japan's boats hunt warships first and the Allies' merchant ships. The player's staff does
-  this unless "Submarine patrols" is unticked under "Left to the staff".
-- **Boats at sea as the war opens** leave their stations on the day the record has (`patrolUntil`), for home or for where
-  they were sent on to (`patrolThen`): of the 30 round Hawaii on 8 December 1941 nine were sent to the west coast by the
-  14th, twelve had left for Kwajalein by the 17th, and seven stayed into January. They had all kept their stations 30
-  days, as those with no day on record still do.
-- **A home port lost** (22 December 2026; Claude's calls). A boat bound home makes for the nearest port of her side's
-  that isn't under attack and can be reached by sea. With none, she lies where she is and looks again each hour. Boats
-  that get away as their port falls are bound for the nearest other in the same way, where the staff runs them.
-- **Watching it:** `scripts/submarineWatch.ts` follows a war link by link, and `scripts/submarineBench.ts` sends forces past
-  one boat many times over.
-- **Not built:** the conn of a submarine, radar in American boats (no class carries a set, so by night in 1942-43 they see less
-  than they did), sonar searches by escorts for a boat that has not closed, aircraft anti-submarine
-  patrols (a surfaced boat is sighted and struck like any ship), and submarines sighting for the fleet beyond the
-  ordinary lookout.
+Where the code is:
 
-Added 5 December 2026: submarines dive as an air raid comes in, and it attacks only the one time in ten it
-catches a boat on the surface; the air staff flies no strike at them (`doc/ai.md`). Before, strikes with bombs
-and torpedoes sank some 40 Allied boats in the first 200 days, against eight in history; after, six.
+| Part | File |
+| --- | --- |
+| Depth, battery, the log for scripts | `src/sim/combat/submarine.ts` |
+| Each navy's practice, gear and areas on a day; crews | `src/sim/combat/submarinePractice.ts` |
+| Going for an enemy, and the way to him | `src/sim/combat/submarineAi.ts` |
+| The attack | `src/sim/combat/submarineAction.ts`, `submarineTubes.ts` |
+| The hunt | `src/sim/combat/submarineHunt.ts` |
+| Aircraft against submarines | `src/sim/air/antiSubmarine.ts` |
+| Patrols, packs, stores, lifeguards, hunting groups, harbour craft | `src/sim/logistics/patrols.ts` |
+
+- **Data.** `submarinePractice/` (what a navy sends its boats to do, torpedoes to a spread, night attacks on the surface,
+  running round a convoy, packs, lifeguards), `antiSubmarine/` (sonar, charges aboard, patience in a hunt, what aircraft
+  do), `aswWeapons/` (each charge's settings and effect) and `patrolAreas/` (44 waters). One file for a navy and the day
+  it changed.
+- **A submarine force** is a task force of nothing but submarines. It never joins a gun action.
+- **Depth and battery.** By day she is down within her practice's distance of an enemy airfield (300 miles for Japan; 500,
+  and 150 from 1943, for the United States), within sight of an enemy, and for half an hour after an aircraft or a hunt. Under way below, the
+  battery drains by the 2.5th power of her speed: an hour or two at her best, a day or more at her slowest. A flat one brings her up
+  whatever is about. Deep she sees nothing and is harder to reach.
+- **Finding.** She goes only for what her side holds a contact on (`detection.md`). On the surface her lookouts see 9
+  miles by day; the periscope shows 6; below she hears one ship or a few at 3 miles and four or more at 6. American boats
+  have the SJ radar from February 1943.
+- **The approach.** She takes the enemy worth most to what she hunts within 40 miles, and steers by his last report, not by
+  where he is. Under water she closes if he will pass within two and a half miles. If not, she runs round him on the surface out of
+  his sight and dives ahead of him, by night, or by day too where her navy did that (the United States from 1943); or waits for
+  dark. Else she gives him up, and leaves him alone for six hours. By night some attacks are made on the surface, by her
+  navy's share.
+- **The attack.** Within three miles she and his ships have places and move as ships do in a gun action. She plots one of
+  them: a whole solution takes 15 minutes, 10 for a veteran crew and 20 for a green one, and each turn of his of more
+  than 20 degrees halves it. His escorted ships zigzag by day, and for six hours after a boat has fired on them, in legs of eight minutes.
+  She works to 1,500 yards off his track below or 3,000 on the surface, and fires there with a solution of 0.6; or at up to 4,000
+  yards with 0.3, if the range is opening and she can't get ahead again.
+- **The torpedoes are real ones** (`torpedoes.md`), aimed with the errors of her judgement, from the end that bears: within 60
+  degrees with a tracking computer, 20 without. They run, miss, hit whatever ship is in the way, and work or fail as others do. One in
+  600 of the Mark 14 and 18 circles, and one in eight of those comes back on her. On the surface by night with torpedoes left she
+  goes after him again. She loads a tube at each end every ten minutes.
+- **The screen.** Each minute an escort within its sonar's range and no faster than it hears at finds her 3 times in 100; so,
+  by day, does one within 1,500 yards that may see her periscope. On the surface radar finds her where it reaches, and by night
+  lookouts who could see her do 3 times in 10. Found, she fires at once if she can, and goes deep.
+- **The hunt.** One escort in three leaves the force for her. Every ten minutes each has its chance of holding her, by its
+  navy's gear that day, and drops a pattern. It sinks or hurts her as its weapon does at her depth: Japan's first charges went no
+  deeper than 60 metres, and a fleet boat went to 91. A boat hurt goes home, to 60 days in the yard; hurt again, she is twice as
+  easily sunk. The hunt ends when nobody has held her for three passes, or its navy's patience is out. A boat whose battery gives out
+  among them comes up, and is sunk if she is seen.
+- **Aircraft** (`air/antiSubmarine.ts`). Each hour of daylight the patrol aircraft of fields and the carriers' own look over so much sea
+  about their fields and forces. A boat on the surface there is seen by chance and goes down for half an hour; one time in four she is
+  caught up, half that with a radar that warns her, and then an attack does what it did in that year.
+- **Hunting groups and harbours.** Two to four escorts lying ready within 200 miles of a boat reported in the last 12 hours go out
+  after her, one group from a port at a time. Craft with depth charges search the ten miles about their harbour.
+- **Patrols.** `SetPatrol` gives a force a station and what to hunt. The staff sails up to four boats a day for each side. Each goes to
+  the task (commerce or fleet) furthest below its navy's share, and to the area with most to be found for the days she could work there,
+  divided among the boats already on it: what was found in an area lately, and sunk there, counts for it and is forgotten by half in 30
+  days. She works a line across her area to and fro, and starts home while she has the oil for the way and a quarter more, or after 60 days, or
+  with her torpedoes gone. She goes to a much nearer port with oil if there is one. Then she refits (18 to 25 days, half as long again away from a fleet base or
+  tender).
+- **Crews** are green until they have finished a patrol and veteran after five. A boat six months in commission when the war came starts
+  trained.
+- **Packs** of three American boats from October 1943 work lines 20 miles apart, and each goes for what another has found within 150
+  miles. Boats on the same fleet area of a picket line stand 30 miles apart.
+- **Stores.** Boats take stores by night to garrisons cut off with less than ten days' left, without their spare torpedoes.
+- **Lifeguards.** From 1944 an American boat within 300 miles of a base its carriers raid lies 30 miles off it, and picks up one in four
+  of the crews lost by day within 60 miles of her. They go back to their squadrons with the next replacements.
+- **Boats at sea as the war opens** leave their stations on the day the record has (`patrolUntil`), for home or for where they were sent on
+  to (`patrolThen`).
+- **A home port lost.** A boat bound home makes for the nearest port of her side's that isn't under attack and can be reached by sea. With none,
+  she lies where she is and looks again each hour.
+- **Watching it:** `scripts/submarineWar.ts` follows a war by half year beside the record, with why approaches failed and what started hunts;
+  `scripts/submarineBench.ts` sends forces past one boat many times over.
+- **Not built:** the conn of a submarine, a new patrol panel and boats posted overdue weeks later (step 8 of `doc/submarine-design.md`, which waits for the
+  user's word); mines (`doc/mines-design.md`); boats posted ahead of an operation as scouts; tenders that move forward with the boats.

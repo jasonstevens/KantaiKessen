@@ -7,6 +7,12 @@
 - Japanese cruisers and destroyers carry reloads and take time to use them. Ships under AI or captain comb sighted
   tracks.
 
+## A submarine's (24 December 2026)
+
+A submarine's first group of tubes fires ahead and her second astern, and her spread covers 1.2 of her target's lengths (`submarineTubes.ts`; the rest is in
+`submarines.md`, "The attack"). The Mark 14 now fails as the Mark 15 did, by what was wrong with it: it ran deep until 1 August 1942, its magnetic exploder fired
+early until 24 June 1943, and its contact pistol failed on a square hit until the end of September 1943. One in 600 circles.
+
 ## As built (step 6)
 
 `src/sim/combat/torpedo.ts`.

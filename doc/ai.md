@@ -100,8 +100,8 @@ Added 5 December 2026, from the benches and the headless wars:
   practice, strikes only on a report with a course and speed, holds a deckload armed for ships while the enemy is near,
   sends it at a field its raid has left working when no ships are heard of, and passes over a force lying stopped for one
   under way.
-- No strike is flown at submarines, and submarines dive as a raid comes in: it attacks only the one time in ten
-  it catches a boat on the surface. Before, air strikes with torpedoes sank some 40 Allied boats in 200 days.
+- No strike is flown at submarines, and submarines dive as a raid comes in: it attacks only the one time in four
+  it catches a boat on the surface, less often one that is warned (`doc/simulation/submarines.md`). Before, air strikes with torpedoes sank some 40 Allied boats in 200 days.
 
 ## As built (step 9): the theatre staff
 
@@ -321,7 +321,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - A fresh contact (seen within six hours, classified), not making for a base of the side's, within 600 nautical miles of a base is gone after by
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
-    a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.
+    a carrier. Three ships at least go, two of them destroyers, or none. Escorts go after a submarine by a rule of their own (`doc/simulation/submarines.md`, "Hunting groups").
   - Builders are sent, one party a day. They go after the landings and sorties, with what ships are left (22 December 2026).
   - Every 14 days, carriers in port raid the enemy airfield nearest them where something is believed to be, standing
     170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times

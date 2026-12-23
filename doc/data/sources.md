@@ -943,6 +943,18 @@ or protected tanks, as TAIC found.
   escorts are judgement, and no source was opened for any other navy. The ships in a sailing are sourced for Japan from July
   1943 (Wikipedia on the Hi and Take Ichi convoys) and judgement otherwise. `tradeShare` is worked out from the Survey's Report 54: the
   civilians' tons in service over all of Japan's.
+- **Submarine practice** (`submarinePractice/`, 8 files, 24 December 2026): one file a navy and date. The American changes of 1943 and 1944
+  rest on Frank (historynet.com), Dienesch (The Northern Mariner, 2004: lookouts finding ships at 6 to 9 miles, night attacks from 20 to 80 per
+  cent of all, shots at 2,100 to 6,700 yards) and Milford (The Submarine Review, 1998: torpedoes a patrol, 6.3 in 1941 and 1942 and 11.5 in 1943). Salvoes, shares of
+  tasks, days out and in port and the miles from an airfield are judgement; Japan's single torpedo at a merchant ship is from memory. Germany's
+  and the Netherlands' are judgement.
+- **Patrol areas** (`patrolAreas/`, 44, 24 December 2026): centres and widths are Claude's points in waters the record names.
+- **What each navy hunted submarines with** (`antiSubmarine/`, 22 files, and `aswWeapons/`, 6, 24 December 2026): charges and their settings from
+  NavWeaps; what a pattern or an aircraft's attack did, and how often a screen finds a boat, from the Operations Evaluation Group's Report No. 51 (Sternhell and Thorndike, 1946,
+  ibiblio.org/hyperwar), Tables 8 and 10 and chapters 10 and 12. How often an escort holds her on a pass is judgement, set to that report's
+  hunts. The Commonwealth and Dutch navies have the American figures.
+- **Submarines' SJ radar** (`sensors/usn-sj.json`, 24 December 2026): its range from the Pacific War Online Encyclopedia and Dienesch. Fitted to every American
+  boat from 1 February 1943, or as she commissioned from August 1942: the day is judgement, the boats having had it one by one.
 - **Air units that arrive** (`airUnits/`, 134 units; 79 of them from memory on 6 December 2026, sourced and 55 added
   on 22 December 2026). 21 have their day, base and strength on record, 99 lack some of it and say what, and 14 are
   still wholly from memory: eight of the Japanese army's sentai and brigades, the R Area Air Force's two, VMSB-141,
