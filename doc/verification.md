@@ -1916,6 +1916,80 @@ sources (334.5 miles, 96 of it track) than the design had it. `scripts/fightBenc
 
 Processor time for `scripts/headless.ts`, seed 1, the mean of three each: 4 days from December 1941 29.4 seconds before and 27.9 after; 6 days from
 June 1942 29.7 and 30.0. The 150-day wars took 613 to 661 seconds before and 601 to 645 after. The marches cost nothing that shows.
+### Small warships lost early (23 December 2026)
+
+In wars from 8 December 1941 the Allies lose 15 to 28 destroyers and escorts in the first month. History's ledger has six warships of every kind to
+8 January. Every Allied warship lost in the first 70 days of seeds 1 to 4 was looked at: what sank it, on what errand, and what the staff believed.
+A watcher outside the repository took the figures, played on main at 298376c8 and on this branch.
+
+**The ledger is right.** It was read against Wikipedia's lists of shipwrecks for December 1941 (to the 19th), January (to about the 18th) and
+February 1942 (to the 16th). No destroyer, cruiser or submarine is missing. Those lists also have gunboats, minesweepers, sloops and minelayers (Penguin, Bittern, Peterel,
+Prins van Oranje and others), which the game has on neither side and so doesn't count as lost on either.
+
+**What the ships were doing, and what sank them** (before; 169 ships in four wars):
+
+| Errand | Lost | From the air | By submarine | Other |
+| --- | --- | --- | --- | --- |
+| Night force off a contested base | 51 | 43 | 3 | 5 scuttled in a fallen port |
+| Escort to a supply convoy, to the Philippines or Malaya | 35 | 32 | 3 | |
+| Moved to a station, sent after a contact, or standing by a cripple | 22 | 16 | 6 | |
+| Fled a port as it fell | 20 | 19 | | 1 by gunfire |
+| On passage as the war opened | 18 | 14 | 3 | 1 foundered |
+| Joining a landing or a relief | 12 | 7 | 3 | 2 scuttled in a fallen port |
+| Submarines on patrol | 6 | 1 | | 5 depth-charged |
+| A supply run by night, or an interception | 5 | 3 | 2 | |
+
+Aircraft sank 135 of the 169, 125 of them with torpedoes, and nearly all by day. Guns sank one. The aircraft came from Formosa, Saigon and the
+fields Japan had just taken (Miri, Legaspi, Aparri, Lingayen, Davao). 41 of the 169 were in a force led by a crippled ship.
+
+**The rules behind them:**
+
+- *Land bombers always take torpedoes.* `weaponOf` (`air/height.ts`) gives a level bomber that can carry a torpedo one against any ship under way, and
+  the air staff sends all it has at a lone destroyer. In seeds 3 and 4 Japan's land aircraft dropped 4,662 torpedoes at ships and hit with 643. The attacks in
+  `simulation/carrier-battles-record.md` on Tenedos, Marblehead and Houston, Exeter's force, Crace and Langley were made with bombs, and
+  the first, third and fourth hit nothing.
+- *The run home from a night's work isn't weighed.* `sendBarrier` (`ai/contest.ts`) weighs a night force for the hours it lies off the base, to dawn.
+  `nightHours` and `dayAir` allow for fields within 170 miles, while bombers are believed to reach 400 to 700. 32 of the 51 were lost retiring.
+- *Convoys sail for ports about to fall and aren't turned back* (`logistics/convoy.ts`): a convoy from Sydney for Lingayen, and one from Puget Sound for Cagayan.
+- *Ships stay in a port until it falls* (`ai/stations.ts`), then sail at once, by day, for the nearest other (`capture`, `land/invasion.ts`).
+- *Forces at sea as the war opens, and escorts joining a landing, aren't weighed* (`ai/theatre.ts`).
+
+**What those ships did.** The Asiatic Fleet's destroyers were mostly in the Indies from the first day, on picket and escort work, and lost none before Peary on 19 February.
+Scout and Thanet left Hong Kong on 8 December and were at Singapore on the 13th. Express and Dragon escorted convoys to Singapore through January and
+survived it. (Wikipedia, the page of each.)
+
+**Mended**, both Claude's calls:
+
+- *Fighters nobody sent.* The weighing took any dozen fighters ashore whose radius reached a place as cover for warships there. The air staff flies
+  patrols over its own fields and over landings and reliefs, never over warships by themselves. They now have that cover only within 25 miles of the
+  fighters' field (`ai/risk.ts`). Landings are weighed as before, and both sides alike.
+- *The Pensacola convoy* was bound for Manila, and was lost in all four wars. It was ordered to Suva on the news of Pearl Harbor (Wikipedia, "Pensacola Convoy"), and now makes for it.
+
+Putting Scout and Thanet at sea as the war opened was tried and taken out: they were still in port then, and were sunk off the harbour within the day.
+
+**Before and after** (Allied and Japanese warships lost):
+
+| War | Before | After |
+| --- | --- | --- |
+| December, seed 1, 70 days | 42 and 16 | 42 and 17 |
+| December, seed 2 | 39 and 8 | 48 and 16 |
+| December, seed 3 | 49 and 13 | 52 and 13 |
+| December, seed 4 | 39 and 19 | 39 and 16 |
+| June 1942, seed 1, 100 days | 8 and 4 | 6 and 3 |
+| June 1942, seed 2 | 13 and 6 | 8 and 9 |
+
+**The mends don't bring the losses down**: 169 before, 181 after. Pensacola is saved in all four wars. Night forces lost otherwise than retiring went from 19 to 15, and
+retiring from 32 to 35. A force that no longer lies off by day goes home by day under the same bombers.
+
+**What the torpedoes are worth.** Seeds 1 and 2 were played once more, on this branch, with every land-based level bomber of both sides carrying bombs
+and never torpedoes against ships under way. That was an experiment and isn't in the game. The Allies lost 34 and 24 warships instead of 42 and 48, and Japan 24 and 14
+instead of 17 and 16. Allied destroyers and escorts lost in the first month were 13 and 12. Torpedoes against everything are the largest single cause found. The rest is still
+several times history's, and comes from where the ships are sent and kept: 17 of those 58 were scuttled in a port as it fell.
+
+**Recommended, not built:** torpedoes for land bombers by the stock at their field and the worth of the target, with bombs otherwise; the way there and
+the run home weighed with a night force's hours off the base, out to where the bombers are believed to reach; ships ordered out of a port before it falls;
+convoys weighed again at sea; opening forces and escorts weighed as others are.
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:
