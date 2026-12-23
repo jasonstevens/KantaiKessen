@@ -66,11 +66,11 @@ export type Command =
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'March'; base: string; to: string; units?: string[] }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number; men?: number }
-  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
+  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget; approach?: 'high' | 'low' }
   | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
   | { type: 'OrderLook'; squadronId: number; aircraft: number; baseId: string }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
-  | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
+  | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number; approach?: 'high' | 'low' }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
   | { type: 'PromoteAdmiral'; admiralId: string }
   | { type: 'Rebuild'; shipId: string; class: string }
@@ -179,7 +179,7 @@ function done(reason: string | undefined): CommandResult {
 }
 
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
-  if ('squadrons' in command && new Set(command.squadrons.map(part => part.squadronId)).size !== command.squadrons.length) return refuse('The same squadron was named twice.')
+  if ('squadrons' in command && new Set(command.squadrons.map(part => `${part.squadronId}${part.special ? ' special' : ''}`)).size !== command.squadrons.length) return refuse('The same squadron was named twice.')
   switch (command.type) {
     case 'AppointFleetCommander':
       return done(appointFleetCommander(state, world, side, command.fleetId, command.admiralId, command.flag))

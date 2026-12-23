@@ -12,6 +12,7 @@ import { type Weather, fixWeather } from '../world/weather.ts'
 import { planFlight } from './flights.ts'
 import { planStrike } from './planStrike.ts'
 import { markSearched } from './search.ts'
+import { specialOf } from './special.ts'
 import { available } from './squadrons.ts'
 import type { FlightTarget, Home } from './types.ts'
 
@@ -47,8 +48,10 @@ export interface AirBench {
    * seed's stands for the rest. Where the record has words and no figure, the figure is judgement. A front lies east and west here.
    */
   sky?: { south?: number; north?: number; weather: Partial<Weather> }[]
-  /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
-  opening: { home: Home; side: Side; squadrons: [name: string, count: number][]; target: FlightTarget }[]
+  /** Special attack is authorised from the opening (`special.ts`). */
+  authorised?: true
+  /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where: at a base, or at a force by its name. `special`: they are to be flown into ships. */
+  opening: { home: Home; side: Side; squadrons: [name: string, count: number, special?: 'special'][]; target: FlightTarget | { force: string }; approach?: 'high' | 'low' }[]
 }
 
 const MIDWAY: Position = { lat: 28.2, lon: -177.37 }
@@ -311,6 +314,27 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     known: [{ side: 'allies', force: 'Carrier Group', hoursOld: 4.8 }, { side: 'japan', force: 'Task Force 17', hoursOld: 7.7 }],
     opening: [],
   },
+  taffy3: {
+    name: 'Off Samar, 25 October 1944',
+    recorded: 'five Zeros flown into ships, with their escort: one burst on Kitkun Bay\'s catwalk, two shot down, one sank St. Lo, one fell by White Plains',
+    // Eight in the morning off Samar (GMT+8): the flight was over the ships before eleven.
+    time: timeFromGmt(1944, 10, 25, 0, 0),
+    hours: 5,
+    // What was left of Task Unit 77.4.3 after the action off Samar: Gambier Bay, Hoel, Johnston and Samuel B. Roberts had been
+    // sunk that morning (Wikipedia, "Battle of Leyte Gulf"). Where it lay, its course and speed are judgement.
+    forces: [{ side: 'allies', name: 'Taffy 3', position: { lat: 11.4, lon: 126.3 }, heading: 180, speedKnots: 16, ships: ['fanshaw-bay', 'st-lo', 'white-plains', 'kalinin-bay', 'kitkun-bay', 'heermann', 'dennis', 'john-c-butler', 'raymond'] }],
+    // The sky is judgement.
+    sky: [{ weather: { ...DAY, cloud: 0.4, kind: 'cumulus', visibilityNmi: 15, windFrom: 45, windKnots: 10 } }],
+    bases: [{ id: 'leyte', side: 'allies' }, { id: 'manila', side: 'japan' }],
+    // Aboard each, what went down with St. Lo: six FM-2s, for which the F4F-4 stands, and five TBMs (Wikipedia, "Battle of Leyte Gulf").
+    // Few fighters were up. The five led by Lieutenant Seki, and their escort led by Nishizawa (Wikipedia, "Kamikaze"): its number, and how well the five flew, are judgement.
+    groups: [
+      ...['fanshaw-bay', 'st-lo', 'white-plains', 'kalinin-bay', 'kitkun-bay'].map(shipId => ({ home: { shipId }, side: 'allies' as const, squadrons: [[`${shipId} fighters`, 'f4f-4', 6, T], [`${shipId} torpedo planes`, 'tbm-1c', 5, T]] as AirBench['groups'][number]['squadrons'] })),
+      { home: { baseId: 'manila' }, side: 'japan', squadrons: [['Shikishima unit', 'a6m2', 5, T], ['201st Air Group', 'a6m2', 4, V]] },
+    ],
+    authorised: true,
+    opening: [{ home: { baseId: 'manila' }, side: 'japan', squadrons: [['Shikishima unit', 5, 'special'], ['201st Air Group', 4]], target: { force: 'Taffy 3' } }],
+  },
 }
 
 export function airBenchState(world: World, seed: number, bench: AirBench): SimState {
@@ -320,6 +344,7 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     for (const [name, aircraft, count, experience] of group.squadrons) state.squadrons.push({ id: state.nextId++, side: group.side, name, aircraft, home: { ...group.home }, strength: count, experience, servicing: [] })
   }
   addFloatplanes(state, world.data)
+  if (bench.authorised) specialOf(state).authorised = bench.time
   for (const report of bench.known ?? []) {
     const taskForce = state.taskForces.find(candidate => candidate.name === report.force)
     if (!taskForce) throw new Error(`The bench knows of a force it doesn't have: "${report.force}".`)
@@ -336,13 +361,25 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     }
     markSearched(state, `search:tf:${taskForce.id}`, taskForce.position)
   }
+  // They leave under the day's sky.
+  if (bench.sky && bench.opening.length > 0) fixWeather(skyOf(bench))
   for (const strike of bench.opening) {
-    const parts = strike.squadrons.map(([name, count]) => ({ squadronId: state.squadrons.find(squadron => squadron.name === name)?.id ?? -1, count }))
-    const flight = planStrike(state, world, strike.side, { mission: strike.target.baseId === undefined ? 'strike' : 'baseAttack', parts, target: strike.target })
+    const parts = strike.squadrons.map(([name, count, special]) => ({ squadronId: state.squadrons.find(squadron => squadron.name === name)?.id ?? -1, count, ...(special && { special: true as const }) }))
+    let target: FlightTarget
+    if ('force' in strike.target) {
+      const { force } = strike.target
+      const taskForce = state.taskForces.find(candidate => candidate.name === force)
+      if (!taskForce) throw new Error(`The bench strikes at a force it doesn't have: "${force}".`)
+      target = { taskForceId: taskForce.id, position: { ...taskForce.position } }
+    } else target = strike.target
+    const flight = planStrike(state, world, strike.side, { mission: target.baseId === undefined ? 'strike' : 'baseAttack', parts, target, ...(strike.approach && { approach: strike.approach }) })
     if (typeof flight === 'string') throw new Error(`The bench's opening strike can't be flown: ${flight}`)
   }
+  if (bench.sky && bench.opening.length > 0) fixWeather()
   return state
 }
+
+const skyOf = (bench: AirBench) => (_: number, { lat }: Position): Partial<Weather> | undefined => bench.sky?.find(({ south = -90, north = 90 }) => lat >= south && lat < north)?.weather
 
 /** What a carrier was lost to. One per line, in name order. */
 export const LOSS_CAUSES = [
@@ -436,7 +473,7 @@ function report(world: World, state: SimState, { side, force, count }: NonNullab
 
 /** Plays an air bench through and counts what became of each side. `watch` is called once a minute of the war, if given. */
 export function runAirBench(world: World, state: SimState, bench: AirBench, watch?: () => void): Record<Side, AirOutcome> {
-  fixWeather((_, { lat }) => bench.sky?.find(({ south = -90, north = 90 }) => lat >= south && lat < north)?.weather)
+  fixWeather(skyOf(bench))
   try {
     return play(world, state, bench, watch)
   } finally {

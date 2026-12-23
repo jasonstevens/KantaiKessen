@@ -31,6 +31,8 @@ const FALL_SECONDS = 25
 
 /** How each kind of run is drawn: where it begins, how far out the aircraft are when they let go, how long it takes. */
 const RUNS = {
+  // Down and into her from a mile and a half out: none pull away.
+  crash: { startNmi: 1.5, releaseNmi: 0, seconds: 40 },
   // From the point where they tip over, about a mile and a half out, straight down onto her: at sea, for as long as the model has them in it.
   dive: { startNmi: 1.5, releaseNmi: 0.15, seconds: 45 },
   // In at wave height from two miles, dropping at under half a mile; their torpedoes are the war's own (`battle.ts`).
@@ -139,7 +141,7 @@ function run(figures: StrikeFigure[], section: SectionView, centre: Position, no
   /** Where the section is at a moment of its run: in from where it begins to where it lets go, then away past her. */
   const where = (time: number): Position => (time < lets ? interpolateNmi(start, release, (time - begins) / (lets - begins)) : destination(release, inbound, Math.min(1, (time - lets) / 40) * 1.2))
   const left = section.count - downed
-  if (now < section.at + 30) {
+  if (now < section.at + (section.kind === 'crash' ? 0 : 30)) {
     const at = where(now)
     for (let plane = 0; plane < Math.max(0, left); plane++) figures.push({ kind: 'plane', position: destination(at, inbound + 90, (plane - (left - 1) / 2) * 0.12), heading: inbound, own: ownStrike })
     const bursts = known ? Math.max(1, Math.min(24, Math.round((section.fire ?? 0) / 5))) : 4

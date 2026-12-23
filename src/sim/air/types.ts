@@ -146,7 +146,7 @@ export interface Flight {
   /** When its fuel is gone. */
   enduranceEnds?: SimTime
   /** The aircraft of a strike on ships as it left, and those of them flown to crash; kept until it ends. */
-  sent?: { count: number; special: number }
+  sent?: { count: number; special: number; released?: number }
   /** Still carrying its bombs or torpedoes. */
   armed: boolean
   /** When the other side found it, by radar or by eye. */
@@ -164,6 +164,8 @@ export interface Flight {
   /** Which deckload of its carrier's strike it is, from 0, and the wave it leaves with: flights of one wave wait for each other. */
   deckload?: number
   wave?: number
+  /** How a flight with aircraft to be flown into ships comes in (`special.ts`). */
+  approach?: 'high' | 'low'
   /** The height a patrol stands at, in feet; and whether it is a low one, against torpedo planes. */
   altitudeFt?: number
   low?: true
@@ -213,6 +215,7 @@ export interface MetLevel {
 
 /** One per line, in name order. */
 export const ATTACK_KINDS = [
+  'crash',
   'dive',
   'level',
   'strafe',
@@ -220,10 +223,20 @@ export const ATTACK_KINDS = [
 ] as const
 
 /**
- * How a section of aircraft attacks: dive bombing, level bombing from height, with torpedoes at wave height, or (a
+ * How a section of aircraft attacks: flown into a ship to crash (`crash.ts`), dive bombing, level bombing from height, with torpedoes at wave height, or (a
  * raid's fighters over an airfield with nothing to fight) strafing the aircraft on the ground.
  */
 export type AttackKind = (typeof ATTACK_KINDS)[number]
+
+/** A ship's guns by calibre, against aircraft flown at ships (`crash.ts`). One per line, in name order. */
+export const GUN_CLASSES = [
+  'close',
+  'heavy',
+  'machineGun',
+  'medium',
+  'threeInch',
+] as const
+export type GunClass = (typeof GUN_CLASSES)[number]
 
 /** Three aircraft (or what is left of a squadron) making one attack run together. */
 export interface AttackSection {
@@ -241,6 +254,9 @@ export interface AttackSection {
    * section the line of its dive and where its sights came off her.
    */
   commit?: { time: SimTime; shipId: string; from: number; line?: number; mark?: Position }
+  /** An aircraft flown to crash: the angle it comes down at, from level, and how long before it strikes it is seen to be going in. */
+  diveDegrees?: number
+  runIn?: number
   /** How far off its torpedoes were dropped, in yards. */
   dropYards?: number
   /** The ship its squadron was told off for, at sea. */
@@ -266,6 +282,13 @@ export interface SectionRun {
   bombHits: number
   torpedoHits: number
   nearMisses: number
+  /** Aircraft flown to crash that struck her, stopped by her fire or not; `downed` are then those that fell clear, and `nearMisses` those that fell close aboard. */
+  crashed?: number
+  /** Of an aircraft flown to crash that the guns stopped: which of them did, and how far off, in yards. */
+  stoppedBy?: GunClass
+  stoppedYards?: number
+  /** It was a piloted bomb let go by an aircraft that has not itself gone in. */
+  released?: true
   /** On an airfield: the aircraft it wrecked on the ground. */
   wrecked?: number
   /** For a run on a base's guns, stores or troops: the guns put out, the tons burned or the men lost. */
@@ -290,6 +313,8 @@ export interface StrikeAttack {
   /** Aircraft in the strike when it reached the force, for the reports. */
   before: number
   sections: AttackSection[]
+  /** The first ever flown into ships on purpose were in it: its report says so to the side they struck. */
+  first?: true
   /** On an airfield: whether it had been bombed before this raid's first bombs fell, its aircraft dispersed. Set then. */
   dispersed?: boolean
 }

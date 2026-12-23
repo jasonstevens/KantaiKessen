@@ -1,5 +1,5 @@
 import { insideLine, sideOf, timeOfDate } from '../data/check.ts'
-import type { AircraftRole, GameData, SpecialAttackPractice } from '../data/schema.ts'
+import type { Aircraft, AircraftRole, GameData, SpecialAttackPractice } from '../data/schema.ts'
 import type { SimTime } from '../core/clock.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
@@ -40,6 +40,8 @@ export interface SpecialAttack {
   lineBroken?: { baseId: string; time: SimTime }
   /** When the other side's ships were first struck or closely missed by an aircraft flown at them on purpose. */
   met?: SimTime
+  /** Ships such an aircraft has struck in the last few days, and when it last did: those that sink are counted. */
+  struck: Record<string, SimTime>
   /** The landing a massed raid is being gathered against, and when the last one went. */
   massed?: { baseId: string; last?: SimTime }
   ledger: SpecialLedger
@@ -65,7 +67,7 @@ export function emptyLedger(): SpecialLedger {
 
 /** The account, begun if there is none. */
 export function specialOf(state: SimState): SpecialAttack {
-  return (state.special ??= { asked: [], ledger: emptyLedger() })
+  return (state.special ??= { asked: [], struck: {}, ledger: emptyLedger() })
 }
 
 const entries = new WeakMap<GameData, { from: number; practice: SpecialAttackPractice }[]>()
@@ -90,6 +92,14 @@ export function specialPractice(data: GameData, time: SimTime): SpecialAttackPra
 export function mayFlySpecial(state: SimState, world: World, side: Side): boolean {
   return state.special?.authorised !== undefined && specialSide(world.data) === side
 }
+
+/** Whether a type can be flown into ships: one with a bomb of its own, a fighter one can be hung on, or one that carries a piloted bomb. */
+export const canBeSpecial = (aircraft: Aircraft): boolean => aircraft.bombs !== undefined || aircraft.specialBombKg !== undefined || aircraft.carries !== undefined
+
+/** A special aircraft is sent as far as this share of its range, for it needs petrol one way: a fifth is kept for finding the target (judgement). */
+const ONE_WAY_SHARE = 0.8
+/** How far such an aircraft can be sent. One that carries a piloted bomb comes home, and goes as far as any. */
+export const specialReach = (aircraft: Aircraft): number => (aircraft.carries === undefined ? Math.max(aircraft.radiusNmi, ONE_WAY_SHARE * aircraft.rangeNmi) : aircraft.radiusNmi)
 
 const COUNTED: ReadonlySet<AircraftRole> = new Set<AircraftRole>(['diveBomber', 'fighter', 'levelBomber', 'torpedoBomber'])
 
@@ -150,6 +160,7 @@ export function dayOfSpecialAttack(state: SimState, world: World): void {
   const found = specialCase(state, world, side, practice)
   if (!found.broken && !state.special) return
   const special = specialOf(state)
+  countSunk(state, special)
   const first = found.landings[0]
   if (first === undefined) delete special.lineBroken
   else if (!special.lineBroken || !found.landings.includes(special.lineBroken.baseId)) special.lineBroken = { baseId: first, time: state.time }
@@ -190,6 +201,17 @@ export function setSpecialAttack(state: SimState, world: World, side: Side, auth
   return undefined
 }
 
+/** A ship that sinks this long after such an aircraft struck her at most is counted as sunk by it (judgement: most that sank did within hours, and some were scuttled a day or two on). */
+const SUNK_WITHIN_DAYS = 3
+
+function countSunk(state: SimState, special: SpecialAttack): void {
+  for (const [id, time] of Object.entries(special.struck)) {
+    const sunk = state.ships.find(ship => ship.id === id)?.sunk
+    if (sunk && sunk.time - time <= SUNK_WITHIN_DAYS * DAY) special.ledger.sunk++
+    if (sunk || state.time - time > SUNK_WITHIN_DAYS * DAY) delete special.struck[id]
+  }
+}
+
 /** Whether a flight is one sent against ships, at sea or in harbour. */
 function againstShips(flight: Flight): boolean {
   return flight.mission === 'strike' || (flight.mission === 'baseAttack' && flight.target?.what === 'ships')
@@ -218,7 +240,7 @@ export function strikeEnded(state: SimState, flight: Flight, landed: boolean): v
   }
   entry.sent += sent.count
   entry.lost += Math.max(0, sent.count - (landed ? flightCount(flight) : 0))
-  if (landed && sent.special > 0) specialOf(state).ledger.returned += specialCount(flight)
+  if (landed && sent.special > 0) specialOf(state).ledger.returned += Math.max(0, specialCount(flight) - (sent.released ?? 0))
   delete flight.sent
 }
 

@@ -69,6 +69,7 @@ function ownStatus(flight: FlightView, time: number): string {
 
 /** What a height's aircraft are called. One per line, in name order. */
 const ATTACKERS: Record<AttackKind, string> = {
+  crash: 'suicide aircraft',
   dive: 'dive bombers',
   level: 'level bombers',
   strafe: 'fighters',

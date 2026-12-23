@@ -14,8 +14,8 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
-import { strikeEnded, strikeSent } from './special.ts'
+import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, roll, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
+import { canBeSpecial, mayFlySpecial, specialPractice, specialReach, strikeEnded, strikeSent } from './special.ts'
 import type { StrikePace } from './aim.ts'
 import { drawTorpedoes } from './torpedoStock.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
@@ -191,6 +191,8 @@ export interface FlightPlan {
   /** A transfer's new home. */
   transferTo?: Home
   staff?: boolean
+  /** How aircraft to be flown into ships come in; by lot unless given. */
+  approach?: 'high' | 'low'
   /** A patrol's height, its navy's practice unless given; or a low patrol. */
   altitudeFt?: number
   low?: true
@@ -222,7 +224,12 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     if (!info) return 'Its ship or base is not in the theatre.'
     const why = cannotOperate(state, world, info, aircraft, false, false, to !== undefined)
     if (why) return why
-    if (!Number.isInteger(part.count) || part.count > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
+    if (part.special) {
+      if (!mayFlySpecial(state, world, side)) return 'Special attack has not been authorised.'
+      if (!canBeSpecial(aircraft)) return `${squadron.name}'s aircraft can't be flown so.`
+      if (plan.hold || !(plan.mission === 'strike' || (plan.mission === 'baseAttack' && plan.target?.what === 'ships'))) return 'Special attack is flown only against ships.'
+    }
+    if (!Number.isInteger(part.count) || parts.reduce((sum, each) => sum + (each.squadronId === part.squadronId ? each.count : 0), 0) > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
     if (plan.mission === 'cap' && aircraft.role !== 'fighter' && !(plan.low && aircraft.role === 'diveBomber')) return 'Only fighters fly a combat air patrol.'
     if (to) {
       if (to.kind === 'catapult') return 'A ship with catapults takes only her own aircraft.'
@@ -230,11 +237,11 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
       if (there) return there
       if (to.kind === 'base' && !fromWater(aircraft)) landing += part.count
     }
-    if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
+    if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo && !part.special) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
     diving ||= aircraft.role === 'diveBomber'
     arm = Math.max(arm, armSeconds(aircraft.role, plan.mission))
     knots = Math.min(knots, aircraft.cruiseKnots)
-    radius = Math.min(radius, aircraft.radiusNmi)
+    radius = Math.min(radius, part.special ? specialReach(aircraft) : aircraft.radiusNmi)
   }
   if (!home || !info) return 'No aircraft were chosen.'
   if (landing > 0 && to?.kind === 'base' && landing > roomLeft(state, world, to.base)) return 'The fields there are full.'
@@ -262,6 +269,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     ...(plan.search && { search: { ...plan.search, ...(plan.search.bearings && { bearings: [...plan.search.bearings] }) } }),
     ...(to && plan.transferTo && { transferTo: { ...plan.transferTo } }),
     ...(plan.staff && { staff: true }),
+    ...(parts.some(part => part.special) && { approach: plan.approach ?? (roll(state) < (specialPractice(world.data, state.time)?.approach.highShare ?? 1) ? 'high' : 'low') }),
     ...(plan.mission === 'cap' && { altitudeFt: plan.low ? LOW_PATROL_FT : plan.altitudeFt ?? practiceFor(state, world, home).patrol.capFt }),
     ...(plan.low && { low: true as const }),
     ...(plan.low && diving && { dive: true as const }),

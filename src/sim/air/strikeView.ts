@@ -162,7 +162,7 @@ export function ownAttack(state: SimState, world: World, flight: Flight): Attack
       at: section.at,
       from: section.commit?.from ?? section.from,
       ...runView(state, section),
-      ...(section.run && { position: { ...section.run.position }, fire: section.run.fire, downed: section.run.downed, ...(field ? { wrecked: section.run.claimed } : { hits: section.run.claimed }) }),
+      ...(section.run && { position: { ...section.run.position }, fire: section.run.fire, downed: section.kind === 'crash' && section.run.claimed > 0 ? 0 : section.run.downed, ...(field ? { wrecked: section.run.claimed } : { hits: section.run.claimed }) }),
     })),
   }
 }
@@ -193,7 +193,7 @@ export function theirAttack(state: SimState, world: World, flight: Flight, side:
         from: commit?.from ?? section.from,
         ...runView(state, section),
         ...(commit && !run && { shipId: commit.shipId }),
-        ...(run && { position: { ...run.position }, ...(run.shipId !== undefined && { shipId: run.shipId }), fire: run.fire, downed: run.downed, ...(run.wrecked !== undefined ? { wrecked: run.wrecked } : { hits: run.bombHits + run.torpedoHits, nearMisses: run.nearMisses }) }),
+        ...(run && { position: { ...run.position }, ...(run.shipId !== undefined && { shipId: run.shipId }), fire: run.fire, downed: run.downed, ...(run.wrecked !== undefined ? { wrecked: run.wrecked } : { hits: run.bombHits + run.torpedoHits + (run.crashed ?? 0), nearMisses: run.nearMisses }) }),
       }]
     }),
   }

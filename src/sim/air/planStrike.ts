@@ -18,6 +18,9 @@ import { deckload } from './wind.ts'
 /** `torpedoes`: which of a field's aircraft that can carry them take what torpedoes it has (`armsFor`): none if left out. */
 type StrikePlan = FlightPlan & { mission: 'baseAttack' | 'strike'; torpedoes?: TorpedoesFor }
 
+/** Whether a part goes as escort: fighters, but those to be flown into ships. */
+const escorts = (part: Kind): boolean => part.role === 'fighter' && !part.special
+
 /** A squadron's aircraft and what they do. */
 type Kind = FlightPart & { role: AircraftRole }
 
@@ -28,9 +31,9 @@ type Kind = FlightPart & { role: AircraftRole }
  */
 export function cutDeckloads(parts: readonly Kind[], most: number, torpedoFirst = false): FlightPart[][] {
   const total = (list: readonly Kind[]): number => list.reduce((sum, part) => sum + part.count, 0)
-  const fighters = parts.filter(part => part.role === 'fighter').map(part => ({ ...part }))
+  const fighters = parts.filter(escorts).map(part => ({ ...part }))
   const first = (part: Kind): number => ((part.role === 'diveBomber') === torpedoFirst ? 1 : 0)
-  const bombers = parts.filter(part => part.role !== 'fighter').map(part => ({ ...part })).toSorted((a, b) => first(a) - first(b))
+  const bombers = parts.filter(part => !escorts(part)).map(part => ({ ...part })).toSorted((a, b) => first(a) - first(b))
   const loads = Math.max(1, Math.ceil((total(fighters) + total(bombers)) / Math.max(1, most)))
   const escort = Math.floor(total(fighters) / loads)
   /** Takes so many off the front of a list, squadron by squadron. */
@@ -38,7 +41,7 @@ export function cutDeckloads(parts: readonly Kind[], most: number, torpedoFirst 
     for (let left = count; left > 0 && list.length > 0; ) {
       const next = list[0] as Kind
       const taken = Math.min(left, next.count)
-      if (taken > 0) into.push({ squadronId: next.squadronId, count: taken })
+      if (taken > 0) into.push({ squadronId: next.squadronId, count: taken, ...(next.special && { special: true as const }) })
       next.count -= taken
       left -= taken
       if (next.count <= 0) list.shift()
@@ -46,13 +49,13 @@ export function cutDeckloads(parts: readonly Kind[], most: number, torpedoFirst 
   }
   const cut = Array.from({ length: loads }, (_, index) => {
     const load: FlightPart[] = []
-    const escorts = index === loads - 1 ? total(fighters) : escort
-    take(bombers, Math.max(0, most - escorts), load)
-    take(fighters, escorts, load)
+    const share = index === loads - 1 ? total(fighters) : escort
+    take(bombers, Math.max(0, most - share), load)
+    take(fighters, share, load)
     return load
   }).filter(load => load.length > 0)
   // The odd fighters over a full deck stay behind: three sent off alone at a carrier force are no strike.
-  const bombs = (load: readonly FlightPart[]): boolean => load.some(({ squadronId }) => parts.some(part => part.squadronId === squadronId && part.role !== 'fighter'))
+  const bombs = (load: readonly FlightPart[]): boolean => load.some(({ squadronId, special }) => parts.some(part => part.squadronId === squadronId && part.special === special && !escorts(part)))
   return cut.some(bombs) ? cut.filter(bombs) : cut
 }
 
@@ -139,14 +142,14 @@ export function planStrike(state: SimState, world: World, side: Side, plan: Stri
 function sendLater(state: SimState, world: World, side: Side, plan: StrikePlan, flight: Flight, waiting: readonly FlightPart[]): Flight | undefined {
   if (waiting.length === 0) return undefined
   const kinds = kindsOf(state, world, flight.parts)
-  const bombers = kinds.filter(part => part.role !== 'fighter').reduce((sum, part) => sum + part.count, 0)
+  const bombers = kinds.filter(part => !escorts(part)).reduce((sum, part) => sum + part.count, 0)
   const share = waiting.reduce((sum, part) => sum + part.count, 0) / Math.max(1, bombers)
   const ready = state.time + TORPEDO_SECONDS
   if (share >= 1) {
     flight.phaseEnds = Math.max(flight.phaseEnds ?? ready, ready)
     return undefined
   }
-  const escort = kinds.filter(part => part.role === 'fighter').map(({ squadronId, count }) => ({ squadronId, count: Math.floor(count * share) })).filter(part => part.count > 0)
+  const escort = kinds.filter(escorts).map(({ squadronId, count }) => ({ squadronId, count: Math.floor(count * share) })).filter(part => part.count > 0)
   const whole = flight.parts
   flight.parts = whole.filter(part => !waiting.includes(part)).map(part => ({ ...part, count: part.count - (escort.find(each => each.squadronId === part.squadronId)?.count ?? 0) })).filter(part => part.count > 0)
   const later = planFlight(state, world, side, { ...plan, parts: [...waiting, ...escort] })
