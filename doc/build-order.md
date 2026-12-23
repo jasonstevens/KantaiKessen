@@ -606,6 +606,7 @@ this list when it is fixed.
   built, each waiting for the user's yes: stage 2 (tracks, rain and New Guinea), stage 3 (ships and aircraft against the road, and garrisons
   taken off) and stage 4 (the roads of 1944 and 1945).
   The staffs' faults it showed are mended (23 December 2026; `doc/verification.md`, "By road: the staff's faults mended").
+  A garrison is cut off only where ships can't get through or its supplies are running out (the user's call, 23 December 2026; `doc/overland-design.md`, 4.7).
 - **Damage:** rebuilt from the record of 98 ships that were hit (22 December 2026; `doc/simulation/damage.md`,
   `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
   (`crews/`), and a repair bill in the months the yards took. Japan's entries are approved, and a ledger of
