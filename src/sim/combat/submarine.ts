@@ -1,3 +1,4 @@
+import { HEAVY_TYPES } from '../ai/estimate.ts'
 import { speedMade } from '../air/advance.ts'
 import { inPort } from '../air/wind.ts'
 import { nextRandom } from '../core/random.ts'
@@ -400,6 +401,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
     position: { ...target.position },
     detail: hits > 0 ? `${name} torpedoed${hits > 1 ? ` ${hits} times` : ''}.` : duds > 0 ? `a torpedo struck ${name} and failed to explode.` : 'torpedo tracks sighted, and no ship hit.',
   })
+  if (hits > 0 && HEAVY_TYPES.includes(best.type)) state.estimates[target.side].torpedoed.push({ at: { ...target.position }, time: state.time })
   // Seen to go down, by the boat that hit her.
   const seen = best.ship.sunk?.seen && state.estimates[boat.side].claims.findLast(each => each.time === state.time)
   if (seen) seen.by = 'submarine'

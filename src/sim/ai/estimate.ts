@@ -51,6 +51,8 @@ export interface StaffEstimate {
   looksSent: Record<string, SimTime>
   /** Its own bases its heavy ships were moved from after the enemy looked at them, and until when it sends none back. */
   vacated: Record<string, SimTime>
+  /** Where its own heavy ships were torpedoed by submarines while that is remembered, the first first. */
+  torpedoed: { at: Position; time: SimTime }[]
 }
 
 export interface PlacedGroup {
@@ -119,6 +121,11 @@ const GUESS_FADES_SECONDS = 28 * SECONDS_PER_DAY
 const GUESS_LEAST = 1 / 3
 /** The staff remembers for this long that the enemy looked at a base of its own (judgement: Truk was looked at in the first week of February 1944 and struck on the 17th). */
 export const LOOKED_AT_SECONDS = 14 * SECONDS_PER_DAY
+/**
+ * And for this long where a submarine torpedoed one of its own heavy ships (judgement: Saratoga was hit on 31 August 1942 and Wasp and
+ * North Carolina on 15 September, in the same waters).
+ */
+const TORPEDOED_SECONDS = 15 * SECONDS_PER_DAY
 /** Signals intelligence of an operation places his carriers for this long. */
 const WARNING_SECONDS = 20 * SECONDS_PER_DAY
 /** The men a transport seen going in is taken to carry, and a landing no one saw coming. */
@@ -142,7 +149,7 @@ export const HEAVY_TYPES: readonly ShipType[] = ['battlecruiser', 'battleship', 
 const other = (side: Side): Side => (side === 'japan' ? 'allies' : 'japan')
 
 export function newEstimate(): StaffEstimate {
-  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [], looks: {}, lookedAt: {}, looksSent: {}, vacated: {} }
+  return { claims: [], covers: [], dangers: [], groups: [], garrisons: {}, ashore: {}, fields: {}, nights: {}, goingIn: {}, habits: [], looks: {}, lookedAt: {}, looksSent: {}, vacated: {}, torpedoed: [] }
 }
 
 /** As the war opens: his fields the scenario has aircraft at are known to be used, not by how many. */
@@ -606,6 +613,7 @@ export function dayOfEstimates(state: SimState, world: World, fought = true): vo
     strikeByCount(state, world, side)
     placeGroups(state, world, side)
     Object.assign(estimate, dangersOf(state, world, side))
+    estimate.torpedoed = estimate.torpedoed.filter(each => state.time - each.time < TORPEDOED_SECONDS)
   }
 }
 
