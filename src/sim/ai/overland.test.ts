@@ -143,6 +143,20 @@ describe('the staff by road', () => {
     expect(menOf(at('bangkok').garrison)).toBe(500)
   })
 
+  it('sends on after an army all its plan has for where it is going, though there are enough there', () => {
+    for (const [date, goes] of [['1942-02-01', true], ['1942-01-05', false]] as const) {
+      state = structuredClone(war)
+      state.time = timeOfDate(date)
+      const bangkok = hold('bangkok', 'japan', 14_000, 'ija-33rd-division')
+      const moulmein = hold('moulmein', 'allies', 4000)
+      believe('japan', 'moulmein', 4000)
+      moulmein.ashore = { side: 'japan', troops: [{ unitId: 'ija-55th-division', men: 13_000 }], since: state.time, suppliesTons: 1000, byRoad: 'bangkok' }
+      dayOfOverland(state, world, 'japan')
+      expect(state.marches.some(march => march.from === 'bangkok' && march.to === 'moulmein'), date).toBe(goes)
+      expect(menOf(bangkok.garrison)).toBe(goes ? 800 : 14_000)
+    }
+  })
+
   it('does not strip a base for one that counts for less, and sends what it can spare', () => {
     for (const [id, side] of [['singapore', 'allies'], ['singapore', 'japan']] as const) {
       const enemy = side === 'allies' ? 'japan' : 'allies'

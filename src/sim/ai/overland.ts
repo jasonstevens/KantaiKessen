@@ -154,8 +154,8 @@ function guardFor(state: SimState, world: World, side: Side, from: BaseState, ot
   return Math.max(threatByRoad(state, world, side, from), couldBringBack(state, world, side, from) / MEN_FOR_EACH_OVERDUE)
 }
 
-/** What can march from a base: whole formations but for a rear party, those the plan has for the place or beyond it first, none it has for somewhere else soon, and no more than are wanted. `guard`: what those who stay are to be worth. */
-function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet<string>, wanted: number, guard = 0): { unitIds: string[]; strength: number; rear: number } | undefined {
+/** What can march from a base: whole formations but for a rear party, those the plan has for the place or beyond it first, none it has for somewhere else soon, and no more than are wanted. `guard`: what those who stay are to be worth. `due`: those who go whether or not so many are wanted. */
+function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet<string>, wanted: number, guard = 0, due: (each: Troops) => boolean = () => false): { unitIds: string[]; strength: number; rear: number } | undefined {
   const keep = Math.max(Math.ceil(keptAt(state, world, base)), GUARD_MEN)
   const planned = (each: Troops): boolean | undefined => {
     const next = nextStation(state, world, each.unitId, PLANNED_SECONDS)
@@ -163,7 +163,7 @@ function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet
   }
   const able = base.garrison.filter(each => planned(each) !== false).sort((a, b) => Number(planned(b) === true) - Number(planned(a) === true) || b.men - a.men || a.unitId.localeCompare(b.unitId))
   const going: Troops[] = []
-  for (const each of able) if (worth(world, going) < wanted && (guard === 0 || worth(world, base.garrison) - worth(world, [...going, each]) >= guard)) going.push(each)
+  for (const each of able) if ((worth(world, going) < wanted || due(each)) && (guard === 0 || worth(world, base.garrison) - worth(world, [...going, each]) >= guard)) going.push(each)
   let left = menOf(base.garrison) - menOf(going)
   // Too few would be left to hold it: the smallest formation stays, or a rear party of the only one.
   const rear = Math.max(0, keep - left)
@@ -240,8 +240,10 @@ function advance(state: SimState, world: World, side: Side): void {
     const ahead = bySea(state, world, side, aim.id) + (aim.ashore?.side === side ? worth(world, aim.ashore.troops) : 0) + boundByRoad(state, side, aim.id).reduce((sum, march) => sum + worth(world, march.troops), 0)
     const chased = aim.refuge !== undefined && state.time - aim.refuge < FOLLOWED_SECONDS
     let short = Math.max(FEWEST_MEN, believed * MEN_FOR_EACH_OVERDUE) - ahead
-    if (ahead > 0 && short < FEWEST_MEN) continue
     const chain = beyond(state, world, side, aim.id)
+    // A formation the plan has for the place or beyond it soon goes with the army on its way there, and doesn't wait behind until it is short.
+    const goesWith = (each: Troops): boolean => ahead > 0 && chain.has(nextStation(state, world, each.unitId, FOLLOW_UP_SECONDS) ?? '')
+    if (ahead > 0 && short < FEWEST_MEN && !roads.some(road => baseOf(state, road.to)?.garrison.some(goesWith))) continue
     let marching = ahead > 0
     let first: SimTime = Infinity
     const from = roads.flatMap(road => {
@@ -252,11 +254,10 @@ function advance(state: SimState, world: World, side: Side): void {
     // Each does its part towards the odds: what all of them could send together, with those there.
     const could = from.reduce((sum, { base }) => sum + (foughtFor(base) ? 0 : (pick(state, world, base, chain, Infinity, guardFor(state, world, side, base, aim))?.strength ?? 0)), ahead)
     for (const { base, road } of from) {
-      if (short <= 0) break
-      if (foughtFor(base)) continue
+      if (foughtFor(base) || (short <= 0 && !base.garrison.some(goesWith))) continue
       const beaten = state.marches.some(march => march.beaten && march.side !== side && march.from === base.id)
       const goesOn = beaten && !goneOnFrom.has(base.id)
-      const going = pick(state, world, base, chain, goesOn ? Infinity : short, guardFor(state, world, side, base, aim))
+      const going = pick(state, world, base, chain, goesOn ? Infinity : short, guardFor(state, world, side, base, aim), goesWith)
       if (!going) continue
       const day = leaves(state, world, side, base, road, due)
       first = Math.min(first, day)

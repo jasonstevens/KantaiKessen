@@ -600,7 +600,7 @@ describe('troopships', () => {
     expect(going(0, 'us-1st-marine-division')).toBeUndefined()
   })
 
-  it('take one regiment of a division the plan has for somewhere else soon, and all of one it has not', () => {
+  it('take no division the plan has for somewhere else soon, but one it has not, or a detachment', () => {
     const state = createWar(world, '1941-12-08', 3)
     const bangkok = state.bases.find(base => base.id === 'bangkok')!
     const sent = (unitId: string, men: number): number => {
@@ -611,10 +611,8 @@ describe('troopships', () => {
       if (going > 0) expect(going + (found?.stay.find(each => each.unitId === unitId)?.men ?? 0)).toBe(men)
       return going
     }
-    expect(sent('ija-55th-division', 13_000)).toBeLessThanOrEqual(13_000 / 3)
-    expect(sent('ija-55th-division', 13_000)).toBeGreaterThan(4000)
-    // It has lent one already.
-    expect(sent('ija-55th-division', 8600)).toBe(0)
+    expect(sent('ija-55th-division', 13_000)).toBe(0)
+    expect(sent('ija-kawaguchi-detachment-35th-brigade', 4852)).toBeGreaterThan(3000)
     expect(sent('ija-21st-division', 13_000)).toBeGreaterThan(12_000)
     // For where the plan has it, or a place on the way there by road, it goes whole.
     bangkok.garrison = [{ unitId: 'ija-55th-division', men: 13_000 }, { unitId: 'hong-kong-garrison', men: 700 }]

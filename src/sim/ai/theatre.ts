@@ -69,10 +69,11 @@ export const FEWEST_MEN = 800
 export const STAGING_REACH_NMI = 3000
 const KEEP_SHARE = 0.25
 /**
- * What a formation wanted elsewhere soon lends to a landing: one of a division's three regiments. Japan's were lent so: the
- * Takumi Detachment was the 18th Division's 56th Regiment, and the South Seas Detachment the 55th Division's 144th.
+ * A formation raised with so many men is a division. One wanted elsewhere soon isn't spent on a landing it was never meant
+ * for: what took such places was brigades, detachments and naval landing forces, going from one to the next, as Kawaguchi's
+ * went from Miri to Cebu and Sakaguchi's from Davao to Balikpapan (`data/groundUnits`).
  */
-const LENT_SHARE = 1 / 3
+const DIVISION_MEN = 10_000
 const KEEP_MEN = 800
 /**
  * For this long after the enemy has landed on a base it keeps enough men to hold it against all he could still bring
@@ -443,19 +444,12 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
   const stay: Troops[] = []
   let men = 0
   let strength = 0
-  // One the plan has for somewhere else soon lends a regiment and keeps the rest for it, but to a base being fought for or
-  // a landing long overdue.
+  // A division the plan has for somewhere else soon waits for it, but for a base being fought for or a landing long overdue.
   let first: boolean | undefined
   const comesFirst = (): boolean => (first ??= (kind === 'reinforce' && state.bases.some(each => each.id === target && each.side === base.side && foughtFor(each))) || aims(state, world, base.side, -OVERDUE_SECONDS).some(aim => aim.base.id === target))
-  const lent = new Map<string, number>()
-  const left = base.garrison.flatMap(each => {
-    if (planned.has(each.unitId) || !wantedElsewhere(state, world, base, each.unitId, target) || comesFirst()) return [{ ...each }]
-    // One regiment and no more: what is under strength, or has lent already, has none to spare.
-    const party = Math.floor(each.men - (world.data.groundUnits[each.unitId]?.men ?? 0) * (1 - LENT_SHARE))
-    if (party < FEWEST_MEN) return []
-    lent.set(each.unitId, each.men - party)
-    return [{ ...each, men: party }]
-  }).sort((a, b) => a.men - b.men || a.unitId.localeCompare(b.unitId))
+  const left = base.garrison
+    .filter(each => (world.data.groundUnits[each.unitId]?.men ?? 0) < DIVISION_MEN || planned.has(each.unitId) || !wantedElsewhere(state, world, base, each.unitId, target) || comesFirst())
+    .sort((a, b) => a.men - b.men || a.unitId.localeCompare(b.unitId))
   const worth = (each: Troops): number => each.men * (world.data.groundUnits[each.unitId]?.quality ?? 1)
   // Those the side's own plan has for the place go first and whole, whoever else holds the base they leave, unless a
   // beaten garrison inland would have it back.
@@ -523,12 +517,6 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
     strength -= last.men * (world.data.groundUnits[last.unitId]?.quality ?? 1)
   }
   if (lift < men || units.length === 0) return undefined
-  for (const { unitId } of units) {
-    const kept = lent.get(unitId)
-    const rear = stay.find(each => each.unitId === unitId)
-    if (kept !== undefined && rear) rear.men += kept
-    else if (kept !== undefined) stay.push({ unitId, men: kept })
-  }
   for (const [classId, count] of Object.entries(merchants)) {
     // No more troopships than the men still going want.
     const troops = carries(world.data.classes[classId] as NonNullable<ReturnType<typeof classOf>>).troops
