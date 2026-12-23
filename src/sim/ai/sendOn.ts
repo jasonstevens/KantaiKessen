@@ -48,8 +48,14 @@ const ESCORTS_LARGE = 2
 /** The port keeps at least this many of its own destroyers and escorts, unless it is falling. */
 const KEEPS_ESCORTS = 2
 
-/** How a staff sees a port of its own: likely to fall, under his aircraft with no fighters to speak of, or neither. */
-export type Threat = 'air' | 'falling' | 'none'
+/**
+ * A port this near one he has taken in the war may be the next he comes to. The record is of Singapore, 150 miles from Kuantan: Mauritius and
+ * Vendetta were got out of the yard there and away, the one closed up in a week and the other in tow, while sound ships still worked from it. The distance is judgement.
+ */
+const NEXT_NMI = 200
+
+/** How a staff sees a port of its own: likely to fall, perhaps the next he comes to, under his aircraft with no fighters to speak of, or none of these. */
+export type Threat = 'air' | 'falling' | 'next' | 'none'
 
 export function threatTo(state: SimState, world: World, side: Side, base: BaseState): Threat {
   const at = world.data.bases[base.id]?.position
@@ -58,6 +64,7 @@ export function threatTo(state: SimState, world: World, side: Side, base: BaseSt
   const ashore = foughtFor(base) ? state.estimates[side].ashore[base.id] : undefined
   const his = Math.max(ashore ? ashore.men * ashore.quality : 0, threatByRoad(state, world, side, base))
   if (his > 0 && his >= strengthOf(world.data, base.garrison)) return 'falling'
+  if (state.bases.some(other => other.side !== side && other.taken !== undefined && distanceNmi(world.data.bases[other.id]?.position ?? { lat: at.lat + 90, lon: at.lon }, at) <= NEXT_NMI)) return 'next'
   if (!underHisAir(state, world, side, at)) return 'none'
   const aircraft = fieldsInUse(state, side).reduce((sum, field) => sum + (distanceNmi(world.data.bases[field.base.id]?.position ?? at, at) <= (field.strikers?.reachNmi ?? 0) ? field.aircraft : 0), 0)
   return coveredByFighters(state, world, side, at, undefined, aircraft) ? 'none' : 'air'
@@ -68,7 +75,7 @@ interface Port {
   at: Position
   /** Days from now till she is mended there, or till she is there for one that wants no mending. */
   days: number
-  /** Under his aircraft too: gone to only from a port that is falling, where there is no better. */
+  /** Under his aircraft or next to him too: gone to only from a port that is falling or may be next, where there is no better. */
   underAir: boolean
 }
 
@@ -82,21 +89,21 @@ function portsFor(state: SimState, world: World, side: Side, ship: ShipState, fr
   const knots = offer.knots > 0 ? Math.min(PASSAGE_KNOTS, offer.knots) : 6
   const reach = offer.knots > 0 ? rangeNmi(shipClass, fuel, Math.min(12, knots)) / 1.2 : TOW_FURTHEST_NMI
   const wait = Math.max(0, offer.ready - state.time) / SECONDS_PER_DAY
-  const falling = threat(from) === 'falling'
+  const mustGo = threat(from) === 'falling' || threat(from) === 'next'
   const ports: Port[] = []
   for (const { base, nmi } of basesNear(state, world, side, here)) {
     const record = world.data.bases[base.id]
     const way = nmi * BY_SEA
     if (base === from || !record || portNow(world.data, base, state.time) === 'anchorage' || way > reach || vacated(state, side, base.id)) continue
     const his = threat(base)
-    if (his === 'falling' || (his === 'air' && !falling)) continue
-    ports.push({ base, at: record.position, days: wait + way / knots / 24 + mendsIn(state, world, ship, base.id), underAir: his === 'air' })
+    if (his === 'falling' || (his !== 'none' && !mustGo)) continue
+    ports.push({ base, at: record.position, days: wait + way / knots / 24 + mendsIn(state, world, ship, base.id), underAir: his !== 'none' })
   }
   return ports.sort((a, b) => Number(a.underAir) - Number(b.underAir) || a.days - b.days || a.base.id.localeCompare(b.base.id))
 }
 
 /**
- * The first of the best few ports there is a way to that the staff would risk; from one that is falling, any it can get to. A ship
+ * The first of the best few ports there is a way to that the staff would risk; from one that is falling or may be next, any it can get to. A ship
  * in a port under his aircraft is in their reach every day she lies there (`stays`): hours of it on the way out are held against going only
  * where they are more. What of his ships could meet her is weighed as for any passage.
  */
@@ -106,7 +113,7 @@ function wayTo(state: SimState, world: World, side: Side, from: BaseState, ships
   const risk = riskOrderFor(state, side, 'striking')
   return ports.slice(0, LOOKED_AT).find(({ at }) => {
     if (safestWay(state, world, side, here, at) === undefined) return false
-    if (threat === 'falling') return true
+    if (threat === 'falling' || threat === 'next') return true
     const weighed = weighPassage(state, world, side, here, at, typesOfShips(world, ships), knots, threat === 'air' ? bolder(risk) : risk)
     return weighed.go || (threat === 'air' && !weighed.wantsShips && weighed.daylightHours < stays * DAYLIGHT_HOURS)
   })
@@ -171,7 +178,7 @@ function orderPatches(state: SimState, world: World, side: Side, from: BaseState
     const left = (ship.laidUp.until - state.time) / SECONDS_PER_DAY
     if (threat === 'none' && left < SAVES_DAYS) continue
     const offer = passageOffered(state, world, ship)
-    if ('refused' in offer || (threat === 'air' && left - (offer.ready - state.time) / SECONDS_PER_DAY < SPARES_DAYS)) continue
+    if ('refused' in offer || ((threat === 'air' || threat === 'next') && left - (offer.ready - state.time) / SECONDS_PER_DAY < SPARES_DAYS)) continue
     // One that can't steam goes only if there is a ship here to tow her.
     const tower = offer.knots > 0 ? undefined : towerAmong(world, fitShips(state, world.data, from.id, side).map(each => each.ship), ship)
     if (offer.knots <= 0 && !tower) continue
