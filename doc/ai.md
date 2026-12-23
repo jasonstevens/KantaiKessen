@@ -242,7 +242,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
 - **Troop moves** (`src/sim/ai/redeploy.ts`; design 3.9). Men are brought to the staging base from the nearest base that
   can spare them, a convoy a day, until there are as many as are wanted ashore. Then formations the side's own plan has
   at another of its bases twelve days from now (`stations` in the data) are taken there, as much of each as there are troopships for and the rest after, but in no ships a
-  relief lacks. One that
+  relief lacks. A move to a port nobody fights for is weighed on its way as it was when it sailed, to be safe once it is in, and
+  needs the oil to get there and on to the nearest oil, not to come back; escorts are chosen with the oil for the way by
+  sea (23 December 2026: until then the 33rd Division turned back off Shanghai for Bangkok day after day). One that
   took a base the plan never had it at stays to hold that base for 120 days from its being taken, or from the enemy's last
   landing on it (23 December 2026): the men who took Guadalcanal were being sent home a fortnight later. Two moves a day a
   side. The formations planned for an enemy base go first in the landing on it, from wherever they lie. None leaves a
@@ -376,7 +378,8 @@ Each day before its ships are given anything to do, where a side's "Troop moves"
   before history's day less the march. With an army there already half is enough, and a beaten enemy is followed at once
   whatever the odds. It leaves what the base behind needs, never under 500 men.
 - **It brings men up:** formations the plan has for the place or beyond it first, by road from the bases behind, or by sea to
-  the port behind the army up to 45 days ahead of their day. One wanted elsewhere within 120 days isn't taken.
+  the port behind the army up to 45 days ahead of their day. One already at a base behind marches up to the army within those
+  45 days whether or not more men are wanted there yet, and leaves 500 if nobody else would hold the place. One wanted elsewhere within 120 days isn't taken.
 - **It sends men by road to a fight** at the next base, before ships are asked for, from what isn't needed against the enemy
   at other roads.
 - **It strips no base for a lesser one** (23 December 2026). Asked for men for a place that counts for less in the score, by its

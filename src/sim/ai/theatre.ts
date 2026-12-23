@@ -555,11 +555,13 @@ export function escortsAt(state: SimState, world: World, side: Side, staging: Ba
 }
 
 /** Forms the force for a landing or a relief at a staging base and sends it on its way. */
-export function send(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, nmi: number, found: { units: Troops[]; stay: Troops[]; loading: Loading }, kind: 'invade' | 'reinforce'): boolean {
+export function send(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, direct: number, found: { units: Troops[]; stay: Troops[]; loading: Loading }, kind: 'invade' | 'reinforce'): boolean {
   const data = world.data
   const record = data.bases[target.id]
   if (!record) return false
   const to = nameOf(world, target.id)
+  // By the way it will go: Shanghai is half as far again from Bangkok by sea as over the land between, and escorts with the oil for that ran dry.
+  const nmi = Math.max(direct, lengthOf(wayOf(state, world, side, data.bases[staging.id]?.position ?? record.position, record.position)))
   const escorts = escortsAt(state, world, side, staging, nmi, target.id)
   const loading = { ...found.loading, ...(escorts.loading.oilTons !== undefined && { oilTons: escorts.loading.oilTons }), merchants: { ...found.loading.merchants, ...escorts.loading.merchants } }
   // A formation that leaves a rear party embarks without it.
@@ -720,11 +722,13 @@ function reliefStopped(state: SimState, world: World, taskForce: TaskForce, miss
   const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
   const there = [taskForce, ...outAt(state, side, target.id).filter(each => each !== taskForce)].flatMap(each => each.shipIds.map(id => ({ id })))
   const what = { side, at, speedKnots: LANDING_KNOTS, ships: typesOfShips(world, there), risk: foughtFor(target) ? riskAt(state, world, side, target, 'landing') : 'medium' as const, carrierFighters: fightersAboard(state, world, there) }
-  let weighing = weigh(state, world, { ...what, from: taskForce.position, way: [taskForce.position, ...taskForce.route, at], arrive, leave: arrive + LANDING_STAY_SECONDS })
+  // At a base nobody fights for it goes in to port and is safe there, as it was weighed to when it sailed (`weighPassage`).
+  const stay = (from: SimTime): { leave: SimTime; stays?: true } => (foughtFor(target) ? { leave: from + LANDING_STAY_SECONDS } : { leave: from, stays: true })
+  let weighing = weigh(state, world, { ...what, from: taskForce.position, way: [taskForce.position, ...taskForce.route, at], arrive, ...stay(arrive) })
   // An hour sooner or later can bring another evening within his search: only what is now believed of him turns it back,
   // so it is weighed for the hour it sailed for too.
   const home = world.data.bases[mission.home]?.position
-  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, way: wayOf(state, world, side, home, at), arrive: mission.arrive, leave: mission.arrive + LANDING_STAY_SECONDS })
+  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, way: wayOf(state, world, side, home, at), arrive: mission.arrive, ...stay(mission.arrive) })
   return weighing.go ? undefined : `${weighing.why.charAt(0).toLowerCase()}${weighing.why.slice(1, -1)}`
 }
 
@@ -1508,6 +1512,14 @@ export function timedSpeed(time: number, to: Position, nmi: number, full: number
   return full
 }
 
+/** Whether a force on its way in to a port of its side's that nobody fights for has the oil to get there, and on to the nearest with oil: it has no need of enough to go back. */
+function makesPort(state: SimState, world: World, taskForce: TaskForce, baseId: string, short: (nmi: number) => boolean): boolean {
+  const base = state.bases.find(each => each.id === baseId && each.side === taskForce.side && !foughtFor(each))
+  const at = world.data.bases[baseId]?.position
+  const oil = base && at && nearestOilBase(state, world, taskForce.side, at)
+  return at !== undefined && oil !== undefined && !short(wayLeft(taskForce, at) + oil.nmi)
+}
+
 /** How far a force has still to steam along its route to a place. */
 export function wayLeft(taskForce: TaskForce, to: Position): number {
   if (taskForce.route.length === 0) return distanceNmi(taskForce.position, to)
@@ -1563,11 +1575,12 @@ export function hourOfMissions(state: SimState, world: World): void {
     const toHome = homeAt ? distanceNmi(taskForce.position, homeAt) : 0
     // Time to turn back: a ship of it has only just the fuel to get home, with the margin its admiral keeps (`doc/admirals.md`).
     const margin = doctrineOf(state, world, taskForce).homeMargin
-    const low = !taskForce.cargo?.oilTons && taskForce.shipIds.some(id => {
+    const short = (nmi: number): boolean => taskForce.shipIds.some(id => {
       const ship = index.get(id)
       const shipClass = classOf(data, id)
-      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < toHome * margin
+      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < nmi * margin
     })
+    const low = !taskForce.cargo?.oilTons && short(toHome) && !(mission.kind === 'reinforce' && makesPort(state, world, taskForce, mission.base, short))
     // Within a day or two of the place, a run or a covering force is timed to arrive by night or by day, as its admiral inclines.
     const timeArrival = (to: Position, within: number, ceiling: number): void => {
       if (mission.kind !== 'cover' && mission.kind !== 'reinforce') return

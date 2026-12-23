@@ -5,7 +5,7 @@ import { timeOfDate } from '../data/check.ts'
 import { carries } from '../data/lift.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { BUILDERS } from '../land/fields.ts'
-import { classOf } from '../logistics/fuel.ts'
+import { classOf, rangeNmi } from '../logistics/fuel.ts'
 import { dangersOf } from '../logistics/routing.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
@@ -17,7 +17,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength, dayOfEstimates } from './estimate.ts'
 import { weigh } from './risk.ts'
 import { plannedFor } from './redeploy.ts'
-import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, hourOfWaitingLandings, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
+import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, hourOfWaitingLandings, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce, weighPassage } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -522,6 +522,33 @@ describe('troopships', () => {
     state.estimates.allies.groups = [{ at: { ...world.data.bases.efate!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
     hourOfMissions(state, world)
     expect(party!.mission).toEqual({ kind: 'retire', base: 'noumea' })
+  })
+
+  it('go on into a quiet port of their own on the weighing they sailed on, with the oil to get there and not to come back', () => {
+    const [from, to] = [world.data.bases.shanghai!.position, world.data.bases.bangkok!.position]
+    const state = war('allies')
+    // The day the 33rd Division was to sail, with heavy ships at Trincomalee too far off to meet it before it is in port.
+    state.time = timeOfDate('1941-12-29')
+    state.estimates.japan.groups = [{ at: { ...world.data.bases.trincomalee!.position }, types: { battleship: 2, heavyCruiser: 1 }, asOf: state.time, from: 'list' }]
+    expect(weighPassage(state, world, 'japan', from, to, { transport: 1 }, LANDING_KNOTS, 'medium').go).toBe(true)
+    const destroyer = state.ships.find(ship => ship.side === 'japan' && world.data.classes[world.data.ships[ship.id]!.class]!.type === 'destroyer')!
+    const at = { lat: 10, lon: 107.5 }
+    const type = world.data.classes[world.data.ships[destroyer.id]!.class]!
+    const enoughFor = (nmi: number): number => (type.fuel.tons * nmi) / rangeNmi(type, type.fuel.tons, 12)
+    const onWay = (position: Position, fuelTons: number, base = 'bangkok'): TaskForce => {
+      destroyer.fuelTons = fuelTons
+      const force = { id: state.nextId++, side: 'japan', name: 'Relief', position, heading: 0, speedKnots: LANDING_KNOTS, route: [], formation: 'column', shipIds: [destroyer.id], staff: true, outOfFuel: false, cargo: { troops: [{ unitId: 'ija-33rd-division', men: 9000 }], oilTons: 0, suppliesTons: 0, merchants: { 'japanese-transport': 4 } }, mission: { kind: 'reinforce', base, home: 'shanghai', arrive: state.time + 8 * SECONDS_PER_DAY } } as unknown as TaskForce
+      state.taskForces = [force]
+      hourOfMissions(state, world)
+      return force
+    }
+    expect(onWay({ ...from }, type.fuel.tons).mission!.kind).toBe('reinforce')
+    // Off Cochin China, with the oil for Bangkok and on to Saigon, and too little for Shanghai.
+    expect(onWay(at, enoughFor(1500)).mission!.kind).toBe('reinforce')
+    // The same oil turns it back from a port where it would have to lie off a fight.
+    const bangkok = baseOf(state, 'bangkok')
+    bangkok.ashore = { side: 'allies', troops: [{ unitId: '17th-indian-division', men: 5000 }], since: state.time, suppliesTons: 100 }
+    expect(onWay(at, enoughFor(1500)).mission).toMatchObject({ kind: 'retire', base: 'shanghai' })
   })
 
   it('are not turned back by the hour alone, with nothing new believed of the enemy', () => {

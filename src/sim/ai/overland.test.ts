@@ -121,6 +121,28 @@ describe('the staff by road', () => {
     expect(state.marches.some(march => march.from === 'port-swettenham' && march.to === 'penang')).toBe(true)
   })
 
+  it('sends a formation its plan has with an army up to it by road, whether or not more men are wanted there yet', () => {
+    state.time = timeOfDate('1942-01-05')
+    hold('penang', 'japan', 1000)
+    hold('singora', 'japan', 500)
+    hold('kota-bharu', 'japan', 500)
+    hold('bangkok', 'japan', 13_000, 'ija-imperial-guards-division')
+    const march = { id: state.nextId++, side: 'japan' as const, road: roadsFrom(world.data, 'penang').find(road => road.to === 'port-swettenham')!.id, from: 'penang', to: 'port-swettenham', troops: [{ unitId: 'ija-5th-division', men: 13_000 }], suppliesTons: 1000, doneNmi: 5, began: state.time }
+    hold('port-swettenham', 'allies', 1000)
+    // Another army beside it, going elsewhere, is not the one it is wanted with.
+    hold('moulmein', 'allies', 1000)
+    const other = { ...march, id: state.nextId++, road: roadsFrom(world.data, 'bangkok').find(road => road.to === 'moulmein')!.id, from: 'bangkok', to: 'moulmein' }
+    state.marches = [other]
+    dayOfMoves(state, world, 'japan')
+    expect(state.marches).toEqual([other])
+    state.marches = [march, other]
+    dayOfMoves(state, world, 'japan')
+    const up = state.marches.find(each => each.troops.some(troops => troops.unitId === 'ija-imperial-guards-division'))
+    expect(up).toMatchObject({ from: 'bangkok', to: 'singora' })
+    // A guard stays where nobody else would.
+    expect(menOf(at('bangkok').garrison)).toBe(500)
+  })
+
   it('does not strip a base for one that counts for less, and sends what it can spare', () => {
     for (const [id, side] of [['singapore', 'allies'], ['singapore', 'japan']] as const) {
       const enemy = side === 'allies' ? 'japan' : 'allies'

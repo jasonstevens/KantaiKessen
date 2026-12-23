@@ -1379,7 +1379,10 @@ The measurements are in `doc/verification.md`, "By road". What differs from the 
   follow at half his believed strength for thirty days.
 - **At the water** an army too weak alone waits for the men behind, and the boats serve the next.
 - **Formations of the same plan** are shipped behind an army up to 45 days ahead of their day, which is what brings Singapore its other divisions.
-- **Rule 7 weighs the strongest enemy believed at hand,** not the sum of guesses, each a thousand men a transport seen.
+- **Rule 7 weighs the strongest enemy believed at hand,** not the sum of guesses, each 600 men a transport seen, and patrols by road bring each guess a
+  quarter of the way to the truth a day.
 - **A garrison marched out** is found gone after six days.
 - **Rule 6** also holds a formation where the enemy is ashore next door, but not for a place next door joined only by a foot track.
-- **Relief by road** doesn't count the enemy being gone to meet as a threat to the base it leaves.
+- **Relief by road** doesn't count the enemy being gone to meet as a threat to the base it leaves, unless that base counts for
+  more in the score, by its port, than the one it relieves. Then it keeps enough against him too, and against a landing.
+- **Rule 5** has a formation at a base behind march up to the army in the same 45 days as one overseas is shipped in.

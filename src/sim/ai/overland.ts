@@ -103,12 +103,12 @@ export function wayByRoad(state: SimState, world: World, side: Side, from: strin
   }
 }
 
-/** Sends a formation from one base of the side's to another by road, if the way is short enough: whether it went. */
+/** Sends a formation from one base of the side's to another by road, if the way is short enough, all but a guard where nobody else would be left: whether it went. */
 export function moveByRoad(state: SimState, world: World, side: Side, from: BaseState, to: BaseState, unitId: string): boolean {
   const way = wayByRoad(state, world, side, from.id, to.id)
   if (!way || way.days > ROAD_MOVE_DAYS || !allowed(state, side, 'march', to.id, true)) return false
   const name = world.data.groundUnits[unitId]?.name ?? unitId
-  return orderMarch(state, world, side, from, way.road, [unitId], 'march', to, `Marching the ${name} from ${nameOf(world, from.id)} to ${nameOf(world, to.id)}, where it is next wanted.`)
+  return orderMarch(state, world, side, from, way.road, [unitId], 'march', to, `Marching the ${name} from ${nameOf(world, from.id)} to ${nameOf(world, to.id)}, where it is next wanted.`, menOf(from.garrison) > (from.garrison.find(each => each.unitId === unitId)?.men ?? 0) ? 0 : GUARD_MEN)
 }
 
 /** Puts formations on a road and the plan on the list. A rear party of the largest stays where so many men are to be left. */
@@ -309,6 +309,14 @@ export function behindTheArmy(state: SimState, world: World, side: Side, unitId:
   const pocket = new Set([...chain].flatMap(id => roadsFrom(world.data, id).map(road => road.to)).filter(id => baseOf(state, id)?.side === side))
   for (const at of pocket) for (const road of roadsFrom(world.data, at)) if (isOpen(state, side, road)) pocket.add(road.to)
   return [...pocket].flatMap(id => baseOf(state, id) ?? []).filter(base => !foughtFor(base))
+}
+
+/** Of the bases behind an army that is on its way to where a formation is wanted (`behindTheArmy`), the nearest by road that the army is marching from: where a formation at one further back is to march up to. None if it is at such a base already. */
+export function upToTheArmy(state: SimState, world: World, side: Side, from: BaseState, behind: readonly BaseState[], unitId: string): BaseState | undefined {
+  const chain = beyond(state, world, side, nextStation(state, world, unitId, FOLLOW_UP_SECONDS) ?? '')
+  const faces = (base: BaseState): boolean => roadsFrom(world.data, base.id).some(road => { const next = baseOf(state, road.to); return next !== undefined && chain.has(next.id) && marchingOn(state, side, next) })
+  if (faces(from)) return undefined
+  return behind.filter(faces).flatMap(base => { const way = wayByRoad(state, world, side, from.id, base.id); return way ? [{ base, days: way.days }] : [] }).sort((a, b) => a.days - b.days || a.base.id.localeCompare(b.base.id))[0]?.base
 }
 
 /** Once a day, where the staff moves a side's troops, before its ships are given anything to do. */
