@@ -374,12 +374,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const held = state.flights.some(flight => isHeld(flight) && first !== undefined && homeKey(flight.home) === homeKey(first.home))
       const pace = strikePace(deckOf(from), parts, 'strike', held)
       const bombs = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds)
-      // A field's torpedoes take time to put on: where that would bring the strike there after dark, it is bombs.
+      // A field's torpedoes take time to put on: where that would bring them there after dark, they take bombs.
       const arms = armsFor(state, world, from, command.squadrons, contact.estimate)
       const later = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds + arms.seconds)
-      const torpedoes = arms.torpedoes && (arms.seconds === 0 || sunAltitude(state.time + pace.deckSeconds + arms.seconds + (distanceNmi(from.position, later) / pace.knots) * 3600, later) > 0)
-      const position = torpedoes ? later : bombs
-      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, torpedoes, target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
+      const inTime = arms.torpedoes && (arms.seconds === 0 || sunAltitude(state.time + pace.deckSeconds + arms.seconds + (distanceNmi(from.position, later) / pace.knots) * 3600, later) > 0)
+      const position = inTime ? later : bombs
+      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, ...(arms.torpedoes && { torpedoes: inTime ? 'all' as const : 'atHand' as const }), target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderTransfer': {

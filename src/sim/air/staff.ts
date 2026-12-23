@@ -1,4 +1,4 @@
-import { armsFor } from './torpedoStock.ts'
+import { type TorpedoesFor, armsFor } from './torpedoStock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { lookFound } from '../intel/looks.ts'
@@ -226,14 +226,14 @@ function slowest(state: SimState, world: World, parts: readonly FlightPart[]): n
  * The strike a home would send at a contact and where: who goes settles how fast it flies and how long the deck takes,
  * which move the aim, which settles who reaches it. Nothing if none can, or it would get there after sunset.
  */
-function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean): { parts: FlightPart[]; at: Position; torpedoes: boolean } | undefined {
-  // A field's torpedoes take time to put on: where that would lose the day, or the target, it is bombs.
+function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean): { parts: FlightPart[]; at: Position; torpedoes?: TorpedoesFor } | undefined {
+  // Level bombers' torpedoes take time to put on: where that would lose the day, or the target, they take bombs.
   const all = strikeParts(ready, distanceNmi(info.position, contact.position), 0)
   const arms = armsFor(state, world, info, all, contact.estimate)
   const withTorpedoes = arms.torpedoes ? strikeReaching(state, world, info, ready, contact, held, arms.seconds) : undefined
-  if (withTorpedoes) return { ...withTorpedoes, torpedoes: true }
+  if (withTorpedoes) return { ...withTorpedoes, torpedoes: 'all' }
   const strike = strikeReaching(state, world, info, ready, contact, held, 0)
-  return strike && { ...strike, torpedoes: false }
+  return strike && { ...strike, ...(arms.torpedoes && { torpedoes: 'atHand' }) }
 }
 
 /** The strike that would reach a contact by day, leaving so much later than its deck or field would have it. */
@@ -393,7 +393,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       const free = withHeld(state, world, ready, ours, true)
       const strike = aimedStrike(state, world, info, holdsTorpedoes(state, world, home, info, best) ? withoutTorpedoes(free) : free, best, ours.some(isHeld))
       if (strike) {
-        planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, torpedoes: strike.torpedoes, target: { taskForceId: best.taskForceId, position: strike.at, ...(hasCarriers(best.estimate) && { carriers: true }) }, staff: true })
+        planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, ...(strike.torpedoes && { torpedoes: strike.torpedoes }), target: { taskForceId: best.taskForceId, position: strike.at, ...(hasCarriers(best.estimate) && { carriers: true }) }, staff: true })
         return threatened
       }
     }

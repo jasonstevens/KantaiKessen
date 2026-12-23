@@ -89,6 +89,11 @@ describe('a strike on ships from a field', () => {
     const flights = strike(state, 'japan', contact)
     expect(armed(flights, 'torpedoes')).toBe(60)
     expect(armed(flights, 'bombs')).toBe(21)
+    // Those with bombs don't wait for them.
+    const [bombers, torpedoPlanes] = flights
+    expect(flights).toHaveLength(2)
+    expect(armed([bombers!], 'torpedoes')).toBe(0)
+    expect(bombers!.phaseEnds).toBeLessThan(torpedoPlanes!.phaseEnds! - 3600)
     expect(Math.max(...flights.map(flight => flight.phaseEnds ?? 0)) - state.time).toBeGreaterThanOrEqual(TORPEDO_SECONDS)
     expect(stock(state, 'saigon')).toBe(1)
   })
@@ -108,6 +113,16 @@ describe('a strike on ships from a field', () => {
     expect(of('singapore')).toBe(12)
     expect(of('kota-bharu')).toBe(6)
     expect(of('kuantan')).toBe(0)
+  })
+
+  it('keeps a torpedo plane no longer than its own arming, and dive bombers not at all', () => {
+    const { state, contact } = setup({ side: 'allies', field: 'midway', time: timeFromGmt(1942, 6, 4, 18, 0), squadrons: [['VMSB-241', 'sbd-3', 16, 'green'], ['VT-8 detachment', 'tbf-1', 6, 'green'], ['69th Bombardment Squadron', 'b-26', 4, 'green']], enemy: ['akagi'], types: { fleetCarrier: 1 }, bearing: 320, nmi: 150 })
+    const flights = strike(state, 'allies', contact)
+    const kept = (aircraft: string): number => flights.find(flight => flight.parts.some(part => state.squadrons.find(each => each.id === part.squadronId)?.aircraft === aircraft))!.phaseEnds! - state.time
+    expect(armed(flights, 'torpedoes')).toBe(10)
+    expect(kept('tbf-1')).toBeLessThan(3600)
+    expect(kept('sbd-3')).toBeLessThan(3600)
+    expect(kept('b-26')).toBe(TORPEDO_SECONDS)
   })
 
   it('uses the field\'s torpedoes up, and they are made up in a month', () => {

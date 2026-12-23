@@ -336,8 +336,10 @@ arm had no torpedo aircraft (*Proceedings*, 1950). The 22nd Bombardment Group's 
 - **Used and made up.** Torpedoes flown off are gone, those brought back are not, and the full stock is made up in 30 days (judgement).
 - **The target** (`worthTorpedoes`): a force reported with a cruiser or better, or three merchantmen; or three ships or more of unknown type. Never destroyers and smaller alone.
   Every recorded attack fits; the threes are judgement.
-- **The time**: two hours to have torpedoes on, bombs taken off or not. On 9 December 1941 the 22nd Air Flotilla had the report about 16:00
-  while loading bombs, and was not ready till 18:00 [N77]. Where a strike would then arrive after dark, it goes with bombs. Aircraft held ready at a field have
+- **The time**: two hours for a level bomber to have a torpedo on in place of the bombs it ordinarily carries. On 9 December 1941 the 22nd Air Flotilla had the report about 16:00
+  while loading bombs, and was not ready till 18:00 [N77]. Where
+  they would then arrive after dark, they go with bombs. The rest of the strike doesn't wait for them, but goes first, as the bombers did against Repulse. A torpedo plane (Vildebeest, Avenger, B5N)
+  needs no longer than for any strike (judgement). Aircraft held ready at a field have
   torpedoes on where ships worth them have been reported in reach since the day before.
 - **Who gets them**: the largest squadrons first, by sections of three; the rest of the strike goes with bombs, as at Force Z.
 

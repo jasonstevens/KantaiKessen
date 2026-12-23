@@ -15,7 +15,7 @@ import type { Flight, FlightPart } from './types.ts'
  */
 
 /**
- * Putting torpedoes on a field's aircraft takes this long, bombs taken off for them or not: the 22nd Air Flotilla, loading
+ * Putting torpedoes on a field's level bombers in place of the bombs they ordinarily carry takes this long: the 22nd Air Flotilla, loading
  * bombs for Singapore when Force Z was reported to it at about 16:00 on 9 December 1941, was ready at about 18:00.
  */
 export const TORPEDO_SECONDS = 2 * 3600
@@ -98,16 +98,36 @@ export function drawTorpedoes(state: SimState, world: World, flight: Flight, bac
   base.torpedoesDrawn = { count: Math.max(0, drawn(state, info, establishmentOf(state, world, info)) + (back ? -count : count)), asOf: state.time }
 }
 
-/** How a strike from a field on a reported force would be armed: whether any of it takes torpedoes, and how much longer than the usual arming that keeps it. */
+/** Torpedoes for a field's strike: for all it has them for, or only for those that need no longer to put on than the strike's own arming. */
+export type TorpedoesFor = 'all' | 'atHand'
+
+/** Whether a type takes the two hours: one that ordinarily carries bombs. A torpedo plane is armed with one as it would be for any strike. */
+const exchanges = (aircraft: Aircraft | undefined): boolean => aircraft?.role !== 'torpedoBomber'
+
+/** How a field shares its torpedoes among a strike's aircraft, by section, the largest squadrons first: how many of each part take them. `on`: how many of a squadron have them on already. */
+function shareOut(state: SimState, world: World, parts: readonly FlightPart[], stock: number, on: (squadronId: number) => number, which: TorpedoesFor): Map<FlightPart, number> {
+  const shares = new Map<FlightPart, number>()
+  let left = stock
+  for (const part of parts.toSorted((a, b) => b.count - a.count)) {
+    const aircraft = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']
+    if (!takesTorpedoes(aircraft)) continue
+    const most = which === 'all' || !exchanges(aircraft) ? part.count : Math.min(part.count, on(part.squadronId))
+    const count = left >= most ? most : Math.floor(left / SECTION) * SECTION
+    shares.set(part, count)
+    left -= count
+  }
+  return shares
+}
+
+/** How a strike from a field on a reported force would be armed: whether there are torpedoes for it, and how much longer than its own arming having them all on takes. */
 export function armsFor(state: SimState, world: World, info: HomeInfo, parts: readonly FlightPart[], estimate: Estimate): { torpedoes: boolean; seconds: number } {
-  const none = { torpedoes: false, seconds: 0 }
-  if (info.kind !== 'base' || !worthTorpedoes(estimate)) return none
-  const able = parts.reduce((sum, part) => sum + (takesTorpedoes(world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']) ? part.count : 0), 0)
-  if (able === 0) return none
-  let on = 0
-  for (const flight of state.flights) if (flight.hold && 'baseId' in flight.home && flight.home.baseId === info.base.id) on += torpedoesOn(flight)
-  const left = Math.min(able, on + torpedoesAt(state, world, info))
-  return left < SECTION ? none : { torpedoes: true, seconds: on >= Math.min(able, left - (left % SECTION)) ? 0 : TORPEDO_SECONDS }
+  if (info.kind !== 'base' || !worthTorpedoes(estimate)) return { torpedoes: false, seconds: 0 }
+  const held = state.flights.filter(flight => flight.hold && 'baseId' in flight.home && flight.home.baseId === info.base.id)
+  const on = (squadronId: number): number => held.reduce((sum, flight) => sum + flight.parts.reduce((more, part) => more + (part.squadronId === squadronId && part.arms === 'torpedoes' ? part.count : 0), 0), 0)
+  const stock = torpedoesAt(state, world, info) + held.reduce((sum, flight) => sum + torpedoesOn(flight), 0)
+  const shares = [...shareOut(state, world, parts, stock, on, 'all')].filter(([, count]) => count > 0)
+  const waits = shares.some(([part, count]) => count > on(part.squadronId) && exchanges(world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']))
+  return { torpedoes: shares.length > 0, seconds: waits ? TORPEDO_SECONDS : 0 }
 }
 
 /** Whether a field's aircraft held ready for ships stand with torpedoes on: where ships worth them have been reported in their reach since the day before. */
@@ -121,31 +141,25 @@ export function holdsTorpedoes(state: SimState, world: World, info: HomeInfo, pa
 }
 
 /**
- * Gives a field's strike its weapons, by the section: torpedoes as far as they go, the largest squadrons first, and bombs for
- * the rest. `held`: the aircraft that stood ready, with what was on them. What has to be put on or taken off keeps the strike.
+ * Gives a field's strike its weapons: torpedoes as far as they go, and bombs for the rest. `held`: the aircraft that stood
+ * ready, with what was on them. Returns those that wait to have bombs taken off for torpedoes: the others needn't.
  */
-export function armAshore(state: SimState, world: World, info: HomeInfo, flight: Flight, torpedoes: boolean, held: readonly Held[], armSeconds: number): void {
-  if (info.kind !== 'base') return
-  const able = (part: FlightPart): boolean => takesTorpedoes(world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? ''])
-  if (!flight.parts.some(able)) return
-  let left = torpedoes ? torpedoesAt(state, world, info, flight) : 0
-  let wait = 0
-  const given = new Map<FlightPart, number>()
-  for (const part of flight.parts.filter(able).toSorted((a, b) => b.count - a.count)) {
-    const count = left >= part.count ? part.count : Math.floor(left / SECTION) * SECTION
-    given.set(part, count)
-    left -= count
-    const on = held.reduce((sum, each) => sum + (each.squadronId === part.squadronId && each.arms === 'torpedoes' ? each.count : 0), 0)
-    if (count > on) wait = Math.max(wait, TORPEDO_SECONDS)
-    else if (on > count && part.count > held.reduce((sum, each) => sum + (each.squadronId === part.squadronId && each.arms !== 'torpedoes' ? each.count : 0), 0) + count) wait = Math.max(wait, REARM_FACTOR * armSeconds)
-  }
+export function armAshore(state: SimState, world: World, info: HomeInfo, flight: Flight, torpedoes: TorpedoesFor | undefined, held: readonly Held[], armSeconds: number): FlightPart[] {
+  if (info.kind !== 'base') return []
+  const heldWith = (squadronId: number, arms: FlightPart['arms']): number => held.reduce((sum, each) => sum + (each.squadronId === squadronId && each.arms === arms ? each.count : 0), 0)
+  const shares = shareOut(state, world, flight.parts, torpedoes ? torpedoesAt(state, world, info, flight) : 0, id => heldWith(id, 'torpedoes'), torpedoes ?? 'all')
+  if (shares.size === 0) return []
+  const waiting: FlightPart[] = []
+  let change = 0
   flight.parts = flight.parts.flatMap((part): FlightPart[] => {
-    const count = given.get(part)
+    const count = shares.get(part)
     if (count === undefined) return [part]
-    return [
-      ...(count > 0 ? [{ ...part, count, arms: 'torpedoes' as const }] : []),
-      ...(part.count > count ? [{ ...part, count: part.count - count, arms: 'bombs' as const }] : []),
-    ]
+    const [withTorpedoes, withBombs] = [{ ...part, count, arms: 'torpedoes' as const }, { ...part, count: part.count - count, arms: 'bombs' as const }]
+    if (count > heldWith(part.squadronId, 'torpedoes') && exchanges(world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? ''])) waiting.push(withTorpedoes)
+    // Torpedoes taken off for bombs: as a carrier's are.
+    if (withBombs.count > 0 && heldWith(part.squadronId, 'torpedoes') > count) change = REARM_FACTOR * armSeconds
+    return [withTorpedoes, withBombs].filter(each => each.count > 0)
   })
-  if (wait > 0) flight.phaseEnds = Math.max(flight.phaseEnds ?? state.time, state.time + wait)
+  if (change > 0) flight.phaseEnds = Math.max(flight.phaseEnds ?? state.time, state.time + change)
+  return waiting
 }

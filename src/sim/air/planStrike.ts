@@ -6,7 +6,7 @@ import { type FlightPlan, armSeconds, planFlight } from './flights.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, LOOSE_SECONDS, loadFor, readyWith, takeHeld } from './readiness.ts'
 import { type HomeInfo, flightCount, homeInfo, homeKey, squadronOf } from './squadrons.ts'
-import { armAshore, holdsTorpedoes } from './torpedoStock.ts'
+import { TORPEDO_SECONDS, type TorpedoesFor, armAshore, holdsTorpedoes } from './torpedoStock.ts'
 import type { Flight, FlightPart, Load } from './types.ts'
 import { deckload } from './wind.ts'
 
@@ -15,8 +15,8 @@ import { deckload } from './wind.ts'
  * and by her navy's practice its deckloads go off each alone, together, or with the other carriers' of her force.
  */
 
-/** `torpedoes`: whether a field's aircraft that can carry them take what torpedoes it has (`armsFor`). */
-type StrikePlan = FlightPlan & { mission: 'baseAttack' | 'strike'; torpedoes?: boolean }
+/** `torpedoes`: which of a field's aircraft that can carry them take what torpedoes it has (`armsFor`): none if left out. */
+type StrikePlan = FlightPlan & { mission: 'baseAttack' | 'strike'; torpedoes?: TorpedoesFor }
 
 /** A squadron's aircraft and what they do. */
 type Kind = FlightPart & { role: AircraftRole }
@@ -121,12 +121,43 @@ export function planStrike(state: SimState, world: World, side: Side, plan: Stri
   else {
     const before = held.map(each => ({ ...each }))
     const info = first && homeInfo(state, world, first.home)
-    for (const flight of flights) {
+    for (const flight of [...flights]) {
       if (held.length > 0) armFromHeld(state, world, flight, held, load)
-      if (info && plan.mission === 'strike') armAshore(state, world, info, flight, plan.torpedoes === true, before, armSeconds('torpedoBomber', 'strike'))
+      if (!info || info.kind !== 'base' || plan.mission !== 'strike') continue
+      const waiting = armAshore(state, world, info, flight, plan.torpedoes, before, armSeconds('torpedoBomber', 'strike'))
+      const later = sendLater(state, world, side, plan, flight, waiting)
+      if (later) flights.push(later)
     }
   }
   return flights
+}
+
+/**
+ * A field's bombers don't wait for those that are having torpedoes put on: they go first, as the bombers of 10 December 1941
+ * were over the Repulse before any torpedo plane. Returns the flight that follows, with its share of the fighters, or nothing where the strike goes as one.
+ */
+function sendLater(state: SimState, world: World, side: Side, plan: StrikePlan, flight: Flight, waiting: readonly FlightPart[]): Flight | undefined {
+  if (waiting.length === 0) return undefined
+  const kinds = kindsOf(state, world, flight.parts)
+  const bombers = kinds.filter(part => part.role !== 'fighter').reduce((sum, part) => sum + part.count, 0)
+  const share = waiting.reduce((sum, part) => sum + part.count, 0) / Math.max(1, bombers)
+  const ready = state.time + TORPEDO_SECONDS
+  if (share >= 1) {
+    flight.phaseEnds = Math.max(flight.phaseEnds ?? ready, ready)
+    return undefined
+  }
+  const escort = kinds.filter(part => part.role === 'fighter').map(({ squadronId, count }) => ({ squadronId, count: Math.floor(count * share) })).filter(part => part.count > 0)
+  const whole = flight.parts
+  flight.parts = whole.filter(part => !waiting.includes(part)).map(part => ({ ...part, count: part.count - (escort.find(each => each.squadronId === part.squadronId)?.count ?? 0) })).filter(part => part.count > 0)
+  const later = planFlight(state, world, side, { ...plan, parts: [...waiting, ...escort] })
+  if (typeof later === 'string') {
+    flight.parts = whole
+    flight.phaseEnds = Math.max(flight.phaseEnds ?? ready, ready)
+    return undefined
+  }
+  later.parts = later.parts.map(part => (waiting.some(each => each.squadronId === part.squadronId) ? { ...part, arms: 'torpedoes' as const } : part))
+  later.phaseEnds = Math.max(later.phaseEnds ?? ready, ready)
+  return later
 }
 
 /** A strike's flights as they are cut, each armed from cold. */
@@ -180,6 +211,6 @@ export function holdStrike(state: SimState, world: World, side: Side, parts: Fli
   const credit = [...held, ...before.map(each => ({ ...each }))]
   const were = credit.map(each => ({ ...each }))
   if (credit.length > 0) armFromHeld(state, world, flight, credit, load)
-  if (load === 'ships') armAshore(state, world, info, flight, holdsTorpedoes(state, world, info, flight.parts), were, armSeconds('torpedoBomber', 'strike'))
+  if (load === 'ships' && armAshore(state, world, info, flight, holdsTorpedoes(state, world, info, flight.parts) ? 'all' : undefined, were, armSeconds('torpedoBomber', 'strike')).length > 0) flight.phaseEnds = Math.max(flight.phaseEnds ?? 0, state.time + TORPEDO_SECONDS)
   return flight
 }
