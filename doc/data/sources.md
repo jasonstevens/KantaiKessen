@@ -1006,6 +1006,7 @@ or protected tanks, as TAIC found.
   - **Sourced:** what each country sent in 1942 (1943 for the Philippines, Malaya and the East Indies), the sum the home ports use, and the oil the
     country used beside the Navy, by its share of the needs. **Judgement:** which port stands for which part of a country, how the use is shared
     among the home ports, and the rate each unloads at (`fix: "estimated"`).
+    The seven home ports' own `suppliesPerDay`, from memory, are gone: what the forces draw there is part of that use.
 - **Base oil and supplies** (the rest of `oil` and `suppliesPerDay`): from memory, with no source open: UNSURE. They
   are still so on 22 December 2026. They are of the right order (Palembang's fields far above Tarakan's, Pearl
   Harbor's tank farm) and no better.

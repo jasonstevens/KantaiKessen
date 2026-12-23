@@ -1805,17 +1805,48 @@ One December war in three goes badly for Japan with the trade and without it, in
 | Ships at sea on an average day of the last month | 24 | 145 | |
 | Standing on all losses at the end | 118 | 136 | |
 
-**Time.** `scripts/headless.ts`, seed 1, on main at `9632b5ce`, in billions of instructions, which other work on the machine doesn't change: 4 days from December 1941 413 before and 418 after; 6 days
-from June 1942 451 and 497. Long wars took no more time from December, and 35 to 45% more from June (timed beside other work), where a fifth of the ships had been at sea before. Half of what the trade first
-cost was the staff steering its ships round typhoons afresh every hour; that is now every third hour, and the trade waits in port. The rest is more forces to move, to look for and to route.
+**After the shelter and the stores counted once** (evening of 23 December, on main at `298376c8`; seed 1). Convoys lie in port for a typhoon (`doc/ai.md`, "Typhoons"), and what the
+forces draw at a home port is part of what its country uses (`doc/simulation/logistics.md`):
+
+| | December 1941, 150 days | June 1942, 300 days |
+| --- | --- | --- |
+| Japanese merchant ships at sea, on an average day of the last month | 158 | 138 |
+| The same, the busiest month | 158 | 176, September (163 in seed 2); it was about 230 |
+| Supplies at home at the end, million tons, from 4.0 | 1.5 | 3.4 |
+| Oil the same way, from 5.1 and 5.3 | 3.8 | 4.9 |
+| Landed at home a day, Hokkaido's not counted, the last month: supplies, thousand tons | 36 | 54 |
+| Japanese merchant ships lost, and to submarines | 109, 30 | 202, 136 |
+| The same to submarines, thousand gross tons | 183 | 733 |
+| Allied boats lost | 4 | 0 |
+
+Run on to 3 November 1942, the December war's home stores stop falling by August at about 1.4 million tons, two thirds of them coal waiting in Hokkaido. The cargo ports of Honshu then live from day to day. Truk,
+Rabaul and Singapore held as much as in the June war.
+
+**Time**, whole wars, seed 1, against main at `298376c8`; instructions are not changed by other work on the machine, processor time is:
+
+| | Main | With the trade |
+| --- | --- | --- |
+| June 1942, 300 days, thousand million instructions | 12,051 | 12,122 |
+| The same, seconds of processor time | 923 | 994 |
+| December 1941, 150 days, thousand million instructions | 8,713 | 8,062 |
+| The same, seconds | 638 | 613 |
+
+It had been 58% more processor time for the June war. What it was, by a profile of the first 110 days of it, of 210 seconds more than main:
+
+- **100 of steering round typhoons.** Each ship turned away had up to six ways searched for every third hour, for weeks. The shelter ended it.
+- **45 of ways between ports.** Each is searched for once in a war and kept, and the trade asks for more of them. A saved war searches again, about 25 seconds in its first week.
+- **The rest is more forces** to move, to look for and to route.
+
+Two savings change nothing (the state's hash is the same after 30 days of both wars and 10 from day 100): sightings are looked for only among what is near (`world/nearby.ts`), and the last 2,000
+ways found are kept. They took 7% off the first 30 days of the December war, and would help main alone too: against main with them the trade costs that much more
+than the table shows.
 
 **Still wrong**
 
-- Home stores rise, from 4.0 to 7.2 million tons in 300 days, where Japan's iron ore in store fell. The home ports' 26,000 tons a day of war stores are from memory, come from nothing, and are not
-  taken from what is landed.
+- Landings in the first five months are 38,000 tons a day where 53,000 are used, most of Japan's ships being with its forces, so the December war opens with home stores falling fast. That iron ore in store
+  fell in 1942 is recorded; how fast all stores did was not found.
+- When a home port is empty its country has taken all, and the forces have none there. Neither goes first by any order.
 - Ore and coal count as supplies, so a resource port's garrison can live on what waits there.
-- Ships at sea rise to about 230 in September and October 1942 in all three seeds. In the one looked at a typhoon in the East China Sea had turned dozens away, and some then went home the long
-  way round Japan. History's lay in port till it had passed.
 - Kyushu's coal and the Army's and Navy's own traffic are not sailed.
 
 ### Bases (22 December 2026)

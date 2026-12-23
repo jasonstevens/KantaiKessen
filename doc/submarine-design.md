@@ -870,6 +870,8 @@ and their sources in `doc/data/sources.md`. What differs from the above, all Cla
   chart, since ore is no use as stores to a garrison; and no garrison is sent it.
 - **An oil field taken from the enemy is a year coming back to all it gave**, in a straight line, by the East Indies'
   recorded output. The design had them give all of it from the day they fell.
+- **What the forces draw at a home port counts in the country's use.** Until this the home ports' war stores (26,000 tons a day, from
+  memory) were made from nothing beside it.
 - Of 4.12, `shipsPerSailing` is built, for the forces' convoys too, with the added days for Japan. `huntPasses` belongs to
   the hunt, which isn't built, and small craft with depth charges don't sail with convoys.
 
