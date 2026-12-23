@@ -9,7 +9,7 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { anotherWay, carrierGroups, carrierPracticeFor, fitForPassage, fitForward, flyingFrom, groupsWanted, screenFor, standClear } from './massing.ts'
 import type { Weighing } from './risk.ts'
-import { raidHarbour, standOff } from './theatre.ts'
+import { dayOfTheatre, raidHarbour, standOff } from './theatre.ts'
 
 const world = loadWorld()
 const at = (baseId: string): Position => world.data.bases[baseId]!.position
@@ -144,5 +144,19 @@ describe('massing carriers', () => {
       expect(raids(1, 2, false)).toEqual({ comes: false, sent: false, plan: undefined })
       expect(raids(6, 0, false)).toEqual({ comes: false, sent: false, plan: undefined })
     }
+  })
+
+  it('is weighed a fortnight after the war opens or the last raid, not before', () => {
+    const sent = (days: number): boolean => {
+      const state = massed('allies', '1944-02-10', 'espiritu-santo', 6, 40)
+      Object.assign(state.bases.find(each => each.id === 'espiritu-santo')!, { side: 'allies', oilTons: 200_000, shipping: { 'american-tanker': 4 } })
+      state.squadrons = state.squadrons.filter(each => 'shipId' in each.home)
+      Object.assign(state.estimates.allies, { fields: {}, groups: [{ at: at('truk'), baseId: 'truk', types: { battleship: 2 }, asOf: state.time, from: 'lastSeen' }] })
+      expect(state.lastRaid).toEqual({ allies: state.startTime, japan: state.startTime })
+      state.lastRaid.allies = state.time - days * 86400
+      dayOfTheatre(state, world)
+      return state.taskForces.some(each => each.mission?.kind === 'raid' && each.mission.base === 'truk')
+    }
+    expect([sent(13), sent(14)]).toEqual([false, true])
   })
 })
