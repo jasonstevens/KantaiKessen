@@ -379,10 +379,10 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     }
     return sum
   }
-  /** How near a place is to all the side means to take next. */
-  const nextTo = (at: Position): number => next.reduce((sum, each) => sum + Math.max(0, 1 - distanceNmi(at, each) / NEXT_NMI), 0)
   // The landings that wait for ships or for cover: carriers lie where they can go with one.
   const waiting = state.plans.flatMap(plan => (plan.side === side && plan.kind === 'landing' && plan.standing === 'held' && state.time - plan.renewed < 2 * SECONDS_PER_DAY && (plan.weighing?.wantsShips || plan.weighing?.wantsAir) ? (data.bases[plan.base]?.position ?? []) : []))
+  /** How near a place is to what carriers are wanted for next: the landings that wait for them, or with none waiting all the side means to take. */
+  const nextTo = (at: Position): number => (waiting.length > 0 ? waiting : next).reduce((sum, each) => sum + Math.max(0, 1 - distanceNmi(at, each) / NEXT_NMI), 0)
   const work = (at: Position): number => (waiting.length === 0 || waiting.some(each => distanceNmi(at, each) <= CARRIERS_FROM_NMI) ? 1 : NO_WORK_SHARE)
   const clear = outOfReach(state, world, side)
   const clearOfFleet = outOfReach(state, world, side, true)

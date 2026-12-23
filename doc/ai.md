@@ -502,7 +502,7 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   reached by way of the nearest fleet base. They go together, a group or more with at least half its screen; fewer than a group
   only with all of theirs. Those short of one wait for the destroyers they are sent. A passage of more than 800 miles is by a point off the usual way, up to 15% of its length to
   either side by lot, where that is no more dangerous. A base that has grown and is near what the side means to take next comes before any other:
-  each aim due within 30 days counts one, less for the further off and nothing at 1,200 miles, and carriers go up to the base with the most, a fleet base before a harbour, when that is 0.15 or more (one aim 1,000 miles off)
+  each landing held for want of ships or aircraft, or with none held each aim due within 30 days, counts one, less for the further off and nothing at 1,200 miles, and carriers go up to the base with the most, a fleet base before a harbour, when that is 0.15 or more (one aim 1,000 miles off)
   and twice what their own port has, if it is as safe and has the oil (23 December 2026). Carriers are kept at no anchorage: none has the oil. One that has become
   a base for the fleet (`simulation/logistics.md`, "Bases that grow") is a port like any other once its convoys have been in: Majuro, Eniwetok, Manus, Ulithi, Tawi-Tawi, Lingga. Each navy keeps to its own command's ports: the American carriers
   to American, Australian and New Zealand ones, the British to British, Dutch, Australian and New Zealand ones.
