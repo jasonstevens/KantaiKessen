@@ -13,5 +13,5 @@ const world = loadWorld()
 for (const passing of PASSING) {
   const t = passingBench(world, passing, passes, 1, from)
   const share = (part: number, whole: number): string => `${((100 * part) / Math.max(1, whole)).toFixed(0)}%`
-  console.log(`${passing.name}: found over ${t.foundNmi.toFixed(1)} nmi, fired on over ${t.firedOnNmi.toFixed(1)}; of those found ${share(t.firedOn, t.found)} fired on, ${(t.attacks / Math.max(1, t.firedOn)).toFixed(1)} times; ${share(t.hits + t.duds, t.fired)} of torpedoes hit, ${t.duds} of them duds, and ${share(t.withHit, t.attacks)} of attacks; boats lost in ${share(t.boatsLost, t.firedOn)} of attacks`)
+  console.log(`${passing.name}: found over ${t.foundNmi.toFixed(1)} nmi, fired on over ${t.firedOnNmi.toFixed(1)}; of those found ${share(t.firedOn, t.found)} fired on, ${(t.attacks / Math.max(1, t.firedOn)).toFixed(1)} times; ${share(t.hits + t.duds, t.fired)} of torpedoes hit, ${t.duds} of them duds, and ${share(t.withHit, t.attacks)} of attacks; ${t.hunts} hunts, ${share(t.byHunters, t.hunts)} of which sank her; ${t.boatsLost - t.byHunters} boats lost otherwise`)
 }

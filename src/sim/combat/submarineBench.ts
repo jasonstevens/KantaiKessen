@@ -37,7 +37,10 @@ export interface PassingTally {
   duds: number
   withHit: number
   attacks: number
+  hunts: number
   boatsLost: number
+  /** Of those, sunk by the ships that hunted her. */
+  byHunters: number
 }
 
 /** The forces pass no further off than this. */
@@ -87,7 +90,7 @@ export function submarineSeconds(state: SimState, world: World, seconds: number)
 
 /** So many passes of a force by a boat, by day and by night in turn. */
 export function passingBench(world: World, passing: PassingForce, passes: number, seed = 1, from = '1941-12-08'): PassingTally {
-  const tally: PassingTally = { passes: 0, foundNmi: 0, firedOnNmi: 0, found: 0, firedOn: 0, fired: 0, hits: 0, duds: 0, withHit: 0, attacks: 0, boatsLost: 0 }
+  const tally: PassingTally = { passes: 0, foundNmi: 0, firedOnNmi: 0, found: 0, firedOn: 0, fired: 0, hits: 0, duds: 0, withHit: 0, attacks: 0, hunts: 0, boatsLost: 0, byHunters: 0 }
   const state = createWar(world, '1941-12-08', seed)
   const side = passing.boat.side === 'japan' ? 'allies' : 'japan'
   const make = (id: number, of: Side, ids: string[]): TaskForce => ({ id, side: of, name: `Force ${id}`, position: { ...SEA }, heading: 0, speedKnots: 10, shipIds: ids, outOfFuel: false, route: [] })
@@ -140,6 +143,8 @@ export function passingBench(world: World, passing: PassingForce, passes: number
       tally.passes++
       if (events.some(event => event.kind === 'approach')) tally.found++
       if (events.some(event => event.kind === 'lost')) tally.boatsLost++
+      if (events.some(event => event.kind === 'lost' && (event.by === 'depth charged' || event.by === 'forced up'))) tally.byHunters++
+      tally.hunts += events.filter(event => event.kind === 'hunt').length
       const attacks = events.flatMap(event => (event.kind === 'attack' ? [event] : []))
       if (attacks.length > 0) tally.firedOn++
       for (const event of attacks) {
