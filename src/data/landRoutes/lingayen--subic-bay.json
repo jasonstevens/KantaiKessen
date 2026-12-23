@@ -1,0 +1,38 @@
+{
+  "between": [
+    "lingayen",
+    "subic-bay"
+  ],
+  "nmi": 78.2,
+  "path": [
+    {
+      "lat": 16.054,
+      "lon": 120.279
+    },
+    {
+      "lat": 16.029,
+      "lon": 120.304
+    },
+    {
+      "lat": 14.813,
+      "lon": 120.304
+    },
+    {
+      "lat": 14.788,
+      "lon": 120.287
+    },
+    {
+      "lat": 14.788,
+      "lon": 120.263
+    }
+  ],
+  "track": {
+    "nmi": 78.2
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Still unsourced: the way itself. No page read describes a road down the Zambales coast."
+  ],
+  "notes": "Counted as track the whole way: a judgement."
+}

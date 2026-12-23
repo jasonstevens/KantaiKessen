@@ -6,7 +6,7 @@
   "stations": [
     {
       "from": "1941-12-08",
-      "base": "amoy"
+      "base": "canton"
     },
     {
       "from": "1941-12-25",
@@ -22,5 +22,5 @@
     "War History Office, The Invasion of the Dutch East Indies (Senshi Sosho vol. 3, trans. W. Remmelink, Leiden 2015), the main body for southern Sumatra, 12,360 men (https://library.oapen.org/handle/20.500.12657/32880)",
     "Wikipedia, \"38th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/38th_Division_(Imperial_Japanese_Army)), read December 2026"
   ],
-  "notes": "On the Hong Kong border near Canton in December 1941; Amoy is the nearest Japanese base in the data. Still unsourced: the strength, a round figure."
+  "notes": "On the Hong Kong border in December 1941, from Canton. Still unsourced: the strength, a round figure."
 }

@@ -1,0 +1,30 @@
+{
+  "between": [
+    "cagayan",
+    "davao"
+  ],
+  "nmi": 111,
+  "path": [
+    {
+      "lat": 8.516,
+      "lon": 124.646
+    },
+    {
+      "lat": 7.508,
+      "lon": 125.646
+    },
+    {
+      "lat": 7.191,
+      "lon": 125.646
+    },
+    {
+      "lat": 7.074,
+      "lon": 125.671
+    }
+  ],
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Mindanao\" (https://en.wikipedia.org/wiki/Battle_of_Mindanao), read 23 December 2026: the Sayre Highway from Macajalar Bay to Kabacan, and Highway 1 from there to Digos and Davao."
+  ]
+}

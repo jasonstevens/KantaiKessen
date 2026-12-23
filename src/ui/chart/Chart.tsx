@@ -1,6 +1,7 @@
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
 import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
+import type { MarchView, RoadView } from '../../sim/marchView.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, SideView, SquadronView, TaskForceView, WeatherChart } from '../../sim/view.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
 import { RULER_KNOTS, clearingGrowth, enemyAirRings, fuelRing, gunRing, rulerReading, selectionRings } from './layers.ts'
@@ -33,6 +34,12 @@ interface ChartProps {
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
   raids: readonly RaidView[]
+  /** The side's armies on the road and the enemy's in sight, and the roads. */
+  marches: readonly MarchView[]
+  roads: readonly RoadView[]
+  selectedMarchId: number | undefined
+  /** A click on an army of the side's on the road. */
+  onMarch: (marchId: number) => void
   /** The small craft to draw: none when their layer is off. */
   flotillas: readonly FlotillaView[]
   /** The layers switched on. */
@@ -328,7 +335,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, placed: props.placed, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius * clearingGrowth(view.camera.scale) } : undefined }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, placed: props.placed, contacts, flights, raids, flotillas, marches: props.marches, roads: props.roads, selectedMarchId: props.selectedMarchId, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius * clearingGrowth(view.camera.scale) } : undefined }, pixelRatio)
   })
 
 
@@ -511,6 +518,11 @@ export function Chart(props: ChartProps) {
           }
           // What a layer that is off doesn't show can't be picked.
           const taskForceId = layers.has('forces') ? markAt(event, taskForces) : undefined
+          const marchId = taskForceId === undefined && layers.has('forces') ? markAt(event, props.marches.filter(march => march.own)) : undefined
+          if (marchId !== undefined) {
+            props.onMarch(marchId)
+            return
+          }
           const contactId = taskForceId === undefined && layers.has('contacts') ? markAt(event, contacts) : undefined
           onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)
         }}

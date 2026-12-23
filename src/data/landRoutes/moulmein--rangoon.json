@@ -1,0 +1,54 @@
+{
+  "between": [
+    "moulmein",
+    "rangoon"
+  ],
+  "nmi": 156.7,
+  "path": [
+    {
+      "lat": 16.488,
+      "lon": 97.604
+    },
+    {
+      "lat": 16.446,
+      "lon": 97.621
+    },
+    {
+      "lat": 16.504,
+      "lon": 97.646
+    },
+    {
+      "lat": 16.671,
+      "lon": 97.646
+    },
+    {
+      "lat": 17.446,
+      "lon": 96.871
+    },
+    {
+      "lat": 16.829,
+      "lon": 96.254
+    },
+    {
+      "lat": 16.587,
+      "lon": 96.229
+    },
+    {
+      "lat": 16.512,
+      "lon": 96.262
+    },
+    {
+      "lat": 16.454,
+      "lon": 96.329
+    }
+  ],
+  "rivers": 3,
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Japanese invasion of Burma\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Burma), read 23 December 2026: the stands on the Salween, the Bilin and the Sittang, and the Sittang bridge blown on 23 February 1942.",
+    "General Sir Archibald Wavell and Lieutenant-General T. J. Hutton, Operations in Burma from 15 December 1941 to 20 May 1942 (Supplement to the London Gazette, 38228, 11 March 1948), read 23 December 2026: the railway, a road as far as Waw west of the Sittang and from Kyaikto east of it, and the railway bridge decked over for the withdrawal.",
+    "Wikipedia, \"Mawlamyaing railway station\" (https://en.wikipedia.org/wiki/Mawlamyaing_Railway_Station), read 23 December 2026: the line from Rangoon ended at Martaban, with a ferry over the river to Moulmein."
+  ]
+}

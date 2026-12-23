@@ -1,0 +1,30 @@
+{
+  "between": [
+    "bataan",
+    "corregidor"
+  ],
+  "nmi": 5.6,
+  "path": [
+    {
+      "lat": 14.438,
+      "lon": 120.486
+    },
+    {
+      "lat": 14.429,
+      "lon": 120.552
+    },
+    {
+      "lat": 14.4,
+      "lon": 120.55
+    }
+  ],
+  "crossing": {
+    "to": "corregidor"
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Corregidor\" (https://en.wikipedia.org/wiki/Battle_of_Corregidor), read 23 December 2026: the island lies off Bataan and was assaulted by boat from it on 5 May 1942."
+  ],
+  "notes": "All water: the line is straight."
+}

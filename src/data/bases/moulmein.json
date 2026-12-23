@@ -1,0 +1,49 @@
+{
+  "name": "Moulmein",
+  "position": {
+    "lat": 16.495,
+    "lon": 97.615
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "britain"
+    },
+    {
+      "from": "1942-01-31",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "harbour",
+  "ground": {
+    "kind": "open",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
+  "airfield": {
+    "land": true,
+    "seaplanes": false,
+    "fields": [
+      {
+        "name": "Moulmein",
+        "navy": "britain",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
+  },
+  "sources": [
+    "Position: Wikipedia, \"Port of Mawlamyine\" (https://en.wikipedia.org/wiki/Port_of_Mawlamyine), read 23 December 2026: on the Salween, 28 nautical miles from the sea; and \"Mawlamyine\" (https://en.wikipedia.org/wiki/Mawlamyine): 16.485 N 97.626 E, a mile away.",
+    "Wikipedia, \"Japanese invasion of Burma\" (https://en.wikipedia.org/wiki/Japanese_invasion_of_Burma), read 23 December 2026: given up on 31 January 1942 over the Salween by ferry.",
+    "Wikipedia, \"Burma campaign\" (https://en.wikipedia.org/wiki/Burma_campaign), read 23 December 2026: the Japanese 31st Division surrendered near Moulmein after the war, so it was not retaken before.",
+    "General Sir Archibald Wavell and Lieutenant-General T. J. Hutton, Operations in Burma from 15 December 1941 to 20 May 1942 (Supplement to the London Gazette, 38228, 11 March 1948), read 23 December 2026: the aerodrome about four miles beyond the town, attacked on 30 January 1942.",
+    "Wikipedia, \"Mawlamyine Airport\" (https://en.wikipedia.org/wiki/Mawlamyine_Airport), read 23 December 2026: established in 1941.",
+    "Still unsourced: how many runways it had: UNSURE."
+  ]
+}

@@ -698,6 +698,8 @@ export const baseSchema = z.strictObject({
     /** "recorded" where an opened source describes it; "generated" where worked out from the land mask (`scripts/buildGround.ts`). */
     fix: z.enum(['generated', 'recorded']),
   }),
+  /** Where its water came from, where the record says an enemy ashore could take it: outside the ground a garrison holds. */
+  water: z.enum(['outside']).optional(),
   /**
    * How cargo goes ashore there, and the tons of it in a day the port could work: at its wharves, by lighter from an
    * anchorage, or over a beach. The earliest rate the record gives, as what its holders built there later is not modelled.
@@ -1027,6 +1029,43 @@ export const scenarioAirSchema = z.strictObject({
   ...sourced,
 })
 
+/** A way over land between two bases (`doc/simulation/land.md`, "Marching overland"). The same for either side. */
+export const landRouteSchema = z.strictObject({
+  /** The two bases, in name order. */
+  between: z.tuple([id, id]),
+  /** Its length, in nautical miles. */
+  nmi: z.number().positive(),
+  /** The line it follows from the first base to the second: for the chart, and for a column's place on it. */
+  path: z.array(position).min(2),
+  /** So many of its miles are a foot track, and the end they lie at. With no end named, all of it is track. */
+  track: z.strictObject({ nmi: z.number().positive(), at: id.optional() }).optional(),
+  /** The rivers on it whose bridges or ferries an army falling back can break. Left out, none. */
+  rivers: z.number().int().positive().optional(),
+  /** A railway runs with it. */
+  rail: z.literal(true).optional(),
+  /** The end that lies over water, and whether a causeway joined it. */
+  crossing: z.strictObject({ to: id, causeway: z.literal(true).optional() }).optional(),
+  /** Whether its length was read on an opened page or worked out from the land mask (`scripts/buildLandRoutes.ts`). */
+  fix: z.enum(['generated', 'recorded']),
+  ...sourced,
+})
+
+/**
+ * Whether an army's commanders gave up a force that was cut off and could not go on, from a day
+ * (`doc/simulation/land.md`, "Giving up"). A navy's practice on a day is its latest entry on or before it, and speaks
+ * for its army, its marines and its landing forces alike.
+ */
+export const surrenderPracticeSchema = z.strictObject({
+  navy,
+  /** The day it held from. */
+  from: date,
+  /** Whether a commander of it would surrender his force. */
+  capitulates: z.boolean(),
+  /** The share taken alive of men it left behind, or of a force of it destroyed. */
+  prisoners: z.number().min(0).max(1),
+  ...sourced,
+})
+
 /**
  * A scenario is a folder, `src/data/scenarios/<start date>/`: `scenario.json` (this) and a file for each navy's
  * ships (`scenarioNavySchema`), so each navy's can be compiled on its own.
@@ -1037,12 +1076,22 @@ export const scenarioSchema = z.strictObject({
   start: z.strictObject({ date, hourGmt: z.number().int().min(0).max(23) }),
 })
 
+/** An army on the road when a scenario opens: the road, the base it left, the miles it has done and who is in it. */
+const scenarioMarch = z.strictObject({
+  /** Its file's name in landRoutes/. */
+  road: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$/),
+  from: id,
+  doneNmi: z.number().min(0),
+  troops: z.array(aboard).min(1),
+})
+
 /** Where one navy's ships were when a scenario opens. A force goes in the file of the navy that commanded it. */
 export const scenarioNavySchema = z.strictObject({
   forces: z.array(scenarioForce),
   ports: z.array(scenarioPort),
   laidUp: z.array(scenarioLaidUp),
   elsewhere: z.array(scenarioElsewhere),
+  marches: z.array(scenarioMarch).optional(),
   ...sourced,
 })
 
@@ -1084,14 +1133,16 @@ export type Crews = z.infer<typeof crewsSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
 export type GunRole = (typeof GUN_ROLES)[number]
+export type LandRoute = z.infer<typeof landRouteSchema>
 export type Merchant = z.infer<typeof merchantSchema>
 export type NightFighting = z.infer<typeof nightFightingSchema>
 export type NightLights = (typeof NIGHT_LIGHTS)[number]
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
-export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
+export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { marches: NonNullable<ScenarioNavy['marches']>; airGroups: ScenarioAirGroup[] }
 export type RangeTable = z.infer<typeof rangeTableSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
+export type SurrenderPractice = z.infer<typeof surrenderPracticeSchema>
 export type Navy = (typeof NAVIES)[number]
 export type ShipType = (typeof SHIP_TYPES)[number]
 
@@ -1108,6 +1159,7 @@ export interface GameData {
   flotillas: Record<string, Flotilla>
   groundUnits: Record<string, GroundUnit>
   guns: Record<string, Gun>
+  landRoutes: Record<string, LandRoute>
   merchants: Record<string, Merchant>
   nightFighting: Record<string, NightFighting>
   rangeTables: Record<string, RangeTable>
@@ -1115,6 +1167,7 @@ export interface GameData {
   sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
   shippingPractice: Record<string, ShippingPractice>
+  surrenderPractice: Record<string, SurrenderPractice>
   torpedoes: Record<string, Torpedo>
   whatIfs: Record<string, WhatIf>
 }
@@ -1135,12 +1188,14 @@ export const DATA_KINDS = {
   flotillas: flotillaSchema,
   groundUnits: groundUnitSchema,
   guns: gunSchema,
+  landRoutes: landRouteSchema,
   merchants: merchantSchema,
   nightFighting: nightFightingSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,
   shippingPractice: shippingPracticeSchema,
+  surrenderPractice: surrenderPracticeSchema,
   torpedoes: torpedoSchema,
   whatIfs: whatIfSchema,
 } as const

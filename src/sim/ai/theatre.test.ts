@@ -54,8 +54,8 @@ describe('the staff\'s aims', () => {
 
   it('count a garrison from the formations on record there, each by its quality', () => {
     const state = war()
-    // The lists don't know who had sailed as the war opened: men aboard then still count where they were stationed.
-    const sailed = state.taskForces.flatMap(taskForce => taskForce.cargo?.troops ?? []).concat(state.bases.flatMap(base => base.ashore?.troops ?? []))
+    // The lists don't know who had sailed or marched as the war opened: men aboard or on the road then still count where they were stationed.
+    const sailed = [...state.taskForces.flatMap(taskForce => taskForce.cargo?.troops ?? []), ...state.bases.flatMap(base => base.ashore?.troops ?? []), ...state.marches.flatMap(march => march.troops)]
     for (const base of state.bases) {
       const estimate = believedStrength(state, world, base.side === 'japan' ? 'allies' : 'japan', base.id)
       const away = sailed.filter(each => world.data.groundUnits[each.unitId]!.stations.findLast(station => timeOfDate(station.from) <= state.startTime)?.base === base.id)
@@ -118,6 +118,8 @@ describe('the staff\'s operations', () => {
     const samah = state.bases.find(base => base.id === 'samah')!
     samah.garrison.push(...state.bases.find(base => base.id === 'kota-bharu')!.ashore!.troops)
     for (const base of state.bases) delete base.ashore
+    // Nor an army on the road from Canton, where no landing would be made.
+    state.marches = []
     // Only Formosa and Hainan have troops, and Formosa one division: neither has enough alone.
     for (const base of state.bases) if (base.side === 'japan' && base.id !== 'takao' && base.id !== 'samah') base.garrison = []
     const takao = state.bases.find(base => base.id === 'takao')!

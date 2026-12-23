@@ -21,6 +21,8 @@ import { tell } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
 import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
 import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
+import { dayOfMarches } from './land/march.ts'
+import { dayOfSurrender } from './land/surrender.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
 import { dayOfConvoys, hourOfConvoys, hourOfUnloading } from './logistics/convoy.ts'
@@ -115,8 +117,10 @@ function theatre(state: SimState, world: World): void {
     hourOfTyphoons(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
+      dayOfMarches(state, world)
       dayOfOrdersAshore(state, world)
       dayOfLand(state, world)
+      dayOfSurrender(state, world)
       dayOfEstimates(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)

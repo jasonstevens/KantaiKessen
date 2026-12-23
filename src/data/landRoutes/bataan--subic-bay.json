@@ -1,0 +1,26 @@
+{
+  "between": [
+    "bataan",
+    "subic-bay"
+  ],
+  "nmi": 27.3,
+  "path": [
+    {
+      "lat": 14.434,
+      "lon": 120.487
+    },
+    {
+      "lat": 14.576,
+      "lon": 120.487
+    },
+    {
+      "lat": 14.801,
+      "lon": 120.263
+    }
+  ],
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 13 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-13.html), read 23 December 2026: all the roads to Bataan joined at Layac Junction."
+  ]
+}

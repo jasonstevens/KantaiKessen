@@ -19,6 +19,7 @@ interface StaffPlansProps {
 /** Where a plan stands, with the player's word on it. */
 export function planStanding(plan: Pick<StaffPlanView, 'kind' | 'ruling' | 'standing' | 'weighing'>): string {
   if (plan.standing === 'done') return 'Done'
+  if (plan.ruling === 'hold' && plan.standing === 'ordered' && (plan.kind === 'march' || plan.kind === 'fallBack')) return 'Halted on your order'
   if (plan.ruling === 'hold') return plan.standing === 'ordered' ? 'Held on your order, its landing too far on to stop' : 'Held on your order'
   if (plan.ruling === 'go') {
     // For a harbour to be left, what was weighed is staying in it.
@@ -42,7 +43,7 @@ function PlanLine({ plan, onRule, look, onLook }: { plan: StaffPlanView; look: R
       <span className="staff-plan-standing">{planStanding(plan)}, {formatTime(plan.since)}</span>
       <p>{plan.why}</p>
       <div className="staff-plan-ruling" role="group" aria-label="Your word on it">
-        <button type="button" aria-pressed={held} disabled={done !== false} {...(done ? whyTip('Hold', done) : tip(held ? 'Leave it to the staff again' : 'Hold', { line: held ? undefined : 'The staff stops it until you release it. What has sailed turns for home, unless its men are already landing.', page: 'staff' }))} onClick={() => onRule(plan.id, held ? null : 'hold')}>Hold</button>
+        <button type="button" aria-pressed={held} disabled={done !== false} {...(done ? whyTip('Hold', done) : tip(held ? 'Leave it to the staff again' : 'Hold', { line: held ? undefined : 'The staff stops it until you release it. What has sailed turns for home, unless its men are already landing; an army on the road halts.', page: 'staff' }))} onClick={() => onRule(plan.id, held ? null : 'hold')}>Hold</button>
         <button type="button" aria-pressed={going} disabled={done !== false || out !== false} {...(done || out ? whyTip('Go', done, out) : tip(going ? 'Leave it to the staff again' : 'Go', { line: going ? undefined : 'The staff does it, whatever it makes of the odds, as soon as it has the ships and men.', page: 'staff' }))} onClick={() => onRule(plan.id, going ? null : 'go')}>Go</button>
         <button type="button" className="staff-plan-look" disabled={look.baseId === undefined || look.why !== undefined} {...(look.why ? whyTip('Find out', look.why) : tip('Find out', { line: 'Send an aircraft to look into the harbour this rests on.' }))} onClick={() => look.baseId !== undefined && onLook(look.baseId)}>Find out</button>
       </div>

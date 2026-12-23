@@ -1,0 +1,48 @@
+{
+  "between": [
+    "balikpapan",
+    "bandjermasin"
+  ],
+  "nmi": 207.6,
+  "path": [
+    {
+      "lat": -1.263,
+      "lon": 116.821
+    },
+    {
+      "lat": -1.213,
+      "lon": 116.821
+    },
+    {
+      "lat": -1.179,
+      "lon": 116.787
+    },
+    {
+      "lat": -1.146,
+      "lon": 116.787
+    },
+    {
+      "lat": -1.104,
+      "lon": 116.729
+    },
+    {
+      "lat": -1.221,
+      "lon": 116.713
+    },
+    {
+      "lat": -3.446,
+      "lon": 114.496
+    }
+  ],
+  "track": {
+    "nmi": 119,
+    "at": "balikpapan"
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Banjarmasin\" (https://en.wikipedia.org/wiki/Battle_of_Banjarmasin), read 23 December 2026: the Land Drive Unit went by sea to Tanahgrogot and from there by land: 400 km to Bandjermasin, 100 km of it through jungle, with no road fit for its vehicles.",
+    "Wikipedia, \"Tanah Grogot\" (https://en.wikipedia.org/wiki/Tanah_Grogot), read 23 December 2026: 1.902 S 116.189 E."
+  ],
+  "notes": "The track is that 100 km (54 nautical miles) and the stretch from Balikpapan to Tanahgrogot, measured over the mask."
+}

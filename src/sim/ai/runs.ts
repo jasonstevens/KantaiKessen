@@ -2,6 +2,7 @@ import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
+import { shipCalled } from '../land/roads.ts'
 import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
@@ -215,6 +216,7 @@ function embark(state: SimState, world: World, taskForce: TaskForce, base: BaseS
   for (const each of ashore.troops) each.men -= going.find(other => other.unitId === each.unitId)?.men ?? 0
   ashore.troops = ashore.troops.filter(each => each.men > 0)
   addTroops(cargo.troops, going)
+  if (menOf(going) > 0) shipCalled(state, base, taskForce.side)
   if (ashore.troops.length > 0) return
   // The last are off: there is no one left to fight.
   delete base.ashore

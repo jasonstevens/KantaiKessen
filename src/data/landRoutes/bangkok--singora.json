@@ -1,0 +1,71 @@
+{
+  "between": [
+    "bangkok",
+    "singora"
+  ],
+  "nmi": 457.5,
+  "path": [
+    {
+      "lat": 13.508,
+      "lon": 100.563
+    },
+    {
+      "lat": 13.508,
+      "lon": 100.146
+    },
+    {
+      "lat": 12.499,
+      "lon": 99.137
+    },
+    {
+      "lat": 9.774,
+      "lon": 99.137
+    },
+    {
+      "lat": 9.666,
+      "lon": 99.162
+    },
+    {
+      "lat": 9.599,
+      "lon": 99.212
+    },
+    {
+      "lat": 9.291,
+      "lon": 99.212
+    },
+    {
+      "lat": 9.249,
+      "lon": 99.229
+    },
+    {
+      "lat": 8.182,
+      "lon": 100.296
+    },
+    {
+      "lat": 7.832,
+      "lon": 100.354
+    },
+    {
+      "lat": 7.466,
+      "lon": 100.446
+    },
+    {
+      "lat": 7.266,
+      "lon": 100.537
+    },
+    {
+      "lat": 7.224,
+      "lon": 100.571
+    },
+    {
+      "lat": 7.216,
+      "lon": 100.604
+    }
+  ],
+  "rail": true,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Southern Line (Thailand)\" (https://en.wikipedia.org/wiki/Southern_Line_(Thailand)), read 23 December 2026: the railway from Bangkok to Malaya by Padang Besar, open from 1 July 1918."
+  ]
+}

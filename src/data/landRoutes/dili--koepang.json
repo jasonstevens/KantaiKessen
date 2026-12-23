@@ -1,0 +1,30 @@
+{
+  "between": [
+    "dili",
+    "koepang"
+  ],
+  "nmi": 159.4,
+  "path": [
+    {
+      "lat": -8.552,
+      "lon": 125.552
+    },
+    {
+      "lat": -10.169,
+      "lon": 123.935
+    },
+    {
+      "lat": -10.169,
+      "lon": 123.544
+    }
+  ],
+  "track": {
+    "nmi": 159.4
+  },
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "Wikipedia, \"Battle of Timor\" (https://en.wikipedia.org/wiki/Battle_of_Timor), read 23 December 2026: the garrison of Dili went south-west over the mountains toward the border in February 1942."
+  ],
+  "notes": "Counted as track the whole way: a judgement."
+}

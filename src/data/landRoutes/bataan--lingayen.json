@@ -1,0 +1,28 @@
+{
+  "between": [
+    "bataan",
+    "lingayen"
+  ],
+  "nmi": 101.8,
+  "path": [
+    {
+      "lat": 14.434,
+      "lon": 120.487
+    },
+    {
+      "lat": 15.842,
+      "lon": 120.487
+    },
+    {
+      "lat": 16.051,
+      "lon": 120.279
+    }
+  ],
+  "rivers": 2,
+  "fix": "generated",
+  "sources": [
+    "Its line and length were worked out over the game's land mask (scripts/buildLandRoutes.ts).",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 10 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-10.html), read 23 December 2026: the bridges over the Agno, at Bayambang and Villasis, made ready for destruction.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 13 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-13.html), read 23 December 2026: the single steel bridge over the Culo below Layac Junction, where every road into Bataan joined, blown behind the last of the army."
+  ]
+}
