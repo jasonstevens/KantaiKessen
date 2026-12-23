@@ -2378,3 +2378,57 @@ Outside in bold. Why:
 
 Of the aircraft the guns stopped at `taffy3`, 5-inch stopped 6 in 100, 40 mm and the like 59 and 20 mm 35 (the record: 19 and 3 for the heavier, 50 and 27).
 25 in 100 of those stopped still did damage (the record 28). The five older carrier benches, 12 seeds each, print the same to the last figure as before this work. Without fighters over Kyushu's fields 77 to 84 in 100 reached the guns on 6 April.
+
+### In whole wars: it never came (24 December 2026)
+
+Two wars with both sides the staff's, `node scripts/headless.ts 1350 1941-12-08 --seed=1` and `1160 1942-06-08 --seed=2`, to August 1945.
+**Special attack was proposed in neither.** Of the three things it hangs on:
+
+- **The enemy inside the line:** met, from late October 1944 (Leyte, thrown back within the month) and for good from March 1945 in the second war,
+  and from March 1945 in the first.
+- **New crews:** 46 in 100 at most in the second war, in April 1945, and 49 in the first, in July 1944; 60 are wanted.
+- **Half its strikes lost:** not reached. By October 1944 about one aircraft in ten did not come back, and fewer later. The most was 48 in 100, in the
+  second war's half year to July 1943, and 27 in the first.
+
+Why the losses are so few: Japan's staff sends 11,000 to 30,000 aircraft at ships in a half year. A tally of the second war's in the half year
+to 25 October 1944, by what they were sent at (11,392, a few more than the war's own count of 11,072, which goes by whole days):
+
+| Sent at | Aircraft | Not back |
+| --- | --- | --- |
+| Carrier forces | 647 | 28 in 100 (35 of those that got there) |
+| Forces of more than three ships, no carrier | 5,069 | 9 in 100 |
+| One to three ships | 5,501 | 7 in 100 |
+| Forces gone when they came | 175 | 7 in 100 |
+
+COMINCH's 220 lost of 300, which the rule's half was guided by, are raids on forces under fighters. The rule counts every aircraft sent at any ship, as it was
+approved, and most of these go at ships with no fighters over them. Counting only strikes on carrier forces would not have been enough
+either in that half year. **The rule was left as approved**; what to do about it is for the user (`doc/kamikaze-design.md`, "As built").
+
+### What follows, in a late war (24 December 2026)
+
+Since no war came to it, the second war was saved on 25 October 1944, the day after Leyte fell, special attack was authorised by hand, though the war's
+state did not call for it, and it was played on for 100 days, to 2 February 1945. It ran without an error.
+
+| | 100 days | Record, October 1944 to August 1945 |
+| --- | --- | --- |
+| Aircraft sent | 1,818 | 2,550 |
+| Went in on ships / came back / lost on the way | 1,207 / 121 / 490 | |
+| Struck | 611 | 314 |
+| Fell close aboard | 253 | 160 |
+| Did damage, of those sent | 48 in 100 | 18.6 |
+| Ships sunk within three days of being struck | 84 | 46 |
+| Claimed by Japan | 185 | |
+
+- **It does far too much**: over twice the damage the record gives for each aircraft sent, and more ships sunk in a third of the time. Two in three reach the guns and
+  half of those strike. Of the 93 ships struck that were gone by the end, 57 were cargo ships, oilers and transports and 29 destroyers. The likely causes, not
+  tested one by one: most of the ships gone for have no fighters over them (the tally above), merchant ships have few guns, and destroyers have only those of their files.
+- **The claims are fewer than the hits**, since a flight none of whose aircraft or escorts comes back reports nothing.
+- **Massed raids** were gathered against Leyte for the first month, until the new crews left in reach were under 60.
+- **The answers came**: fighters over Japan's fields from the 50th day or soon after, on 32 days of 100. Pickets were few, three at once at most, for few
+  forces have eight destroyers. Nothing after 150 days was seen in a whole war.
+- **A player who is Japan.** From the same save, with the three conditions made true by hand: the staff proposed it, nothing was formed, and the war ran
+  its five days. The log keeps 400 messages, so in a busy war the proposal can be gone from it within days.
+- **Processor time**: 27.3 and 26.8 s for four days of December 1941 and six of June 1942, against 28.7 and 29.5 before, on a less busy machine: no
+  increase to be seen.
+
+The saved state and the two throwaway scripts are not in the repository.
