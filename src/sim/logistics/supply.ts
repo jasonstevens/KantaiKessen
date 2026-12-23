@@ -71,6 +71,9 @@ export const homeUse = (record: Base | undefined, kind: 'oil' | 'supplies'): num
 /** What comes out of the ground behind a port in a day, for its side's home ports, in tons. */
 export const outputOf = (record: Base | undefined, kind: 'oil' | 'supplies'): number => (kind === 'oil' ? record?.oil?.perDay : record?.suppliesFromTheGround && record.suppliesPerDay) || 0
 
+/** The sides with a home port on the chart: ore and coal are of use to no other. */
+export const tradingSides = (state: SimState, data: GameData): ReadonlySet<Side> => new Set(state.bases.flatMap(base => (data.bases[base.id]?.home ? [base.side] : [])))
+
 /** Oil fields taken from the enemy are a year coming back to all they gave, their wells fired and their plant wrecked as they fell. */
 const FIELDS_MENDED_SECONDS = 365 * SECONDS_PER_DAY
 
@@ -352,8 +355,7 @@ export function dayOfSupply(state: SimState, world: World): void {
   const { data } = world
   const aircraft = new Map<string, number>()
   for (const squadron of state.squadrons) if ('baseId' in squadron.home) aircraft.set(squadron.home.baseId, (aircraft.get(squadron.home.baseId) ?? 0) + squadron.strength)
-  // Ore and coal are of use only to a side with a country on the chart to send them to.
-  const trading = new Set(state.bases.flatMap(base => (data.bases[base.id]?.home ? [base.side] : [])))
+  const trading = tradingSides(state, data)
   for (const base of state.bases) {
     const record = data.bases[base.id]
     if (!record) continue

@@ -81,7 +81,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
           {convoy && (
             <>
               <dt>Convoy</dt>
-              <dd>{convoy.back ? `Returning to ${nameOf(convoy.from)}` : `Bound for ${nameOf(convoy.to)}`}</dd>
+              <dd>{convoy.trade === 'light' ? `Going empty to ${nameOf(convoy.from)}, to load for the home islands` : convoy.back ? `Returning to ${nameOf(convoy.from)}` : `Bound for ${nameOf(convoy.to)}`}</dd>
             </>
           )}
           {cargo && cargo.oilTons > 0 && (

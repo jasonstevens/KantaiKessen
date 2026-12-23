@@ -6,7 +6,7 @@ import { foughtFor } from '../land/targets.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
-import { type Kind, formTaskForce, keptBack, staffRunsConvoys, stockOf } from './convoy.ts'
+import { type Kind, formTaskForce, keptBack, stockOf } from './convoy.ts'
 import { classOf, rangeNmi } from './fuel.ts'
 import { type Way, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 import { homeUse, outputOf, roomOf, suppliesRoom } from './supply.ts'
@@ -49,11 +49,10 @@ interface Home extends Port {
   room: number
 }
 
-/** Once a day each side's staff sends the ships left to its country's trade for what its home ports want. */
+/** Once a day the ships left to a side's country are sent for what its home ports want, whoever runs the forces' convoys: they are the country's, not the fleet's. */
 export function dayOfTrade(state: SimState, world: World): void {
   readyAgain(state)
   for (const side of SIDES) {
-    if (!staffRunsConvoys(state, side)) continue
     const ports = state.bases.flatMap((base): Port[] => {
       const record = world.data.bases[base.id]
       return record && base.side === side && !foughtFor(base) ? [{ base, record }] : []

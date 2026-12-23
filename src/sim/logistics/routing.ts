@@ -133,7 +133,20 @@ const lengthOf = (from: Position, route: readonly Position[]): number => {
   return nmi
 }
 
-function seaLeg(world: World, from: Position, to: Position, key: string | undefined): Leg | null {
+/** The same way sailed from its other end, to where it began. */
+const reversed = (leg: Leg | null, began: Position): Leg | null => leg && { route: [...leg.route.slice(0, -1).reverse(), { ...began }], nmi: leg.nmi }
+
+/** The way by sea from one place to another. Between two bases it is found once, in the order of their ids, and is the same way back. */
+function seaLeg(world: World, from: Position, to: Position, ids?: { from: string; to: string }): Leg | null {
+  if (ids && ids.from > ids.to) {
+    const key = `${ids.from}>${ids.to}`
+    const back = legs.get(world.mask)?.get(key)
+    if (back !== undefined) return back
+    const leg = reversed(seaLeg(world, to, from, { from: ids.to, to: ids.from }), to)
+    legs.get(world.mask)?.set(key, leg)
+    return leg
+  }
+  const key = ids && `${ids.from}>${ids.to}`
   let known = legs.get(world.mask)
   if (!known) legs.set(world.mask, (known = new Map()))
   const found = key !== undefined ? known.get(key) : undefined
@@ -290,7 +303,7 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
   const { nodes, day } = net
   const [first, last] = [nodes[0] as Node, nodes[1] as Node]
   const passing = first.id === '<' || last.id === '>'
-  const direct = seaLeg(world, from, to, passing ? undefined : `${first.id}>${last.id}`)
+  const direct = seaLeg(world, from, to, passing ? undefined : { from: first.id, to: last.id })
   if (!direct || direct.nmi > most) return undefined
   const straightOn: Way = { ...direct, ...along(state, side, from, direct.route, to, byLosses, ownEnd) }
   // With nothing to fear on it no way is better.
@@ -299,10 +312,10 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
   const known = new Map<string, Priced | null>([[priceKey(net, first, last), { nmi: direct.nmi, mean: straightOn.mean }]])
   const passed = new Map<string, Leg | null>()
   const legBetween = (a: Node, b: Node): Leg | null => {
-    if (!isPassing(a, b)) return seaLeg(world, a.at, b.at, `${a.id}>${b.id}`)
+    if (!isPassing(a, b)) return seaLeg(world, a.at, b.at, { from: a.id, to: b.id })
     const key = `${a.id}>${b.id}`
     let leg = passed.get(key)
-    if (leg === undefined) passed.set(key, (leg = seaLeg(world, a.at, b.at, undefined)))
+    if (leg === undefined) passed.set(key, (leg = seaLeg(world, a.at, b.at)))
     return leg
   }
   const price = (a: Node, b: Node): void => {

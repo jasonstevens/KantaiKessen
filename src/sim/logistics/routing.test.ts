@@ -140,6 +140,18 @@ describe('the staff\'s convoys', () => {
   })
 })
 
+describe('the way between two bases', () => {
+  it('ends where it is asked to, and is the same way back', () => {
+    const state = war()
+    const out = safestWay(state, world, 'japan', at('dairen'), at('moji'))!
+    const back = safestWay(state, world, 'japan', at('moji'), at('dairen'))!
+    expect(out.route.at(-1)).toEqual(at('moji'))
+    expect(back.route.at(-1)).toEqual(at('dairen'))
+    expect(back.nmi).toBeCloseTo(out.nmi)
+    expect(back.route.slice(0, -1)).toEqual(out.route.slice(0, -1).reverse())
+  })
+})
+
 describe('approaches shut off by the enemy\'s airfields', () => {
   it('are told without looking for the ways, and only where every way is refused', () => {
     const state = war()

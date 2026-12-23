@@ -154,6 +154,7 @@ function Guns({ guns }: { guns: NonNullable<BaseView['guns']> }) {
 export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrders, onMarch, onMoveFlotilla }: BaseStocksProps) {
   const own = base.side === side
   const ashore = base.ashore
+  const suppliesUsed = (base.stocks?.usedDaily ?? 0) + (base.home?.suppliesTons ?? 0)
   return (
     part === 'garrison' ? (
       <section aria-label="Garrison">
@@ -185,11 +186,23 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             <dt>Supplies</dt>
             <dd>{tons(base.stocks.suppliesTons)} of {tons(base.stocks.roomSuppliesTons)}</dd>
             <dt>Supplies last</dt>
-            <dd>{base.stocks.usedDaily > 0 ? `${daysLeft(base.stocks.suppliesTons / base.stocks.usedDaily)} at this week's flying` : 'Nothing draws on them'}</dd>
+            <dd>{suppliesUsed > 0 ? `${daysLeft(base.stocks.suppliesTons / suppliesUsed)} at this week's flying` : 'Nothing draws on them'}</dd>
+            {base.home && (
+              <>
+                <dt>The country uses</dt>
+                <dd>{[base.home.oilTons > 0 && `${tons(base.home.oilTons)} of oil`, base.home.suppliesTons > 0 && `${tons(base.home.suppliesTons)} of supplies`].filter(Boolean).join(' and ')} a day</dd>
+              </>
+            )}
+            {base.fromTheGround !== undefined && (
+              <>
+                <dt>For the home islands</dt>
+                <dd>{tons(base.fromTheGround)} a day of ore, coal and food, counted as supplies</dd>
+              </>
+            )}
             <dt>Unloading</dt>
             <dd>{tons(base.unloading.tonsPerDay)} a day {UNLOADING_LABELS[base.unloading.over]}</dd>
           </dl>
-          {base.shipping.length > 0 && (
+          {(base.shipping.length > 0 || base.turning > 0) && (
             <>
               <h3>Merchant ships</h3>
               <ul className="plain-list">
@@ -198,6 +211,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
                     {shipping.count} × {shipping.name} ({(shipping.count === 1 ? SHIP_TYPE_LABELS[shipping.type].one : SHIP_TYPE_LABELS[shipping.type].many).toLowerCase()})
                   </li>
                 ))}
+                {base.turning > 0 && <li>{base.turning} more in port between voyages of the home trade</li>}
               </ul>
             </>
           )}
