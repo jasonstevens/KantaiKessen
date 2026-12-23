@@ -16,7 +16,13 @@ cannot place a hit there, has no shaft to throw, and lets a ship sink deep by th
 two is safe and is stage A. It moves her only from 0% to about 7% with the recorded hits. The rest is how the game
 handles a ship deep by the stern, which hangs on true freeboard, and that is still parked for want of data: stage B.
 
+**Built:** stage A, 24 December 2026; what was built and what changed from this design is in section 10.
+
 ## 1. Calls for the user
+
+The user approved the work on 24 December 2026: "start all four", to a list that included "Fable investigates, then Opus
+fixes it" for big ships being too hard to sink. They were not asked calls 1 and 2 by themselves: those go as recommended below on the
+coordinating session's word, and the user may overrule either.
 
 1. **Build stage A now, and take up stage B as its own piece of work?** Stage A (section 6) puts torpedo hits along
    the whole hull and gives ships shafts that a stern hit can throw. It is small, it is sourced, and in the runs it
@@ -489,3 +495,48 @@ What stage B gave in the trials, for the judging of it later: section 4's last f
 Not fetched, because the site bars Claude: pacificwrecks.com, armouredcarriers.com, uboat.net. The harness, the
 switches and the downloads were kept outside the repository and are not committed; the switches are described in
 section 4 closely enough to make again.
+
+## 10. Stage A as built, 24 December 2026
+
+Built as section 6 has it, `STATE_FORMAT` 57. What was marked "from memory" was looked up first, and the shaft's chances were counted
+again on more ships. Changes from the design:
+
+- **`TUNNEL_OPENS` is 0.3, not 0.5**: two of the seven ships now told of, not two of four. `SHAFT_THROWN` stays 0.5.
+- **The seventeen cases are a list of their own** (`LARGE_SHIP_CASES`), all held out, so that the 98 and their scores stay comparable.
+- **Six cases differ from the table of 6.4.** Kongo's hits are at the port bow (0.07, the chain locker) and "aft of amidships, port side,
+  under the No. 2 stack" (0.54), not 0.2 and 0.45, and she sank 2 h 23 min after them. Maryland's hit was to starboard. The side is not told
+  for Nelson and Musashi and is left out. Pennsylvania's threw a shaft, and West Virginia's hit aft took the rudder alone; the cases say so.
+- Prince of Wales's first hit alone, and four or six at random on her, were not measured again.
+
+**The warheads of 6.4.** 170 kg: the Italian 450 mm aircraft torpedo (regiamarina.net). 240 kg: the Type 91 Modification 3; 310 kg: the
+French 550 mm of the submarines; 350 kg: the 45 cm Type 97 of the midget submarines (NavWeaps). Which modification of the Type 91 hit Maryland and Pennsylvania is
+not told, and 240 is judgement there: Modification 4 carried 308 and Modification 7, 420.
+
+**Kongo's sea.** Fairly calm when she was hit and a gale after, which wrenched the hole in her bow wider (Tully). The case is run in a heavy sea.
+
+**Hits right aft, whether a shaft or screw was hurt.** Fourteen of 25 told of:
+
+| | Ships |
+| --- | --- |
+| Hurt | Agano 1943, Glasgow 1940, Lexington (CV-16) 1943, Myoko October 1944, Pennsylvania 1945, Portland 1942, Prince of Wales (both hits), Richelieu 1940, Scharnhorst 1943, Shinano, Taiyo 1943, Takao, Vittorio Veneto |
+| Not told of as hurt, or the rudder alone | Bismarck, Houston, Intrepid, Junyo 1943, Littorio, Natori, Prinz Eugen 1942, Repulse, Taiyo 1942, Unyo 1944, West Virginia |
+
+Two sets are left out of the count. Hits abreast the after turret, forward of the last seventh, hurt a shaft four times in four (Gneisenau 1941, Hobart 1943,
+Manchester 1941, Scharnhorst 1940), so the run may begin further forward than 0.85. Destroyers and escorts did too, four in four (Barr, Donnell, Foote,
+Kendrick). Kent, Kitakami, Myoko in December 1944 and Tenryu are not told clearly enough.
+
+**Whether the tunnel opened as far as the engine room.** Two of seven: Prince of Wales to port, and Shinano; not Agano, Hobart, Lexington (CV-16), Prince of Wales to
+starboard, or Takao. The two that count are small numbers still: chance alone could make 0.3 anything from 0.04 to 0.7 (95%).
+
+**What it gave** is in `doc/verification.md`, "Torpedoes on large ships". Prince of Wales's recorded hits lose her in 3% of runs, not the 7% of 6.8.
+
+**Sources opened for this**, besides those of section 9:
+
+- Anthony Tully, "Kongo Solved?" and the tabular records of Agano, Junyo, Kongo, Myoko, Natori, Shinano, Taiyo, Takao and Unyo, `http://www.combinedfleet.com/eclipkong.html` and the ships' pages
+- NavWeaps, torpedoes of Britain, France, Italy and Japan, `http://www.navweaps.com/Weapons/WTJAP_WWII.php` and the like; regiamarina.net, "Torpedo Bombers"
+- Bureau of Ships, "Summary of War Damage" (Lexington, 1943; Portland; Houston; Intrepid), from the project's source archive
+- *Dictionary of American Naval Fighting Ships*, Intrepid and Pennsylvania; a letter of one of Pennsylvania's crew, usspennsylvania.org
+- Wikipedia, the article of each other ship
+
+The partial copy of the 2012 paper in section 9 stood on a page that is not its authors', and the whole is on a site that bars Claude. Nothing in the build rests on it,
+and it is not to be fetched again.

@@ -54,6 +54,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     riddled: zeros(model.compartments.length),
     riddledPort: zeros(model.compartments.length),
     torn: {},
+    tunnel: [],
     boundary: zeros(model.compartments.length),
     girder: [],
     fire: zeros(model.compartments.length),

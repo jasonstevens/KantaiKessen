@@ -31,6 +31,9 @@ export interface CaseEvent {
   /** The time so many hits were spread over, evenly. */
   overSeconds?: number
   rangeYards?: number
+  /** For a torpedo right aft, whether it threw a shaft and whether that opened the shaft's tunnel, where the record says. */
+  shaft?: boolean
+  tunnel?: boolean
 }
 
 export interface CaseBefore {
@@ -822,5 +825,163 @@ export const DAMAGE_CASES: DamageCase[] = [
     before: { fireLoad: 0.05, fuel: 'secured' },
     events: [{ atSeconds: 0, kind: 'bomb', along: 0.8, weapon: '227 kg' }],
     recorded: { lost: false }, hours: 12,
+  },
+]
+
+const AIR_TYPE_91 = 'ijn-45cm-type-91'
+
+/**
+ * Seventeen more: battleships, battlecruisers, a fleet carrier and a cruiser torpedoed, sunk and saved, kept apart from
+ * the ninety-eight so that those scores stay comparable. All are held out: nothing is set by them. Where each was read,
+ * the weights not in the data and how good the places are is in `doc/torpedo-damage-design.md` (sections 2.3 and 10).
+ */
+export const LARGE_SHIP_CASES: DamageCase[] = [
+  {
+    id: 'ark-royal', name: 'Ark Royal', source: 'Wikipedia', heldOut: true, ship: 'ark-royal', time: day(1941, 11, 13),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.42, from: 'starboard', weapon: G7E }],
+    recorded: { lost: true, hours: [14, 15], manner: 'capsized', listDegrees: [18, 18] }, hours: 30,
+  },
+  {
+    id: 'barham', name: 'Barham', source: 'Wikipedia', heldOut: true, ship: 'valiant', time: day(1941, 11, 25),
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.45, from: 'port', weapon: G7E },
+      { atSeconds: 1, kind: 'torpedo', along: 0.5, from: 'port', weapon: G7E },
+      { atSeconds: 2, kind: 'torpedo', along: 0.55, from: 'port', weapon: G7E },
+    ],
+    recorded: { lost: true, hours: [0.05, 0.08], manner: 'capsized' }, hours: 8,
+    note: 'Run as Valiant, of her class but rebuilt, which Barham was not.',
+  },
+  {
+    id: 'california', name: 'California', source: 'Wikipedia', heldOut: true, ship: 'california', time: day(1941, 12, 7),
+    before: { unready: true },
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.33, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 10, kind: 'torpedo', along: 0.65, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 2400, kind: 'bomb', along: 0.37, weapon: '250 kg' },
+      { atSeconds: 2400, kind: 'nearMiss', along: 0.1, from: 'port', weapon: '250 kg' },
+    ],
+    recorded: { lost: true, hours: [60, 80], manner: 'foundered' }, hours: 96,
+  },
+  {
+    id: 'indianapolis', name: 'Indianapolis', source: 'Wikipedia', heldOut: true, ship: 'indianapolis', time: day(1945, 7, 30),
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.05, from: 'starboard', weapon: TYPE_95 },
+      { atSeconds: 3, kind: 'torpedo', along: 0.45, from: 'starboard', weapon: TYPE_95 },
+    ],
+    recorded: { lost: true, hours: [0.18, 0.22], manner: 'capsized' }, hours: 8,
+  },
+  {
+    id: 'kongo', name: 'Kongo', source: 'Tully', heldOut: true, ship: 'kongo', time: day(1944, 11, 21),
+    before: { heavySea: true },
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.07, from: 'port', weapon: TORPEX },
+      { atSeconds: 5, kind: 'torpedo', along: 0.54, from: 'port', weapon: TORPEX },
+    ],
+    recorded: { lost: true, hours: [2.3, 2.5], manner: 'capsized', listDegrees: [12, 15] }, hours: 12,
+    note: 'The chain locker, and "aft of amidships, port side, under the No. 2 stack". The sea was fairly calm at the hits and a gale within the hour; she steamed on at 16 knots, which is not run.',
+  },
+  {
+    id: 'maryland-1944', name: 'Maryland (Saipan)', source: 'Wikipedia', heldOut: true, ship: 'maryland', time: day(1944, 6, 22),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.02, from: 'starboard', weapon: '240 kg' }],
+    recorded: { lost: false }, hours: 24,
+  },
+  {
+    id: 'musashi-1944-3-29', name: 'Musashi (Palau)', source: 'Wikipedia', heldOut: true, ship: 'musashi', time: day(1944, 3, 29),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.06, weapon: TORPEX }],
+    recorded: { lost: false }, hours: 24,
+  },
+  {
+    id: 'nelson-1941', name: 'Nelson', source: 'Wikipedia', heldOut: true, ship: 'nelson', time: day(1941, 9, 27),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.08, weapon: '170 kg' }],
+    recorded: { lost: false }, hours: 24,
+  },
+  {
+    id: 'nevada-torpedo', name: 'Nevada (the torpedo alone)', source: 'Wikipedia', heldOut: true, ship: 'nevada', time: day(1941, 12, 7),
+    before: { unready: true },
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.27, from: 'port', weapon: AIR_TYPE_91 }],
+    recorded: { lost: false, listDegrees: [4, 5] }, hours: 12,
+    note: 'She was beached after five bombs or more; the torpedo had been contained and she was under way.',
+  },
+  {
+    id: 'oklahoma', name: 'Oklahoma', source: 'Wikipedia', heldOut: true, ship: 'oklahoma', time: day(1941, 12, 7),
+    before: { unready: true },
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.35, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 20, kind: 'torpedo', along: 0.42, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 40, kind: 'torpedo', along: 0.5, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 120, kind: 'torpedo', along: 0.56, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 180, kind: 'torpedo', along: 0.62, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 400, kind: 'torpedo', along: 0.45, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 420, kind: 'torpedo', along: 0.55, from: 'port', weapon: AIR_TYPE_91 },
+    ],
+    recorded: { lost: true, hours: [0.15, 0.25], manner: 'capsized' }, hours: 12,
+  },
+  {
+    id: 'pennsylvania-1945', name: 'Pennsylvania', source: 'DANFS', heldOut: true, ship: 'pennsylvania', time: day(1945, 8, 12),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.95, from: 'starboard', weapon: '240 kg', shaft: true }],
+    recorded: { lost: false }, hours: 24,
+    note: 'Two screws blown off, one shaft bent and one cracked, by a letter of one of her crew; the side is by the screws\' numbers. The tugs that helped to pump her are not run.',
+  },
+  {
+    id: 'prince-of-wales', name: 'Prince of Wales', source: 'MoD 2019, Gazette', heldOut: true, ship: 'prince-of-wales', time: day(1941, 12, 10),
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.89, from: 'port', weapon: AIR_TYPE_91, shaft: true, tunnel: true },
+      { atSeconds: 2340, kind: 'torpedo', along: 0.02, from: 'starboard', weapon: AIR_TYPE_91 },
+      { atSeconds: 2345, kind: 'torpedo', along: 0.92, from: 'starboard', weapon: AIR_TYPE_91, shaft: true, tunnel: false },
+      { atSeconds: 2430, kind: 'torpedo', along: 0.3, from: 'starboard', weapon: AIR_TYPE_91 },
+      { atSeconds: 3600, kind: 'bomb', along: 0.5, weapon: '500 kg' },
+      { atSeconds: 3600, kind: 'nearMiss', along: 0.6, from: 'port', weapon: '500 kg', count: 2, overSeconds: 5 },
+    ],
+    recorded: { lost: true, hours: [1.55, 1.65], manner: 'capsized', listDegrees: [9, 11.5] }, hours: 8,
+  },
+  {
+    id: 'ramillies-1942', name: 'Ramillies', source: 'Wikipedia', heldOut: true, ship: 'ramillies', time: day(1942, 5, 30),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.2, from: 'port', weapon: '350 kg' }],
+    recorded: { lost: false }, hours: 24,
+  },
+  {
+    id: 'repulse', name: 'Repulse', source: 'Gazette, BS14', heldOut: true, ship: 'repulse', time: day(1941, 12, 10),
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.5, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 200, kind: 'torpedo', along: 0.86, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 260, kind: 'torpedo', along: 0.6, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 270, kind: 'torpedo', along: 0.72, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 280, kind: 'torpedo', along: 0.5, from: 'starboard', weapon: AIR_TYPE_91 },
+    ],
+    recorded: { lost: true, hours: [0.15, 0.2], manner: 'capsized' }, hours: 8,
+  },
+  {
+    id: 'resolution-1940', name: 'Resolution', source: 'Wikipedia', heldOut: true, ship: 'resolution', time: day(1941, 12, 8),
+    events: [{ atSeconds: 0, kind: 'torpedo', along: 0.45, from: 'port', weapon: '310 kg' }],
+    recorded: { lost: false }, hours: 24,
+    note: 'Hit on 25 September 1940; run at the war\'s start, before which there are no crews in the data.',
+  },
+  {
+    id: 'royal-oak', name: 'Royal Oak', source: 'Wikipedia', heldOut: true, ship: 'royal-sovereign', time: day(1941, 12, 8),
+    before: { unready: true },
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.03, from: 'starboard', weapon: G7E },
+      { atSeconds: 720, kind: 'torpedo', along: 0.4, from: 'starboard', weapon: G7E },
+      { atSeconds: 722, kind: 'torpedo', along: 0.5, from: 'starboard', weapon: G7E },
+      { atSeconds: 724, kind: 'torpedo', along: 0.6, from: 'starboard', weapon: G7E },
+    ],
+    recorded: { lost: true, hours: [0.2, 0.45], manner: 'capsized' }, hours: 8,
+    note: 'Sunk on 14 October 1939; run as her sister, at the war\'s start.',
+  },
+  {
+    id: 'west-virginia', name: 'West Virginia', source: 'Wikipedia', heldOut: true, ship: 'west-virginia', time: day(1941, 12, 7),
+    before: { unready: true },
+    events: [
+      { atSeconds: 0, kind: 'torpedo', along: 0.3, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 30, kind: 'torpedo', along: 0.42, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 60, kind: 'torpedo', along: 0.47, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 120, kind: 'torpedo', along: 0.52, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 180, kind: 'torpedo', along: 0.57, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 240, kind: 'torpedo', along: 0.61, from: 'port', weapon: AIR_TYPE_91 },
+      { atSeconds: 300, kind: 'torpedo', along: 0.96, from: 'port', weapon: AIR_TYPE_91, shaft: false },
+      { atSeconds: 900, kind: 'bomb', count: 2, overSeconds: 30, weapon: '800 kg' },
+    ],
+    recorded: { lost: true, manner: 'foundered' }, hours: 12,
+    note: 'She sank upright in harbour, counter-flooded at once.',
   },
 ]

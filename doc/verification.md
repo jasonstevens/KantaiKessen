@@ -297,6 +297,51 @@ Where one figure stands the change of that day (the Taiyo class's petrol at both
 - **The two rules of the design's section 6.4**, each alone. Counter-flooding by sea valve changes no ledger event, case or air bench, and is in. The lost
   repair party made good only by schooling moves the ledger by a point at most, Hiei from 68% to 92% and San Francisco, who was saved, from 41% to 55%, and is out.
 
+## Torpedoes on large ships (24 December 2026)
+
+Stage A of `doc/torpedo-damage-design.md`: an aimed torpedo may strike anywhere along the hull, and one right aft may throw a shaft and open its
+tunnel. `node scripts/damageCases.ts 30` before and after, the seventeen new cases run on the old rules too. Loss is the score of section 7 of the
+damage design (0 is perfect); time and manner are the shares of cases right.
+
+| Set | Loss | Time | Manner |
+| --- | --- | --- | --- |
+| Fitting, 66 | 0.151 to 0.154 | 0.46 to 0.58 | 0.70 to 0.70 |
+| Held out, 32 | 0.163 to 0.163 | 0.44 to 0.44 | 0.62 to 0.62 |
+| Large ships, 17, held out | 0.318 to 0.317 | 0.22 to 0.33 | 0.50 to 0.60 |
+
+- **Moved:** Atago 100% to 90%, Hiei 67 to 60, Kako 97 to 83, Maya 100 to 93, Repulse 87 to 73, Shinano 93 to 73 (and 14 minutes to 51; seven hours in
+  the record), Laffey 90 to 93, West Virginia 97 to 100, Prince of Wales 0 to 3. Shoho takes 20 minutes, not 10. No ship who was saved is newly lost more than one time in five.
+- **Large ships lost in the record:** Oklahoma 100% (in 2 minutes; nine in the case's record), Royal Oak 73%, Kongo 23%, Barham 17%, Ark Royal, California and Prince of
+  Wales 0 to 3%. **Saved in the record:** Nevada and Ramillies are lost 13% of the time, by their magazines; Indianapolis, who was lost, never is;
+  Maryland, Musashi's hit of March 1944, Nelson, Pennsylvania and Resolution never are, rightly.
+- **The rule makes few large ships easier to sink.** It puts right where hits fall and what one right aft does. That big ships float too long is stage B's question.
+
+**Force Z, 30 strikes.** Prince of Wales sunk 5 of 30 and 5 of 30, mean torpedoes hitting 2.37 and 2.60; Repulse 15 and 15, 6.20 and 6.03.
+
+**Carrier battles, `airBench` at 30 seeds.** No more than chance: mean Japanese carriers lost at Midway 2.97 and 3.10, American 0.40 and 0.30; Shoho lost
+in 87% and 83%; Japanese on 8 May 0.10 and 0.13; Eastern Solomons 0.90 and 0.90; Allied at Santa Cruz 0.77 and 0.83.
+
+**The ledger, 30 runs an event.** Japan's cruisers with three torpedoes or more 95% to 89% (bound 85% or more), all Japan's cruisers 47% to 44% (bound 55%, already
+missed), Japan's carriers with more 81% to 78%; Kagero with torpex 55% to 56%, now inside its bound. The rest move by two points or less.
+
+**From 8 December 1941, 70 days, seeds 1 to 8.** Warships of cruiser size and up lost, before and after:
+
+| Seed | Allies, cruisers and up | Allied destroyers | Japan, cruisers and up | Japanese destroyers |
+| --- | --- | --- | --- | --- |
+| 1 | 6 to 8 | 12 to 22 | 2 to 12 | 5 to 11 |
+| 2 | 4 to 7 | 19 to 19 | 2 to 8 | 8 to 14 |
+| 3 | 5 to 4 | 15 to 21 | 4 to 5 | 11 to 3 |
+| 4 | 5 to 5 | 18 to 17 | 7 to 1 | 4 to 8 |
+| 5 | 4 to 6 | 18 to 16 | 2 to 3 | 4 to 4 |
+| 6 | 6 to 6 | 20 to 19 | 2 to 3 | 5 to 5 |
+| 7 | 3 to 6 | 15 to 22 | 5 to 2 | 10 to 11 |
+| 8 | 5 to 4 | 12 to 24 | 6 to 5 | 10 to 11 |
+| All | 38 to 46 | 129 to 160 | 30 to 39 | 57 to 67 |
+
+Three seeds were asked for, and in them Japan's losses of cruisers and up went from 8 to 25, so five more were run: there they go from 22 to 14. Those extra losses were mostly
+to shells, which this doesn't touch: battles fell out otherwise. The rise in Allied destroyers, some four a war,
+is twice its standard error and isn't settled: the wars after also had a fifth more time in action (1.98 million seconds to 1.65), and the ledger has destroyers one or two points easier to lose. Prince of Wales and Repulse were lost in none of the sixteen wars.
+
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
@@ -2310,7 +2355,7 @@ Allied and Japanese warships lost, before (main with Japan's home trade, f7e72af
 
 **Recommended, not built:** a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
 where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
-convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her).
+convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her; "Torpedoes on large ships" above).
 
 ### Earlier findings
 

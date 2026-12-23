@@ -17,7 +17,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi, interpolate } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
-import { applyTorpedoHit, sinkShip } from './damage.ts'
+import { applyTorpedoHit, sinkShip, torpedoAlong } from './damage.ts'
 import { reliability, tntKg, tubesOf } from './torpedo.ts'
 
 /**
@@ -386,7 +386,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
       continue
     }
     hits++
-    applyTorpedoHit({ state, world }, best.ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
+    applyTorpedoHit({ state, world }, best.ship, { along: torpedoAlong(roll()), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: tntKg(torpedo) })
   }
   submarineLog.on?.({ kind: 'attack', boats, target, boat, ship: best.ship, type: best.type, knots: targetKnots, night, fired, hits, duds })
   const what = TYPE_NAMES[best.type] ?? best.type
