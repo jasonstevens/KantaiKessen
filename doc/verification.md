@@ -2015,6 +2015,22 @@ Garrisons that gave up, the day and the men, – where none did:
 Where Wake shows –, it was taken by assault, on days 22 and 10. Of the surrenders after, 131 say that no ship could get through and 9 that supplies or water were
 out; 35 were armies on the road.
 
+With main's home trade and scuttling merged in, December seeds 1 to 3 again, main alone (`f7e72afe`) before and with the rule (`78631cea`) after. The other tables here stand on the older code.
+
+| | Before | After |
+| --- | --- | --- |
+| Port Swettenham | 55, 57, 55 | 55 in all three |
+| Singapore | 84, 86, 84 | 84 in all three |
+| Hong Kong | 13 in all three | 13 in all three |
+| Manila | 37, 32, 36 | 37, 37, 36 |
+| Bataan | 123, 115, – | –, 123, 123 |
+| Corregidor | 138, 138, 141 | 138 in all three |
+| Moulmein | 68, 72, 65 | 65, 69, 67 |
+| Rangoon | 149, –, – | –, 102, 144 |
+| Batavia | 108, 83, 105 | 86, 77, 78 |
+| Surabaya | 83, 84, 89 | 83, 110, – |
+| Japan's bases, mean of three, days 30, 60, 90, 120, 150 | -2, -2, -13, 5, -8 | -2, 3, -9, 7, -10 |
+
 Three wars from 8 June 1942 of 200 days: Japan's bases against history's on days 30, 60, 90, 120, 150 and 180 were 0, 6, 4, 0, 0, 0; 0, 6, 4, 0, 0, -2;
 and 0, 6, 8, 2, 0, 0 before, and 0, 4, 6, 4, 6, 0; 0, 4, 2, 0, 0, -4; and 0, 4, 6, 2, 2, 2 after.
 
