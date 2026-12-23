@@ -2892,11 +2892,12 @@ button.link {
   padding: 10px 0 4px;
   text-align: right;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .war-table th:first-child,
 .war-table td:first-child {
-  width: 50%;
+  width: 44%;
   text-align: left;
 }
 
@@ -2904,6 +2905,15 @@ button.link {
   padding: 2px 0;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* Wide enough for a date on one line in each column of figures. */
+.dialog.war-end {
+  width: 440px;
+}
+
+.war-end .hint {
+  margin: 12px 0;
 }
 
 /* Named figures in two columns, the figures at the right. */

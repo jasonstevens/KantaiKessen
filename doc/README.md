@@ -107,7 +107,9 @@ that zooms from the whole ocean down to a single formation.
 - Ships laid up when a scenario opens stay so until the day they returned to service.
 - Alerts: the four things an alert can do, the list of kinds, the separate setting for staff forces, the settings
   as first installed, and that they are kept in the browser, not in a save.
-- The war ends on 15 August 1945 or at a decisive result, scored against the historical war.
+- The war ends on 15 August 1945, or sooner when a side has no carrier or battleship left and has lost half its ports. That it was also
+  scored against the historical war was Claude's call, and the user took the score out on 23 December 2026: "I don't think
+  points actually add anything. You've still got the comparative" (`doc/simulation/war.md`).
 
 ## Suggestions beyond the request (left out unless taken up)
 

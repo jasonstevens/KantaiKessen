@@ -36,7 +36,7 @@ export function WarEndDialog({ war, ended, onClose, onNewWar }: WarEndDialogProp
   const early = ended.time < WAR_ENDS
   return (
     <div className="dialog-backdrop">
-      <div className="dialog" role="dialog" aria-label="The war is over">
+      <div className="dialog war-end" role="dialog" aria-label="The war is over">
         <h2>The war is over</h2>
         <p>
           {ended.beaten === undefined
@@ -44,9 +44,9 @@ export function WarEndDialog({ war, ended, onClose, onNewWar }: WarEndDialogProp
             : `${date}: ${ended.beaten === 'allies' ? 'the Allies have no carrier or battleship left and have lost half their ports' : 'Japan has no carrier or battleship left and has lost half its ports'}.`}
         </p>
         <table className="war-table">
-          <CompareHead of="The war" />
+          <CompareHead of="The war's end" />
           <tbody>
-            <tr><td>Ended</td><td>{date}</td><td>{dateOf(WAR_ENDS)}</td></tr>
+            <tr><td>Date</td><td>{date}</td><td>{dateOf(WAR_ENDS)}</td></tr>
           </tbody>
         </table>
         <table className="war-table">
@@ -65,7 +65,7 @@ export function WarEndDialog({ war, ended, onClose, onNewWar }: WarEndDialogProp
             <CompareRow of="The enemy's men" now={war.enemy.prisoners} then={war.enemyInHistory.prisoners} />
           </tbody>
         </table>
-        <p className="hint">{early ? `History's figures are for ${date} too. ` : ''}"War" has every type of ship.</p>
+        <p className="hint">{early ? `History's figures are for ${date} too. ` : ''}"War" has every type of ship, and what the figures leave out.</p>
         <div className="dialog-buttons">
           <button type="button" onClick={onNewWar}>New war</button>
           <button type="button" onClick={onClose}>Close</button>

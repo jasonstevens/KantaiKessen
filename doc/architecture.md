@@ -17,7 +17,7 @@ src/sim/                 pure TypeScript, no DOM, deterministic
   logistics/             fuel, ammunition, replenishment, convoy, repair, refit, reinforcement, the Panama Canal
   land/                  invasion, garrison, construction
   ai/                    ship/, taskForce/, theatre/ (operations, estimates, one planner per side)
-  war/                   scenario loader, score, ending
+  war/                   scenario loader, the war beside history, ending; the score, a tool for the scripts
   command.ts             every order a player or the AI can give, as one typed union
   view.ts                what one side may see, built from the truth
   step.ts                the tick scheduler

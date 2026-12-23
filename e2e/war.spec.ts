@@ -77,7 +77,7 @@ test('the war\'s end says how it ended and sets the war beside history, with no 
   const dialog = page.getByRole('dialog', { name: 'The war is over' })
   await expect(dialog).toContainText('15 August 1945: the war ends, on the day it ended in history.')
   const summary = (table: string, row: string): Promise<string[]> => figures(page, 'The war is over', table, row)
-  expect(await summary('The war', 'Ended')).toEqual(['15 August 1945', '15 August 1945'])
+  expect(await summary('The war\'s end', 'Date')).toEqual(['15 August 1945', '15 August 1945'])
   expect(await summary('Bases', 'You hold')).toEqual([`${basesHeld(then.japan)}`, `${basesHeld(then.japan)}`])
   expect(await summary('Your big ships lost', 'Battleships and battlecruisers')).toEqual([`${battleships - 1}`, `${battleships}`])
   // The war is over, so Enterprise is counted though nobody saw her go.

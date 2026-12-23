@@ -1387,6 +1387,10 @@ Roi-Namur's 280, Guam's 358); where they lay beforehand, and most of the days, a
   game's land mask by `scripts/buildLandRoutes.ts` (`fix: "generated"`). A road's number of big rivers is counted only where a page names them.
 - **Whether an army surrenders** (`src/data/surrenderPractice/`, by navy and day), and the share of a beaten force's men
   taken: Wikipedia's articles on the battles each file names. That a share marks a change from a day is a judgement, and says so.
+- **Men taken prisoner in history** (`src/data/prisoners/`, 31 files, 23 December 2026): the English Wikipedia's articles on the battles each file
+  names, every one opened that day, and only where the page gives a figure and a day can be put to it. Where a page has two figures the file says which
+  was taken. Civilians and, where a page tells them apart, labourers are left out. Looked for and not found: Timor, the southern Philippines
+  and the south of Sumatra. Burma's figures there join the missing or the Chinese to the prisoners, and are not used.
 - **Water from outside** (`water` in a base's file): Singapore and Hong Kong, only where a page says that the
   place's water lay beyond what its garrison held or failed under attack.
 - **Bataan, Canton and Moulmein** are bases for the armies that marched from or fell back to them, each with its sources in its file; the
