@@ -148,10 +148,10 @@ export function heldFromTheAir(state: SimState, world: World, side: Side, at: Po
 const fleetLies = (state: SimState, side: Side, baseId: string): boolean =>
   state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === baseId ? believedShare(state, group) * Object.values(group.types).reduce((all, count) => all + count, 0) : 0), 0) >= 1
 
-/** Tells whether a place is out of the enemy's reach: far from every airfield he has aircraft on and from the fleet bases his heavy ships are believed to lie in. */
-export function outOfReach(state: SimState, world: World, side: Side): (at: Position) => boolean {
+/** Tells whether a place is out of the enemy's reach: far from every airfield he has aircraft on and from his fleet bases, where his own fleet lies, whatever aircraft are known to be on them; `seen`: only from those the staff places it in. */
+export function outOfReach(state: SimState, world: World, side: Side, seen = false): (at: Position) => boolean {
   const fields = airfields(state, world, side)
-  const fleets = state.bases.flatMap(base => (base.side !== side && portSeen(state, world, side, base) === 'fleetBase' && fleetLies(state, side, base.id) ? [world.data.bases[base.id]!.position] : []))
+  const fleets = state.bases.flatMap(base => (base.side !== side && portSeen(state, world, side, base) === 'fleetBase' && (!seen || fleetLies(state, side, base.id)) ? [world.data.bases[base.id]!.position] : []))
   return at => fields.every(field => distanceNmi(field, at) >= SAFE_NMI) && fleets.every(each => distanceNmi(each, at) >= FLEET_BASE_NMI)
 }
 
@@ -385,18 +385,21 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
   const waiting = state.plans.flatMap(plan => (plan.side === side && plan.kind === 'landing' && plan.standing === 'held' && state.time - plan.renewed < 2 * SECONDS_PER_DAY && (plan.weighing?.wantsShips || plan.weighing?.wantsAir) ? (data.bases[plan.base]?.position ?? []) : []))
   const work = (at: Position): number => (waiting.length === 0 || waiting.some(each => distanceNmi(at, each) <= CARRIERS_FROM_NMI) ? 1 : NO_WORK_SHARE)
   const clear = outOfReach(state, world, side)
-  // Where the side's own aircraft hold the air, a base lost that is to be taken back at once is what the carriers are there for, and no sign of an advance.
+  const clearOfFleet = outOfReach(state, world, side, true)
+  // A base that has grown was made one because it is near the enemy: it is as safe as its own aircraft make it, and as the fleet the staff thinks is there to
+  // come out against it. Where they hold the air, a base lost that is to be taken back at once is what the carriers are there for, and no sign of an advance.
   const behind = (at: Position, bases: Position[]): boolean => bases.every(each => distanceNmi(each, at) >= BEHIND_NMI)
   const coming = lost.filter(each => !next.includes(each))
-  const safe = (at: Position): boolean => (heldFromTheAir(state, world, side, at) ? behind(at, coming) : clear(at) && behind(at, lost))
+  const safe = (at: Position, grown: boolean): boolean => (grown && heldFromTheAir(state, world, side, at) ? behind(at, coming) : (grown ? clearOfFleet : clear)(at) && behind(at, lost))
   // The ports by a front: enough has happened near them, and they are out of the enemy's reach.
   const ports: { base: BaseState; at: Position; fleetBase: boolean; safe: boolean; heat: number; navy: Navy | undefined; forward: number }[] = []
   for (const base of state.bases) {
     const record = data.bases[base.id]
     if (base.side !== side || !record || portNow(world.data, base, state.time) === 'anchorage' || foughtFor(base)) continue
-    const fleetBase = portNow(data, base, state.time) === 'fleetBase'
+    const now = recordNow(record, base, state.time)
+    const [fleetBase, grown] = [now.port === 'fleetBase', now !== record]
     const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * work(record.position) * (fleetBase ? FLEET_BASE_WORTH : 1) : 0
-    ports.push({ base, at: record.position, fleetBase, safe: safe(record.position) && !vacated(state, side, base.id), heat: here, navy: navyAt(record, side, state.time), forward: recordNow(record, base, state.time) === record ? 0 : nextTo(record.position) })
+    ports.push({ base, at: record.position, fleetBase, safe: safe(record.position, grown) && !vacated(state, side, base.id), heat: here, navy: navyAt(record, side, state.time), forward: grown ? nextTo(record.position) : 0 })
   }
   const fronts = ports.filter(port => port.safe && port.heat >= FRONT_HEAT)
   if (fronts.length === 0) return

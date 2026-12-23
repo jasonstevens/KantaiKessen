@@ -276,8 +276,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   staff keeps men there to hunt it and sends the rest on.
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
-    over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from the
-    fleet bases his heavy ships are placed at, or that the side's own aircraft hold (as below, "Forward to the front"), else
+    over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his
+    fleet bases, or that the side's own aircraft hold (as below, "Forward to the front"), else
     the nearest with the oil. Kiska, five miles off, is no place for a fleet; Saigon is.
   - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
     aim that have men to spare), and to those a relief, builders or a planned move would come from, where there are too
@@ -483,8 +483,9 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off (a
   quarter at the edge). A port is by a front with a score of 1 or more (capped at 3, so one busy front is not
   worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles and none of his
-  fleet bases within 1,000 that the staff places heavy ships at, or the air over it held by the side's own aircraft (more of them within 200 miles than
-  his ship-killers believed within reach), and no base lately lost within 900 (where its own aircraft hold the air, one it means to take back now doesn't count). Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
+  fleet bases within 1,000, and no base lately lost within 900. A base that has grown (Majuro, Manus) lies near the enemy by its nature, and is safe too where
+  the side's own aircraft hold the air: more of them within 200 miles than his ship-killers believed within reach; a base lost that the side means to take back now
+  then doesn't count, and only those of his fleet bases that the staff places heavy ships at do. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
   the distance, and stays while its own port is worth seven tenths of that.
   Where landings are held for want of ships or aircraft, a port with none of them within 2,500 miles counts three tenths, and a group does not stay at one while
   another has them; and a port is taken for choice where its oil would fill half the tanks of the carriers there and coming. A port more than 4,500 miles off is
