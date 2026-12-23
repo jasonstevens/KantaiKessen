@@ -79,21 +79,47 @@ test('a plan held back for ships nobody has seen is found out by a look, and the
   }
 })
 
-test('where the enemy is thought to be is listed, with a Look at each harbour that stays put when none can go', async ({ page }) => {
+test('where the enemy is thought to be: those seen first, then the guesses together, a line a port, with a Look that stays put when none can go', async ({ page }) => {
   await quiet(page)
-  await loadWar(page, heldForRabaul(), 'allies', 'Held for Rabaul')
+  const state = heldForRabaul()
+  const { groups } = state.estimates.allies
+  groups.push({ at: at('kavieng'), baseId: 'kavieng', types: { heavyCruiser: 2 }, asOf: state.time - SECONDS_PER_DAY, from: 'look' })
+  groups.push({ at: destination(at('rabaul'), 135, 200), types: { battleship: 1, heavyCruiser: 1 }, asOf: state.time - 3 * 3600, from: 'contact' })
+  await loadWar(page, state, 'allies', 'Held for Rabaul')
+  const globe = page.getByRole('button', { name: 'Globe' })
+  await globe.click()
+  await expect(globe).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Intelligence', exact: true }).click()
   const panel = page.getByRole('complementary', { name: 'Intelligence' })
   await expect(panel.getByRole('heading', { name: 'Where they are' })).toBeVisible()
+  const seen = panel.getByRole('list', { name: 'Seen', exact: true }).getByRole('listitem')
+  await expect(seen).toHaveCount(2)
+  await expect(seen.nth(0)).toContainText(/At sea near .*Seen 3 h ago/)
+  await expect(seen.nth(1)).toContainText(/Kavieng.*Counted from the air/)
+  await expect(panel.getByText('The staff guesses these are in port somewhere, most likely at:')).toHaveCount(1)
+  const guesses = panel.getByRole('list', { name: 'Not seen' }).getByRole('listitem')
+  await expect(guesses.filter({ hasText: 'Truk' })).toHaveCount(1)
+  const heights = await guesses.evaluateAll(lines => lines.map(line => line.getBoundingClientRect().height))
+  expect(new Set(heights.map(Math.round)).size).toBe(1)
+  expect(heights[0]).toBeLessThan(40)
+
   const rabaul = panel.getByRole('button', { name: 'Look at Rabaul' })
   const truk = panel.getByRole('button', { name: 'Look at Truk' })
   await expect(rabaul).toBeEnabled()
   await expect(truk).toBeDisabled()
   await expect(truk).toHaveAttribute('data-tip-why', /^Out of reach: .+ can go [\d,]+ miles and it is [\d,]+\.$/)
-  await truk.scrollIntoViewIfNeeded()
+  await panel.getByRole('heading', { name: 'Where they are' }).evaluate(heading => heading.scrollIntoView())
   await shoot(page, 'where')
   const [able, not] = [await rabaul.boundingBox(), await truk.boundingBox()]
   expect({ x: not!.x, width: not!.width, height: not!.height }).toEqual({ x: able!.x, width: able!.width, height: able!.height })
+  if (process.env.SHOTS) {
+    await page.setViewportSize({ width: 1100, height: 680 })
+    await panel.getByRole('heading', { name: 'Where they are' }).evaluate(heading => heading.scrollIntoView())
+    await shoot(page, 'where-1100')
+    await page.getByRole('button', { name: 'Flat chart' }).or(page.getByRole('button', { name: 'Mercator' })).first().click()
+    await page.waitForTimeout(1500)
+    await shoot(page, 'where-flat-1100')
+  }
   await rabaul.click()
   await expect(page.getByRole('region', { name: 'From the air' })).toBeVisible()
 })
@@ -102,14 +128,14 @@ test('a harbour of the side\'s own that the enemy has looked at is proposed to b
   test.setTimeout(120_000)
   const state = createWar(world, '1942-06-08', 3)
   state.human = 'japan'
-  // His fleet is in Rabaul, he is thought to have a great many carriers, and one of his aircraft is on its way in to look.
+  // His fleet is in Rabaul, a great many of the enemy's carriers have been seen 600 miles off, and one of his aircraft is on its way in to look.
   for (const type of ['battleship', 'heavyCruiser', 'destroyer'] as const) {
     for (const ship of state.ships.filter(each => each.side === 'japan' && !each.sunk && !each.laidUp && classOf(world.data, each.id)?.type === type).slice(0, 4)) {
       ship.base = 'rabaul'
       delete ship.elsewhere
     }
   }
-  state.estimates.japan.groups = [{ at: at('noumea'), baseId: 'noumea', types: { fleetCarrier: 40 }, from: 'list' }]
+  state.contacts.push({ id: state.nextId++, side: 'japan', taskForceId: -1, level: 'classified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: false, position: destination(at('rabaul'), 135, 600), estimate: { count: 40, types: { fleetCarrier: 40 } } })
   const by = lookerFor(state, world, 'allies', 'rabaul')!
   const flight = orderLook(state, world, 'allies', { squadronId: by.squadronId, aircraft: 1, baseId: 'rabaul' })
   if (typeof flight === 'string') throw new Error(flight)
