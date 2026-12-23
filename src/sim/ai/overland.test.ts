@@ -121,6 +121,79 @@ describe('the staff by road', () => {
     expect(state.marches.some(march => march.from === 'port-swettenham' && march.to === 'penang')).toBe(true)
   })
 
+  it('sends a formation its plan has with an army up to it by road, whether or not more men are wanted there yet', () => {
+    state.time = timeOfDate('1942-01-05')
+    hold('penang', 'japan', 1000)
+    hold('singora', 'japan', 500)
+    hold('kota-bharu', 'japan', 500)
+    hold('bangkok', 'japan', 13_000, 'ija-imperial-guards-division')
+    const march = { id: state.nextId++, side: 'japan' as const, road: roadsFrom(world.data, 'penang').find(road => road.to === 'port-swettenham')!.id, from: 'penang', to: 'port-swettenham', troops: [{ unitId: 'ija-5th-division', men: 13_000 }], suppliesTons: 1000, doneNmi: 5, began: state.time }
+    hold('port-swettenham', 'allies', 1000)
+    // Another army beside it, going elsewhere, is not the one it is wanted with.
+    hold('moulmein', 'allies', 1000)
+    const other = { ...march, id: state.nextId++, road: roadsFrom(world.data, 'bangkok').find(road => road.to === 'moulmein')!.id, from: 'bangkok', to: 'moulmein' }
+    state.marches = [other]
+    dayOfMoves(state, world, 'japan')
+    expect(state.marches).toEqual([other])
+    state.marches = [march, other]
+    dayOfMoves(state, world, 'japan')
+    const up = state.marches.find(each => each.troops.some(troops => troops.unitId === 'ija-imperial-guards-division'))
+    expect(up).toMatchObject({ from: 'bangkok', to: 'singora' })
+    // A guard stays where nobody else would.
+    expect(menOf(at('bangkok').garrison)).toBe(500)
+  })
+
+  it('sends on after an army all its plan has for where it is going, though there are enough there', () => {
+    for (const [date, goes] of [['1942-02-01', true], ['1942-01-05', false]] as const) {
+      state = structuredClone(war)
+      state.time = timeOfDate(date)
+      const bangkok = hold('bangkok', 'japan', 14_000, 'ija-33rd-division')
+      const moulmein = hold('moulmein', 'allies', 4000)
+      believe('japan', 'moulmein', 4000)
+      moulmein.ashore = { side: 'japan', troops: [{ unitId: 'ija-55th-division', men: 13_000 }], since: state.time, suppliesTons: 1000, byRoad: 'bangkok' }
+      dayOfOverland(state, world, 'japan')
+      expect(state.marches.some(march => march.from === 'bangkok' && march.to === 'moulmein'), date).toBe(goes)
+      expect(menOf(bangkok.garrison)).toBe(goes ? 800 : 14_000)
+    }
+  })
+
+  it('sends a party, not a division, on a place nobody holds, unless the plan has the division beyond it', () => {
+    state.time = timeOfDate('1941-12-20')
+    const lingayen = hold('lingayen', 'japan', 12_000, 'ija-21st-division')
+    hold('vigan', 'japan', 0)
+    hold('subic-bay', 'allies', 0)
+    hold('manila', 'allies', 40_000)
+    believe('japan', 'manila', 40_000)
+    dayOfOverland(state, world, 'japan')
+    expect(state.marches.filter(march => march.from === 'lingayen').map(march => [march.to, menOf(march.troops)])).toEqual([['subic-bay', 800]])
+    expect(menOf(lingayen.garrison)).toBe(11_200)
+    hold('bangkok', 'japan', 13_000, 'ija-55th-division')
+    hold('moulmein', 'allies', 0)
+    state.time = timeOfDate('1942-01-05')
+    dayOfOverland(state, world, 'japan')
+    expect(menOf(state.marches.find(march => march.to === 'moulmein')!.troops)).toBeGreaterThan(12_000)
+  })
+
+  it('does not strip a base for one that counts for less, and sends what it can spare', () => {
+    for (const [id, side] of [['singapore', 'allies'], ['singapore', 'japan']] as const) {
+      const enemy = side === 'allies' ? 'japan' : 'allies'
+      for (const [garrison, goes] of [[12_000, false], [40_000, true]] as const) {
+        state = structuredClone(war)
+        // Nobody else is near enough to come by sea.
+        for (const base of state.bases) if (base.side !== side) believe(side, base.id, 0)
+        const unit = side === 'allies' ? '8th-australian-division' : 'ija-5th-division'
+        hold('kuantan', side, 0)
+        const base = hold(id, side, garrison / 2, unit)
+        base.garrison.push({ unitId: side === 'allies' ? 'singapore-fortress' : 'ija-21st-division', men: garrison / 2 })
+        const next = hold('port-swettenham', side, 1000)
+        next.ashore = { side: enemy, troops: [{ unitId: side === 'allies' ? 'ija-18th-division' : 'hong-kong-garrison', men: 9000 }], since: state.time, suppliesTons: 1000 }
+        state.estimates[side].ashore['port-swettenham'] = { men: 9000, quality: 1, asOf: state.time, from: 'fought' }
+        dayOfOverland(state, world, side)
+        expect(state.marches.some(march => march.from === id && march.to === 'port-swettenham'), `${side} ${garrison}`).toBe(goes)
+      }
+    }
+  })
+
   it('does nothing with "Troop moves" off, and stops a march the player holds', () => {
     const singora = hold('singora', 'japan', 15_000)
     hold('penang', 'allies', 1000)

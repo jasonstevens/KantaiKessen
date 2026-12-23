@@ -21,7 +21,7 @@ import { HOLDS_THE_DAY, strikeAircraftNear, strikesShips } from './risk.ts'
  * The staff's picture of the enemy (`doc/ai.md`, "The staff's picture"): what it thinks he has afloat, where, how many
  * men hold his bases and which of his fields are in use. It is made of the enemy's published lists, the side's own
  * contacts and claims, and what its men in the fight learn; nothing here reads the enemy's side of the war but the
- * functions called at the moment of an action, and the fighting ashore (`ASHORE_LEARN`).
+ * functions called at the moment of an action, and what men in the fight or a road's length away learn (`ASHORE_LEARN`).
  */
 export interface StaffEstimate {
   /** Its own fields with aircraft enough to keep submarines down round them, and what it has to fear at sea, made afresh each day (`logistics/routing.ts`). */
@@ -73,7 +73,7 @@ export interface BelievedGarrison {
   /** What each is thought to be worth, as the formations' quality is given. */
   quality: number
   asOf: SimTime
-  from: 'fought' | 'landingSeen' | 'record'
+  from: 'fought' | 'landingSeen' | 'patrols' | 'record'
 }
 
 export interface BelievedField {
@@ -128,8 +128,12 @@ export const LOOKED_AT_SECONDS = 14 * SECONDS_PER_DAY
 const TORPEDOED_SECONDS = 15 * SECONDS_PER_DAY
 /** Signals intelligence of an operation places his carriers for this long. */
 const WARNING_SECONDS = 20 * SECONDS_PER_DAY
-/** The men a transport seen going in is taken to carry, and a landing no one saw coming. */
-const MEN_PER_TRANSPORT_SEEN = 1000
+/**
+ * The men a transport seen going in is taken to carry, and a landing no one saw coming. The first is the mean of the landings
+ * of the war read for it: 114 transports put about 67,900 men ashore at Vigan, Aparri, Legaspi, Guam, Kota Bharu and Lingayen
+ * in December 1941 and at Guadalcanal in November 1942 (`doc/data/sources.md`).
+ */
+const MEN_PER_TRANSPORT_SEEN = 600
 const UNSEEN_LANDING_MEN = 1000
 /** Ships this near a base are going in to it, and those seen this long before a landing were part of it. */
 const OFF_BASE_SEEN_NMI = 30
@@ -535,6 +539,26 @@ function menAboard(contact: Contact): { men: number; transports: boolean } {
   return { men: (types.destroyer ?? 0) * FAST_TROOPS.destroyer + (types.lightCruiser ?? 0) * FAST_TROOPS.lightCruiser, transports: false }
 }
 
+/**
+ * Transports counted at one base have come to another: they were on their way past the first, and their men are taken off
+ * what was thought to have gone in there, unless a landing was made there after they came. No ship lands her men twice.
+ */
+function wentPast(state: SimState, world: World, contact: Contact, at: BaseState): void {
+  const estimate = state.estimates[contact.side]
+  for (const [id, seen] of Object.entries(estimate.goingIn)) {
+    const index = id === at.id ? -1 : seen.findIndex(each => each.contactId === contact.id)
+    const before = seen[index]
+    const base = state.bases.find(each => each.id === id)
+    const there = world.data.bases[id]?.position
+    if (!before || !base || !there || distanceNmi(there, contact.position) <= OFF_BASE_SEEN_NMI || [base.landedOn, base.taken].some(since => since !== undefined && since >= before.time)) continue
+    seen.splice(index, 1)
+    if (seen.length === 0) delete estimate.goingIn[id]
+    // What was learnt of the place since, on the ground, stands.
+    const believed = estimate.garrisons[id]
+    if (base.side !== contact.side && believed?.from === 'landingSeen') estimate.garrisons[id] = { ...believed, men: Math.max(0, believed.men - before.men) }
+  }
+}
+
 /** Once an hour: which enemy forces a side has seen go in to a base, and by night. */
 export function hourOfEstimates(state: SimState, world: World): void {
   for (const contact of state.contacts) {
@@ -545,6 +569,7 @@ export function hourOfEstimates(state: SimState, world: World): void {
       const at = world.data.bases[base.id]?.position
       if (!at || Math.abs(at.lat - contact.position.lat) > 0.6 || distanceNmi(at, contact.position) > OFF_BASE_SEEN_NMI) continue
       const { men, transports } = menAboard(contact)
+      if (transports) wentPast(state, world, contact, base)
       const seen = (estimate.goingIn[base.id] ??= [])
       const before = seen.find(each => each.contactId === contact.id)
       const more = men - (before?.men ?? 0)
@@ -571,27 +596,53 @@ export function hourOfEstimates(state: SimState, world: World): void {
   }
 }
 
+/** What a side believes of some of the enemy's men, a day's learning nearer the truth. */
+function learn(world: World, state: SimState, believed: BelievedGarrison, troops: readonly Troops[], from: 'fought' | 'patrols'): BelievedGarrison {
+  const men = menOf(troops)
+  const quality = men > 0 ? strengthOf(world.data, troops) / men : believed.quality
+  return { men: Math.round(believed.men + ASHORE_LEARN * (men - believed.men)), quality: believed.quality + ASHORE_LEARN * (quality - believed.quality), asOf: state.time, from }
+}
+
 /** Troops in contact with the enemy learn what is in front of them, some of the way each day. */
 function learnAshore(state: SimState, world: World): void {
   for (const base of state.bases) {
     for (const side of SIDES) if (!base.ashore || base.side !== side) delete state.estimates[side].ashore[base.id]
     if (!base.ashore) continue
-    const learn = (believed: BelievedGarrison, troops: readonly Troops[]): BelievedGarrison => {
-      const men = menOf(troops)
-      const quality = men > 0 ? strengthOf(world.data, troops) / men : believed.quality
-      return { men: Math.round(believed.men + ASHORE_LEARN * (men - believed.men)), quality: believed.quality + ASHORE_LEARN * (quality - believed.quality), asOf: state.time, from: 'fought' }
-    }
     const attacker = state.estimates[base.ashore.side]
-    attacker.garrisons[base.id] = learn(believedGarrison(state, world, base.ashore.side, base.id), base.garrison)
+    attacker.garrisons[base.id] = learn(world, state, believedGarrison(state, world, base.ashore.side, base.id), base.garrison, 'fought')
     const defender = state.estimates[base.side]
     if (!defender.ashore[base.id]) landingSeen(state, base, 'ashore')
-    defender.ashore[base.id] = learn(defender.ashore[base.id] as BelievedGarrison, base.ashore.troops)
+    defender.ashore[base.id] = learn(world, state, defender.ashore[base.id] as BelievedGarrison, base.ashore.troops, 'fought')
+  }
+}
+
+/**
+ * A garrison with a road to an enemy's base learns by its patrols, and from the air, what holds it: as fast as men in
+ * contact do, which comes to most of the truth in the six days it took to find Bataan's withdrawal out. A place its own
+ * men have been driven from, or that is being fought for, is learnt of in the fighting; a garrison that has marched out
+ * is found to have gone by the rule for that (`leftEmpty`).
+ */
+function learnByRoad(state: SimState, world: World): void {
+  const bases = new Map(state.bases.map(base => [base.id, base]))
+  const known = new Set<BaseState>()
+  for (const { between, crossing } of Object.values(world.data.landRoutes)) {
+    if (crossing && !crossing.causeway) continue
+    const ends = between.map(id => bases.get(id))
+    for (const [index, base] of ends.entries()) {
+      const from = ends[1 - index]
+      if (!base || !from || from.side === base.side || menOf(from.garrison) === 0 || known.has(base) || base.ashore?.side === from.side || (base.leftEmpty !== undefined && menOf(base.garrison) === 0)) continue
+      known.add(base)
+      state.estimates[from.side].garrisons[base.id] = learn(world, state, believedGarrison(state, world, from.side, base.id), base.garrison, 'patrols')
+    }
   }
 }
 
 /** The staff's picture for the day, made before it orders anything. `fought` is false on the day the war opens, when no day's fighting has passed. */
 export function dayOfEstimates(state: SimState, world: World, fought = true): void {
-  if (fought) learnAshore(state, world)
+  if (fought) {
+    learnAshore(state, world)
+    learnByRoad(state, world)
+  }
   for (const side of SIDES) {
     const estimate = state.estimates[side]
     for (const [id, field] of Object.entries(estimate.fields)) {

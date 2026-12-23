@@ -17,7 +17,7 @@ import type { Side } from '../unit/taskForce.ts'
 /** The war ends at the start of this day, GMT, if it has not ended sooner. */
 export const WAR_ENDS = timeOfDate('1945-08-15')
 /** What a base counts for, by its port. One per line, in name order. */
-const PORT_POINTS: Record<Base['port'], number> = {
+export const PORT_POINTS: Record<Base['port'], number> = {
   anchorage: 2,
   fleetBase: 15,
   harbour: 5,

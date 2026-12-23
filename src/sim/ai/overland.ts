@@ -7,9 +7,10 @@ import { foughtFor } from '../land/targets.ts'
 import { menOf, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, March, SimState, Troops, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
+import { PORT_POINTS } from '../war/score.ts'
 import { MEN_FOR_EACH_OVERDUE, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, notePlan } from './plans.ts'
-import { FEWEST_MEN, LEAD_SECONDS, aims, keptAt, nameOf } from './theatre.ts'
+import { DETACH_ABOVE, FEWEST_MEN, LEAD_SECONDS, aims, couldBringBack, keptAt, nameOf } from './theatre.ts'
 
 /**
  * What the staff does by road (`doc/ai.md`, "Overland"): falls back on prepared works, sends men to a fight, follows an
@@ -102,12 +103,12 @@ export function wayByRoad(state: SimState, world: World, side: Side, from: strin
   }
 }
 
-/** Sends a formation from one base of the side's to another by road, if the way is short enough: whether it went. */
+/** Sends a formation from one base of the side's to another by road, if the way is short enough, all but a guard where nobody else would be left: whether it went. */
 export function moveByRoad(state: SimState, world: World, side: Side, from: BaseState, to: BaseState, unitId: string): boolean {
   const way = wayByRoad(state, world, side, from.id, to.id)
   if (!way || way.days > ROAD_MOVE_DAYS || !allowed(state, side, 'march', to.id, true)) return false
   const name = world.data.groundUnits[unitId]?.name ?? unitId
-  return orderMarch(state, world, side, from, way.road, [unitId], 'march', to, `Marching the ${name} from ${nameOf(world, from.id)} to ${nameOf(world, to.id)}, where it is next wanted.`)
+  return orderMarch(state, world, side, from, way.road, [unitId], 'march', to, `Marching the ${name} from ${nameOf(world, from.id)} to ${nameOf(world, to.id)}, where it is next wanted.`, menOf(from.garrison) > (from.garrison.find(each => each.unitId === unitId)?.men ?? 0) ? 0 : GUARD_MEN)
 }
 
 /** Puts formations on a road and the plan on the list. A rear party of the largest stays where so many men are to be left. */
@@ -123,6 +124,16 @@ function nextStation(state: SimState, world: World, unitId: string, within: numb
   return world.data.groundUnits[unitId]?.stations.find(station => timeOfDate(station.from) > state.time && timeOfDate(station.from) <= state.time + within)?.base
 }
 
+/**
+ * Whether the plan has a formation somewhere else soon than at the base it is at, or where it would be sent from there: at
+ * the place itself or one a road leads on to from it. On a landing it was never meant for it is weeks away, and has then to
+ * hold what it took.
+ */
+export function wantedElsewhere(state: SimState, world: World, from: BaseState, unitId: string, target: string): boolean {
+  const next = nextStation(state, world, unitId, PLANNED_SECONDS)
+  return next !== undefined && next !== from.id && !beyond(state, world, from.side, target).has(next)
+}
+
 /** The enemy's bases that roads lead on to from an aim, that one among them. */
 function beyond(state: SimState, world: World, side: Side, aim: string): Set<string> {
   const chain = new Set([aim])
@@ -130,8 +141,21 @@ function beyond(state: SimState, world: World, side: Side, aim: string): Set<str
   return chain
 }
 
-/** What can march from a base: whole formations but for a rear party, those the plan has for the place or beyond it first, none it has for somewhere else soon, and no more than are wanted. */
-function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet<string>, wanted: number): { unitIds: string[]; strength: number; rear: number } | undefined {
+/** What a base counts for, by its port: as the war's score has it. */
+const pointsOf = (world: World, base: BaseState): number => PORT_POINTS[world.data.bases[base.id]?.port ?? 'anchorage']
+
+/**
+ * What a base is to keep, in men of the first quality, when men are asked of it for another. For one that counts for less
+ * it keeps what its own defence wants: enough against all with a road to it, those at the other place among them, who come
+ * on if the fight there is lost, and against what he could land on it by sea. It isn't stripped to hold a lesser place.
+ */
+function guardFor(state: SimState, world: World, side: Side, from: BaseState, other: BaseState): number {
+  if (pointsOf(world, from) <= pointsOf(world, other)) return 0
+  return Math.max(threatByRoad(state, world, side, from), couldBringBack(state, world, side, from) / MEN_FOR_EACH_OVERDUE)
+}
+
+/** What can march from a base: whole formations but for a rear party, those the plan has for the place or beyond it first, none it has for somewhere else soon, and no more than are wanted. `guard`: what those who stay are to be worth. `due`: those who go whether or not so many are wanted. */
+function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet<string>, wanted: number, guard = 0, due: (each: Troops) => boolean = () => false): { unitIds: string[]; strength: number; rear: number } | undefined {
   const keep = Math.max(Math.ceil(keptAt(state, world, base)), GUARD_MEN)
   const planned = (each: Troops): boolean | undefined => {
     const next = nextStation(state, world, each.unitId, PLANNED_SECONDS)
@@ -139,10 +163,16 @@ function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet
   }
   const able = base.garrison.filter(each => planned(each) !== false).sort((a, b) => Number(planned(b) === true) - Number(planned(a) === true) || b.men - a.men || a.unitId.localeCompare(b.unitId))
   const going: Troops[] = []
-  for (const each of able) if (worth(world, going) < wanted) going.push(each)
+  for (const each of able) if ((worth(world, going) < wanted || due(each)) && (guard === 0 || worth(world, base.garrison) - worth(world, [...going, each]) >= guard)) going.push(each)
   let left = menOf(base.garrison) - menOf(going)
   // Too few would be left to hold it: the smallest formation stays, or a rear party of the only one.
-  const rear = Math.max(0, keep - left)
+  let rear = Math.max(0, keep - left)
+  // Nor does a whole formation march on a place a party would take, unless the plan has it there or beyond: the rest stay with the army.
+  const [only] = going
+  if (only && going.length === 1 && planned(only) !== true) {
+    const party = (Math.max(wanted, FEWEST_MEN) * only.men) / Math.max(1, worth(world, going))
+    if (only.men > party * DETACH_ABOVE) rear = Math.max(rear, Math.floor(only.men - Math.max(FEWEST_MEN, party)))
+  }
   left += rear
   const largest = Math.max(0, ...going.map(each => each.men))
   if (going.length === 0 || rear >= largest || menOf(going) - rear < FEWEST_MEN) return undefined
@@ -189,7 +219,7 @@ function relieve(state: SimState, world: World, side: Side): void {
       const from = baseOf(state, road.to)
       if (short < FEWEST_MEN || !from || from.side !== side || foughtFor(from) || !isOpen(state, side, road)) continue
       const back = roadBetween(world.data, from.id, base.id)
-      const going = back && pick(state, world, from, new Set([base.id]), short)
+      const going = back && pick(state, world, from, new Set([base.id]), short, guardFor(state, world, side, from, base))
       // What stays has still to hold its own place against whoever has a road to it.
       if (!going || worth(world, from.garrison) - going.strength < threatByRoad(state, world, side, from, base.id) || !allowed(state, side, 'march', base.id, true)) continue
       if (orderMarch(state, world, side, from, back, going.unitIds, 'march', base, `Marching ${figure(going.strength)} men from ${nameOf(world, from.id)} to the fight at ${nameOf(world, base.id)}.`, going.rear)) short -= going.strength
@@ -216,8 +246,10 @@ function advance(state: SimState, world: World, side: Side): void {
     const ahead = bySea(state, world, side, aim.id) + (aim.ashore?.side === side ? worth(world, aim.ashore.troops) : 0) + boundByRoad(state, side, aim.id).reduce((sum, march) => sum + worth(world, march.troops), 0)
     const chased = aim.refuge !== undefined && state.time - aim.refuge < FOLLOWED_SECONDS
     let short = Math.max(FEWEST_MEN, believed * MEN_FOR_EACH_OVERDUE) - ahead
-    if (ahead > 0 && short < FEWEST_MEN) continue
     const chain = beyond(state, world, side, aim.id)
+    // A formation the plan has for the place or beyond it soon goes with the army on its way there, and doesn't wait behind until it is short.
+    const goesWith = (each: Troops): boolean => ahead > 0 && chain.has(nextStation(state, world, each.unitId, FOLLOW_UP_SECONDS) ?? '')
+    if (ahead > 0 && short < FEWEST_MEN && !roads.some(road => baseOf(state, road.to)?.garrison.some(goesWith))) continue
     let marching = ahead > 0
     let first: SimTime = Infinity
     const from = roads.flatMap(road => {
@@ -226,13 +258,12 @@ function advance(state: SimState, world: World, side: Side): void {
       return back ? [{ base, road: back }] : []
     }).sort((a, b) => menOf(b.base.garrison) - menOf(a.base.garrison) || a.base.id.localeCompare(b.base.id))
     // Each does its part towards the odds: what all of them could send together, with those there.
-    const could = from.reduce((sum, { base }) => sum + (foughtFor(base) ? 0 : (pick(state, world, base, chain, Infinity)?.strength ?? 0)), ahead)
+    const could = from.reduce((sum, { base }) => sum + (foughtFor(base) ? 0 : (pick(state, world, base, chain, Infinity, guardFor(state, world, side, base, aim))?.strength ?? 0)), ahead)
     for (const { base, road } of from) {
-      if (short <= 0) break
-      if (foughtFor(base)) continue
+      if (foughtFor(base) || (short <= 0 && !base.garrison.some(goesWith))) continue
       const beaten = state.marches.some(march => march.beaten && march.side !== side && march.from === base.id)
       const goesOn = beaten && !goneOnFrom.has(base.id)
-      const going = pick(state, world, base, chain, goesOn ? Infinity : short)
+      const going = pick(state, world, base, chain, goesOn ? Infinity : short, guardFor(state, world, side, base, aim), goesWith)
       if (!going) continue
       const day = leaves(state, world, side, base, road, due)
       first = Math.min(first, day)
@@ -266,7 +297,7 @@ function bringUp(state: SimState, world: World, side: Side, aim: BaseState, head
   }).sort((a, b) => a.way.days - b.way.days || a.base.id.localeCompare(b.base.id))
   for (const { base, way } of back) {
     if (short < FEWEST_MEN) return
-    const going = pick(state, world, base, chain, short)
+    const going = pick(state, world, base, chain, short, guardFor(state, world, side, base, aim))
     if (!going || worth(world, base.garrison) - going.strength < threatByRoad(state, world, side, base) || !allowed(state, side, 'march', aim.id, true)) continue
     if (orderMarch(state, world, side, base, way.road, going.unitIds, 'march', aim, `Bringing ${figure(going.strength)} men up from ${nameOf(world, base.id)} for the march on ${nameOf(world, aim.id)}.`, going.rear)) short -= going.strength
   }
@@ -285,6 +316,14 @@ export function behindTheArmy(state: SimState, world: World, side: Side, unitId:
   const pocket = new Set([...chain].flatMap(id => roadsFrom(world.data, id).map(road => road.to)).filter(id => baseOf(state, id)?.side === side))
   for (const at of pocket) for (const road of roadsFrom(world.data, at)) if (isOpen(state, side, road)) pocket.add(road.to)
   return [...pocket].flatMap(id => baseOf(state, id) ?? []).filter(base => !foughtFor(base))
+}
+
+/** Of the bases behind an army that is on its way to where a formation is wanted (`behindTheArmy`), the nearest by road that the army is marching from: where a formation at one further back is to march up to. None if it is at such a base already. */
+export function upToTheArmy(state: SimState, world: World, side: Side, from: BaseState, behind: readonly BaseState[], unitId: string): BaseState | undefined {
+  const chain = beyond(state, world, side, nextStation(state, world, unitId, FOLLOW_UP_SECONDS) ?? '')
+  const faces = (base: BaseState): boolean => roadsFrom(world.data, base.id).some(road => { const next = baseOf(state, road.to); return next !== undefined && chain.has(next.id) && marchingOn(state, side, next) })
+  if (faces(from)) return undefined
+  return behind.filter(faces).flatMap(base => { const way = wayByRoad(state, world, side, from.id, base.id); return way ? [{ base, days: way.days }] : [] }).sort((a, b) => a.days - b.days || a.base.id.localeCompare(b.base.id))[0]?.base
 }
 
 /** Once a day, where the staff moves a side's troops, before its ships are given anything to do. */

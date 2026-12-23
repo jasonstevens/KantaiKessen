@@ -133,9 +133,11 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     many ships at Nouméa, and draws no others there; and one seen passing far out at sea is put in no port (23 December 2026;
     `verification.md`, "Harbour scouting, put right").
   - *What holds a base*: the formations the data has there on the day the war opened, men of a formation made from
-    another counted once; 1,000 men a transport seen going in; and once the side's men are fighting there, a quarter
-    of the way to the truth each day. What comes unseen is not counted. The enemy ashore on a base of the side's own
-    is judged the same way.
+    another counted once; 600 men a transport seen going in, the mean of the landings of the war read for it (1,000 until
+    23 December 2026); and once the side's men are fighting there, a quarter of the way to the truth each day. What comes
+    unseen is not counted. Transports counted at one base that go on to another are taken off the first, unless a landing was
+    made there. A garrison with a road to an enemy's base learns what holds it by patrols, at the same quarter a day. The
+    enemy ashore on a base of the side's own is judged as the first three have it.
   - *His fields in use*: those the scenario has aircraft at, by no known number, then those his raids are put down
     to (the nearest he could have flown from of those believed in use, else of any), each forgotten after 14 days without one.
     With each goes how many ship-killers (dive bombers, and any that drop torpedoes) have come from it and how far they
@@ -242,7 +244,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
 - **Troop moves** (`src/sim/ai/redeploy.ts`; design 3.9). Men are brought to the staging base from the nearest base that
   can spare them, a convoy a day, until there are as many as are wanted ashore. Then formations the side's own plan has
   at another of its bases twelve days from now (`stations` in the data) are taken there, as much of each as there are troopships for and the rest after, but in no ships a
-  relief lacks. One that
+  relief lacks. A move to a port nobody fights for is weighed on its way as it was when it sailed, to be safe once it is in, and
+  needs the oil to get there and on to the nearest oil, not to come back; escorts are chosen with the oil for the way by
+  sea (23 December 2026: until then the 33rd Division turned back off Shanghai for Bangkok day after day). One that
   took a base the plan never had it at stays to hold that base for 120 days from its being taken, or from the enemy's last
   landing on it (23 December 2026): the men who took Guadalcanal were being sent home a fortnight later. Two moves a day a
   side. The formations planned for an enemy base go first in the landing on it, from wherever they lie. None leaves a
@@ -291,6 +295,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     can be had between that and one and a half times, or one and a half times
     once the base is 30 days overdue, never fewer than 800 men, and before its day enough to hold the place too
     (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most); the fewest formations that will do, and
+    no division (10,000 men or more) the plan has for somewhere else within 120 days, unless the base is 30 days overdue or
+    a road leads on from it to where the division is wanted (23 December 2026: until then the 55th and 33rd Divisions, due
+    at Rangoon, went to Kota Bharu and Amoy); and
     keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party; with
     too few ships for it, as many of it go as they carry, if that is enough).
     Where no one base has the men, every base within 1,500
@@ -381,11 +388,16 @@ Each day before its ships are given anything to do, where a side's "Troop moves"
   believes at hand: ashore there or next door, or holding a place next door he has taken.
 - **It marches** on an aim a road leads to with one and a half times what it believes is there, no sooner than twelve days
   before history's day less the march. With an army there already half is enough, and a beaten enemy is followed at once
-  whatever the odds. It leaves what the base behind needs, never under 500 men.
+  whatever the odds. It leaves what the base behind needs, never under 500 men, and
+  sends a party out of a formation worth more than twice what is wanted, unless the plan has that formation there or beyond.
 - **It brings men up:** formations the plan has for the place or beyond it first, by road from the bases behind, or by sea to
-  the port behind the army up to 45 days ahead of their day. One wanted elsewhere within 120 days isn't taken.
+  the port behind the army up to 45 days ahead of their day. One already at a base behind marches up to the army within those
+  45 days whether or not more men are wanted there yet, and goes on with it, and leaves 500 if nobody else would hold the place. One wanted elsewhere within 120 days isn't taken.
 - **It sends men by road to a fight** at the next base, before ships are asked for, from what isn't needed against the enemy
   at other roads.
+- **It strips no base for a lesser one** (23 December 2026). Asked for men for a place that counts for less in the score, by its
+  port, a base keeps enough against every enemy with a road to it, those at that place among them, and against what he
+  could land on it. Until then Singapore gave its divisions to Port Swettenham and Kuantan and fell to a landing.
 - **It lands nowhere an army of its own is marching.**
 - **It retreats by no date** (the user's yes, 23 December 2026). No plan takes a formation off a base the enemy is marching
   on, or that has a road to one he has taken or is fighting for. It goes when it is beaten, or on its works. Other moves go by road where that takes

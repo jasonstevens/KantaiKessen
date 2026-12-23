@@ -51,6 +51,8 @@ function malaya(): { state: SimState; army: Position } {
   // Men of ours who came to Penang by the road, and can go back by it.
   at('penang').ashore = { side: 'allies', troops: [{ unitId: '22nd-indian-brigade', men: 2000 }], since: state.time - SECONDS_PER_DAY, suppliesTons: 200, byRoad: 'port-swettenham' }
   state.roads[theirs.road] = { blown: { by: 'allies', from: 'penang', at: state.time - SECONDS_PER_DAY } }
+  // What our patrols from Port Swettenham make of Penang.
+  state.estimates.allies.garrisons['penang'] = { men: 14_000, quality: 1, asOf: state.time, from: 'patrols' }
   return { state, army: placeOf(world.data, ours!) }
 }
 
@@ -120,6 +122,7 @@ test('men march by road from a base, and an army on the road is picked on the ch
   const penang = await pagePoint(page, world.data.bases['singapore']!.position, world.data.bases['penang']!.position, false)
   await page.mouse.click(penang.x, penang.y)
   await expect(base.getByRole('heading', { level: 2 })).toContainText('Penang')
+  await expect(base).toContainText(/Garrison believed 1[\d,]+ men \(from patrols by road, /)
   await expect(base.getByRole('heading', { name: 'From the air' })).toBeVisible()
   await expect(base.getByRole('button', { name: 'March back' }).and(base.locator(':enabled'))).toHaveCount(1)
   await shoot(page, 'enemy-base-top')

@@ -5,7 +5,7 @@ import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, landingOn, pullsOut, tellPullingOut } from './contest.ts'
 import { hourOfBombard, turnsBack } from './bombardment.ts'
-import { boundByRoad, dayOfOverland, marchingOn, threatByRoad } from './overland.ts'
+import { boundByRoad, dayOfOverland, marchingOn, threatByRoad, wantedElsewhere } from './overland.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
 import { dayOfHeavies, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
@@ -69,6 +69,12 @@ export const FEWEST_MEN = 800
 /** A staging base is no further than this from its target, and keeps this share of its garrison, or this many men if that is fewer. */
 export const STAGING_REACH_NMI = 3000
 const KEEP_SHARE = 0.25
+/**
+ * A formation raised with so many men is a division. One wanted elsewhere soon isn't spent on a landing it was never meant
+ * for: what took such places was brigades, detachments and naval landing forces, going from one to the next, as Kawaguchi's
+ * went from Miri to Cebu and Sakaguchi's from Davao to Balikpapan (`data/groundUnits`).
+ */
+const DIVISION_MEN = 10_000
 const KEEP_MEN = 800
 /**
  * For this long after the enemy has landed on a base it keeps enough men to hold it against all he could still bring
@@ -76,7 +82,7 @@ const KEEP_MEN = 800
  */
 export const HOLD_LANDED_ON_SECONDS = 120 * SECONDS_PER_DAY
 /** Men wanted only to hold and build are a party out of a formation, where the smallest there is worth more than this many times what is wanted. */
-const DETACH_ABOVE = 2
+export const DETACH_ABOVE = 2
 /** Where no one base has the men, those within this of the target each send what they can spare, if together it is enough. */
 const TOGETHER_REACH_NMI = 1500
 /** The landing takes this many days of supplies for its men. */
@@ -447,7 +453,12 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
   const stay: Troops[] = []
   let men = 0
   let strength = 0
-  const left = [...base.garrison].sort((a, b) => a.men - b.men || a.unitId.localeCompare(b.unitId))
+  // A division the plan has for somewhere else soon waits for it, but for a base being fought for or a landing long overdue.
+  let first: boolean | undefined
+  const comesFirst = (): boolean => (first ??= (kind === 'reinforce' && state.bases.some(each => each.id === target && each.side === base.side && foughtFor(each))) || aims(state, world, base.side, -OVERDUE_SECONDS).some(aim => aim.base.id === target))
+  const left = base.garrison
+    .filter(each => (world.data.groundUnits[each.unitId]?.men ?? 0) < DIVISION_MEN || planned.has(each.unitId) || !wantedElsewhere(state, world, base, each.unitId, target) || comesFirst())
+    .sort((a, b) => a.men - b.men || a.unitId.localeCompare(b.unitId))
   const worth = (each: Troops): number => each.men * (world.data.groundUnits[each.unitId]?.quality ?? 1)
   // Those the side's own plan has for the place go first and whole, whoever else holds the base they leave, unless a
   // beaten garrison inland would have it back.
@@ -541,11 +552,13 @@ export function escortsAt(state: SimState, world: World, side: Side, staging: Ba
 }
 
 /** Forms the force for a landing or a relief at a staging base and sends it on its way. */
-export function send(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, nmi: number, found: { units: Troops[]; stay: Troops[]; loading: Loading }, kind: 'invade' | 'reinforce'): boolean {
+export function send(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, direct: number, found: { units: Troops[]; stay: Troops[]; loading: Loading }, kind: 'invade' | 'reinforce'): boolean {
   const data = world.data
   const record = data.bases[target.id]
   if (!record) return false
   const to = nameOf(world, target.id)
+  // By the way it will go: Shanghai is half as far again from Bangkok by sea as over the land between, and escorts with the oil for that ran dry.
+  const nmi = Math.max(direct, lengthOf(wayOf(state, world, side, data.bases[staging.id]?.position ?? record.position, record.position)))
   const escorts = escortsAt(state, world, side, staging, nmi, target.id)
   const loading = { ...found.loading, ...(escorts.loading.oilTons !== undefined && { oilTons: escorts.loading.oilTons }), merchants: { ...found.loading.merchants, ...escorts.loading.merchants } }
   // A formation that leaves a rear party embarks without it.
@@ -709,11 +722,13 @@ function reliefStopped(state: SimState, world: World, taskForce: TaskForce, miss
   const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
   const there = [taskForce, ...outAt(state, side, target.id).filter(each => each !== taskForce)].flatMap(each => each.shipIds.map(id => ({ id })))
   const what = { side, at, speedKnots: LANDING_KNOTS, ships: typesOfShips(world, there), risk: foughtFor(target) ? riskAt(state, world, side, target, 'landing') : 'medium' as const, carrierFighters: fightersAboard(state, world, there) }
-  let weighing = weigh(state, world, { ...what, from: taskForce.position, way: [taskForce.position, ...taskForce.route, at], arrive, leave: arrive + LANDING_STAY_SECONDS })
+  // At a base nobody fights for it goes in to port and is safe there, as it was weighed to when it sailed (`weighPassage`).
+  const stay = (from: SimTime): { leave: SimTime; stays?: true } => (foughtFor(target) ? { leave: from + LANDING_STAY_SECONDS } : { leave: from, stays: true })
+  let weighing = weigh(state, world, { ...what, from: taskForce.position, way: [taskForce.position, ...taskForce.route, at], arrive, ...stay(arrive) })
   // An hour sooner or later can bring another evening within his search: only what is now believed of him turns it back,
   // so it is weighed for the hour it sailed for too.
   const home = world.data.bases[mission.home]?.position
-  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, way: wayOf(state, world, side, home, at), arrive: mission.arrive, leave: mission.arrive + LANDING_STAY_SECONDS })
+  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, way: wayOf(state, world, side, home, at), arrive: mission.arrive, ...stay(mission.arrive) })
   return weighing.go ? undefined : `${weighing.why.charAt(0).toLowerCase()}${weighing.why.slice(1, -1)}`
 }
 
@@ -1284,7 +1299,7 @@ export function menToHold(state: SimState, world: World, side: Side, target: Bas
 }
 
 /** The men the strongest of the enemy's bases near enough to a base of the side's is believed able to spare to land on it. */
-function couldBringBack(state: SimState, world: World, side: Side, target: BaseState): number {
+export function couldBringBack(state: SimState, world: World, side: Side, target: BaseState): number {
   const at = world.data.bases[target.id]?.position
   if (!at) return 0
   const reach = strikeAircraftNear(state, world, side, at) < HOLDS_THE_DAY ? BACK_REACH_NMI : BACK_BY_NIGHT_NMI
@@ -1554,6 +1569,14 @@ export function timedSpeed(time: number, to: Position, nmi: number, full: number
   return full
 }
 
+/** Whether a force on its way in to a port of its side's that nobody fights for has the oil to get there, and on to the nearest with oil: it has no need of enough to go back. */
+function makesPort(state: SimState, world: World, taskForce: TaskForce, baseId: string, short: (nmi: number) => boolean): boolean {
+  const base = state.bases.find(each => each.id === baseId && each.side === taskForce.side && !foughtFor(each))
+  const at = world.data.bases[baseId]?.position
+  const oil = base && at && nearestOilBase(state, world, taskForce.side, at)
+  return at !== undefined && oil !== undefined && !short(wayLeft(taskForce, at) + oil.nmi)
+}
+
 /** How far a force has still to steam along its route to a place. */
 export function wayLeft(taskForce: TaskForce, to: Position): number {
   if (taskForce.route.length === 0) return distanceNmi(taskForce.position, to)
@@ -1609,11 +1632,12 @@ export function hourOfMissions(state: SimState, world: World): void {
     const toHome = homeAt ? distanceNmi(taskForce.position, homeAt) : 0
     // Time to turn back: a ship of it has only just the fuel to get home, with the margin its admiral keeps (`doc/admirals.md`).
     const margin = doctrineOf(state, world, taskForce).homeMargin
-    const low = !taskForce.cargo?.oilTons && taskForce.shipIds.some(id => {
+    const short = (nmi: number): boolean => taskForce.shipIds.some(id => {
       const ship = index.get(id)
       const shipClass = classOf(data, id)
-      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < toHome * margin
+      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < nmi * margin
     })
+    const low = !taskForce.cargo?.oilTons && short(toHome) && !(mission.kind === 'reinforce' && makesPort(state, world, taskForce, mission.base, short))
     // Within a day or two of the place, a run or a covering force is timed to arrive by night or by day, as its admiral inclines.
     const timeArrival = (to: Position, within: number, ceiling: number): void => {
       if (mission.kind !== 'cover' && mission.kind !== 'reinforce') return
