@@ -599,7 +599,7 @@ function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId, pla
   if (layers.has('contacts')) {
     const mark = placedMark(placed ?? [], base.id)
     if (mark && (mark.capital || view.camera.scale >= ALL_PLACED_SCALE)) {
-      drawPlacedRing(context, marker, x, y, mark, COLOURS.enemy)
+      drawPlacedRing(context, marker, x, y, mark, COLOURS.enemy, COLOURS.halo)
       if (mark.asOf !== undefined && time - mark.asOf > AGED_SECONDS) names.push({ text: contactAge(time - mark.asOf), x, y: y + placedRadius(marker) + 11, font: SUB_FONT, rank: BASE_NAME_RANK.anchorage, colour: COLOURS.enemy, centre: true })
     }
     drawLookFlash(context, base, marker, x, y, time, COLOURS.selected)

@@ -33,19 +33,23 @@ export function placedMark(places: readonly PlacedShips[], baseId: string): Plac
   return { ground, ...(seen > -Infinity && { asOf: seen }), capital: here.some(place => CAPITAL.some(type => (place.types[type] ?? 0) >= 0.5)) }
 }
 
-const RING: Record<PlacedGround, number[]> = { heard: [5, 3], listed: [1.5, 3], seen: [] }
+const RING: Record<PlacedGround, number[]> = { heard: [5, 3], listed: [2, 3], seen: [] }
 const RING_GAP = 3
 /** A look's count makes its base flash for this long of the war. */
 const FLASH_SECONDS = 1200
 
 export const placedRadius = (marker: Pick<BaseMarker, 'height' | 'width'>): number => Math.hypot(marker.width, marker.height) / 2 + RING_GAP
 
-export function drawPlacedRing(context: CanvasRenderingContext2D, marker: BaseMarker, x: number, y: number, mark: PlacedMark, colour: string): void {
+export function drawPlacedRing(context: CanvasRenderingContext2D, marker: BaseMarker, x: number, y: number, mark: PlacedMark, colour: string, halo: string): void {
+  context.beginPath()
+  context.arc(x, y, placedRadius(marker), 0, Math.PI * 2)
+  // A dark line under it, so that it holds against land and cloud.
+  context.lineWidth = OUTLINE_WIDTH + 2
+  context.strokeStyle = halo
+  context.stroke()
   context.lineWidth = OUTLINE_WIDTH
   context.strokeStyle = colour
   context.setLineDash(RING[mark.ground])
-  context.beginPath()
-  context.arc(x, y, placedRadius(marker), 0, Math.PI * 2)
   context.stroke()
   context.setLineDash([])
 }

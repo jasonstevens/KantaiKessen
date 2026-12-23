@@ -121,7 +121,7 @@ export function thinkOfLeaving(state: SimState, world: World, side: Side, baseId
   const to = weighing && !weighing.go ? refugeFrom(state, world, side, baseId) : undefined
   if (!weighing || !to) return
   const before = planFor(state, side, 'withdraw', baseId)
-  const why = `The enemy has looked at ${nameOf(world, baseId)}, and may come for the ships there with carriers: they are to leave for ${nameOf(world, to.id)}. ${weighing.why}`
+  const why = `The enemy has looked at ${nameOf(world, baseId)}, and may come for the ships there: they are to leave for ${nameOf(world, to.id)}. The carriers he is believed to have, but for any just seen far away, would be worth ${weighing.theirs} off it at dawn; the ships there and the aircraft in reach are worth ${weighing.ours}${weighing.wantsShips ? '' : ', and are too long under his aircraft without fighters over them'}.`
   const plan = notePlan(state, world, { side, kind: 'withdraw', base: baseId, standing: 'intended', why, weighing })
   if (before || side !== state.human) return
   const position = world.data.bases[baseId]?.position

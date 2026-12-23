@@ -17,11 +17,12 @@ interface StaffPlansProps {
 }
 
 /** Where a plan stands, with the player's word on it. */
-export function planStanding(plan: Pick<StaffPlanView, 'ruling' | 'standing' | 'weighing'>): string {
+export function planStanding(plan: Pick<StaffPlanView, 'kind' | 'ruling' | 'standing' | 'weighing'>): string {
   if (plan.standing === 'done') return 'Done'
   if (plan.ruling === 'hold') return plan.standing === 'ordered' ? 'Held on your order, its landing too far on to stop' : 'Held on your order'
   if (plan.ruling === 'go') {
-    const against = plan.weighing?.go === false
+    // For a harbour to be left, what was weighed is staying in it.
+    const against = plan.kind !== 'withdraw' && plan.weighing?.go === false
     return plan.standing === 'ordered' ? (against ? "Ordered against the staff's advice" : 'Ordered') : `To go on your order${against ? ", against the staff's advice" : ''}`
   }
   switch (plan.standing) {
