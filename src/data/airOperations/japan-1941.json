@@ -2,9 +2,22 @@
   "navy": "japan",
   "from": "1941-12-07",
   "bomberSortiesAMonth": 4.0,
+  "lostASortie": {
+    "bomber": 0.0025,
+    "fighter": 0.0025
+  },
+  "lostAMonth": 0.04,
+  "crewsBack": {
+    "bomber": 0.26,
+    "carrier": 0.26,
+    "fighter": 0.26,
+    "operations": 0.5
+  },
   "sources": [
-    "Office of Statistical Control, \"Army Air Forces Statistical Digest, World War II\" (December 1945), tables 93 (airplanes on hand) and 122 (combat sorties, Far East Air Forces): https://archive.org/details/ArmyAirForcesStatisticalDigestWorldWarII",
+    "Office of Statistical Control, \"Army Air Forces Statistical Digest, World War II\" (December 1945), tables 67 and 69 (crews lost), 93 (airplanes on hand), 100 to 104 (first-line losses), 122 (combat sorties, Far East Air Forces) and 162 (losses on combat missions by cause): https://archive.org/details/ArmyAirForcesStatisticalDigestWorldWarII",
+    "Interrogation Nav 50 (Commander Fukamizu), \"Aircraft Availability and Loss Reports\", Annex B, in United States Strategic Bombing Survey, \"Interrogations of Japanese Officials\": https://www.ibiblio.org/hyperwar/AAF/USSBS/IJO/",
+    "Wikipedia, \"Battle of the Santa Cruz Islands\": https://en.wikipedia.org/wiki/Battle_of_the_Santa_Cruz_Islands",
     "Wikipedia, \"Operation I-Go\", revision 1375584976: https://en.wikipedia.org/wiki/Operation_I-Go"
   ],
-  "notes": "UNSURE: judgement. No count of Japanese sorties beside aircraft on hand was found. It is given what the American bombers of the same fields flew in 1944, when they were well supplied. In its great effort of April 1943 (I-Go) Japan's bombers in the Solomons went out on four days of eight, which is what a field has in hand here (`src/sim/air/effort.ts`), not what it could keep up."
+  "notes": "UNSURE: judgement. No count of Japanese sorties beside aircraft on hand was found. It is given what the American bombers of the same fields flew in 1944, when they were well supplied. In its great effort of April 1943 (I-Go) Japan's bombers in the Solomons went out on four days of eight, which is what a field has in hand here (`src/sim/air/effort.ts`), not what it could keep up. Lost a sortie and a month: judgement, the American figures, because no count of sorties was found; Fukamizu's table gives 358 fighters, torpedo, dive and medium bombers of the Navy lost in operations from December 1941 to March 1942 and 1,073 in the next twelve months, which is some 6 per cent a month of a strength of about 1,300 to 1,600 (half the 2,625 to 5,000 tactical aircraft of both services in the Bombing Survey's summary report), as these figures give with four to six sorties a month. The rise after 1943 comes from the crews (`src/sim/air/wear.ts`). Crews back: Santa Cruz, 148 men lost with 99 aircraft of some 200 seats. That of aircraft lost to other causes is judgement."
 }

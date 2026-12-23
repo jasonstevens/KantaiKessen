@@ -989,7 +989,9 @@ or protected tanks, as TAIC found.
 `airOperations/`, by navy and the day it holds from. The American entries are counted from the *Army Air Forces Statistical Digest,
 World War II* (Office of Statistical Control, December 1945; archive.org's scan): the Far East Air Forces' bombers' combat sorties
 (table 122) over the bombers they had on hand at each month's end (table 93). Japan's is judgement, for no count of its
-sorties beside its aircraft was found. "Naval Aviation Combat Statistics" (OPNAV-P-23V A129), which has the Navy's figures, could not
+sorties beside its aircraft was found. Losses in operations are from the same Digest (tables 67, 69, 100 to 104 and 162), checked for Japan against
+Commander Fukamizu's table of the Navy's losses, combat and operational, month by month (Interrogation Nav 50, Annex B); crews that come back also from
+Santa Cruz. "Naval Aviation Combat Statistics" (OPNAV-P-23V A129), which has the Navy's figures, could not
 be opened: the Navy's site refused every request, and the other two that hold it don't admit Claude. `doc/simulation/air.md`, "Air operations", has the rules.
 
 ## Guns and range tables

@@ -15,9 +15,10 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
+import { type HomeInfo, available, cannotOperate, chance, comeBack, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
 import { drawTorpedoes } from './torpedoStock.ts'
+import { lostInOperations } from './wear.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
 import { drawSortie, sortieTons } from '../logistics/supply.ts'
 import { LOOK_NMI, leaves, lookCalledOff, lookHome, overBase } from '../intel/looks.ts'
@@ -403,7 +404,10 @@ function crowd(state: SimState, world: World, flight: Flight, home: Home): void 
     const gone = Math.min(part.count, over)
     if (gone <= 0) continue
     const squadron = squadronOf(state, part.squadronId)
-    if (squadron) squadron.strength = Math.max(0, squadron.strength - gone)
+    if (squadron) {
+      squadron.strength = Math.max(0, squadron.strength - gone)
+      comeBack(squadron, gone)
+    }
     part.count -= gone
     over -= gone
   }
@@ -448,7 +452,9 @@ function ditch(state: SimState, flight: Flight, why: string): void {
   const count = flightCount(flight)
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
-    if (squadron) squadron.strength = Math.max(0, squadron.strength - part.count)
+    if (!squadron) continue
+    squadron.strength = Math.max(0, squadron.strength - part.count)
+    squadron.downed = (squadron.downed ?? 0) + part.count
   }
   state.flights = state.flights.filter(candidate => candidate !== flight)
   if (count > 0) tell(state, { side: flight.side, kind: 'flightLost', position: { ...flight.position }, detail: `${count} aircraft ${why}`, ...homeFields(flight.home) })
@@ -844,8 +850,9 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       flight.moved += seconds / ((info.kind === 'carrier' ? DECK_LAND_SECONDS : info.kind === 'base' ? FIELD_LAND_SECONDS : HOIST_SECONDS) * pace)
       if (flight.moved < count) return
       const crashed = info.kind === 'carrier' && lightAt(state.time, info.position).level === 'night' ? landInTheDark(state, flight) : 0
-      const down = crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''
-      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
+      const wrecked = lostInOperations(state, world, flight, info.position)
+      const down = `${wrecked > 0 ? ` ${wrecked} ${wrecked === 1 ? 'was' : 'were'} lost in accidents.` : ''}${crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''}`
+      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
       lookHome(state, flight)
       if (flight.armed) drawTorpedoes(state, world, flight, true)
       stand(state, flight, SERVICE_SECONDS)

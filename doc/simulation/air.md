@@ -526,6 +526,33 @@ Forces in World War II*, volume IV, chapter 3). The numbers by type are judgemen
 carrier's double and the 4 sorties in hand, which is what Japan's bombers flew in the eight days of I-Go, April 1943. The monthly
 figures are counted from the *Army Air Forces Statistical Digest*; Japan's 4.0 is judgement, for no count of its sorties was found.
 
+### Losses in operations
+
+Until then no aircraft was lost but to the enemy, for want of fuel, or landing on a carrier's deck in the dark. In the war more
+went in crashes, in weather, lost and with failed engines: the Japanese Navy counted 10,370 lost in combat and 16,750 in operations. Now (`src/sim/air/wear.ts`; rates in
+`src/data/airOperations/`):
+
+| | Lost on a sortie, not to the enemy | Lost in a month, apart from sorties |
+|---|---|---|
+| Allied bombers | 0.25% to the end of 1943, then 0.32% | 4% of those on hand |
+| Allied fighters | 0.07%, 0.25% in 1944, 0.32% in 1945 | 4% |
+| Japanese | 0.25% | 4% |
+
+- **Sourced:** the Allied rates, from the Far East Air Forces' sorties, losses by cause and aircraft on hand (*Army Air Forces Statistical
+  Digest*). They cover the Navy's aircraft too, whose own statistics could not be opened. The 4% has some aircraft wrecked on the ground by
+  the enemy in it, which the sources don't part.
+- **Judgement:** Japan's rates are the American ones, for no count of its sorties was found. They come to about its Navy's recorded 6% a month in the first
+  sixteen months.
+- **Crews.** Green crews lose 2.5 times as many: the Japanese Navy's own losses in operations rose by 2.4 and 3.2 times in the
+  two years after its new crews began to come half trained (its training units' losses are in that). Veterans 0.7 times (judgement).
+- **Carrier, night, weather, distance** are not told apart in any source opened. Judgement: twice as many from a carrier; twice on a field in
+  the dark; twice in rain, fog or under 3 miles' sight; and half of the risk grows with the hours out, against four. A search extract of the Navy's own statistics, which could not be opened, gives
+  0.64% of its carriers' action sorties, about twice the Army's.
+- **Crews that come back.** Of Allied aircraft shot down, 68% of fighters' crews and 55% of bombers' (the Digest), and 80% of a carrier's
+  (Santa Cruz: 26 men lost with 81 aircraft). Of Japan's 26% (Santa Cruz: 148 men with 99 aircraft). Of aircraft lost to other causes 60% and 50%
+  (judgement). Crews are not in aircraft wrecked on the ground or put over the side. Those who come back wait for new aircraft, and are not new crews when they get them.
+- An aircraft lost on a search or a patrol is not reported. A strike's report says how many "were lost in accidents".
+
 ## Seaplanes, tenders and transfers (with step 3b)
 
 - A seaplane carrier is a ship with her own floatplane squadron, flown off her catapults or hoisted out. A seaplane

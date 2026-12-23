@@ -586,6 +586,12 @@ export const airOperationsSchema = z.strictObject({
   from: date,
   /** The sorties a field's bomber flew in a month, over all there were on hand, fit to fly or not. */
   bomberSortiesAMonth: z.number().positive(),
+  /** The share of its aircraft lost on each sortie to something other than the enemy: crashes, weather, lost their way, engines. */
+  lostASortie: z.strictObject({ bomber: z.number().positive().max(0.1), fighter: z.number().positive().max(0.1) }),
+  /** The share of all on hand lost in a month apart from sorties against the enemy: test flights, training, ferrying, accidents on the ground. */
+  lostAMonth: z.number().positive().max(0.5),
+  /** The share of the crews of lost aircraft that come back to fly: shot down in a bomber or a fighter, from a carrier, or lost to something other than the enemy. */
+  crewsBack: z.strictObject({ bomber: z.number().min(0).max(1), carrier: z.number().min(0).max(1), fighter: z.number().min(0).max(1), operations: z.number().min(0).max(1) }),
   ...sourced,
 })
 
