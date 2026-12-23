@@ -148,6 +148,10 @@ describe('roads', () => {
     const convoy = { id: 1, side: 'allies', convoy: { from: 'pearl-harbor', to: A }, cargo: { oilTons: 0, suppliesTons: 5000, troops: [] } } as unknown as TaskForce
     state.taskForces = [convoy]
     expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
+    // Nor is a hulk left adrift.
+    convoy.disabled = { shipId: 'x', left: state.time } as unknown as TaskForce['disabled']
+    expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
+    delete convoy.disabled
     convoy.convoy!.back = true
     expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
   })

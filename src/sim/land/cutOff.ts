@@ -44,8 +44,8 @@ function noneGetsThrough(state: SimState, world: World, side: Side, baseId: stri
   const stopped = base.shipStopped?.[side]
   if (stopped && stopped.time > (base.lastShip?.[side] ?? state.startTime) && state.time - stopped.time <= BLOCKADED_DAYS * SECONDS_PER_DAY) return true
   if (state.plans.some(plan => plan.side === side && plan.base === baseId && plan.standing === 'held' && plan.weighing?.go === false && plan.ruling !== 'hold' && (plan.kind === 'convoy' || plan.kind === 'run' || plan.kind === 'troopMove'))) return true
-  // One already on its way, and not turned back, the staff thinks may get there.
-  if (state.taskForces.some(taskForce => taskForce.side === side && carryingTo(taskForce) === baseId)) return false
+  // One already on its way, and not turned back, the staff thinks may get there; a hulk left adrift never will.
+  if (state.taskForces.some(taskForce => taskForce.side === side && taskForce.disabled?.left === undefined && carryingTo(taskForce) === baseId)) return false
   return !weigh(state, world, { side, at, from: at, way: [at], stays: true, arrive: state.time, leave: state.time + SECONDS_PER_DAY, ships: SUPPLY_CONVOY, speedKnots: 1, risk: 'medium' }).go
 }
 
