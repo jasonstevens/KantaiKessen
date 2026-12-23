@@ -1,6 +1,6 @@
 import { applyCrash, crashAlongside } from '../combat/damage.ts'
 import { YARDS_PER_NMI, rangeYards, relativePosition, turnTo } from '../combat/kinematics.ts'
-import type { Aircraft, Gun, ShipClass } from '../data/schema.ts'
+import type { Aircraft, Gun, ShipClass, SpecialDefence } from '../data/schema.ts'
 import type { ShipBattle, SimState, World } from '../state.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
@@ -10,6 +10,7 @@ import { HEAVY_CALIBRE_MM, proximityFuzed } from './flak.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
 import { readinessOf } from './readiness.ts'
 import { specialOf } from './special.ts'
+import { defenceFor } from './specialDefence.ts'
 import { EXPERIENCE_FACTOR, flightCount, homeInfo, lose, roll, squadronOf } from './squadrons.ts'
 import type { AttackSection, Flight, GunClass, SectionRun } from './types.ts'
 
@@ -66,6 +67,11 @@ const BY_CALIBRE = (Object.keys(GUNS) as GunClass[]).sort((a, b) => GUNS[b].from
 /** The rounds of a heavy gun with proximity fuzes (P-009, chapter II), and the share fired with them where a navy has them: 25 in 100 in 1943, 31 in 1944, 41 in 1945 (Antiaircraft Action Summary, World War II, chapter II). */
 const PROXIMITY_ROUNDS = 310
 const VT_SHARE = 0.3
+/** So the guns shot in the Philippines; a side's practice may have come to better (`data/specialDefence/`). */
+const GUNNERY: NonNullable<SpecialDefence['gunnery']> = {
+  proximity: { rounds: PROXIMITY_ROUNDS, share: VT_SHARE },
+  rounds: { close: GUNS.close.rounds, heavy: GUNS.heavy.rounds, machineGun: GUNS.machineGun.rounds, medium: GUNS.medium.rounds, threeInch: GUNS.threeInch.rounds },
+}
 /** How long after a raid no one had seen turns in the guns open (judgement). */
 const REACT_SECONDS = 5
 /** Within this of her bow or her stern only half her centreline guns bear (judgement). */
@@ -166,12 +172,11 @@ export function isEndOn(heading: number, from: number): boolean {
  * same round at two. A ship shares a class among those coming at her in its reach that second; only with none of those does she help
  * her neighbours. `supports`: how near a ship is to help another.
  */
-export function gunfire(it: Coming, all: readonly Coming[], ships: readonly Firing[], supports: (shipId: string, other: string) => boolean): { rounds: Partial<Record<GunClass, number>>; stops: Partial<Record<GunClass, number>>; expected: number } {
+export function gunfire(it: Coming, all: readonly Coming[], ships: readonly Firing[], supports: (shipId: string, other: string) => boolean, gunnery = GUNNERY): { rounds: Partial<Record<GunClass, number>>; stops: Partial<Record<GunClass, number>>; expected: number } {
   const rounds: Partial<Record<GunClass, number>> = {}
   const stops: Partial<Record<GunClass, number>> = {}
   let expected = 0
   for (const name of BY_CALIBRE) {
-    const guns = GUNS[name]
     const mine = windowOf(it, name)
     if (mine.opens <= mine.stops) continue
     // The others in this class's reach while it is, by when.
@@ -202,7 +207,7 @@ export function gunfire(it: Coming, all: readonly Coming[], ships: readonly Firi
       }
       const fired = ((has.centreline * (ship.endOn ? 0.5 : 1) + has.sides * 0.5) / 60) * ship.support * seconds
       if (fired <= 0) continue
-      const stopped = name === 'heavy' && ship.proximity ? fired * (VT_SHARE / PROXIMITY_ROUNDS + (1 - VT_SHARE) / guns.rounds) : fired / guns.rounds
+      const stopped = name === 'heavy' && ship.proximity ? fired * (gunnery.proximity.share / gunnery.proximity.rounds + (1 - gunnery.proximity.share) / gunnery.rounds.heavy) : fired / gunnery.rounds[name]
       rounds[name] = (rounds[name] ?? 0) + fired
       stops[name] = (stops[name] ?? 0) + stopped
       expected += stopped
@@ -318,7 +323,7 @@ export function runCrash(state: SimState, world: World, raid: Flight, section: A
     const support = each === target ? 1 : helps(each.ship.id, ship.id)
     return support <= 0 ? [] : [{ shipId: each.ship.id, rates: ratesOf(world, each.shipClass), support, endOn: isEndOn(each.ship.battle?.heading ?? hull.heading, from), proximity: each.ship.side !== 'japan' && proximityFuzed(each.shipClass.navy, state.time) }]
   })
-  const fire = gunfire(it, [...all.values()], firing, (one, other) => helps(one, other) > 0)
+  const fire = gunfire(it, [...all.values()], firing, (one, other) => helps(one, other) > 0, defenceFor(state, world, ship.side)?.gunnery)
   // A harbour's own guns, by the same reckoning as at any raid on it.
   const ashore = target.shore ? (target.shore.heavy + target.shore.light) / 400 : 0
   const expected = fire.expected + ashore

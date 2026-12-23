@@ -16,7 +16,7 @@ import { meetOverField } from './attack.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
 import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, roll, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
-import { canBeSpecial, mayFlySpecial, specialPractice, specialReach, strikeEnded, strikeSent } from './special.ts'
+import { TURNS_ASIDE, canBeSpecial, mayFlySpecial, specialPractice, specialReach, strikeEnded, strikeSent } from './special.ts'
 import type { StrikePace } from './aim.ts'
 import { drawTorpedoes } from './torpedoStock.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
@@ -492,12 +492,7 @@ function withDeck(world: World, taskForce: TaskForce): boolean {
 
 /** Aircraft on their way to be flown into ships see a force they pass within this far: as far as ships see aircraft by day (`direction.ts`). */
 const PASSES_NMI = 12
-/**
- * The chance they turn on one that is not what they were sent for, by the best crews with them, and more once the patrol has been
- * among them. Judgement: 86 in 100 off Okinawa went for destroyers and smaller, "partly due to opportunity" (Antiaircraft Action
- * Summary, World War II, chapter V), and damaged aircraft took the nearest ship (COMINCH P-009, chapter III).
- */
-const DIVERT: Record<Experience, number> = { green: 0.5, trained: 0.25, veteran: 0.1 }
+/** They turn on one (`TURNS_ASIDE`) so many times as often once the patrol has been among them. */
 const HARRIED_DIVERT = 2
 
 const hasSpecial = (flight: Flight): boolean => flight.parts.some(part => part.special && part.count > 0)
@@ -507,7 +502,7 @@ function turnsOn(state: SimState, flight: Flight, taskForce: TaskForce, nmi: num
   if (nmi > PASSES_NMI || flight.passed?.some(each => each.taskForceId === taskForce.id)) return false
   const crews = flight.parts.flatMap(part => (part.count > 0 ? squadronOf(state, part.squadronId)?.experience ?? [] : []))
   const harried = flight.met?.levels.some(level => level.kind === 'crash' && level.harried) ?? false
-  if (roll(state) < Math.min(...crews.map(crew => DIVERT[crew])) * (harried ? HARRIED_DIVERT : 1)) {
+  if (roll(state) < Math.min(...crews.map(crew => TURNS_ASIDE[crew])) * (harried ? HARRIED_DIVERT : 1)) {
     flight.target = { taskForceId: taskForce.id, position: { ...taskForce.position } }
     flight.waypoints = []
     return true

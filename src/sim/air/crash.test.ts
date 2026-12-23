@@ -6,18 +6,19 @@ import { timeFromGmt } from '../core/clock.ts'
 import { applyCommand } from '../command.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { advanceSeconds, tick } from '../step.ts'
-import { type Position, destination } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { buildView } from '../view.ts'
 import { fixWeather } from '../world/weather.ts'
 import { AIR_BENCHES, type AirBench, airBenchState, runAirBench } from './airBench.ts'
 import { type Coming, type Firing, comesDown, gunfire, isEndOn, ratesOf, spreadOf, stoppedAt } from './crash.ts'
-import { neighbourShare } from './attack.ts'
+import { chooseShip, neighbourShare, shipTargets } from './attack.ts'
 import { sightOn } from './drop.ts'
 import { proximityFuzed } from './flak.ts'
 import { planFlight } from './flights.ts'
 import { helmUnderAttack } from './helm.ts'
-import { specialOf } from './special.ts'
+import { TURNS_ASIDE, specialOf } from './special.ts'
+import { defenceFor } from './specialDefence.ts'
 import { EXPERIENCE_FACTOR, roll } from './squadrons.ts'
 import { beginAttack } from './strike.ts'
 import type { Flight } from './types.ts'
@@ -93,6 +94,26 @@ describe('where one comes down', () => {
   })
 })
 
+describe('the ship chosen', () => {
+  it('is the nearest for as many as their crews turn aside, though a carrier is there', () => {
+    for (const experience of ['green', 'veteran'] as const) {
+      const { state, raid } = scene(['essex', 'fletcher', 'abbot'], { attackers: 1, escorts: 0 })
+      state.squadrons.find(each => each.id === raid.parts[0]!.squadronId)!.experience = experience
+      const targets = shipTargets(state, world, state.taskForces[0]!)
+      const section = raid.attack!.sections[0]!
+      section.aim = 'essex'
+      const from = destination(raid.position, section.from, 5)
+      const carrier = targets.find(each => each.ship.id === 'essex')!
+      const screen = targets.filter(each => each !== carrier)
+      carrier.position = { ...AT }
+      for (const each of screen) each.position = destination(AT, bearingDegrees(AT, from), 1)
+      let turned = 0
+      for (let each = 0; each < 4000; each++) if (chooseShip(state, world, raid, section, targets) === screen[0]) turned++
+      expect(Math.abs(turned / 4000 - TURNS_ASIDE[experience])).toBeLessThan(0.05)
+    }
+  })
+})
+
 describe('the guns', () => {
   const yardsASecond = (305 * (1852 / 0.9144)) / 3600
   const one = (at: number, shipId = 'ship', seen = Infinity): Coming => ({ shipId, count: 1, at, yardsASecond, seen })
@@ -116,6 +137,18 @@ describe('the guns', () => {
     expect(heavy({ endOn: true })).toBeCloseTo(heavy({}) / 2, 5)
     expect(heavy({}, one(0, 'ship', 35))).toBeLessThan(heavy({}))
     expect([isEndOn(0, 20), isEndOn(0, 90), isEndOn(0, 175), isEndOn(350, 15)]).toEqual([true, false, true, true])
+  })
+
+  it('stop more once the fleet has the practice of months against such attack', () => {
+    const it = one(0)
+    const state = airBenchState(world, 1, bench(['fletcher']))
+    const after = (days: number): number => {
+      specialOf(state).met = state.time - days * 86400
+      return gunfire(it, [it], [fletcher()], near, defenceFor(state, world, 'allies')?.gunnery).expected
+    }
+    expect(after(0)).toBeCloseTo(gunfire(it, [it], [fletcher()], near).expected, 10)
+    expect(after(120)).toBeGreaterThan(1.3 * after(0))
+    expect(after(120)).toBeLessThan(2 * after(0))
   })
 
   it('are shared among those that come together', () => {

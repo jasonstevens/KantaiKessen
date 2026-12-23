@@ -1,5 +1,5 @@
 import { insideLine, sideOf, timeOfDate } from '../data/check.ts'
-import type { Aircraft, AircraftRole, GameData, SpecialAttackPractice } from '../data/schema.ts'
+import type { Aircraft, AircraftRole, Experience, GameData, SpecialAttackPractice } from '../data/schema.ts'
 import type { SimTime } from '../core/clock.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
@@ -109,6 +109,13 @@ const COUNTED: ReadonlySet<AircraftRole> = new Set<AircraftRole>(['diveBomber', 
 
 /** Whether a squadron's aircraft are ones the staff sends so: its new crews', in a type that can be, and those that carry a piloted bomb. */
 export const isAttacker = (squadron: Pick<Squadron, 'experience'>, aircraft: Aircraft): boolean => aircraft.carries !== undefined || (squadron.experience === 'green' && COUNTED.has(aircraft.role) && canBeSpecial(aircraft))
+
+/**
+ * The chance a crew turns on what it comes to first and not what it was sent for: another force it passes (`flights.ts`), or the nearest
+ * ship of the one it comes to (`attack.ts`). Judgement: 86 in 100 off Okinawa and 61 in the Philippines went for destroyers and smaller,
+ * "partly due to opportunity" (Antiaircraft Action Summary, World War II, chapter V).
+ */
+export const TURNS_ASIDE: Record<Experience, number> = { green: 0.5, trained: 0.25, veteran: 0.1 }
 
 /** The three things it hangs on, with their figures (`doc/kamikaze-design.md`, 4.1). */
 export interface SpecialCase {

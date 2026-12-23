@@ -22,6 +22,7 @@ import { dropBombs, dropTorpedoes } from './drop.ts'
 import { type Flak, HEAVY_CALIBRE_MM, gunFlak, heavyFlak, servedBy } from './flak.ts'
 import { practiceFor } from './practice.ts'
 import { readinessOf } from './readiness.ts'
+import { TURNS_ASIDE } from './special.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, lowFighters, moveOn, reach, seesLevel, stationOf, weaponOf } from './height.ts'
 import { directed, heightKnown, watcherOver } from './direction.ts'
@@ -447,11 +448,11 @@ const BURNING = 0.3
 
 /**
  * The ship a section goes for: its squadron's, most of the time, while she is afloat and worth it; else one by lot, by worth. One to be
- * flown into a ship takes the nearest if fighters have been at it, and in the lot is drawn to one that burns: both are recorded.
+ * flown into a ship takes the nearest if fighters have been at it, or if its crew turns aside, and in the lot is drawn to one that burns.
  */
 export function chooseShip(state: SimState, world: World, raid: Flight, section: AttackSection, live: readonly Target[], harried = false): Target {
   const crash = section.kind === 'crash'
-  if (crash && harried) {
+  if (crash && (harried || roll(state) < TURNS_ASIDE[squadronOf(state, raid.parts[section.part]?.squadronId ?? -1)?.experience ?? 'green'])) {
     const from = destination(raid.position, section.from, ATTACK_NMI)
     return live.reduce((best, each) => (distanceNmi(from, each.position) < distanceNmi(from, best.position) ? each : best))
   }

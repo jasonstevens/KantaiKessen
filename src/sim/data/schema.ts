@@ -685,6 +685,11 @@ export const specialDefenceSchema = z.strictObject({
   }).optional(),
   /** Fighters kept over the enemy's airfields by day: the share of those not on patrol. */
   blanket: z.strictObject({ share: z.number().min(0).max(1) }).optional(),
+  /** What its ships' guns have come to, in rounds to stop one aircraft by calibre (`crash.ts`); the heavy ones' with proximity fuzes, and the share fired so. */
+  gunnery: z.strictObject({
+    proximity: z.strictObject({ rounds: z.number().positive(), share: z.number().min(0).max(1) }),
+    rounds: z.strictObject({ close: z.number().positive(), heavy: z.number().positive(), machineGun: z.number().positive(), medium: z.number().positive(), threeInch: z.number().positive() }),
+  }).optional(),
   ...sourced,
 })
 
