@@ -366,6 +366,21 @@ describe('what a side\'s staff does with its submarines', () => {
     expect(boats.patrol!.back).toBeUndefined()
   })
 
+  it('does not lay a boat up for her refit within reach of an enemy airfield, unless the port is one that tends boats', () => {
+    const homeward = (field: boolean): string | undefined => {
+      const state = empty('1943-03-10')
+      const kiska = state.bases.find(each => each.id === 'kiska')!
+      Object.assign(kiska, { side: 'japan', oilTons: 20_000 })
+      for (const base of state.bases) if (base.side === 'allies' && base.fields && distanceNmi(data.bases[base.id]!.position, data.bases['kiska']!.position) < 900) for (const each of base.fields) each.open = field
+      const [boat] = ofType(state, 'japan', 'submarine', 1)
+      const boats = force(state, [boat!], { lat: 49, lon: 178 }, { staff: true, patrol: { centre: { lat: 49, lon: 178 }, radiusNmi: 60, targets: 'warships', home: 'kiska', onStation: true, until: state.time - HOUR } })
+      hourOfPatrols(state, world)
+      return boats.patrol!.home
+    }
+    expect(homeward(false)).toBe('kiska')
+    expect(homeward(true)).not.toBe('kiska')
+  })
+
   it('sends stores to a garrison by night, landed for torpedoes left behind', () => {
     const state = empty('1943-01-10')
     const base = state.bases.find(each => each.side === 'japan' && each.id !== 'truk' && each.garrison.length > 0)!

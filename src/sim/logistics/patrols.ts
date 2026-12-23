@@ -9,6 +9,7 @@ import { torpedoesLeft } from '../combat/submarineTubes.ts'
 import { YARDS_PER_NMI } from '../combat/kinematics.ts'
 import { nextRandom } from '../core/random.ts'
 import { cutOff, daysOfSupplies } from '../land/cutOff.ts'
+import { hasStrip } from '../land/fields.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Patrol, Side, TaskForce } from '../unit/taskForce.ts'
@@ -52,6 +53,8 @@ const OFF_GUNS_NMI = 15
 /** The boats of a pack work lines this far apart, and those of a picket line stations. Judgement. */
 const PACK_APART_NMI = 20
 const PICKET_APART_NMI = 30
+/** A port that can't refit boats is used by them only this far from any airfield of the enemy's: the figure the design has for tenders sent forward. Judgement. */
+const CLEAR_OF_FIELDS_NMI = 800
 /** Coming home, she goes to another port with oil where it is this much nearer than her own. */
 const NEARER_BY_NMI = 800
 const PORT_OIL_TONS = 5000
@@ -150,6 +153,12 @@ function tendsBoats(state: SimState, world: World, base: BaseState): boolean {
   return world.data.bases[base.id]?.port === 'fleetBase' || state.ships.some(ship => ship.base === base.id && ship.side === base.side && !ship.sunk && !ship.laidUp && classOf(world.data, ship.id)?.type === 'tender')
 }
 
+/** Whether a port will do for boats to lie in for weeks: they can be refitted there, or it is well clear of the enemy's airfields. */
+function boatsMayLie(state: SimState, world: World, base: BaseState): boolean {
+  const at = world.data.bases[base.id]?.position
+  return at !== undefined && (tendsBoats(state, world, base) || !state.bases.some(enemy => enemy.side !== base.side && hasStrip(enemy) && distanceNmi(world.data.bases[enemy.id]?.position ?? at, at) < CLEAR_OF_FIELDS_NMI))
+}
+
 /** A boat is in from a patrol: her crew has one more behind it, and she is laid up for her refit, or for her hurts. */
 export function endPatrol(state: SimState, world: World, boat: ShipState, base: BaseState): void {
   if (!boat.patrolled && !boat.shaken) return
@@ -163,8 +172,8 @@ export function endPatrol(state: SimState, world: World, boat: ShipState, base: 
 }
 
 /**
- * Sends a force back to its patrol's home port, or to one much nearer with oil; or, that being the enemy's or out of
- * reach by sea, to the nearest port of its side's that isn't under attack and can be reached. With none to go to it lies
+ * Sends a force back to its patrol's home port, or to one much nearer with oil, if boats may lie there; or, there being
+ * none in reach by sea, to the nearest port of its side's that isn't under attack and can be reached. With none to go to it lies
  * where it is, still bound home, and looks for one again each hour (`hourOfPatrols`).
  */
 function comeHome(state: SimState, world: World, boats: TaskForce): void {
@@ -175,6 +184,10 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
   patrol.back = true
   const homeAt = state.bases.some(base => base.id === patrol.home && base.side === boats.side) ? world.data.bases[patrol.home as string]?.position : undefined
   const homeNmi = homeAt && distanceNmi(boats.position, homeAt)
+  const lies = (id: string): boolean => {
+    const base = state.bases.find(each => each.id === id)
+    return base !== undefined && boatsMayLie(state, world, base)
+  }
   const ports = state.bases
     .flatMap(base => {
       const record = world.data.bases[base.id]
@@ -185,7 +198,8 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
     })
     .sort((a, b) => a.nmi - b.nmi)
   boats.route = []
-  const port = ports.find(({ at }) => distanceNmi(boats.position, at) <= ALONGSIDE_NMI || sailTo(world, boats, at))
+  const reached = ({ at }: { at: Position }): boolean => distanceNmi(boats.position, at) <= ALONGSIDE_NMI || sailTo(world, boats, at)
+  const port = ports.find(each => lies(each.id) && reached(each)) ?? ports.find(reached)
   if (!port) return
   patrol.home = port.id
   // At the speed she was sent out at if her fuel will do it, and otherwise at the fastest it will.

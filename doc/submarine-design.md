@@ -203,7 +203,7 @@ otherwise than designed here, all Claude's calls:
 - A zigzag is steered in real legs, whose turns spoil a boat's plot. The plot itself grows no slower for it, which would have counted it twice.
 - She fires from 3,000 yards on the surface at night, not 2,000: Dienesch has such shots at 2,100 to 6,700.
 - Second damage doubles the chance the next pattern sinks her. It does not sink her outright.
-- Boats go home to a much nearer port that has oil. Tenders do not move forward.
+- Boats go home to a much nearer port that has oil, if they can be refitted there or it is 800 miles clear of the enemy's airfields. Tenders do not move forward.
 - Boats are not posted as scouts, the theatre staff asking for none.
 - Escorts sent after a boat, and harbour craft, search a circle by arithmetic, ship by ship but not steered.
 - Aircraft patrols against submarines are reckoned by the hour and are not flights.
