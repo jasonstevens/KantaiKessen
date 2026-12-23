@@ -60,7 +60,7 @@ export function enemyFleetView(state: SimState, world: World, side: Side): Enemy
 }
 
 /** One of the staff's plans, for its player. */
-export interface StaffPlanView extends Omit<StaffPlan, 'renewed' | 'side'> {
+export interface StaffPlanView extends Omit<StaffPlan, 'renewed' | 'sails' | 'side'> {
   baseName: string
 }
 

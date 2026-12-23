@@ -60,14 +60,16 @@ const BUILDERS_AHEAD_SECONDS = 21 * SECONDS_PER_DAY
  * base is not long overdue, since a landing at long odds wins with far fewer lost, and the lesser once it is.
  */
 const OVERDUE_SECONDS = 30 * SECONDS_PER_DAY
+/** A landing that would be too long under his aircraft by day is weighed for sailing so much later. */
+const SAILS_LATER_SECONDS = [6 * 3600, 12 * 3600, 18 * 3600]
 export const FEWEST_MEN = 800
 /** A staging base is no further than this from its target, and keeps this share of its garrison, or this many men if that is fewer. */
 export const STAGING_REACH_NMI = 3000
 const KEEP_SHARE = 0.25
 const KEEP_MEN = 800
 /**
- * A base the enemy has landed on, or one just taken, keeps all its men for this long after: no landing is mounted
- * from a garrison he is trying to throw out, or from one that has only just come.
+ * For this long after the enemy has landed on a base it keeps enough men to hold it against all he could still bring
+ * back (`keptAt`), and gives none to a relief elsewhere, nor does one only just taken.
  */
 export const HOLD_LANDED_ON_SECONDS = 120 * SECONDS_PER_DAY
 /** Men wanted only to hold and build are a party out of a formation, where the smallest there is worth more than this many times what is wanted. */
@@ -386,18 +388,26 @@ export function sail(state: SimState, world: World, taskForce: TaskForce, to: Po
 }
 
 /**
+ * The way the staff's forces would go from one place to another (`sail`), both ends on it. What a force risks is weighed
+ * along this: from Bangkok to Victoria Point is 200 miles over the land, and 1,700 by sea, past Singapore.
+ */
+export const wayOf = (state: SimState, world: World, side: Side, from: Position, to: Position): Position[] => [from, ...(safestWay(state, world, side, from, to)?.route ?? []), to]
+
+/**
  * Weighs a force's way into a port of its own side's, where it stays: by the way it would go (`sail`), and by what could
  * meet it before it is in.
  */
 export function weighPassage(state: SimState, world: World, side: Side, from: Position, to: Position, ships: Types, knots: number, risk: Risk): Weighing {
-  const way = [from, ...(safestWay(state, world, side, from, to)?.route ?? []), to]
+  const way = wayOf(state, world, side, from, to)
   const arrive = state.time + (lengthOf(way) / knots) * 3600
-  return weigh(state, world, { side, at: to, from, arrive, leave: arrive, ships, speedKnots: knots, risk, way })
+  return weigh(state, world, { side, at: to, from, arrive, leave: arrive, ships, speedKnots: knots, risk, way, stays: true })
 }
 
-/** Whether a base gives up none of its men: the enemy is ashore or landed there lately, or, for a relief, it was only just taken. */
+const lately = (state: SimState, since: SimTime | undefined): boolean => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS
+
+/** Whether a base gives up none of its men: it is being fought for, or, for a relief, the enemy landed there lately or it was only just taken. */
 function keepsItsMen(state: SimState, base: BaseState, kind: 'invade' | 'reinforce'): boolean {
-  return foughtFor(base) || [base.landedOn, kind === 'reinforce' ? base.taken : undefined].some(since => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS)
+  return foughtFor(base) || (kind === 'reinforce' && (lately(state, base.landedOn) || lately(state, base.taken)))
 }
 
 /** The supplies the staff loads for so many men. */
@@ -631,18 +641,19 @@ export function riskAt(state: SimState, world: World, side: Side, base: BaseStat
  * off the beach. Carriers go too where the base is thought strongly held, or where they give the cover from the air
  * the landing would be held for the want of.
  */
-function weighLanding(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, nmi: number, need: number, carriers: ReturnType<typeof carriersFor>, given: boolean, alone = false): { weighing: Weighing; covers: number; carriers: boolean } {
+function weighLanding(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, nmi: number, need: number, carriers: ReturnType<typeof carriersFor>, given: boolean, alone = false, later = 0): { weighing: Weighing; covers: number; carriers: boolean } {
   const data = world.data
   const from = data.bases[staging.id]?.position ?? { lat: 0, lon: 0 }
   const escorts = escortsAt(state, world, side, staging, nmi, target.id).ships
   const could = alone ? [] : coversFor(state, world, side, target, staging, nmi, new Set([...escorts, ...(carriers?.ships ?? [])]))
-  const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
+  const way = wayOf(state, world, side, from, data.bases[target.id]?.position ?? from)
+  const arrive = state.time + later + (lengthOf(way) / LANDING_KNOTS) * 3600
   const already = outAt(state, side, target.id).flatMap(taskForce => taskForce.shipIds.map(id => ({ id })))
   let covers = could[0]?.near ? 1 : 0
   const proposal = (withCarriers: boolean): Proposal => {
     const others = withCarriers ? (carriers?.ships ?? []) : []
     return {
-      side, at: data.bases[target.id]?.position ?? from, from, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS,
+      side, at: data.bases[target.id]?.position ?? from, from, way, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS,
       ships: addTypes({ transport: 1 }, typesOfShips(world, [...escorts, ...could.slice(0, covers).flatMap(each => each.ships), ...already, ...others])),
       risk: alone ? 'medium' : riskAt(state, world, side, target, 'landing'), carrierFighters: fightersAboard(state, world, [...already, ...others]),
     }
@@ -683,19 +694,29 @@ function reliefStopped(state: SimState, world: World, taskForce: TaskForce, miss
   const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
   const there = [taskForce, ...outAt(state, side, target.id).filter(each => each !== taskForce)].flatMap(each => each.shipIds.map(id => ({ id })))
   const what = { side, at, speedKnots: LANDING_KNOTS, ships: typesOfShips(world, there), risk: foughtFor(target) ? riskAt(state, world, side, target, 'landing') : 'medium' as const, carrierFighters: fightersAboard(state, world, there) }
-  let weighing = weigh(state, world, { ...what, from: taskForce.position, arrive, leave: arrive + LANDING_STAY_SECONDS })
+  let weighing = weigh(state, world, { ...what, from: taskForce.position, way: [taskForce.position, ...taskForce.route, at], arrive, leave: arrive + LANDING_STAY_SECONDS })
   // An hour sooner or later can bring another evening within his search: only what is now believed of him turns it back,
   // so it is weighed for the hour it sailed for too.
   const home = world.data.bases[mission.home]?.position
-  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, arrive: mission.arrive, leave: mission.arrive + LANDING_STAY_SECONDS })
+  if (!weighing.go && home && mission.arrive !== undefined && mission.arrive > state.time) weighing = weigh(state, world, { ...what, from: home, way: wayOf(state, world, side, home, at), arrive: mission.arrive, leave: mission.arrive + LANDING_STAY_SECONDS })
   return weighing.go ? undefined : `${weighing.why.charAt(0).toLowerCase()}${weighing.why.slice(1, -1)}`
+}
+
+/** What a landing does where fewer men can be found than are wanted. */
+interface Short {
+  /** It goes with this many, if no more can be brought: all that are wanted before its day, and the lesser odds from then on. */
+  least: number
+  /** With this many it could go once its day has come: while they can be found they are kept for it. */
+  enough: number
+  /** The men landings due sooner wait with today: the bases they are at, and how many are over what those could go with. */
+  promised: { from: ReadonlySet<BaseState>; over: number }[]
 }
 
 /**
  * Sends men to a base: from the nearest base that has enough of them and the lift; or, for a landing no one base
  * can mount, from every base near the target that can spare some, if together they are enough.
  */
-export function launch(state: SimState, world: World, side: Side, target: BaseState, need: number, kind: 'invade' | 'reinforce', carriersFollow = false): boolean {
+export function launch(state: SimState, world: World, side: Side, target: BaseState, need: number, kind: 'invade' | 'reinforce', carriersFollow = false, short?: Short): boolean {
   const record = world.data.bases[target.id]
   if (!record) return false
   const to = nameOf(world, target.id)
@@ -705,6 +726,7 @@ export function launch(state: SimState, world: World, side: Side, target: BaseSt
   // The formations the side's own plan has for it, from wherever they lie, before any other.
   const planned = kind === 'invade' ? plannedFor(state, world, side, target.id) : new Set<string>()
   const near = basesNear(state, world, side, record.position).filter(each => each.base !== target)
+  const least = Math.min(need, short?.least ?? need)
   const parts: { staging: BaseState; nmi: number; found: ReturnType<typeof expedition> }[] = []
   for (const { base: staging, nmi } of planned.size > 0 ? near : []) {
     if (!staging.garrison.some(each => planned.has(each.unitId))) continue
@@ -730,17 +752,43 @@ export function launch(state: SimState, world: World, side: Side, target: BaseSt
       parts.push({ staging, nmi, found })
       strength += found.strength
     }
-    if (strength < need) return false
+    if (strength < least) {
+      // It waits for men, and says so. Those there are stay promised to it while with them it could yet go.
+      if (short) notePlan(state, world, { side, kind: 'landing', base: target.id, standing: 'held', why: `Waiting for men for the landing on ${to}. ${Math.round(need).toLocaleString('en-GB')} are wanted, and ${strength > 0 ? `${Math.round(strength).toLocaleString('en-GB')} could be brought together` : 'no base in reach has any to spare with the ships to carry them'}.` })
+      if (short && strength >= short.enough) short.promised.push({ from: new Set(parts.map(each => each.staging)), over: strength - short.enough })
+      return false
+    }
   }
-  const { staging: first, nmi: off } = parts[0] as (typeof parts)[number]
+  // Men promised to a landing due sooner are not spent on this one, but for any over what that one could go with.
+  const draws = (short?.promised ?? []).map(promise => ({ promise, men: parts.reduce((sum, each) => sum + (promise.from.has(each.staging) ? (each.found?.strength ?? 0) : 0), 0) }))
+  if (draws.some(({ promise, men }) => men > promise.over)) return false
   // A landing is weighed, and so is a relief; builders for a base nobody fights for go with their escort alone.
   const plan: { kind: PlanKind; what: string } = kind === 'invade' ? { kind: 'landing', what: `the landing on ${to}` } : { kind: 'convoy', what: builders ? `the builders for ${to}` : `the relief of ${to}` }
-  const weighed = weighLanding(state, world, side, target, first, off, kind === 'invade' ? need : 0, builders ? undefined : carriersFor(state, world, side, target, CARRIERS_FROM_NMI, small), carriersFollow, builders)
-  if (!allowed(state, side, plan.kind, target.id, weighed.weighing.go)) {
+  const carriers = builders ? undefined : carriersFor(state, world, side, target, CARRIERS_FROM_NMI, small)
+  // Each part goes by its own way: those that should not are left out, and the rest go if they are enough.
+  const goingAt = (later: number): { going: typeof parts; enough: boolean; lead?: ReturnType<typeof weighLanding>; refused?: ReturnType<typeof weighLanding> } => {
+    const all = parts.map(part => ({ part, weighed: weighLanding(state, world, side, target, part.staging, part.nmi, kind === 'invade' ? need : 0, carriers, carriersFollow, builders, later) }))
+    const go = all.filter(({ weighed }) => weighed.weighing.go)
+    const strength = go.reduce((sum, { part }) => sum + (part.found?.strength ?? 0), 0)
+    return { going: go.map(({ part }) => part), enough: go.length > 0 && (go.length === all.length || strength >= least), lead: go[0]?.weighed, refused: all.find(({ weighed }) => !weighed.weighing.go)?.weighed }
+  }
+  const now = goingAt(0)
+  const weighed = (now.enough ? now.lead : now.refused) as ReturnType<typeof weighLanding>
+  if (!allowed(state, side, plan.kind, target.id, now.enough)) {
     holdPlan(state, world, side, plan.kind, target.id, plan.what, weighed.weighing)
-    if (weighed.weighing.wantsShips && !builders) gatherHeavies(state, world, side, target, first)
+    if (weighed.weighing.wantsShips && !builders) gatherHeavies(state, world, side, target, (parts[0] as (typeof parts)[number]).staging)
+    const held = planFor(state, side, plan.kind, target.id)
+    // Held by the hours of daylight alone, it may do by sailing later in the day: it waits in port until then, and its men with it.
+    const wait = short && held && held.ruling === undefined && weighed.weighing.wantsAir && !weighed.weighing.wantsShips ? SAILS_LATER_SECONDS.find(later => goingAt(later).enough) : undefined
+    if (short && held && wait !== undefined) {
+      held.sails = state.time + wait
+      held.why += ` It is to sail in ${wait / 3600} hours, with less of the way by day.`
+      short.promised.push({ from: new Set(parts.map(each => each.staging)), over: 0 })
+    }
     return false
   }
+  if (now.enough) parts.splice(0, parts.length, ...now.going)
+  const { staging: first } = parts[0] as (typeof parts)[number]
   let sent = false
   let went = 0
   const gone: BaseState[] = []
@@ -762,6 +810,7 @@ export function launch(state: SimState, world: World, side: Side, target: BaseSt
     gone.push(staging)
   }
   if (sent) {
+    for (const { promise, men } of draws) promise.over -= men
     const men = went.toLocaleString('en-GB')
     notePlan(state, world, { side, kind: plan.kind, base: target.id, standing: 'ordered', why: `${kind === 'invade' ? `Landing ${men} men on` : `Taking ${men} men to`} ${to}, from ${nameOf(world, (gone[0] as BaseState).id)}${gone.length > 1 ? ' and elsewhere' : ''}. ${weighed.weighing.why}`, weighing: weighed.weighing, taskForceIds: outAt(state, side, target.id).map(each => each.id) })
   }
@@ -852,8 +901,10 @@ function raid(state: SimState, world: World, side: Side, target: BaseState, reac
   const from = found && world.data.bases[found.base.id]?.position
   if (!found || !from) return false
   const to = nameOf(world, target.id)
-  const arrive = state.time + (found.nmi / RAID_KNOTS) * 3600
-  const weighing = weigh(state, world, { side, at: standOff(world, target.id, found.base.id, RAID_STANDOFF_NMI), from, arrive, leave: arrive + RAID_SECONDS, ships: typesOfShips(world, found.ships), speedKnots: RAID_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierFighters: fightersAboard(state, world, found.ships) })
+  const stand = standOff(world, target.id, found.base.id, RAID_STANDOFF_NMI)
+  const way = wayOf(state, world, side, from, stand)
+  const arrive = state.time + (lengthOf(way) / RAID_KNOTS) * 3600
+  const weighing = weigh(state, world, { side, at: stand, from, way, arrive, leave: arrive + RAID_SECONDS, ships: typesOfShips(world, found.ships), speedKnots: RAID_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierFighters: fightersAboard(state, world, found.ships) })
   // What it goes for: his aircraft on the field and his ships in the port, against what is risked for it.
   const gain = raidWorth(state, world, side, target)
   if (weighing.go && (weighing.ashore ?? 0) > gain) {
@@ -1023,7 +1074,10 @@ function keptAt(state: SimState, world: World, base: BaseState): number {
   const building = work !== undefined && work <= state.time + BUILDERS_AHEAD_SECONDS ? Math.min(BUILDERS, men) : 0
   // And those hunting a beaten garrison in the hills behind it, as many as an attack on it wants.
   const hunting = base.ashore ? Math.min(men, Math.ceil((facing(state, world, base.side, base) * MEN_FOR_EACH_OVERDUE * men) / Math.max(1, strengthOf(world.data, base.garrison)))) : 0
-  return Math.max(building, hunting, record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
+  // Where the enemy landed lately, enough to hold it if he came again with all he has in reach: all of them while that is a
+  // great deal, and no more than elsewhere once he has nothing left to come with.
+  const holding = lately(state, base.landedOn) ? Math.min(men, couldBringBack(state, world, base.side, base) / MEN_FOR_EACH_OVERDUE) : 0
+  return Math.max(building, hunting, holding, record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
 }
 
 /** The men a base can give up and still be held. */
@@ -1156,6 +1210,11 @@ function ferryLift(state: SimState, world: World, side: Side): void {
  * by the side's own rule.
  */
 export function menToHold(state: SimState, world: World, side: Side, target: BaseState): number {
+  return Math.ceil(Math.min(couldBringBack(state, world, side, target), BACK_MOST_MEN) / MEN_FOR_EACH_OVERDUE)
+}
+
+/** The men the strongest of the enemy's bases near enough to a base of the side's is believed able to spare to land on it. */
+function couldBringBack(state: SimState, world: World, side: Side, target: BaseState): number {
   const at = world.data.bases[target.id]?.position
   if (!at) return 0
   const reach = strikeAircraftNear(state, world, side, at) < HOLDS_THE_DAY ? BACK_REACH_NMI : BACK_BY_NIGHT_NMI
@@ -1164,7 +1223,43 @@ export function menToHold(state: SimState, world: World, side: Side, target: Bas
     const from = base.side !== side && base !== target ? world.data.bases[base.id]?.position : undefined
     if (from && distanceNmi(from, at) <= reach) most = Math.max(most, believedStrength(state, world, side, base.id) * (1 - KEEP_SHARE))
   }
-  return Math.ceil(Math.min(most, BACK_MOST_MEN) / MEN_FOR_EACH_OVERDUE)
+  return most
+}
+
+/** Sends the landing on a base that is due, if there are the men and the ships for it and it should go: whether it sailed. */
+function landOn(state: SimState, world: World, side: Side, base: BaseState, due: SimTime, promised: Short['promised']): boolean {
+  const odds = state.time > due + OVERDUE_SECONDS ? MEN_FOR_EACH_OVERDUE : MEN_FOR_EACH
+  // Men already ashore there count, and are not reinforced when they are enough or are to be brought away.
+  const there = base.ashore?.side === side ? strengthOf(world.data, base.ashore.troops) : 0
+  const wanted = Math.ceil(believedStrength(state, world, side, base.id) * odds) - there
+  if (there > 0 && (wanted <= 0 || base.ashore?.takeOff || contestFor(state, side, base.id)?.runs)) return false
+  const need = Math.max(FEWEST_MEN, wanted)
+  // One going in by night counts among those on at once from its first run: until then it takes no ships from the rest,
+  // and goes by day if it can.
+  if (there === 0 && contestFor(state, side, base.id)?.lastRun !== undefined && landsByRun(state, world, side, base, need)) return false
+  // Enough to hold it too, if they can be found before its day; from then on, enough to take it.
+  const hold = there > 0 ? 0 : menToHold(state, world, side, base)
+  const enough = Math.max(FEWEST_MEN, Math.ceil(believedStrength(state, world, side, base.id) * MEN_FOR_EACH_OVERDUE) - there)
+  const short = { least: state.time >= due ? enough : need, enough, promised }
+  if ((hold > need && launch(state, world, side, base, hold, 'invade', false, { ...short, least: hold })) || ((hold <= need || state.time >= due) && launch(state, world, side, base, need, 'invade', false, short))) {
+    delete contestFor(state, side, base.id)?.first
+    return true
+  }
+  if (there === 0 && !landsByRun(state, world, side, base, need)) delete contestFor(state, side, base.id)?.first
+  return false
+}
+
+/** Once an hour: the landings that waited in port for the dark sail, if they still should. */
+export function hourOfWaitingLandings(state: SimState, world: World): void {
+  for (const plan of [...state.plans]) {
+    if (plan.sails === undefined || plan.sails > state.time) continue
+    delete plan.sails
+    const { side } = plan
+    const out = state.taskForces.filter(each => each.side === side && each.mission?.kind === 'invade')
+    if (plan.standing !== 'held' || plan.ruling || !staffRunsOperations(state, side) || out.length >= INVASIONS_AT_ONCE) continue
+    const aim = aims(state, world, side).find(each => each.base.id === plan.base)
+    if (aim) landOn(state, world, side, aim.base, aim.due, [])
+  }
 }
 
 /** Once a day: each side's staff, where it runs the fleet, decides what its ships are to do. */
@@ -1205,25 +1300,14 @@ export function dayOfTheatre(state: SimState, world: World): void {
     // Landings on the bases that are due.
     let landings = missions.filter(mission => mission.kind === 'invade').length + state.contests.filter(contest => contest.side === side && contest.first !== undefined && contest.lastRun !== undefined).length
     let begun = 0
+    const promised: Short['promised'] = []
     for (const { base, due } of aims(state, world, side)) {
       if (landings >= INVASIONS_AT_ONCE || begun >= INVASIONS_A_DAY) break
       if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id)) continue
-      const odds = state.time > due + OVERDUE_SECONDS ? MEN_FOR_EACH_OVERDUE : MEN_FOR_EACH
-      // Men already ashore there count, and are not reinforced when they are enough or are to be brought away.
-      const there = base.ashore?.side === side ? strengthOf(data, base.ashore.troops) : 0
-      const wanted = Math.ceil(believedStrength(state, world, side, base.id) * odds) - there
-      if (there > 0 && (wanted <= 0 || base.ashore?.takeOff || contestFor(state, side, base.id)?.runs)) continue
-      const need = Math.max(FEWEST_MEN, wanted)
-      // One going in by night counts among those on at once from its first run: until then it takes no ships from the rest,
-      // and goes by day if it can.
-      if (there === 0 && contestFor(state, side, base.id)?.lastRun !== undefined && landsByRun(state, world, side, base, need)) continue
-      // Enough to hold it too, if they can be found before its day; from then on, enough to take it.
-      const hold = there > 0 ? 0 : menToHold(state, world, side, base)
-      if ((hold > need && launch(state, world, side, base, hold, 'invade')) || ((hold <= need || state.time >= due) && launch(state, world, side, base, need, 'invade'))) {
-        delete contestFor(state, side, base.id)?.first
+      if (landOn(state, world, side, base, due, promised)) {
         landings++
         begun++
-      } else if (there === 0 && !landsByRun(state, world, side, base, need)) delete contestFor(state, side, base.id)?.first
+      }
     }
 
     if (staffMovesTroops(state, side)) dayOfMoves(state, world, side)

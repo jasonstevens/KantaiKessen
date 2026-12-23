@@ -20,7 +20,7 @@ import { duskOf, fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { bombardTonight, convoyForDawn } from './bombardment.ts'
 import { runTonight } from './runs.ts'
-import { DAY_DANGER_NMI, HOLDS_THE_DAY, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, typesOfShips, weigh } from './risk.ts'
+import { DAY_DANGER_NMI, HOLDS_THE_DAY, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, lengthOf, typesOfShips, weigh } from './risk.ts'
 import { GUNSHIPS, aims, cruise, fightersAboard, fitShips, holdsCapitalShip, keepWay, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat, wayLeft } from './theatre.ts'
 
 /**
@@ -341,13 +341,13 @@ const metAt = (state: SimState, side: Side, baseId: string): boolean => state.ta
 
 /** How far it is by sea from one place to another. */
 export function wayBySea(world: World, from: Position, to: Position): number {
-  let nmi = 0
-  let last = from
-  for (const point of findRoute(world.mask, from, to) ?? [{ lat: -from.lat, lon: from.lon }]) {
-    nmi += distanceNmi(last, point)
-    last = point
-  }
-  return nmi
+  return lengthOf(shortestWay(world, from, to) ?? [from, { lat: -from.lat, lon: from.lon }])
+}
+
+/** The shortest way by sea, both ends on it, if there is one: how a force goes that is to be there at a set hour. */
+export function shortestWay(world: World, from: Position, to: Position): Position[] | undefined {
+  const route = findRoute(world.mask, from, to)
+  return route && [from, ...route]
 }
 
 /** How finely a way is looked along for guns, in nautical miles. */

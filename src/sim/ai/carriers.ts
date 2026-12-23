@@ -2,7 +2,7 @@ import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { PORTS_OF } from '../data/ports.ts'
 import { fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
-import { type Weighing, riskOrderFor, typesOfShips, weigh } from './risk.ts'
+import { type Weighing, lengthOf, riskOrderFor, typesOfShips, weigh } from './risk.ts'
 import { runOn } from '../air/aim.ts'
 import { navyAt } from '../data/check.ts'
 import type { Navy, ShipType } from '../data/schema.ts'
@@ -14,6 +14,7 @@ import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import { STANDARD_DOCTRINE, doctrineOf } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
+import { shortestWay } from './contest.ts'
 import { aims, basesNear, cruise, fightersAboard, fitShips, keepWay, nameOf, order, outfit, sail, standOff, take } from './theatre.ts'
 
 /**
@@ -165,8 +166,10 @@ export function strikers(state: SimState, world: World, taskForce: TaskForce, sh
 function weighCarriers(state: SimState, world: World, side: Side, found: ReturnType<typeof carriersAt>, base: BaseState, to: Position, stay: number): Weighing {
   const from = world.data.bases[base.id]?.position ?? to
   const ships = [...found.carriers, ...take(found.fit, 'heavyCruiser', 2), ...take(found.fit, 'lightCruiser', 1), ...take(found.fit, 'destroyer', 6)]
-  const arrive = state.time + (distanceNmi(from, to) / CARRIER_KNOTS) * 3600
-  return weigh(state, world, { side, at: to, from, arrive, leave: arrive + stay, ships: typesOfShips(world, ships), speedKnots: CARRIER_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierFighters: fightersAboard(state, world, ships) })
+  // A hunt goes the shortest way (`sail`).
+  const way = shortestWay(world, from, to) ?? [from, to]
+  const arrive = state.time + (lengthOf(way) / CARRIER_KNOTS) * 3600
+  return weigh(state, world, { side, at: to, from, way, arrive, leave: arrive + stay, ships: typesOfShips(world, ships), speedKnots: CARRIER_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierFighters: fightersAboard(state, world, ships) })
 }
 
 /** Sends carriers after the enemy's that are sighted, where it has the odds to fight them. */

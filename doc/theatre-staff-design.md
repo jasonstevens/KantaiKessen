@@ -776,8 +776,37 @@ carriers lost off Midway and Singapore were lost to aircraft. So there were two 
   they sailed at their own speed, and could be there and gone before the landing came.
 - *A raid pulls out like any other force*: for its losses, or where what is now believed there is too strong (`pullsOut`).
 
-Not mended: carriers are weighed along a straight line to their station, not the way they go. Two light carriers coming home from Sabang
-were lost 23 to 114 miles from Singapore, which the weighing had not counted.
+**Weighed by the way they go (23 December 2026; the rules and their constants are Claude's calls).** In two of three December wars Manila was
+never attacked, in 180 days. Traced day by day, no plan for it was ever refused: there were too few men, from the first day it could
+be begun, and nothing said so. Japan opens with 206,000 men, and by the thirteenth day had lost 74,000 of them, most of them at sea. One
+landing after another for Victoria Point, Penang and later Mergui sailed from Bangkok, Saigon and Moji past Singapore, because each was
+weighed along a straight line, which crosses the neck of Malaya. Four faults, mended for both sides alike:
+
+- *The way.* Landings, reliefs under way, carrier raids, the carriers' attacks and bombardments are weighed along the way by sea they would
+  sail, there and back: the safest (`wayOf`), or for a bombardment and the carriers' attacks the shortest (`shortestWay`). Each part of a
+  landing from several bases is weighed by its own way, and left out if it should not go; the rest go if they are enough. Carriers at Sydney no longer go to
+  Midway through the Marshalls. Runs, barriers and forces sent after a contact are still weighed straight.
+- *What lies by the way.* His ships were counted by how soon they could reach the place. They are now also counted at each hour of the way
+  there, and the worst of these stands: his ships at Singapore are 14 hours from Penang, and the convoy goes by the harbour mouth.
+- *Cover on the way.* The air staff keeps fighters over a landing from 100 miles off its beach (`COVER_BEACH_NMI`), and over nothing on its
+  way there. The weighing took any fighters with the radius for cover all the way. For transports the hours beyond that
+  now count towards `HOURS_UNDER_AIR`, each by the aircraft believed there, in full at 45 (a carrier's; judgement). Without any fighters in
+  reach transports still go nowhere near a field by day.
+- *The hour of sailing.* The staff rules once a day at the same hour, so a landing held for an hour of daylight too many was held every day.
+  One held by daylight alone is weighed, all its parts together, for sailing 6, 12 and 18 hours later, and waits in port for the first that will do (`sails`).
+
+And for the men:
+
+- *A landing short of men says so*, as a held plan, and is asked after again every day.
+- *Its men are kept for it.* While those within reach are enough for the lesser odds (1.5), nothing due after it draws on them, but for any over that.
+- *From its own day it goes at the lesser odds* if no more can be had, with all there are up to the better odds (2.5). Before, that
+  was from 30 days after its day, when the men had gone elsewhere.
+- *A base the enemy landed on lately keeps the men to hold it, not all it has*: two for each three the strongest of his bases near enough
+  is believed able to spare. The runs of the Allies' destroyers into Lingayen, a few hundred men at a time, had held 20,000 men
+  there for 120 days from the last of them, long after Manila had fallen. No relief elsewhere is drawn from such a base, as before.
+
+Not mended: the parts of a landing from several bases sail the same day and arrive as their distances have it, so that at Singapore 500 men went in
+against 44,000 while the rest were days away.
 
 ### 3.3 First repairs
 

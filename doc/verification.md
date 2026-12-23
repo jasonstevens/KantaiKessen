@@ -1408,10 +1408,49 @@ faults, not balance.
   200 miles of Pearl Harbor or Nouméa. That is the submarines' rules and not the staff's raids, and was left alone.
 - **Runs in December**: 128 of 151 get there, where 40 of 114 did. How many sail still differs much from war to war, and that is not a fault in
   itself: before the mends, in seed 2, the long siege was Penang, for 166 days, where both sides had fighters and so neither held the day.
-- **Manila is not attacked in two of three December wars.** All of Japan's bases near enough together had about 58,000 men to
-  send on day 13, where 55,600 were wanted; before, 65,000. The day passes, the men go elsewhere, and in 180 days it is not tried
-  again. It was as fine a margin before (Manila did not fall in one war of the section above). It is not mended.
+- **Manila is not attacked in two of three December wars.** Traced and mended: the next section.
 - **Cost**: four days of December take 27.1 s of processor time before and after.
+
+### Landings weighed by the way they go (23 December 2026)
+
+The mends of `theatre-staff-design.md` 3.2 ("Weighed by the way they go"). "Before" is `979a350c`. Six wars from 8 December 1941, 100 days
+each; the days are those the base fell on, before and after. Six seeds show faults, not balance.
+
+| Seed | 1 | 2 | 3 | 4 | 5 | 6 | History |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Manila | not, 17 | not, 22 | 19, 17 | not, 17 | 18, 17 | 18, 17 | 25 |
+| Penang | 15, 22 | 28, 25 | 9, not | not, not | 9, 30 | 10, not | 11 |
+| Rabaul | not, 43 | 66, 43 | 68, 42 | not, 44 | 41, 53 | not, 46 | 46 |
+| Kavieng | 51, 39 | 41, 42 | 42, 45 | 51, 51 | 45, 47 | 51, 41 | 46 |
+| Balikpapan | 65, 38 | 42, 53 | 41, 37 | 41, 42 | 42, 37 | 39, 37 | 47 |
+| Batavia | not, not | not, not | not, not | not, 87 | not, not | not, 80 | 87 |
+| Surabaya | not, not | not, not | not, not | not, 85 | 84, 94 | not, not | 90 |
+| Bases taken by day 90 | 33, 44 | 36, 44 | 44, 41 | 30, 45 | 47, 44 | 34, 44 | |
+| Troopships lost by day 30 | 69, 37 | 69, 52 | 55, 35 | 52, 31 | 48, 39 | 64, 18 | |
+| Standing on day 90 | -90, -10 | -66, -18 | -39, -41 | -98, -10 | 5, -20 | -72, -39 | |
+
+- **Men**: Japan had 132,900 of its 206,600 left on day 13 in seed 1, and 125,100 in seed 2. With the way, the ships by it and the cover
+  mended it had 190,200 and 189,200.
+- **Penang falls later or not at all, but for seeds 2 and 4.** It was being taken by men sent past Singapore, those that got there. Japan took it overland from
+  Singora, which waits for `overland-design.md`.
+- **Singapore falls in no war, and Java in few.** Singapore was landed on in seeds 1, 3 and 4, by 9 to 14 parts that sail the same day and
+  arrive apart: about 500 men first, against 44,300. Batavia was landed on in seeds 2, 4 and 6 and Surabaya in 3 to 6, none before day 78; seed 1
+  tried neither in 100 days.
+- **June 1942, 300 days, seeds 1, 2 and 3**: the standing at the end is 84.9, 71.8 and 57.7, where it was 29.2, 46.9 and -2.3: all three
+  further from the record, in Japan's favour. The difference is ships, 14 Allied carriers and battleships lost where it was 8. So six fresh seeds, 4 to
+  9, were run for 120 days on both versions:
+
+| June seed | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standing on day 90, before and after | 11, 15 | 9, -1 | 19, 20 | -11, 21 | 19, 20 | 11, 17 |
+| Standing on day 120, before and after | -9, 20 | -7, -30 | 9, 8 | -23, 33 | -4, -2 | 11, 4 |
+| Allied carriers and battleships lost by day 120 | 1, 4 | 1, 0 | 1, 1 | 1, 4 | 1, 1 | 2, 1 |
+
+  Three rise by day 120 and three fall, and the heavy ships were sent out no oftener (over the nine seeds, 169 forces with a carrier or battleship
+  before and 157 after). But over the nine 22 of the Allied heavy ships were lost by day 120 where it was 14, eight of them in seeds 4 and 7. That shows
+  no steady shift, and does not rule out one towards Japan. **Open**: the 300-day rise has no
+  cause found, and seeds 4 to 9 were not run past day 120.
+- **Cost**: 14 days of December take 67.7 s of processor time, where it was 76.8.
 
 ### Bases (22 December 2026)
 

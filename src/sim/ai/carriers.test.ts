@@ -125,13 +125,26 @@ describe('the staff\'s carriers', () => {
   it('come from across the ocean to a landing the codebreakers gave warning of, and from no further than three days off without it', () => {
     for (const known of [true, false]) {
       const state = createWar(world, '1941-12-08', 4)
-      inPort(state, 'enterprise', 'sydney')
+      inPort(state, 'enterprise', 'san-francisco')
       state.drawOut = { base: 'midway', time: state.time, known }
       dayOfCarriers(state, world, 'allies')
       const sent = hunting(state, 'allies').find(taskForce => taskForce.shipIds.includes('enterprise'))
       if (known) expect(sent?.mission).toMatchObject({ kind: 'hunt', base: 'midway', home: 'pearl-harbor' })
       else expect(sent).toBeUndefined()
     }
+  })
+
+  it('are weighed by the way they would go: not sent from Sydney to Midway through the Marshalls, though the straight line is clear of them', () => {
+    const sent = (fields: boolean): boolean => {
+      const state = createWar(world, '1941-12-08', 4)
+      inPort(state, 'enterprise', 'sydney')
+      state.drawOut = { base: 'midway', time: state.time, known: true }
+      if (!fields) state.estimates.allies.fields = {}
+      dayOfCarriers(state, world, 'allies')
+      return hunting(state, 'allies').some(taskForce => taskForce.shipIds.includes('enterprise'))
+    }
+    expect(sent(true)).toBe(false)
+    expect(sent(false)).toBe(true)
   })
 
   it('are used by Japan to draw the American carriers out: a landing on an outpost of their fleet base, with its carriers', () => {

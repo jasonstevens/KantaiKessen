@@ -258,14 +258,17 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - Landings are launched on what is due: no more than eight on at once (one going in by night counts from its first
     run) and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
-    odds a landing wins with few lost; at less it loses a third or more of its men), or one and a half times
+    odds a landing wins with few lost; at less it loses a third or more of its men), or, from its day in history on, as many as
+    can be had between that and one and a half times, or one and a half times
     once the base is 30 days overdue, never fewer than 800 men, and before its day enough to hold the place too
     (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most); the fewest formations that will do, and
     keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party; with
     too few ships for it, as many of it go as they carry, if that is enough).
     Where no one base has the men, every base within 1,500
     nautical miles of the target sends what it can spare, if together that is enough; the forces sail the same
-    day and arrive as their distances have it. Supplies for 45 days go with them. Up to six destroyers, four
+    day and arrive as their distances have it, each weighed by its own way there. Where that is not enough the plan says how many are
+    wanted and how many there are; and while there are enough for the lesser odds, those men are kept from landings due later. One that would only be
+    too long under his aircraft by day waits in port up to 18 hours, for the dark. Supplies for 45 days go with them. Up to six destroyers, four
     escorts and a light cruiser go as escort. Where the staging base has no warship, up to four destroyers and
     two escorts sail from the nearest port within 1,200 nautical miles that has them, as an "escort group",
     and join the landing force at sea when they come within 20 miles of it; they go home if it is gone or has
@@ -323,6 +326,9 @@ mounted from it. Before, the staff lifted the garrison of Guadalcanal back off i
 Japan's first counter-landing already made, to take Tulagi, and Japan walked back in (`doc/verification.md`,
 "Headless wars as run"). Holding every newly taken base, in whole or by half, was tried first and stalled Japan's
 opening, which goes down the Indies with the same detachments.
+
+23 December 2026: it keeps as many as it would take to hold it against what the enemy is believed able to bring back from his bases
+in reach, and may land the rest elsewhere. Small runs of men into Lingayen had held 20,000 there for months.
 
 22 December 2026: a base newly taken holds its men for the 120 days too, as `doc/theatre-staff-design.md` (R5) has it.
 What that did to the opening is in `doc/verification.md` ("The theatre staff, step by step").
