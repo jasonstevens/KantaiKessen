@@ -215,15 +215,17 @@ export function detect(state: SimState, world: World): void {
   for (const side of SIDES) {
     const observing = nearbyOf(observersOf(state, world, side), FURTHEST_DEGREES, furthestDegreesEast)
     for (const target of state.taskForces) {
-      if (target.side === side) continue
+      // A boat that is down is not seen.
+      if (target.side === side || target.submerged) continue
+      const observers = observing(target.position)
+      if (observers.length === 0) continue
       const types = Object.keys(typesOf(world.data, target)) as ShipType[]
       if (types.length === 0) continue
-      // A boat that is down is not seen.
       let glows: boolean | undefined
       const glow = (): boolean => (glows ??= glowing(state, target.shipIds.flatMap(id => ships.get(id) ?? []), target.position))
-      const sighting = target.submerged ? undefined : sight(state, side, observing(target.position), target, types, glow)
-      let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
+      const sighting = sight(state, side, observers, target, types, glow)
       if (!sighting) continue
+      let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       // An aircraft's report is out by its own navigation as well: more the further it has flown.
       const flown = sighting.flight ? distanceNmi(homeInfo(state, world, sighting.flight.home)?.position ?? sighting.flight.position, sighting.flight.position) : 0
       const error = sighting.rangeNmi * POSITION_ERROR[sighting.level] + (sighting.flight ? 5 + 0.04 * flown : 0)
