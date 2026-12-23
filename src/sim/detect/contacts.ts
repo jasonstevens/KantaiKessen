@@ -13,6 +13,7 @@ import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { nearbyOf } from '../world/nearby.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
 import { sightedAgain } from './claims.ts'
@@ -161,7 +162,7 @@ interface Sighting {
  * The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. `glow`: it is
  * fighting by night, so its gunfire, searchlights, fires or star shell show from further than its ships would.
  */
-function sight(state: SimState, side: Side, observers: Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
+function sight(state: SimState, side: Side, observers: readonly Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
   let best: Sighting | undefined
   let conditions: { light: ReturnType<typeof lightAt>; weather: ReturnType<typeof weatherAt> } | undefined
   const { lat, lon } = target.position
@@ -212,7 +213,7 @@ function estimateOf(state: SimState, world: World, target: TaskForce, level: Con
 export function detect(state: SimState, world: World): void {
   const ships = shipsById(state)
   for (const side of SIDES) {
-    const observers = observersOf(state, world, side)
+    const observing = nearbyOf(observersOf(state, world, side), FURTHEST_DEGREES, furthestDegreesEast)
     for (const target of state.taskForces) {
       if (target.side === side) continue
       const types = Object.keys(typesOf(world.data, target)) as ShipType[]
@@ -220,7 +221,7 @@ export function detect(state: SimState, world: World): void {
       // A boat that is down is not seen.
       let glows: boolean | undefined
       const glow = (): boolean => (glows ??= glowing(state, target.shipIds.flatMap(id => ships.get(id) ?? []), target.position))
-      const sighting = target.submerged ? undefined : sight(state, side, observers, target, types, glow)
+      const sighting = target.submerged ? undefined : sight(state, side, observing(target.position), target, types, glow)
       let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       if (!sighting) continue
       // An aircraft's report is out by its own navigation as well: more the further it has flown.
