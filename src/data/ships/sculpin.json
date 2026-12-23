@@ -8,6 +8,12 @@
     "date": "1943-11-19",
     "how": "Scuttled off Truk Lagoon after being damaged by Japanese destroyers"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Sculpin (SS-191)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]

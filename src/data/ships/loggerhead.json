@@ -15,6 +15,12 @@
     "kind": "survived",
     "how": "Sold for scrap"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1945-02-09"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Loggerhead (SS-374)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Loggerhead (SS-374)\")."

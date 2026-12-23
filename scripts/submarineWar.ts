@@ -76,20 +76,29 @@ function half(side: Side): Half {
 const hasCarrier = (force: TaskForce): boolean => force.shipIds.some(id => CARRIERS.has(typeOf(id)))
 const together = new Map<string, number>()
 const struck = new Map<string, number>()
+/** Why approaches were given up, what started hunts, and how attacks were made. */
+const gaveUp = new Map<string, number>()
+const hunts = new Map<string, number>()
+const approaches: Record<Side, number> = { allies: 0, japan: 0 }
+const how: Record<Side, { surfaced: boolean; night: boolean; yards: number; solution: number }[]> = { allies: [], japan: [] }
 submarineLog.on = (event: SubmarineEvent) => {
   if (event.kind === 'approach' && hasCarrier(event.target)) {
     const key = `${event.boats.id}:${event.target.id}`
     if (state.time - (together.get(key) ?? -Infinity) > 8 * 3600) half(event.boats.side).carrierFound++
     together.set(key, state.time)
   }
+  if (event.kind === 'hit') struck.set(event.ship.id, (struck.get(event.ship.id) ?? 0) + 1)
+  if (event.kind === 'gaveUp') gaveUp.set(`${event.boats.side}: ${event.why}`, (gaveUp.get(`${event.boats.side}: ${event.why}`) ?? 0) + 1)
+  if (event.kind === 'approach') approaches[event.boats.side]++
+  if (event.kind === 'hunt') hunts.set(`${event.boats.side}: ${event.why}`, (hunts.get(`${event.boats.side}: ${event.why}`) ?? 0) + 1)
   if (event.kind !== 'attack') return
+  how[event.boats.side].push({ surfaced: event.surfaced, night: event.night, yards: event.yards, solution: event.solution })
   const at = half(event.boats.side)
   at.attacks++
   at.fired += event.fired
   at.struck += event.hits + event.duds
   at.duds += event.duds
   if (event.hits + event.duds > 0) at.hitting++
-  if (event.hits > 0) struck.set(event.ship.id, (struck.get(event.ship.id) ?? 0) + event.hits)
   if (!hasCarrier(event.target)) return
   at.carrierFiredOn++
   if (event.hits + event.duds > 0) at.carrierHit++
@@ -172,3 +181,10 @@ while (state.time < opened + days * SECONDS_PER_DAY && !state.ended) {
 }
 losses()
 report()
+const top = (counts: ReadonlyMap<string, number>): string => [...counts].sort((a, b) => b[1] - a[1]).map(([what, count]) => `${what} ${count}`).join(', ') || 'none'
+console.log(`\nApproaches: ${SIDES.map(side => `${side} ${approaches[side]}`).join(', ')}. Given up: ${top(gaveUp)}\nHunts: ${top(hunts)}`)
+for (const side of SIDES) {
+  const all = how[side]
+  const middle = [...all].sort((a, b) => a.yards - b.yards)[Math.floor(all.length / 2)]?.yards ?? 0
+  console.log(`${side} attacks: by night ${share(all.filter(each => each.night).length, all.length)}, on the surface ${share(all.filter(each => each.surfaced).length, all.length)}, from ${middle} yards in the middle, solution ${(all.reduce((sum, each) => sum + each.solution, 0) / Math.max(1, all.length)).toFixed(2)}`)
+}

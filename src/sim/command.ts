@@ -559,6 +559,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!route) return refuse('There is no way there by sea.')
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       taskForce.patrol = { centre: { ...centre }, radiusNmi, targets }
+      delete taskForce.approach
       taskForce.route = route
       delete taskForce.staff
       delete taskForce.mission
@@ -578,6 +579,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete taskForce.unloading
       endBombardment(state, world, taskForce)
       delete taskForce.mission
+      delete taskForce.approach
       delete taskForce.patrol
       delete taskForce.staff
       delete taskForce.awaitingOil

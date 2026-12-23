@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PATROL_AREAS, PATROL_RADIUS_NMI } from '../../sim/combat/submarine.ts'
+import { PATROL_RADIUS_NMI } from '../../sim/combat/submarine.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { TaskForceView } from '../../sim/view.ts'
 import type { Position } from '../../sim/world/geometry.ts'
@@ -26,7 +26,8 @@ export function SubmarinePatrol({ taskForce, side, onPatrol }: SubmarinePatrolPr
   const [radius, setRadius] = useState(String(PATROL_RADIUS_NMI))
   const [targets, setTargets] = useState<PatrolOrder['targets']>(side === 'japan' ? 'warships' : 'merchants')
   const patrol = taskForce.patrol
-  const area = PATROL_AREAS[side].find(each => each.name === station)
+  const areas = taskForce.patrolAreas ?? []
+  const area = areas.find(each => each.name === station)
   const radiusNmi = Number(radius)
   return (
     <section aria-label="Submarine patrol">
@@ -56,7 +57,7 @@ export function SubmarinePatrol({ taskForce, side, onPatrol }: SubmarinePatrolPr
           <span>Station</span>
           <select value={station} onChange={event => setStation(event.target.value)}>
             <option value={HERE}>Where she is now</option>
-            {PATROL_AREAS[side].map(each => <option key={each.name} value={each.name}>{each.name}</option>)}
+            {areas.map(each => <option key={each.name} value={each.name}>{each.name}</option>)}
           </select>
         </label>
         <label className="field">

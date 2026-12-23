@@ -139,7 +139,7 @@ export const aircraftSchema = z.strictObject({
  * What a torpedo's fault did, in name order: a contact pistol that failed on a square hit, one that ran deeper than
  * set, one whose exploder fired early.
  */
-export const TORPEDO_FAULTS = ['contactSquare', 'deep', 'early'] as const
+export const TORPEDO_FAULTS = ['circular', 'contactSquare', 'deep', 'early'] as const
 
 export const torpedoSchema = z.strictObject({
   name: z.string().min(1),
@@ -319,6 +319,94 @@ export const shippingPracticeSchema = z.strictObject({
   shipsPerSailing: z.strictObject({ least: z.number().int().positive(), most: z.number().int().positive() }),
   /** The share of its cargo ships, and of its tankers, left to bring its country what it lives on; the forces had the rest. Left out for one whose country is not on the chart. */
   tradeShare: z.strictObject({ oil: z.number().min(0).max(1), supplies: z.number().min(0).max(1) }).optional(),
+  ...sourced,
+})
+
+const chargeStowage = z.strictObject({ aboard: z.number().int().min(0), pattern: z.number().int().positive() })
+
+/**
+ * What a navy hunts submarines with from a day, and how it goes about it (`doc/simulation/submarines.md`, "The hunt"):
+ * its latest entry on or before the day.
+ */
+export const antiSubmarineSchema = z.strictObject({
+  navy,
+  from: date,
+  /** Its escorts' sonar: how far it finds a boat, the speed above which it hears nothing, and on what share of its passes a ship holds her. */
+  sonar: z.strictObject({ rangeYards: z.number().positive(), maxKnots: z.number().positive(), holds: z.number().min(0).max(1) }),
+  /** The depth charge its ships carry (`aswWeapons/`), how many, and how many they drop at once. */
+  charge: id,
+  stowage: z.strictObject({ destroyer: chargeStowage, escort: chargeStowage }),
+  /** A weapon thrown ahead, and the types of ship that have it. */
+  ahead: z.strictObject({ weapon: id, types: z.array(z.enum(['destroyer', 'escort'])).min(1) }).optional(),
+  /** The passes a ship makes before the hunt is given up. */
+  huntPasses: z.number().int().positive(),
+  /** How often an attack by one of its aircraft on a boat caught on the surface sinks her, and how often it damages her. */
+  aircraft: z.strictObject({ sinks: z.number().min(0).max(1), damages: z.number().min(0).max(1) }),
+  ...sourced,
+})
+
+/** A weapon for use against submarines. */
+export const aswWeaponSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  from: date,
+  kind: z.enum(['aheadThrown', 'depthCharge']),
+  chargeKg: z.number().positive(),
+  sinkMps: z.number().positive(),
+  /** The depths a charge can be set to burst at; none for one that bursts on touching her. */
+  depthsM: z.array(z.number().positive()),
+  /** How many make a full pattern, and how often one dropped in contact sinks a boat within its depth or damages her. */
+  fullPattern: z.number().int().positive(),
+  sinks: z.number().min(0).max(1),
+  damages: z.number().min(0).max(1),
+  ...sourced,
+})
+
+/** Waters a side's staff sends its submarines to. */
+export const patrolAreaSchema = z.strictObject({
+  name: z.string().min(1),
+  side: z.enum(['allies', 'japan']),
+  /** What lies or passes there: merchant shipping, or the enemy's fleet. */
+  task: z.enum(['commerce', 'fleet']),
+  centre: position,
+  radiusNmi: z.number().positive(),
+  /** The bearing ships mostly steer through it: a boat works to and fro across it. */
+  lane: z.number().min(0).max(360).optional(),
+  /** Boats of the fleet take stations in a line there. */
+  line: z.literal(true).optional(),
+  ...sourced,
+})
+
+/**
+ * How a navy used its submarines from a day (`doc/simulation/submarines.md`, "Each navy's practice"): its latest entry
+ * on or before the day.
+ */
+export const submarinePracticeSchema = z.strictObject({
+  navy,
+  from: date,
+  /** The share of its boats sent against shipping, and against the enemy's fleet. */
+  tasks: z.strictObject({ commerce: z.number().min(0).max(1), fleet: z.number().min(0).max(1) }),
+  /** The torpedoes a boat fires at a ship of each kind. */
+  salvo: z.strictObject({ capital: z.number().int().positive(), cruiser: z.number().int().positive(), escort: z.number().int().positive(), merchant: z.number().int().positive() }),
+  /** Whether a boat sent after warships attacks merchant ships. */
+  merchantsWhenAfterWarships: z.enum(['always', 'never', 'unescorted']),
+  /** The share of its attacks by night a boat makes on the surface, where she isn't seen. */
+  nightSurface: z.number().min(0).max(1),
+  /** Whether a boat runs round a force on the surface to get ahead of it. */
+  endAround: z.boolean(),
+  /** She is under water by day within this of an enemy airfield. */
+  daySubmergedWithinNmi: z.number().min(0),
+  /** How many boats are sent out together. */
+  packSize: z.number().int().positive(),
+  /** Whether boats lie off a target of its carriers to pick up airmen. */
+  lifeguard: z.boolean(),
+  /** Whether its boats have a radar that warns them of aircraft. */
+  airWarning: z.boolean(),
+  /** The most days a boat is out, and the days she lies in port between patrols. */
+  patrolDays: z.number().positive(),
+  refitDays: z.number().min(0),
+  /** Whether its boats have a fire-control computer that tracks the target. */
+  plot: z.boolean(),
   ...sourced,
 })
 
@@ -1194,6 +1282,10 @@ export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { marches: NonNullable<ScenarioNavy['marches']>; airGroups: ScenarioAirGroup[] }
 export type Prisoners = z.infer<typeof prisonersSchema>
 export type RangeTable = z.infer<typeof rangeTableSchema>
+export type AntiSubmarine = z.infer<typeof antiSubmarineSchema>
+export type AswWeapon = z.infer<typeof aswWeaponSchema>
+export type PatrolArea = z.infer<typeof patrolAreaSchema>
+export type SubmarinePractice = z.infer<typeof submarinePracticeSchema>
 export type CarrierPractice = z.infer<typeof carrierPracticeSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
 export type SurrenderPractice = z.infer<typeof surrenderPracticeSchema>
@@ -1206,6 +1298,8 @@ export interface GameData {
   airPractice: Record<string, AirPractice>
   airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
+  antiSubmarine: Record<string, AntiSubmarine>
+  aswWeapons: Record<string, AswWeapon>
   bases: Record<string, Base>
   carrierPractice: Record<string, CarrierPractice>
   classes: Record<string, ShipClass>
@@ -1217,12 +1311,14 @@ export interface GameData {
   landRoutes: Record<string, LandRoute>
   merchants: Record<string, Merchant>
   nightFighting: Record<string, NightFighting>
+  patrolAreas: Record<string, PatrolArea>
   prisoners: Record<string, Prisoners>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
   shippingPractice: Record<string, ShippingPractice>
+  submarinePractice: Record<string, SubmarinePractice>
   surrenderPractice: Record<string, SurrenderPractice>
   torpedoes: Record<string, Torpedo>
   whatIfs: Record<string, WhatIf>
@@ -1237,6 +1333,8 @@ export const DATA_KINDS = {
   airPractice: airPracticeSchema,
   airUnits: airUnitSchema,
   aircraft: aircraftSchema,
+  antiSubmarine: antiSubmarineSchema,
+  aswWeapons: aswWeaponSchema,
   bases: baseSchema,
   carrierPractice: carrierPracticeSchema,
   classes: classSchema,
@@ -1248,11 +1346,13 @@ export const DATA_KINDS = {
   landRoutes: landRouteSchema,
   merchants: merchantSchema,
   nightFighting: nightFightingSchema,
+  patrolAreas: patrolAreaSchema,
   prisoners: prisonersSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,
   shippingPractice: shippingPracticeSchema,
+  submarinePractice: submarinePracticeSchema,
   surrenderPractice: surrenderPracticeSchema,
   torpedoes: torpedoSchema,
   whatIfs: whatIfSchema,

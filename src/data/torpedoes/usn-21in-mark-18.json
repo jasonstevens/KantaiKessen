@@ -10,10 +10,17 @@
     }
   ],
   "wake": "faint",
-  "faults": [],
+  "faults": [
+    {
+      "fault": "Ran in a circle",
+      "effect": "circular",
+      "share": 0.0017
+    }
+  ],
   "sources": [
     "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 21\" Mark 18, electric and trackless; Mod 0 600 lb (272 kg) and Mod 1 595 lb (270 kg) of Torpex; 4,000 yards at 29 knots.",
-    "Wikipedia, \"Mark 18 torpedo\" (read 22 December 2026): its low speed, batteries sensitive to cold water, and no guard against circular runs."
+    "Wikipedia, \"Mark 18 torpedo\" (read 22 December 2026): its low speed, batteries sensitive to cold water, and no guard against circular runs.",
+    "Frederick J. Milford, \"U.S. Navy Torpedoes, Part Seven\" (The Submarine Review, 1998; https://archive.navalsubleague.org/1998/u-s-navy-torpedoes-part-seven-dr-milford, read 24 December 2026): over 14,000 torpedoes fired in the war, and at least 20 circular runs reported."
   ],
-  "notes": "Its early troubles (cold batteries, circular runs) are not recorded as faults here: no share of failures was found for them."
+  "notes": "Its early trouble with cold batteries is not recorded as a fault here: no share of failures was found for it. The share that circled is 24 reported cases (Wikipedia, \"Mark 14 torpedo\") over 14,000 fired, taken for this type and the other alike."
 }

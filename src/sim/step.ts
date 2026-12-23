@@ -9,13 +9,16 @@ import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { speedMade } from './air/advance.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
+import { hourOfAntiSubmarine } from './air/antiSubmarine.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
 import { sailOffRoute, turnIntoWind } from './air/wind.ts'
 import { dayOfReplacements } from './air/replacements.ts'
 import { DISABLED_EVERY_SECONDS, disabledShips } from './combat/disabled.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
-import { dayOfPatrols, hourOfPatrols, hourOfSubmarines } from './combat/submarine.ts'
+import { markSubmarines } from './combat/submarine.ts'
+import { submarineActionStep } from './combat/submarineAction.ts'
+import { moveSubmarines, offHerRoute } from './combat/submarineAi.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
@@ -32,6 +35,7 @@ import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel, submergedKnots } from './logistics/fuel.ts'
 import { hourOfFuelWatch } from './logistics/reach.ts'
 import { hourOfRendezvous } from './logistics/rendezvous.ts'
+import { dayOfPatrols, hourOfPatrols } from './logistics/patrols.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import { dayOfTrade } from './logistics/trade.ts'
 import type { SimState, World } from './state.ts'
@@ -63,10 +67,12 @@ function theatre(state: SimState, world: World): void {
   keepClear(state, world)
   turnIntoWind(state, world, THEATRE_TICK_SECONDS)
   // Those under air attack are moved ship by ship too (`air/action.ts`).
+  const attacking = new Set(state.submarineActions.map(action => action.boatsId))
   const engaged = new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...underAirAttack(state)])
+  moveSubmarines(state, world, THEATRE_TICK_SECONDS)
   for (const taskForce of state.taskForces) {
     // One whose action is just over is still off its route until it has found its way back to it (`updateEngagements`).
-    if (engaged.has(taskForce.id) || taskForce.battle || taskForce.outOfFuel) continue
+    if (engaged.has(taskForce.id) || taskForce.battle || taskForce.outOfFuel || offHerRoute(taskForce) || attacking.has(taskForce.id)) continue
     // Into the wind for its carriers (`air/wind.ts`), or clear of enemy warships (`ai/keepClear.ts`): its route waits.
     if (taskForce.intoWind || taskForce.keepingClear) {
       sailOffRoute(taskForce, THEATRE_TICK_SECONDS)
@@ -95,7 +101,8 @@ function theatre(state: SimState, world: World): void {
     hourOfUnloading(state, world)
     hourOfConvoys(state, world)
     hourOfShoreWatch(state, world)
-    hourOfSubmarines(state, world)
+    markSubmarines(state, world.data)
+    hourOfAntiSubmarine(state, world)
     hourOfPatrols(state, world)
     hourOfEstimates(state, world)
     hourOfLandings(state, world)
@@ -161,6 +168,7 @@ export function tick(state: SimState, world: World): void {
   if (state.scenario !== undefined && state.time === state.startTime) openingDay(state, world)
   syncRebuilds(state, world)
   airActionStep(state, world)
+  submarineActionStep(state, world)
   if (state.hot) {
     battleStep(state, world, ENGAGEMENT_TICK_SECONDS)
     state.time += ENGAGEMENT_TICK_SECONDS
@@ -168,7 +176,7 @@ export function tick(state: SimState, world: World): void {
     if (state.time % THEATRE_TICK_SECONDS === 0) theatre(state, world)
     return
   }
-  if (state.engagements.length > 0 || state.airActions.length > 0) battleStep(state, world, THEATRE_TICK_SECONDS)
+  if (state.engagements.length > 0 || state.airActions.length > 0 || state.submarineActions.length > 0) battleStep(state, world, THEATRE_TICK_SECONDS)
   state.time += THEATRE_TICK_SECONDS
   damageTick(state, world, THEATRE_TICK_SECONDS)
   theatre(state, world)

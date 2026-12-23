@@ -18,6 +18,7 @@ import { navyAt, timeOfDate } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
 import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
+import { patrolAreasOf } from './combat/submarinePractice.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
 import type { CompartmentKind, CompartmentSide, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
@@ -529,6 +530,8 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   engaged: boolean
   conditions: Conditions
   ships: ShipView[]
+  /** A submarine force: the waters its side's staff sends boats to, by name. */
+  patrolAreas?: { name: string; centre: Position; radiusNmi: number }[]
   /** The speed of its slowest ship. */
   maxSpeedKnots: number
   /** How far it can steam at its present speed before its first ship runs dry; undefined while stopped. */
@@ -1244,6 +1247,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...commanderView(state, world, taskForce),
         ...forceFleetView(state, taskForce),
         ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
+        ...(taskForce.submerged !== undefined && { patrolAreas: patrolAreasOf(world.data, side).map(({ name, centre, radiusNmi }) => ({ name, centre: { ...centre }, radiusNmi })) }),
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),

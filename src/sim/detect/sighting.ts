@@ -51,7 +51,7 @@ const PROFILES: Record<ShipType, Profile> = {
   repairShip: { lookoutM: 15, mastheadM: 28, nightSize: 0.9 },
   seaplaneCarrier: { lookoutM: 18, mastheadM: 30, nightSize: 1 },
   seaplaneTender: { lookoutM: 16, mastheadM: 28, nightSize: 0.9 },
-  submarine: { lookoutM: 6, mastheadM: 9, nightSize: 0.3 },
+  submarine: { lookoutM: 6, mastheadM: 9, nightSize: 0.15 },
   tender: { lookoutM: 15, mastheadM: 28, nightSize: 0.9 },
   transport: { lookoutM: 16, mastheadM: 30, nightSize: 0.95 },
 }

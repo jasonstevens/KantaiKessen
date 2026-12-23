@@ -12,6 +12,12 @@
   "fate": {
     "kind": "survived"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-11-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Lionfish (SS-298)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Lionfish (SS-298)\"); the day she passed it is worked back from her arrival."

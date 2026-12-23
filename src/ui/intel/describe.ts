@@ -33,7 +33,7 @@ function shipName(message: MessageView): string {
 /** A message as the log shows it. */
 export function describeMessage(message: MessageView): string {
   const estimate = message.estimate ? describeEstimate(message.estimate) : 'ships'
-  const means = message.by === 'radar' ? ' by radar' : message.by === 'aircraft' ? ' by aircraft' : ''
+  const means = message.by === 'radar' ? ' by radar' : message.by === 'aircraft' ? ' by aircraft' : message.by === 'sound' ? ' by hydrophone' : ''
   const home = message.shipName !== undefined ? shipName(message) : message.baseName ?? 'A base'
   const watcher = message.taskForceName ?? message.baseName ?? 'A lookout'
   const aircraft = message.aircraft === undefined ? 'aircraft' : `about ${message.aircraft} aircraft`

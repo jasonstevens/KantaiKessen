@@ -1,3 +1,4 @@
+import { DOWN_SECONDS, caughtUp } from './antiSubmarine.ts'
 import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
 import { rangeYards } from '../combat/kinematics.ts'
@@ -580,16 +581,14 @@ export function fought(met: { engaged: number; patrolLost: number }): string {
   return met.engaged > 0 ? `; ${met.engaged} of our fighters met them and ${met.patrolLost === 0 ? 'none were' : met.patrolLost === 1 ? '1 was' : `${met.patrolLost} were`} lost` : ''
 }
 
-/** The chance aircraft catch a submarine still on the surface: she dives as soon as she sees them. */
-const CAUGHT_SURFACED = 0.1
-
 /**
  * Submarines dive as a raid comes in, and it has nothing to attack unless it catches one on the surface. True when
  * the boats went down and the strike's attack is over before it began.
  */
 export function divedAway(state: SimState, world: World, raid: Flight, taskForce: TaskForce): boolean {
-  if (taskForce.shipIds.length === 0 || !taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'submarine') || roll(state) <= CAUGHT_SURFACED) return false
+  if (taskForce.shipIds.length === 0 || !taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'submarine') || (taskForce.submerged !== true && caughtUp(state, world, taskForce))) return false
   taskForce.submerged = true
+  taskForce.keptDown = state.time + DOWN_SECONDS
   raid.report = 'The submarine dived before the attack.'
   tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...homeFields(raid.home) })
   return true

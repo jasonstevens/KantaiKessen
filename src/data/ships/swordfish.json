@@ -8,6 +8,12 @@
     "date": "1945-01-12",
     "how": "Probably sunk by Japanese vessels in the Ryukyu Islands"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Swordfish (SS-193)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]

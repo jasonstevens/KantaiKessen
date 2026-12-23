@@ -14,6 +14,7 @@ import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
 import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
+import { endPatrol } from './patrols.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
 import { OFF_BASE_NMI, capacityOf, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { lieInPort } from './turning.ts'
@@ -229,6 +230,7 @@ export function berth(state: SimState, world: World, taskForce: TaskForce, base:
     }
     ship.base = base.id
     dock(state, world, ship, base.id)
+    if (taskForce.submerged !== undefined) endPatrol(state, world, ship, base)
   }
   if (gone.size > 0) {
     state.ships = state.ships.filter(ship => !gone.has(ship.id))

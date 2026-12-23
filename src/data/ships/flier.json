@@ -16,6 +16,12 @@
     "date": "1944-08-13",
     "how": "Mined in the Balabac Strait{{cite book"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-10-18"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Flier (SS-250)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Flier (SS-250)\"); the day she passed it is from the article."

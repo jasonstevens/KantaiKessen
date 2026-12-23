@@ -15,6 +15,12 @@
     "kind": "survived",
     "how": "Sold for scrap"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-07-17"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Sea Owl (SS-405)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sea Owl (SS-405)\"); the day she passed it is from the article."

@@ -8,6 +8,12 @@
     "date": "1943-03-15",
     "how": "Sunk by Japanese destroyers off the Admiralty Islands{{cite book"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Triton (SS-201)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]
