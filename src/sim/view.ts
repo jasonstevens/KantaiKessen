@@ -41,7 +41,7 @@ import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
-import { OFF_BASE_NMI, dailyUse, menOf, roomOf, suppliesRoom } from './logistics/supply.ts'
+import { OFF_BASE_NMI, dailyUse, homeUse, menOf, outputOf, roomOf, suppliesRoom, tradingSides } from './logistics/supply.ts'
 import { type BaseRoadView, type MarchView, type RoadView, type SiegeView, baseRoadsView, marchViews, roadViews, siegeView } from './marchView.ts'
 import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
@@ -661,7 +661,12 @@ export interface BaseView {
   ships: ShipView[]
   /** The rest only for the side that holds it. What it has in its tanks and dumps, and the room it has for them. */
   stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number; /** Tons a day, at this week's flying. */ usedDaily: number }
+  /** What the country behind it uses of its oil and supplies in a day, before the forces have any; and what comes out of the ground behind it for the home islands (`logistics/trade.ts`). Only where there is any. */
+  home?: { oilTons: number; suppliesTons: number }
+  fromTheGround?: number
   shipping: ShippingView[]
+  /** How many more merchant ships of the home trade lie in port between voyages. */
+  turning: number
   garrison: TroopsView[]
   /** Its guns as they are now, and whether its anti-aircraft guns are its garrison's, none being on record: only for the side that holds it. */
   guns?: { batteries: BatteryView[]; generated: boolean }
@@ -1149,6 +1154,7 @@ function battleLight(state: SimState, world: World, side: Side, own: readonly Sh
 export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
   syncRebuilds(state, world)
   const own = state.ships.filter(ship => ship.side === side)
+  const trading = tradingSides(state, world.data)
   const contactOf = new Map(state.contacts.filter(contact => contact.side === side).map(contact => [contact.taskForceId, contact]))
   const marks: EnemyMark[] = []
   state.ships.forEach((ship, mark) => {
@@ -1243,6 +1249,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
         ...(unloading && { unloading: { base: unloading.base, over: world.data.bases[unloading.base]!.unloading.over, hours: hoursToUnload(state, world, taskForce, world.data.bases[unloading.base]!) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
+        ...(taskForce.sheltering && { sheltering: { ...taskForce.sheltering } }),
         ...(taskForce.keepingClear && { keepingClear: { ...taskForce.keepingClear } }),
         ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce), disabledOutlook: disabledOutlook(state, world, taskForce) }),
         ...withFlightOps(flightOpsView(state, world, taskForce)),
@@ -1267,10 +1274,13 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
         ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: Math.round(suppliesRoom(state, record, base)), usedDaily: dailyUse(state, base) } }),
+        ...(base.side === side && record.home && { home: { oilTons: homeUse(record, 'oil'), suppliesTons: homeUse(record, 'supplies') } }),
+        ...(base.side === side && record.suppliesFromTheGround && trading.has(side) && { fromTheGround: outputOf(record, 'supplies') }),
         shipping: base.side !== side ? [] : Object.entries(base.shipping).flatMap(([classId, count]): ShippingView[] => {
           const shipClass = world.data.classes[classId]
           return shipClass && count > 0 ? [{ classId, name: shipClass.name, type: shipClass.type, count, ...carries(shipClass) }] : []
         }).sort((a, b) => a.name.localeCompare(b.name)),
+        turning: base.side === side ? (base.turning ?? []).reduce((sum, each) => sum + each.count, 0) : 0,
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
         ...(base.side === side && { guns: gunsView(state, world, base) }),
         ...(base.side === side && base.fields && { fields: { each: fieldViews(world, base, state.time), aircraft: basedThere(state, world, base.id), room: fieldRoom(world, base) } }),

@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
+import { dayOfTrade } from '../src/sim/logistics/trade.ts'
+import { SECONDS_PER_DAY } from '../src/sim/core/clock.ts'
+import { createWar } from '../src/sim/war/scenario.ts'
+import { loadWorld } from '../src/sim/world/testWorld.ts'
+import { loadWar } from './support/loadWar.ts'
+
+/** With SHOTS set to a folder, the test of the home trade leaves pictures there. */
+const shots = process.env.SHOTS
 
 test('a base shows what it holds, a convoy is formed with cargo, and a submarine is sent on patrol', async ({ page }) => {
   // Nothing the war reports stops the clock here.
@@ -65,4 +73,44 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
   await patrol.getByRole('button', { name: 'Order patrol' }).click()
   await expect(patrol).toContainText('On passage to her station')
   await expect(patrol.getByRole('button', { name: 'End patrol' })).toBeVisible()
+})
+
+test('a home port shows what the country uses, and a resource port what it sends home', async ({ page }) => {
+  const world = loadWorld()
+  const state = createWar(world, '1942-06-08', 1)
+  state.human = 'japan'
+  dayOfTrade(state, world)
+  // A ship of war at Dairen, so that it is in the list of ports with ships.
+  state.ships.find(ship => ship.base === 'kure' && !ship.elsewhere)!.base = 'dairen'
+  state.bases.find(base => base.id === 'dairen')!.turning = [{ classId: 'japanese-small-freighter', count: 4, until: state.time + 9 * SECONDS_PER_DAY }]
+  await loadWar(page, state, 'japan', 'Home trade')
+  const shoot = async (name: string): Promise<void> => {
+    if (!shots) return
+    for (const [width, height] of [[1440, 900], [1100, 680]] as const) {
+      await page.setViewportSize({ width, height })
+      await page.screenshot({ path: `${shots}/${name}-${width}.png` })
+    }
+    await page.setViewportSize({ width: 1440, height: 900 })
+  }
+  const ports = page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' })
+  const base = page.getByRole('complementary', { name: 'Base' })
+  await ports.getByRole('button', { name: /^Yokosuka/ }).click()
+  await base.getByRole('tab', { name: 'Stocks' }).click()
+  await expect(base).toContainText('The country uses2,000 tons of oil and 24,000 tons of supplies a day')
+  await expect(base).not.toContainText('For the home islands')
+  await shoot('yokosuka')
+  await ports.getByRole('button', { name: /^Dairen/ }).click()
+  await base.getByRole('tab', { name: 'Stocks' }).click()
+  await expect(base).toContainText('For the home islands9,450 tons a day of ore, coal and food')
+  await expect(base).toContainText('4 more in port between voyages of the home trade')
+  await shoot('dairen')
+  // The trade's ships are a group of their own, shut until it is wanted; one on her way to load says so.
+  const trade = page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Home trade' })
+  await expect(trade.getByRole('button').first()).toBeHidden()
+  await trade.locator('summary').click()
+  await trade.getByRole('button', { name: /^Ships for / }).first().click()
+  const panel = page.getByRole('complementary', { name: 'Task force' })
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Supply' }).click()
+  await expect(panel.getByRole('region', { name: 'Cargo' })).toContainText(/Going empty to .+, to load for the home islands/)
+  await shoot('light')
 })

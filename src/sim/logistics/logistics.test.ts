@@ -11,7 +11,7 @@ import { hourOfAtSea } from './atSea.ts'
 import { dayOfConvoys, hourOfUnloading } from './convoy.ts'
 import { classOf } from './fuel.ts'
 import { hasStrip } from '../land/fields.ts'
-import { SECONDS_PER_DAY, dayOfSupply, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
+import { SECONDS_PER_DAY, dayOfSupply, fieldsWork, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
 
 const world = loadWorld()
 
@@ -236,7 +236,7 @@ describe('a base\'s stocks', () => {
     state.time = Math.ceil(state.time / SECONDS_PER_DAY) * SECONDS_PER_DAY
     state.staff.convoys = false
     dayOfSupply(state, world)
-    expect(palembang.oilTons).toBe(oil + world.data.bases.palembang!.oil!.perDay!)
+    expect(palembang.oilTons).toBe(oil + world.data.bases.palembang!.oil!.perDay! * fieldsWork(state, world.data.bases.palembang!, palembang))
     expect(menOf(rabaul.garrison)).toBeLessThan(men)
     const truk = baseOf(state, 'truk')
     const supplies = truk.suppliesTons

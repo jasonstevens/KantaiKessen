@@ -25,8 +25,11 @@
     "land": true,
     "seaplanes": true
   },
+  "suppliesPerDay": 14900,
+  "suppliesFromTheGround": true,
   "sources": [
     "Position checked against Wikipedia, \"Qingdao\" (https://en.wikipedia.org/wiki/Qingdao): 36.067, 120.383, 3 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: China sent 4,362,000 tons of coal, nearly all from the north, 969,000 of salt and 110,000 of soybeans, their cake and scrap in 1942; the coal of Chinwangtao is taken as from here."
   ]
 }

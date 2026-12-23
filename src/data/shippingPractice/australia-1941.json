@@ -3,6 +3,10 @@
   "from": "1941-12-07",
   "escortsMost": 6,
   "routesByLosses": true,
+  "shipsPerSailing": {
+    "least": 1,
+    "most": 6
+  },
   "sources": [
     "None opened."
   ],

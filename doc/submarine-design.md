@@ -28,6 +28,9 @@ Four. Each has the default this design takes if there is no answer.
      (some 3 million of Japan's 6.4 million tons were needed for its imports [W]), and the tanker war not to happen.
    - It touches base stocks, which the bases design owns. Default taken: designed here, built last, and only with
      your yes.
+   - **The user's answer, 23 December 2026: "yes to home trade".** Built that day, with the sailings of 4.12: section
+     4.17 says what was built otherwise than designed, and `doc/simulation/logistics.md` ("The home islands' trade") the
+     rules.
 2. **Should merchant shipping sunk count in the score?** (No longer a call for the player's game: the user took the score out of the game on 23 December 2026 (`doc/simulation/war.md`),
    and it is now a tool for the scripts.) The score counts bases and warships. A side could lose its
    whole merchant fleet and the standing would not move.
@@ -847,6 +850,30 @@ No new stock. Three small things in `logistics/supply.ts` and the base data.
 - Check by arithmetic before building: 53,000 tons a day in ships of 3,000 to 7,500 tons is ten to twelve arrivals
   a day, and as many sailing empty. With military sailings that is perhaps 300 ships at sea, 100 forces in 1942 and
   30 to 40 in 1944.
+
+**As built (23 December 2026).** The rules are in `doc/simulation/logistics.md`, "The home islands' trade"; the figures
+and their sources in `doc/data/sources.md`. What differs from the above, all Claude's calls:
+
+- **The staff's convoys are not unchanged.** They send a port what it lacks when it falls below half, from the port
+  whose way is cheapest, in up to twelve ships a day: too few and too late for 73,000 tons a day. The trade is a
+  pass of its own (`logistics/trade.ts`), which starts from what waits at the resource ports.
+- **Only the ships left to the country carry it** (`tradeShare` in `shippingPractice/`). In December 1941 Japan's Army
+  and Navy had 3.7 of its 5.4 million tons of cargo ships.
+- **A ship lies in port between voyages**, 18 days for a cargo ship and 8 for a tanker. The Survey's figures give about
+  1.5 tons moved a month for each gross ton in service, a loaded voyage every four weeks, most of it not at sea.
+- **So the arithmetic check was wrong about the ships at sea.** The arrivals are as it says. But most of the tonnage came
+  from Korea, Manchuria, north China and Hokkaido, two to five days off. It is 120 to 160 merchant ships at sea in 1942
+  and not 300.
+- **Hokkaido's coal is in it** (7.3 million tons in 1941), beside the 19.4 million of imports. Kyushu's 13.8 million is
+  not: it went a few hours by sea.
+- The marks are `home` and `suppliesFromTheGround`. What is so marked is worked only for a side with a home port on the
+  chart, since ore is no use as stores to a garrison; and no garrison is sent it.
+- **An oil field taken from the enemy is a year coming back to all it gave**, in a straight line, by the East Indies'
+  recorded output. The design had them give all of it from the day they fell.
+- **What the forces draw at a home port counts in the country's use.** Until this the home ports' war stores (26,000 tons a day, from
+  memory) were made from nothing beside it.
+- Of 4.12, `shipsPerSailing` is built, for the forces' convoys too, with the added days for Japan. `huntPasses` belongs to
+  the hunt, which isn't built, and small craft with depth charges don't sail with convoys.
 
 ### 4.18 Shipping in the score (only with a yes to call 2)
 

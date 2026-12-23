@@ -1731,7 +1731,7 @@ The other forces, and the lane each is fired on in:
 
 **Still wrong**
 
-- American boats sink about a sixth of the Japanese shipping they did from June to December 1942, with twice as many on station as before. They find
+- (Mended by the home trade, below.) American boats sink about a sixth of the Japanese shipping they did from June to December 1942, with twice as many on station as before. They find
   some 200 forces in a war and fire on 80 to 90, and the Mark 14 fails as it did. No class carries radar, which may be
   part of it; that was not tried.
 - Japan's boats are lost at a third to a half of the record. Aircraft don't hunt submarines.
@@ -1739,6 +1739,115 @@ The other forces, and the lane each is fired on in:
 - The 24 Allied boats of December, seed 2, were not lost to these rules. Seven were sent from Manila Bay on the surface in one force with its other ships
   and caught by aircraft, and eleven lay in Subic Bay under siege and were bombed there. That is the staff's evacuation of a port.
 - In December American carriers are now lost to aircraft and other torpedoes in the Java Sea (four in the three wars), where the staff sends them.
+
+### The home islands' trade (23 December 2026)
+
+`scripts/tradeWatch.ts`, on main at `3ebf82ad` before and after `doc/simulation/logistics.md`, "The home islands' trade". Seeds 1, 2 and 3 in order. Three seeds
+show faults, not balance.
+
+| | December 1941, 150 days: before | After | June 1942, 300 days: before | After | Recorded |
+| --- | --- | --- | --- | --- | --- |
+| Japanese merchant ships at sea, on an average day of the first month | 62, 58, 60 | 131, 124, 130 | 24, 23, 24 | 123, 122, 124 | not found |
+| The same, the last month | 35, 61, 53 | 174, 158, 166 | 20, 19, 16 | 138, 141, 126 | not found |
+| Forces they sail in, the last month | 28, 41, 33 | 93, 84, 86 | 12, 15, 13 | 63, 67, 55 | not found |
+| Landed at home from abroad a day, the last month: supplies, thousand tons | 0 | 37, 41, 36 | 0 | 43, 44, 40 | 53 in 1942, 45 in 1943 |
+| The same from 6 September to 5 December 1942 | | | 0 | 54, 52, 54 | 53 |
+| Oil the same way, June 1942 to April 1943, thousand tons a day | | | 0 | 4.2, 4.0, 3.6 | 4.1 from April 1942 to March 1943 |
+| Oil at home at the end, million tons | 3.8, 3.9, 3.8 | 3.9, 3.8, 3.8 | 4.8, 4.9, 4.6 | 4.7, 4.8, 4.5 | not found |
+| Oil at Truk at the end, thousand tons | 83, 113, 98 | 85, 80, 98 | 128, 83, 127 | 81, 88, 87 | |
+| Japanese merchant ships lost | 79, 118, 91 | 100, 120, 111 | 78, 74, 84 | 181, 211, 231 | |
+| Of them to submarines, ships | 19, 37, 25 | 54, 36, 60 | 32, 23, 31 | 118, 144, 129 | about 180 to the end of 1942 |
+| The same, thousand gross tons: third quarter of 1942 | | | 67, 27, 49 | 249, 298, 209 | about 170 a quarter in 1942 |
+| Fourth quarter | | | 34, 47, 54 | 175, 219, 283 | the same |
+| First quarter of 1943 | | | 107, 72, 88 | 157, 204, 157 | about 375 a quarter in 1943 |
+| First quarter of 1942 | 62, 127, 122 | 148, 95, 114 | | | about 170 |
+| Attacks by Allied boats | 183, 213, 199 | 260, 212, 277 | 122, 120, 128 | 546, 554, 584 | |
+| Allied boats lost | 4, 8, 5 | 8, 2, 3 | 0, 1, 1 | 1, 1, 2 | 10 to the end of 1942 |
+| Bases that fell | 81, 81, 85 | 82, 79, 80 | 17, 18, 17 | 21, 20, 20 | |
+| Standing on all losses at the end | 9, 47, 16 | 48, 8, 21 | 21, 13, -11 | 14, -18, 7 | |
+| Processor time, seconds | 566, 618, 582 | 590, 513, 495 | 826, 773, 767 | 1,114, 1,095, 1,112 | |
+
+The recorded quarters are the yearly tons of `doc/submarine-design.md`, 3.1, spread evenly, warships among them; no count by quarter was opened.
+
+- **The boats have targets.** From June 1942 they make four and a half times the attacks, and in the second half of that year sink about five times the tonnage. That is above the record for the second
+  half of 1942 and half of it for early 1943. History's rate doubled as crews, torpedoes and practice changed; here the rate falls, and none of those changes is built
+  (`doc/submarine-design.md`, steps 2 to 7).
+- **Japan's fleet doesn't starve in port.** Its oil at home ends within 3% of what it was without the trade.
+- **Allied boats lost** are as few as they were.
+
+**On main at `9632b5ce`** (carriers massed, screens for heavy ships), as merged; December seeds 1, 2 and 3, June seed 1:
+
+| | December 1941, 150 days: before | After | June 1942, 300 days: before | After |
+| --- | --- | --- | --- | --- |
+| Japanese merchant ships at sea, on an average day of the last month | 41, 41, 59 | 144, 151, 170 | 19 | 130 |
+| Landed at home from abroad a day, the last month: supplies, thousand tons | 0 | 39, 41, 40 | 0 | 39 |
+| Oil at home at the end, million tons | 3.8, 3.9, 3.7 | 3.9, 3.7, 3.8 | 4.6 | 4.6 |
+| Japanese merchant ships lost | 131, 131, 81 | 132, 127, 122 | 91 | 192 |
+| Of them to submarines, ships | 32, 29, 26 | 34, 56, 51 | 35 | 119 |
+| The same, thousand gross tons | 212, 173, 161 | 199, 304, 294 | 238 | 650 |
+| Allied boats lost | 10, 6, 4 | 5, 3, 5 | 0 | 3 |
+| Bases that fell to Japan | 82, 78, 81 | 75, 83, 82 | | |
+| Standing on all losses at the end | 21, -59, -5 | -53, 15, 21 | -16 | -29 |
+
+One December war in three goes badly for Japan with the trade and without it, in different seeds.
+
+**660 days from 8 December 1941**, seed 1, to 28 September 1943, on the same main:
+
+| | Before | After | Recorded |
+| --- | --- | --- | --- |
+| Landed at home in 1942, million tons | 0 | 16.7 | 19.4 |
+| In 1943 to 28 September | 0 | 11.0 | about 12 (16.4 in the year) |
+| Oil at home at the end, million tons | 3.6 | 2.4 | not found |
+| Sunk by submarines, thousand gross tons: 1942 | not kept apart | 714 | about 670 |
+| 1943, three quarters | not kept apart | 419 | about 1,125 |
+| Japanese merchant ships lost, and to submarines | 307, 86 | 421, 249 | |
+| Allied boats lost | 14 | 12 | |
+| Ships at sea on an average day of the last month | 24 | 145 | |
+| Standing on all losses at the end | 118 | 136 | |
+
+**After the shelter and the stores counted once** (evening of 23 December, on main at `298376c8`; seed 1). Convoys lie in port for a typhoon (`doc/ai.md`, "Typhoons"), and what the
+forces draw at a home port is part of what its country uses (`doc/simulation/logistics.md`):
+
+| | December 1941, 150 days | June 1942, 300 days |
+| --- | --- | --- |
+| Japanese merchant ships at sea, on an average day of the last month | 158 | 138 |
+| The same, the busiest month | 158 | 176, September (163 in seed 2); it was about 230 |
+| Supplies at home at the end, million tons, from 4.0 | 1.5 | 3.4 |
+| Oil the same way, from 5.1 and 5.3 | 3.8 | 4.9 |
+| Landed at home a day, Hokkaido's not counted, the last month: supplies, thousand tons | 36 | 54 |
+| Japanese merchant ships lost, and to submarines | 109, 30 | 202, 136 |
+| The same to submarines, thousand gross tons | 183 | 733 |
+| Allied boats lost | 4 | 0 |
+
+Run on to 3 November 1942, the December war's home stores stop falling by August at about 1.4 million tons, two thirds of them coal waiting in Hokkaido. The cargo ports of Honshu then live from day to day. Truk,
+Rabaul and Singapore held as much as in the June war.
+
+**Time**, whole wars, seed 1, against main at `298376c8`; instructions are not changed by other work on the machine, processor time is:
+
+| | Main | With the trade |
+| --- | --- | --- |
+| June 1942, 300 days, thousand million instructions | 12,051 | 12,122 |
+| The same, seconds of processor time | 923 | 994 |
+| December 1941, 150 days, thousand million instructions | 8,713 | 8,062 |
+| The same, seconds | 638 | 613 |
+
+It had been 58% more processor time for the June war. What it was, by a profile of the first 110 days of it, of 210 seconds more than main:
+
+- **100 of steering round typhoons.** Each ship turned away had up to six ways searched for every third hour, for weeks. The shelter ended it.
+- **45 of ways between ports.** Each is searched for once in a war and kept, and the trade asks for more of them. A saved war searches again, about 25 seconds in its first week.
+- **The rest is more forces** to move, to look for and to route.
+
+Two savings change nothing (the state's hash is the same after 30 days of both wars and 10 from day 100): sightings are looked for only among what is near (`world/nearby.ts`), and the last 2,000
+ways found are kept. They took 7% off the first 30 days of the December war, and would help main alone too: against main with them the trade costs that much more
+than the table shows.
+
+**Still wrong**
+
+- Landings in the first five months are 38,000 tons a day where 53,000 are used, most of Japan's ships being with its forces, so the December war opens with home stores falling fast. That iron ore in store
+  fell in 1942 is recorded; how fast all stores did was not found.
+- When a home port is empty its country has taken all, and the forces have none there. Neither goes first by any order.
+- Ore and coal count as supplies, so a resource port's garrison can live on what waits there.
+- Kyushu's coal and the Army's and Navy's own traffic are not sailed.
 
 ### Bases (22 December 2026)
 

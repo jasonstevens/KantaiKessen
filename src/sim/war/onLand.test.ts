@@ -112,6 +112,8 @@ describe('no ship is ever on land', () => {
     onTestFinished(() => fixWeather())
     const state = createWar(world, '1941-12-08', 1)
     state.human = 'allies'
+    // No merchant ships sail in the home trade, so nothing is met on the way in but what the test sends out.
+    for (const base of state.bases) if (base.side === 'japan') base.shipping = {}
     // Task Force 8, the largest at sea, its tanks kept full so it can make the passage at speed.
     const taskForce = state.taskForces.filter(each => each.side === 'allies').toSorted((a, b) => b.shipIds.length - a.shipIds.length)[0]!
     for (const ship of state.ships) if (taskForce.shipIds.includes(ship.id)) ship.fuelTons = 1e9

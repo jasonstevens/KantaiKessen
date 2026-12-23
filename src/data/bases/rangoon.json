@@ -39,11 +39,14 @@
     "perDay": 2500,
     "depotTons": 30000
   },
+  "suppliesPerDay": 130,
+  "suppliesFromTheGround": true,
   "sources": [
     "Wikipedia, \"Operation Dracula\" (https://en.wikipedia.org/wiki/Operation_Dracula) and \"Yangon International Airport\": Mingaladon, and the retaking at the start of May 1945.",
     "Air Chief Marshal Sir Robert Brooke-Popham's despatch (Supplement to the London Gazette, 38183): its radar not yet working when the war opened.",
     "G. H. Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, Navy, vol. 1, https://www.awm.gov.au/collection/C1417313), chapter 17: entered on 8 March 1942.",
     "G. Long, The Final Campaigns (Australia in the War of 1939-1945, Army, vol. 7, https://www.awm.gov.au/collection/C1417312), chronology: retaken on 3 May 1945.",
-    "Still from memory, with no source found: its position, the kind of port it was, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its position, the kind of port it was, its seaplane station and its oil (a round figure): UNSURE.",
+    "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: Burma sent 47,000 tons of rice in 1942."
   ]
 }

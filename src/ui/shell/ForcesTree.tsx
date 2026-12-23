@@ -127,7 +127,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
       </div>
       {query !== '' && all.length === 0 && airGroups.length === 0 && bases.length === 0 && expected.length === 0 && <p className="hint">Nothing matches.</p>}
       {groups.map(({ group, forces }) => (
-        <details key={group} open aria-label={FORCE_GROUP_LABELS[group]}>
+        <details key={group} open={group !== 'trade' || query !== ''} aria-label={FORCE_GROUP_LABELS[group]}>
           <summary>{FORCE_GROUP_LABELS[group]} <span className="count">{forces.length}</span></summary>
           <ul>
             {forces.map(taskForce => (

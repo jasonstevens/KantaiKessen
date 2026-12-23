@@ -41,6 +41,9 @@ function placeOf(typhoon: Typhoon): Position {
   return { lat: typhoon.lat, lon: fromChartLon(typhoon.lon) }
 }
 
+/** Whether a force lies in a port it put into for a storm (`ai/weatherAvoid.ts`). */
+const inShelter = (taskForce: TaskForce): boolean => taskForce.sheltering !== undefined && taskForce.route.length === 0
+
 /** How hard a typhoon is on a port it passes: only where its eye comes close. */
 function portSeverity(typhoons: readonly Typhoon[], at: Position): number {
   let severity = 0
@@ -97,14 +100,16 @@ export function heavyWeatherStep(state: SimState, world: World): void {
   const typhoons = typhoonsAt(state.seed, state.time)
   const ships = new Map(state.ships.map(ship => [ship.id, ship]))
   for (const taskForce of [...state.taskForces]) {
+    // One that has put into a port for it lies as ships there do.
+    const moored = inShelter(taskForce)
     const weather = weatherAt(state.seed, state.time, taskForce.position)
-    const severity = stormSeverity(weather.windKnots)
+    const severity = moored ? portSeverity(typhoons, taskForce.position) : stormSeverity(weather.windKnots)
     if (severity <= 0) continue
     // A submarine running deep rides it out below.
     if (taskForce.submerged) continue
     for (const id of [...taskForce.shipIds]) {
       const ship = ships.get(id)
-      if (ship && !ship.sunk) damageShip(state, world, ship, severity, weather.typhoon !== undefined, taskForce)
+      if (ship && !ship.sunk) damageShip(state, world, ship, severity, weather.typhoon !== undefined && !moored, taskForce)
     }
     for (const flotilla of state.flotillas) if (flotilla.taskForceId === taskForce.id && flotilla.count > 0) swampCraft(state, flotilla, severity, taskForce.position)
   }
@@ -158,7 +163,7 @@ export function hourOfTyphoons(state: SimState, world: World): void {
   }
   for (const taskForce of state.taskForces) {
     const weather = weatherAt(state.seed, state.time, taskForce.position)
-    if (weather.typhoon === undefined) {
+    if (weather.typhoon === undefined || inShelter(taskForce)) {
       delete taskForce.inTyphoon
       continue
     }
