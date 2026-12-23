@@ -111,10 +111,10 @@ const TANKS_FILLED = 0.5
 /**
  * A forward base is near what the side means to take next within this distance of it, less for the further off (judgement: Majuro is 1,156
  * miles from Truk, Eniwetok 996 from Saipan and Ulithi 869 from Leyte). Carriers go up to one that is this near in
- * all, and this many times nearer than where they lie.
+ * all (one place 1,000 miles off is enough), a fleet base before a harbour, and this many times nearer than where they lie.
  */
 const NEXT_NMI = 1200
-const NEXT_NEAR = 0.25
+const NEXT_NEAR = 0.15
 const NEXT_NEARER = 2
 /** Carriers move forward no further than this in one passage. */
 const PASSAGE_NMI = 4500
@@ -417,7 +417,7 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     let to: { base: BaseState; at: Position } | undefined
     // First a forward base near what is to be taken next, if it is much nearer than here: a front counts for no more than so much, so any busy one would do else.
     const up = (front: (typeof fronts)[number]): boolean => front.forward >= NEXT_NEAR && front.forward >= NEXT_NEARER * nextTo(port.at) && filled(front) && work(front.at) >= work(port.at)
-    for (const best of fronts.filter(open).sort((x, y) => Number(up(y)) - Number(up(x)) || (up(x) && up(y) ? y.forward - x.forward : 0) || Number(filled(y)) - Number(filled(x)) || worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
+    for (const best of fronts.filter(open).sort((x, y) => Number(up(y)) - Number(up(x)) || (up(x) && up(y) ? Number(y.fleetBase) - Number(x.fleetBase) || y.forward - x.forward : 0) || Number(filled(y)) - Number(filled(x)) || worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
       if (best.base.id === port.base.id || (!up(best) && port.safe && work(port.at) >= work(best.at) && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) break
       const whole = distanceNmi(port.at, best.at)
       if (whole <= PASSAGE_NMI) {
