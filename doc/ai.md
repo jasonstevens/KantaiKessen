@@ -336,7 +336,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     its carriers have raided, what was believed there as they sailed, what the airmen claim to have destroyed, and the cost: aircraft lost, ships sunk, and half
     of what a ship brought home damaged is worth. It expects the same share of what is believed there now, and the dearest of the raids within 300 miles
     to cost as much again, both for less day by day until they are forgotten after 120 days. The raid goes only if what it can expect is worth more than that and the aircraft ashore, and,
-    at a base raided before, no less than a transport or seven aircraft. Where the last found nothing and a look since has shown something, it goes by the look. None sails while the last is still out. The figures are judgement.
+    at a base raided before, no less than a transport or seven aircraft. Where the last found nothing and a look since has counted heavy ships there, it goes by the look. None sails while the last is still out. The figures are judgement.
   - The enemy's fleet in harbour comes before any airfield (`raidHarbour` in `src/sim/ai/theatre.ts`, 23 December 2026), by the same rule for both sides: a port within
     2,500 miles where heavy ships worth a battleship or more are believed to lie, the most worth for how far off they are first. All the fleet and light
     carriers go of the port in reach that can send the most of them, with a whole group by their navy's practice at least; escort carriers are too slow for it. An aircraft looks first where one can reach, and the raid waits for it, the plan saying so; where none

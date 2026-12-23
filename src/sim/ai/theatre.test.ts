@@ -698,6 +698,8 @@ describe('what the last carrier raid taught', () => {
     expect(near.cost).toBeGreaterThan(8)
     expect(raidLearnt(state, world, 'allies', 'jaluit').share).toBeLessThan(0.2)
     state.estimates.allies.looks.jaluit = [{ time: state.time, types: {} } as unknown as Look]
+    expect(raidLearnt(state, world, 'allies', 'jaluit').share).toBeLessThan(0.2)
+    state.estimates.allies.looks.jaluit = [{ time: state.time, types: { heavyCruiser: 2 } } as unknown as Look]
     expect(raidLearnt(state, world, 'allies', 'jaluit').share).toBe(1)
   })
 

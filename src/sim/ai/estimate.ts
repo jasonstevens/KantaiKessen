@@ -725,7 +725,7 @@ export const raidIsOut = (state: SimState, side: Side): boolean => Object.values
 /**
  * What a side's staff has learnt of raiding a base: the share of what is believed there it can expect to destroy, by its last raid on it,
  * and what raids there or on bases near cost, each for less the older it is. A raid that found nothing says nothing against one on
- * what has been seen there since.
+ * heavy ships counted there since.
  */
 export function raidLearnt(state: SimState, world: World, side: Side, baseId: string): { share: number; cost: number } {
   const { looks, raids } = state.estimates[side]
@@ -733,7 +733,9 @@ export function raidLearnt(state: SimState, world: World, side: Side, baseId: st
   const weightOf = (raid: RaidMade): number => 1 - (state.time - raid.time) / RAID_REMEMBERED_SECONDS
   let share = 1
   const own = raids[baseId]
-  if (own && !(own.gained === 0 && (looks[baseId]?.[0]?.time ?? -Infinity) > own.time)) share = 1 - weightOf(own) * (1 - Math.min(1, own.gained / Math.max(0.01, own.expected)))
+  const look = looks[baseId]?.[0]
+  const seenSince = own !== undefined && own.gained === 0 && look !== undefined && look.time > own.time && HEAVY_TYPES.some(type => (look.types[type] ?? 0) > 0)
+  if (own && !seenSince) share = 1 - weightOf(own) * (1 - Math.min(1, own.gained / Math.max(0.01, own.expected)))
   let cost = 0
   for (const [id, raid] of Object.entries(raids)) {
     const there = world.data.bases[id]?.position
