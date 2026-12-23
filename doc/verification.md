@@ -888,7 +888,16 @@ of its ships were hit in the first place (125 lay disabled before, 209 after) an
 
 `node scripts/scuttleCases.ts 40` sinks six hulks of the record, hurt as in the 98 cases, by the ships that did it:
 
-RESULTS
+| Hulk | Gone before the order | Sunk | A go failed | Torpedoes fired, went off | Rounds | Hours to sink (least, median, most) | Record |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Akagi | 0 | 40 | 9 | 4.4, 2.7 | 0.0 | 0.8, 0.9, 5.2 | four destroyers, a torpedo each; sank in half an hour |
+| Chevalier | 5 | 35 | 23 | 6.1, 1.7 | 6.9 | 0.8, 2.1, 4.8 | one torpedo; sank |
+| Hiryu | 5 | 35 | 22 | 6.0, 3.9 | 0.0 | 0.9, 2.1, 4.6 | two torpedoes, one hit; sank about four hours after |
+| Hornet | 9 | 30 | 28 | 12.0, 2.3 | 29.0 | 0.5, 5.0, 6.6 | nine hits reported and 369 rounds in 2.6 hours; still afloat |
+| Northampton | 0 | 40 | 31 | 8.3, 0.8 | 25.5 | 0.7, 4.8, 4.9 | not scuttled; capsized by herself at 3.2 hours |
+| Princeton | 0 | 40 | 10 | 4.5, 4.2 | 0.0 | 0.9, 1.2, 2.3 | Reno's torpedoes; blew up and sank |
+
+None was left afloat; one more Hornet went down by herself half an hour after the order, before anything was fired. Hornet therefore goes down in the model where the record left her afloat after 2.6 hours, at a median of 5.0.
 
 ### Hangar fires fought (22 December 2026)
 
