@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 222.1,
     "beamM": 33,
-    "draughtM": 10.8
+    "draughtM": 10.8,
+    "weatherDeckM": { "forward": 18.4, "amidships": 15.5, "aft": 15.8 }
   },
   "machinery": {
     "shaftHorsepower": 121000,
@@ -103,7 +104,8 @@
     "Wikipedia, \"North Carolina-class battleship\" (read 22 December 2026): 36,600 tons standard and 44,800 full (46,700 by 1945); 728 ft 8 5/8 in by 108 ft 4 in, 35 ft 6 in at most; 121,000 shp, 28 knots; belt 12 in, main armoured deck 5 in, turrets and barbettes 16 in, conning tower 16 in at the sides; four engine rooms on the centreline, each with its boilers beside its turbines; crew 1,880 as designed; four quadruple 1.1 in mounts as designed, two more added during 1942, and 40 single 20 mm in Washington by that September.",
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: 46,770 tons full in 1945, eight boilers, 27.6 knots on trial at 42,000 tons, two catapults, 144 officers and 2,195 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB55 class: 13,720 nmi at 14.8 knots on 6,245 tons of oil, as steamed in the war (the design figure is 17,450 nmi at 15 knots).",
-    "NavWeaps, \"USA 16\"/45 (40.6 cm) Mark 6\" (navweaps.com/Weapons/WNUS_16-45_mk6.php, read 22 December 2026), after OP 755: about 148 rounds a gun."
+    "NavWeaps, \"USA 16\"/45 (40.6 cm) Mark 6\" (navweaps.com/Weapons/WNUS_16-45_mk6.php, read 22 December 2026), after OP 755: about 148 rounds a gun.",
+    "Weather deck heights (read 24 December 2026): 8.8 m above the water forward, 5.9 amidships, 6.2 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on a draught of 9.6 m, her design's. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Each machinery space held a turbine set and two boilers, so she is given four boiler rooms and four engine rooms on the unit system. UNSURE: the 5.6 m of side protection is as remembered; the class article describes its five layers and bulge without a depth. UNSURE: 40 single 20 mm is Washington's number of September 1942; the number in June was not found. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

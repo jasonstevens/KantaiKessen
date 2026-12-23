@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 177.7,
     "beamM": 32.9,
-    "draughtM": 9
+    "depthM": 14.0,
+    "draughtM": 9,
+    "weatherDeckM": { "forward": 16.2, "amidships": 16.5, "aft": 13.8 }
   },
   "machinery": {
     "shaftHorsepower": 25000,
@@ -114,7 +116,8 @@
     "Wikipedia, \"USS Nevada (BB-36)\" and \"USS Oklahoma (BB-37)\": three floatplanes; Oklahoma kept two triple-expansion engines of 24,800 ihp and made 19.68 knots after modernisation.",
     "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
     "Siegfried Breyer, Battleships and Battle Cruisers 1905-1970 (1973), as cited by the Wikipedia article for the modernised displacement and armament.",
-    "NavWeaps (navweaps.com), \"USA 14\"/45 (35.6 cm) Marks 8, 9, 10 and 12\" (WNUS_14-45_mk10.php): 30 degrees of elevation and 100 rounds a gun."
+    "NavWeaps (navweaps.com), \"USA 14\"/45 (35.6 cm) Marks 8, 9, 10 and 12\" (WNUS_14-45_mk10.php): 30 degrees of elevation and 100 rounds a gun.",
+    "US Navy, \"U.S.S. Nevada BB-36, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb36bogp1946 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: 53 ft forward and 54 ft amidships (the upper deck), 45 ft aft (the main deck, 46 ft amidships). As rebuilt; her hull below the upper deck is taken to have been the same before."
   ],
   "notes": "Nevada and Oklahoma as modernised in 1927-30. Machinery is Nevada's; Oklahoma had reciprocating engines and was about a knot slower. Draught is the as-built full-load figure, the only one found. Turret face is the triple turrets'; the twin turrets had 16 in (406 mm). The casemate conning tower and the eight 0.50 in guns are as the class article lists them; 3 in/50 guns put back aboard in 1941 are not included because no count for these two ships was found. ESTIMATED torpedo defence depth: 1.9 m is only the width of the bulge added in the modernisation, worked from the growth in beam (95 ft 2.5 in to 107 ft 11 in); the depth of the original protection inboard of it was not found, so the true figure is larger. ESTIMATED layout: no source read for this file gives the number of boiler and engine rooms after the modernisation; one boiler to a room and two engine rooms abreast, divided by a centreline bulkhead as in US battleships of the period, are assumed. Turret stations are judged from profile drawings, not measured from plans."
 }

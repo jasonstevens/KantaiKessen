@@ -1143,6 +1143,8 @@ Houston's, which is the deck's camber. Hambleton's draughts make a Gleaves 19 ft
 Kongo, and Akagi, Kaga, Shokaku and Taiho (only to the flight deck); Lexington, Independence, and America's older battleships but Tennessee. Two figures need care: the New Orleans class (33 ft 6 in) and other cruisers
 have a deck more forward of amidships, and Akatsuki's page gives none, though she was a Fubuki.
 
+Most of these battleships and carriers, and the heights of the weather deck at three points, were found or measured the day after: `doc/data/sources.md`, "Weather decks", and `doc/torpedo-damage-design.md`, section 11.
+
 **Draught.** Several files give a cruiser's normal draught beside her full-load displacement. A block of 0.55 of length by beam by draught gives the full-load draughts sources
 have: Kitakami, Omaha, Oyodo and Yubari, each within about 0.15 m. Seven Japanese destroyer classes average 0.53 (0.51 to 0.55); Hambleton is 0.50.
 

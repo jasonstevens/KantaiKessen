@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 212.75,
     "beamM": 33.1,
-    "draughtM": 9.69
+    "depthM": 13.16,
+    "draughtM": 9.69,
+    "weatherDeckM": { "forward": 17.5, "amidships": 16.4, "aft": 13.4 }
   },
   "machinery": {
     "shaftHorsepower": 75000,
@@ -134,7 +136,9 @@
     "Wikipedia, \"Japanese battleship Fusō\", and the works it cites.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
-    "NavWeaps, \"Japan 14\"/45 (35.6 cm) 41st Year Type\"."
+    "NavWeaps, \"Japan 14\"/45 (35.6 cm) 41st Year Type\".",
+    "Wikipedia (Japanese), \"扶桑型戦艦\" (read 24 December 2026), quoting the navy's own tables of particulars: hull depth 43 ft 2 in (13.16 m).",
+    "Weather deck heights (read 24 December 2026): 7.8 m above the water forward, 6.7 amidships (the forecastle deck), 3.7 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file; aft it agrees with the printed depth. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "As rebuilt in the 1930s; figures are Fuso's (Yamashiro's beam was 30.64 m and her length 212.75 m). Displacement in long tons, the full-load figure Wikipedia's deep load after reconstruction. Deck armour is the greatest thickness after the rebuild. The crew is the figure after the first reconstruction (1935); about 1,900 were aboard by 1944. The torpedo tubes were removed in the rebuilds. Turret stations are judged from profile drawings; turrets 3 and 4 are on the same deck amidships, either side of the funnel, and neither fires over another. Torpedo defence depth is an estimate: the bulges' width, taken as half the growth in beam from 28.7 m to 33.1 m. Layout: the count of boiler rooms assumes the navy's practice of a room to each boiler in ships built or reboilered in the 1930s, and the engine rooms one to a shaft; neither was checked against plans."
 }

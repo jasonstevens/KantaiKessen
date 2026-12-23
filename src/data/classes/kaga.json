@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 247.65,
     "beamM": 32.5,
+    "depthM": 15.45,
     "draughtM": 9.48
   },
   "machinery": {
@@ -78,7 +79,8 @@
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
     "NavWeaps, \"Japan 20 cm/50 (7.9\") 3rd Year Type No. 1\" (ten guns in casemates after modernisation).",
-    "combinedfleet.com, \"IJN Kaga: Tabular Record of Movement\" (air group for the Hawaii operation)."
+    "combinedfleet.com, \"IJN Kaga: Tabular Record of Movement\" (air group for the Hawaii operation).",
+    "Wikipedia (Japanese), \"加賀 (空母)\" (read 24 December 2026), quoting the navy's own tables of particulars: hull depth 15.45 m, as built and as rebuilt."
   ],
   "notes": "As modernised in 1933-35. Standard displacement in long tons from Wikipedia; the full-load figure (42,541 long tons) is the one usually given in reference books and was not found in the article. The ten 20 cm guns were in casemates aft, five a side. Light anti-aircraft guns are the eleven twin 25 mm mounts Wikipedia gives; some references give fifteen twin mounts by December 1941. Six 6.5 mm Type 11 machine guns were also carried and are not listed. The air group is the 72 operational aircraft of 7 December 1941 (18 A6M, 27 D3A, 27 B5N); stowage was 90. Three hangar decks: two main hangars and a small lower one. Flight deck length as usually given after the rebuild (248.55 m). Layout figures are estimates: eight boilers taken as a room each, four engine rooms one to a shaft with a centreline bulkhead as in the battleship design, and the torpedo defence depth (the hull's bulge, whose upper part carried 127 mm armour) is a round 2 m."
 }

@@ -540,3 +540,76 @@ starboard, or Takao. The two that count are small numbers still: chance alone co
 
 The partial copy of the 2012 paper in section 9 stood on a page that is not its authors', and the whole is on a site that bars Claude. Nothing in the build rests on it,
 and it is not to be fetched again.
+
+## 11. Stage B: the data, the causes and a trial, 24 December 2026
+
+No rule was changed. The weather decks of B1 are in 50 class files; how they were read, and what wasn't found, is in `doc/data/sources.md`, "Weather decks".
+
+### 11.1. Why flooding went on
+
+| Ship | By what the water spread | What was done | Source |
+| --- | --- | --- | --- |
+| Northampton | Bulkhead 90, bent on to the boilers, open at its seams and its cable glands leaking, into No. 4 fireroom; a cracked seam 4 ft long; then the second deck, a space the ship's full width, by a cause not reported, perhaps hatches or a scuttle left open by men escaping | Pumps mostly whole. No boundaries set aft for the oil fire. Metacentric height 1 ft, then none, then 2 ft 6 in negative; lost in 3 h 15 min | Bureau of Ships |
+| Chicago, the same report's comparison | Worse flooding | Boundaries set; stopped in four hours with portable pumps and buckets | the same |
+| Yorktown, 4 June | The third deck, by blast-damaged doors, others not fully closed, and fragment holes in the uptakes; engine rooms by pipes and cable glands | No power, so no pumps and no counter-flooding. List 17 to 24 degrees, then hardly changed for two days | Bureau of Ships, Yorktown and Hornet |
+| Yorktown, 6 to 7 June | "Weakened many bulkheads, piping and fittings", after two submarine torpedoes | Salvage party taken off; capsized next morning | Bureau of Ships |
+| Hornet | The after engine room by cable glands, slowly; a magazine by a weakened bulkhead. No leak by the shaft glands of two shafts | Voids flooded at once; list 10.5 to 7 degrees, then constant for hours without power | Bureau of Ships |
+| Kongo | At 16 knots bulkheads crushed one after another, the hole in her bow wrenched wider, seams and pipes sprung | Counter-flooding late; valves failed | Tully |
+| Ark Royal | The boiler uptakes choked; the fan flat over the boiler rooms ran the ship's full width; covers and hatches left open as men came up | Power all by steam. Damage control parties not at work for 49 minutes. Way on enlarged the hole | Wikipedia, reporting Bucknill and the wreck's survey |
+| Prince of Wales | The thrown shaft's tunnel; ventilation; hatches and doors left, or forced by the water; seams sprung by near misses | Five of eight generators lost, and the pumps with them | The 2012 study as others report it; Middlebrook; Garzke |
+| Shinano | Speed kept up | Trimming valves out of the water; pumps not working | Tully |
+
+What they share:
+
+- **Water went by particular ways**, each with an end to it: a gland, a seam, an uptake, an open hatch. Yorktown and Hornet, without power, stopped filling when those spaces were full. Lack of
+  power alone did not sink a ship.
+- **Setting boundaries is what stopped it.** "To date such leakage has always been controlled when prompt measures have been taken" (Northampton's report, paragraph 57). It failed where men were kept off by fire, or had left.
+- **Way on made it worse** in Kongo, Shinano and Ark Royal.
+- **A wide space high in the ship is what turns her over**: Northampton's second deck, Yorktown's third, Ark Royal's fan flat.
+- **No report gives a rate.** None would let a figure for seepage be set.
+
+So there are three rules that could be drawn from causes, none built: hatches and doors left open when a ship is being abandoned or her parties are away; the strain of way on
+a torn bulkhead; and the uptakes as a way between boiler rooms once the deck over them floods.
+
+**Bucknill.** His report was not found on line. By J. R. Stevenson's Edinburgh dissertation it is at The National Archives as ADM 116/4521, with an interim report in ADM 167/116 and the
+Director of Naval Construction's own in ADM 239/349; the Liddell Hart Centre has a copy. Getting them means ordering copies.
+
+### 11.2. The trial
+
+An uncommitted patch on stage A, kept for whoever takes stage B up (the project's temporary folder, `trial/stage-b-trial.patch`). In it freeboard at each section is the weather deck
+less the full-load draught (where a class has none, its depth, or the mean share for its type); the righting wedge is summed along her length with her sinkage and trim at each; and she goes by an
+end when a third of her length is under (judgement). It has none of the girder rule of `doc/damage-design.md`, section 14. Four forms were tried, 30 seeds, both navies alike:
+
+| | Stage A | Reserve: all the hull above water | The same, amidships to the main deck | Reserve 0.48 of it, as now | The same, amidships to the main deck |
+| --- | --- | --- | --- | --- | --- |
+| Loss, fitting 66 | **0.154** | 0.177 | 0.181 | 0.160 | 0.170 |
+| Loss, held out 32 | 0.163 | 0.175 | 0.174 | 0.146 | **0.145** |
+| Loss, large ships 17 | 0.317 | 0.405 | 0.307 | 0.280 | **0.233** |
+| Prince of Wales, lost | 3% | 0% | 0% | 10% | 10% |
+| Kongo, lost; when (2.3 h) | 23%; 2.0 h | 0% | 100%; 23 min | 77%; 1.6 h | 100%; 23 min |
+| Royal Oak, Barham, lost | 73%, 17% | 37%, 0% | 100%, 0% | 100%, 7% | 100%, 37% |
+| Shinano, when (7.3 h) | 51 min | 4.2 h | 4.2 h | 5.1 h | 5.1 h |
+| **Saved:** Takao, lost | 7% | 40% | 100% | 47% | 100% |
+| **Saved:** Minneapolis, lost | 27% | 20% | 20% | 77% | 77% |
+| **Saved:** Hornet, lost | 23% | 0% | 0% | 0% | 0% |
+
+"Amidships to the main deck" is for ships whose forecastle side is pierced by casemates. The manner of loss is scored worse in all four (0.33 to 0.41 on the fitting set, 0.70 in stage A), mostly because
+the trial calls a ship that settles level "plunged"; it isn't a fair comparison.
+
+**The fourth form** (0.48 kept) was run on the ledger and Force Z too. It is as good as stage A or better on most cruiser lines: all Japan's cruisers 44% to 48% (bound 55%), her small ones 23 to
+28 (35), American ones or twos 2 to 5 (3, now inside), Japan's with three or more 89 to 93; but the two American cruisers with three or more go from 92 to 83 (85, now outside), Japan's carriers
+with one or two 30 to 27 and American carriers with more, or bombed as well, 46 to 40, where all four were lost. Prince of Wales is sunk in 5 strikes of 30, as before, and Repulse in 19, not 15.
+
+**Does it earn building? Not yet, but it is the right shape.** With real decks and the reserve as it is, both held-out sets are better, Kongo and Shinano take about as long as they took, and Hornet is saved. Against it:
+the fitting set is a little worse, and Takao and Minneapolis, who came home, are lost one time in two and three in four. So long as it sinks those two it isn't fit to build. Four forms
+were judged on the held-out sets, so those sets are no longer a clean test for choosing among the four.
+
+**What would settle it, in order:**
+
+1. The ends of the New Orleans class, whose drawing's scale is uncertain, and Takao's printed depth: hers are off an outline good to half a metre, and she has 2 m of freeboard aft in the trial.
+2. What Takao and Minneapolis did to stay up, from their reports, as above for Northampton. Minneapolis lost her bow and flooded forward: how much of her was open?
+3. The 0.48 fitted again (B3), then new cases for a clean test.
+4. Metacentric heights: Northampton's was 1 ft when hit, and the model gives every heavy cruiser 1.4 m unless her file says otherwise.
+
+**Prince of Wales is not explained by freeboard.** She has 6 to 8 m of it, near what the old rule gave her, and is lost in one run in ten. What the reports add is 11.1's list, hatches, doors and ventilation
+above all. No figure was tuned to sink her.

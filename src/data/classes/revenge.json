@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 189.2,
     "beamM": 31.2,
-    "draughtM": 10.0
+    "draughtM": 10.0,
+    "weatherDeckM": { "forward": 17.2, "amidships": 16.3, "aft": 13.6 }
   },
   "machinery": {
     "shaftHorsepower": 40000,
@@ -118,7 +119,8 @@
   "sources": [
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "A. Raven and J. Roberts, British Battleships of World War Two (1976), Royal Sovereign class.",
-    "Wikipedia, \"Revenge-class battleship\", and the works it cites."
+    "Wikipedia, \"Revenge-class battleship\", and the works it cites.",
+    "Weather deck heights (read 24 December 2026): 8.5 m above the water forward, 7.6 amidships (the forecastle deck), 4.9 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on a draught of 8.7 m, the load one by Navypedia. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Revenge, Royal Sovereign, Resolution and Ramillies as they stood at the end of 1941, little altered since the 1930s: 20-degree main mountings, a 2-inch deck over the magazines (thickened in some ships from 1942). Light anti-aircraft guns differed ship by ship and grew through 1941-42 (four-barrelled pom-poms on B and X turrets, Oerlikons); only what all four carried is listed. Resolution still had a catapult on X turret. Speed in service was nearer 20 knots than the 21.5 of their trials. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

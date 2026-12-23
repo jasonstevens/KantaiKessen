@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 225.6,
     "beamM": 29.2,
-    "draughtM": 8.8
+    "draughtM": 8.8,
+    "weatherDeckM": { "forward": 15.9, "amidships": 13.6, "aft": 13.1 }
   },
   "machinery": {
     "shaftHorsepower": 111000,
@@ -77,7 +78,8 @@
   "sources": [
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "N. Friedman, British Carrier Aviation (1988).",
-    "Wikipedia, \"Illustrious-class aircraft carrier\", and the works it cites."
+    "Wikipedia, \"Illustrious-class aircraft carrier\", and the works it cites.",
+    "Weather deck heights (read 24 December 2026): 7.2 m above the water forward, 4.9 amidships and 4.4 aft, the sills of the lowest openings in her side; measured on the outline kept in art/plans, waterline to deck, scaled by her length; scaled to the 11.6 m Navypedia gives for her flight deck and laid on its normal draught, 8.69 m. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Illustrious and Formidable. The hangar was an armoured box: 3-inch flight deck, 4.5-inch sides. 36 aircraft was the designed stowage; with a deck park they carried about 40 in 1942. The flight deck length is overall, round-downs included. The Oerlikon count is about what each carried in early 1942 and varied. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

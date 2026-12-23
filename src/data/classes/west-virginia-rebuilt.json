@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 190.3,
     "beamM": 34.8,
-    "draughtM": 10.4
+    "depthM": 14.1,
+    "draughtM": 10.4,
+    "weatherDeckM": { "forward": 16.8, "amidships": 16.5, "aft": 14.4 }
   },
   "machinery": {
     "shaftHorsepower": 29500,
@@ -128,7 +130,8 @@
     "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: West Virginia 624 ft by 114 ft, 34 ft at most, 40,354 tons full, 21.1 knots on trial at 37,251 tons, 29,500 shp, sixteen 5 in/38, ten quadruple 40 mm, one catapult, 131 officers and 2,051 men.",
     "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB48: 10,730 nmi at 14.8 knots on 4,758 tons of oil, as steamed in the war.",
     "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): conning tower 5 in.",
-    "Made from classes/colorado.json for what the rebuilding did not change."
+    "Made from classes/colorado.json for what the rebuilding did not change.",
+    "US Navy, \"U.S.S. Colorado BB-45, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb45bogp1953 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: 55 ft forward and 54 ft amidships (the upper deck), 47 ft aft (the main deck, 46 ft 6 in amidships)."
   ],
   "notes": "UNSURE: the standard displacement is the design figure; none was found for her as rebuilt. The deck is the upper armoured deck alone, and where the 1,400 tons went is not said: Tennessee, rebuilt the same way, had more over her magazines. INFERRED: the 6.5 m of side protection, as tennessee-rebuilt.json. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }
