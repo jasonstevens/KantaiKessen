@@ -1,11 +1,11 @@
-# Four small fixes for a new player: build note
+# Four playability fixes: build note
 
-Written 24 December 2026 by Claude Fable in the `new-player` worktree, for an Opus builder who knows only the
+Written 24 December 2026 by Claude Fable in the `playability` branch, for an Opus builder who knows only the
 repository and this note. Line numbers are of main at `0d9b520e`.
 
 **Not approved for building.** The user approved mocking these up on 24 December 2026, and said of the aim: "Just
 want it all to be very natural and easy to figure out how to play" and "I don't want a lot of games to be too
-pushy". The mockups are `mockups/new-player/index.html`, which opens from disk. Build only what the user approves
+pushy". The mockups are `mockups/playability/index.html`, which opens from disk. Build only what the user approves
 from that page, and put their words here when they do. Every call below is Claude's unless it says it is the user's.
 
 The four are mends 1 to 4 of `doc/guided-orders-design.md`, section 7, as corrected against the running game (the
@@ -14,7 +14,7 @@ card sit in 2's row.
 
 ## How to read the mockups
 
-Each screen in `mockups/new-player/frames/` is the game's own markup and stylesheet, frozen from the running game,
+Each screen in `mockups/playability/frames/` is the game's own markup and stylesheet, frozen from the running game,
 with the chart as a picture. `mock.js` adds the proposed parts using the game's classes; `proposed.css` holds the
 few new rules, each of which is to become a rule of `src/ui/app.css`. A class beginning `np-` is the mockup's own
 name: choose the real name when building. The mockup draws a route and its figures itself after a click; the game

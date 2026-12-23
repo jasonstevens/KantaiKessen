@@ -1,5 +1,5 @@
 /*
- * What the four fixes add to the game's stylesheet, for mockups/new-player. `app.css` beside this file is the game's
+ * What the four fixes add to the game's stylesheet, for mockups/playability. `app.css` beside this file is the game's
  * own (`src/ui/app.css` as it stood at main 0d9b520e), untouched; everything here is new, and uses its variables.
  * A builder can take these rules as a start; the `np-` names are the mockup's, not names to keep.
  */

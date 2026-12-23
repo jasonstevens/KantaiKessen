@@ -1,5 +1,5 @@
 /*
- * mockups/new-player: the proposed parts of the four fixes, added to a frozen screen of the game.
+ * mockups/playability: the proposed parts of the four fixes, added to a frozen screen of the game.
  *
  * Each page in `frames/` is the game's own screen as it stood (its markup, its stylesheet, the chart as a picture).
  * With nothing asked for it is shown untouched: that is "now". Asked for a fix (`?fix=dest&v=a`, or a message from
@@ -35,7 +35,7 @@
     return holder.content.firstElementChild
   }
 
-  // ---- The words on screen, in one place: `doc/new-player-fixes.md` lists the same. ---------------------------
+  // ---- The words on screen, in one place: `doc/playability-fixes.md` lists the same. ---------------------------
   const WORDS = {
     fleetLabel: 'Fleet',
     fleetYou: 'You run it',
