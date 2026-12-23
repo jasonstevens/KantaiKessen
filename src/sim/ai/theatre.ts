@@ -1,5 +1,6 @@
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { runOn } from '../air/aim.ts'
+import { isHeld } from '../air/readiness.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
@@ -8,8 +9,8 @@ import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { boundByRoad, dayOfOverland, marchingOn, threatByRoad, wantedElsewhere } from './overland.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
-import { dayOfHeavies, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
-import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength, fieldsInUse, portSeen, worthOf, HEAVY_TYPES } from './estimate.ts'
+import { dayOfHeavies, dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
+import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, portSeen, worthOf } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, type Proposal, type Types, type Weighing, addTypes, bolder, coveredByFighters, lengthOf, riskOrderFor, strikeAircraftNear, typesOfShips, weigh, worthAshore } from './risk.ts'
 import { gunsKnown } from '../combat/shore.ts'
@@ -23,7 +24,7 @@ import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
-import { raidTarget } from '../intel/staffLooks.ts'
+import { lookFirst, raidTarget } from '../intel/staffLooks.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
@@ -42,7 +43,7 @@ import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
-import { type CarrierGroup, carrierGroups, carrierPracticeFor, flyingFrom, groupsWanted } from './massing.ts'
+import { type CarrierGroup, carrierGroups, carrierPracticeFor, fitForward, flyingFrom, groupsWanted, leastOf, standClear } from './massing.ts'
 import { STATION_OIL_TONS, airfields, dayOfCarriers, denying, heldFromTheAir, hourOfHunt, outOfReach } from './carriers.ts'
 
 /**
@@ -131,12 +132,12 @@ const RAID_REACH_NMI = 2500
  */
 const CANAL_RAID_WORTH = 4
 /**
- * So is a harbour a look in the last few days has found heavy ships in, worth a battleship or more between them: weighed as
- * this many times nearer than an airfield (judgement; the raid looks again before it strikes, `intel/staffLooks.ts`).
+ * The enemy's fleet in harbour is a target of its own, where heavy ships worth a battleship or more are believed to lie: the
+ * staff thinks of so many of them at a time, the most worth for how far off they are first (judgement).
  */
-const HARBOUR_RAID_WORTH = 3
 const HARBOUR_RAID_SHIPS = 5
-const HARBOUR_SEEN_SECONDS = 5 * SECONDS_PER_DAY
+const HARBOURS_WEIGHED = 3
+const HARBOUR_NEAR_NMI = 1000
 const CANAL_RAID_REACH_NMI = 7500
 /** A force goes out after a contact seen within this long, from within this far, with this much more than it is thought to be. */
 const INTERCEPT_FRESH_SECONDS = 6 * 3600
@@ -213,6 +214,8 @@ const TIMED_FROM_NMI = 400
 const TIMED_SLOWEST_KNOTS = 8
 
 const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+/** Those that keep up with a raid. An escort carrier makes 16 to 19 knots. */
+const FAST_CARRIERS: ReadonlySet<ShipType> = new Set(['fleetCarrier', 'lightCarrier'])
 const LIGHT_CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'lightCarrier'])
 const HEAVY: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship'])
 /** Ships that don't go to sea without destroyers. */
@@ -685,8 +688,9 @@ function weighLanding(state: SimState, world: World, side: Side, target: BaseSta
   // Where the side's own fighters ashore hold the day over the place there is nothing to risk carriers for.
   const believed = fieldsInUse(state, side).reduce((sum, field) => sum + (distanceNmi(data.bases[field.base.id]?.position ?? from, data.bases[target.id]?.position ?? from) <= DAY_DANGER_NMI ? field.aircraft : 0), 0)
   const held = coveredByFighters(state, world, side, data.bases[target.id]?.position ?? from, Infinity, believed)
-  // One group of them, or all where that is not enough or the enemy may meet it with nearly as much (`groupsWanted`).
-  let go = given ? carriers.length : !held && need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE ? Math.min(1, carriers.length) : 0
+  // One group of them (or as many as make a whole one), or all where that is not enough or the enemy may meet it with nearly as much (`groupsWanted`).
+  const whole = leastOf(state, world, carriers) ?? 1
+  let go = given ? carriers.length : !held && need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE ? Math.min(whole, carriers.length) : 0
   let weighing = weigh(state, world, proposal(go))
   const more = (groups: number): void => {
     const better = weigh(state, world, proposal(groups))
@@ -694,8 +698,8 @@ function weighLanding(state: SimState, world: World, side: Side, target: BaseSta
     weighing = better
     go = groups
   }
-  if (!weighing.go && carriers.length > 0 && go === 0) more(1)
-  if ((go > 0 || !weighing.go) && groupsWanted(weighing, carriers) > go) more(carriers.length)
+  if (!weighing.go && carriers.length > 0 && go === 0) more(whole)
+  if ((go > 0 || !weighing.go) && groupsWanted(weighing, carriers, whole) > go) more(carriers.length)
   // Not enough to meet what may come: more covering forces go, or none of the more distant ones if all would not do.
   const least = covers
   while (weighing.wantsShips && covers < could.length) {
@@ -884,10 +888,33 @@ function raidWorth(state: SimState, world: World, side: Side, target: BaseState)
   return worthAshore(aircraft) + state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === target.id ? worthOf(group.types) : 0), 0)
 }
 
-/** What the heavy ships a look has lately found in an enemy harbour are worth. */
-function shipsSeenIn(state: SimState, side: Side, base: BaseState): number {
-  const look = state.estimates[side].looks[base.id]?.[0]
-  return look && state.time - look.time <= HARBOUR_SEEN_SECONDS ? worthOf(Object.fromEntries(HEAVY_TYPES.map(type => [type, look.types[type] ?? 0]))) : 0
+/** What the heavy ships believed to lie in an enemy harbour are worth, a guess for less the older it is. */
+const shipsIn = (state: SimState, side: Side, base: BaseState): number => state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === base.id ? worthOf(group.types) * believedShare(state, group) : 0), 0)
+
+/**
+ * A raid on the enemy's fleet in harbour, by all the carriers of a port that has a group of them or more. An aircraft looks
+ * first where one can reach. Returns whether there is one to come: gone, or waiting for its look.
+ */
+export function raidHarbour(state: SimState, world: World, side: Side): boolean {
+  const harbours = state.bases.flatMap(base => {
+    const at = world.data.bases[base.id]?.position
+    const worth = base.side === side || !at ? 0 : shipsIn(state, side, base)
+    const nmi = at && worth >= HARBOUR_RAID_SHIPS ? basesNear(state, world, side, at)[0]?.nmi : undefined
+    return nmi !== undefined && nmi <= RAID_REACH_NMI ? [{ base, worth: worth / (HARBOUR_NEAR_NMI + nmi) }] : []
+  }).sort((a, b) => b.worth - a.worth || a.base.id.localeCompare(b.base.id))
+  for (const { base } of harbours.slice(0, HARBOURS_WEIGHED)) {
+    if (carriersFor(state, world, side, base, { reach: RAID_REACH_NMI, whole: true }).length === 0) continue
+    if (lookFirst(state, world, side, base.id)) {
+      const to = nameOf(world, base.id)
+      notePlan(state, world, { side, kind: 'carriers', base: base.id, standing: 'held', why: `Waiting for an aircraft to look into ${to} before the carriers' raid on the ships believed to lie there.` })
+      return true
+    }
+    if (raid(state, world, side, base, RAID_REACH_NMI, true)) {
+      state.lastRaid[side] = state.time
+      return true
+    }
+  }
+  return false
 }
 
 export function standOff(world: World, baseId: string, homeId: string, nmi: number): Position {
@@ -904,12 +931,27 @@ export function fightersAboard(state: SimState, world: World, ships: readonly Pi
 
 /**
  * The groups of carriers a side could send against a base (`massing.ts`): those of the nearest port that has some with an
- * air group aboard, and, up to what their navy sends together, of others no further off than `gather`; `light`: no fleet carrier.
+ * air group aboard, and, up to what their navy sends together, of others no further off than `gather`; `light`: no fleet carrier;
+ * `whole`: those of the port in reach that can send the most, a group of its navy's at least.
  */
-function carriersFor(state: SimState, world: World, side: Side, target: BaseState, { reach = CARRIERS_FROM_NMI, light = false, gather = 0 }: CarriersFrom = {}): CarrierGroup[] {
+function carriersFor(state: SimState, world: World, side: Side, target: BaseState, { reach = CARRIERS_FROM_NMI, light = false, gather = 0, whole = false }: CarriersFrom = {}): CarrierGroup[] {
   const record = world.data.bases[target.id]
   if (!record) return []
   const flies = flyingFrom(state, side)
+  if (whole) {
+    // Of the ports in reach, the one that can send the most: the nearest may have a carrier or two while the fleet lies further back.
+    const from = (port: BaseState, nmi: number): CarrierGroup[] => {
+      const found = carrierGroups(state, world, side, port, flies, nmi, { types: FAST_CARRIERS })
+      const going = fitForward(state, world, found) ? found : found.filter(group => fitForward(state, world, [group]))
+      return leastOf(state, world, going) === undefined ? [] : going
+    }
+    const sent = (groups: CarrierGroup[]): number => groups.reduce((sum, each) => sum + each.carriers.length, 0)
+    return basesNear(state, world, side, record.position).filter(({ nmi }) => nmi <= reach && nmi >= RAID_STANDOFF_NMI * 1.5)
+      .reduce<CarrierGroup[]>((best, { base, nmi }) => {
+        const found = from(base, nmi)
+        return sent(found) > sent(best) ? found : best
+      }, [])
+  }
   const groups: CarrierGroup[] = []
   let most = Infinity
   for (const { base, nmi } of basesNear(state, world, side, record.position)) {
@@ -920,7 +962,8 @@ function carriersFor(state: SimState, world: World, side: Side, target: BaseStat
     most -= found.reduce((sum, each) => sum + each.carriers.length, 0)
     groups.push(...found)
   }
-  return groups
+  // Where not all have a screen that can go so far, those that have one go without the rest.
+  return fitForward(state, world, groups) ? groups : groups.filter(group => fitForward(state, world, [group]))
 }
 
 /** From how far a side's carriers come, whether without its fleet carriers, and how far off more than one port may send some. */
@@ -928,6 +971,8 @@ interface CarriersFrom {
   reach?: number
   light?: boolean
   gather?: number
+  /** Fast carriers alone, from the port that can send the most of them. */
+  whole?: boolean
 }
 
 /** Sends carriers against a base, so many groups of them at the most. Returns whether any sailed. */
@@ -937,28 +982,30 @@ function carrierForce(state: SimState, world: World, side: Side, target: BaseSta
     const force = formTaskForce(state, world, side, base.id, ships, name, loading)
     if (typeof force === 'string') continue
     order(state, world, force, { kind: 'raid', base: target.id, home: base.id, ...(stay !== undefined && { stay }), ...(on !== undefined && { on }) }, `The staff has sent carriers from ${nameOf(world, base.id)} ${why}.`)
-    if (sail(state, world, force, standOff(world, target.id, base.id, RAID_STANDOFF_NMI), base.id, 20)) sailed = true
+    if (sail(state, world, force, standClear(state, world, side, target.id, base.id, RAID_STANDOFF_NMI) ?? standOff(world, target.id, base.id, RAID_STANDOFF_NMI), base.id, 20)) sailed = true
   }
   return sailed
 }
 
 /** A raid by carriers alone, weighed first: only where they can fight whatever carriers are believed near. */
-function raid(state: SimState, world: World, side: Side, target: BaseState, reach: number): boolean {
-  const found = carriersFor(state, world, side, target, { reach })
+function raid(state: SimState, world: World, side: Side, target: BaseState, reach: number, harbour = false): boolean {
+  const found = carriersFor(state, world, side, target, { reach, whole: harbour })
   const port = found[0]?.base
   const from = port && world.data.bases[port.id]?.position
   if (!port || !from) return false
   const to = nameOf(world, target.id)
-  const stand = standOff(world, target.id, port.id, RAID_STANDOFF_NMI)
+  const stand = standClear(state, world, side, target.id, port.id, RAID_STANDOFF_NMI)
+  if (!stand) return false
   const way = wayOf(state, world, side, from, stand)
   const arrive = state.time + (lengthOf(way) / RAID_KNOTS) * 3600
   const weighed = (groups: readonly CarrierGroup[]): Weighing => {
     const ships = groups.flatMap(group => group.ships)
     return weigh(state, world, { side, at: stand, from, way, arrive, leave: arrive + RAID_SECONDS, ships: typesOfShips(world, ships), speedKnots: RAID_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierFighters: fightersAboard(state, world, ships) })
   }
-  let weighing = weighed(found.slice(0, 1))
-  const most = groupsWanted(weighing, found)
-  if (most > 1) weighing = weighed(found)
+  const least = harbour ? found.length : (leastOf(state, world, found) ?? 1)
+  let weighing = weighed(found.slice(0, least))
+  const most = groupsWanted(weighing, found, least)
+  if (most > least) weighing = weighed(found)
   // What it goes for: his aircraft on the field and his ships in the port, against what is risked for it.
   const gain = raidWorth(state, world, side, target)
   if (weighing.go && (weighing.ashore ?? 0) > gain) {
@@ -969,8 +1016,8 @@ function raid(state: SimState, world: World, side: Side, target: BaseState, reac
     holdPlan(state, world, side, 'carriers', target.id, `the carrier raid on ${to}`, weighing)
     return false
   }
-  if (!carrierForce(state, world, side, target, `${to} raiding force`, `to raid ${to}`, { reach, most })) return false
-  notePlan(state, world, { side, kind: 'carriers', base: target.id, standing: 'ordered', why: `Raiding ${to} with carriers from ${nameOf(world, port.id)}. ${weighing.why}`, weighing, taskForceIds: outAt(state, side, target.id).map(each => each.id) })
+  if (!carrierForce(state, world, side, target, `${to} raiding force`, harbour ? `against the fleet at ${to}` : `to raid ${to}`, { reach, most, whole: harbour })) return false
+  notePlan(state, world, { side, kind: 'carriers', base: target.id, standing: 'ordered', why: `Raiding ${harbour ? `the fleet at ${to}` : to} with carriers from ${nameOf(world, port.id)}. ${weighing.why}`, weighing, taskForceIds: outAt(state, side, target.id).map(each => each.id) })
   return true
 }
 
@@ -1399,6 +1446,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
     dayOfStations(state, world, side)
     dayOfHeavies(state, world, side)
     dayOfScreens(state, world, side)
+    dayOfOilers(state, world, side)
 
     // An operation to bring the American carriers out, when Japan has the carriers for one.
     if (side === 'japan') drawOut(state, world, missions)
@@ -1407,8 +1455,8 @@ export function dayOfTheatre(state: SimState, world: World): void {
     dayOfCarriers(state, world, side)
 
     // A carrier raid now and then, on the nearest of the enemy's airfields, or the Panama Canal's locks; before others, one
-    // that keeps the fleet out of a stocked fleet base of ours.
-    if (state.time - state.lastRaid[side] >= RAID_EVERY_SECONDS && !missions.some(mission => mission.kind === 'raid')) {
+    // that keeps the fleet out of a stocked fleet base of ours. His fleet in harbour comes first, whatever other carriers are out.
+    if (state.time - state.lastRaid[side] >= RAID_EVERY_SECONDS && !raidHarbour(state, world, side) && !missions.some(mission => mission.kind === 'raid')) {
       let best: { base: BaseState; weighed: number; reach: number; denies: boolean } | undefined
       const deniers = denying(state, world, side)
       for (const base of state.bases) {
@@ -1419,7 +1467,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
         // From the nearest base its carriers could stand off from it towards: one of ours may lie next door to a field that has been passed by.
         const port = basesNear(state, world, side, record.position).find(each => each.nmi >= RAID_STANDOFF_NMI * 1.5)
         const denies = deniers.has(base.id)
-        const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : shipsSeenIn(state, side, base) >= HARBOUR_RAID_SHIPS ? HARBOUR_RAID_WORTH : 1)
+        const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : 1)
         if (port && weighed !== undefined && port.nmi <= reach && (!best || (denies === best.denies ? weighed < best.weighed : denies))) best = { base, weighed, reach, denies }
       }
       if (best && raid(state, world, side, best.base, best.reach)) state.lastRaid[side] = state.time
@@ -1427,15 +1475,19 @@ export function dayOfTheatre(state: SimState, world: World): void {
   }
 }
 
-/** A carrier force strikes the base it stands off, once a day by daylight. */
-function strike(state: SimState, world: World, taskForce: TaskForce, baseId: string, nmi: number, what: BaseTarget): void {
+/**
+ * A carrier force strikes the base it stands off, once a day by daylight. What its carriers hold armed for ships that may
+ * be reported goes too (`planStrike` takes it): near an enemy field that is every bomber they have.
+ */
+export function strike(state: SimState, world: World, taskForce: TaskForce, baseId: string, nmi: number, what: BaseTarget): void {
   for (const id of taskForce.shipIds) {
     const parts: FlightPart[] = []
     let strikers = 0
+    const held = state.flights.filter(flight => isHeld(flight) && 'shipId' in flight.home && flight.home.shipId === id).flatMap(flight => flight.parts)
     for (const squadron of state.squadrons) {
       if (!('shipId' in squadron.home) || squadron.home.shipId !== id) continue
       const aircraft = world.data.aircraft[squadron.aircraft]
-      const ready = available(state, squadron)
+      const ready = available(state, squadron) + held.reduce((sum, part) => sum + (part.squadronId === squadron.id ? part.count : 0), 0)
       if (!aircraft || ready <= 0 || aircraft.radiusNmi < nmi) continue
       if (aircraft.bombs || aircraft.torpedo) {
         if (aircraft.role === 'fighter') continue
@@ -1748,7 +1800,12 @@ export function hourOfMissions(state: SimState, world: World): void {
       }
       const early = mission.on !== undefined && state.time < mission.on - ((RAID_WAIT_NMI - RAID_STANDOFF_NMI) / RAID_KNOTS) * 3600
       const off = early && homeAt ? Math.max(RAID_STANDOFF_NMI, Math.min(RAID_WAIT_NMI, distanceNmi(record.position, homeAt) * 0.8)) : RAID_STANDOFF_NMI
-      const stand = standOff(world, target.id, mission.home, off)
+      const stand = standClear(state, world, side, target.id, mission.home, off)
+      if (!stand) {
+        tellPullingOut(state, world, taskForce, target.id, 'submarines have torpedoed our ships wherever it might stand')
+        goHome(mission.home)
+        continue
+      }
       if (distanceNmi(taskForce.position, stand) > 15 && taskForce.route.length > 0 && distanceNmi(taskForce.route.at(-1) as Position, stand) > 15) taskForce.route = []
       if (!make(stand, 15)) continue
       keepWay(state, world, taskForce, stand, record.position, mission.home)

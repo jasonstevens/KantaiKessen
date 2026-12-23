@@ -66,6 +66,8 @@ export type FlightPhase =
 export interface FlightPart {
   squadronId: number
   count: number
+  /** What aircraft flying from a field that can carry a torpedo have on for ships (`torpedoStock.ts`); unset for any other. */
+  arms?: 'bombs' | 'torpedoes'
 }
 
 /** What bombers are armed with: torpedoes and armour-piercing bombs for ships at sea, or bombs for a target on land. */

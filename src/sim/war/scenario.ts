@@ -59,7 +59,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     flotillas: [],
     staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false },
     airPool: { allies: 0, japan: 0 },
-    lastRaid: { allies: 0, japan: 0 },
+    lastRaid: { allies: start, japan: start },
     squadrons: [],
     flights: [],
     airActions: [],

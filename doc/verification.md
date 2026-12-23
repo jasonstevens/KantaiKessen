@@ -1675,6 +1675,35 @@ The opening, 300 days from 8 June 1942 and 100 from 8 December 1941; before is m
 | Capital ships lost: before | 0, 0 | 2, 0 | 1, 3 | 0, 0 | 1, 1 | 3, 0 |
 | After | 0, 0 | 0, 4 | 3, 1 | 0, 0 | 0, 1 | 2, 0 |
 
+### The fleet in harbour (23 and 24 December 2026)
+
+What was built is in `doc/ai.md`: raids on a fleet in harbour, no carriers far forward alone, water where ships were torpedoed, and an oiler where the
+carriers lie. On the way three faults came out that had kept every such raid from happening since the staff was written:
+
+- The time of the last raid began at 0, which is 1970, and the war's clock runs below it. No carrier raid by the fortnightly rule was ever ordered.
+- Near an enemy field a carrier holds all its bombers armed for ships at sea. The raid's strike counted only those standing by, so nothing flew.
+- No oiler followed the fleet. Ten carriers lay at Nouméa from April to September 1944 with none, while a dozen oilers lay at Pearl Harbor.
+
+One war each, before (`f76b756f`) and after (`3609974c`, before main's home trade and scuttling were merged). These are single seeds, and show faults, not balance.
+
+| | June 1, before | after | June 2, before | after | December 1, before | after |
+| --- | --- | --- | --- | --- | --- | --- |
+| Strikes by carriers on carrier forces | 0 | 10 | 4 | 5 | 3 | 1 |
+| Bases taken by the end of 1943 (history 21) | 12 | 16 | 12 | 15 | 6 | 17 |
+| By June 1944 (32) | 20 | 23 | 18 | 23 | 21 | 24 |
+| By the end of 1944 (42) | 27 | 30 | 30 | 31 | 32 | 35 |
+| Held at the end | 16 | 29 | 24 | 29 | 32 | 35 |
+| Median days late | 12 | 17 | 9 | 15 | 38 | 7 |
+| Fleet and light carriers lost, Allies and Japan | 2 and 2 | 10 and 3 | 9 and 4 | 11 and 4 | 7 and 1 | 8 and 10 |
+| Battleships lost, Allies and Japan | 0 and 0 | 1 and 3 | 1 and 5 | 1 and 7 | 2 and 4 | 2 and 3 |
+
+The Allies raid Truk every few weeks from mid 1943, with nine carriers in February 1944 in one June war and ten in May in the December one.
+At Truk itself the raids sank Kaga, Hiryu and Ryuho in the December war, Mogami in one June war and Ryuho in the other. **Still wrong:**
+
+- **Too many Allied carriers are lost**, ten and eleven in the June wars against history's five to the end of 1944, most to submarines. They are lost on raids or
+  coming home from them, about a third of them alone with a few destroyers.
+- **They go back every fortnight**, fifteen times or more in a war, whatever the last one found.
+
 ### Submarines against fast forces (23 December 2026)
 
 In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart
@@ -2163,6 +2192,126 @@ sources (334.5 miles, 96 of it track) than the design had it. `scripts/fightBenc
 
 Processor time for `scripts/headless.ts`, seed 1, the mean of three each: 4 days from December 1941 29.4 seconds before and 27.9 after; 6 days from
 June 1942 29.7 and 30.0. The 150-day wars took 613 to 661 seconds before and 601 to 645 after. The marches cost nothing that shows.
+### Small warships lost early (23 December 2026)
+
+In wars from 8 December 1941 the Allies lose 15 to 28 destroyers and escorts in the first month. History's ledger has six warships of every kind to
+8 January. Every Allied warship lost in the first 70 days of seeds 1 to 4 was looked at: what sank it, on what errand, and what the staff believed.
+A watcher outside the repository took the figures, played on main at 298376c8 and on this branch.
+
+**The ledger is right.** It was read against Wikipedia's lists of shipwrecks for December 1941 (to the 19th), January (to about the 18th) and
+February 1942 (to the 16th). No destroyer, cruiser or submarine is missing. Those lists also have gunboats, minesweepers, sloops and minelayers (Penguin, Bittern, Peterel,
+Prins van Oranje and others), which the game has on neither side and so doesn't count as lost on either.
+
+**What the ships were doing, and what sank them** (before; 169 ships in four wars):
+
+| Errand | Lost | From the air | By submarine | Other |
+| --- | --- | --- | --- | --- |
+| Night force off a contested base | 51 | 43 | 3 | 5 scuttled in a fallen port |
+| Escort to a supply convoy, to the Philippines or Malaya | 35 | 32 | 3 | |
+| Moved to a station, sent after a contact, or standing by a cripple | 22 | 16 | 6 | |
+| Fled a port as it fell | 20 | 19 | | 1 by gunfire |
+| On passage as the war opened | 18 | 14 | 3 | 1 foundered |
+| Joining a landing or a relief | 12 | 7 | 3 | 2 scuttled in a fallen port |
+| Submarines on patrol | 6 | 1 | | 5 depth-charged |
+| A supply run by night, or an interception | 5 | 3 | 2 | |
+
+Aircraft sank 135 of the 169, 125 of them with torpedoes, and nearly all by day. Guns sank one. The aircraft came from Formosa, Saigon and the
+fields Japan had just taken (Miri, Legaspi, Aparri, Lingayen, Davao). 41 of the 169 were in a force led by a crippled ship.
+
+**The rules behind them:**
+
+- *Land bombers always take torpedoes.* `weaponOf` (`air/height.ts`) gives a level bomber that can carry a torpedo one against any ship under way, and
+  the air staff sends all it has at a lone destroyer. In seeds 3 and 4 Japan's land aircraft dropped 4,662 torpedoes at ships and hit with 643. The attacks in
+  `simulation/carrier-battles-record.md` on Tenedos, Marblehead and Houston, Exeter's force, Crace and Langley were made with bombs, and
+  the first, third and fourth hit nothing.
+- *The run home from a night's work isn't weighed.* `sendBarrier` (`ai/contest.ts`) weighs a night force for the hours it lies off the base, to dawn.
+  `nightHours` and `dayAir` allow for fields within 170 miles, while bombers are believed to reach 400 to 700. 32 of the 51 were lost retiring.
+- *Convoys sail for ports about to fall and aren't turned back* (`logistics/convoy.ts`): a convoy from Sydney for Lingayen, and one from Puget Sound for Cagayan.
+- *Ships stay in a port until it falls* (`ai/stations.ts`), then sail at once, by day, for the nearest other (`capture`, `land/invasion.ts`).
+- *Forces at sea as the war opens, and escorts joining a landing, aren't weighed* (`ai/theatre.ts`).
+
+**What those ships did.** The Asiatic Fleet's destroyers were mostly in the Indies from the first day, on picket and escort work, and lost none before Peary on 19 February.
+Scout and Thanet left Hong Kong on 8 December and were at Singapore on the 13th. Express and Dragon escorted convoys to Singapore through January and
+survived it. (Wikipedia, the page of each.)
+
+**Mended**, both Claude's calls:
+
+- *Fighters nobody sent.* The weighing took any dozen fighters ashore whose radius reached a place as cover for warships there. The air staff flies
+  patrols over its own fields and over landings and reliefs, never over warships by themselves. They now have that cover only within 25 miles of the
+  fighters' field (`ai/risk.ts`). Landings are weighed as before, and both sides alike.
+- *The Pensacola convoy* was bound for Manila, and was lost in all four wars. It was ordered to Suva on the news of Pearl Harbor (Wikipedia, "Pensacola Convoy"), and now makes for it.
+
+Putting Scout and Thanet at sea as the war opened was tried and taken out: they were still in port then, and were sunk off the harbour within the day.
+
+**Before and after** (Allied and Japanese warships lost):
+
+| War | Before | After |
+| --- | --- | --- |
+| December, seed 1, 70 days | 42 and 16 | 42 and 17 |
+| December, seed 2 | 39 and 8 | 48 and 16 |
+| December, seed 3 | 49 and 13 | 52 and 13 |
+| December, seed 4 | 39 and 19 | 39 and 16 |
+| June 1942, seed 1, 100 days | 8 and 4 | 6 and 3 |
+| June 1942, seed 2 | 13 and 6 | 8 and 9 |
+
+**The mends don't bring the losses down**: 169 before, 181 after. Pensacola is saved in all four wars. Night forces lost otherwise than retiring went from 19 to 15, and
+retiring from 32 to 35. A force that no longer lies off by day goes home by day under the same bombers.
+
+**What the torpedoes are worth.** Seeds 1 and 2 were played once more, on this branch, with every land-based level bomber of both sides carrying bombs
+and never torpedoes against ships under way. That was an experiment and isn't in the game. The Allies lost 34 and 24 warships instead of 42 and 48, and Japan 24 and 14
+instead of 17 and 16. Allied destroyers and escorts lost in the first month were 13 and 12. Torpedoes against everything are the largest single cause found. The rest is still
+several times history's, and comes from where the ships are sent and kept: 17 of those 58 were scuttled in a port as it fell.
+
+**Built since (24 December 2026):** torpedoes for land bombers by the stock at their field and the worth of the target (`simulation/air.md`, "Torpedoes ashore"), and
+the way out and the run home weighed with a night force's hours off the base (`theatre-staff-design.md`, 3.6). Neither was tuned to the losses.
+
+Allied and Japanese warships lost, before (main with Japan's home trade, f7e72afe) and after (that, with this section's mends too):
+
+| War | Before | After |
+| --- | --- | --- |
+| December, seed 1, 70 days | 37 and 16 | 25 and 23 |
+| December, seed 2 | 57 and 15 | 24 and 35 |
+| December, seed 3 | 43 and 19 | 23 and 11 |
+| December, seed 4 | 41 and 16 | 32 and 7 |
+| December, seed 5 | 54 and 14 | 22 and 19 |
+| December, seed 6 | 44 and 22 | 24 and 12 |
+| **December, all six** | **276 and 102** | **150 and 107** |
+| June 1942, seed 1, 100 days | 11 and 9 | 3 and 6 |
+| June 1942, seed 2 | 10 and 6 | 7 and 7 |
+| June 1942, seed 3 | 15 and 15 | 1 and 13 |
+| **June, all three** | **36 and 30** | **11 and 26** |
+
+- Allied destroyers and escorts lost in the first month: 21 a war before, 10 after. The Asiatic Fleet lost none in it.
+- Torpedoes dropped at ships by Japan's aircraft ashore in the six December wars: 12,064 before (1,789 hits), 756 after (159). By the Allies', 736 and 116.
+- Japan's bombers from height now hit with 712 of 40,642 aircraft-attacks, one in 57; in the recorded attacks it was 4 of 225, one in 56.
+- Night forces lost: 83 before, 54 after, of which 42 and 26 retiring.
+
+- The air benches, 30 seeds: only the two with torpedo-carrying land aircraft move. At Midway Japan loses 2.97 carriers a seed (3.23) and the United States 0.40 (0.30);
+  the first build, which kept Midway's dive bombers waiting two hours for the B-26s' torpedoes, had 2.13 and 0.97. Coral Sea, 8 May: 0.57 American (0.47) and 0.10 Japanese (0.10). Java Sea is the same to the shell.
+
+**What still sinks the small ships.** The 108 destroyers and escorts of the six December wars after:
+
+| How | Before | After |
+| --- | --- | --- |
+| Under repair in a port as it fell | 6 | 35 |
+| At sea from a port that had fallen | 24 | 17 |
+| Standing by another ship that was crippled | 29 | 14 |
+| Crippled, and lost afterwards | 15 | 8 |
+| Night forces | 42 | 9 |
+| Convoys and escorts | 50 | 7 |
+| Off Pearl Harbor on day 0 | 5 | 5 |
+| Other | 32 | 13 |
+
+- *Scuttled as a port fell.* All 38 warships (35 of them small) were laid up "Under repair" with full oil: 27 at Manila or Subic Bay. `dock` (`logistics/supply.ts`) takes any damaged ship in hand at whatever port she reaches
+  until all of it is made good, 1 to 359 days, and `capture` (`land/invasion.ts`) scuttles whoever is laid up. More of them now, since bombs cripple where torpedoes sank.
+- *Off Pearl Harbor.* Ten minutes into the war Kido Butai's staff orders its whole strike, some 300 aircraft from 250 miles, at Task Force 1's destroyers and cruisers
+  seen south of Oahu. They find what is nearest the aim: Thresher and Litchfield, coming in. Nagumo flew no such strike, but had turned for home (from memory).
+- *Standing by.* The consorts of a manned ship that can't be towed wait up to 24 hours (3 with enemy ships near) and are not told of aircraft: `staffChoice` (`combat/disabled.ts`) looks for ships alone.
+
+**Recommended, not built:** a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
+where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
+convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her).
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:

@@ -13,7 +13,7 @@ import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { facing } from './ashore.ts'
 import { lightAt } from '../world/sky.ts'
-import { type Contest, contestFor, dayAir, goTo, nightAt, nightHours, pullsOut, tellPullingOut, wayBySea } from './contest.ts'
+import { type Contest, contestFor, dayAir, goTo, nightAt, nightHours, pullsOut, shortestWay, tellPullingOut, wayBySea } from './contest.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { addTypes, describeTypes, typesOfShips, weigh } from './risk.ts'
@@ -102,7 +102,7 @@ export function runTonight(state: SimState, world: World, contest: Contest): voi
   const ships = fit.map(each => each.ship)
   const out = state.taskForces.filter(each => each.side === side && each.mission !== undefined && each.mission.kind !== 'retire' && 'base' in each.mission && each.mission.base === base.id)
   const types = typesOfShips(world, ships)
-  const weighing = weigh(state, world, { side, at, from, arrive: eta, leave: eta + ON_THE_SPOT_SECONDS, ships: addTypes(types, typesOfShips(world, out.flatMap(each => each.shipIds.map(id => ({ id }))))), speedKnots: knots, risk })
+  const weighing = weigh(state, world, { side, at, from, way: shortestWay(world, from, at), arrive: eta, leave: eta + ON_THE_SPOT_SECONDS, ships: addTypes(types, typesOfShips(world, out.flatMap(each => each.shipIds.map(id => ({ id }))))), speedKnots: knots, risk })
   const to = nameOf(world, base.id)
   if (!allowed(state, side, 'run', base.id, weighing.go)) {
     holdPlan(state, world, side, 'run', base.id, `the run to ${to} tonight`, weighing)

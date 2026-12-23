@@ -6,7 +6,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfContests } from './contest.ts'
-import { dayOfScreens, dayOfStations, gatherHeavies, stationFor } from './stations.ts'
+import { dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, stationFor } from './stations.ts'
 import { fitShips } from './theatre.ts'
 
 const world = loadWorld()
@@ -180,6 +180,22 @@ describe('heavy ships in port without a screen', () => {
       // Those on their way are waited for.
       dayOfScreens(state, world, side)
       expect(screens(state)).toHaveLength(1)
+    }
+  })
+
+  it('are sent an oiler for each group of carriers that has none, on both sides, but not from a port that needs its own', () => {
+    for (const [side, far, near] of [['japan', 'kobe', 'truk'], ['allies', 'pearl-harbor', 'noumea']] as const) {
+      const state = lying(side, { [near]: [['fleetCarrier', 2]], [far]: [['oiler', 3]] })
+      for (const base of state.bases) base.shipping = {}
+      dayOfOilers(state, world, side)
+      expect(screens(state)).toEqual([[near, 'oiler']])
+      // One on its way is counted: a single group wants no more.
+      dayOfOilers(state, world, side)
+      expect(screens(state)).toHaveLength(1)
+      const kept = lying(side, { [near]: [['fleetCarrier', 2]], [far]: [['fleetCarrier', 2], ['oiler', 1]] })
+      for (const base of kept.bases) base.shipping = {}
+      dayOfOilers(kept, world, side)
+      expect(screens(kept)).toEqual([])
     }
   })
 

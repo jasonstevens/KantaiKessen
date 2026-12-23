@@ -932,6 +932,8 @@ or protected tanks, as TAIC found.
   figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
   Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
   placeholders copied from the American one of 1941.
+- **Torpedoes ashore** (`airfield.torpedoes` on 13 bases, `ashore` in Japan's `airPractice/`, 23 December 2026): the attacks
+  they are taken from, and what is judgement, are in `doc/simulation/air.md`, "Torpedoes ashore".
 - **How each navy massed its carriers** (`carrierPractice/`, 8 files, 23 December 2026): one file a navy and date. How many
   went in one force and together, from Wikipedia's orders of battle and articles on the battles, read that day and named in each file.
   Judgement or memory, marked in the notes: the day of Japan's change of 1944, that American groups of two held to November

@@ -91,6 +91,9 @@ const WARNING_OFF_NMI = 400
 const WARNING_KNOTS = 16
 const BARRIER_ODDS = 1
 const BARRIER_LEAST = 0.67
+/** What oil a force must have to run home at speed, over the straight distance, and how near its port it stops running (judgement). */
+const RUN_HOME_MARGIN = 1.5
+const RUN_HOME_TO_NMI = 10
 const BARRIER_OUT_SECONDS = 4 * SECONDS_PER_DAY
 /** Forces for a barrier come from no further than a station does. */
 export const STATION_FROM_NMI = 700
@@ -265,21 +268,57 @@ export function goTo(world: World, taskForce: TaskForce, to: Position, within: n
   return false
 }
 
+/** Whether his aircraft ashore are believed to come at ships at a place by day: near a field of his, or as far off as those seen to sink ships reach. */
+export function underHisAir(state: SimState, world: World, side: Side, position: Position): boolean {
+  let near = 0
+  for (const { base, aircraft, strikers } of fieldsInUse(state, side)) {
+    const field = world.data.bases[base.id]?.position
+    const nmi = field ? distanceNmi(field, position) : Infinity
+    near += nmi <= DAY_DANGER_NMI ? aircraft : nmi <= (strikers?.reachNmi ?? 0) ? (strikers?.aircraft ?? 0) : 0
+  }
+  return near >= HOLDS_THE_DAY
+}
+
+/**
+ * A force done off a base runs for home at the speed it was sent at while his bombers are believed to reach it, and is
+ * handed over to go home at its ease once clear of them, or where it has not the oil to run. Returns whether it runs.
+ */
+function runsHome(state: SimState, world: World, taskForce: TaskForce, home: string, knots: number): boolean {
+  const to = state.bases.some(each => each.id === home && each.side === taskForce.side) ? world.data.bases[home]?.position : undefined
+  if (!to || taskForce.tows?.length || !underHisAir(state, world, taskForce.side, taskForce.position)) return false
+  const nmi = distanceNmi(taskForce.position, to)
+  const index = shipsById(state)
+  const oil = taskForce.shipIds.every(id => {
+    const [ship, shipClass] = [index.get(id), classOf(world.data, id)]
+    return !ship || ship.sunk || !shipClass || rangeNmi(shipClass, ship.fuelTons, knots) >= nmi * RUN_HOME_MARGIN
+  })
+  return oil && nmi > RUN_HOME_TO_NMI && (goTo(world, taskForce, to, RUN_HOME_TO_NMI, knots) || taskForce.route.length > 0)
+}
+
 /** An hour of a barrier or covering force's work. Returns why it goes home, where it does: '' when it is simply done. */
 export function hourOffBase(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'cover' }>): string | undefined {
   const { side } = taskForce
   const base = state.bases.find(each => each.id === mission.base)
   const at = world.data.bases[mission.base]?.position
-  if (!base || !at || state.time >= mission.until) return ''
+  if (!base || !at) return ''
+  const knots = Math.max(BARRIER_KNOTS, Math.min(NIGHT_KNOTS, (maxSpeedKnots(world.data, taskForce) ?? BARRIER_KNOTS) - 2))
+  if (state.time >= mission.until) return runsHome(state, world, taskForce, mission.home, knots) ? undefined : ''
   if (mission.kind === 'cover' && !landingOn(state, side, mission.base)) mission.until = Math.min(mission.until, state.time + COVER_AFTER_SECONDS)
   if (mission.kind === 'barrier') {
     const index = shipsById(state)
-    if (taskForce.shipIds.some(id => (index.get(id)?.fuelTons ?? 0) < (classOf(world.data, id)?.fuel.tons ?? 0) * BARRIER_HOME_BELOW_FUEL)) return ''
+    if (taskForce.shipIds.some(id => (index.get(id)?.fuelTons ?? 0) < (classOf(world.data, id)?.fuel.tons ?? 0) * BARRIER_HOME_BELOW_FUEL)) {
+      mission.until = state.time
+      return runsHome(state, world, taskForce, mission.home, knots) ? undefined : ''
+    }
   }
   const why = pullsOut(state, world, taskForce, mission)
-  if (why !== undefined) return why
+  if (why !== undefined) {
+    if (!runsHome(state, world, taskForce, mission.home, knots)) return why
+    mission.until = state.time
+    tellPullingOut(state, world, taskForce, mission.base, why)
+    return undefined
+  }
   const bearing = mission.bearing ?? bearingOfEnemy(state, world, side, at)
-  const knots = Math.max(BARRIER_KNOTS, Math.min(NIGHT_KNOTS, (maxSpeedKnots(world.data, taskForce) ?? BARRIER_KNOTS) - 2))
   const night = lightAt(state.time, at).daylight < 0.5
   const nmi = distanceNmi(taskForce.position, at)
   const steady = (to: Position): number => cruise(state, world, taskForce, (distanceNmi(taskForce.position, to) + distanceNmi(to, world.data.bases[mission.home]?.position ?? to)) * 1.15, 18)
@@ -414,19 +453,30 @@ function sendBarrier(state: SimState, world: World, side: Side, base: BaseState,
     if (ships.length === 0) continue
     if (passesGuns(state, world, side, from, base, ships)) continue
     const speed = Math.max(knots, Math.min(24, ...ships.map(ship => (classOf(data, ship.id)?.machinery.maxSpeedKnots ?? 24) - 2)))
-    const arrive = state.time + (straight / speed) * 3600
+    // By sea it can be far longer: Maizuru to Osaka is round half of Honshu.
+    const way = shortestWay(world, from, at)
+    if (!way || lengthOf(way) / speed > Math.max(straight / speed, expected.hours - 1) + 0.5) continue
+    const arrive = state.time + (lengthOf(way) / speed) * 3600
     const { dawn } = nightAt(arrive, at)
     // Where it would lie off by day within reach of his ship-killers and nobody's cover, it is out for the one night.
     const waits = weigh(state, world, { side, at: standOff(world, base.id, port.id, WAIT_NMI), from: standOff(world, base.id, port.id, WAIT_NMI), arrive: dawn, leave: dawn + SECONDS_PER_DAY / 2, ships: typesOfShips(world, ships), speedKnots: speed, risk: 'low' })
-    const until = waits.wantsAir ? Math.min(expected.until, dawn) : expected.until
     const out = state.taskForces.filter(each => each.side === side && each.mission !== undefined && each.mission.kind !== 'retire' && 'base' in each.mission && each.mission.base === base.id).flatMap(each => each.shipIds.map(id => ({ id })))
-    const weighing = weigh(state, world, { side, at, from, arrive, leave: Math.max(arrive, dawn), ships: addTypes(typesOfShips(world, ships), typesOfShips(world, out)), speedKnots: speed, risk })
+    const going = { side, at, from, way, arrive, ships: addTypes(typesOfShips(world, ships), typesOfShips(world, out)), speedKnots: speed, risk }
+    // The way out and the run home count by day as far as his bombers are believed to reach. Where to stay till dawn would
+    // leave too much of the run home for daylight, it leaves so much sooner, if that is worth going in for.
+    let leave = Math.max(arrive, dawn)
+    let weighing = weigh(state, world, { ...going, leave })
+    for (let sooner = leave - 3600; weighing.wantsAir && !weighing.wantsShips && sooner >= arrive + ONE_NIGHT_SECONDS; sooner -= 3600) {
+      const other = weigh(state, world, { ...going, leave: sooner })
+      if (!other.go) continue
+      weighing = other
+      leave = sooner
+    }
+    const until = waits.wantsAir || leave < dawn ? Math.min(expected.until, leave) : expected.until
     if (!allowed(state, side, 'barrier', base.id, weighing.go)) {
       holdPlan(state, world, side, 'barrier', base.id, `the force to meet ${expected.what} off ${nameOf(world, base.id)}`, weighing)
       return false
     }
-    // By sea it can be far longer: Maizuru to Osaka is round half of Honshu.
-    if (wayBySea(world, from, at) / speed > Math.max(straight / speed, expected.hours - 1) + 0.5) continue
     const force = formTaskForce(state, world, side, port.id, ships, `${nameOf(world, base.id)} night force`)
     if (typeof force === 'string') continue
     order(state, world, force, { kind: 'barrier', base: base.id, home: port.id, until: until, ...(expected.bearing !== undefined && { bearing: expected.bearing }) }, `The staff has sent a force from ${nameOf(world, port.id)} to meet ${expected.what} off ${nameOf(world, base.id)}.`)

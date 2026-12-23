@@ -115,12 +115,12 @@
         "lon": -175
       },
       "speedKnots": 10,
-      "boundFor": "manila",
+      "boundFor": "suva",
       "ships": [
         "pensacola"
       ],
       "fix": "estimated",
-      "notes": "Pensacola escorting the transports and freighters from Pearl Harbor (sailed 29 November) for Manila by the southern route. The convoy crossed the Equator on 5 December, was diverted to Suva, which it reached on 12 December, and went on to Brisbane (22 December). No fix was found: placed about three-quarters of the way along the direct track from Pearl Harbor to Suva, two days at about 10 knots beyond the Equator."
+      "notes": "Pensacola escorting the transports and freighters from Pearl Harbor (sailed 29 November) for Manila by the southern route. The convoy crossed the Equator on 5 December, was diverted to Suva, which it reached on 12 December, and went on to Brisbane (22 December). No fix was found: placed about three-quarters of the way along the direct track from Pearl Harbor to Suva, two days at about 10 knots beyond the Equator. Bound for Suva and not Manila: when news of Pearl Harbor reached her she was ordered to put in there while her destination was debated (Wikipedia, \"Pensacola Convoy\"), and nothing else in the war would turn her back."
     },
     {
       "name": "Louisville and transports from Tarakan",

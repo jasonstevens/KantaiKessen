@@ -85,6 +85,14 @@
         "surface": "grass",
         "fix": "estimated"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "britain",
+        "from": "1941-12-01",
+        "count": 27,
+        "fix": "estimated"
+      }
     ]
   },
   "oil": {
@@ -209,7 +217,8 @@
     "Still from memory, with no source found: its oil (a round figure): UNSURE.",
     "Ground: Wikipedia, \"Battle of Singapore\" (https://en.wikipedia.org/wiki/Battle_of_Singapore), opened 22 December 2026: its north-west shore mostly mangrove swamp and jungle, cut by rivers and creeks.",
     "Water: Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), read 23 December 2026: the island was dependent on reservoirs at Gunong Pulai in Johore and on its own three; after Gunong Pulai was lost on 27 January it lived on the island's, which lie in the middle of it outside the town.",
+    "Air Vice-Marshal Sir Paul Maltby's despatch (Supplement to the London Gazette, 38216, 26 February 1948; https://www.ibiblio.org/hyperwar/UN/UK/LondonGazette/38216.pdf), paras 87 to 88 and appendix: Nos. 36 and 100 Torpedo/Bomber Squadrons at Seletar, 12 and 15 Vildebeests.",
     "United States Strategic Bombing Survey, Report 54, \"The War Against Japanese Transportation, 1941-1945\" (https://archive.org/details/waragainstjapane54unit), Figure 18: the East Indies sent 803,000 tons of bauxite in 1943 and Malaya 173,000 of iron ore, with rubber and tin; 1943 was the first whole year they were Japan's."
   ],
-  "notes": "Its light anti-aircraft guns (one regiment, less a battery) are not counted in the despatches and are left out. The Sphinx Battery's Mark XXIV guns are entered as Mark VII, though they reached 24,500 yards. How the fields were surfaced was not found: grass, as estimated."
+  "notes": "Its light anti-aircraft guns (one regiment, less a battery) are not counted in the despatches and are left out. The Sphinx Battery's Mark XXIV guns are entered as Mark VII, though they reached 24,500 yards. How the fields were surfaced was not found: grass, as estimated. Its torpedoes are judgement: one to each Vildebeest."
 }

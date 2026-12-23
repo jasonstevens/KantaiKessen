@@ -1,3 +1,4 @@
+import { CAP_COVER_NMI } from '../air/attack.ts'
 import { COVER_BEACH_NMI } from '../air/staff.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import type { ShipType } from '../data/schema.ts'
@@ -253,6 +254,9 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
   // he is believed to have there, in full where they are as many as a carrier's; those seen to sink ships are only some of them. Its ships go home empty, and are not counted.
   let onWay = 0
   const lift = (Object.keys(proposal.ships) as ShipType[]).some(type => TRANSPORTS.has(type) && (proposal.ships[type] as number) > 0)
+  // Fighters ashore are sent over a landing or a relief at its beach (`air/staff.ts`), and over no warships by themselves: those
+  // have cover only where they lie under a field's own patrol.
+  const coverFrom = lift ? Infinity : CAP_COVER_NMI
   const most = new Map<string, number>()
   const stay = (proposal.carrierFighters ?? 0) * FIGHTERS_STAY
   const withCarriers = (Object.keys(proposal.ships) as ShipType[]).some(type => CARRIERS.has(type) && (proposal.ships[type] as number) > 0)
@@ -282,7 +286,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
     if (share === 0 || there < HOLDS_THE_DAY) continue
     // Its own fighters are cover where they leave too few to hold the day, on the way there as much as at the place.
     const itsOwn = stay > 0 && killers - stay < HOLDS_THE_DAY
-    if (coveredByFighters(state, world, side, position, Infinity, there)) {
+    if (coveredByFighters(state, world, side, position, coverFrom, there)) {
       if (lift && !itsOwn && time < arrive && distanceNmi(position, at) > COVER_BEACH_NMI) onWay += share * Math.min(1, there / CARRIER_AIRCRAFT)
       continue
     }
@@ -336,7 +340,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
   const theirs = worst.worth + ashore
   const aircraft = [...most.values()].reduce((sum, count) => sum + count, 0)
   const enough = ours >= theirs * NEED[risk]
-  const covered = aircraft < HOLDS_THE_DAY || coveredByFighters(state, world, side, at, Infinity, aircraft)
+  const covered = aircraft < HOLDS_THE_DAY || coveredByFighters(state, world, side, at, coverFrom, aircraft)
   // Cover over the place is cover close by; what lies further off along the way must have its own.
   if (covered) bare.close = 0
   const bareHours = bare.close + bare.far + onWay

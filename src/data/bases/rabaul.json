@@ -64,6 +64,26 @@
         "runways": 1,
         "fix": "estimated"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "japan",
+        "from": "1942-05-07",
+        "count": 12,
+        "fix": "recorded"
+      },
+      {
+        "navy": "japan",
+        "from": "1942-08-08",
+        "count": 26,
+        "fix": "recorded"
+      },
+      {
+        "navy": "japan",
+        "from": "1943-01-29",
+        "count": 32,
+        "fix": "recorded"
+      }
     ]
   },
   "guns": [
@@ -128,7 +148,9 @@
     "J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II), pp. 230 and 312 (https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-16.html): 367 anti-aircraft guns (192 the army's, 175 the navy's) from 13.2 mm to 12.7 cm and 43 coast guns up to 15 cm at its strongest; four all-weather fields, Lakunai, Vunakanau, Rapopo and Tobera.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 4, p. 313 (https://www.ibiblio.org/hyperwar/AAF/IV/AAF-IV-10.html), and H. I. Shaw and D. T. Kane, Isolation of Rabaul (History of U.S. Marine Corps Operations in World War II, vol. 2), pp. 487 and 537: the same counts, and eleven radar sets in the Rabaul and Kavieng area seeing up to 90 miles, with as many smaller ones to 72.",
     "S. Milner, Victory in Papua (US Army in World War II), p. 7 (https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/USA-P-Papua-1.html): the landing in the night of 22 January 1942.",
-    "Ground: Wikipedia, \"Neutralisation of Rabaul\" (https://en.wikipedia.org/wiki/Neutralisation_of_Rabaul), opened 22 December 2026: heavily fortified, with many kilometres of tunnel (counted from November 1943: mine)."
+    "Ground: Wikipedia, \"Neutralisation of Rabaul\" (https://en.wikipedia.org/wiki/Neutralisation_of_Rabaul), opened 22 December 2026: heavily fortified, with many kilometres of tunnel (counted from November 1943: mine).",
+    "Wikipedia, \"4th Air Group\" (https://en.wikipedia.org/wiki/4th_Air_Group): no aerial torpedoes yet at Rabaul on 20 February 1942; a torpedo attack by 12 on 7 May and by 26 on 8 August.",
+    "Wikipedia, \"Battle of Rennell Island\" (https://en.wikipedia.org/wiki/Battle_of_Rennell_Island): 32 bombers from Rabaul with torpedoes on 29 January 1943."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 800 metres off, at the nearest open water. Only totals are on record for its guns: the source's words are \"367 antiaircraft weapons\", from 13.2 mm to 12.7 cm, and \"43 coast defense guns\" up to 150 mm. The split by kind, and mid-1943 as their day, are my estimate. The Japanese radar cannot be entered: the war gives a base's radar to whoever holds it. Rapopo's and Tobera's opening days are my estimate; Keravat, never fully working, is left out."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 800 metres off, at the nearest open water. Only totals are on record for its guns: the source's words are \"367 antiaircraft weapons\", from 13.2 mm to 12.7 cm, and \"43 coast defense guns\" up to 150 mm. The split by kind, and mid-1943 as their day, are my estimate. The Japanese radar cannot be entered: the war gives a base's radar to whoever holds it. Rapopo's and Tobera's opening days are my estimate; Keravat, never fully working, is left out. Its torpedoes are the most each recorded attack took out, from that day."
 }
