@@ -19,8 +19,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Quality (G62)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMS Quality\" (uboat.net/allies/warships/ship/4500.html): commissioned 7 September 1942; Operation Torch; convoy WS 26 to the Cape in February 1943, in the Atlantic again by August; arrived at Bombay with HMS Battler from Aden on 26 October 1943; left Bombay 16 November for Kilindini and Aden, back at Trincomalee 22 December 1943; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 8 October 1945.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943, read 23 December 2026."
   ],
-  "notes": "Out of the chart from 16 November to 22 December 1943. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Bombay on 26 October 1943, the day she arrived with Battler (the Eastern Fleet's war diary). Out of the chart from 16 November to 22 December 1943. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }
