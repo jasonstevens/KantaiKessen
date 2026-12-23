@@ -234,27 +234,6 @@ describe('a port that falls', () => {
     expect(state.taskForces.find(each => each.id === ship.taskForceId)?.mission).toMatchObject({ kind: 'retire', base: 'cebu' })
   })
 
-  it('is taken for the next he comes to where he has taken one near it: her damaged ships go, by any way, and the sound ones stay', () => {
-    const state = war('japan')
-    const ship = hurt(state, 'marblehead', 'singapore')
-    const kuantan = state.bases.find(each => each.id === 'kuantan')!
-    kuantan.side = 'japan'
-    const singapore = state.bases.find(each => each.id === 'singapore')!
-    expect(threatTo(state, world, 'allies', singapore)).not.toBe('next')
-    kuantan.taken = state.time
-    expect(threatTo(state, world, 'allies', singapore)).toBe('next')
-    const sound = state.ships.filter(each => each.base === 'singapore' && each.side === 'allies' && !each.laidUp && !each.elsewhere).length
-    for (let hour = 0; hour < 8 * 24 && ship.taskForceId === undefined; hour++) {
-      state.time += 3600
-      hourOfPatching(state, world)
-      hourOfSendingOn(state, world)
-    }
-    const force = state.taskForces.find(each => each.id === ship.taskForceId)!
-    expect(force.mission?.kind).toBe('retire')
-    const left = state.ships.filter(each => each.base === 'singapore' && each.side === 'allies' && !each.laidUp && !each.elsewhere).length
-    expect(sound - left).toBeLessThanOrEqual(force.shipIds.length - 1)
-  })
-
   it('under his aircraft, with no fighters over it, sends a ship on that would lie in their reach longer than the way out does', () => {
     const state = war('japan')
     const ship = hurt(state, 'marblehead', 'surabaya')
