@@ -5441,6 +5441,11 @@ button.what-if-toggle.chosen {
   margin: 0 0 8px;
 }
 
+.land-orders button:disabled,
+.by-land-road > button:disabled {
+  opacity: 0.4;
+}
+
 /* A garrison's three siege lines and the roads out of its base (`src/ui/panels/ByLand.tsx`): each line keeps its room when it is blank. */
 .siege-line {
   min-height: 1.35em;

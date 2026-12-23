@@ -1374,7 +1374,8 @@ One thing to try and not to keep without the user: `DUG_IN` at 3 for a garrison 
   prepared defence worth two to eight (3.6). Raising it would stall every landing of the war's opening, whose
   garrisons were not dug in like Iwo Jima's; doing it properly needs a measure of the work done at each base, which
   no data has.
-- **Surrender and prisoners.** A garrison that loses its base holds out (4.11); it never gives up.
+- **Surrender and prisoners.** Built 23 December 2026 (`overland-design.md`). As this was written, a garrison that lost its base held out (4.11)
+  and never gave up.
 - **Tides** at a reef, surf, the beach's slope, and weather at the beach.
 - **The guns of the men ashore.** `pressed` is all or nothing: there is no "Pistol Pete" shelling a field from the
   hills.

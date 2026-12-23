@@ -1,6 +1,5 @@
 import { formatTime } from '../../sim/core/clock.ts'
 import type { MarchView } from '../../sim/marchView.ts'
-import { formatNmi } from '../format.ts'
 import { tip, whyTip } from '../help/tip.ts'
 import { LAND_ORDERS } from './BaseStocks.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
@@ -16,6 +15,9 @@ interface MarchPanelProps {
 }
 
 const dayOf = (time: number): string => formatTime(time).split(',')[0] as string
+
+/** A day short enough for a tile's one line. */
+const shortDay = (time: number): string => dayOf(time).replace(/^(\d+ \w{3})\w*.*/, '$1')
 
 /** What an army on the road is doing, and what holds it up. */
 function doing(march: MarchView, time: number): string {
@@ -42,7 +44,7 @@ export function MarchPanel({ march, time, onTurn, onLandOrders, onBase, onClose 
       tiles={[
         { label: 'Men', value: (march.men ?? 0).toLocaleString('en-GB') },
         { label: 'Supplies', value: supplies < 0.1 ? 'None' : `${supplies < 1 ? 'Under 1' : Math.floor(supplies)} ${supplies < 2 ? 'day' : 'days'}` },
-        { label: 'There on', value: march.arrives === undefined ? (march.atWater ? 'At the water' : 'Halted') : dayOf(march.arrives), note: `${formatNmi(march.doneNmi ?? 0)} of ${formatNmi(march.nmi ?? 0)}` },
+        { label: 'There on', value: march.arrives === undefined ? (march.halted ? 'Halted' : 'Waiting') : shortDay(march.arrives), note: `${Math.round(march.doneNmi ?? 0)} of ${Math.round(march.nmi ?? 0)} nmi` },
       ]}
       onClose={onClose}
     >

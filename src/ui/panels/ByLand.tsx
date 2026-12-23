@@ -41,8 +41,7 @@ export function ByLand({ base, side, onMarch }: ByLandProps) {
                 <button
                   type="button"
                   aria-expanded={own ? picking : undefined}
-                  disabled={why !== undefined}
-                  {...(why ? whyTip('March', why) : tip(own ? 'March' : 'March back', { line: own ? 'Choose who goes. They take ten days of supplies with them.' : 'The men ashore go back the way they came.' }))}
+                  disabled={why !== undefined} {...(why ? whyTip('March', why) : tip(own ? 'March' : 'March back', { line: own ? 'Choose who goes. They take ten days of supplies with them.' : 'The men ashore go back the way they came.' }))}
                   onClick={() => {
                     if (!own) onMarch(road.to, [])
                     else setOpen(picking ? undefined : road.to)

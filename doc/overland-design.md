@@ -3,6 +3,9 @@
 Written 23 December 2026 by the overland designer (Claude Fable), on branch `overland-design`, for an Opus builder
 who will know only the repo and this document. A design, not a build: nothing in `src/` is changed by this branch.
 
+**Approved by the user on 23 December 2026: stage 1 only, with all the recommended choices of section 1. Built that day on branch
+`overland-marches`; section 17 says what differs.** Stages 2 to 4 are not built.
+
 What it covers, for either side: which bases are joined by land and how an army marches between them; what slows or
 stops it; how it is fed; what ships and aircraft can do to it and for it; how a garrison falls back to a stronger
 place or is taken off; when a garrison gives up, and what becomes of its men, guns, stores, ships and aircraft; which
@@ -1361,3 +1364,22 @@ on them.
 **From memory, not opened, and so in no figure:** that the Imperial Guards came down to Malaya by rail; the
 positions of the places in 3.10 that are not yet bases; the names of the rivers on roads where none is given in
 5.1.
+
+## 17. Stage 1 as built (23 December 2026)
+
+The measurements are in `doc/verification.md`, "By road". What differs from the text above, each Claude's call:
+
+- **The score.** 1.5 has a prisoner count as a man lost. The score counts only bases and ships, so prisoners are shown and change nothing.
+- **Roads and rivers** are as the opened sources gave them. Bangkok to Moulmein goes by Rahaeng, 334.5 miles with 96 of track.
+- **The order of a day:** armies march, the staff orders its men ashore, the fights are settled, garrisons give up.
+- **A submarine is no ship calling** for a garrison cut off.
+- **Bridges:** those on the road the enemy came by aren't blown, and only the first army to follow waits at the rivers.
+- **A beaten army on the road** with a strong enough garrison ahead to fall back on doesn't give up.
+- **An army that has beaten the enemy** goes on at once to the soonest aim a road leads to, not only where he fell back to; later men
+  follow at half his believed strength for thirty days.
+- **At the water** an army too weak alone waits for the men behind, and the boats serve the next.
+- **Formations of the same plan** are shipped behind an army up to 45 days ahead of their day, which is what brings Singapore its other divisions.
+- **Rule 7 weighs the strongest enemy believed at hand,** not the sum of guesses, each a thousand men a transport seen.
+- **A garrison marched out** is found gone after six days.
+- **Rule 6** also holds a formation where the enemy is ashore next door, but not for a place next door joined only by a foot track.
+- **Relief by road** doesn't count the enemy being gone to meet as a threat to the base it leaves.

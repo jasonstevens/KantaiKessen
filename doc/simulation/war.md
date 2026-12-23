@@ -21,6 +21,8 @@
   carrier, not a seaplane carrier.
 - **Merchant ships and transports** are unnamed, so history has no count of them here: "War" shows each side's
   losses with "Not on record" beside them, and they are not scored.
+- **Prisoners** (23 December 2026) are shown beside the score, each side's, and don't count in it: it counts bases and ships,
+  and no man lost otherwise counts either.
 - **What a side knows.** While the war goes on, a side's score counts only the enemy ships it saw go down (it
   had her force in sight). Once the war is over it counts them all.
 - **The result** is read from the score: 150 or more ahead of history is a decisive victory, 40 a victory,

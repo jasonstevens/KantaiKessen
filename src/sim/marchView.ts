@@ -73,6 +73,8 @@ export interface SiegeView {
   noSupplies?: SimTime
 }
 
+/** The mark of blown bridges stands this far along the road, clear of the base's own symbol. */
+const BLOWN_MARK_NMI = 35
 /** A road's line stops this far short of the water it ends at. */
 const CROSSING_GAP_NMI = 4
 
@@ -148,7 +150,7 @@ export function roadViews(state: SimState, world: World): RoadView[] {
     const route = world.data.landRoutes[id] as LandRoute
     const from = state.roads[id]?.blown.from
     const long = from === undefined ? [] : from === route.between[0] ? route.path : route.path.toReversed()
-    const at = between(long, 0, Math.min(8, route.nmi / 4)).at(-1)
+    const at = between(long, 0, Math.min(BLOWN_MARK_NMI, route.nmi / 3)).at(-1)
     return { id, pieces: piecesOf(route), ...(at && { blownAt: at }) }
   })
 }
