@@ -5481,10 +5481,6 @@ button.what-if-toggle.chosen {
   min-width: 92px;
 }
 
-.by-land-form {
-  grid-column: 1 / -1;
-}
-
 .by-land-left {
   min-height: 2.7em;
 }

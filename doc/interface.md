@@ -739,7 +739,7 @@ From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spe
   what holds it up, and "Halt", "Go on" and "Turn back". "Attack", "Hold" and "Leave to the staff" are for a crossing.
   Every button is always there, dimmed with its reason when it doesn't apply.
 - **"By land"** on a base's Garrison tab lists each base a road leads to, its holder, miles and days, and whether the bridges are
-  blown. "March" opens the formations to tick and says what is left; with all ticked it reads "Withdraw" and says the base will be
+  blown. "March" opens the formations to tick, below all the roads so that no button moves, and says what is left; with all ticked it reads "Withdraw" and says the base will be
   given up.
 - **Three lines** above it keep their room when blank: "Cut off", "Water cut" and "No supplies", each explained on hover.
 - **Alerts**, in "Bases and landings": an army has come before a base, a garrison has fallen back, bridges blown, water cut, a

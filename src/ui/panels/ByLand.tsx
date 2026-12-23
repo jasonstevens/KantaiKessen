@@ -23,6 +23,9 @@ export function ByLand({ base, side, onMarch }: ByLandProps) {
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set())
   const own = base.side === side
   const none = own ? base.garrison.length === 0 : (base.ashore?.men ?? 0) === 0
+  const going = base.garrison.filter(troops => ticked.has(troops.unitId))
+  const whole = going.length > 0 && going.length === base.garrison.length
+  const picked = own && !none ? base.roads.find(road => road.to === open && road.cannot === undefined) : undefined
   return (
     <>
       <h3>By land</h3>
@@ -31,8 +34,6 @@ export function ByLand({ base, side, onMarch }: ByLandProps) {
         <ul className="plain-list by-land">
           {base.roads.map(road => {
             const why = road.cannot ?? (none ? 'There is no one here to march.' : undefined)
-            const going = base.garrison.filter(troops => ticked.has(troops.unitId))
-            const whole = !own || (going.length > 0 && going.length === base.garrison.length)
             const picking = open === road.to && why === undefined
             return (
               <li key={road.to} className={why ? 'by-land-road cannot' : 'by-land-road'}>
@@ -50,39 +51,41 @@ export function ByLand({ base, side, onMarch }: ByLandProps) {
                 >
                   {own ? 'March' : 'March back'}
                 </button>
-                {picking && own && (
-                  <form
-                    className="panel-form by-land-form"
-                    aria-label={`March to ${road.name}`}
-                    onSubmit={event => {
-                      event.preventDefault()
-                      onMarch(road.to, going.map(troops => troops.unitId))
-                      setOpen(undefined)
-                    }}
-                  >
-                    {base.garrison.map(troops => (
-                      <label key={troops.unitId} className="check">
-                        <input
-                          type="checkbox"
-                          checked={ticked.has(troops.unitId)}
-                          onChange={event => {
-                            const next = new Set(ticked)
-                            if (event.target.checked) next.add(troops.unitId)
-                            else next.delete(troops.unitId)
-                            setTicked(next)
-                          }}
-                        />
-                        <span>{troops.name}: {men(troops.men)}</span>
-                      </label>
-                    ))}
-                    <p className="hint by-land-left">{leaving(base, road, going.reduce((sum, troops) => sum + troops.men, 0), whole)}</p>
-                    <button type="submit" className="primary" disabled={going.length === 0} {...whyTip('March', going.length === 0 && 'Tick who is to go.')}>{whole ? 'Withdraw' : 'March'}</button>
-                  </form>
-                )}
               </li>
             )
           })}
         </ul>
+      )}
+      {/* Below every road, so that opening it moves none of their buttons. */}
+      {picked && (
+        <form
+          className="panel-form by-land-form"
+          aria-label={`March to ${picked.name}`}
+          onSubmit={event => {
+            event.preventDefault()
+            onMarch(picked.to, going.map(troops => troops.unitId))
+            setOpen(undefined)
+          }}
+        >
+          <p className="by-land-name">March to {picked.name}</p>
+          {base.garrison.map(troops => (
+            <label key={troops.unitId} className="check">
+              <input
+                type="checkbox"
+                checked={ticked.has(troops.unitId)}
+                onChange={event => {
+                  const next = new Set(ticked)
+                  if (event.target.checked) next.add(troops.unitId)
+                  else next.delete(troops.unitId)
+                  setTicked(next)
+                }}
+              />
+              <span>{troops.name}: {men(troops.men)}</span>
+            </label>
+          ))}
+          <p className="hint by-land-left">{leaving(base, picked, going.reduce((sum, troops) => sum + troops.men, 0), whole)}</p>
+          <button type="submit" className="primary" disabled={going.length === 0} {...whyTip('March', going.length === 0 && 'Tick who is to go.')}>{whole ? 'Withdraw' : 'March'}</button>
+        </form>
       )}
     </>
   )

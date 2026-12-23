@@ -32,13 +32,13 @@ function malaya(): { state: SimState; army: Position } {
   state.marches = []
   state.time += 28 * SECONDS_PER_DAY
   const at = (id: string): BaseState => state.bases.find(base => base.id === id)!
-  at('port-swettenham').garrison = [{ unitId: '11th-indian-division', men: 9000 }, { unitId: '12th-indian-brigade', men: 3000 }]
-  at('kuantan').garrison = [{ unitId: '8th-indian-brigade', men: 6000 }]
+  at('port-swettenham').garrison = [{ unitId: '11th-indian-division', men: 9000 }]
+  at('kuantan').garrison = [{ unitId: '8th-indian-brigade', men: 6000 }, { unitId: '12th-indian-brigade', men: 3000 }]
   at('penang').side = 'japan'
   at('penang').garrison = [{ unitId: 'ija-5th-division', men: 15_000 }]
   at('penang').suppliesTons = 5000
   for (const base of ['port-swettenham', 'kuantan', 'singapore']) at(base).suppliesTons = 20_000
-  if (typeof startMarch(state, world, 'allies', 'kuantan', 'singapore', undefined, 1000) === 'string') throw new Error('No march.')
+  if (typeof startMarch(state, world, 'allies', 'kuantan', 'singapore', ['8th-indian-brigade'], 1000) === 'string') throw new Error('No march.')
   const [ours] = state.marches
   ours!.doneNmi = 60
   startMarch(state, world, 'japan', 'penang', 'port-swettenham', undefined, 500)
@@ -110,21 +110,28 @@ test('men march by road from a base, and an army on the road is picked on the ch
   // Not at the water, so the three orders for a crossing are there and dimmed.
   for (const button of await column.getByRole('group', { name: 'Orders at the water' }).getByRole('button').all()) await expect(button).toBeDisabled()
 
-  // Port Swettenham's roads: one formation is marched to Kuantan, the rest are left.
-  await garrisonOf('Port Swettenham')
-  const road = base.getByRole('listitem').filter({ has: page.locator('.by-land-name', { hasText: /^Kuantan$/ }) })
+  // Kuantan's roads: one formation is marched to Port Swettenham, the other left.
+  await column.getByRole('button', { name: 'Kuantan', exact: true }).click()
+  await expect(base.getByRole('heading', { level: 2 })).toContainText('Kuantan')
+  await base.getByRole('tab', { name: 'Garrison' }).click()
+  const road = base.getByRole('listitem').filter({ has: page.locator('.by-land-name', { hasText: /^Port Swettenham$/ }) })
   await expect(road).toContainText('Allies')
+  const marches = async () => Promise.all((await base.locator('.by-land-road').getByRole('button').all()).map(button => button.boundingBox()))
+  const rows = await marches()
   await road.getByRole('button', { name: 'March', exact: true }).click()
-  const form = base.getByRole('form', { name: 'March to Kuantan' })
-  await form.getByRole('checkbox').first().check()
-  await expect(form.getByRole('button', { name: 'March', exact: true })).toBeEnabled()
+  const form = base.getByRole('form', { name: 'March to Port Swettenham' })
+  await expect(form).toBeVisible()
+  expect(await marches()).toEqual(rows)
+  const brigade = form.getByRole('checkbox', { name: /^12th Indian/ })
+  await brigade.check()
+  await expect(form).toContainText('1,000 men are left to hold the base.')
   await form.scrollIntoViewIfNeeded()
   await shoot(page, 'march')
-  await form.getByRole('checkbox').nth(1).check()
+  await form.getByRole('checkbox', { name: /^8th Indian/ }).check()
   await expect(form).toContainText('The base will be given up')
   await expect(form.getByRole('button', { name: 'Withdraw' })).toBeVisible()
-  await form.getByRole('checkbox').nth(1).uncheck()
+  await form.getByRole('checkbox', { name: /^8th Indian/ }).uncheck()
   await form.getByRole('button', { name: 'March', exact: true }).click()
   await expect(form).toHaveCount(0)
-  await expect(base.getByText('9,000 men')).toHaveCount(0)
+  await expect(base.getByText(/^12th Indian Brigade/)).toHaveCount(0)
 })
