@@ -2176,6 +2176,9 @@ Allied and Japanese warships lost, before (main with Japan's home trade, f7e72af
 - Japan's bombers from height now hit with 712 of 40,642 aircraft-attacks, one in 57; in the recorded attacks it was 4 of 225, one in 56.
 - Night forces lost: 83 before, 54 after, of which 42 and 26 retiring.
 
+- The air benches, 30 seeds: only the two with torpedo-carrying land aircraft move. At Midway Japan loses 2.97 carriers a seed (3.23) and the United States 0.40 (0.30);
+  the first build, which kept Midway's dive bombers waiting two hours for the B-26s' torpedoes, had 2.13 and 0.97. Coral Sea, 8 May: 0.57 American (0.47) and 0.10 Japanese (0.10). Java Sea is the same to the shell.
+
 **What still sinks the small ships.** The 108 destroyers and escorts of the six December wars after:
 
 | How | Before | After |
