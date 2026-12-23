@@ -276,9 +276,11 @@ const COMES_UP_NMI = 150
 
 function boundHome(state: SimState, world: World, taskForce: TaskForce | undefined): boolean {
   if (!taskForce) return false
-  if (taskForce.mission) return taskForce.mission.kind === 'retire'
+  // Turned aside to meet its oilers, it is still on its way to where it was going.
+  const { mission, destination } = taskForce.rendezvous?.previous ?? { mission: taskForce.mission, destination: taskForce.route.at(-1) }
+  if (mission) return mission.kind === 'retire'
   // One at sea as the war opens, still on the way it was found on.
-  const end = taskForce.opening ? taskForce.route.at(-1) : undefined
+  const end = taskForce.opening ? destination : undefined
   return end !== undefined && state.bases.some(base => base.side === taskForce.side && distanceNmi(world.data.bases[base.id]?.position ?? { lat: 90, lon: 0 }, end) <= OFF_BASE_NMI)
 }
 
