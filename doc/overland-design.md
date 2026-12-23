@@ -585,7 +585,7 @@ scenario opens; **and** one of these is so (`src/sim/land/cutOff.ts`):
      it), or turned back by their staff or for a ship disabled, or stores the staff would have sent were held because the enemy's airfields shut every way
      (`shipStopped` in the base's state);
    - the staff holds a relief, a run by night or a move of troops there now by its own weighing (`state.plans`). One held by the player's order doesn't count;
-   - the staff would hold a small supply convoy (a cargo ship and two destroyers) lying there for the day to come. That is its
+   - nothing is on its way there, and the staff would hold a small supply convoy (a cargo ship and two destroyers) lying there for the day to come. That is its
      own weighing (`ai/risk.ts`) of the heavy ships and the aircraft it believes the enemy has within reach. It is what tells of a
      place nothing was sent to, as Wake was, and it says nothing of whether anything was wanted there.
 2. **Its supplies are running out:** under `RUNNING_OUT_DAYS` (7) days of them are left at what the base uses, men, aircraft and the week's flying; or its

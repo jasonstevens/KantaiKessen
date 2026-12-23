@@ -109,7 +109,7 @@ Built 23 December 2026: stage 1 of `doc/overland-design.md`, which has the recor
 - **Cut off** (`src/sim/land/cutOff.ts`; the user's call, 23 December 2026) is no road open to any port that a ship of the side's has called at in the last
   seven days, for one of two causes. A quiet base that no ship was sent to, with stores in hand, is not cut off.
   - **Ships can't get through** to any port its roads lead to: in that week one bound there was sunk or turned back, or stores were held
-    because the enemy's airfields shut every way; or the staff holds a relief or a run there; or it would hold a cargo ship and two
+    because the enemy's airfields shut every way; or the staff holds a relief or a run there; or, with nothing on its way, it would hold a cargo ship and two
     destroyers lying there for a day, by its own weighing of the enemy's heavy ships and aircraft in reach.
   - **Its supplies are running out:** under seven days are left at what the base uses, or its water is cut.
 

@@ -4,7 +4,7 @@ import { dailyUse, menOf } from '../logistics/supply.ts'
 import type { BaseState, March, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { TONS_PER_MAN } from './march.ts'
-import { lastShipAt, pocketOf } from './roads.ts'
+import { carryingTo, lastShipAt, pocketOf } from './roads.ts'
 
 /**
  * When a side's men at a base are cut off (`doc/simulation/land.md`, "Cut off"): no ship has come to any port their roads
@@ -34,7 +34,7 @@ export interface CutOff {
 
 /**
  * Whether ships of a side's can't get through to a base: in the last week, and since any came, one bound there was sunk or turned
- * back, or its stores were held; or the staff holds a sailing there now, or would hold a small convoy, by
+ * back, or its stores were held; or the staff holds a sailing there now, or with nothing on its way would hold a small convoy, by
  * its own weighing of what the enemy has at sea and in the air there. That none was wanted or sent is not in it.
  */
 function noneGetsThrough(state: SimState, world: World, side: Side, baseId: string): boolean {
@@ -44,6 +44,8 @@ function noneGetsThrough(state: SimState, world: World, side: Side, baseId: stri
   const stopped = base.shipStopped?.[side]
   if (stopped && stopped.time > (base.lastShip?.[side] ?? state.startTime) && state.time - stopped.time <= BLOCKADED_DAYS * SECONDS_PER_DAY) return true
   if (state.plans.some(plan => plan.side === side && plan.base === baseId && plan.standing === 'held' && plan.weighing?.go === false && plan.ruling !== 'hold' && (plan.kind === 'convoy' || plan.kind === 'run' || plan.kind === 'troopMove'))) return true
+  // One already on its way, and not turned back, the staff thinks may get there.
+  if (state.taskForces.some(taskForce => taskForce.side === side && carryingTo(taskForce) === baseId)) return false
   return !weigh(state, world, { side, at, from: at, way: [at], stays: true, arrive: state.time, leave: state.time + SECONDS_PER_DAY, ships: SUPPLY_CONVOY, speedKnots: 1, risk: 'medium' }).go
 }
 

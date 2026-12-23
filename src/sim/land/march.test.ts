@@ -7,7 +7,7 @@ import { berth, formTaskForce } from '../logistics/convoy.ts'
 import { dailyUse, menOf } from '../logistics/supply.ts'
 import { marchViews, siegeView } from '../marchView.ts'
 import type { BaseState, March, ShipState, SimState } from '../state.ts'
-import type { Side } from '../unit/taskForce.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfLand } from './invasion.ts'
 import { ROAD_NMI_A_DAY, dayOfMarches, daysOnRoad, startMarch, turnMarch } from './march.ts'
@@ -143,6 +143,12 @@ describe('roads', () => {
     state.plans = []
     // The enemy's heavy ships lie off it, as the staff has them.
     state.estimates.allies.groups.push({ at: { ...data.bases[A]!.position }, types: { battleship: 2 }, from: 'contact', asOf: state.time })
+    expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
+    // With a convoy on its way, and not turned back, it isn't given up yet; one going home is no help.
+    const convoy = { id: 1, side: 'allies', convoy: { from: 'pearl-harbor', to: A }, cargo: { oilTons: 0, suppliesTons: 5000, troops: [] } } as unknown as TaskForce
+    state.taskForces = [convoy]
+    expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
+    convoy.convoy!.back = true
     expect(cutOff(state, world, 'allies', at(A))?.why).toBe('ships')
   })
 
