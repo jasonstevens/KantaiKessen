@@ -14,8 +14,9 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Norman (G49)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMAS Norman\" (uboat.net/allies/warships/ship/5924.html): \"8 Dec 1941 ... departed Greenock for her builders yard at Southampton\"; out with convoy WS 15 by Freetown and the Cape, at Addu Atoll 26 February 1942 and Colombo 4 March; left Colombo 24 April 1942 with Force A for Kilindini and Suez, for Operation Vigorous; back at Colombo 28 July 1942 and out again 4 August (Madagascar, South Africa); Colombo again 8 October 1943; out 14 December 1943 to 27 January 1944 (Colombo); left Trincomalee 1 March 1945 for the British Pacific Fleet.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1942 and 1943, read 23 December 2026. Addu Atoll on 26 February 1942 and Colombo on 4 March; Colombo with Force A on 28 July, left it on 4 August; back at Colombo on 8 October 1943; left it for Kilindini on 14 December.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMAS Norman\", read 23 December 2026: took passage to her builders at Woolston on 8 December 1941."
   ],
-  "notes": "Out of the chart from 4 August 1942 to 8 October 1943 (at Addu Atoll 11-13 February 1943) and 14 December 1943 to 27 January 1944, and Addu Atoll to Durban and back 10 December 1944 to 10 January 1945, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Out of the chart from 4 August 1942 to 8 October 1943 and 14 December 1943 to January 1944, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

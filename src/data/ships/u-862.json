@@ -8,15 +8,17 @@
     "base": "penang",
     "fix": "recorded"
   },
-  "leaves": "1945-05-05",
+  "leaves": "1945-05-06",
   "fate": {
     "kind": "survived",
-    "date": "1945-05-05",
+    "date": "1945-05-06",
     "how": "Taken over by Japan at Singapore, and I-502 from 15 July 1945; scuttled in the Strait of Malacca, 15 February 1946"
   },
   "sources": [
-    "uboat.net, \"U-862\" (uboat.net/boats/u862.htm) and her patrols (uboat.net/boats/patrols/u862.html), read 12 December 2026: Type IXD2, commissioned 7 October 1943; from Narvik 3 June 1944 to Penang 9 September 1944; from Batavia 18 November 1944 to Batavia 15 February 1945, the patrol to Australia and New Zealand; to Singapore 20 February 1945; taken over by Japan at Singapore on 5 May 1945, I 502 on 15 July 1945; surrendered at Singapore in August 1945, scuttled 15 February 1946.",
-    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): reached Penang 9 September 1944; sank the Robert J. Walker off New South Wales on 24 December 1944."
+    "uboatarchive.net, War Diary of the Commander-in-Chief, U-boats (B.d.U. KTB, in translation), read 23 December 2026: entered Penang 9 September 1944; sailed from Batavia 18 November 1944.",
+    "combinedfleet.com, \"Submarine I-502: Tabular Record of Movement\" (combinedfleet.com/I-502.htm, read 23 December 2026), ex-U-862: Penang 9 September 1944; Singapore 20 February 1945; commissioned as I-502 15 July 1945.",
+    "combinedfleet.com, \"Submarine I-501: Tabular Record of Movement\" (combinedfleet.com/I-501.htm, read 23 December 2026), ex-U-181: Vice Admiral Fukudome told the captains of U-181 and U-862 at Singapore on 6 May 1945 that their boats were taken over.",
+    "Wikipedia, \"German submarine U-862\" (read 23 December 2026): commissioned 7 October 1943."
   ],
-  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
+  "notes": "She joins on the day she reached her first base in the East, by the U-boat command's war diary; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
 }

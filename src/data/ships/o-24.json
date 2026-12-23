@@ -4,9 +4,9 @@
   "navy": "netherlands",
   "commissioned": "1940-05-13",
   "joins": {
-    "date": "1942-10-03",
+    "date": "1942-10-15",
     "base": "colombo",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,8 @@
   },
   "sources": [
     "Wikipedia, \"HNLMS O 24\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships, \"HNLMS O 24\" (uboat.net/allies/warships/ship/2895.html): in the Mediterranean on 8 December 1941; refit at Dundee 21 January-29 June 1942; out by Gibraltar, Freetown, the Cape and Mauritius to Colombo on 3 October 1942 (the file had about 15 July, estimated); left Colombo for Aden 20 December 1943 and a refit at Philadelphia; back at Colombo 25 March 1945."
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943, read 23 December 2026. left Colombo on 20 December 1943 and reached Aden on the 29th.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 12 and 19 and patrolgrams 21 and 29, read 23 December 2026."
   ],
-  "notes": "Out of the chart from 20 December 1943 to 25 March 1945 (refit in the United States, then the United Kingdom). The data has no way to show a ship away for a time, so she is kept in it throughout."
+  "notes": "She is given Colombo on 15 October 1942, an estimate: she sailed from there on her first patrol on the station on 25 October, having come from the United Kingdom round the Cape (Hezlet); the day she came is not found, and the middle of the month stands. UNSURE. Out of the chart from 20 December 1943 (the Eastern Fleet's war diary) to about 27 March 1945 (Hezlet's chart), for her refit in the United States. The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

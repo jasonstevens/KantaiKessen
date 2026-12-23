@@ -3,7 +3,7 @@
   "class": "danae",
   "navy": "britain",
   "commissioned": "1921-11-01",
-  "leaves": "1943-10-11",
+  "leaves": "1943-10-10",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -17,8 +17,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Durban\".",
-    "uboat.net, Allied Warships: HMS Durban.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_danae.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_danae.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943, read 23 December 2026."
   ],
-  "notes": "She leaves on 11 October 1943, the day she sailed from Cochin for Aden and home (uboat.net); she was sunk as a breakwater off Normandy in June 1944. Her refit at New York, April to December 1942, is not modelled as an absence. Radar, from Navypedia: Type 273 in August 1942 and no Type 284; the last day of each refit's month stands for the day."
+  "notes": "She leaves on 10 October 1943, the day she was at Cochin on her way to Aden, which she reached on the 15th, and home (the Eastern Fleet's war diary); the day she sailed from Cochin is not given. UNSURE; she was sunk as a breakwater off Normandy in June 1944. Her refit at New York, April to December 1942, is not modelled as an absence. Radar, from Navypedia: Type 273 in August 1942 and no Type 284; the last day of each refit's month stands for the day."
 }

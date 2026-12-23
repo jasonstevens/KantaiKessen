@@ -4,7 +4,7 @@
   "navy": "germany",
   "commissioned": "1942-04-01",
   "joins": {
-    "date": "1943-10-30",
+    "date": "1943-10-31",
     "base": "penang",
     "fix": "recorded"
   },
@@ -14,8 +14,8 @@
     "how": "Torpedoed by USS Besugo in the Java Sea north of Surabaya"
   },
   "sources": [
-    "uboat.net, \"U-183\" (uboat.net/boats/u183.htm) and her patrols (uboat.net/boats/patrols/u183.html), read 12 December 2026: Type IXC/40, commissioned 1 April 1942; first patrol from Kiel 19 September 1942; from Lorient 3 July 1943 to Penang 30 October 1943; based on Penang, Singapore, Kobe and Batavia after; from Batavia 21 April 1945, sunk 23 April 1945 at 04.57S, 112.52E by USS Besugo, one survivor.",
-    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): reached Penang 27 October 1943. uboat.net, \"Evacuation\" (uboat.net/ops/monsun4.htm, read 12 December 2026): left Jakarta 22 April 1945, sunk 24 April 1945."
+    "uboatarchive.net, War Diary of the Commander-in-Chief, U-boats (B.d.U. KTB, in translation), read 23 December 2026: entered Penang, listed 31 October 1943.",
+    "Wikipedia, \"German submarine U-183\" (read 23 December 2026): commissioned 1 April 1942; sunk 23 April 1945 by USS Besugo."
   ],
-  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. One of the first wave of the Monsun group, and the last German boat lost in the East. The days differ between uboat.net's pages: her patrol list has her at Penang on 30 October 1943, its Monsun summary on 27 October; her loss is 23 April 1945 on her own page and 24 April in the summary. Her own page's are taken (UNSURE)."
+  "notes": "She joins on the day the U-boat command's war diary lists her as entering Penang; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. One of the first wave of the Monsun group, and the last German boat lost in the East. Wikipedia has her at Penang on 27 October 1943 without a source; the diary is taken."
 }

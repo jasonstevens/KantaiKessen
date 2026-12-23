@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1928-02-23",
   "joins": {
-    "date": "1944-03-13",
-    "base": "colombo",
+    "date": "1944-03-18",
+    "base": "trincomalee",
     "fix": "recorded"
   },
   "sensors": [
@@ -24,8 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Cumberland (57)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Cumberland, her dated events (uboat.net/allies/warships/ship/1175.html), read 12 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_kent.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_kent.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1944, read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 13 March 1944, the day she arrived from Aden (uboat.net); the files had her at Trincomalee in September 1943, when she was with the Home Fleet. Radar, from Navypedia: Types 273 and 281 in October 1941, and no Type 284; the last day of each refit's month stands for the day."
+  "notes": "She joins at Trincomalee on 18 March 1944, the day she arrived with London (the Eastern Fleet's war diary); the files had her at Trincomalee in September 1943, when she was with the Home Fleet. Radar, from Navypedia: Types 273 and 281 in October 1941, and no Type 284; the last day of each refit's month stands for the day."
 }
