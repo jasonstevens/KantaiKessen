@@ -2308,7 +2308,7 @@ Allied and Japanese warships lost, before (main with Japan's home trade, f7e72af
   seen south of Oahu. They find what is nearest the aim: Thresher and Litchfield, coming in. Nagumo flew no such strike, but had turned for home (from memory).
 - *Standing by.* The consorts of a manned ship that can't be towed wait up to 24 hours (3 with enemy ships near) and are not told of aircraft: `staffChoice` (`combat/disabled.ts`) looks for ships alone.
 
-**Recommended, not built:** a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
+**Recommended, and the first three built since** ("Patched for passage", below): a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
 where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
 convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her).
 
@@ -2347,7 +2347,29 @@ Claude's judgement, set beside the record here. Each case is from Wikipedia's ar
 **The patch in the model**, days at an anchorage and with a fleet base's or a repair ship's help: New Orleans 12 and 9 (11 in the record), Pensacola 8 and 6 (about 5), Portland 14 and 11 (went sooner, in tow),
 Shokaku 5 and 4 (5). San Francisco misses: 10 to 12, and 8 to 10, for the 4 she had, since the damage model wrecks more of her. Truk's long stays are not reproduced: Akashi did there much of what a yard would.
 
-MEASURED
+**The wars before and after.** December, seeds 1 to 6, 90 days each; June 1942, seeds 1 to 3, 150 days each. Warships, submarines among them.
+
+| | December before | after | June before | after |
+| --- | --- | --- | --- | --- |
+| Allied warships lost | 194 | 164 | 23 | 34 |
+| Japanese | 120 | 105 | 24 | 30 |
+| Scuttled as a port fell (all Allied) | 69 | 35 | 0 | 0 |
+| of them at Manila and Subic Bay | 33 | 2 | | |
+| Patched, Allied and Japanese | | 197 and 133 | | 20 and 19 |
+| Sailed | | 180 and 122 | | 20 and 19 |
+| Came in to a port, not always the one meant | | 159 and 114 | | 18 and 19 |
+| Lost on the way | | 13 and 6 | | 2 and 0 |
+| Hours cripples were stood by | 4,497 | 3,845 | 2,206 | 1,142 |
+| Lost standing by | 9 | 12 | 1 | 1 |
+| Thresher and Litchfield, on the first day | 10 of 12 | 0 of 12 | | |
+
+- *Still scuttled.* 21 of the 35 had been opened up in the yard, 7 were being patched, and 7 were hurt with no steam or oil. Eight were at Hong Kong. Others were at small ports the enemy came to by sea: the staff takes a port for falling
+  only once he is ashore or has a road to it, and the patch takes longer than the port does. How many were scuttled so in the war was not counted.
+- *Shorter waits haven't saved consorts.* 12 ships were lost standing by, for 9: too few to say more than that it made no difference. A large ship now has two by her, and about as many cripples are lost (136 before, 142 after, in December).
+- *June is worse in all three wars*, 64 warships for 47. The difference is eight submarines on patrol and eight ships sunk outright, most in convoy or going home; two in all had been patched. Nothing found ties it to these rules, and three wars don't show it is chance.
+- *First tries that were wrong.* Small cripples given up after two hours in any case were scuttled when they would have got under way (42 in four wars, for 16; now 17). Weighed as any passage is, no ship
+  ever left a port under his aircraft, and with none but such ports in reach none left one that was falling.
+- The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,047 s before, 2,822 after; June 1,467 and 1,623.
 
 ### Earlier findings
 
