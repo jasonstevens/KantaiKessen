@@ -3,6 +3,13 @@
   "class": "northampton",
   "navy": "unitedStates",
   "commissioned": "1931-01-15",
+  "refits": [
+    {
+      "class": "northampton-1944",
+      "from": "1944-07-01",
+      "days": 45
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-fc",
@@ -29,7 +36,8 @@
   "sources": [
     "Wikipedia, \"USS Louisville (CA-28)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Louisville\" (CA-28), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_northampton.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_northampton.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file northampton-1944.json."
   ],
   "notes": "Navypedia: Mark 3 and Mark 4 in 1942, the day by rule; SG and SK early in 1943, for which 1 March stands. It lists no search set before that."
 }

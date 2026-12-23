@@ -1,0 +1,120 @@
+{
+  "name": "Indianapolis (1944)",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1944-07-01",
+  "displacement": {
+    "standardTons": 10258,
+    "fullLoadTons": 12755
+  },
+  "dimensions": {
+    "lengthM": 185.9,
+    "beamM": 20.1,
+    "depthM": 10.9,
+    "draughtM": 6.4,
+    "weatherDeckM": {
+      "forward": 14.8,
+      "amidships": 10.9,
+      "aft": 11.3
+    }
+  },
+  "machinery": {
+    "shaftHorsepower": 107000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 2125,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 146,
+    "deck": 64,
+    "turretFace": 64,
+    "barbette": 38,
+    "conningTower": 32
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "soc-3"
+  },
+  "crew": 1269,
+  "sources": [
+    "Wikipedia, \"Portland-class cruiser\", revision 1373627572 (read 24 December 2026): by 1945 each had 24 40 mm, Portland in four quadruple and four twin mounts and Indianapolis in six quadruple; Portland had twelve 20 mm, Indianapolis eight twin mounts.",
+    "Navypedia (navypedia.org), \"PORTLAND heavy cruisers (1932-1933)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 10,258 tons standard and 12,755 full load; 185.9 m overall, 20.1 m beam, 6.40 m at full load; four shafts, eight Yarrow boilers, 107,000 shp, 32.5 knots; oil 1,417 tons normal and 2,125 at most; 10,000 nmi at 15 knots; belt 146 mm abreast the magazines and 127 mm abreast the machinery, deck 64-54 mm, turret faces 64 mm, barbettes 38 mm, conning tower 32 mm; eight 5 in/25 and eight 0.50 in as built; complement 807 (Portland) and 917 (Indianapolis, as a flagship); four quadruple 1.1 in and twelve 20 mm added early in 1942.",
+    "Wikipedia, \"Portland-class cruiser\": three triple 8 in/55 Mark 9 turrets, no torpedo tubes, four quadruple 1.1 in authorised in 1941 and aboard by the first half of 1942.",
+    "Wikipedia, \"USS Indianapolis (CA-35)\": 1,269 officers and men in wartime; four floatplanes and two catapults.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): mounts and turrets elevating to 41 degrees, magazines for 150 rounds a gun, and which ships carried the Mark 9.",
+    "US Navy, \"U.S.S. Indianapolis CA-35, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/ca35bogp1945v3 (read 23 December 2026): 35 ft 9 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot.",
+    "US Navy, \"U.S.S. Indianapolis CA-35, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/ca35bogp1945v3 (read 24 December 2026): weather deck above the base line measured against the depth amidships already in this file: the forecastle deck 48 ft 6 in forward, the main deck 37 ft aft."
+  ],
+  "notes": "The class \"portland\" as her light guns were by the middle and last years of the war; each ship comes to it by a minor refit dated on her ship file. The day is judged (UNSURE): the source gives the fit as that of the last year of the war, and the guns came in stages before it, which are not in the data. By rule all open on 1 July 1944 and take 45 days. Everything else is as \"portland\", with its sources and caveats: Portland and Indianapolis in December 1941, before the 1.1 in and 20 mm guns of early 1942. Fuel is the greatest oil stowage. Crew is Indianapolis's wartime figure; 807 as built. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: the class repeated the Northampton hull and machinery, so its four firerooms and two engine rooms on the unit system are assumed; no plan was read, and no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+}

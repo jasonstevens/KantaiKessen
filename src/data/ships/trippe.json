@@ -9,6 +9,13 @@
     "fix": "recorded"
   },
   "canal": {},
+  "refits": [
+    {
+      "class": "benham-1943",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -26,7 +33,8 @@
   "sources": [
     "Wikipedia, \"USS Trippe (DD-403)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Trippe (DD-403)\"); the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benham.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benham.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file benham-1943.json."
   ],
   "notes": "She was at Pearl Harbor on 16 May 1945 (Wikipedia, \"USS Trippe (DD-403)\"). Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

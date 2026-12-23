@@ -3,6 +3,13 @@
   "class": "northampton",
   "navy": "unitedStates",
   "commissioned": "1930-06-24",
+  "refits": [
+    {
+      "class": "northampton-1944",
+      "from": "1944-07-01",
+      "days": 45
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-cxam",
@@ -34,7 +41,8 @@
     "Wikipedia, \"USS Chester (CA-27)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Chester\" (CA-27), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
     "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_northampton.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_northampton.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file northampton-1944.json."
   ],
   "notes": "Navypedia: CXAM in 1940; Mark 3 and Mark 4 in 1942, the day by rule; SG, and SK for CXAM, early in 1943, for which 1 March stands."
 }

@@ -4,6 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1919-03-24",
   "canal": {},
+  "refits": [
+    {
+      "class": "new-mexico-1943",
+      "from": "1942-10-14",
+      "days": 75
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -26,7 +33,8 @@
   "sources": [
     "Wikipedia, \"USS Idaho (BB-42)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
     "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_mexico.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_mexico.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file new-mexico-1943.json."
   ],
   "notes": "Navypedia: SC and Mark 3 between December 1941 and January 1942. UNSURE: no source read gives her an SG; it is put at the end of her refit of 14 October to 28 December 1942 (Wikipedia, \"USS Idaho (BB-42)\"), her sisters having theirs in November."
 }

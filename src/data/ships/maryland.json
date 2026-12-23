@@ -3,6 +3,13 @@
   "class": "colorado",
   "navy": "unitedStates",
   "commissioned": "1921-07-21",
+  "refits": [
+    {
+      "class": "colorado-1944",
+      "from": "1944-02-15",
+      "days": 60
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-fc",
@@ -24,7 +31,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Maryland (BB-46)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_colorado.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_colorado.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file colorado-1944.json."
   ],
   "notes": "Navypedia: Mark 3 with the refit that ended in December 1941, SC in February 1942. UNSURE: Navypedia lists no SG for her; the one of January 1943 is by rule (doc/data/sources.md, \"Radar\")."
 }

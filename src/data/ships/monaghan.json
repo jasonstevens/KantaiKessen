@@ -3,6 +3,13 @@
   "class": "farragut",
   "navy": "unitedStates",
   "commissioned": "1935-04-19",
+  "refits": [
+    {
+      "class": "farragut-1943",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -20,7 +27,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Monaghan (DD-354)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_farragut.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_farragut.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file farragut-1943.json."
   ],
   "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

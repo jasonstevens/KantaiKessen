@@ -1,0 +1,116 @@
+{
+  "name": "Farragut (1943)",
+  "navy": "unitedStates",
+  "type": "destroyer",
+  "asOf": "1943-07-01",
+  "displacement": {
+    "standardTons": 1365,
+    "fullLoadTons": 2064
+  },
+  "dimensions": {
+    "lengthM": 104.04,
+    "beamM": 10.44,
+    "depthM": 6.1,
+    "draughtM": 3.53
+  },
+  "machinery": {
+    "shaftHorsepower": 42800,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 36.5
+  },
+  "fuel": {
+    "tons": 600,
+    "enduranceNmi": 6500,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "2",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "4",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "5",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 160,
+  "sources": [
+    "Wikipedia, \"Farragut-class destroyer (1934)\", revision 1334821426 (read 24 December 2026): about 1943, four 5-inch, two twin 40 mm and five 20 mm.",
+    "Wikipedia, \"Farragut-class destroyer (1934)\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "US Navy, \"U.S.S. Aylwin DD-355, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/dd355bogp19xx (read 23 December 2026): 20 ft from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
+  ],
+  "notes": "The class \"farragut\" as her light guns were by the middle and last years of the war; each ship comes to it by a minor refit dated on her ship file. No. 3 mount was landed for them. The day is judged (UNSURE): no source opened dates each ship's refit, so all open on the same day by rule, for the first stay at a yard after it, and take 30 days, as the first Fletchers' do. Everything else is as \"farragut\", with its sources and caveats: Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

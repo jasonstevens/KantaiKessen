@@ -1,0 +1,143 @@
+{
+  "name": "Brooklyn (1944)",
+  "navy": "unitedStates",
+  "type": "lightCruiser",
+  "asOf": "1944-07-01",
+  "displacement": {
+    "standardTons": 9767,
+    "fullLoadTons": 12207
+  },
+  "dimensions": {
+    "lengthM": 185.4,
+    "beamM": 18.8,
+    "depthM": 12.6,
+    "draughtM": 6.94
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1982,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 51,
+    "turretFace": 165,
+    "barbette": 152,
+    "conningTower": 127
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.195,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "2",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.256,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "3",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.311,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "4",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "5",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.82,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "soc-3"
+  },
+  "crew": 868,
+  "sources": [
+    "Wikipedia, \"Brooklyn-class cruiser\", revision 1389926359 (read 24 December 2026): 28 40 mm (four quadruple and six twin mounts) and twenty 20 mm (ten twin) \"the most common\".",
+    "Navypedia (navypedia.org), \"BROOKLYN light cruisers (1937-1939)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: Brooklyn to Honolulu 9,475-9,800 tons standard and 12,243-12,700 full load, St. Louis and Helena 10,560 and 13,327; 185.4 m overall, 18.8 m beam, 6.54-6.94 m at full load (6.96-7.37 m in the last two); four shafts, eight Babcock & Wilcox boilers, 100,000 shp, 32.5 knots; oil 1,321 tons normal and 1,982 at most; 10,000 nmi at 15 knots; belt 127-83 mm, deck 51 mm, barbettes 152 mm, turret faces 165 mm, conning tower 127 mm; machinery in line in the first seven and en echelon in St. Louis and Helena, with compact high-pressure boilers; complement 868; in mid 1941 two 3 in/50 and two quadruple 1.1 in mounts each, with two more quadruple mounts replacing the 3 in in Helena late in 1941, Honolulu and Phoenix in December 1941, and St. Louis, Nashville and Boise in 1942.",
+    "Wikipedia, \"Brooklyn-class cruiser\": 9,767 tons standard and 12,207 full load; five triple 6 in/47 turrets; eight 5 in/25 (four twin 5 in/38 in St. Louis and Helena); eight 0.50 in machine guns; four floatplanes and two catapults; St. Louis and Helena on the unit system, alternating boiler and engine rooms.",
+    "Wikipedia, \"USS Helena (CL-50)\": the Navy decided in 1941 to give each ship of the class four quadruple 1.1 in mounts, which were in short supply; Helena was the only one to have any by November 1941.",
+    "NavWeaps (navweaps.com), \"USA 6\"/47 (15.2 cm) Mark 16\" (WNUS_6-47_mk16.php): triple turrets elevating to 40 degrees as designed, later 60; 200 rounds a gun; turret faces 6.5 in.",
+    "Osprey Publishing, note on Mark Stille, US Navy Light Cruisers 1941-45 (ospreypublishing.com): cruisers before the unit system had two boiler rooms ahead of two engine rooms.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "U.S.S. Savannah (CL42), Bomb Damage, War Damage Report (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): her firerooms numbered 1 to 4, boilers 5 to 8 in Nos. 3 and 4, and a forward and an after engine room.",
+    "US Navy, \"U.S.S. Phoenix CL-46, Booklet of General Plans\", outboard profile, public domain, https://archive.org/details/cl46bogp19xx (read 23 December 2026): 41 ft 4 in from the base line to the main deck at the side amidships, measured by the frames."
+  ],
+  "notes": "The class \"brooklyn\" as her light guns were by the middle and last years of the war; each ship comes to it by a minor refit dated on her ship file. The day is judged (UNSURE): the source gives the fit as that of the last year of the war, and the guns came in stages before it, which are not in the data. By rule all open on 1 July 1944 and take 45 days. Everything else is as \"brooklyn\", with its sources and caveats: The first seven Brooklyns in December 1941: here Phoenix, Boise, Honolulu and Nashville (Brooklyn, Philadelphia and Savannah were in the Atlantic). St. Louis and Helena are the class \"st-louis\". Draught is the deepest full-load figure, fuel the greatest oil stowage. Turret 3 stood on the forecastle deck abaft the superfiring turret 2 and could not fire ahead over it. Turret elevation is the 40 degrees of the design; NavWeaps says it was later raised to 60 without a date. UNSURE of the light anti-aircraft guns: Navypedia has two 3 in/50 and two quadruple 1.1 in mounts in each ship from mid 1941, which is given, but Wikipedia says only Helena had any 1.1 in guns by November 1941, so some of these ships may have had 3 in guns alone. Crew is the designed complement. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. Four boiler rooms ahead of two engine rooms, two boilers to a room, from Savannah's damage report; not on the unit system. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
+}

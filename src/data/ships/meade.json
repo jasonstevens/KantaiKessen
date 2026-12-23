@@ -9,6 +9,13 @@
     "fix": "estimated"
   },
   "canal": {},
+  "refits": [
+    {
+      "class": "benson-1943",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -29,7 +36,8 @@
   "sources": [
     "Wikipedia, \"USS Meade (DD-602)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Meade (DD-602)\"); the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file benson-1943.json."
   ],
   "notes": "She is given Nouméa on 14 September 1942, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Meade (DD-602)\"). Navypedia: SC, SG and Mark 4 as built."
 }
