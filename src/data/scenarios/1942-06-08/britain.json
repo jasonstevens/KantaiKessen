@@ -249,8 +249,8 @@
       "ship": "cumberland",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-03-13",
-        "base": "colombo"
+        "date": "1944-03-18",
+        "base": "trincomalee"
       }
     },
     {
@@ -273,15 +273,15 @@
       "ship": "king-george-v",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-12-12",
-        "base": "colombo"
+        "date": "1944-12-15",
+        "base": "trincomalee"
       }
     },
     {
       "ship": "anson",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-06-30",
+        "date": "1945-06-15",
         "base": "colombo"
       }
     },
@@ -289,8 +289,8 @@
       "ship": "nigeria",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-03-24",
-        "base": "colombo"
+        "date": "1944-03-27",
+        "base": "trincomalee"
       }
     },
     {
@@ -313,8 +313,8 @@
       "ship": "phoebe",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-05-19",
-        "base": "colombo"
+        "date": "1944-06-02",
+        "base": "trincomalee"
       }
     },
     {

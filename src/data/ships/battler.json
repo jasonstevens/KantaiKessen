@@ -8,7 +8,7 @@
     "base": "bombay",
     "fix": "recorded"
   },
-  "leaves": "1945-01-12",
+  "leaves": "1945-01-15",
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -25,9 +25,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Battler (D18)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Battler, her dated events (uboat.net/allies/warships/ship/3265.html), read 12 December 2026.",
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Battler\", read 12 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_attacker.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_attacker.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, 1943, read 23 December 2026."
   ],
-  "notes": "She joins at Bombay on 26 October 1943, the day she arrived from Aden (uboat.net); in January 1943 she was in the Atlantic. She leaves on 12 January 1945, the day she sailed from Sydney for Balboa and home (uboat.net). Radar, from Navypedia: the American SC and SG as built."
+  "notes": "She joins at Bombay on 26 October 1943, the day she arrived from Aden (the Eastern Fleet's war diary); in January 1943 she was in the Atlantic. She leaves on 15 January 1945, an estimate: she left Ceylon for Sydney on 9 December 1944 (Wikipedia) and was on passage home across the Pacific in January (Mason); the middle of the month stands. UNSURE. Radar, from Navypedia: the American SC and SG as built."
 }
