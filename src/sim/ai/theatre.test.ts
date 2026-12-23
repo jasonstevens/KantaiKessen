@@ -583,6 +583,21 @@ describe('troopships', () => {
     expect([kept > 0, clock > 0]).toEqual([true, true])
   })
 
+  it('turn back where the enemy is now believed too strong, and the base keeps that a ship was stopped', () => {
+    const state = building()
+    const from = world.data.bases.townsville!.position
+    const to = world.data.bases.guadalcanal!.position
+    const base = baseOf(state, 'guadalcanal')
+    Object.assign(base, { side: 'allies', garrison: [{ unitId: 'us-1st-marine-division', men: 9000 }] })
+    state.estimates.allies.groups = [{ at: { ...to }, types: { battleship: 4 }, asOf: state.time, from: 'contact' }]
+    while (state.time % (6 * 3600) !== 0) state.time += 3600
+    const way = { id: state.nextId++, side: 'allies' as const, name: 'Relief', position: { ...from }, heading: 0, speedKnots: 14, route: [], formation: 'column' as const, shipIds: [], staff: true, outOfFuel: false, cargo: { troops: [{ unitId: '5th-australian-division', men: 1000 }], oilTons: 0, suppliesTons: 0, merchants: { 'attack-transport': 1 } }, mission: { kind: 'reinforce' as const, base: 'guadalcanal', home: 'townsville', arrive: state.time + 5 * SECONDS_PER_DAY } } as unknown as TaskForce
+    state.taskForces = [way]
+    hourOfMissions(state, world)
+    expect(way.mission).toEqual({ kind: 'retire', base: 'townsville' })
+    expect(base.shipStopped).toEqual({ allies: { time: state.time, how: 'turnedBack' } })
+  })
+
   it('take as many of a division as there are ships for, if they are enough', () => {
     const state = building()
     const port = baseOf(state, 'noumea')

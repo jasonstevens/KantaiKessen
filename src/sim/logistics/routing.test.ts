@@ -106,6 +106,8 @@ describe('the staff\'s convoys', () => {
     dayOfEstimates(state, world, false)
     dayOfConvoys(state, world)
     expect(convoysFor(state, 'chittagong')).toHaveLength(0)
+    // It is too far, which is not the enemy's doing.
+    expect(baseOf(state, 'chittagong').shipStopped).toBeUndefined()
     want(state, 'allies', 'chittagong', { colombo: 6, 'puget-sound': 6 }, cargoShip)
     dayOfConvoys(state, world)
     expect(convoysFor(state, 'chittagong').map(each => each.convoy!.from)).toEqual(['colombo'])
@@ -156,5 +158,16 @@ describe('approaches shut off by the enemy\'s airfields', () => {
     }
     expect(shut).toBeGreaterThan(0)
     expect(isShutOff(state, world, 'japan', at('yokosuka'), at('kwajalein'))).toBe(false)
+  })
+
+  it('hold a convoy for a base in want of one, which the base keeps for telling whether it is cut off', () => {
+    const state = war()
+    state.taskForces = []
+    dayOfEstimates(state, world)
+    const to = ['singora', 'kota-bharu', 'saigon', 'miri', 'guam'].find(end => isShutOff(state, world, 'japan', at('kobe'), at(end)))!
+    want(state, 'japan', to, { kobe: 6 }, 'japanese-transport')
+    dayOfConvoys(state, world)
+    expect(convoysFor(state, to)).toHaveLength(0)
+    expect(baseOf(state, to).shipStopped?.japan).toEqual({ time: state.time, how: 'held' })
   })
 })
