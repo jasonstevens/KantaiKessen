@@ -98,7 +98,7 @@ Not built, or simpler than the plan:
   they went in" below).
 - Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`), with a raid's height on
   the plot from a date (`patrol.plotsHeight`): no director errs or runs short of plot.
-- Kamikazes.
+- The screens for special attack ("Special attack" at the end): the rules are built, the interface is mocked up only.
 - Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
   has 79 of those that came into it.
 
@@ -575,3 +575,36 @@ have left. One whose men are all in the war already, shipped elsewhere, does not
 
 The rates, the days and every later type's figures are from memory: UNSURE, and listed in
 `doc/data/sources.md`.
+
+## Special attack (24 December 2026)
+
+Aircraft flown into ships on purpose, by the design in `doc/kamikaze-design.md`, whose "As built" says where this differs and
+what the user decided. Who may do it is data (`src/data/specialAttack/`, Japan's navy only); when is the state of the war
+(`doc/ai.md`, "Special attack").
+
+- **Ordering.** A part of a strike or of a raid on ships in harbour can be `special`, and the flight's `approach` high or low
+  (`OrderStrike`, `OrderBaseAttack`). It is refused unless special attack is authorised, and for a type with neither a bomb, a
+  recorded special load nor a piloted bomb.
+- **Reach** (`specialReach`): four fifths of the type's range, since it needs petrol one way. Its escorts go only as far as their radius.
+  A flight that finds nothing turns for home, and one past its petrol is lost in the sea.
+- **Ships met on the way.** A special flight strikes the first ships it sees within reach of its course if they are worth it, which
+  is what puts pickets in the way of raids.
+- **The ship chosen.** The one nearest that its pilots take for the best; new crews mistake what they see as any do.
+- **The run** (`crash.ts`). Each aircraft is a section of its own, on its own bearing, coming down at 20 to 45 degrees from high or 5
+  to 10 from low. There is no chance to hit. Its ship's guns, and her near neighbours', fire at it second by second for as long as it is in
+  each class's reach, and the record's rounds for one aircraft stopped give what they are likely to do. Ships share their fire among those
+  coming at once. One stopped far out falls clear; one stopped close in may still come down on her. One not stopped comes down about its
+  mark, spread by its speed (stiff controls), its crew, cloud and fighters on it, and by her turning. What it meets there, her deck, her side
+  or the water, is geometry.
+- **The helm.** A ship not conned turns her beam to one coming from high, and her bow or stern to one coming low.
+- **The Ohka** (`pilotedBomb`). A G4M2e lets it go 8 miles off and turns for home; it is flown on at 502 knots by the same rules. The guns
+  have it in reach for a few seconds. Its warhead's fuze needs armour, so it can go through a thin ship without bursting.
+- **What it does to a ship** is in `doc/simulation/damage.md`, "Aircraft that crash into ships".
+- **What each side is told.** The attacker counts what its escorts claim, which is more than struck; with no one left to come home it hears nothing.
+  The attacked side is told its attackers were suicide aircraft, and the first time that they meant it, and never how
+  Japan stands to it.
+- **The account** (`state.special.ledger`): sorties, expended, returned, struck, close aboard, shot down, claimed, and ships sunk within three
+  days of being struck. The war's comparison carries it beside history's (2,550 sorties, 314 struck, 160 close aboard, 46 ships sunk, 3,912
+  airmen); no screen shows it yet.
+- **Fighters over his fields.** A cap flight can be ordered over an enemy base (`OrderBaseAttack`, `patrol`), for either side. It
+  meets what forms up, lands or arrives there.

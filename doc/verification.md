@@ -2345,3 +2345,36 @@ From the run of seed 1 before these changes:
   in the first 120 days, 33 never had a warship with them, against 88 before.
 - 0.6 million of the war's 52 million seconds had some force in action, and the run took 307 seconds. The time
   is measured, not a target (`CLAUDE.md`).
+
+## Special attack (24 December 2026)
+
+Four benches in `src/sim/air/airBench.ts`, each a recorded day's forces with the staffs left to fly it (`node scripts/airBench.ts taffy3`,
+`ormocBay`, `kikusui1`, `ohka12April`). The brackets are the design's (`doc/kamikaze-design.md`, 9), set before anything was run. **No constant was
+turned to meet one**; what falls outside is given with the cause found.
+
+| Bench | Seeds | Measured | Bracket | Record |
+| --- | --- | --- | --- | --- |
+| `taffy3`, 25 October 1944 | 200 | Of five, 49 in 100 struck and 12 fell close aboard; 45 stopped by the guns | 25 to 60 struck | Two of five struck, two shot down |
+| | | An escort carrier lost in 1 seed of 100 | **10 to 50** | St. Lo |
+| `ormocBay`, 7 December 1944 | 12 | 13.8 of 22.1 reached the guns; 4.3 struck 2.9 ships | **5 to 14 struck** | Eight struck six ships |
+| | | 0.9 ships lost | **1 to 5** | Two |
+| `kikusui1`, 6 April 1945 | 4 | 280 sent, 38 in 100 reached the guns | 35 to 60 | |
+| | | Of those, 54 in 100 struck, 14 close aboard | **18 to 35**, 10 to 25 | April: 25 and 18 |
+| | | 34 in 100 went for destroyers and smaller | **65 to 95** | |
+| `ohka12April`, 12 April 1945 | 24 | 41 in 100 let go | **5 to 35** | 13 attacked of 74 flown |
+| | | 44 in 100 of those struck | 15 to 45 | 4 of 13 |
+
+Outside in bold. Why:
+
+- **St. Lo.** Her fires were beaten by her crew in minutes in most seeds: the 1944 American crews' damage control is good and there was little armed in the
+  hangar. What sank her was her own torpedoes and bombs below.
+- **Ormoc.** Old destroyer classes carry only their December 1941 guns in the data, the landing craft that took part of the attack aren't in it, and
+  fewer got past the fighters than did.
+- **6 April: struck too often.** Colorado, Tennessee, New Mexico and the Gleaves and Mahan classes also have only their 1941 guns, with no 40 mm. The
+  destroyers alone were struck by 35 in 100, at the bracket's edge.
+- **6 April: too few at small ships.** The landing's transports, destroyer transports and landing craft, most of the ships there, are not in the data, so
+  the battleships are what is left to choose.
+- **The Ohka** let go a little too often: the day's fighters met fewer of the G4Ms.
+
+Of the aircraft the guns stopped at `taffy3`, 5-inch stopped 6 in 100, 40 mm and the like 59 and 20 mm 35 (the record: 19 and 3 for the heavier, 50 and 27).
+25 in 100 of those stopped still did damage (the record 28). Without fighters over Kyushu's fields 77 to 84 in 100 reached the guns on 6 April.

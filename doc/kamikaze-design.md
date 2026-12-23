@@ -1185,3 +1185,25 @@ Opened and read, 22 December 2026:
   https://en.wikipedia.org/wiki/Kamikaze and the like.
 
 Roman numerals after `[P9]` and `[AAS]` are chapters. Not opened, and so not sources here: 3.9's list.
+
+## As built (24 December 2026)
+
+Steps 1 to 6 and 8 to 12 are built; step 7, the interface, is mocked up in `mockups/special-attack/` and waits for the user. How it works now is
+in `doc/simulation/air.md`, `doc/ai.md` ("Special attack" in both), `doc/simulation/damage.md` ("Aircraft that crash into ships"), `doc/admirals.md`
+("Strain and the record") and `doc/simulation/logistics.md`; what the benches gave is in `doc/verification.md`, "Special attack". The files are
+`src/sim/air/special.ts`, `specialStaff.ts`, `specialDefence.ts` and `crash.ts`, `src/sim/combat/damage/crash.ts` and `src/sim/ai/pickets.ts`.
+`STATE_FORMAT` is 54.
+
+Where it differs from the sections above, all Claude's calls:
+
+- **Each attacker is told off to a ship singly**, not the flight as one.
+- **A massed raid's flights** each have one of the forces lately reported off the landing, by lot, weighted by how many ships it has, and go where it
+  was reported: ships off a landing stay there, and aiming where their course would have taken them put whole raids in empty sea. The flights are spread
+  over the raid's six hours.
+- **A special flight isn't turned to a better target on its way.** The staff's rule that sends strikes at carriers reported later took the
+  massed raids off the ships they were for.
+- **New crews are left out of patrols** where the field has other fighters; otherwise the patrols used them up.
+- **Fighters over his fields, and pickets toward them, leave out a field the side's own men are ashore at**: no aircraft come from it.
+- **Fighters standing over a field** meet what forms up, lands or arrives there for either side, by the rules any interception goes by.
+- **No screen answers the proposal yet**, so a player who is Japan is told of it and nothing is formed.
+- **The score** (4.12) is not in the game; the ledger is in the war's comparison, which no screen shows yet.

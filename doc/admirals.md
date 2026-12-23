@@ -241,7 +241,8 @@ admirals"), so routine runs are not timed.
 
 ### Strain and the record
 
-- Strain runs from 0 to 1. It grows 0.004 a day at sea, 0.03 an action, and with each ship lost under him (0.08 a
+- Strain runs from 0 to 1. It grows 0.004 a day at sea, 0.03 an action, 0.03 on a day ships of his force are struck or closely missed from the air
+  and again if his own flagship is one of them (Claude's call, 24 December 2026; for both sides and every kind of air attack), and with each ship lost under him (0.08 a
   carrier or battleship, 0.04 a cruiser, 0.015 another warship, 0.005 a merchant ship); each is multiplied by 1.25
   for each point of nerve under 3 and divided for each over. It eases 0.01 a day ashore and 0.025 on leave. The
   player is told when one of his admirals reaches 0.7.

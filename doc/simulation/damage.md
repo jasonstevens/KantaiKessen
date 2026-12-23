@@ -149,3 +149,19 @@ attack among them. The rules and figures are Claude's calls.
 - **She steams again** if her people get her machinery going, and the force with her is free.
 - **Not built:** taking off a crew as men who are saved or lost, a tow parting in heavy weather, a tug
   sent out for a hulk, and her side's not knowing where a hulk it left has drifted, or that she has sunk.
+
+## Aircraft that crash into ships (24 December 2026)
+
+`combat/damage/crash.ts`, for special attack (`doc/simulation/air.md`). It adds no kind of damage: each part of the blow is one the model had.
+
+- **The airframe** bursts as a charge got from half its energy at that weight and speed: about 2 to 5 kg of TNT for a Zero, no more than 25 for anything.
+- **Its petrol**, what is left after the flight, feeds the fire where it struck: 400 kg about as a 250 kg bomb does.
+- **Its bomb** strikes as a bomb at the aircraft's angle, so it goes through less armour than one dropped in a dive. One carried low into the side
+  bursts there, and works on the hull under water as a near miss does.
+- **An armoured flight deck** (25 mm or more) keeps the airframe and petrol out. An unarmoured one is holed, and is out of use till it is plated over. Aircraft
+  in the hangar burn as they do for a bomb.
+- **An Ohka's warhead** striking armour bursts as a bomb. Striking a ship without it, it goes through four times in ten, leaving two holes, and
+  otherwise does what a torpedo of its filling would.
+- **Close aboard**, the bomb is a near miss and the petrol burns against her side.
+
+The shares are judgement; the design's section 4.8 gives what each was judged from.

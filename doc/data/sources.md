@@ -984,6 +984,22 @@ or protected tanks, as TAIC found.
   now have sources where any was found ("Bases" at the
   end), the ship sets not.
 
+## Special attack (24 December 2026)
+
+What was opened, all of it on 22 to 24 December 2026: COMINCH P-009 and Information Bulletin No. 29 (the US Fleet's antiaircraft summaries, at
+ibiblio.org/hyperwar); Wikipedia's "Kamikaze", "Yokosuka MXY-7 Ohka", "Shinyo (suicide motorboat)", "Operation Kikusui", "Big blue blanket",
+"Radar picket", "Battle of Ormoc Bay", "Battle of Okinawa" and "Battle of Leyte Gulf", by revision; J. P. J. Matsuura's pages at
+combinedfleet.com, with the same site's Okinawa boats; and the TAIC manual. The design's section 13 has the addresses.
+
+- **`specialAttack/`**: the size of a flight, its escorts and how many come high are P-009's, chapter III. The line is the four Sho
+  plans' areas, with the home islands and Bonins added by judgement, as boxes whose edges are judgement.
+- **`specialDefence/`**: the days are counted from 25 October 1944 to the Mindoro landing and to Okinawa. The shares and the stations'
+  distance are judgement.
+- **Aircraft**: `specialBombKg` is what a type carried on such a flight; `loadedKg` and `fuelKg` are for what a crash does, left out where
+  no source gave them. The Ohka and its G4M2e are new types.
+- **Flotillas**: five of Shinyo, at Manila Bay, Lingayen, Takao, Nakagusuku Bay and Amami Oshima. Their counts and days are UNSURE.
+- **721st Air Group**: its strength and crews are UNSURE; Kagoshima stands for Kanoya.
+
 ## Guns and range tables
 
 - **Source:** each gun's file holds what is published for it: calibre, shells, muzzle velocity, rate of fire, its

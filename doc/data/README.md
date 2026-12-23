@@ -21,6 +21,8 @@ from GNB II's files. Rough counts:
 | `merchants/` | stock of merchant ships | 250 | class, count, base, the start date it is there for or the day it arrives |
 | `crews/` | navy and date | 10 | damage control training and equipment; gunnery, radar and pilots are to come |
 | `prisoners/` | surrender or battle | 31 | place, side, day, men taken prisoner in history |
+| `specialAttack/` | navy and date | 2 | how special attack is flown and the line whose breaking counts toward it |
+| `specialDefence/` | navy and days since its ships met it | 3 | the patrols, pickets and fighters over fields that answer it |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
 As compiled so far: 365 classes, 2,430 ships, 239 bases, 222 ground units, 19 craft, 169 flotillas and 251 stocks of

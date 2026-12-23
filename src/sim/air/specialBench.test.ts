@@ -19,7 +19,7 @@ function played(name: string, seeds: number) {
 }
 
 describe('special attack on the days of the record', () => {
-  it('off Okinawa a third to three fifths get to the guns, and a destroyer of 1943 or later is struck by about a third of those that go for her', () => {
+  it('off Okinawa a third to three fifths get to the guns, and between a fifth and under a half of those that go for destroyers strike', () => {
     const { runs, share, reached } = played('kikusui1', 3)
     expect(reached).toBeGreaterThan(0.3)
     expect(reached).toBeLessThan(0.6)
@@ -34,7 +34,7 @@ describe('special attack on the days of the record', () => {
     expect(share(runs, run => run.struck)).toBeLessThan(0.5)
   }, 180_000)
 
-  it('on 12 April some of the nine piloted bombs are let go, and fewer than half of them strike', () => {
+  it('on 12 April some of the nine piloted bombs are let go, and not all of them strike', () => {
     const { runs, share, seeds } = played('ohka12April', 5)
     const bombs = runs.filter(run => run.bomb)
     expect(bombs.length / seeds).toBeGreaterThan(0.4)

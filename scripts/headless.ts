@@ -3,7 +3,7 @@
  *
  *   node scripts/headless.ts [days] [scenario] [--seed=1] [--engaged] [--log] [--causes] [--bases]
  *
- * Each month it prints the bases that changed hands and the ships each side lost, beside what history has for the
+ * Each month it prints how Japan stands to special attack, the bases that changed hands and the ships each side lost, beside what history has for the
  * same month (from the dates in `bases/` and the fates in `ships/`). `--log` prints the staff's landings, the
  * bases taken and the staffs' plans, each as it is made, held or ruled, as they happen. It ends with each side's losses by type of ship beside history's for the same days,
  * so runs of several seeds can be set side by side; `--causes` adds how each side's ships went down. How long the run took is printed for interest; it is held to no target.
@@ -29,6 +29,7 @@ import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
 import { fieldsOf } from '../src/sim/land/fields.ts'
 import { foughtFor, pressed } from '../src/sim/land/targets.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
+import { GREEN_SHARE, LEAST_SENT, LOOK_BACK_DAYS, LOSS_SHARE, specialCase, specialPractice } from '../src/sim/air/special.ts'
 import { sortieTons } from '../src/sim/logistics/supply.ts'
 import { tick } from '../src/sim/step.ts'
 import { commanderOf } from '../src/sim/unit/admiral.ts'
@@ -95,6 +96,17 @@ let hotSeconds = 0
 let onLand = 0
 const firstOnLand: string[] = []
 
+/** How Japan stands to special attack: the three things it hangs on, when it was proposed, and its account. */
+function specialReport(): void {
+  const practice = specialPractice(world.data, state.time)
+  if (!practice) return
+  const { sent, lost: gone, green, landings } = specialCase(state, world, 'japan', practice)
+  console.log(`  Special attack: ${gone} of ${sent} aircraft sent at ships lost in ${LOOK_BACK_DAYS} days (${LOSS_SHARE * 100}% of ${LEAST_SENT} wanted), ${Math.round(green * 100)}% in squadrons of new crews (${GREEN_SHARE * 100}% wanted), the enemy inside the line at ${landings.join(', ') || 'nowhere'}`)
+  const special = state.special
+  if (special?.proposed === undefined) return
+  console.log(`    proposed ${formatTime(special.proposed).split(',')[0]} for ${special.proposedFor}${special.met === undefined ? '' : `, first met ${formatTime(special.met).split(',')[0]}`}; ${Object.entries(special.ledger).map(([what, count]) => `${what} ${count}`).join(', ')}`)
+}
+
 function month(): void {
   const was = history(monthFrom, state.time)
   console.log(`\n${formatTime(monthFrom).split(',')[0]} to ${formatTime(state.time).split(',')[0]}`)
@@ -107,6 +119,7 @@ function month(): void {
   const japan = scoreOf(state, world, 'japan', true)
   const seen = scoreOf(state, world, 'japan')
   console.log(`  Japan against history, on all losses: ${japan.score} (bases ${japan.basesScore}, ships ${japan.shipsScore}); on those it saw: ${seen.score} (ships ${seen.shipsScore}); merchant ships lost: allies ${japan.enemy.merchants}, japan ${japan.own.merchants}`)
+  specialReport()
   monthFrom = state.time
   taken = []
   lost = { allies: [], japan: [] }
