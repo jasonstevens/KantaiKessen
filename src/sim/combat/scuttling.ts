@@ -69,6 +69,11 @@ function credit({ world }: Context, by: ShipState, hull: ShipState, says: string
   if (hull.damage) hull.damage.finishing = `${says} ${shipRecord(world.data, by.id)?.name ?? 'one of her own side'}`
 }
 
+/** Keeps her own side's hits apart from the enemy's. */
+function countOwn(by: ShipState, hull: ShipState, kind: 'shells' | 'torpedoes', hits: number): void {
+  if (by.side === hull.side && hull.damage) (hull.damage.ownHits ??= { shells: 0, torpedoes: 0 })[kind] += hits
+}
+
 /** One look's worth of a try: a torpedo, or half a minute's shells for every five. Returns the ship that fired, or nothing when the try is spent. */
 export function fireOn(context: Context, ships: readonly ShipState[], hull: ShipState, now: ScuttleTry, says: 'Found adrift and sunk by' | 'Scuttled by'): ShipState | undefined {
   const { state, world } = context
@@ -87,6 +92,7 @@ export function fireOn(context: Context, ships: readonly ShipState[], hull: Ship
     credit(context, by, hull, says)
     if (goesOff(torpedo, state.time, 1, classOf(world.data, hull.id)?.dimensions.draughtM ?? 5, random)) {
       now.worked++
+      countOwn(by, hull, 'torpedoes', 1)
       applyTorpedoHit(context, hull, { along: 0.1 + 0.8 * random(), from: now.from, warheadKg: tntKg(torpedo) })
     }
     return by
@@ -112,6 +118,7 @@ export function fireOn(context: Context, ships: readonly ShipState[], hull: Ship
       if (fired >= ROUNDS_A_LOOK) break
     }
   }
+  countOwn(by, hull, 'shells', fired)
   now.fired += fired
   now.worked += fired
   now.last = state.time

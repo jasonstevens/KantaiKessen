@@ -233,6 +233,8 @@ export interface ShipDamage {
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true
+  /** Of the shells and torpedoes that have hit her, those her own side fired to sink her. */
+  ownHits?: { shells: number; torpedoes: number }
   /** Her sea valves were opened to sink her. */
   seaValves?: true
   /** Who is sinking her, while it is being done to a hulk, as her loss is told: "Scuttled by Mustin". */
