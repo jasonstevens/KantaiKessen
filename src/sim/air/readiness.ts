@@ -2,7 +2,7 @@ import type { AircraftRole } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { practiceFor } from './practice.ts'
 import { flightCount, homeKey, isAirborne } from './squadrons.ts'
-import type { Flight, FlightTarget, Home, Load } from './types.ts'
+import type { Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
 
 /**
  * Strikes held armed, a change of load, and what a carrier has aboard that would burn (`doc/simulation/air.md`,
@@ -26,6 +26,8 @@ export interface Held {
   count: number
   load: Load
   ready: number
+  /** What aircraft of a field that can carry a torpedo have on. */
+  arms?: FlightPart['arms']
   /** Their weapons were being changed for these: the share not yet changed still has the other load. */
   changed?: { share: number; from: Load }
   loose?: number
@@ -46,7 +48,7 @@ export function takeHeld(state: SimState, home: Home, raids = false): { held: He
   const held = flights.flatMap(flight => flight.parts.map((part): Held => {
     const change = flight.changing
     const share = change && flight.phaseEnds !== undefined ? Math.min(1, Math.max(0, (state.time - change.since) / Math.max(1, flight.phaseEnds - change.since))) : 1
-    return { squadronId: part.squadronId, count: part.count, load: flight.load ?? 'ships', ready: flight.phaseEnds ?? state.time, ...(change && share < 1 && { changed: { share, from: change.from } }), ...(flight.loose !== undefined && { loose: flight.loose }) }
+    return { squadronId: part.squadronId, count: part.count, load: flight.load ?? 'ships', ready: flight.phaseEnds ?? state.time, ...(part.arms && { arms: part.arms }), ...(change && share < 1 && { changed: { share, from: change.from } }), ...(flight.loose !== undefined && { loose: flight.loose }) }
   }))
   return { held, flights }
 }

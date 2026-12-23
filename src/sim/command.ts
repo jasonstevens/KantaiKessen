@@ -7,6 +7,7 @@ import { holdStrike, planStrike } from './air/planStrike.ts'
 import { isHeld } from './air/readiness.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
+import { armsFor } from './air/torpedoStock.ts'
 import { resume } from './air/wind.ts'
 import type { FlightPart, Home, Load } from './air/types.ts'
 import { orderLook } from './intel/looks.ts'
@@ -32,7 +33,7 @@ import { type Directive, assignAdmiral, flyFlagAshore, promoteAdmiral, relieveAd
 import type { FleetOrders } from './unit/fleet.ts'
 import { type FleetFlag, appointFleetCommander, disbandFleet, formFleet, renameFleet, setFleetOrders, setNextInTurn, setTaskForceFleet, settleFleets } from './unit/fleetCommand.ts'
 import { DISABLED_CHOICES, DRY_SHIP_CHOICES, type DisabledChoice, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
-import { lightAt } from './world/sky.ts'
+import { lightAt, sunAltitude } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { findRoute } from './world/pathfinding.ts'
 
@@ -372,8 +373,13 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (parts.length === 0) return refuse('No aircraft were chosen.')
       const held = state.flights.some(flight => isHeld(flight) && first !== undefined && homeKey(flight.home) === homeKey(first.home))
       const pace = strikePace(deckOf(from), parts, 'strike', held)
-      const position = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds)
-      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
+      const bombs = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds)
+      // A field's torpedoes take time to put on: where that would bring them there after dark, they take bombs.
+      const arms = armsFor(state, world, from, command.squadrons, contact.estimate)
+      const later = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds + arms.seconds)
+      const inTime = arms.torpedoes && (arms.seconds === 0 || sunAltitude(state.time + pace.deckSeconds + arms.seconds + (distanceNmi(from.position, later) / pace.knots) * 3600, later) > 0)
+      const position = inTime ? later : bombs
+      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, ...(arms.torpedoes && { torpedoes: inTime ? 'all' as const : 'atHand' as const }), target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderTransfer': {

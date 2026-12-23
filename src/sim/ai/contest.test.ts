@@ -10,7 +10,7 @@ import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { passesGuns, boundFor, dayAir, dayOfContests, hourOfContest, nightAt, nightHours } from './contest.ts'
+import { passesGuns, boundFor, dayAir, dayOfContests, hourOffBase, hourOfContest, nightAt, nightHours } from './contest.ts'
 import { hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
@@ -281,5 +281,47 @@ describe('coast guns on the way in', () => {
     expect(passesGuns(state, world, 'allies', at, baseOf('manila'), [ship])).toBe(false)
     baseOf('corregidor').side = 'japan'
     expect(passesGuns(state, world, 'japan', at, baseOf('manila'), [ship])).toBe(false)
+  })
+})
+
+describe('the run home from a contested base', () => {
+  const believed = (state: SimState, side: Side, baseId: string, reachNmi: number): void => {
+    state.bases.find(each => each.id === baseId)!.side = side === 'allies' ? 'japan' : 'allies'
+    state.estimates[side].fields = { [baseId]: { aircraft: 60, asOf: state.time, strikers: { aircraft: 40, reachNmi, asOf: state.time } } } as never
+  }
+
+  for (const [side, enemyField, home] of [['allies', 'rabaul', 'espiritu-santo'], ['japan', 'espiritu-santo', 'rabaul']] as const) {
+    it(`is made at speed by a ${side} force while his bombers are believed to reach it, and at its ease when they aren't`, () => {
+      const state = quiet()
+      state.bases.find(each => each.id === home)!.side = side
+      believed(state, side, enemyField, 700)
+      const mission = { kind: 'barrier' as const, base: 'guadalcanal', home, until: state.time }
+      const taskForce = force(state, side, { destroyer: 4 }, destination(GUADALCANAL, 180, 40), mission)
+      expect(hourOffBase(state, world, taskForce, mission)).toBeUndefined()
+      expect(taskForce.speedKnots).toBeGreaterThan(24)
+      expect(distanceNmi(taskForce.route.at(-1)!, at(home))).toBeLessThan(5)
+      believed(state, side, enemyField, 200)
+      expect(hourOffBase(state, world, taskForce, mission)).toBe('')
+    })
+  }
+
+  it('is begun before dawn where staying till then would leave too much of it for daylight', () => {
+    const untilWith = (reachNmi: number): number | undefined => {
+      const state = quiet()
+      port(state, 'espiritu-santo', pick(state, 'allies', { heavyCruiser: 3, destroyer: 6 }))
+      const { dusk } = nightAt(state.time, GUADALCANAL)
+      state.estimates.allies.nights = { guadalcanal: [{ dusk: dusk - 2 * SECONDS_PER_DAY, worth: 3 }, { dusk: dusk - SECONDS_PER_DAY, worth: 3 }] }
+      state.contests = [{ side: 'allies', base: 'guadalcanal', since: state.time, role: 'defend', live: state.time }]
+      if (reachNmi > 0) believed(state, 'allies', 'rabaul', reachNmi)
+      for (let hour = 0; hour < 24 && !state.taskForces.some(each => each.mission?.kind === 'barrier'); hour++) {
+        state.time += 3600
+        hourOfContest(state, world)
+      }
+      const mission = state.taskForces.find(each => each.mission?.kind === 'barrier')?.mission
+      return mission?.kind === 'barrier' ? (mission.until - state.time) / 3600 : undefined
+    }
+    const [near, further, everywhere] = [700, 800, 1100].map(untilWith)
+    expect(further).toBeLessThan(near!)
+    expect(everywhere).toBeUndefined()
   })
 })

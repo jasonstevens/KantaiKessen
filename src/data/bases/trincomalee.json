@@ -46,6 +46,14 @@
         "surface": "grass",
         "fix": "recorded"
       }
+    ],
+    "torpedoes": [
+      {
+        "navy": "britain",
+        "from": "1941-12-01",
+        "count": 12,
+        "fix": "estimated"
+      }
     ]
   },
   "oil": {
@@ -116,5 +124,5 @@
     "Wikipedia, \"Fort Ostenburg\" (https://en.wikipedia.org/wiki/Fort_Ostenburg): three 6-inch Mark VII guns in casemates and two 9.2-inch on the ridge.",
     "Still from memory, with no source found: its oil (a round figure): UNSURE."
   ],
-  "notes": "The island's anti-aircraft guns are given only as a whole; they are halved between Colombo and Trincomalee. The radar is entered from the first day it is on record as working."
+  "notes": "The island's anti-aircraft guns are given only as a whole; they are halved between Colombo and Trincomalee. The radar is entered from the first day it is on record as working. Its torpedoes are judgement: the Fleet Air Arm's, one squadron's worth."
 }

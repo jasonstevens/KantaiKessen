@@ -218,6 +218,21 @@ describe('weighing an operation', () => {
     }
   })
 
+  it('counts fighters ashore as no cover for warships by themselves, but under the field they fly from', () => {
+    for (const [side, fighter, field, home] of [['allies', 'p-38g', 'rabaul', 'tulagi'], ['japan', 'a6m2', 'espiritu-santo', 'tulagi']] as const) {
+      const state = quiet()
+      state.estimates[side].groups = []
+      state.squadrons = [{ ...createWar(world, '1942-06-08', 3).squadrons[0]!, side, aircraft: fighter, strength: 60, home: { baseId: home } }]
+      state.estimates[side].fields = { [field]: { aircraft: 80, strikers: { aircraft: 80, reachNmi: 600, asOf: state.time }, asOf: state.time } }
+      // A day and a half where they lie, in reach of his ship-killers: a hundred miles from their own field, then over it.
+      const go = (place: Position, ships: Proposal['ships']): boolean => weigh(state, world, proposal(36, { side, ships, at: place, from: place })).go
+      const off = destination(at(home), bearingDegrees(at(home), at(field)), 100)
+      expect(go(off, { destroyer: 4 })).toBe(false)
+      expect(go(at(home), { destroyer: 4 })).toBe(true)
+      expect(go(off, { destroyer: 4, transport: 1 })).toBe(true)
+    }
+  })
+
   it('counts the fighters of a force\'s own carriers as its cover on the way, where they leave too few to hold the day', () => {
     for (const [side, fighter, field] of [['allies', 'p-38g', 'rabaul'], ['japan', 'a6m2', 'espiritu-santo']] as const) {
       const state = quiet()

@@ -634,6 +634,11 @@ export const airPracticeSchema = z.strictObject({
     /** Dive bombers kept as a low patrol against torpedo planes. */
     inner: z.number().int().min(0),
   }),
+  /**
+   * The aerial torpedoes the navy sent forward for its land aircraft, to a field the record gives none: how many a field was
+   * kept supplied with once it had been held long enough, counted from no earlier than `since`. Left out where it sent none.
+   */
+  ashore: z.strictObject({ torpedoes: z.number().int().positive(), since: date }).optional(),
   /** Whether fuel lines are drained and filled with inert gas when a raid is coming. */
   fuelPurged: z.boolean(),
   ...sourced,
@@ -770,6 +775,15 @@ export const baseSchema = z.strictObject({
       /** The aircraft it was laid out to hold: its revetments, hardstands or dispersals where a source counts them. */
       aircraft: z.number().int().positive().optional(),
       /** "recorded" where a source gives the field and its date; "estimated" where worked out. */
+      fix: z.enum(['estimated', 'recorded']),
+    })).min(1).optional(),
+    /** The aerial torpedoes kept there for land aircraft, each entry until the next: the most sent out at once, where on record. */
+    torpedoes: z.array(z.strictObject({
+      navy,
+      from: date,
+      /** The day the field's aircraft gave torpedoes up. */
+      until: date.optional(),
+      count: z.number().int().positive(),
       fix: z.enum(['estimated', 'recorded']),
     })).min(1).optional(),
   }).optional(),
