@@ -860,6 +860,63 @@ disabled"). Carriers sunk and abandoned, with those still manned that couldn't f
 At Santa Cruz Japan lost no carrier; the bench still has them abandoned too readily. Ten seeds are few: differences of
 0.2 or 0.3 are chance.
 
+### Hulks sunk, left and towed (23 December 2026)
+
+Before and after sinking a hulk took torpedoes, guns or sea valves and could fail, and she could be left (`doc/simulation/damage.md`, "Ships
+disabled"). `node scripts/hulkWatch.ts 200 <war> <seed>`: wars of 200 days, both sides' staffs, seeds 1 to 3 from December 1941 and 1 to 5 from June 1942, added up. Both run on main as it was at `3ebf82ad`, before the late war's first part and the re-sourced ship facts.
+
+| | December, Allies | December, Japan | June, Allies | June, Japan |
+| --- | --- | --- | --- | --- |
+| Lay disabled | 401, 392 | 403, 410 | 517, 540 | 370, 452 |
+| Ordered sunk | 158, 82 | 246, 154 | 250, 164 | 213, 154 |
+| Scuttled | 136, 65 | 215, 143 | 207, 142 | 194, 140 |
+| Would not sink at a go | 0, 5 | 0, 4 | 0, 16 | 0, 5 |
+| Torpedoes used | 0, 81 | 0, 136 | 0, 232 | 0, 162 |
+| Left | 0, 87 | 0, 102 | 0, 116 | 0, 105 |
+| of those, found and sunk | 14 | 16 | 13 | 18 |
+| of those, still adrift at the end | 0 | 1 | 1 | 1 |
+| Taken in tow | 29, 25 | 39, 28 | 18, 15 | 12, 29 |
+| Towed home | 9, 9 | 34, 19 | 10, 7 | 9, 21 |
+| All ships sunk | 631, 616 | 416, 418 | 622, 689 | 370, 476 |
+
+Most of those left are merchant ships with nobody by them, which before were "scuttled by her own crew" however few were aboard; they founder within the day.
+Pensacola was left with the enemy coming after one torpedo, and Astoria was found by Yamakaze.
+
+Japan's losses in the June wars rose in four seeds of five (60, 63, 75, 83 and 89 to 85, 124, 73, 90 and 104). Most of it is seeds 1 and 2, where more
+of its ships were hit in the first place (125 lay disabled before, 209 after) and, in seed 2, a convoy met Perkins in December; in seeds 3 to 5 the ships disabled are
+245 before and 243 after. Five seeds can't say whether the rest is chance.
+
+Seed 1 again after merging main at `9632b5ce`, against that main without the change:
+
+| | December, Allies | December, Japan | June, Allies | June, Japan |
+| --- | --- | --- | --- | --- |
+| Lay disabled | 148, 123 | 165, 137 | 96, 130 | 95, 100 |
+| Ordered sunk | 55, 20 | 91, 61 | 42, 31 | 55, 27 |
+| Scuttled | 52, 19 | 77, 61 | 40, 27 | 44, 23 |
+| Would not sink at a go | 0, 3 | 0, 1 | 0, 4 | 0, 0 |
+| Torpedoes used | 0, 46 | 0, 62 | 0, 54 | 0, 29 |
+| Left | 0, 29 | 0, 30 | 0, 33 | 0, 23 |
+| of those, found and sunk | 1 | 10 | 2 | 4 |
+| Taken in tow | 7, 7 | 14, 12 | 5, 3 | 5, 4 |
+| Towed home | 3, 4 | 7, 9 | 3, 2 | 3, 2 |
+| All ships sunk | 218, 211 | 174, 141 | 108, 151 | 94, 105 |
+
+The pattern is the same: fewer scuttled, about as many left, few towed home. One seed says nothing of the losses. The 98 damage cases (`scripts/damageCases.ts`, 60 seeds)
+come out the same to the last figure before and after.
+
+`node scripts/scuttleCases.ts 40` sinks six hulks of the record, hurt as in the 98 cases, by the ships that did it:
+
+| Hulk | Gone before the order | Sunk | A go failed | Torpedoes fired, went off | Rounds | Hours to sink (least, median, most) | Record |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Akagi | 0 | 40 | 9 | 4.4, 2.7 | 0.0 | 0.8, 0.9, 5.2 | four destroyers, a torpedo each; sank in half an hour |
+| Chevalier | 5 | 35 | 23 | 6.1, 1.7 | 6.9 | 0.8, 2.1, 4.8 | one torpedo; sank |
+| Hiryu | 5 | 35 | 22 | 6.0, 3.9 | 0.0 | 0.9, 2.1, 4.6 | two torpedoes, one hit; sank about four hours after |
+| Hornet | 9 | 30 | 28 | 12.0, 2.3 | 29.0 | 0.5, 5.0, 6.6 | nine hits reported and 369 rounds in 2.6 hours; still afloat |
+| Northampton | 0 | 40 | 31 | 8.3, 0.8 | 25.5 | 0.7, 4.8, 4.9 | not scuttled; capsized by herself at 3.2 hours |
+| Princeton | 0 | 40 | 10 | 4.5, 4.2 | 0.0 | 0.9, 1.2, 2.3 | Reno's torpedoes; blew up and sank |
+
+None was left afloat; one more Hornet went down by herself half an hour after the order, before anything was fired. Hornet therefore goes down in the model where the record left her afloat after 2.6 hours, at a median of 5.0.
+
 ### Hangar fires fought (22 December 2026)
 
 Twenty seeds each, the sourced aircraft in both, before and after a carrier's hangar fire was fought before she was

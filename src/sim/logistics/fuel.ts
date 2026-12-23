@@ -140,6 +140,8 @@ export function isDry(state: SimState, taskForce: TaskForce): boolean {
 export function hourOfFuel(state: SimState, data: GameData): void {
   const ships = shipsById(state)
   for (const taskForce of state.taskForces) {
+    // Nobody is aboard a hulk left adrift to burn her oil, or to say it is gone.
+    if (taskForce.disabled?.left !== undefined) continue
     if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, towingKnots(taskForce))
     // A boat under water runs on her battery: she burns the oil that charges it again, taken as what the speed she makes would cost.
     const knots = taskForce.submerged && isUnderWay(taskForce) ? submergedKnots(data, taskForce) : speedMade(state, data, taskForce)

@@ -96,6 +96,18 @@ describe('the way a staff sends its shipping', () => {
     refresh(state, 'allies')
     expect(state.estimates.allies.dangers.some(danger => danger.kind === 'loss')).toBe(false)
   })
+
+  it('remembers a ship her own side shelled to sink her, but not one the enemy shelled', () => {
+    const state = war()
+    const ship = state.ships.find(each => each.side === 'allies')!
+    const losses = (): number => dangersOf(state, world, 'allies').dangers.filter(danger => danger.kind === 'loss').length
+    const before = losses()
+    ship.sunk = { time: state.time, position: at('pearl-harbor'), how: 'Scuttled by Hammann' }
+    ship.damage = { shellHits: 90, ownHits: { shells: 90, torpedoes: 0 } } as typeof ship.damage
+    expect(losses()).toBe(before + 1)
+    ship.damage!.shellHits = 91
+    expect(losses()).toBe(before)
+  })
 })
 
 describe('the staff\'s convoys', () => {

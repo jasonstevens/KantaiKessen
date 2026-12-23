@@ -40,10 +40,11 @@ import type { LandMask } from './world/landMask.ts'
  * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
  * guns, fields, ground and unloading, and 37 was theirs before the two were joined; 42: looks into enemy bases and what the
  * staffs' plans rest on; 43: armies on the road between bases, bridges blown, when each side's ships last called at a base,
- * its water and its hunger, and the men each side has had taken prisoner); a save from another format is refused,
+ * its water and its hunger, and the men each side has had taken prisoner; 47: a hulk sunk by torpedoes, guns or sea valves that
+ * may not sink her, or left adrift); a save from another format is refused,
  * not converted.
  */
-export const STATE_FORMAT = 43
+export const STATE_FORMAT = 47
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -232,6 +233,12 @@ export interface ShipDamage {
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true
+  /** Of the shells and torpedoes that have hit her, those her own side fired to sink her. */
+  ownHits?: { shells: number; torpedoes: number }
+  /** Her sea valves were opened to sink her. */
+  seaValves?: true
+  /** Who is sinking her, while it is being done to a hulk, as her loss is told: "Scuttled by Mustin". */
+  finishing?: string
   /** Since when all but a salvage party have been off her: she is still her side's, with fewer hands. */
   salvageParty?: SimTime
   /** When her side was last told she had been hit, and whether it has been told she is crippled. */
