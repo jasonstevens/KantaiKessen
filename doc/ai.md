@@ -334,6 +334,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     carriers go of the port in reach that can send the most of them, with a whole group by their navy's practice at least; escort carriers are too slow for it. An aircraft looks first where one can reach, and the raid waits for it, the plan saying so; where none
     can, or the last sent came to nothing, it goes on what the staff believes, as the raid on Truk in February 1944 went on one flight's
     photographs. It is weighed as any raid is, with the ships there among those that may meet it, and looks again before it strikes.
+  - After his harbours come his fields that keep carriers out of a stocked fleet base of the side's (`denying` in `src/sim/ai/carriers.ts`), and then the nearest.
   - The first raid comes 14 days after the war opens. Until 23 December 2026 none of these raids had ever been sent: the clock of the last one started at 0, which
     is 1970, and the war's time runs below it. Nor would they have struck. A carrier within reach of an enemy field holds every bomber armed for
     ships at sea, and the raid counted only those standing by. It now sends the held ones too (`strike`), and one of them to look (`raidTarget`).
