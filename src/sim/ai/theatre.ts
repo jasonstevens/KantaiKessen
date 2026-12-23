@@ -106,7 +106,7 @@ const RELIEF_WEIGHED_SECONDS = 6 * 3600
 /** The speed of empty troopships on their way to where men wait. */
 const FERRY_KNOTS = 14
 /** Carriers come from within this of the target, where its garrison is thought at least this strong. */
-const CARRIERS_FROM_NMI = 2500
+export const CARRIERS_FROM_NMI = 2500
 const CARRIERS_FOR_MEN = 2000
 /** A carrier force stands this far off what it raids, for this long, and a side raids no oftener than this. */
 const RAID_STANDOFF_NMI = 170

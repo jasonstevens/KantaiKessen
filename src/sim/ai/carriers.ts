@@ -10,13 +10,13 @@ import type { Contact } from '../detect/contacts.ts'
 import { foughtFor } from '../land/targets.ts'
 import { formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
-import type { BaseState, SimState, World } from '../state.ts'
+import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import { STANDARD_DOCTRINE, doctrineOf } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { shortestWay } from './contest.ts'
 import { type CarrierGroup, type Choice, anotherWay, carrierGroups, fitForPassage, flyingFrom, goBy } from './massing.ts'
-import { aims, basesNear, cruise, fightersAboard, fitShips, keepWay, nameOf, order, sail, standOff } from './theatre.ts'
+import { CARRIERS_FROM_NMI, aims, basesNear, cruise, fightersAboard, fitShips, keepWay, nameOf, order, sail, standOff } from './theatre.ts'
 
 /**
  * The staff's carriers (`doc/ai.md`, "Carrier battles"). Both navies sought the other's carriers: Japan to destroy
@@ -101,6 +101,13 @@ const FLEET_BASE_WORTH = 1.25
 const NEAR_NMI = 1000
 /** Carriers stay where they are while their port is worth this share of the best they could go to. */
 const STAY_SHARE = 0.7
+/**
+ * A port none of the landings held for want of ships or of cover in the air is within a carrier force's reach of counts for
+ * this much of what it otherwise would, while there are such landings (judgement), and carriers don't stay in it for choice.
+ */
+const NO_WORK_SHARE = 0.3
+/** Carriers go for choice where the oil would fill this share of the tanks of what goes and of the carriers there: less than half is burned on a passage. */
+const TANKS_FILLED = 0.5
 /** Carriers move forward no further than this in one passage. */
 const PASSAGE_NMI = 4500
 
@@ -134,6 +141,8 @@ const weightOfAll = (world: World, groups: readonly CarrierGroup[], flies: Set<s
 
 /** The groups the fleet carriers lying fit at a base could sail in, fuelled to go so far and back. */
 const groupsAt = (state: SimState, world: World, side: Side, base: BaseState, flies: Set<string>, nmi: number, choice: Omit<Choice, 'types'> = {}): CarrierGroup[] => carrierGroups(state, world, side, base, flies, nmi, { ...choice, types: FLEET_CARRIERS })
+
+const tanksOf = (world: World, ships: readonly ShipState[]): number => ships.reduce((sum, ship) => sum + (classOf(world.data, ship.id)?.fuel.tons ?? 0), 0)
 
 /** Sails groups of carriers. */
 function form(state: SimState, world: World, side: Side, groups: readonly CarrierGroup[], name: string): TaskForce[] {
@@ -322,6 +331,9 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     }
     return sum
   }
+  // The landings that wait for ships or for cover: carriers lie where they can go with one.
+  const waiting = state.plans.flatMap(plan => (plan.side === side && plan.kind === 'landing' && plan.standing === 'held' && state.time - plan.renewed < 2 * SECONDS_PER_DAY && (plan.weighing?.wantsShips || plan.weighing?.wantsAir) ? (data.bases[plan.base]?.position ?? []) : []))
+  const work = (at: Position): number => (waiting.length === 0 || waiting.some(each => distanceNmi(at, each) <= CARRIERS_FROM_NMI) ? 1 : NO_WORK_SHARE)
   const clear = outOfReach(state, world, side)
   const safe = (at: Position): boolean => clear(at) && lost.every(each => distanceNmi(each, at) >= BEHIND_NMI)
   // The ports by a front: enough has happened near them, and they are out of the enemy's reach.
@@ -329,7 +341,7 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
   for (const base of state.bases) {
     const record = data.bases[base.id]
     if (base.side !== side || !record || record.port === 'anchorage' || foughtFor(base)) continue
-    const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * (record.port === 'fleetBase' ? FLEET_BASE_WORTH : 1) : 0
+    const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * work(record.position) * (record.port === 'fleetBase' ? FLEET_BASE_WORTH : 1) : 0
     ports.push({ base, at: record.position, fleetBase: record.port === 'fleetBase', safe: safe(record.position) && !vacated(state, side, base.id), heat: here, navy: navyAt(record, side, state.time) })
   }
   const fronts = ports.filter(port => port.safe && port.heat >= FRONT_HEAT)
@@ -341,10 +353,13 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     const navy = first && data.ships[first.ship.id]?.navy
     if (!navy) continue
     const open = (other: { navy: Navy | undefined }): boolean => other.navy === undefined || PORTS_OF[navy].includes(other.navy)
+    // What goes with them is as it would sail to a port next door.
+    const going = tanksOf(world, groupsAt(state, world, side, port.base, flies, 0, { oneNavy: true }).flatMap(group => group.ships))
+    const filled = (front: (typeof fronts)[number]): boolean => front.base.oilTons >= TANKS_FILLED * (going + tanksOf(world, state.ships.filter(ship => ship.base === front.base.id && flies.has(ship.id))))
     // The best front it can get to: one too far for a single passage is reached by way of a fleet base.
     let to: { base: BaseState; at: Position } | undefined
-    for (const best of fronts.filter(open).sort((x, y) => worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
-      if (best.base.id === port.base.id || (port.safe && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) break
+    for (const best of fronts.filter(open).sort((x, y) => Number(filled(y)) - Number(filled(x)) || worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
+      if (best.base.id === port.base.id || (port.safe && work(port.at) >= work(best.at) && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) break
       const whole = distanceNmi(port.at, best.at)
       if (whole <= PASSAGE_NMI) {
         to = best
