@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { isUnnamed, unnamedClass } from '../data/ships.ts'
 import { capture } from '../land/invasion.ts'
 import type { SimState } from '../state.ts'
 import { tick } from '../step.ts'
@@ -9,6 +10,7 @@ import { dayOfConvoys, hourOfConvoys } from './convoy.ts'
 import { shippingPracticeFor } from './routing.ts'
 import { SECONDS_PER_DAY, dayOfSupply, fieldsWork, homeUse, outputOf } from './supply.ts'
 import { dayOfTrade } from './trade.ts'
+import { loadOf } from './turning.ts'
 
 const world = loadWorld()
 const baseOf = (state: SimState, id: string): SimState['bases'][number] => state.bases.find(base => base.id === id)!
@@ -122,16 +124,18 @@ describe('the home islands\' trade', () => {
 
   it('uses no more of the shipping than its navy leaves to the country', () => {
     const state = createWar(world, '1941-12-08', 5)
-    const ships = (): number => tradeForces(state).reduce((sum, each) => sum + each.shipIds.length, 0)
+    const lift = (classId: string): number => loadOf(world.data.classes[classId], 'supplies')
+    const afloat = (forces: TaskForce[]): number => forces.flatMap(each => each.shipIds).reduce((sum, id) => sum + (isUnnamed(id) ? lift(unnamedClass(id)) : 0), 0)
     for (let day = 0; day < 10; day++) {
       for (const base of state.bases) if (world.data.bases[base.id]?.suppliesFromTheGround) base.suppliesTons = 1e6
       dayOfTrade(state, world)
       state.time += SECONDS_PER_DAY
     }
-    const all = state.bases.filter(base => base.side === 'japan').reduce((sum, base) => sum + Object.values(base.shipping).reduce((each, count) => each + count, 0), 0) + ships()
-    expect(ships()).toBeGreaterThan(50)
-    // By what they carry, so by count a little either way.
-    expect(ships() / all).toBeLessThan(0.35)
+    const trading = afloat(tradeForces(state))
+    const all = state.bases.filter(base => base.side === 'japan').flatMap(base => Object.entries(base.shipping)).reduce((sum, [classId, count]) => sum + lift(classId) * count, 0) + afloat(state.taskForces.filter(each => each.side === 'japan'))
+    const share = shippingPracticeFor(world, 'japan', state.time).tradeShare!.supplies
+    expect(trading / all).toBeGreaterThan(share * 0.9)
+    expect(trading / all).toBeLessThan(share + 0.01)
   })
 
   it('leaves the garrisons\' stores to the home islands, and never sends them ore', () => {
