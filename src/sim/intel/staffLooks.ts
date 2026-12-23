@@ -1,6 +1,6 @@
 import { nightAt } from '../ai/contest.ts'
 import { HEAVY_TYPES, LOOKED_AT_SECONDS, believedShare, fieldsInUse, vacated, worthOf } from '../ai/estimate.ts'
-import { airfields, refuge } from '../ai/carriers.ts'
+import { airfields, denying, refuge } from '../ai/carriers.ts'
 import { type StaffPlan, notePlan, planFor } from '../ai/plans.ts'
 import { type Weighing, doubted, riskOrderFor, typesOfShips, weigh, worthAshore } from '../ai/risk.ts'
 import { fitShips, nameOf, order, outfit, sail, staffRunsOperations, take } from '../ai/theatre.ts'
@@ -64,6 +64,8 @@ function sendLooks(state: SimState, world: World, side: Side): void {
     if (plan.side !== side || plan.standing !== 'held' || plan.ruling !== undefined || !plan.weighing?.goIfAbsent || state.time - plan.renewed >= SECONDS_PER_DAY) continue
     for (const rest of plan.weighing.rests ?? []) if (rest.baseId !== undefined && doubted(state.time, rest)) wanted.set(rest.baseId, Math.max(wanted.get(rest.baseId) ?? 0, rest.worth))
   }
+  // The most a field has ever shown is believed of it until it is counted: one that keeps the carriers out of a fleet base of ours may have nothing left.
+  for (const baseId of denying(state, world, side)) if (!wanted.has(baseId)) wanted.set(baseId, 0)
   for (const [baseId] of [...wanted].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
     if (state.time - (estimate.looksSent[baseId] ?? -Infinity) < STAFF_LOOK_EVERY_SECONDS) continue
     const by = lookerFor(state, world, side, baseId)

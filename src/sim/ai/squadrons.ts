@@ -4,7 +4,7 @@ import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { portNow } from '../data/ports.ts'
 import type { Aircraft } from '../data/schema.ts'
-import { hasStrip, roomNow } from '../land/fields.ts'
+import { hasStrip, roomLeft, roomNow } from '../land/fields.ts'
 import { foughtFor } from '../land/targets.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
@@ -138,12 +138,14 @@ function unitsOf(state: SimState, world: World, side: Side, fields: readonly Fie
   })
 }
 
-/** Orders a squadron, whole, to a field in one flight. */
+/** Orders a squadron to a field in one flight: whole, or as much of a large one as the field has room for. */
 function fly(state: SimState, world: World, side: Side, unit: Unit, to: Field): boolean {
   const { squadron, aircraft } = unit
   const info = homeInfo(state, world, { baseId: to.base.id })
   if (!info || cannotOperate(state, world, info, aircraft, true)) return false
-  return applyCommand(state, world, side, { type: 'OrderTransfer', squadrons: [{ squadronId: squadron.id, count: squadron.strength }], home: { baseId: to.base.id } }, 'staff').ok
+  const count = Math.min(squadron.strength, roomLeft(state, world, to.base))
+  if (count <= 0) return false
+  return applyCommand(state, world, side, { type: 'OrderTransfer', squadrons: [{ squadronId: squadron.id, count }], home: { baseId: to.base.id } }, 'staff').ok
 }
 
 /** What a move has left behind: a squadron's name at its old field with no aircraft, and none to come. */

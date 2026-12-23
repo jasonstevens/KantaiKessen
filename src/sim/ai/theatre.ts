@@ -42,7 +42,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type CarrierGroup, carrierGroups, carrierPracticeFor, flyingFrom, groupsWanted } from './massing.ts'
-import { SAFE_NMI, STATION_OIL_TONS, airfields, dayOfCarriers, deniedPorts, heldFromTheAir, hourOfHunt, outOfReach } from './carriers.ts'
+import { STATION_OIL_TONS, airfields, dayOfCarriers, denying, heldFromTheAir, hourOfHunt, outOfReach } from './carriers.ts'
 
 /**
  * The theatre AI (`doc/ai.md`): each side's staff. Once a day it decides what its ships in port are to do
@@ -1409,7 +1409,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
     // that keeps the fleet out of a stocked fleet base of ours.
     if (state.time - state.lastRaid[side] >= RAID_EVERY_SECONDS && !missions.some(mission => mission.kind === 'raid')) {
       let best: { base: BaseState; weighed: number; reach: number; denies: boolean } | undefined
-      const denied = deniedPorts(state, world, side)
+      const deniers = denying(state, world, side)
       for (const base of state.bases) {
         const record = data.bases[base.id]
         // Nothing is sent to strike a place where nothing is believed to be.
@@ -1417,7 +1417,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
         const reach = record.canal ? CANAL_RAID_REACH_NMI : RAID_REACH_NMI
         // From the nearest base its carriers could stand off from it towards: one of ours may lie next door to a field that has been passed by.
         const port = basesNear(state, world, side, record.position).find(each => each.nmi >= RAID_STANDOFF_NMI * 1.5)
-        const denies = denied.some(at => distanceNmi(at, record.position) < SAFE_NMI)
+        const denies = deniers.has(base.id)
         const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : shipsSeenIn(state, side, base) >= HARBOUR_RAID_SHIPS ? HARBOUR_RAID_WORTH : 1)
         if (port && weighed !== undefined && port.nmi <= reach && (!best || (denies === best.denies ? weighed < best.weighed : denies))) best = { base, weighed, reach, denies }
       }

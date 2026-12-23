@@ -232,8 +232,10 @@ describe('the staff\'s carriers', () => {
     const opening = createWar(world, '1941-12-08', 4)
     inPort(opening, 'enterprise', 'pearl-harbor')
     /** Where they are sent in March 1944, with the Marshalls taken in February. */
-    const sent = ({ oilTons = 100_000, time = '1944-03-01', his = 0, ours = 0 } = {}): string | undefined => {
+    const sent = ({ oilTons = 100_000, time = '1944-03-01', his = 0, ours = 0, from = 'pearl-harbor' } = {}): string | undefined => {
       const state = structuredClone(opening)
+      state.ships.forEach(ship => { if (ship.base === 'pearl-harbor') ship.base = from })
+      state.bases.find(base => base.id === from)!.oilTons = 150_000
       state.time = timeOfDate(time)
       for (const id of ['eniwetok', 'kwajalein', 'majuro']) Object.assign(state.bases.find(base => base.id === id)!, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [{ unitId: 'test', men: 1000 }] })
       for (const base of state.bases) delete base.ashore
@@ -248,6 +250,8 @@ describe('the staff\'s carriers', () => {
       return force?.mission?.kind === 'retire' ? force.mission.base : undefined
     }
     expect(sent()).toBe('majuro')
+    // From a port by a front as busy, but further from what is to be taken next.
+    expect(sent({ from: 'espiritu-santo' })).toBe('majuro')
     expect(sent({ oilTons: 3000 })).not.toBe('majuro')
     // The day before it was a base it is a bare anchorage, whatever oil lies there.
     expect(sent({ time: '1944-02-12' })).not.toBe('majuro')
