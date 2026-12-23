@@ -16,7 +16,7 @@ import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { addTypes, describeTypes, typesOfShips, weigh } from './risk.ts'
 import { stagingFor } from './stations.ts'
-import { FEWEST_MEN, fitShips, nameOf, order, riskAt, spareMen } from './theatre.ts'
+import { FEWEST_MEN, fitShips, nameOf, order, riskAt, spareMen, wayLeft } from './theatre.ts'
 
 /**
  * Fast runs (`doc/ai.md`, "Runs"): where the enemy holds the day at a base being fought for, men and stores go in by
@@ -160,7 +160,8 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
     const why = pullsOut(state, world, taskForce, mission)
     // Not in the daylight it was timed to miss, nor to a base that is no longer to be fought for.
     // It is the light at the hour it would get there that counts: a long run is a night at sea before the one it is timed for.
-    const nmi = distanceNmi(taskForce.position, at)
+    // By the way it goes, not as the crow flies: from Singapore round to Kota Bharu it would seem to come in before dark.
+    const nmi = wayLeft(taskForce, at)
     const hopeless = nmi > OFF_BASE_NMI && lightAt(state.time + (nmi / knots) * 3600, at).daylight >= 0.5
     if (why !== undefined || hopeless) {
       if (why !== undefined) tellPullingOut(state, world, taskForce, mission.base, why)

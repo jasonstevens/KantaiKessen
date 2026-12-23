@@ -30,7 +30,7 @@ const RAID_SHARE = 0.5
 const COVER_RADIUS_SHARE = 0.75
 const COVER_SHARE = 1 / 3
 /** A landing force is covered from when it is this near its beach. */
-const COVER_BEACH_NMI = 100
+export const COVER_BEACH_NMI = 100
 
 const SHIP_WORTH: Record<ShipType, number> = {
   armedMerchantCruiser: 1,

@@ -4,7 +4,7 @@ import { hourOfContest } from './ai/contest.ts'
 import { dayOfEstimates, hourOfEstimates } from './ai/estimate.ts'
 import { keepClear } from './ai/keepClear.ts'
 import { hourOfSquadrons } from './ai/squadrons.ts'
-import { dayOfTheatre, hourOfMissions, hourOfStaffFuel, staffRunsOperations } from './ai/theatre.ts'
+import { dayOfTheatre, hourOfMissions, hourOfStaffFuel, hourOfWaitingLandings, staffRunsOperations } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { speedMade } from './air/advance.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
@@ -15,7 +15,7 @@ import { dayOfReplacements } from './air/replacements.ts'
 import { DISABLED_EVERY_SECONDS, disabledShips } from './combat/disabled.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
-import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
+import { dayOfPatrols, hourOfPatrols, hourOfSubmarines } from './combat/submarine.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
@@ -26,7 +26,7 @@ import { hourOfAtSea } from './logistics/atSea.ts'
 import { dayOfConvoys, hourOfConvoys, hourOfUnloading } from './logistics/convoy.ts'
 import { hourOfDryShips } from './logistics/dryShip.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
-import { hourOfFuel } from './logistics/fuel.ts'
+import { hourOfFuel, submergedKnots } from './logistics/fuel.ts'
 import { hourOfFuelWatch } from './logistics/reach.ts'
 import { hourOfRendezvous } from './logistics/rendezvous.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
@@ -103,6 +103,7 @@ function theatre(state: SimState, world: World): void {
     hourOfFleetStaff(state, world)
     hourOfContest(state, world)
     hourOfMissions(state, world)
+    hourOfWaitingLandings(state, world)
     hourOfRendezvous(state, world)
     hourOfStaffFuel(state, world)
     hourOfSquadrons(state, world)

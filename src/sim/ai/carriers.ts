@@ -2,7 +2,7 @@ import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { PORTS_OF } from '../data/ports.ts'
 import { fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
-import { type Weighing, riskOrderFor, typesOfShips, weigh } from './risk.ts'
+import { type Weighing, lengthOf, riskOrderFor, typesOfShips, weigh } from './risk.ts'
 import { runOn } from '../air/aim.ts'
 import { navyAt } from '../data/check.ts'
 import type { Navy, ShipType } from '../data/schema.ts'
@@ -14,7 +14,8 @@ import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import { STANDARD_DOCTRINE, doctrineOf } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
-import { aims, aircraftAboard, basesNear, cruise, fitShips, nameOf, order, outfit, sail, standOff, take } from './theatre.ts'
+import { shortestWay } from './contest.ts'
+import { aims, basesNear, cruise, fightersAboard, fitShips, keepWay, nameOf, order, outfit, sail, standOff, take } from './theatre.ts'
 
 /**
  * The staff's carriers (`doc/ai.md`, "Carrier battles"). Both navies sought the other's carriers: Japan to destroy
@@ -165,8 +166,10 @@ export function strikers(state: SimState, world: World, taskForce: TaskForce, sh
 function weighCarriers(state: SimState, world: World, side: Side, found: ReturnType<typeof carriersAt>, base: BaseState, to: Position, stay: number): Weighing {
   const from = world.data.bases[base.id]?.position ?? to
   const ships = [...found.carriers, ...take(found.fit, 'heavyCruiser', 2), ...take(found.fit, 'lightCruiser', 1), ...take(found.fit, 'destroyer', 6)]
-  const arrive = state.time + (distanceNmi(from, to) / CARRIER_KNOTS) * 3600
-  return weigh(state, world, { side, at: to, from, arrive, leave: arrive + stay, ships: typesOfShips(world, ships), speedKnots: CARRIER_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierAircraft: aircraftAboard(state, ships) })
+  // A hunt goes the shortest way (`sail`).
+  const way = shortestWay(world, from, to) ?? [from, to]
+  const arrive = state.time + (lengthOf(way) / CARRIER_KNOTS) * 3600
+  return weigh(state, world, { side, at: to, from, way, arrive, leave: arrive + stay, ships: typesOfShips(world, ships), speedKnots: CARRIER_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierFighters: fightersAboard(state, world, ships) })
 }
 
 /** Sends carriers after the enemy's that are sighted, where it has the odds to fight them. */
@@ -383,10 +386,10 @@ export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, 
   if ((mission.until !== undefined && state.time >= mission.until) || left.count < doctrine.fewestStrikers) return true
   // An admiral who will take only so much damage brings his carriers home once one can't work her aircraft.
   if (doctrine.damageLimit !== undefined && taskForce.shipIds.some(id => (shipsById(state).get(id)?.damage?.deckOutUntil ?? -Infinity) > state.time)) return true
-  const steer = (to: Position, within: number): boolean => {
+  const steer = (to: Position, within: number, facing: Position): boolean => {
     const nmi = distanceNmi(taskForce.position, to)
     if (nmi <= within) {
-      taskForce.route = []
+      keepWay(state, world, taskForce, to, facing, mission.home)
       return true
     }
     if (taskForce.route.length > 0 && state.time % 7200 !== 0) return true
@@ -398,7 +401,7 @@ export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, 
     const contact = state.contacts.find(candidate => candidate.id === mission.contactId && candidate.side === taskForce.side)
     if (contact && state.time - contact.lastSeen <= HUNT_STALE_SECONDS) {
       const at = runOn(contact, state.time, 0)
-      return !steer(destination(at, bearingDegrees(at, taskForce.position), left.reach), 15)
+      return !steer(destination(at, bearingDegrees(at, taskForce.position), left.reach), 15, at)
     }
     // Lost: back to the base it was defending, or home.
     if (mission.base === undefined) return true
@@ -415,5 +418,5 @@ export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, 
   // A landing it had warning of is waited for as long as the warning holds.
   const warned = state.drawOut?.known && state.drawOut.base === base.id ? state.drawOut.time + WARNING_SECONDS : 0
   if (distanceNmi(taskForce.position, stand) <= 15) mission.until ??= Math.max(state.time + CONTEST_SECONDS, warned)
-  return !steer(stand, 15)
+  return !steer(stand, 15, world.data.bases[base.id]?.position ?? stand)
 }

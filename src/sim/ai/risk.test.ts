@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { timeOfDate } from '../data/check.ts'
 import type { SimState } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
-import { type Position, destination } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { lightAt } from '../world/sky.ts'
 import type { PlacedGroup } from './estimate.ts'
-import { type Proposal, bolder, strikesAt, weigh } from './risk.ts'
+import { type Proposal, bolder, lengthOf, strikesAt, weigh } from './risk.ts'
+import { wayOf } from './theatre.ts'
 
 const world = loadWorld()
 const at = (baseId: string): Position => ({ ...world.data.bases[baseId]!.position })
@@ -148,6 +149,29 @@ describe('weighing an operation', () => {
     for (let index = 2; index < shares.length; index++) expect(shares[index]).toBeLessThan(shares[index - 1]!)
   })
 
+  it('sets a carrier force\'s fighters against what ashore can sink ships, for either side', () => {
+    for (const side of ['allies', 'japan'] as const) {
+      const state = quiet()
+      state.estimates.japan.groups = []
+      const field = side === 'allies' ? 'tulagi' : 'suva'
+      const place = destination(at(field), 180, 100)
+      if (side === 'japan') state.estimates.japan.fields = {}
+      const day = (killers: number | undefined, fighters: number, aircraft = 60): ReturnType<typeof weigh> => {
+        state.estimates[side].fields = { [field]: { aircraft, asOf: state.time, ...(killers !== undefined && { strikers: { aircraft: killers, asOf: state.time, reachNmi: 500 } }) } }
+        return weigh(state, world, proposal(48, { side, at: place, from: destination(place, 180, 200), ships: { fleetCarrier: 2, heavyCruiser: 2, destroyer: 6 }, carrierFighters: fighters }))
+      }
+      // Fighters ashore sink nothing, however many; those that can sink ships are stopped by the half of its fighters that stay.
+      expect(day(30, 60, 300)).toMatchObject({ go: true, theirs: 0 })
+      expect(day(60, 60)).toMatchObject({ go: false, wantsAir: true })
+      expect(day(60, 60).ashore).toBeGreaterThan(0)
+      expect(day(60, 120).ashore).toBeUndefined()
+      // Enough of them outweigh the force itself, as as many aboard his carriers would.
+      expect(day(300, 60, 300)).toMatchObject({ go: false, wantsShips: true })
+      // Where no kind has been seen, any may be one that sinks ships.
+      expect(day(undefined, 60, 60).ashore).toEqual(day(60, 60).ashore)
+    }
+  })
+
   it('weighs a way into port for the way alone', () => {
     const state = quiet()
     // Four cruisers a day and a half off would be there in the two days a landing lies off, and not before ships are in.
@@ -156,7 +180,42 @@ describe('weighing an operation', () => {
     const from = destination(GUADALCANAL, 180, 200)
     const arrive = START + 14 * HOUR
     expect(weigh(state, world, proposal(48, { arrive })).theirs).toBe(12)
-    expect(weigh(state, world, proposal(0, { arrive, way: [from, GUADALCANAL] })).theirs).toBe(0)
+    expect(weigh(state, world, proposal(0, { arrive, way: [from, GUADALCANAL], stays: true })).theirs).toBe(0)
+  })
+
+  it('counts what lies by the way, not only what lies by the place', () => {
+    const state = createWar(world, '1941-12-08', 3)
+    state.squadrons = []
+    // From Saigon to Victoria Point is across the neck of Malaya by a straight line, and past Singapore by sea.
+    state.estimates.japan.groups = [group(at('singapore'), { battleship: 4 }, 'singapore')]
+    state.estimates.japan.fields = { singapore: { aircraft: 1, asOf: state.time } }
+    const [from, to] = [at('saigon'), at('victoria-point')]
+    const way = wayOf(state, world, 'japan', from, to)
+    const arrive = state.time + (lengthOf(way) / 12) * HOUR
+    const convoy: Proposal = { side: 'japan', at: to, from, arrive, leave: arrive + HOUR, ships: { transport: 1 }, speedKnots: 12, risk: 'medium' }
+    expect(weigh(state, world, convoy)).toMatchObject({ go: true, theirs: 0 })
+    const by = weigh(state, world, { ...convoy, way })
+    expect(by).toMatchObject({ go: false, wantsShips: true })
+    expect(by.why).toContain('On its way the enemy is believed to have four battleships at Singapore')
+  })
+
+  it('counts fighters ashore as cover for transports near the beach, and for none of the way there', () => {
+    for (const [side, fighter, field] of [['allies', 'p-38g', 'rabaul'], ['japan', 'a6m2', 'espiritu-santo']] as const) {
+      const state = quiet()
+      state.estimates[side].groups = []
+      state.squadrons = [{ ...createWar(world, '1942-06-08', 3).squadrons[0]!, side, aircraft: fighter, strength: 60, home: { baseId: 'tulagi' } }]
+      // It sails from 60 miles off his field, by day: the side's fighters have the radius, and are over nothing there.
+      const from = destination(at(field), bearingDegrees(at(field), GUADALCANAL), 60)
+      const go = (bombers: number, ships: Proposal['ships']): boolean => {
+        state.estimates[side].fields = { [field]: { aircraft: bombers, strikers: { aircraft: bombers, reachNmi: 250, asOf: state.time }, asOf: state.time } }
+        const arrive = first(START, from, false) + (distanceNmi(from, GUADALCANAL) / 12) * HOUR
+        return weigh(state, world, proposal(24, { side, ships, speedKnots: 12, arrive, from, way: [from, GUADALCANAL] })).go
+      }
+      expect(go(80, { transport: 1 })).toBe(false)
+      expect(go(80, { heavyCruiser: 2 })).toBe(true)
+      // A few of his aircraft are not the danger that many are.
+      expect(go(13, { transport: 1 })).toBe(true)
+    }
   })
 
   it('answers each risk order its own way', () => {

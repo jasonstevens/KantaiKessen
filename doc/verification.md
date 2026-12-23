@@ -1367,7 +1367,7 @@ Three seeds show faults, not balance.
 - **Destroyers**: the Allies lose 136 in the three December wars where they lost 166, and 81 where they lost 105 from June
   1942: fewer in four wars of six.
 - **Runs**: from June 1942, 38 of 50 get there where 18 of 103 did. In December 94 of 163 do where 139 of 200 did, and two of
-  the three wars have hardly any: what turned those back was not looked into.
+  the three wars have hardly any: what turned those back is in the next section.
 - **It is not a side that never sails.** Japan has 117 bases by day 90 in the three wars where it had 109; the Allied reliefs
   are 135 where they were 152 in December, and 303 where they were 108 from June. Before main was merged in, eight seeds of 40
   days had Manila fall in four before and after, and Penang in five and three. Kavieng, taken by day 39 in all eight, was so in
@@ -1385,6 +1385,151 @@ Three seeds show faults, not balance.
   larger landings take fleet carriers with them, which may be why there are more.
 - **Cost**: four days of December take 33 to 35 s of processor time where main takes 28 to 31. Most of that is a gun action
   main's war does not have; the staff's work as a whole costs no more than it did, and weighing its passages is 0.8 s of it.
+
+### Carriers off a base, and runs turned back (23 December 2026)
+
+The mends of `theatre-staff-design.md` 3.2 ("Carriers off a base") and 3.7 ("Mended"). "Before" is `3f88f605`; "after" is the same with
+them. Both have main's carrier battles merged in, so "before" is not the "after" of the section above. Seeds 1, 2 and 3; three seeds show
+faults, not balance.
+
+| | December 1941, 180 days: before | After | June 1942, 300 days: before | After |
+| --- | --- | --- | --- | --- |
+| Fleet and light carriers lost on raids | 3, 3, 2 | 1, 0, 0 | 2, 3, 2 | 0, 0, 2 |
+| Fleet and light carriers lost in all | 6, 4, 5 | 3, 3, 4 | 4, 5, 4 | 3, 3, 3 |
+| Raids with them | 16, 10, 22 | 9, 14, 15 | 10, 10, 12 | 9, 6, 5 |
+| Runs sailed, and got there | 36 and 4, 28 and 12, 50 and 24 | 27 and 20, 15 and 13, 109 and 95 | 6 and 5, 10 and 5, 11 and 7 | 0 and 0, 8 and 6, 6 and 6 |
+| Bases taken by Japan by day 90 | 40, 34, 47 | 33, 36, 44 | | |
+| Manila falls, day | 29, 19, 42 | not, not, 19 | | |
+| Standing at the end | -92, -109, -8 | -91, -57, -12 | 11, 21, 55 | 29, 47, -2 |
+
+- **Raids**: 3 carriers lost on 58 raids, where it was 15 on 80. The three left were lost to bombs: Akagi, and Junyo and Hosho off
+  Midway, where the staff believed nothing was flying until it was struck.
+- **Submarines still sink most carriers.** Of the 19 lost after the mends 16 were hit by torpedoes alone, most on passage and within
+  200 miles of Pearl Harbor or Nouméa. That is the submarines' rules and not the staff's raids, and was left alone here (mended since: the next section).
+- **Runs in December**: 128 of 151 get there, where 40 of 114 did. How many sail still differs much from war to war, and that is not a fault in
+  itself: before the mends, in seed 2, the long siege was Penang, for 166 days, where both sides had fighters and so neither held the day.
+- **Manila is not attacked in two of three December wars.** Traced and mended: the next section.
+- **Cost**: four days of December take 27.1 s of processor time before and after.
+
+### Landings weighed by the way they go (23 December 2026)
+
+The mends of `theatre-staff-design.md` 3.2 ("Weighed by the way they go"). "Before" is `979a350c`. Six wars from 8 December 1941, 100 days
+each; the days are those the base fell on, before and after. Six seeds show faults, not balance.
+
+| Seed | 1 | 2 | 3 | 4 | 5 | 6 | History |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Manila | not, 17 | not, 22 | 19, 17 | not, 17 | 18, 17 | 18, 17 | 25 |
+| Penang | 15, 22 | 28, 25 | 9, not | not, not | 9, 30 | 10, not | 11 |
+| Rabaul | not, 43 | 66, 43 | 68, 42 | not, 44 | 41, 53 | not, 46 | 46 |
+| Kavieng | 51, 39 | 41, 42 | 42, 45 | 51, 51 | 45, 47 | 51, 41 | 46 |
+| Balikpapan | 65, 38 | 42, 53 | 41, 37 | 41, 42 | 42, 37 | 39, 37 | 47 |
+| Batavia | not, not | not, not | not, not | not, 87 | not, not | not, 80 | 87 |
+| Surabaya | not, not | not, not | not, not | not, 85 | 84, 94 | not, not | 90 |
+| Bases taken by day 90 | 33, 44 | 36, 44 | 44, 41 | 30, 45 | 47, 44 | 34, 44 | |
+| Troopships lost by day 30 | 69, 37 | 69, 52 | 55, 35 | 52, 31 | 48, 39 | 64, 18 | |
+| Standing on day 90 | -90, -10 | -66, -18 | -39, -41 | -98, -10 | 5, -20 | -72, -39 | |
+
+- **Men**: Japan had 132,900 of its 206,600 left on day 13 in seed 1, and 125,100 in seed 2. With the way, the ships by it and the cover
+  mended it had 190,200 and 189,200.
+- **Penang falls later or not at all, but for seeds 2 and 4.** It was being taken by men sent past Singapore, those that got there. Japan took it overland from
+  Singora, which waits for `overland-design.md`.
+- **Singapore falls in no war, and Java in few.** Singapore was landed on in seeds 1, 3 and 4, by 9 to 14 parts that sail the same day and
+  arrive apart: about 500 men first, against 44,300. Batavia was landed on in seeds 2, 4 and 6 and Surabaya in 3 to 6, none before day 78; seed 1
+  tried neither in 100 days.
+- **June 1942, 300 days, seeds 1, 2 and 3**: the standing at the end is 84.9, 71.8 and 57.7, where it was 29.2, 46.9 and -2.3: all three
+  further from the record, in Japan's favour. The difference is ships, 14 Allied carriers and battleships lost where it was 8. So six fresh seeds, 4 to
+  9, were run for 120 days on both versions:
+
+| June seed | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standing on day 90, before and after | 11, 15 | 9, -1 | 19, 20 | -11, 21 | 19, 20 | 11, 17 |
+| Standing on day 120, before and after | -9, 20 | -7, -30 | 9, 8 | -23, 33 | -4, -2 | 11, 4 |
+| Allied carriers and battleships lost by day 120 | 1, 4 | 1, 0 | 1, 1 | 1, 4 | 1, 1 | 2, 1 |
+
+  Three rise by day 120 and three fall, and the heavy ships were sent out no oftener (over the nine seeds, 169 forces with a carrier or battleship
+  before and 157 after). But over the nine 22 of the Allied heavy ships were lost by day 120 where it was 14, eight of them in seeds 4 and 7. That shows
+  no steady shift, and does not rule out one towards Japan. **Open**: the 300-day rise has no
+  cause found, and seeds 4 to 9 were not run past day 120.
+- **Cost**: 14 days of December take 67.7 s of processor time, where it was 76.8.
+
+### The two joined (23 December 2026)
+
+The landings weighed by the way they go and the submarines against the record, together (`3310f696`). Three of these June seeds ended at 84.9, 71.8
+and 57.7 on day 300 with the first alone; that was the open question above.
+
+| June 1942 seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standing on day 300, all losses | 25.8 | -1.3 | 13.9 | 28 | 13.3 | 17.2 | -33.7 |
+| Destroyers lost, Allied and Japanese | 23, 12 | 20, 20 | 26, 20 | 23, 18 | 8, 20 | 24, 23 | 38, 37 |
+
+The mean is 9. So most of the rise was submarines sinking too much. Guadalcanal is Allied on day 300 in four of the seven. In three wars from 8 December
+1941, seeds 1 to 3, Manila fell on days 17 to 20, Surabaya on 82, 83 and 81, Batavia not by day 100, on 94 and on 88, and Penang on 64, 33 and
+not by day 100; the standing on day 90 was -43, -16.4 and -23.
+
+### Submarines against fast forces (23 December 2026)
+
+In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart
+link by link, each set against recorded attacks, before anything was changed. The records are combinedfleet.com's tabular records of
+movement, of some thirty Japanese boats and of the carriers attacked, and JANAC's list at ibiblio.org for ships sunk; "judgement" marks what
+is not from them. What the rules are now is in `simulation/submarines.md`.
+
+| Link | The record | Before | After |
+| --- | --- | --- | --- |
+| Coming in touch: how wide a lane a boat finds a carrier force at 16 knots in | some 5 to 8 miles (judgement, from about 20 contacts off Hawaii, December and January 1941-42, and in the Solomons, August and September 1942) | 60 miles: nothing had to be found | 20 miles |
+| Of those found, fired on | 4 of about 20 | 6 in 100 | 16 in 100 |
+| So, the lane a carrier force is fired on in | 1 to 1.6 miles (judgement, from the two above) | 3.3 miles | 3.3 miles |
+| Torpedoes that struck, duds too | about 107 fired at carriers under way in 21 attacks, 18 or 19 in 100 struck | 21 in 100 | 20 in 100 |
+| Attacks with a hit | 10 of 21 | 75 in 100 | 51 in 100 |
+| What the hits do | Saratoga hit once and once, Wasp sunk by two or three | not touched: a carrier often capsizes on two to four hits | the same |
+| Boats lost to an attack on a carrier force | not worked out from the record | 20 in 100 | 18 in 100 |
+
+"Before" and "after" are `scripts/submarineBench.ts`: 4,000 passes of an American carrier force past one boat on her station, a day of 1942 for each.
+The other forces, and the lane each is fired on in:
+
+| Force | Before | After |
+| --- | --- | --- |
+| American carriers, 25 knots | 1.6 miles | 2.2 miles |
+| Japanese carriers, 16 knots | 3.4 miles | 1.8 miles |
+| Allied convoy, 9 knots | 50.8 miles | 18.3 miles |
+| Japanese convoy, 9 knots | 50.9 miles | 21.3 miles |
+
+**At fault, and mended**
+
+- A boat had a chance at any force within 40 miles whether or not she could have known of it, and each boat of a cluster had her own. She now has to
+  find it, and get to where it will pass.
+- Forces lying in Pearl Harbor and Nouméa were attacked at no knots from up to 39 miles off, and one lying stopped was tried for every hour. None in
+  its own port is attacked now.
+- Torpedoes hit one by one, so nearly every attack had a hit. The rate for a torpedo was right and is as it was; a spread now runs true or wide as one.
+- All of the boats round Oahu stayed there 30 days. By the record nine were sent to the west coast by 14 December and twelve more had left by the
+  17th; they now leave when they left (`patrolUntil`, `patrolThen`), as do those of Malaya and of June 1942.
+- Boats ran dry coming home, 31 of them by the 60th day of a June war, and lay at sea for the rest of it. Under water they were charged oil for the
+  surface speed they were ordered, and they turned back at two fifths of their fuel however far they had to go.
+
+**Wars** (`scripts/submarineWatch.ts`), seeds 1, 2 and 3. Three seeds show faults, not balance.
+
+| | December 1941, 120 days: before | After | Recorded | June 1942, 200 days: before | After | Recorded |
+| --- | --- | --- | --- | --- | --- | --- |
+| Allied carriers attacked by submarines | 8, 9, 5 | 1, 5, 1 | 1 | 5, 5, 2 | 2, 1, 2 | 3 |
+| Allied carriers sunk by them | 2, 3, 2 | 1, 0, 0 | 0 | 3, 3, 1 | 1, 0, 0 | 1 |
+| Japanese carriers sunk by them | 0, 0, 2 | 0, 0, 0 | 0 | 0, 0, 0 | 1, 0, 0 | 0 |
+| Allied merchant ships sunk by them | 18, 11, 16 | 20, 18, 15 | not found | 43, 60, 50 | 32, 25, 34 | not found |
+| Japanese merchant ships sunk by them | 27, 26, 41 | 36, 18, 14 | about 17 | 14, 22, 17 | 19, 18, 20 | 110 to 120 (an estimate) |
+| Other Allied warships sunk by them | 11, 6, 6 | 3, 3, 0 | not counted | 7, 6, 4 | 1, 0, 3 | not counted |
+| Other Japanese warships sunk by them | 8, 13, 7 | 5, 5, 3 | 2 | 1, 1, 1 | 0, 1, 2 | 8 |
+| Japanese submarines lost | 8, 4, 5 | 2, 5, 2 | 7 | 4, 3, 3 | 4, 5, 1 | 10 |
+| Allied submarines lost | 2, 2, 5 | 3, 24, 3 | 12 | 0, 1, 0 | 1, 0, 2 | 3 |
+| Allied submarines on station, on an average day | 39, 37, 36 | 40, 31, 41 | | 21, 20, 21 | 38, 38, 39 | |
+
+**Still wrong**
+
+- American boats sink about a sixth of the Japanese shipping they did from June to December 1942, with twice as many on station as before. They find
+  some 200 forces in a war and fire on 80 to 90, and the Mark 14 fails as it did. No class carries radar, which may be
+  part of it; that was not tried.
+- Japan's boats are lost at a third to a half of the record. Aircraft don't hunt submarines.
+- A carrier force is still fired on over two or three times the width of sea the record suggests, though few contacts are on record to say so.
+- The 24 Allied boats of December, seed 2, were not lost to these rules. Seven were sent from Manila Bay on the surface in one force with its other ships
+  and caught by aircraft, and eleven lay in Subic Bay under siege and were bombed there. That is the staff's evacuation of a port.
+- In December American carriers are now lost to aircraft and other torpedoes in the Java Sea (four in the three wars), where the staff sends them.
 
 ### Bases (22 December 2026)
 

@@ -147,9 +147,11 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   low risk order, as much on medium, two thirds on high; the order is its fleet's, and a step bolder where the side's
   men on the base starve or are losing. Warships spend two, five or eight hours of daylight in reach of a field in
   use: within 170 miles of any, and as far as its ship-killers go where some have been seen, where an hour counts for less the further
-  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters don't count. Transports spend no bare hour within 170 miles
-  and beyond it no more than warships, but where a dozen of the side's own fighters reach the place, or carriers go with as
-  many aircraft as he is believed to have; fewer than a dozen of his stop nobody. A landing held for want of cover from
+  off (0.54 at 400 miles). Hours under a dozen of the side's own fighters don't count.
+  For carriers, half their fighters stay and each stops one of the aircraft believed able to sink ships; an hour with fewer than a dozen left is covered,
+  and those left count as his carriers' aircraft would (`theatre-staff-design.md`, 3.2, "Carriers off a base"). Transports spend no bare hour within 170 miles
+  and beyond it no more than warships, but where a dozen of the side's own fighters reach the place, or carriers go with fighters
+  enough; fewer than a dozen of his stop nobody. A landing held for want of cover from
   the air takes the carriers along, if that is enough, and fighters are moved up for it. One held for want of ships takes
   up to three covering forces, from as far as 2,000 miles if they can be there within 12 hours of it; if that is not
   enough, battleships and heavy cruisers are brought to the port nearest it.
@@ -256,14 +258,17 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - Landings are launched on what is due: no more than eight on at once (one going in by night counts from its first
     run) and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
-    odds a landing wins with few lost; at less it loses a third or more of its men), or one and a half times
+    odds a landing wins with few lost; at less it loses a third or more of its men), or, from its day in history on, as many as
+    can be had between that and one and a half times, or one and a half times
     once the base is 30 days overdue, never fewer than 800 men, and before its day enough to hold the place too
     (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most); the fewest formations that will do, and
     keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party; with
     too few ships for it, as many of it go as they carry, if that is enough).
     Where no one base has the men, every base within 1,500
     nautical miles of the target sends what it can spare, if together that is enough; the forces sail the same
-    day and arrive as their distances have it. Supplies for 45 days go with them. Up to six destroyers, four
+    day and arrive as their distances have it, each weighed by its own way there. Where that is not enough the plan says how many are
+    wanted and how many there are; and while there are enough for the lesser odds, those men are kept from landings due later. One that would only be
+    too long under his aircraft by day waits in port up to 18 hours, for the dark. Supplies for 45 days go with them. Up to six destroyers, four
     escorts and a light cruiser go as escort. Where the staging base has no warship, up to four destroyers and
     two escorts sail from the nearest port within 1,200 nautical miles that has them, as an "escort group",
     and join the landing force at sea when they come within 20 miles of it; they go home if it is gone or has
@@ -271,14 +276,16 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     with the fight still on: transports don't lie off a beach under the enemy's aircraft. A covering force of battleships and cruisers comes from within
     1,000 nautical miles of the staging base (above, "A contested base"); a relief to a base with the enemy ashore has
     one too, and is weighed as a landing is. Where the landing wants 3,000 men or more,
-    carriers from within 2,500 nautical miles raid the base first; a smaller one takes no fleet carrier with it.
+    and the side's own fighters ashore don't hold the day, carriers from within 2,500 nautical miles raid the base from the day before
+    it and cover it, for three days at most, and leave once the men are ashore; until then they wait 450 miles off. A smaller one takes no fleet
+    carrier with it.
   - A fresh contact (seen within six hours, classified), not making for a base of the side's, within 600 nautical miles of a base is gone after by
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
     a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.
   - Builders are sent, one party a day. They go after the landings and sorties, with what ships are left (22 December 2026).
-  - Every 14 days, carriers in port raid the enemy base nearest them that has ships or an airfield, standing
-    170 nautical miles off for two days. The Panama Canal's locks are weighed among them as an airfield four times
+  - Every 14 days, carriers in port raid the enemy airfield nearest them where something is believed to be, standing
+    170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times
     nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
     (`doc/simulation/canal.md`).
 - **Each hour** (`hourOfMissions`): a force makes for its place, does its work (lands, lies off, launches a strike
@@ -319,6 +326,9 @@ mounted from it. Before, the staff lifted the garrison of Guadalcanal back off i
 Japan's first counter-landing already made, to take Tulagi, and Japan walked back in (`doc/verification.md`,
 "Headless wars as run"). Holding every newly taken base, in whole or by half, was tried first and stalled Japan's
 opening, which goes down the Indies with the same detachments.
+
+23 December 2026: it keeps as many as it would take to hold it against what the enemy is believed able to bring back from his bases
+in reach, and may land the rest elsewhere. Small runs of men into Lingayen had held 20,000 there for months.
 
 22 December 2026: a base newly taken holds its men for the 120 days too, as `doc/theatre-staff-design.md` (R5) has it.
 What that did to the opening is in `doc/verification.md` ("The theatre staff, step by step").

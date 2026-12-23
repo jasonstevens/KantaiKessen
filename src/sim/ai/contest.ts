@@ -20,8 +20,8 @@ import { duskOf, fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { bombardTonight, convoyForDawn } from './bombardment.ts'
 import { runTonight } from './runs.ts'
-import { DAY_DANGER_NMI, HOLDS_THE_DAY, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, typesOfShips, weigh } from './risk.ts'
-import { GUNSHIPS, aims, cruise, fitShips, holdsCapitalShip, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat } from './theatre.ts'
+import { DAY_DANGER_NMI, HOLDS_THE_DAY, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, lengthOf, typesOfShips, weigh } from './risk.ts'
+import { GUNSHIPS, aims, cruise, fightersAboard, fitShips, holdsCapitalShip, keepWay, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat, wayLeft } from './theatre.ts'
 
 /**
  * The contested base (`doc/ai.md`, "A contested base"): which bases the two sides are fighting for, as each staff sees
@@ -101,6 +101,8 @@ const PULL_OUT_LOST: Record<Risk, number> = { high: 0.5, low: 0.2, medium: 0.33 
 /** And when it is worth less than this share of what it would want to be sent at all, weighed again this often. */
 const STAY_SHARE = 0.67
 const WEIGHED_AGAIN_SECONDS = 6 * 3600
+/** How long a run lies off its base, and about how long a bombardment does. */
+const ONE_NIGHT_SECONDS = 3 * 3600
 
 const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
 
@@ -223,26 +225,33 @@ function worthLeft(state: SimState, world: World, taskForce: TaskForce): number 
  * sailed with, or what the staff now believes it would meet is more than it could stand up to. Weighed by what the
  * side's staff knows of its own ships and believes of the enemy's, by one rule for both sides.
  */
-export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'bombard' | 'cover' | 'run' }>): string | undefined {
+export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'bombard' | 'cover' | 'raid' | 'run' }>): string | undefined {
   const base = state.bases.find(each => each.id === mission.base)
   const at = world.data.bases[mission.base]?.position
   if (!base || !at) return undefined
-  const risk = riskAt(state, world, taskForce.side, base, 'landing')
+  // Carriers on a raid lie off it, and it is there that they are weighed, with their fighters against what flies ashore.
+  const raid = mission.kind === 'raid'
+  const risk = riskAt(state, world, taskForce.side, base, raid ? 'striking' : 'landing')
   const left = worthLeft(state, world, taskForce)
   mission.sailed ??= left
   if (left < mission.sailed * (1 - PULL_OUT_LOST[risk])) return `it has lost ${Math.round((1 - left / mission.sailed) * 100)}% of what it sailed with`
   if (state.time % WEIGHED_AGAIN_SECONDS !== 0 || distanceNmi(taskForce.position, at) > WARNING_OFF_NMI) return undefined
   const others = state.taskForces.filter(each => each !== taskForce && each.side === taskForce.side && each.mission !== undefined && each.mission.kind !== 'retire' && 'base' in each.mission && each.mission.base === mission.base)
+  // A run or a bombardment is there for a few hours of one night, and is weighed for those, as it was when it sailed.
+  const oneNight = mission.kind === 'run' || mission.kind === 'bombard'
+  const arrive = oneNight ? state.time + (wayLeft(taskForce, at) / Math.max(BARRIER_KNOTS, taskForce.speedKnots)) * 3600 : state.time
   const weighing = weigh(state, world, {
-    side: taskForce.side, at, from: taskForce.position, arrive: state.time, leave: state.time + SECONDS_PER_DAY, speedKnots: BARRIER_KNOTS, risk,
+    side: taskForce.side, at: raid ? taskForce.position : at, from: taskForce.position, arrive, leave: arrive + (oneNight ? ONE_NIGHT_SECONDS : SECONDS_PER_DAY), risk,
+    speedKnots: oneNight ? Math.max(BARRIER_KNOTS, taskForce.speedKnots) : BARRIER_KNOTS,
     ships: typesOfShips(world, [taskForce, ...others].flatMap(each => each.shipIds.map(id => ({ id })))),
+    ...(raid && { carrierFighters: fightersAboard(state, world, taskForce.shipIds.map(id => ({ id }))) }),
   })
   if (weighing.odds !== undefined && weighing.odds < NEED[risk] * STAY_SHARE) return `the enemy near it is now believed too strong (worth ${weighing.theirs} to its ${weighing.ours})`
   return undefined
 }
 
 /** Whether a landing or a relief still has men or stores to put ashore at a base, or is on its way there. */
-function landingOn(state: SimState, side: Side, baseId: string): boolean {
+export function landingOn(state: SimState, side: Side, baseId: string): boolean {
   return state.taskForces.some(taskForce => taskForce.side === side && (taskForce.mission?.kind === 'invade' || taskForce.mission?.kind === 'reinforce') && taskForce.mission.base === baseId && (menOf(taskForce.cargo?.troops ?? []) > 0 || (taskForce.cargo?.suppliesTons ?? 0) > 0))
 }
 
@@ -280,12 +289,12 @@ export function hourOffBase(state: SimState, world: World, taskForce: TaskForce,
       // By day it waits out of reach, on the side of its own port.
       const wait = standOff(world, mission.base, mission.home, WAIT_NMI)
       const out = nmi < DAY_DANGER_NMI + 5
-      if (goTo(world, taskForce, wait, 15, out ? knots : steady(wait))) taskForce.route = []
+      if (goTo(world, taskForce, wait, 15, out ? knots : steady(wait))) keepWay(state, world, taskForce, wait, at, mission.home)
       return undefined
     }
   } else if (mission.kind === 'cover' && !night) {
     const stand = standOff(world, mission.base, mission.home, COVER_NMI)
-    if (goTo(world, taskForce, stand, 8, steady(stand))) taskForce.route = []
+    if (goTo(world, taskForce, stand, 15, steady(stand))) keepWay(state, world, taskForce, stand, at, mission.home)
     return undefined
   }
   // On its line across the way in, from one end of it to the other.
@@ -332,13 +341,13 @@ const metAt = (state: SimState, side: Side, baseId: string): boolean => state.ta
 
 /** How far it is by sea from one place to another. */
 export function wayBySea(world: World, from: Position, to: Position): number {
-  let nmi = 0
-  let last = from
-  for (const point of findRoute(world.mask, from, to) ?? [{ lat: -from.lat, lon: from.lon }]) {
-    nmi += distanceNmi(last, point)
-    last = point
-  }
-  return nmi
+  return lengthOf(shortestWay(world, from, to) ?? [from, { lat: -from.lat, lon: from.lon }])
+}
+
+/** The shortest way by sea, both ends on it, if there is one: how a force goes that is to be there at a set hour. */
+export function shortestWay(world: World, from: Position, to: Position): Position[] | undefined {
+  const route = findRoute(world.mask, from, to)
+  return route && [from, ...route]
 }
 
 /** How finely a way is looked along for guns, in nautical miles. */

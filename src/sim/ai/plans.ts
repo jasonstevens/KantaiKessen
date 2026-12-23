@@ -33,6 +33,8 @@ export interface StaffPlan {
   taskForceIds: number[]
   /** The squadrons on their way there, by name, stops on the way counted. */
   squadrons?: string[]
+  /** A landing kept in port until then, to have more of its way by night. */
+  sails?: SimTime
   /** The player's word: `hold` stops it, `go` has it done against the staff's judgement. */
   ruling?: 'go' | 'hold'
   since: SimTime
@@ -75,6 +77,7 @@ export function notePlan(state: SimState, world: World, plan: Pick<StaffPlan, 'b
       else delete kept.weighing
     }
     kept.taskForceIds = [...new Set([...kept.taskForceIds, ...(plan.taskForceIds ?? [])])]
+    delete kept.sails
     kept.renewed = state.time
   } else {
     kept = { id: state.nextId++, side: plan.side, kind: plan.kind, base: plan.base, standing: plan.standing, why: plan.why, ...(plan.weighing && { weighing: plan.weighing }), taskForceIds: plan.taskForceIds ?? [], since: state.time, renewed: state.time }

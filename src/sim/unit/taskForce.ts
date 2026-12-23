@@ -93,7 +93,8 @@ export type Mission =
   | { kind: 'invade'; base: string; home: string; dawn?: number }
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
-  | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
+  /** `on`: with a landing, the hour it is wanted off the base; until then it waits further out. */
+  | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number; on?: number; sailed?: number }
   /** Men or stores for a base of the side's; `arrive`: when it was to be there as it sailed, which it was weighed for. */
   | { kind: 'reinforce'; base: string; home: string; arrive?: number; timed?: 'day' | 'night'; dawn?: number }
   | { kind: 'retire'; base: string }
@@ -132,8 +133,8 @@ export interface TaskForce {
   cargo?: Cargo
   /** A convoy the staff runs: where it loaded, where it is bound, whether it is fuelling there after unloading, and whether it is coming back. */
   convoy?: { from: string; to: string; back?: boolean; topUp?: true }
-  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first. */
-  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean }
+  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is to leave it, and `then` where she goes on to. */
+  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean; leaves?: number; then?: { centre: Position; leaves?: number } }
   /** When a submarine force last attacked: it is held down for a while after. */
   attackedAt?: number
   /** When a submarine last fired on this force: it is alert for some hours after. */

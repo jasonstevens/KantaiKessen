@@ -408,6 +408,10 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       const home = force.patrolFrom === undefined ? undefined : data.bases[force.patrolFrom]
       if (force.patrolFrom !== undefined && !boats) problems.push(`${at}: force "${force.name}" is on patrol and is not all submarines.`)
       if (force.patrolFrom !== undefined && typeof force.boundFor === 'string') problems.push(`${at}: force "${force.name}" is both on patrol and bound for "${force.boundFor}".`)
+      if (force.patrolUntil !== undefined && (force.patrolFrom === undefined || timeOfDate(force.patrolUntil) <= start)) problems.push(`${at}: force "${force.name}" leaves its patrol before the war opens, or has none.`)
+      if (force.patrolThen && (force.patrolUntil === undefined || (force.patrolThen.until !== undefined && timeOfDate(force.patrolThen.until) <= timeOfDate(force.patrolUntil)))) problems.push(`${at}: force "${force.name}" is sent on from a patrol with no end, or that ends after the next.`)
+      const next = force.patrolThen && afloat(force.patrolThen.position)
+      if (next) problems.push(`${at}: the next patrol of force "${force.name}" ${next}.`)
       if (boats && typeof force.boundFor !== 'string' && (!home || ownerAt(home, start)?.side !== force.side)) problems.push(`${at}: the submarines of force "${force.name}" need a base of their side they patrol from.`)
       for (const ship of force.ships) {
         place(ship)

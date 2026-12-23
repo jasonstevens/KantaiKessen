@@ -9,12 +9,12 @@ import { OFF_BASE_NMI, menOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
-import { type Contest, dayAir, goTo, nightAt, passesGuns, pullsOut, tellPullingOut } from './contest.ts'
+import { type Contest, dayAir, goTo, nightAt, passesGuns, pullsOut, shortestWay, tellPullingOut } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { DAY_DANGER_NMI, addTypes, describeTypes, typesOfShips, weigh } from './risk.ts'
 import { wantsAt } from './runs.ts'
-import { FEWEST_MEN, LANDING_KNOTS, basesNear, cruise, escortsAt, expedition, fitShips, nameOf, order, outfit, riskAt, send, spareMen, standOff } from './theatre.ts'
+import { FEWEST_MEN, LANDING_KNOTS, basesNear, cruise, escortsAt, expedition, fitShips, nameOf, order, outfit, riskAt, send, spareMen, standOff, wayOf } from './theatre.ts'
 
 /**
  * The staff's use of ships' guns on an airfield (`doc/ai.md`, "Bombardments"): fast heavy ships sent in by night to put
@@ -92,7 +92,8 @@ export function bombardTonight(state: SimState, world: World, contest: Contest):
     let arrive = nightAt(soonest, at).dusk + ARRIVE_AFTER_DUSK_SECONDS
     if (arrive < soonest) arrive = nightAt(soonest + SECONDS_PER_DAY / 2, at).dusk + ARRIVE_AFTER_DUSK_SECONDS
     if (arrive < soonest) arrive += SECONDS_PER_DAY
-    const weighing = weigh(state, world, { side, at, from: data.bases[port.id]?.position ?? at, arrive, leave: arrive + THERE_SECONDS, ships: typesOfShips(world, ships), speedKnots: knots, risk })
+    const from = data.bases[port.id]?.position ?? at
+    const weighing = weigh(state, world, { side, at, from, way: shortestWay(world, from, at), arrive, leave: arrive + THERE_SECONDS, ships: typesOfShips(world, ships), speedKnots: knots, risk })
     const to = nameOf(world, field.id)
     if (!allowed(state, side, 'bombard', field.id, weighing.go)) {
       holdPlan(state, world, side, 'bombard', field.id, `the bombardment of the airfield at ${to}`, weighing)
@@ -167,7 +168,7 @@ export function convoyForDawn(state: SimState, world: World, contest: Contest): 
   if (!found || menOf(found.units) < FEWEST_MEN) return
   const nmi = distanceNmi(at, from as NonNullable<typeof from>)
   const kind = base.side === side ? 'reinforce' : 'invade'
-  const weighing = weigh(state, world, { side, at, from: from as NonNullable<typeof from>, arrive: dawn, leave: dawn + SECONDS_PER_DAY / 2, speedKnots: LANDING_KNOTS, risk: riskAt(state, world, side, base, 'landing'), ships: addTypes({ transport: 1 }, typesOfShips(world, escortsAt(state, world, side, staging, nmi, base.id).ships)) })
+  const weighing = weigh(state, world, { side, at, from: from as NonNullable<typeof from>, way: wayOf(state, world, side, from as NonNullable<typeof from>, at), arrive: dawn, leave: dawn + SECONDS_PER_DAY / 2, speedKnots: LANDING_KNOTS, risk: riskAt(state, world, side, base, 'landing'), ships: addTypes({ transport: 1 }, typesOfShips(world, escortsAt(state, world, side, staging, nmi, base.id).ships)) })
   const known = new Set(state.taskForces.map(each => each.id))
   // His aircraft are what the shelling is to stop, and are asked after again before dawn: here it is only the player's word.
   if (!allowed(state, side, 'convoy', base.id, true) || !send(state, world, side, base, staging, nmi, found, kind)) return

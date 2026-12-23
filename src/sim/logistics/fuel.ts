@@ -91,6 +91,13 @@ export function inTow(taskForce: TaskForce, shipId: string): boolean {
   return taskForce.tows?.some(tow => tow.shipId === shipId) ?? false
 }
 
+/** A submerged force's speed over the ground: what its slowest boat's battery gives. */
+export function submergedKnots(data: GameData, taskForce: TaskForce): number {
+  let knots = Infinity
+  for (const id of taskForce.shipIds) knots = Math.min(knots, classOf(data, id)?.submerged?.atKnots ?? 3)
+  return Math.min(knots, taskForce.speedKnots)
+}
+
 /** The tons a ship of a force burns in an hour at a speed: none for a ship in tow, and more for one towing. */
 export function shipBurn(data: GameData, taskForce: TaskForce, shipId: string, knots: number): number {
   const shipClass = classOf(data, shipId)
@@ -134,7 +141,8 @@ export function hourOfFuel(state: SimState, data: GameData): void {
   const ships = shipsById(state)
   for (const taskForce of state.taskForces) {
     if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, towingKnots(taskForce))
-    const knots = speedMade(state, data, taskForce)
+    // A boat under water runs on her battery: she burns the oil that charges it again, taken as what the speed she makes would cost.
+    const knots = taskForce.submerged && isUnderWay(taskForce) ? submergedKnots(data, taskForce) : speedMade(state, data, taskForce)
     for (const id of taskForce.shipIds) {
       const ship = ships.get(id)
       if (ship) ship.fuelTons = Math.max(0, ship.fuelTons - shipBurn(data, taskForce, id, knots))

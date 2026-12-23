@@ -17,7 +17,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength, dayOfEstimates } from './estimate.ts'
 import { weigh } from './risk.ts'
 import { plannedFor } from './redeploy.ts'
-import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
+import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, hourOfWaitingLandings, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -215,10 +215,80 @@ describe('the staff\'s operations', () => {
     advanceSeconds(state, world, 14 * SECONDS_PER_DAY)
     expect(state.bases.filter(base => base.side === 'japan').length).toBeGreaterThan(japanese)
     // Forces that have done come home: none lies stopped at sea with a mission and nowhere to go, unless its cargo is going ashore, once the hour's
-    // orders are out to those the day's planning has just taken in.
+    // orders are out to those the day's planning has just taken in. One that this hour's orders turn for home gets its course in the next.
     hourOfMissions(state, world)
-    for (const taskForce of state.taskForces) if (taskForce.mission?.kind === 'retire' && !taskForce.outOfFuel) expect(taskForce.route.length + (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) || taskForce.unloading ? 1 : 0)).toBeGreaterThan(0)
+    const retiring = new Set(state.taskForces.flatMap(taskForce => (taskForce.mission?.kind === 'retire' ? [taskForce.id] : [])))
+    expect(retiring.size).toBeGreaterThan(0)
+    hourOfMissions(state, world)
+    for (const taskForce of state.taskForces) if (retiring.has(taskForce.id) && taskForce.mission?.kind === 'retire' && !taskForce.outOfFuel) expect(taskForce.route.length + (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) || taskForce.unloading ? 1 : 0)).toBeGreaterThan(0)
   }, 120_000)
+})
+
+describe('a landing that wants more men than there are', () => {
+  /** Japan with Manila to take, and lesser places due after it, and so many men at Formosa and none elsewhere. */
+  const short = (day: string, men: number, more: string[] = []): SimState => {
+    const state = war('allies')
+    state.time = timeOfDate(day)
+    for (const { base } of aims(state, world, 'japan')) if (base.id !== 'manila' && !more.includes(base.id)) base.side = 'japan'
+    for (const base of state.bases) {
+      delete base.ashore
+      if (base.side === 'japan') base.garrison = []
+    }
+    state.taskForces = state.taskForces.filter(each => each.side !== 'japan')
+    state.estimates.japan.groups = []
+    state.estimates.japan.garrisons.manila = { men: 20_000, quality: 1, asOf: state.time, from: 'record' }
+    baseOf(state, 'takao').garrison = [{ unitId: 'ija-48th-division', men }]
+    return state
+  }
+  const sentTo = (state: SimState, id: string): number => missionsOf(state, 'japan').filter(each => each.mission!.kind === 'invade' && (each.mission as { base: string }).base === id).reduce((sum, each) => sum + menOf(each.cargo?.troops ?? []), 0)
+  const planOf = (state: SimState) => state.plans.find(plan => plan.side === 'japan' && plan.kind === 'landing' && plan.base === 'manila')
+
+  it('waits until its day, saying so, and from then on goes with what can be had at the lesser odds', () => {
+    // Twice what is believed there: fewer than are wanted, and more than are enough.
+    const before = short('1941-12-28', 41_000)
+    dayOfTheatre(before, world)
+    expect(sentTo(before, 'manila')).toBe(0)
+    expect(planOf(before)).toMatchObject({ standing: 'held' })
+    expect(planOf(before)!.why).toContain('Waiting for men')
+    const after = short('1942-01-03', 41_000)
+    dayOfTheatre(after, world)
+    expect(sentTo(after, 'manila')).toBeGreaterThanOrEqual(30_000)
+    const few = short('1942-01-03', 25_000)
+    dayOfTheatre(few, world)
+    expect(sentTo(few, 'manila')).toBe(0)
+  })
+
+  it('waits in port for the dark, where only the hours of daylight hold it', () => {
+    const state = short('1942-01-03', 60_000)
+    const squadron = createWar(world, '1941-12-08', 4).squadrons[0]!
+    state.squadrons = [{ ...squadron, side: 'japan', aircraft: 'a6m2', strength: 60, home: { baseId: 'takao' } }]
+    state.estimates.japan.fields = { manila: { aircraft: 40, asOf: state.time } }
+    dayOfTheatre(state, world)
+    const plan = planOf(state)!
+    expect(plan).toMatchObject({ standing: 'held' })
+    expect(plan.sails).toBeGreaterThan(state.time)
+    expect(plan.sails! - state.time).toBeLessThan(SECONDS_PER_DAY)
+    state.time = plan.sails! - 3600
+    hourOfWaitingLandings(state, world)
+    expect(sentTo(state, 'manila')).toBe(0)
+    state.time += 3600
+    hourOfWaitingLandings(state, world)
+    expect(sentTo(state, 'manila')).toBeGreaterThanOrEqual(30_000)
+    expect(planOf(state)).toMatchObject({ standing: 'ordered' })
+    expect(plan.sails).toBeUndefined()
+  })
+
+  it('keeps the men it could go with from what is due after it, and no more than those', () => {
+    const lesser = (men: number): number => {
+      const state = short('1942-01-01', men, ['tarakan'])
+      dayOfTheatre(state, world)
+      expect(sentTo(state, 'manila')).toBe(0)
+      return sentTo(state, 'tarakan')
+    }
+    expect(lesser(32_000)).toBe(0)
+    // Too few for Manila in any case: they are not kept idle.
+    expect(lesser(20_000)).toBeGreaterThan(0)
+  })
 })
 
 describe('the men to hold what is taken', () => {
@@ -308,6 +378,28 @@ describe('the men who took a base', () => {
   })
 })
 
+describe('a base the enemy landed on lately', () => {
+  it('keeps the men to meet him again, while he has men in reach to come with', () => {
+    const state = war()
+    const base = baseOf(state, 'lingayen')
+    base.side = 'japan'
+    delete base.ashore
+    base.garrison = [{ unitId: 'ija-48th-division', men: 15_000 }]
+    const spare = (landed: boolean, atManila: number): number => {
+      state.estimates.japan.garrisons = {}
+      for (const each of state.bases) if (each.side === 'allies') state.estimates.japan.garrisons[each.id] = { men: each.id === 'manila' ? atManila : 0, quality: 1, asOf: state.time, from: 'record' }
+      if (landed) base.landedOn = state.time - SECONDS_PER_DAY
+      else delete base.landedOn
+      return spareMen(state, world, base)
+    }
+    expect(spare(true, 40_000)).toBeLessThanOrEqual(0)
+    expect(spare(true, 10_000)).toBeLessThan(spare(false, 10_000))
+    // Once Manila is empty nobody is left to come: a landing long beaten holds nobody there.
+    expect(spare(true, 0)).toBe(spare(false, 0))
+    expect(spare(true, 0)).toBeGreaterThan(10_000)
+  })
+})
+
 describe('a landing\'s covering forces', () => {
   it('are more than one where the first is not enough for what the landing may meet', () => {
     const covers = (battleships: number): number => {
@@ -346,6 +438,38 @@ describe('the way a force goes', () => {
     const straight = nearest({ kind: 'intercept', contactId: 1, home: 'kure' })
     expect(straight).toBeLessThan(200)
     for (const kind of ['cover', 'raid'] as const) expect(nearest({ kind, base: 'kuching', home: 'kure', until: state.time + SECONDS_PER_DAY })).toBeGreaterThan(straight + 200)
+  })
+})
+
+describe('a force on station', () => {
+  /** Japanese destroyers alone at sea off Wake, on a mission from Kwajalein, for so many hours; the speed they made and how far off they were each hour. */
+  const lie = (mission: NonNullable<TaskForce['mission']>, nmi: number, hours: number, each?: (state: SimState, taskForce: TaskForce, hour: number) => void): { knots: number[]; off: number[]; force: TaskForce } => {
+    const state = war()
+    const [wake, kwajalein] = [world.data.bases.wake!.position, world.data.bases.kwajalein!.position]
+    const force = state.taskForces.find(taskForce => taskForce.side === 'japan' && taskForce.shipIds.length > 1 && taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'destroyer'))
+      ?? state.taskForces.find(taskForce => taskForce.side === 'japan' && taskForce.shipIds.some(id => classOf(world.data, id)?.type === 'destroyer'))!
+    Object.assign(force, { position: destination(wake, bearingDegrees(wake, kwajalein), nmi), route: [], mission, staff: true })
+    delete force.cargo
+    for (const id of force.shipIds) state.ships.find(ship => ship.id === id)!.fuelTons = classOf(world.data, id)!.fuel.tons
+    state.taskForces = [force]
+    const [knots, off]: [number[], number[]] = [[], []]
+    for (let hour = 0; hour < hours; hour++) {
+      each?.(state, force, hour)
+      hourOfMissions(state, world)
+      for (let minute = 0; minute < 60; minute++) {
+        advanceSeconds(state, world, 60)
+        knots.push(force.route.length > 0 ? force.speedKnots : 0)
+      }
+      off.push(distanceNmi(force.position, wake))
+    }
+    return { knots, off, force }
+  }
+
+  it('is never stopped, and keeps to its distance', () => {
+    const { knots, off, force } = lie({ kind: 'raid', base: 'wake', home: 'kwajalein' }, 170, 24)
+    expect(force.mission?.kind).toBe('raid')
+    expect(Math.min(...knots)).toBeGreaterThanOrEqual(10)
+    for (const nmi of off) expect(Math.abs(nmi - 170)).toBeLessThan(16)
   })
 })
 

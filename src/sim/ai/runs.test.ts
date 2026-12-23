@@ -7,10 +7,11 @@ import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
-import { distanceNmi } from '../world/geometry.ts'
+import { destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { dayOfContests, nightAt } from './contest.ts'
-import { dayOfRuns, landsByRun } from './runs.ts'
+import { lightAt } from '../world/sky.ts'
+import { dayOfContests, goTo, nightAt, wayBySea } from './contest.ts'
+import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
 
 const world = loadWorld()
 const unit = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.quality === undefined)!
@@ -105,6 +106,34 @@ describe('fast runs', () => {
       nearest = Math.min(nearest, distanceNmi(run.position, GUADALCANAL))
     }
     expect(nearest).toBeLessThanOrEqual(10)
+  })
+
+  it('are timed by the way they go, and weighed on it for the hours they will be there and not for a day', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    state.squadrons = []
+    for (const side of ['allies', 'japan'] as const) Object.assign(state.estimates[side], { fields: {}, groups: [] })
+    const [from, to] = [world.data.bases.singapore!.position, world.data.bases['kota-bharu']!.position]
+    const force = state.taskForces.find(each => each.side === 'allies' && each.shipIds.some(id => classOf(world.data, id)?.type === 'destroyer'))!
+    force.shipIds = force.shipIds.filter(id => classOf(world.data, id)?.type === 'destroyer')
+    Object.assign(force, { position: { ...from }, route: [], staff: true })
+    delete force.cargo
+    const way = wayBySea(world, from, to)
+    // Battleships that could be there within the day, but not before the run is away again.
+    state.estimates.allies.groups = [{ at: destination(to, 45, 450), types: { battleship: 6 }, asOf: state.time, from: 'contact' }]
+    expect(way).toBeGreaterThan(distanceNmi(from, to) * 1.1)
+    const start = state.time
+    let late = 0
+    for (let each = 0; each < 24; each++) {
+      state.time = start + each * 3600
+      const mission = { kind: 'run' as const, base: 'kota-bharu', home: 'singapore' }
+      Object.assign(force, { position: { ...from }, route: [], mission })
+      goTo(world, force, to, 0, 28)
+      const dark = lightAt(state.time + (way / 28) * 3600, to).daylight < 0.5
+      if (dark && lightAt(state.time + (distanceNmi(from, to) / 28) * 3600, to).daylight >= 0.5) late++
+      hourOfRun(state, world, force, mission)
+      expect((mission as { back?: boolean }).back === true).toBe(!dark)
+    }
+    expect(late).toBeGreaterThan(0)
   })
 
   it('are not made where the enemy does not hold the day, nor without ships for them', () => {
