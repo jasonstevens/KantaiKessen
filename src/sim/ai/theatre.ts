@@ -1,5 +1,6 @@
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { runOn } from '../air/aim.ts'
+import { isHeld } from '../air/readiness.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
@@ -1465,15 +1466,19 @@ export function dayOfTheatre(state: SimState, world: World): void {
   }
 }
 
-/** A carrier force strikes the base it stands off, once a day by daylight. */
-function strike(state: SimState, world: World, taskForce: TaskForce, baseId: string, nmi: number, what: BaseTarget): void {
+/**
+ * A carrier force strikes the base it stands off, once a day by daylight. What its carriers hold armed for ships that may
+ * be reported goes too (`planStrike` takes it): near an enemy field that is every bomber they have.
+ */
+export function strike(state: SimState, world: World, taskForce: TaskForce, baseId: string, nmi: number, what: BaseTarget): void {
   for (const id of taskForce.shipIds) {
     const parts: FlightPart[] = []
     let strikers = 0
+    const held = state.flights.filter(flight => isHeld(flight) && 'shipId' in flight.home && flight.home.shipId === id).flatMap(flight => flight.parts)
     for (const squadron of state.squadrons) {
       if (!('shipId' in squadron.home) || squadron.home.shipId !== id) continue
       const aircraft = world.data.aircraft[squadron.aircraft]
-      const ready = available(state, squadron)
+      const ready = available(state, squadron) + held.reduce((sum, part) => sum + (part.squadronId === squadron.id ? part.count : 0), 0)
       if (!aircraft || ready <= 0 || aircraft.radiusNmi < nmi) continue
       if (aircraft.bombs || aircraft.torpedo) {
         if (aircraft.role === 'fighter') continue

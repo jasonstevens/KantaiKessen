@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { timeOfDate } from '../data/check.ts'
 import type { ShipType } from '../data/schema.ts'
+import { holdStrike } from '../air/planStrike.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { raidTarget } from '../intel/staffLooks.ts'
 import type { SimState } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
-import { type Position, distanceNmi } from '../world/geometry.ts'
+import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { anotherWay, carrierGroups, carrierPracticeFor, fitForPassage, fitForward, flyingFrom, groupsWanted, screenFor, standClear } from './massing.ts'
 import type { Weighing } from './risk.ts'
-import { dayOfTheatre, raidHarbour, standOff } from './theatre.ts'
+import { dayOfTheatre, raidHarbour, standOff, strike } from './theatre.ts'
 
 const world = loadWorld()
 const at = (baseId: string): Position => world.data.bases[baseId]!.position
@@ -158,5 +160,25 @@ describe('massing carriers', () => {
       return state.taskForces.some(each => each.mission?.kind === 'raid' && each.mission.base === 'truk')
     }
     expect([sent(13), sent(14)]).toEqual([false, true])
+  })
+
+  it('sends the bombers its carriers hold armed for ships as it would those standing by, and one of them to look first', () => {
+    const raid = (holding: boolean) => {
+      const state = createWar(world, '1942-06-08', 3)
+      const force = state.taskForces.find(each => each.side === 'allies' && each.shipIds.some(id => typeOf(id) === 'fleetCarrier'))!
+      const carrier = force.shipIds.find(id => typeOf(id) === 'fleetCarrier')!
+      force.shipIds = [carrier]
+      force.position = destination(at('truk'), 180, 150)
+      const bombers = state.squadrons.filter(each => 'shipId' in each.home && each.home.shipId === carrier && ['diveBomber', 'torpedoBomber'].includes(world.data.aircraft[each.aircraft]!.role))
+      if (holding) expect(typeof holdStrike(state, world, 'allies', bombers.map(each => ({ squadronId: each.id, count: each.strength })), 'ships', true)).toBe('object')
+      Object.assign(state.estimates.allies, { fields: {}, groups: [{ at: at('truk'), baseId: 'truk', types: { battleship: 2 }, asOf: state.time, from: 'lastSeen' }] })
+      const what = raidTarget(state, world, force, { kind: 'raid', base: 'truk', home: 'pearl-harbor' }, state.bases.find(each => each.id === 'truk')!, 1)
+      strike(state, world, force, 'truk', 150, 'ships')
+      const sent = state.flights.filter(each => each.mission === 'baseAttack' && 'shipId' in each.home && each.home.shipId === carrier).flatMap(each => each.parts)
+      return { what, sent: sent.filter(part => bombers.some(each => each.id === part.squadronId)).reduce((sum, part) => sum + part.count, 0) }
+    }
+    expect(raid(true)).toEqual(raid(false))
+    expect(raid(true).what).toBe('wait')
+    expect(raid(true).sent).toBeGreaterThan(20)
   })
 })

@@ -4,7 +4,8 @@ import { airfields, refuge } from '../ai/carriers.ts'
 import { type StaffPlan, notePlan, planFor } from '../ai/plans.ts'
 import { type Weighing, doubted, riskOrderFor, typesOfShips, weigh, worthAshore } from '../ai/risk.ts'
 import { fitShips, nameOf, order, outfit, sail, staffRunsOperations, take } from '../ai/theatre.ts'
-import { squadronOf } from '../air/squadrons.ts'
+import { isHeld } from '../air/readiness.ts'
+import { available, squadronOf } from '../air/squadrons.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -186,7 +187,14 @@ export function raidTarget(state: SimState, world: World, taskForce: TaskForce, 
     const squadron = state.squadrons
       .filter(each => 'shipId' in each.home && taskForce.shipIds.includes(each.home.shipId) && (world.data.aircraft[each.aircraft]?.radiusNmi ?? 0) >= distanceNmi(taskForce.position, record.position) && world.data.aircraft[each.aircraft]?.role !== 'fighter')
       .sort((a, b) => Number(world.data.aircraft[b.aircraft]?.role === 'floatplane') - Number(world.data.aircraft[a.aircraft]?.role === 'floatplane') || a.id - b.id)
-      .find(each => typeof orderLook(state, world, side, { squadronId: each.id, aircraft: 1, baseId: target.id, staff: true }) !== 'string')
+      .find(each => {
+        // Where all its bombers are held armed for ships, one of them is told off to look.
+        const held = available(state, each) > 0 ? undefined : state.flights.filter(isHeld).flatMap(flight => flight.parts).find(part => part.squadronId === each.id && part.count > 1)
+        if (held) held.count -= 1
+        const looks = typeof orderLook(state, world, side, { squadronId: each.id, aircraft: 1, baseId: target.id, staff: true }) !== 'string'
+        if (held && !looks) held.count += 1
+        return looks
+      })
     return squadron ? 'wait' : 'airfield'
   }
   // Its aircraft is on its way there still.
