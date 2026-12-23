@@ -10,6 +10,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { carriersIn, dayOfCarriers } from './carriers.ts'
 import { timeOfDate } from '../data/check.ts'
 import { notePlan } from './plans.ts'
+import { dayOfOilers } from './stations.ts'
 import { CARRIERS_FROM_NMI, drawOut, hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
@@ -258,6 +259,40 @@ describe('the staff\'s carriers', () => {
     // His aircraft next door keep them out, unless more of ours cover the place.
     expect(sent({ his: 40 })).not.toBe('majuro')
     expect(sent({ his: 40, ours: 60 })).toBe('majuro')
+  })
+
+  it('are followed by an oiler to the lagoon they have moved up to, and no ship is ordered twice', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    inPort(state, 'enterprise', 'pearl-harbor')
+    state.time = timeOfDate('1944-03-01')
+    for (const id of ['eniwetok', 'kwajalein', 'majuro']) Object.assign(state.bases.find(base => base.id === id)!, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [{ unitId: 'test', men: 1000 }] })
+    for (const base of state.bases) {
+      delete base.ashore
+      base.shipping = {}
+    }
+    for (const id of ['majuro', 'pearl-harbor']) state.bases.find(base => base.id === id)!.oilTons = 150_000
+    Object.assign(state.estimates.allies, { fields: {}, groups: [] })
+    state.squadrons = state.squadrons.filter(each => each.side === 'allies' && 'shipId' in each.home)
+    // The staff's day: its oilers, then its carriers.
+    const day = (): void => {
+      dayOfOilers(state, world, 'allies')
+      dayOfCarriers(state, world, 'allies')
+    }
+    const forces = (): TaskForce[] => state.taskForces.filter(each => each.side === 'allies' && each.mission?.kind === 'retire' && each.mission.base === 'majuro')
+    day()
+    const carriers = forces().find(each => each.shipIds.includes('enterprise'))!
+    expect(carriers).toBeDefined()
+    enterPort(state, world, carriers, state.bases.find(base => base.id === 'majuro')!)
+    const oilers = (id: string): boolean => classOf(world.data, id)?.type === 'oiler'
+    // Any oiler it brought is taken away, so that one is wanted.
+    for (const ship of state.ships) if (ship.base === 'majuro' && oilers(ship.id)) ship.base = 'pearl-harbor'
+    day()
+    day()
+    // One is sent to them; carriers that follow may bring their own.
+    expect(forces().filter(each => each.shipIds.every(oilers))).toHaveLength(1)
+    expect(state.ships.find(ship => ship.id === 'enterprise')!.base).toBe('majuro')
+    const out = state.taskForces.flatMap(each => each.shipIds)
+    expect(new Set(out).size).toBe(out.length)
   })
 
   it('of Japan move up to their lagoons by the same rule', () => {
