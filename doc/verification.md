@@ -1675,6 +1675,35 @@ The opening, 300 days from 8 June 1942 and 100 from 8 December 1941; before is m
 | Capital ships lost: before | 0, 0 | 2, 0 | 1, 3 | 0, 0 | 1, 1 | 3, 0 |
 | After | 0, 0 | 0, 4 | 3, 1 | 0, 0 | 0, 1 | 2, 0 |
 
+### The fleet in harbour (23 and 24 December 2026)
+
+What was built is in `doc/ai.md`: raids on a fleet in harbour, no carriers far forward alone, water where ships were torpedoed, and an oiler where the
+carriers lie. On the way three faults came out that had kept every such raid from happening since the staff was written:
+
+- The time of the last raid began at 0, which is 1970, and the war's clock runs below it. No carrier raid by the fortnightly rule was ever ordered.
+- Near an enemy field a carrier holds all its bombers armed for ships at sea. The raid's strike counted only those standing by, so nothing flew.
+- No oiler followed the fleet. Ten carriers lay at Nouméa from April to September 1944 with none, while a dozen oilers lay at Pearl Harbor.
+
+One war each, before (`f76b756f`) and after (`3609974c`, before main's home trade and scuttling were merged). These are single seeds, and show faults, not balance.
+
+| | June 1, before | after | June 2, before | after | December 1, before | after |
+| --- | --- | --- | --- | --- | --- | --- |
+| Strikes by carriers on carrier forces | 0 | 10 | 4 | 5 | 3 | 1 |
+| Bases taken by the end of 1943 (history 21) | 12 | 16 | 12 | 15 | 6 | 17 |
+| By June 1944 (32) | 20 | 23 | 18 | 23 | 21 | 24 |
+| By the end of 1944 (42) | 27 | 30 | 30 | 31 | 32 | 35 |
+| Held at the end | 16 | 29 | 24 | 29 | 32 | 35 |
+| Median days late | 12 | 17 | 9 | 15 | 38 | 7 |
+| Fleet and light carriers lost, Allies and Japan | 2 and 2 | 10 and 3 | 9 and 4 | 11 and 4 | 7 and 1 | 8 and 10 |
+| Battleships lost, Allies and Japan | 0 and 0 | 1 and 3 | 1 and 5 | 1 and 7 | 2 and 4 | 2 and 3 |
+
+The Allies raid Truk every few weeks from mid 1943, with nine carriers in February 1944 in one June war and ten in May in the December one.
+At Truk itself the raids sank Kaga, Hiryu and Ryuho in the December war, Mogami in one June war and Ryuho in the other. **Still wrong:**
+
+- **Too many Allied carriers are lost**, ten and eleven in the June wars against history's five to the end of 1944, most to submarines. They are lost on raids or
+  coming home from them, about a third of them alone with a few destroyers.
+- **They go back every fortnight**, fifteen times or more in a war, whatever the last one found.
+
 ### Submarines against fast forces (23 December 2026)
 
 In long wars submarines sank far too many carriers: 16 of the 19 lost in the six wars of the section above. A boat's attack was taken apart
