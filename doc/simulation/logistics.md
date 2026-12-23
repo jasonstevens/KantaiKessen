@@ -171,7 +171,8 @@ are Claude's calls unless a data file names a source. The rules are the same for
 - **Which ships.** `tradeShare` in `shippingPractice/` is the share, by what they carry, of the side's cargo ships and of its tankers. Those on a
   voyage and those in port after one count towards it. Troopships never go.
 - **A voyage.** Once a day, after the forces' convoys, each port with a cargo waiting is taken, the one with the most days of its output first:
-  - It goes to the home port that is nearest for how full it is, by the safest way, and not at all by one the enemy's airfields shut.
+  - It goes to the home port that is nearest for how full it is, by the safest way, and not at all by one the enemy's airfields shut or into a
+    typhoon it would meet in its first day.
   - It goes in ships lying there: the smallest on a voyage under 1,000 miles, otherwise the biggest.
   - Where there are too few, others come empty from the nearest port with some ("Ships for Dairen").
   - It waits for as many ships' cargoes as its navy sailed together, but no more than 20 days.

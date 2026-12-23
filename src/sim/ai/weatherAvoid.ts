@@ -20,6 +20,8 @@ const LOOK_HOURS = 24
 const STEP_HOURS = 2
 /** How far beyond a storm's gales the staff keeps its forces. */
 const MARGIN_NMI = 120
+/** A force already turned away is steered afresh so often: a storm makes some 40 miles in the time. */
+const AFRESH_HOURS = 3
 /** How much further than that it sends a force it turns away. */
 const CLEAR_NMI = 200
 
@@ -66,8 +68,14 @@ export function hourOfTyphoonAvoidance(state: SimState, world: World): void {
       delete taskForce.avoiding
       continue
     }
+    if (taskForce.avoiding === threat.typhoon.id && state.time % (AFRESH_HOURS * 3600) !== 0) continue
     turnAway(state, world, taskForce, threat.typhoon)
   }
+}
+
+/** Whether a force about to sail a way would meet a storm in its first day. */
+export function stormOnWay(state: SimState, from: Position, route: Position[], speedKnots: number): boolean {
+  return typhoonsAt(state.seed, state.time).some(typhoon => typhoon.windKnots >= TROPICAL_STORM_KNOTS && closest({ heading: 0, position: from, route, speedKnots }, typhoon).nmi < danger(typhoon))
 }
 
 function turnAway(state: SimState, world: World, taskForce: TaskForce, typhoon: Typhoon): void {
@@ -95,5 +103,5 @@ function turnAway(state: SimState, world: World, taskForce: TaskForce, typhoon: 
   taskForce.route = [...best.route, ...(onward ?? [])]
   if (taskForce.avoiding === typhoon.id) return
   taskForce.avoiding = typhoon.id
-  if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${taskForce.name} turned away from a typhoon in its path.`, staff: true })
+  if (taskForce.side === state.human && !taskForce.convoy?.trade) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${taskForce.name} turned away from a typhoon in its path.`, staff: true })
 }

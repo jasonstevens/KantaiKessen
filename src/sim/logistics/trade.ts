@@ -1,4 +1,5 @@
 import { fitShips } from '../ai/theatre.ts'
+import { stormOnWay } from '../ai/weatherAvoid.ts'
 import { holderNavy } from '../data/ports.ts'
 import type { Base, ShipClass } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
@@ -24,6 +25,8 @@ const NEAR_SEA_NMI = 1000
 const WAITS_DAYS = 20
 /** A ship isn't sent for less than this share of what she carries. */
 const LOAD_LEAST = 0.75
+/** About what its ships make, for whether a storm is met: none sails into one. */
+const TRADE_KNOTS = 10
 /** No voyage is further than this. */
 const REACH_NMI = 6500
 /** An escort goes with each so many ships, if there is one, and only with a fifth more range than the way there and back wants. */
@@ -110,7 +113,7 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
     const key = `${from.base.id}>${to.base.id}`
     if (!ways.has(key)) {
       const way = isShutOff(state, world, side, from.record.position, to.record.position) ? undefined : safestWay(state, world, side, from.record.position, to.record.position, practice.routesByLosses, undefined, REACH_NMI)
-      ways.set(key, way?.refused ? undefined : way)
+      ways.set(key, !way || way.refused || stormOnWay(state, from.record.position, way.route, TRADE_KNOTS) ? undefined : way)
     }
     return ways.get(key)
   }

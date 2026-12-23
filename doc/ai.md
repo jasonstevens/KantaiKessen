@@ -390,7 +390,8 @@ would come within 120 nmi of a storm's gales (and never nearer than 270 nmi of i
 tries courses away from the storm, 40° and 80° either side, to a point about 200 nmi beyond that, by sea, scores
 each by how close it would still pass and favours the storm's navigable semicircle (its left in the north, right in
 the south), and sends the force there and then on to where it was going. On the player's side, a force the staff
-runs that is turned away is told ("turned away from a typhoon in its path."). Forces the player commands are the
+runs that is turned away is told ("turned away from a typhoon in its path."), but not for a ship of the home islands' trade. A force already turned away is steered afresh
+every third hour (hourly until 23 December 2026, when it was half the time a war with a storm took). Forces the player commands are the
 player's to keep clear: the messages warn of each storm.
 
 ### Carriers keep clear
