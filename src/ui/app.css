@@ -2188,6 +2188,9 @@ button.front-go:disabled {
   height: 24px;
   padding: 0;
 }
+.alert-icon:disabled {
+  opacity: 0.35;
+}
 .alert-buttons,
 .alert-all {
   display: flex;
@@ -2219,6 +2222,14 @@ button.front-go:disabled {
 .alert-choices {
   flex-direction: column;
   align-items: stretch;
+}
+/* Two answers of equal weight, side by side at one size. */
+.alert-choices.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.alert-reason {
+  display: block;
 }
 .fuel-decision .panel-buttons,
 .fuel-rendezvous {
@@ -4452,6 +4463,36 @@ button:focus-visible {
   flex: none;
   /* Five figures and the browser's own arrows beside them. */
   width: 6em;
+}
+/* Where the side stands on special attack: two lines and a button of one size, whatever they say. */
+.air-special {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.air-special > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.air-special .hint {
+  display: block;
+  margin: 0;
+}
+.air-special > button {
+  flex: none;
+  width: 92px;
+}
+.air-special [role='group'] {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.air-special [role='group'] button {
+  width: 56px;
+  padding-inline: 0;
+}
+.air-special.off > span:first-child {
+  opacity: 0.55;
 }
 /* When a flight is ready, away and back, on a line of its own under its words. */
 .air-when {

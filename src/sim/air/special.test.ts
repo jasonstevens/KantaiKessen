@@ -6,7 +6,8 @@ import { type SimState, createState } from '../state.ts'
 import { buildView } from '../view.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { ASK_AGAIN_DAYS, LEAST_SENT, dayOfSpecialAttack, specialCase, specialPractice } from './special.ts'
+import { ASK_AGAIN_DAYS, LEAST_SENT, dayOfSpecialAttack, specialCase, specialPractice, strikeCameTo, strikeEnded, strikeSent } from './special.ts'
+import type { Flight } from './types.ts'
 
 const world = loadWorld()
 const DAY = 86400
@@ -35,6 +36,30 @@ describe('special attack: the line', () => {
     const inside = (id: string): boolean => insideLine(line, world.data.bases[id]!.position)
     for (const id of ['leyte', 'lingayen', 'mindoro', 'naha', 'takao', 'kagoshima', 'iwo-jima']) expect(inside(id), id).toBe(true)
     for (const id of ['palau', 'saipan', 'ulithi', 'truk', 'rabaul', 'singapore']) expect(inside(id), id).toBe(false)
+  })
+})
+
+describe('special attack: the strikes that count', () => {
+  /** A strike of ten sent at one of two forces, that attacks one of them or neither, four of them lost. */
+  function counted(sentAt: 'carriers' | 'cruisers', attacked?: 'carriers' | 'cruisers'): { sent: number; lost: number }[] {
+    const state = createState(3, timeOfDate('1944-06-19'))
+    const force = (id: number, ...shipIds: string[]) => ({ id, side: 'allies', name: 'Force', shipIds, position: { lat: 14, lon: 143 } }) as unknown as SimState['taskForces'][number]
+    state.taskForces.push(force(1, 'gambier-bay', 'johnston'), force(2, 'san-francisco', 'johnston'))
+    const ids = { carriers: 1, cruisers: 2 }
+    const flight = { id: 5, side: 'japan', mission: 'strike', parts: [{ squadronId: 1, count: 10 }], target: { taskForceId: ids[sentAt], position: { lat: 14, lon: 143 } } } as unknown as Flight
+    strikeSent(state, world, flight)
+    if (attacked) strikeCameTo(state, world, flight, ids[attacked])
+    flight.parts[0]!.count = 6
+    strikeEnded(state, flight, true)
+    return state.strikeDays.map(({ sent, lost }) => ({ sent, lost }))
+  }
+
+  it('are those at a force with a carrier: the one they attacked, or the one they were sent at if they attacked none', () => {
+    expect(counted('carriers')).toEqual([{ sent: 10, lost: 4 }])
+    expect(counted('carriers', 'carriers')).toEqual([{ sent: 10, lost: 4 }])
+    expect(counted('cruisers', 'carriers')).toEqual([{ sent: 10, lost: 4 }])
+    expect(counted('carriers', 'cruisers')).toEqual([])
+    expect(counted('cruisers')).toEqual([])
   })
 })
 

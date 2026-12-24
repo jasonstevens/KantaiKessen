@@ -1803,16 +1803,32 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 
 ## Being told of special attack (25 December 2026)
 
-No new screens: those are mocked up in `mockups/special-attack/` and wait for the user. In the cards, the report and the
-diary there are already, by Claude's calls and in plain figures:
+In the cards, the report and the diary, by Claude's calls and in plain figures; the screens of its own are under "Special attack" below.
 
-- **The proposal** to a player who is Japan stops the clock, and has a card no other news can take. It has no answers on it until the screens are built.
 - **The first attack that strikes a ship of the player's or falls close to her** stops the clock, whoever runs her, on the raid's own card: "First suicide attack" (`firstSpecialAttack`, `src/worker/alerts.ts`). It happens once in a war. After it these are told as any raid is.
 - **The raid's card** gives how many of the aircraft were suicide aircraft and which ships were struck by how many; the report has the
   same in "Aircraft" and "Hits", and beside each ship.
 - **The other side's strike** says how many went in, apart from the others lost, and what its escorts claim: "2 hits by special attack". Where none came back it
   says so and claims nothing.
 - Each side has its own word for it: "special attack" was Japan's, and the ships attacked say "suicide aircraft".
+
+## Special attack (25 December 2026)
+
+The user approved the mockups in `mockups/special-attack/` ("Yeah, approve the special attack mockups"), and it is built as they are drawn. The details they leave
+open are Claude's.
+
+- **The proposal** (`src/ui/shell/Alerts.tsx`) is an alert card for a player who is Japan, which stops the clock. It gives what is proposed and each of the three
+  reasons on a line, with "Refuse" and "Authorise" at one size, side by side, and neither marked as the one to take. It can't be dismissed, nor by "Dismiss all"; at the answer the clock goes on at the speed the
+  player had. It is there for as long as it waits: in a save opened again, whatever the alert settings say, and before any other card that has stopped the clock (`withProposal`,
+  `src/ui/shell/alertStack.ts`). The player may start the clock without answering.
+- **"Special attack" in "Air operations"**, under the patrol's orders of each of Japan's ships and airfields, is there from the war's first day: "Not proposed", dimmed; then
+  "Proposed", "Refused" or "Authorised" and the day, with "Authorise" or "Withdraw" on a button of one width. It is one order for the whole side. Authorising it there is an answer to the proposal.
+- **Ordering one:** "Strike" has a second count, "Special", beside each squadron's "Send", and "High" or "Low" for how they come in. Both keep their place, disabled, until it is authorised,
+  and for a type that can't be flown so or a target that isn't ships. For a squadron with only a special count the radius is the one-way one, and the ring and the targets follow it.
+- **The strike watch:** each aircraft that went in leaves a mark for five minutes, with its way in and words beside it: "struck her", "fell close aboard", "shot down", "missed". The bar counts them: "3 of 5 in:
+  1 struck, 1 close aboard, 1 shot down". Until the first has gone in the side attacked reads "aircraft" at their height, not "suicide aircraft", unless it has met them before. The side that flew them has only what its crews believe: "claimed to have struck".
+- **"War"** has a table, "Special attack", from the first attack: for Japan the aircraft sent and those claimed to have struck; for the Allies those that struck a ship and fell close aboard, and
+  the ships sunk by them; beside history's for the whole of it. The dialog at the war's end has all of them for both.
 
 ## Being told what happened (24 December 2026)
 

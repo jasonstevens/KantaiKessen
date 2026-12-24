@@ -639,15 +639,14 @@ What the two staffs do with a war against each other is in `doc/verification.md`
 The rules of the flights are in `doc/simulation/air.md`, "Special attack". The numbers here are judgement unless a source is given beside
 them in the code or in `doc/kamikaze-design.md`.
 
-- **Whether Japan has come to it** (`air/special.ts`, once a day). Three things on the same day, all from its own records: of at
-  least 150 aircraft sent against ships in the last 180 days, half did not come back; six in ten of its fighters and bombers are in
-  squadrons of new crews; and the enemy is ashore at, or has taken, a base inside the line (`specialAttack/`: the Philippines, Formosa, the
+- **Whether Japan has come to it** (`air/special.ts`, once a day). Three things on the same day: of at least 150 aircraft sent against forces with a
+  carrier in some 180 days that ended within the last year, half did not come back; four in ten of its fighters and bombers are in
+  squadrons of new crews (both the user's, 25 December 2026); and the enemy is ashore at, or has taken, a base inside the line (`specialAttack/`: the Philippines, Formosa, the
   Ryukyus, the home islands, the Bonins, the Kuriles). No date is read.
 - **Who decides.** The staff's Japan authorises it the same day. A player who is Japan is told of the proposal with its three figures and nothing
   is formed until they answer (`SetSpecialAttack`); refusing costs nothing, and the staff may ask again after 30 days and only for another
-  landing. `scripts/specialWatch.ts` measures how near a war comes to it, by this rule and by the losses at carriers and at well-escorted forces
-  alone; it changes nothing. It can be authorised or withdrawn later. Until the interface has its screens (mocked up in `mockups/special-attack/`) a player gets the
-  message, which stops the clock, and can't answer it, so nothing is formed for them and the war goes on.
+  landing. It can be authorised or withdrawn later. `scripts/specialWatch.ts` measures how near a war comes to it, by this rule and by other ways of
+  counting; it changes nothing.
 - **Single flights** (`air/specialStaff.ts`). Its squadrons of new crews are kept for it. A field sends up to five, the oldest type that
   reaches first, with the best fighters it has as escort, a quarter of an hour apart, by day; and no more than two flights a day at a force with no
   carrier or transport known in it. None goes at a force that already has as many bombers on the way to it as it needs

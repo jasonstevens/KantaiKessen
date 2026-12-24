@@ -26,6 +26,18 @@ it is used as data.
 
 ## 1. Calls that needed the user
 
+**Approved, 25 December 2026: "Yeah, approve the special attack mockups".** They were asked to approve the mockups of its screens
+(`mockups/special-attack/`), and in the same question two changes to the rule in call 1 for when it begins, since by the rule as first approved it began in
+none of the long wars played:
+
+- **The losses are those of strikes on forces with a carrier**, and are met when half or more were lost over any 180 days that ended within the past
+  year. At first they were those of every strike on ships in the last 180 days.
+- **New crews: 40% of its aircraft**, not 60%.
+- **The enemy ashore inside the line** is as it was, and there is still no date.
+
+So the rule below in call 1 is the first one put; 4.1 has the rule as it is. The screens are as drawn: the proposal as an alert card with "Refuse" and "Authorise"
+of one size, which can't be dismissed unanswered; words beside the marks on the chart; and the counts in "War" from the first attack.
+
 **Approved, 23 December 2026: "yes, to kamikazes"**, with each recommendation below as put. Call 3 is moot: the user took the
 score out of the game the same day (`doc/simulation/war.md`), and what is left of it is the plain figures beside history's in the war's
 comparison (`src/sim/war/comparison.ts`).
@@ -315,7 +327,8 @@ run: aim, guns, wrecks), `src/sim/ai/pickets.ts` (4.10). Every constant below is
 
 ### 4.1 Standing: whether Japan has come to it
 
-State (`src/sim/state.ts`; raise `STATE_FORMAT`):
+**The rule is the user's of 25 December 2026** (section 1): what this section said of the losses and of the share of new crews is changed to it. State as
+first designed (`src/sim/air/special.ts` has it as built):
 
 ```ts
 /** Special attack: whether the side whose practice has it has come to it, and what it has cost and done. */
@@ -338,9 +351,9 @@ export interface SpecialAttack {
 ```
 
 `SimState` gains `special?: SpecialAttack` and `strikeDays`, an array of `{ day, side, sent, lost }` (three numbers
-and a `Side`): one entry a side a day on which a flight sent against ships ended, kept for `LOOK_BACK_DAYS`. A flight
-"sent against ships" has the mission `strike`, or `baseAttack` on `ships`; `sent` is its aircraft when it left,
-`lost` those that did not land. It is written where a flight is removed (main `air/flights.ts` 168, 223, 296, 323).
+and a `Side`): one entry a side a day on which a strike on a force with a carrier ended, kept for `REMEMBERED_DAYS` and
+`LOOK_BACK_DAYS` together. It goes by the force the strike attacked, or the one it was sent at if it attacked none, as that
+force truly was; ships in harbour are not counted. `sent` is its aircraft when it left, `lost` those that did not land.
 
 Which side can come to it is data, not code: the side whose navy has entries in `src/data/specialAttack/` (section 5).
 Only Japan has.
@@ -348,7 +361,8 @@ Only Japan has.
 `dayOfSpecialAttack(state, world)` runs once a day from `step.ts` with the other daily calls. It works out three
 conditions from that side's own records:
 
-1. **Its strikes are failing.** Over the last `LOOK_BACK_DAYS`, `sent ≥ LEAST_SENT` and `lost / sent ≥ LOSS_SHARE`.
+1. **Its strikes on carriers are failing.** Over some `LOOK_BACK_DAYS` on end that ended within the last `REMEMBERED_DAYS`,
+   `sent ≥ LEAST_SENT` and `lost / sent ≥ LOSS_SHARE`. The staff's words give the latest such days.
 2. **Its squadrons are of new crews.** Of the aircraft on the strength of its squadrons of fighters, dive bombers,
    torpedo bombers and level bombers, the share in squadrons whose `experience` is `green` is at least `GREEN_SHARE`.
 3. **The enemy is inside the line.** `lineBroken` is set: on the first day a base inside the line's boxes (the
@@ -358,8 +372,8 @@ On the first day all three hold and it is neither authorised nor waiting on `ask
 are set. Then:
 
 - **The staff's side** (`state.human` is the other side): `authorised` is set that day, and its log gets a
-  `staffOrder` message: "Special attack units are to be formed. Of 412 aircraft sent against ships since April, 268
-  did not return; 7 squadrons in 10 are of new crews; the enemy is ashore at Leyte."
+  `staffOrder` message: "Special attack units are to be formed. Of 412 aircraft sent against carrier forces in the last 180
+  days, 268 did not return; 71 in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at Leyte."
 - **The player's side:** a `specialAttackProposed` message with the same three reasons and figures, which pauses the
   war as "Captain's decision needed" does (4.13). Nothing more happens until he answers. The staff forms no units
   without him, whether or not he has left operations to it.
@@ -379,9 +393,10 @@ nor a reward.
 | Constant | Value | From |
 | --- | --- | --- |
 | `LOOK_BACK_DAYS` | 180 | Judgement: long enough to hold a lost battle and what followed it (the Philippine Sea, 19 June, was 123 days before Onishi's decision). |
-| `LEAST_SENT` | 150 | Judgement: enough sorties to be evidence. |
+| `REMEMBERED_DAYS` | 365 | The user's, 25 December 2026. |
+| `LEAST_SENT` | 150 | Judgement: enough sorties to be evidence, so that a handful can't decide it. |
 | `LOSS_SHARE` | 0.5 | Judgement, guided by `[P9 I]`: 220 of 300 lost on conventional sorties. Past a half, a crew's second sortie is likelier than not its last. |
-| `GREEN_SHARE` | 0.6 | Judgement: "many of their best pilots had been killed, and skilled replacements could not be trained fast enough" `[WK Kamikaze]`. |
+| `GREEN_SHARE` | 0.4 | The user's, 25 December 2026 (0.6 at first, judgement): "many of their best pilots had been killed, and skilled replacements could not be trained fast enough" `[WK Kamikaze]`. |
 | `ASK_AGAIN_DAYS` | 30 | Judgement. |
 
 ### 4.2 Who flies, and in what
@@ -787,7 +802,7 @@ The score's formula is not changed (the user's call 3). `special.ledger` is kept
 
 ### 4.13 Interface
 
-New controls follow `doc/interface.md`. A mockup round with the user comes before the build of step 7 (section 7).
+New controls follow `doc/interface.md`. The mockups were approved on 25 December 2026 (section 1) and it is built.
 
 - **The proposal** is an alert card of a new kind, "Special attack proposed" (`specialAttackProposed`, in
   `MESSAGE_KINDS` between `signalsIntelligence` and `squadronReequipped`), which pauses as first installed. It gives
@@ -1186,13 +1201,13 @@ Opened and read, 22 December 2026:
 
 Roman numerals after `[P9]` and `[AAS]` are chapters. Not opened, and so not sources here: 3.9's list.
 
-## As built (24 December 2026)
+## As built (24 and 25 December 2026)
 
-Steps 1 to 6 and 8 to 12 are built; step 7, the interface, is mocked up in `mockups/special-attack/` and waits for the user. How it works now is
+Every step is built; step 7, the interface, from the mockups (`mockups/special-attack/`; `doc/interface.md`, "Special attack"). How it works now is
 in `doc/simulation/air.md`, `doc/ai.md` ("Special attack" in both), `doc/simulation/damage.md` ("Aircraft that crash into ships"), `doc/admirals.md`
 ("Strain and the record") and `doc/simulation/logistics.md`; what the benches gave is in `doc/verification.md`, "Special attack". The files are
 `src/sim/air/special.ts`, `specialStaff.ts`, `specialDefence.ts` and `crash.ts`, `src/sim/combat/damage/crash.ts` and `src/sim/ai/pickets.ts`.
-`STATE_FORMAT` is 70.
+`STATE_FORMAT` is 71.
 
 Where it differs from the sections above, all Claude's calls:
 
@@ -1205,9 +1220,9 @@ Where it differs from the sections above, all Claude's calls:
 - **New crews are left out of patrols** where the field has other fighters; otherwise the patrols used them up.
 - **Fighters over his fields, and pickets toward them, leave out a field the side's own men are ashore at**: no aircraft come from it.
 - **Fighters standing over a field** meet what forms up, lands or arrives there for either side, by the rules any interception goes by.
-- **No screen answers the proposal yet**, so a player who is Japan is told of it, with the clock stopped, and nothing is formed.
-- **The score** (4.12) is not in the game; the ledger is in the war's comparison, which no screen shows yet.
-
+- **The score** (4.12) is not in the game; the ledger is in "War" and in the dialog at the war's end.
+- **A field's other bombers don't wait** for the few sent from it to be flown into ships: those neither count as the strike that is out, nor as one already on its way
+  to a landing.
 - **Crews turn aside** to the nearest ship within a force as they do to another force (`TURNS_ASIDE`), so more go for small ships.
 - **The guns are better served in time** (`gunnery` in `src/data/specialDefence/`): the Philippines' rounds for one aircraft at first, the fleet's of 1945 from the 99th day.
 - **The Ohka's bracket** in section 9 compared one day with a whole campaign (`doc/verification.md`).

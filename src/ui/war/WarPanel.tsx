@@ -1,6 +1,6 @@
 import { SECONDS_PER_DAY, formatTime } from '../../sim/core/clock.ts'
 import { SHIP_TYPES } from '../../sim/data/schema.ts'
-import { type Comparison, type Losses, basesHeld } from '../../sim/war/comparison.ts'
+import { type Comparison, type Losses, type SpecialFigures, basesHeld } from '../../sim/war/comparison.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { PanelFrame } from '../panels/PanelFrame.tsx'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
@@ -38,6 +38,28 @@ function LossRows({ now, then }: { now: Losses; then: Losses }) {
   const types = SHIP_TYPES.filter(type => (now[type] ?? 0) > 0 || (then[type] ?? 0) > 0)
   if (types.length === 0) return <CompareRow of="None" now={0} then={0} />
   return types.map(type => <CompareRow key={type} of={SHIP_TYPE_LABELS[type].many} now={now[type] ?? 0} then={then[type] ?? 0} />)
+}
+
+/** What special attack has cost and done, beside the whole of it in history: of each count, what the side knows. */
+export function SpecialAttack({ of: { flown, met, inHistory } }: { of: SpecialFigures }) {
+  return (
+    <>
+      <table className="war-table">
+        <CompareHead of="Special attack" />
+        <tbody>
+          {flown && <CompareRow of="Aircraft sent" now={flown.sorties} then={inHistory.sorties} />}
+          {met ? (
+            <>
+              <CompareRow of="Struck a ship" now={met.crashed} then={inHistory.crashed} />
+              <CompareRow of="Fell close aboard" now={met.nearMisses} then={inHistory.nearMisses} />
+              <CompareRow of="Ships sunk by them" now={met.sunk} then={inHistory.sunk} />
+            </>
+          ) : flown && <CompareRow of="Claimed to have struck" now={flown.claimed} then={inHistory.crashed} />}
+        </tbody>
+      </table>
+      <p className="hint">History's are for the whole of it, October 1944 to August 1945, in which {inHistory.airmen.toLocaleString('en-GB')} Japanese airmen died. "Special attack" was Japan's name for aircraft flown into ships.</p>
+    </>
+  )
 }
 
 /** The war so far beside the war as it went on the same date: bases held, ships lost and men taken prisoner. */
@@ -84,6 +106,7 @@ export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanel
         </tbody>
       </table>
       <p className="hint">History's prisoners are those of the main surrenders and battles, many in round figures. Smaller ones are not on record here.</p>
+      {war.special && <SpecialAttack of={war.special} />}
     </PanelFrame>
   )
 }

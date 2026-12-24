@@ -142,7 +142,22 @@ export function strikeTargets(contacts: readonly ContactView[], bases: readonly 
 
 /** The squadrons a strike can be ordered from: ready, flying, and carrying a weapon or fighters to escort it. */
 export function strikeSquadrons(squadrons: readonly SquadronView[]): SquadronView[] {
-  return squadrons.filter(squadron => squadron.ready > 0 && !squadron.cannot && (squadron.strikes || squadron.role === 'fighter') && squadron.role !== 'floatplane')
+  return squadrons.filter(squadron => squadron.ready > 0 && !squadron.cannot && (squadron.strikes || squadron.specialNmi !== undefined || squadron.role === 'fighter') && squadron.role !== 'floatplane')
+}
+
+/** Those of some squadrons' aircraft that are to be flown into ships, as squadrons of their own: not escorts, whatever they are, and sent one way. Their ids are the squadrons', negative, for the counts sent of them. */
+export function oneWay(able: readonly SquadronView[], special: ReadonlyMap<number, number>): SquadronView[] {
+  return able.flatMap(squadron => (squadron.specialNmi !== undefined && (special.get(squadron.id) ?? 0) > 0 ? [{ ...squadron, id: -squadron.id, radiusNmi: squadron.specialNmi, role: squadron.role === 'fighter' ? 'diveBomber' as const : squadron.role }] : []))
+}
+
+/** The line under the squadrons where some are to be flown into ships. */
+export function specialLine(able: readonly SquadronView[], send: ReadonlyMap<number, number>, special: ReadonlyMap<number, number>): { tone: '' | 'good' | 'warn'; text: string } {
+  const count = (of: (squadron: SquadronView) => number): number => able.reduce((sum, squadron) => sum + of(squadron), 0)
+  const going = count(squadron => special.get(squadron.id) ?? 0)
+  const fighters = count(squadron => (squadron.role === 'fighter' ? send.get(squadron.id) ?? 0 : 0))
+  const bombers = count(squadron => (squadron.role === 'fighter' ? 0 : send.get(squadron.id) ?? 0))
+  const what = `${going} special aircraft${bombers > 0 ? `, ${bombers} ${bombers === 1 ? 'bomber' : 'bombers'}` : ''}`
+  return fighters > 0 ? { tone: 'good', text: `${what} and ${fighters} ${fighters === 1 ? 'fighter' : 'fighters'} as escort.` } : { tone: 'warn', text: `No escort: ${what}, no fighters.` }
 }
 
 /** How far a strike reaches with "Send" as it stands; undefined with nothing able to strike. */
@@ -187,6 +202,7 @@ export function shortfall(squadron: SquadronView, target: StrikeTarget): number 
 export function fillSend(able: readonly SquadronView[], target: StrikeTarget | undefined): Map<number, number> {
   const send = new Map<number, number>()
   for (const squadron of able) {
+    if (!squadron.strikes && squadron.role !== 'fighter') continue
     if (target && shortfall(squadron, target) > 0) continue
     const count = squadron.role === 'fighter' ? Math.floor(squadron.ready / 2) : squadron.ready
     if (count > 0) send.set(squadron.id, count)

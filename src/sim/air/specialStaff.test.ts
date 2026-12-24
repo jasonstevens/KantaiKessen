@@ -64,6 +64,18 @@ describe('the staff\'s single flights', () => {
     expect(special(state).length).toBeGreaterThan(1)
   })
 
+  it('do not keep the field\'s bombers waiting for them to come home', () => {
+    const state = scene([['New Zeros', 'a6m5', 12, 'green'], ['Aces', 'a6m5', 9, 'veteran'], ['Bombers', 'd4y1', 12, 'trained']])
+    const bombers = state.squadrons.find(squadron => squadron.name === 'Bombers')!
+    bombers.strength = 0
+    advanceSeconds(state, world, 660)
+    expect(special(state).length).toBe(1)
+    bombers.strength = 12
+    report(state)
+    advanceSeconds(state, world, 660)
+    expect(state.flights.some(flight => flight.mission === 'strike' && flight.parts.some(part => part.squadronId === bombers.id))).toBe(true)
+  })
+
   it('go only once it has been authorised, and no more than two a day at small ships', () => {
     const squadrons: Squadrons = [['New Zeros', 'a6m5', 30, 'green'], ['Aces', 'a6m5', 9, 'veteran']]
     const before = scene(squadrons, { authorised: false })

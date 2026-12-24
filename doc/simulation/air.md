@@ -107,7 +107,6 @@ Not built, or simpler than the plan:
   they went in" below).
 - Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`), with a raid's height on
   the plot from a date (`patrol.plotsHeight`): no director errs or runs short of plot.
-- The screens for special attack ("Special attack" at the end): the rules are built, the interface is mocked up only.
 - Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
   has 79 of those that came into it.
 

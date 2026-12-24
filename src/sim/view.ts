@@ -32,7 +32,7 @@ import { type DeckRates, deckOf } from './air/flights.ts'
 import { altitudeOf, stationOf } from './air/height.ts'
 import { practiceFor } from './air/practice.ts'
 import { type Readiness, isHeld, readinessOf } from './air/readiness.ts'
-import { type SpecialAttackView, specialView } from './air/special.ts'
+import { type SpecialAttackView, canBeSpecial, specialReach, specialSide, specialView } from './air/special.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
@@ -242,6 +242,8 @@ export interface SquadronView {
   cruiseKnots: number
   /** Whether it carries bombs or torpedoes. */
   strikes: boolean
+  /** How far its aircraft can be sent to be flown into ships, one way, for a side that can come to special attack and a type that can be. */
+  specialNmi?: number
   /** Why its home can't fly it just now. */
   cannot?: string
   /** Its crews are learning a type they have just been given, and none of it flies yet. */
@@ -1453,6 +1455,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         radiusNmi: aircraft.radiusNmi,
         cruiseKnots: aircraft.cruiseKnots,
         strikes: aircraft.bombs !== undefined || aircraft.torpedo !== undefined,
+        ...(side === specialSide(world.data) && canBeSpecial(aircraft) && { specialNmi: Math.floor(specialReach(aircraft)) }),
         ...(cannot && { cannot }),
         ...(reequipping && { reequipping }),
       }]

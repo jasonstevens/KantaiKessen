@@ -2,12 +2,38 @@ import { describe, expect, it } from 'vitest'
 import type { MessageView } from '../../sim/view.ts'
 import { linesOf } from '../intel/describe.ts'
 import type { AlertAction } from '../../worker/alerts.ts'
-import { type Alert, KEPT, NEWS_SECONDS, SHOWN, aged, cardKey, latestOf, letGo, shownOf, withTold } from './alertStack.ts'
+import { type Alert, KEPT, NEWS_SECONDS, PROPOSAL, SHOWN, aged, cardKey, latestOf, letGo, proposalLines, shownOf, withProposal, withTold } from './alertStack.ts'
 
 let id = 1
 const message = (given: Partial<MessageView> = {}): MessageView => ({ id: id++, time: 1000, side: 'allies', kind: 'typhoon', ...given })
 const tell = (alerts: readonly Alert[], action: AlertAction, ...messages: MessageView[]): Alert[] => withTold(alerts, messages.map(each => ({ message: each, action })))
 const never = (): boolean => false
+
+describe('the staff\'s proposal of special attack', () => {
+  const asked = message({ kind: 'specialAttackProposed', baseId: 'leyte' })
+  const asks = (alert: Alert): boolean => alert.key === PROPOSAL
+
+  it('has a card for as long as it waits for an answer, and none once it doesn\'t', () => {
+    const told = tell([], 'pause', asked, message())
+    expect(withProposal(told, true, [asked])).toBe(told)
+    // Put in the log alone by the player's own settings, or a save opened with it unanswered: it is on the stack all the same, and holds no clock.
+    expect(withProposal([], true, [message(), asked])).toEqual([{ key: PROPOSAL, messages: [asked], stopped: true, holding: false }])
+    expect(withProposal(told, false, [asked]).map(alert => alert.key)).not.toContain(PROPOSAL)
+  })
+
+  it('is in view however many other cards have stopped the clock since', () => {
+    let alerts = letGo(tell([], 'pause', asked))
+    for (let each = 0; each < SHOWN + 3; each++) alerts = letGo(tell(alerts, 'pause', message()))
+    expect(shownOf(alerts, asks).map(alert => alert.key)).toContain(PROPOSAL)
+  })
+
+  it('gives each of its reasons a line', () => {
+    expect(proposalLines('The staff proposes special attack: aircraft flown into the enemy\'s ships, their crews not to return. Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return; 71 in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at Leyte.')).toEqual({
+      proposed: 'The staff proposes special attack: aircraft flown into the enemy\'s ships, their crews not to return.',
+      reasons: ['Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return.', '71 in 100 of our aircraft are in squadrons of new crews.', 'The enemy is ashore at Leyte.'],
+    })
+  })
+})
 
 describe('one event, one card', () => {
   it('gives a raid\'s card the words of what it did, in its place', () => {
