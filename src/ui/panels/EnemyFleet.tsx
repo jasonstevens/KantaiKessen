@@ -90,7 +90,7 @@ function GuessLine({ place, time, why, onLook }: PlaceLineProps) {
 }
 
 /** Where the staff has his heavy ships: those seen, the latest first, and then those nobody has, together. */
-function WhereTheyAre({ places, time, whyNoLook, onLook }: Pick<EnemyFleetProps, 'onLook' | 'time' | 'whyNoLook'> & { places: readonly PlacedShips[] }) {
+function WhereTheyAre({ places, afloat, time, whyNoLook, onLook }: Pick<EnemyFleetProps, 'onLook' | 'time' | 'whyNoLook'> & { places: readonly PlacedShips[]; afloat: boolean }) {
   const seen = places.filter(place => place.from !== 'list').sort((a, b) => (b.asOf ?? 0) - (a.asOf ?? 0))
   const guessed = places.filter(place => place.from === 'list').sort((a, b) => Math.round(shipsAt(b)) - Math.round(shipsAt(a)) || (a.baseName ?? '').localeCompare(b.baseName ?? ''))
   const all: PlacedShips['types'] = {}
@@ -99,7 +99,7 @@ function WhereTheyAre({ places, time, whyNoLook, onLook }: Pick<EnemyFleetProps,
   return (
     <>
       <h3>Where they are</h3>
-      {places.length === 0 && <p className="hint">None of his heavy ships is believed afloat.</p>}
+      {places.length === 0 && <p className="hint">{afloat ? 'The staff has not placed them yet: it will as the clock runs.' : 'None of his heavy ships is believed afloat.'}</p>}
       {places.length > 0 && seen.length === 0 && <p className="hint">None of his heavy ships has been seen lately.</p>}
       <ul className="enemy-fleet" aria-label="Seen">
         {seen.map(place => <SeenLine key={`${place.from} ${place.baseId ?? `${place.at.lat} ${place.at.lon}`} ${place.asOf ?? ''}`} {...line(place)} />)}
@@ -146,7 +146,7 @@ export function EnemyFleet({ fleet, time, onJudge, whyNoLook, onLook }: EnemyFle
     <>
       <h3>The enemy's fleet, as believed</h3>
       <ul className="enemy-fleet">{types.map(line => <TypeLine key={line.type} line={line} />)}</ul>
-      <WhereTheyAre places={fleet.places} time={time} whyNoLook={whyNoLook} onLook={onLook} />
+      <WhereTheyAre places={fleet.places} afloat={types.some(line => line.afloat > 0)} time={time} whyNoLook={whyNoLook} onLook={onLook} />
       <h3>Ships claimed sunk</h3>
       {fleet.claims.length === 0 && <p className="hint">No warship of his has been claimed sunk. Claims can be wrong: you can strike out one you doubt.</p>}
       <ul className="claim-list">{claims.map(claim => <ClaimLine key={claim.id} claim={claim} onJudge={onJudge} />)}</ul>

@@ -452,6 +452,8 @@ window.
 
 ## Plain faults not already under a group
 
+Interface and words: built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the two in `Alerts.tsx`, which go with group 1.
+
 Each is S unless said. "sim" means wars may change: run the benches.
 
 | Fault | Where | Kind |

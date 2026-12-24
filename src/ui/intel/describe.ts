@@ -30,8 +30,10 @@ function shipName(message: MessageView): string {
   return `${prefix} ${message.shipName ?? 'A ship'}`.trim()
 }
 
-/** A message as the log shows it. */
-export function describeMessage(message: MessageView): string {
+/** A message as the log shows it. Many of its details are sentences already, so a stop is not put after a stop. */
+export const describeMessage = (message: MessageView): string => wordsOf(message).replace(/(?<!\.)\.\.(?!\.)/g, '.')
+
+function wordsOf(message: MessageView): string {
   const estimate = message.estimate ? describeEstimate(message.estimate) : 'ships'
   const means = message.by === 'radar' ? ' by radar' : message.by === 'aircraft' ? ' by aircraft' : message.by === 'sound' ? ' by hydrophone' : ''
   const home = message.shipName !== undefined ? shipName(message) : message.baseName ?? 'A base'

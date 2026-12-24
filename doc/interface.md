@@ -1006,14 +1006,15 @@ way to put the little aircraft icons in there?"
     how ("each aircraft takes twice as long", "too little to launch on") and "Why?" with the reason, in amber.
   - The force's card says "Into the wind for flight operations, 090° at 22 knots: its route waits until its carriers
     are done." while it runs, and its speed tile gives that speed with "into the wind" and the course.
-  - "Staff runs all air operations" heads the ships' buttons where a force has more than one (the user's call, 11
+  - "Staff runs all air operations", which reads "The staff flies all of them" (24 December 2026: it was "All ships", and
+    looked like the first of the ships' tabs), heads the ships' buttons where a force has more than one (the user's call, 11
     December 2026: "a master toggle: it on or off for the entire fleet"): on when every ship's is, and switching it
     sets them all.
   - It is the same from ship to ship (the user's call): the ships' buttons are one width, the squadron table's
     columns are set widths, and the sheet is one height however many squadrons she has.
   - "Search", "Strike" and "Transfer", one at a time, with no heading over them (the user's call: "It's kind of
     obvious what they are"). All three are laid out one over another, so the box is the largest's size whichever
-    is shown. They are for the whole force's squadrons, whichever
+    is shown. One nothing here could carry out now keeps its tab, disabled, with the reason on hover. They are for the whole force's squadrons, whichever
     ship is chosen (my call: a strike is sent from several carriers at once).
 - **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
   header (my call, without a mockup round).
@@ -1173,7 +1174,9 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   have reached so far brighter; "{home} search · {range} nmi · {n} aircraft". A task force's moves with it. A search
   keeps its sector on each aircraft once it splits into them (`Flight.sector`); the state's shape changed, so
   `STATE_FORMAT` is 13 and saves from 12 are refused. An aircraft past the end of its leg out counts as having
-  reached the whole range.
+  reached the whole range. All the sectors are filled together, so where several lie over one another the sea is no
+  darker than under one (24 December 2026): filled one by one, a few searches of the whole circle from one force made a
+  solid disc with the ships lost under it.
 - **Fuel range** (its own switch, "Fuel range", on to start; 13 December 2026): how far the selected task force's
   shortest-legged ship can steam at its present speed, a pale green dotted ring, "Fuel range {n} nmi at {k}
   knots". None in port or while stopped.
@@ -1603,3 +1606,21 @@ the simulation, the worker's messages and the view's shape left as they were.
   while what moves goes half a pixel or more between them, by a timer less often (no longer than a second) when it
   moves slower on the screen; not at all once everything is a step on, or the clock is stopped and nothing is
   easing.
+
+## The panels after the playing (24 December 2026)
+
+What the players of 24 December 2026 met in the panels (`doc/playability-fixes.md`), mended. The user chose the
+groups to build from the mockups; what each does beyond its mockup is Claude's call.
+
+- **The words say what is so.**
+  - A base's "Airfield" is "Open" only where a field is in use; else "Building" or "None", with "seaplanes only" where
+    they can land. Of an enemy's it is "In use" where aircraft were seen to use it, else "Not known".
+  - A base with the enemy ashore says so under its name, and opens on "Garrison" unless it was opened for its aircraft.
+  - "Where they are", before the staff has placed his ships, says that it has not yet, not that none is afloat.
+  - A lone ship lying stopped has "Speed Stopped", as a force has. A contact found by aircraft says "Aircraft".
+  - "Class" is said once ("York class (Exeter), heavy cruiser"); a message ends with one full stop.
+  - A bombardment ordered says that the guns open within the hour, until they have. A force that has stopped is not told
+    to slow down to fuel.
+  - A force under orders with no route of its own yet has its mission under its name, not "No destination".
+- **The "Orders" sheet:** a list with a long name in it keeps to its column. "Contact" and "Meet for oil" are listed the
+  nearest first, as "Port" is, and "Meet for oil" has its list under its label, with how far off each is.

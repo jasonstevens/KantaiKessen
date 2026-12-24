@@ -2224,10 +2224,21 @@ button.front-go:disabled {
   font-size: 12px;
   line-height: 1.4;
 }
+/* The list under its label: an oiler force's name and how far off it is take the width. */
 .fuel-meet {
   display: flex;
   align-items: flex-end;
   gap: 8px;
+}
+.fuel-meet .field {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+.fuel-meet > button {
+  flex: none;
 }
 .alert-clock {
   margin-right: auto;
@@ -3843,6 +3854,9 @@ button:focus-visible {
   box-shadow: 0 0 0 1px var(--accent);
   color: var(--pressed-ink);
 }
+.air-order-tabs button:disabled {
+  opacity: 0.45;
+}
 .air-orders .panel-buttons {
   justify-content: flex-end;
 }
@@ -3953,6 +3967,14 @@ button:focus-visible {
   max-height: min(440px, calc(100% - 70px));
 }
 
+/* A list with a long name in it gives way to the column's width; it does not run over the next. */
+.sheet-body .field select {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.sheet-body .primary + h4 {
+  margin-top: 12px;
+}
 /* The open message log: a panel across the foot of the chart, with its own header, the days as bands. */
 .log-drawer {
   display: flex;
@@ -4113,7 +4135,8 @@ button:focus-visible {
 }
 .air-cap input[type='number'] {
   flex: none;
-  width: 5em;
+  /* Five figures and the browser's own arrows beside them. */
+  width: 6em;
 }
 .air-flights-none {
   font-size: 12px;
@@ -4170,6 +4193,15 @@ button:focus-visible {
 .air-order {
   grid-area: 1 / 1;
   min-width: 0;
+}
+/* Clear of the airfields above: its first heading is drawn out to the panel's edges, over what comes before it. */
+.panel-body > section + .air-operations {
+  margin-top: 14px;
+}
+/* The order shown while nothing here could carry it out. */
+.air-order.cannot[inert] {
+  opacity: 0.45;
+  visibility: visible;
 }
 .air-order[inert] {
   visibility: hidden;

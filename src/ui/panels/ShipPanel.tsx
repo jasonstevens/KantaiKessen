@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { type EnemyMark, type ShipDetail, type ShipView, type TaskForceView } from '../../sim/view.ts'
 import { formatBearing } from '../format.ts'
-import { SHIP_TYPE_LABELS } from '../labels.ts'
+import { SHIP_TYPE_LABELS, classAndType } from '../labels.ts'
 import { ShipPicture } from '../symbols/ShipPicture.tsx'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { DamageControl, Decisions } from './DamageControl.tsx'
@@ -57,6 +57,13 @@ function markLabel(mark: EnemyMark): string {
   return `${mark.name ?? SHIP_TYPE_LABELS[mark.type].one}${mark.contactId === undefined ? '' : `, contact ${mark.contactId}`}${mark.burning ? ', on fire' : ''}`
 }
 
+/** What she makes with her force out of action: "Stopped" where it lies with nowhere to go, whatever speed is set for its next route. */
+function knotsMade(taskForce: TaskForceView): string {
+  const { intoWind, keepingClear, outOfFuel, route, speedKnots } = taskForce
+  const knots = intoWind?.speedKnots ?? keepingClear?.speedKnots ?? (route.length > 0 && !outOfFuel ? speedKnots : 0)
+  return knots > 0 ? `${knots} knots` : 'Stopped'
+}
+
 /** One ship: her state, her conn while her task force is in action, her guns and torpedoes, and her damage. */
 export function ShipPanel(props: ShipPanelProps) {
   const { ship, taskForce, detail, marks, time, lone } = props
@@ -92,11 +99,11 @@ export function ShipPanel(props: ShipPanelProps) {
       help="conn"
       {...(lone ? { mark: lone.mark } : { label: 'Ship', back: { label: taskForce.name, onBack: props.onBack } })}
       title={<><ShipTypeSymbol type={ship.type} /> {shipTitle(ship)}</>}
-      sub={`${ship.className} class ${SHIP_TYPE_LABELS[ship.type].one.toLowerCase()}${lone && named ? ` · ${taskForce.name}` : ''}`}
+      sub={`${classAndType(ship.className, ship.type)}${lone && named ? ` · ${taskForce.name}` : ''}`}
       picture={<div className="panel-picture"><ShipPicture ship={ship} time={time} width={356} /></div>}
       tiles={[
         { label: 'Course', value: formatBearing(battle ? battle.heading : taskForce.heading) },
-        { label: 'Speed', value: `${battle ? Math.round(battle.speedKnots) : taskForce.speedKnots} knots`, ...(!battle && !lone && { note: 'with her force' }) },
+        { label: 'Speed', value: battle ? `${Math.round(battle.speedKnots)} knots` : knotsMade(taskForce), ...(!battle && !lone && { note: 'with her force' }) },
         { label: 'Fuel', value: `${fuelPercent(ship)}%` },
       ]}
       pinned={

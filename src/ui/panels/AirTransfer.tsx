@@ -38,7 +38,6 @@ export function AirTransfer({ squadrons, bases, side, at, onCommand }: AirTransf
     const count = Math.min(squadron.ready, Math.floor(Number(send[squadron.id] ?? 0)))
     return count > 0 && keyOf(squadron.home) !== to ? [{ squadron, count }] : []
   })
-  if (able.length === 0) return null
 
   function order(): void {
     const [kind, id] = to.split(':') as [string, string]

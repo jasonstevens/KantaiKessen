@@ -11,6 +11,7 @@ import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
 import type { LoneParts } from './ShipPanel.tsx'
+import { describeMission } from './TaskForceMission.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { HelpButton } from '../help/HelpButton.tsx'
@@ -210,7 +211,9 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         title={taskForce.name}
         sub={destination
           ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-          : 'No destination: right-click the chart, or a base on it, to set one.'}
+          : taskForce.mission
+            ? describeMission(taskForce.mission, id => props.bases.find(each => each.id === id)?.name ?? id, id => props.taskForces.find(each => each.id === id)?.name ?? 'a task force')
+            : 'No destination: right-click the chart, or a base on it, to set one.'}
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[
           taskForce.intoWind

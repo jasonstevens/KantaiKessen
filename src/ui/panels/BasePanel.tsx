@@ -8,6 +8,7 @@ import { PORT_LABELS, SIDE_LABELS } from '../labels.ts'
 import { BaseFields } from './BaseFields.tsx'
 import { BaseLoading } from './BaseLoading.tsx'
 import { BaseStocks } from './BaseStocks.tsx'
+import { airfieldTile, underAttack } from './baseTiles.ts'
 import { PanelFrame, type PanelTab, type PanelTile } from './PanelFrame.tsx'
 import { ShipList } from './ShipList.tsx'
 import { whyTip } from '../help/tip.ts'
@@ -63,7 +64,8 @@ export function BasePanel(props: BasePanelProps) {
   const own = base.side === side
   // A field still being built shows there before it has any aircraft.
   const hasAir = props.aircraftReady !== undefined || (base.fields?.each.length ?? 0) > 0
-  const [tab, setTab] = useState<BaseTab>(props.openOn === 'air' && !hasAir ? 'ships' : (props.openOn ?? 'ships'))
+  // One with the enemy ashore opens on its garrison: that is what there is to see to.
+  const [tab, setTab] = useState<BaseTab>(props.openOn && (props.openOn !== 'air' || hasAir) ? props.openOn : own && underAttack(base, side) ? 'garrison' : 'ships')
   const tabs: PanelTab<BaseTab>[] = own
     ? [
         { id: 'ships', label: 'Ships' },
@@ -73,6 +75,7 @@ export function BasePanel(props: BasePanelProps) {
       ]
     : []
   const damage = base.airfield?.damage ?? 0
+  const under = own && underAttack(base, side)
   const laidUp = base.ships.length - able.length
   const tiles: PanelTile[] = [
     ...(own ? [{ label: 'Ships', value: base.ships.length, ...(laidUp > 0 && { note: `${laidUp} laid up` }) }] : [{ label: 'Held by', value: SIDE_LABELS[base.side] }]),
@@ -80,8 +83,7 @@ export function BasePanel(props: BasePanelProps) {
     { label: 'Port', value: PORT_LABELS[base.port], ...(base.grows && { note: `${PORT_LABELS[base.grows.port].toLowerCase()} from ${formatTime(base.grows.time).split(',')[0]}` }) },
     {
       label: 'Airfield',
-      value: !base.airfield ? 'None' : damage >= 0.5 ? 'Out of action' : damage > 0.05 ? 'Cratered' : 'Open',
-      ...(base.airfield && { note: base.airfield.land ? (base.airfield.seaplanes ? 'land and sea' : 'land aircraft') : 'seaplanes only' }),
+      ...airfieldTile(base, own),
     },
     ...(base.canal && own ? [{ label: 'Panama Canal', value: base.canal.shutUntil === undefined ? 'Open' : 'Shut', ...(base.canal.shutUntil !== undefined && { note: `until about ${formatTime(base.canal.shutUntil).split(',')[0]}` }) }] : []),
   ]
@@ -92,7 +94,7 @@ export function BasePanel(props: BasePanelProps) {
       help="supply"
       label="Base"
       title={base.name}
-      sub={`${SIDE_LABELS[base.side]} · ${formatPosition(base.position)}`}
+      sub={<>{SIDE_LABELS[base.side]} · {formatPosition(base.position)}{under && <> · <span className="warning">the enemy is ashore</span></>}</>}
       tiles={tiles}
       tabs={tabs}
       tab={tab}
