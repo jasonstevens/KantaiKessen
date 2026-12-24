@@ -4,6 +4,7 @@ import type { SimState } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfConvoys, hourOfConvoys, hourOfUnloading } from './convoy.ts'
+import { classOf } from './fuel.ts'
 import { comingTo, roomAhead, shipsFor } from './roomAhead.ts'
 import { dailyUse, stockRoom, suppliesRoom } from './supply.ts'
 
@@ -23,6 +24,16 @@ describe('the room a base will have', () => {
     expect(roomAhead(state, world, rabaul, 'supplies', 400, 10)).toBeCloseTo(600 + 10 * (dailyUse(state, rabaul) - (world.data.bases.rabaul!.suppliesPerDay ?? 0)))
     // However long the way, no more than it can hold.
     expect(roomAhead(state, world, rabaul, 'supplies', 0, 1e6)).toBeLessThanOrEqual(room)
+  })
+
+  it('counts what the ships lying there want to fill their tanks', () => {
+    const state = war()
+    const truk = baseOf(state, 'truk')
+    for (const ship of state.ships) if (ship.base === 'truk') ship.fuelTons = classOf(world.data, ship.id)!.fuel.tons
+    truk.oilTons = stockRoom(state, world.data, truk).oilTons
+    expect(roomAhead(state, world, truk, 'oil', 0, 0)).toBe(0)
+    state.ships.find(ship => ship.base === 'truk' && !ship.sunk && !ship.elsewhere)!.fuelTons -= 100
+    expect(roomAhead(state, world, truk, 'oil', 0, 0)).toBeCloseTo(100)
   })
 
   it('is filled by the biggest ships a load fills, or the smallest that carries it, and not by the troopships', () => {

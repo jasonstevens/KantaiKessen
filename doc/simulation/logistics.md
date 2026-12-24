@@ -167,8 +167,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
     22 December 2026. Every other number here is judgement (Claude's calls).
 - **Room at the far end (24 December 2026, `roomAhead.ts`).** A staff convoy, and a sailing of the home trade, is loaded
   with no more than there will be room for as it gets there: the base's room, less what it holds and what is at sea for
-  it (convoys, and forces unloading, landing or sent there by the staff), and more by what it uses on the way. What
-  ships in port will draw nobody can tell, so none is reckoned on.
+  it (convoys, and forces unloading, landing or sent there by the staff), and more by what it uses on the way and
+  what the ships lying there want to fill their tanks. What ships yet to come will draw nobody can tell.
   - Its ships are the biggest that the load fills, or, for a load that fills none, the smallest that carries it. Those
     built to carry men are left for them, and one that can't steam the way isn't sent, while another lies there. A ship
     more isn't sent for less than three quarters of what she carries. The way is reckoned at 11 knots (judgement, both).

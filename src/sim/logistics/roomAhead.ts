@@ -3,7 +3,7 @@ import { recordNow } from '../data/ports.ts'
 import type { GameData } from '../data/schema.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { rangeNmi } from './fuel.ts'
+import { classOf, rangeNmi } from './fuel.ts'
 import { dailyUse, homeUse, roomOf, suppliesRoom } from './supply.ts'
 
 /**
@@ -32,7 +32,7 @@ export function comingTo(state: SimState, side: Side, kind: Kind): Map<string, n
   return coming
 }
 
-/** What a base will have room for in so many days' time: what it holds and what is at sea for it, less what it uses by then. What its ships in port will draw nobody can tell, and it is not reckoned on. */
+/** What a base will have room for in so many days' time: what it holds and what is at sea for it, less what it uses by then and what the ships lying there want to fill their tanks. What others will draw nobody can tell. */
 export function roomAhead(state: SimState, world: World, base: BaseState, kind: Kind, coming: number, days: number): number {
   const written = world.data.bases[base.id]
   const record = written && recordNow(written, base, state.time)
@@ -41,7 +41,8 @@ export function roomAhead(state: SimState, world: World, base: BaseState, kind: 
   // What the forces draw is counted in the country's use, not on top of it (`dayOfSupply`).
   const use = oil ? homeUse(record, kind) : Math.max(homeUse(record, kind), dailyUse(state, base))
   const made = (oil ? record?.oil?.perDay : record?.suppliesPerDay) ?? 0
-  return Math.max(0, room - Math.max(0, (oil ? base.oilTons : base.suppliesTons) + coming - (use - made) * days))
+  const thirsty = oil ? state.ships.reduce((sum, ship) => sum + (ship.base === base.id && !ship.sunk && !ship.elsewhere ? Math.max(0, (classOf(world.data, ship.id)?.fuel.tons ?? 0) - ship.fuelTons) : 0), 0) : 0
+  return Math.max(0, room - Math.max(0, (oil ? base.oilTons : base.suppliesTons) + coming - thirsty - (use - made) * days))
 }
 
 /** A ship more isn't sent for less than this share of what she carries. */
