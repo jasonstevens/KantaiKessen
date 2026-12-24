@@ -1,6 +1,6 @@
 import { SECONDS_PER_DAY } from '../core/clock.ts'
-import { PORTS_OF } from '../data/ports.ts'
-import { fieldsInUse, vacated } from './estimate.ts'
+import { PORTS_OF, portNow, recordNow } from '../data/ports.ts'
+import { believedShare, fieldsInUse, portSeen, vacated } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { type Weighing, lengthOf, riskOrderFor, typesOfShips, weigh } from './risk.ts'
 import { runOn } from '../air/aim.ts'
@@ -108,6 +108,14 @@ const STAY_SHARE = 0.7
 const NO_WORK_SHARE = 0.3
 /** Carriers go for choice where the oil would fill this share of the tanks of what goes and of the carriers there: less than half is burned on a passage. */
 const TANKS_FILLED = 0.5
+/**
+ * A forward base is near what the side means to take next within this distance of it, less for the further off (judgement: Majuro is 1,156
+ * miles from Truk, Eniwetok 996 from Saipan and Ulithi 869 from Leyte). Carriers go up to one that is this near in
+ * all (one place 1,000 miles off is enough), a fleet base before a harbour, and this many times nearer than where they lie.
+ */
+const NEXT_NMI = 1200
+const NEXT_NEAR = 0.15
+const NEXT_NEARER = 2
 /** Carriers move forward no further than this in one passage. */
 const PASSAGE_NMI = 4500
 
@@ -116,11 +124,48 @@ export function airfields(state: SimState, world: World, side: Side): Position[]
   return fieldsInUse(state, side).flatMap(({ base }) => world.data.bases[base.id]?.position ?? [])
 }
 
-/** Tells whether a place is out of the enemy's reach: far from every airfield he has aircraft on and from his fleet bases, where his own fleet lies, whatever aircraft are known to be on them. */
-export function outOfReach(state: SimState, world: World, side: Side): (at: Position) => boolean {
+/** Aircraft based this near a port cover the ships in it. */
+const COVERED_FROM_NMI = 200
+/**
+ * Whether a side's own aircraft hold the air over a place: more of them within reach to cover it than the enemy is
+ * believed to have within reach to strike it. Where the kinds he flies from a field are known, those are his ship-killers
+ * that reach so far; where they aren't, all he has there.
+ */
+export function heldFromTheAir(state: SimState, world: World, side: Side, at: Position): boolean {
+  let balance = 0
+  for (const { base, aircraft, strikers } of fieldsInUse(state, side)) {
+    const nmi = distanceNmi(world.data.bases[base.id]?.position ?? at, at)
+    if (nmi < Math.min(SAFE_NMI, strikers?.reachNmi ?? SAFE_NMI)) balance -= strikers?.aircraft ?? aircraft
+  }
+  for (const squadron of state.squadrons) {
+    const field = squadron.side === side && 'baseId' in squadron.home ? world.data.bases[squadron.home.baseId]?.position : undefined
+    if (field && distanceNmi(field, at) <= COVERED_FROM_NMI) balance += squadron.strength
+  }
+  return balance > 0
+}
+
+/** Whether the staff places heavy ships of the enemy's at a port of his: one it has seen empty, or that its bombers have made too hot for them, has none. */
+const fleetLies = (state: SimState, side: Side, baseId: string): boolean =>
+  state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === baseId ? believedShare(state, group) * Object.values(group.types).reduce((all, count) => all + count, 0) : 0), 0) >= 1
+
+/** Tells whether a place is out of the enemy's reach: far from every airfield he has aircraft on and from his fleet bases, where his own fleet lies, whatever aircraft are known to be on them; `seen`: only from those the staff places it in. */
+export function outOfReach(state: SimState, world: World, side: Side, seen = false): (at: Position) => boolean {
   const fields = airfields(state, world, side)
-  const fleets = state.bases.flatMap(base => (base.side !== side && world.data.bases[base.id]?.port === 'fleetBase' ? [world.data.bases[base.id]!.position] : []))
+  const fleets = state.bases.flatMap(base => (base.side !== side && portSeen(state, world, side, base) === 'fleetBase' && (!seen || fleetLies(state, side, base.id)) ? [world.data.bases[base.id]!.position] : []))
   return at => fields.every(field => distanceNmi(field, at) >= SAFE_NMI) && fleets.every(each => distanceNmi(each, at) >= FLEET_BASE_NMI)
+}
+
+/** The enemy's fields whose aircraft are believed to keep a side's carriers out of a fleet base of its own that has the oil for them. */
+export function denying(state: SimState, world: World, side: Side): Set<string> {
+  const fields = fieldsInUse(state, side)
+  const found = new Set<string>()
+  for (const base of state.bases) {
+    const at = world.data.bases[base.id]?.position
+    if (!at || base.side !== side || base.oilTons < STATION_OIL_TONS || foughtFor(base) || portNow(world.data, base, state.time) !== 'fleetBase') continue
+    const near = fields.filter(field => distanceNmi(world.data.bases[field.base.id]?.position ?? at, at) < SAFE_NMI)
+    if (near.length > 0 && !heldFromTheAir(state, world, side, at)) for (const field of near) found.add(field.base.id)
+  }
+  return found
 }
 
 function weightOf(world: World, shipIds: string[], flies: Set<string>): number {
@@ -235,7 +280,7 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
 export function refuge(state: SimState, world: World, side: Side, from: Position, fields: Position[], unfit: (baseId: string) => boolean = () => false): BaseState | undefined {
   for (const { base, nmi } of basesNear(state, world, side, from)) {
     const record = world.data.bases[base.id]
-    if (nmi < REFUGE_NMI || !record || record.port === 'anchorage' || foughtFor(base) || unfit(base.id)) continue
+    if (nmi < REFUGE_NMI || !record || portNow(world.data, base, state.time) === 'anchorage' || foughtFor(base) || unfit(base.id)) continue
     if (fields.every(field => distanceNmi(field, record.position) >= SAFE_NMI)) return base
   }
   return undefined
@@ -264,7 +309,7 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
     // With warning there is time to bring the carriers from across the ocean, as they were brought back for Midway;
     // they fall back on the fleet base nearest the place, and every port's carriers come.
     const early = warned?.id === id
-    const rear = early ? basesNear(state, world, side, at).find(each => each.base.id !== id && data.bases[each.base.id]?.port === 'fleetBase' && !foughtFor(each.base))?.base.id : undefined
+    const rear = early ? basesNear(state, world, side, at).find(each => each.base.id !== id && portNow(data, each.base, state.time) === 'fleetBase' && !foughtFor(each.base))?.base.id : undefined
     // The base's own carriers first: a base with the enemy ashore is not among those near it.
     const here = state.bases.find(base => base.id === id)
     const from = [...(here ? [{ base: here, nmi: 0 }] : []), ...basesNear(state, world, side, at).filter(each => each.base.id !== id)]
@@ -319,9 +364,12 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     }
     if (base.side === side && foughtFor(base)) events.push({ at: record.position, weight: 3 })
   }
+  const next: Position[] = []
   for (const { base, due } of aims(state, world, side)) {
     const record = data.bases[base.id]
-    if (record && due <= state.time + FRONT_SECONDS / 2) events.push({ at: record.position, weight: 1 })
+    if (!record || due > state.time + FRONT_SECONDS / 2) continue
+    events.push({ at: record.position, weight: 1 })
+    next.push(record.position)
   }
   if (events.length === 0) return
   const heat = (at: Position): number => {
@@ -334,16 +382,25 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
   }
   // The landings that wait for ships or for cover: carriers lie where they can go with one.
   const waiting = state.plans.flatMap(plan => (plan.side === side && plan.kind === 'landing' && plan.standing === 'held' && state.time - plan.renewed < 2 * SECONDS_PER_DAY && (plan.weighing?.wantsShips || plan.weighing?.wantsAir) ? (data.bases[plan.base]?.position ?? []) : []))
+  /** How near a place is to what carriers are wanted for next: the landings that wait for them, or with none waiting all the side means to take. */
+  const nextTo = (at: Position): number => (waiting.length > 0 ? waiting : next).reduce((sum, each) => sum + Math.max(0, 1 - distanceNmi(at, each) / NEXT_NMI), 0)
   const work = (at: Position): number => (waiting.length === 0 || waiting.some(each => distanceNmi(at, each) <= CARRIERS_FROM_NMI) ? 1 : NO_WORK_SHARE)
   const clear = outOfReach(state, world, side)
-  const safe = (at: Position): boolean => clear(at) && lost.every(each => distanceNmi(each, at) >= BEHIND_NMI)
+  const clearOfFleet = outOfReach(state, world, side, true)
+  // A base that has grown was made one because it is near the enemy: it is as safe as its own aircraft make it, and as the fleet the staff thinks is there to
+  // come out against it. Where they hold the air, a base lost that is to be taken back at once is what the carriers are there for, and no sign of an advance.
+  const behind = (at: Position, bases: Position[]): boolean => bases.every(each => distanceNmi(each, at) >= BEHIND_NMI)
+  const coming = lost.filter(each => !next.includes(each))
+  const safe = (at: Position, grown: boolean): boolean => (grown && heldFromTheAir(state, world, side, at) ? behind(at, coming) : (grown ? clearOfFleet : clear)(at) && behind(at, lost))
   // The ports by a front: enough has happened near them, and they are out of the enemy's reach.
-  const ports: { base: BaseState; at: Position; fleetBase: boolean; safe: boolean; heat: number; navy: Navy | undefined }[] = []
+  const ports: { base: BaseState; at: Position; fleetBase: boolean; safe: boolean; heat: number; navy: Navy | undefined; forward: number }[] = []
   for (const base of state.bases) {
     const record = data.bases[base.id]
-    if (base.side !== side || !record || record.port === 'anchorage' || foughtFor(base)) continue
-    const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * work(record.position) * (record.port === 'fleetBase' ? FLEET_BASE_WORTH : 1) : 0
-    ports.push({ base, at: record.position, fleetBase: record.port === 'fleetBase', safe: safe(record.position) && !vacated(state, side, base.id), heat: here, navy: navyAt(record, side, state.time) })
+    if (base.side !== side || !record || portNow(world.data, base, state.time) === 'anchorage' || foughtFor(base)) continue
+    const now = recordNow(record, base, state.time)
+    const [fleetBase, grown] = [now.port === 'fleetBase', now !== record]
+    const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * work(record.position) * (fleetBase ? FLEET_BASE_WORTH : 1) : 0
+    ports.push({ base, at: record.position, fleetBase, safe: safe(record.position, grown) && !vacated(state, side, base.id), heat: here, navy: navyAt(record, side, state.time), forward: grown ? nextTo(record.position) : 0 })
   }
   const fronts = ports.filter(port => port.safe && port.heat >= FRONT_HEAT)
   if (fronts.length === 0) return
@@ -359,8 +416,10 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     const filled = (front: (typeof fronts)[number]): boolean => front.base.oilTons >= TANKS_FILLED * (going + tanksOf(world, state.ships.filter(ship => ship.base === front.base.id && flies.has(ship.id))))
     // The best front it can get to: one too far for a single passage is reached by way of a fleet base.
     let to: { base: BaseState; at: Position } | undefined
-    for (const best of fronts.filter(open).sort((x, y) => Number(filled(y)) - Number(filled(x)) || worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
-      if (best.base.id === port.base.id || (port.safe && work(port.at) >= work(best.at) && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) break
+    // First a forward base near what is to be taken next, if it is much nearer than here: a front counts for no more than so much, so any busy one would do else.
+    const up = (front: (typeof fronts)[number]): boolean => front.forward >= NEXT_NEAR && front.forward >= NEXT_NEARER * nextTo(port.at) && filled(front) && work(front.at) >= work(port.at)
+    for (const best of fronts.filter(open).sort((x, y) => Number(up(y)) - Number(up(x)) || (up(x) && up(y) ? Number(y.fleetBase) - Number(x.fleetBase) || y.forward - x.forward : 0) || Number(filled(y)) - Number(filled(x)) || worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
+      if (best.base.id === port.base.id || (!up(best) && port.safe && work(port.at) >= work(best.at) && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) break
       const whole = distanceNmi(port.at, best.at)
       if (whole <= PASSAGE_NMI) {
         to = best

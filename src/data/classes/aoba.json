@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 185.17,
     "beamM": 17.56,
-    "draughtM": 5.66
+    "draughtM": 5.66,
+    "weatherDeckM": { "forward": 12.2, "amidships": 10.9, "aft": 9.6 }
   },
   "machinery": {
     "shaftHorsepower": 104200,
@@ -112,7 +113,8 @@
     "Wikipedia, \"Aoba-class cruiser\" and \"Japanese cruiser Aoba\", and the works they cite.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Aoba and Kinugasa (the refits and the armament fitted at each).",
     "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
-    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun.",
+    "Weather deck heights (read 24 December 2026): 6.5 m above the water forward, 5.2 amidships, 3.9 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on the draught in this file. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "Aoba and Kinugasa as modernised at Sasebo in 1938-40: 20.3 cm No. 2 guns in the modified Model C turrets (40 degrees), all twelve boilers oil-fired, bulges, two quadruple torpedo mounts with eight reloads. The larger displacement figure is the trial displacement after modernisation (10,822 tons, Lacroix and Wells as widely quoted; not checked against the book); no full-load figure was found, so it understates full load. No armoured conning tower. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: boiler and engine rooms are taken as the Furutaka class's (seven and four, with a centreline bulkhead), the hull and machinery being the same design; the torpedo defence depth is an estimate, half the growth in beam from 15.83 m to 17.558 m when the bulges were added."
 }

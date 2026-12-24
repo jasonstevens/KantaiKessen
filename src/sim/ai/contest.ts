@@ -2,6 +2,7 @@ import { condition, modelOf } from '../combat/damage.ts'
 import { gunsKnown } from '../combat/shore.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
+import { portNow } from '../data/ports.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
@@ -16,7 +17,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { isLand, segmentIsClear } from '../world/landMask.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
-import { duskOf, fieldsInUse } from './estimate.ts'
+import { duskOf, fieldsInUse, portSeen } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { bombardTonight, convoyForDawn } from './bombardment.ts'
 import { runTonight } from './runs.ts'
@@ -201,7 +202,7 @@ function bearingOfEnemy(state: SimState, world: World, side: Side, at: Position)
   let nearest: { at: Position; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side === side || !record || record.port === 'anchorage') continue
+    if (base.side === side || !record || portSeen(state, world, side, base) === 'anchorage') continue
     const nmi = distanceNmi(at, record.position)
     if (nmi > 0 && (!nearest || nmi < nearest.nmi)) nearest = { at: record.position, nmi }
   }
@@ -365,7 +366,7 @@ export function boundFor(state: SimState, world: World, contact: Contact): { bas
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
     const fought = contestFor(state, side, base.id) !== undefined
-    if (!record || (!fought && (base.side !== side || (menOf(base.garrison) === 0 && !record.airfield && record.port === 'anchorage')))) continue
+    if (!record || (!fought && (base.side !== side || (menOf(base.garrison) === 0 && !record.airfield && portNow(world.data, base, state.time) === 'anchorage')))) continue
     const nmi = distanceNmi(contact.position, record.position)
     if (nmi > WARNING_OFF_NMI) continue
     const off = Math.abs(((bearingDegrees(contact.position, record.position) - heading + 540) % 360) - 180)

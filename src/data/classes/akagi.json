@@ -10,6 +10,7 @@
   "dimensions": {
     "lengthM": 260.67,
     "beamM": 31.32,
+    "depthM": 16.97,
     "draughtM": 8.71
   },
   "machinery": {
@@ -78,7 +79,8 @@
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
     "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
     "NavWeaps, \"Japan 20 cm/50 (7.9\") 3rd Year Type No. 1\" (six guns in casemates after modernisation).",
-    "combinedfleet.com, \"IJN Akagi: Tabular Record of Movement\" (air group for the Hawaii operation)."
+    "combinedfleet.com, \"IJN Akagi: Tabular Record of Movement\" (air group for the Hawaii operation).",
+    "Wikipedia (Japanese), \"赤城 (空母)\" (read 24 December 2026), quoting the navy's own tables of particulars: hull depth 55 ft 8 in (16.97 m) to the upper deck, as built."
   ],
   "notes": "As modernised in 1935-38. Displacement in long tons (standard and deep load). The six 20 cm guns were in casemates aft, three a side, elevating to 25 degrees. The air group is the 66 operational aircraft of 7 December 1941 (21 A6M, 18 D3A, 27 B5N); stowage was 91 with reserves. Three hangar decks: two main hangars and a small lower one aft for stored aircraft, all reached by the after lift. The crew is Wikipedia's box figure; its text gives about 2,000 after the reconstruction. Layout figures are estimates: the nineteen boilers' rooms are not on record in the sources used and are taken as eight, four engine rooms one to a shaft with a centreline bulkhead as in the battlecruiser design, and the torpedo defence depth (the hull's bulge) is a round 2 m."
 }

@@ -10,7 +10,8 @@
   "dimensions": {
     "lengthM": 227.1,
     "beamM": 31.4,
-    "draughtM": 9.9
+    "draughtM": 9.9,
+    "weatherDeckM": { "forward": 17.7, "amidships": 16.1, "aft": 16.7 }
   },
   "machinery": {
     "shaftHorsepower": 110000,
@@ -110,7 +111,8 @@
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "A. Raven and J. Roberts, British Battleships of World War Two (1976), King George V class.",
     "Wikipedia, \"King George V-class battleship (1939)\", and the works it cites.",
-    "M. Middlebrook and P. Mahoney, Battleship: The Loss of the Prince of Wales and the Repulse (1977): the close-range guns of Prince of Wales in December 1941."
+    "M. Middlebrook and P. Mahoney, Battleship: The Loss of the Prince of Wales and the Repulse (1977): the close-range guns of Prince of Wales in December 1941.",
+    "Weather deck heights (read 24 December 2026): 8.9 m above the water forward, 7.3 amidships, 7.8 aft; measured on the outline kept in art/plans, waterline to deck, scaled by her length; laid on a draught of 8.84 m, the normal one by Navypedia. Good to about half a metre (doc/data/sources.md, \"Weather decks\")."
   ],
   "notes": "As Prince of Wales went east: the unrotated-projectile mountings landed in the summer of 1941 and replaced by pom-poms, one 40 mm Bofors on the quarterdeck and seven Oerlikons. The deck is 6 in over the magazines (5 in over the machinery); the belt 14.7 in abreast the magazines. The designed endurance of 15,600 miles at 10 knots was not met in service. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

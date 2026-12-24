@@ -10,7 +10,9 @@
   "dimensions": {
     "lengthM": 190.2,
     "beamM": 32.4,
-    "draughtM": 9.1
+    "depthM": 14.2,
+    "draughtM": 9.1,
+    "weatherDeckM": { "forward": 16.3, "amidships": 16.6, "aft": 14.2 }
   },
   "machinery": {
     "shaftHorsepower": 40000,
@@ -106,7 +108,8 @@
     "Wikipedia, \"New Mexico-class battleship\": after the 1931-34 modernisation: 33,420 tons standard and 36,157 full load, new geared turbines and six express boilers, 40,000 shp for 22 knots, 2 in added to the deck for 5.5 in, a second torpedo bulkhead and bulges, turrets to 30 degrees, two 5 in/51 removed leaving twelve, eight 5 in/25, crew 1,443; as built: 624 ft overall, 30 ft draught, 2,200 tons of oil at most for about 8,000 nmi at 10 knots, belt 13.5 in, turret faces 18 in, barbettes 13 in, conning tower 16 in.",
     "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
     "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section.",
-    "NavWeaps (navweaps.com), \"USA 14\"/50 (35.6 cm) Mark 7, Mark 11 and Mark B\" (WNUS_14-50_mk11.php): rearmed in the 1930s refits, 30 degrees of elevation, 100 rounds a gun."
+    "NavWeaps (navweaps.com), \"USA 14\"/50 (35.6 cm) Mark 7, Mark 11 and Mark B\" (WNUS_14-50_mk11.php): rearmed in the 1930s refits, 30 degrees of elevation, 100 rounds a gun.",
+    "US Navy, \"U.S.S. New Mexico BB-40, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb40bogp1944 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: 53 ft 6 in forward and 54 ft 6 in amidships (the upper deck), 46 ft 6 in aft (the main deck, the same amidships)."
   ],
   "notes": "New Mexico, Mississippi and Idaho as modernised in 1931-34. Fuel and endurance are the as-built figures: the oil carried after bulging was greater, but no figure was found. Beam over the bulges (106 ft 3 in) is as remembered from Conway's and was not re-read for this file. Two catapults and three floatplanes are as for the other modernised battleships; the class article gives no count. The light anti-aircraft guns aboard in December 1941 (0.50 in machine guns, and 3 in/50 or 1.1 in mounts fitted in the Atlantic that year, if any) were not found and are left out; the class article says a 1.1 in battery came after Pearl Harbor. ESTIMATED torpedo defence depth: taken as the Pennsylvania class's (9 ft 6 in to the torpedo bulkhead) plus a bulge of about 4 ft 5 in, worked from the growth in beam (97 ft 5 in to 106 ft 3 in); no figure for this class was found. ESTIMATED layout: no source read for this file gives the number of boiler and engine rooms after the modernisation; one boiler to a room and two engine rooms abreast, divided by a centreline bulkhead as in US battleships of the period, are assumed. Turret stations are judged from profile drawings, not measured from plans."
 }

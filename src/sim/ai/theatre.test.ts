@@ -355,6 +355,20 @@ describe('the men building a field', () => {
     for (const field of base.fields!) field.open = true
     expect(spareMen(state, world, base)).toBe(2700)
   })
+  it('stay too at a lagoon that is to be a port, which is not left empty', () => {
+    const state = createWar(world, '1942-06-08', 1)
+    state.time = timeOfDate('1944-02-02')
+    const base = state.bases.find(each => each.id === 'majuro')!
+    const unitId = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!
+    Object.assign(base, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [{ unitId, men: 2700 }] })
+    for (const field of base.fields!) field.open = true
+    const kept = 2700 - spareMen(state, world, base)
+    expect(kept).toBeGreaterThan(0)
+    // It is a port now, and keeps as many.
+    state.time = timeOfDate('1944-03-01')
+    expect(2700 - spareMen(state, world, base)).toBe(kept)
+  })
+
 })
 
 describe('the men who took a base', () => {

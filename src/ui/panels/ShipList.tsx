@@ -3,7 +3,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, TaskForceView } from '../../sim/view.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
-import { tip } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 
 interface ShipListProps {
   ships: readonly ShipView[]
@@ -18,6 +18,8 @@ interface ShipListProps {
   onDeferRefit?: (shipId: string, defer: boolean) => void
   /** With this, a recalled ship can be kept in the theatre, or let go after all. */
   onKeepShip?: (shipId: string, keep: boolean) => void
+  /** With this, a damaged ship in a yard's hands can be patched to go on elsewhere, or mended where she is after all. */
+  onPatchShip?: (shipId: string, patch: boolean) => void
 }
 
 /** A reason for being laid up longer than this folds away under the day she is fit for sea. */
@@ -91,6 +93,45 @@ export function RecallLine({ recall, onKeep }: { recall: NonNullable<ShipView['r
   )
 }
 
+/** A ship's patching for passage in words: what it could come to until it is ordered, when it will be done once it is, or why it can't be. */
+export function passageNote(passage: NonNullable<ShipView['passage']>): string {
+  if ('refused' in passage) return passage.refused
+  const by = formatTime(passage.ready).split(',')[0]
+  if (passage.state === undefined) return `Could be patched by ${by}, ${passage.knots > 0 ? `for ${passage.knots} knots` : 'to go in tow'}`
+  const knots = passage.knots > 0 ? `${passage.knots} knots` : 'in tow'
+  return passage.state === 'patched' ? `Patched for passage, ${knots}; not mended` : `Patched for passage by ${by}, ${knots}`
+}
+
+/**
+ * The switch that has a damaged ship patched to go on elsewhere, or mended where she lies after all. It keeps its place
+ * and size whichever way it is set, and is dimmed where she can't be patched, with why beside it.
+ */
+export function PassageLine({ passage, onPatch }: { passage: NonNullable<ShipView['passage']>; onPatch?: ((patch: boolean) => void) | undefined }) {
+  const refused = 'refused' in passage
+  const set = !refused && passage.state !== undefined
+  return (
+    <span className="ship-laid-up ship-passage">
+      <span className="passage-note">
+        <span>{passageNote(passage)}</span>
+        {!refused && passage.state !== 'patched' && <span aria-hidden="true">{passageNote({ ready: passage.ready, knots: passage.knots, ...(!set && { state: 'ordered' }) })}</span>}
+      </span>
+      {onPatch && (
+        <button
+          type="button"
+          className="refit-defer"
+          disabled={refused} {...whyTip('Patch her', refused && passage.refused)}
+          aria-pressed={set}
+          {...(refused ? {} : tip(set ? 'Give her back to the yard, to be mended where she lies' : 'Stop her holes and send her on to a port that can mend her: she is slow, and what is wrecked stays wrecked'))}
+          onClick={() => onPatch(!set)}
+        >
+          <span>{set ? 'Mend her here' : 'Patch her'}</span>
+          <span aria-hidden="true">{set ? 'Patch her' : 'Mend her here'}</span>
+        </button>
+      )}
+    </span>
+  )
+}
+
 /** A damaged ship's state in a few words. */
 export function damageNote(ship: ShipView): string | undefined {
   const damage = ship.damage
@@ -124,7 +165,7 @@ export function fuelPercent(ship: ShipView): number {
 }
 
 /** Ships listed under their types, the heaviest first, each with its class, fuel and whether it can sail. */
-export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRefit, onKeepShip }: ShipListProps) {
+export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRefit, onKeepShip, onPatchShip }: ShipListProps) {
   const [asked, setAsked] = useState<string>()
   return (
     <>
@@ -157,6 +198,7 @@ export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRe
                     <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'} {...tip(`${Math.round(ship.fuelTons).toLocaleString('en-GB')} of ${ship.fuelCapacityTons.toLocaleString('en-GB')} tons of fuel`)}>
                       {percent}%
                     </span>
+                    {ship.passage && <PassageLine passage={ship.passage} onPatch={onPatchShip && (patch => onPatchShip(ship.id, patch))} />}
                     {damage && <span className="ship-damage">{ship.damage && ship.damage.decisions > 0 ? `${damage}. Decision waiting` : damage}</span>}
                     {ship.laidUp && ship.laidUp.why.length <= LONG_REASON && <span className="ship-laid-up">{ship.laidUp.why}; fit for sea {formatTime(ship.laidUp.until).split(',')[0]}</span>}
                     {ship.laidUp && ship.laidUp.why.length > LONG_REASON && (

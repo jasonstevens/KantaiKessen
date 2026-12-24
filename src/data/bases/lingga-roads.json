@@ -17,6 +17,17 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-02-21",
+      "navy": "japan",
+      "port": "harbour",
+      "begun": "1944-02-21",
+      "repairs": "anchorage",
+      "fix": "estimated",
+      "why": "The carriers and then the Mobile Fleet were based on it, next to the oil of Palembang."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "generated"
@@ -32,7 +43,9 @@
   },
   "sources": [
     "Position checked against Wikipedia, \"Lingga Island\" (https://en.wikipedia.org/wiki/Lingga_Island): -0.167, 104.650, 5 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was, the days it changed hands and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands and its seaplane station: UNSURE.",
+    "Ports: Combined Fleet, Shokaku's record of movement (http://www.combinedfleet.com/shokaku.htm), opened 23 December 2026: left Singapore for Lingga on 20 February 1944 and used it until 12 May.",
+    "Ports: Combined Fleet, Yamato's record of movement (http://www.combinedfleet.com/yamato.htm), opened 23 December 2026: there from 17 July to 18 October 1944."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 5 nautical miles off, at the nearest open water. Moved 1.1 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 5 nautical miles off, at the nearest open water. Moved 1.1 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). Ports: That it kept a harbour's stocks as Japan's is a judgement: the sources name the ships and not the stores. Nothing was built there, so it repairs as an anchorage does, and it is counted from the day the fleet came."
 }

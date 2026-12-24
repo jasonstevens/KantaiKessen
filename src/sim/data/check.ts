@@ -5,6 +5,7 @@ import { type LandMask, isLand } from '../world/landMask.ts'
 import { isOpenSea } from '../world/pathfinding.ts'
 import { HARBOUR_REACH_M, abreastOf, berthOf } from './berths.ts'
 import { carries } from './lift.ts'
+import { begunOn } from './ports.ts'
 import { ADMIRAL_RANKS, type Base, type GameData, type Navy, type Scenario } from './schema.ts'
 
 /** The side a navy fought on. */
@@ -80,6 +81,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (shipClass.fleetOiler && shipClass.type !== 'oiler') problems.push(`${at}: a fleet oiler is not an oiler.`)
     for (const tubes of shipClass.torpedoes) if (!data.torpedoes[tubes.torpedo]) problems.push(`${at}: its torpedo "${tubes.torpedo}" is not in torpedoes/.`)
     if ((shipClass.dimensions.depthM ?? Infinity) <= shipClass.dimensions.draughtM) problems.push(`${at}: her hull is no deeper than she draws.`)
+    if (Math.min(...Object.values(shipClass.dimensions.weatherDeckM ?? {})) <= shipClass.dimensions.draughtM) problems.push(`${at}: her weather deck is no higher than she draws.`)
     if (shipClass.displacement.fullLoadTons <= shipClass.displacement.standardTons) problems.push(`${at}: full load is not above standard displacement.`)
     if (isCarrier(shipClass.type) !== (shipClass.aircraft.flightDeck !== undefined)) problems.push(`${at}: a carrier, and only a carrier, has a flight deck.`)
     if (new Set(shipClass.main.map(turret => turret.name)).size !== shipClass.main.length) problems.push(`${at}: two turrets share a name.`)
@@ -287,6 +289,17 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     }
     for (const owner of base.owners) if (sideOf(owner.navy) !== owner.side) problems.push(`${at}: an owner's navy is not on its side.`)
     const holds = (navy: Base['owners'][number]['navy'], day: string): boolean => ownerAt(base, timeOfDate(day))?.side === sideOf(navy)
+    if (base.ports) {
+      if (!base.sources.some(source => source.startsWith('Ports: '))) problems.push(`${at}: says what port it grew into with no source for it.`)
+      base.ports.forEach((grown, index) => {
+        const before = base.ports?.[index - 1]
+        const begun = begunOn(base, grown)
+        if (before && before.from >= grown.from) problems.push(`${at}: its ports are not in date order.`)
+        if (!holds(grown.navy, grown.from)) problems.push(`${at}: grows into a ${grown.port} on ${grown.from} under a side that does not hold the base.`)
+        if (begun === undefined) problems.push(`${at}: grows into a ${grown.port} on ${grown.from}, was never taken, and does not say when the work began.`)
+        else if (begun > grown.from || !holds(grown.navy, begun)) problems.push(`${at}: the work on it was begun on ${begun}, after it was done or by a side that did not hold the base.`)
+      })
+    }
     for (const gun of base.guns ?? []) {
       if (!data.guns[gun.gun]) problems.push(`${at}: ${gun.battery}'s gun "${gun.gun}" is not in guns/.`)
       if (gun.from !== undefined && gun.until !== undefined && gun.from >= gun.until) problems.push(`${at}: ${gun.battery} is gone before it is manned.`)
