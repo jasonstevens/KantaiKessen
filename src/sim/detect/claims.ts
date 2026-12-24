@@ -192,7 +192,8 @@ export function hitsClaimedText(world: World, attacked: readonly EnemyAttacked[]
     const what = CALLED[line.type].replace(/^An? /, '')
     const on = line.name ?? (line.ships > 1 ? `${line.ships} ${others ? 'other ' : ''}${what}s` : others ? `another ${what}` : `${CALLED[line.type].charAt(0).toLowerCase()}${CALLED[line.type].slice(1)}`)
     const hits = [line.torpedoes > 0 ? counted(line.torpedoes, 'torpedo hit') : '', line.bombs > 0 ? counted(line.bombs, 'bomb hit') : ''].filter(Boolean).join(' and ') || 'no hits'
-    const how = ([['sunk', 'seen to sink'], ['burning', 'left burning'], ['stopped', 'left stopped']] as const).flatMap(([key, words]) => (line[key] === 0 ? [] : [line.ships === 1 ? words : `${line[key]} ${words}`]))
+    // One they didn't hit was burning before they came.
+    const how = ([['sunk', 'seen to sink'], ['burning', hits === 'no hits' ? 'already burning' : 'left burning'], ['stopped', 'left stopped']] as const).flatMap(([key, words]) => (line[key] === 0 ? [] : [line.ships === 1 ? words : `${line[key]} ${words}`]))
     return `${hits} claimed on ${on}${how.length > 0 ? `, ${how.join(', ')}` : ''}`
   }).join('; ')
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}`

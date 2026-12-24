@@ -1772,3 +1772,39 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 - **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
   first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
   then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.
+
+## Being told what happened (24 December 2026)
+
+Groups 3 and 9 of `doc/playability-fixes.md`. The user chose the report and the diary from the mockups; what each does
+beyond its mockup is Claude's call.
+
+- **One card as an action ends** ("Action over"): where it was, by day or night, what was seen to sink, what is claimed
+  sunk, what was hit, and the side's own ships lost, crippled and hit, by name. It stands for the claims made as the action
+  ended, which have lines of their own in Messages and no cards. "Report" opens the report and the card goes, unless it is
+  holding the clock.
+- **The report** is a sheet across the foot of the chart, in a task force's sheet's place. The enemy as he was made out and
+  when he was lost to sight; a row for each of his ships that was hit, claimed or known by name, and one for those of a type
+  that were not hit; the side's own ships, the worst hurt first, each of which opens her panel.
+  - Only what the side could know is in it. A claim is called one, "Seen to sink" is kept for a ship that was seen to, and a
+    ship has a name only where she had been identified. Shell hits believed are given to the nearest five where there are
+    more than ten.
+  - The mockup's words "Contact 7, made out as 2 battleships" are "Contact 7: 2 battleships", and "None claimed" is "None".
+- **Strikes and raids have one too:** a day's strikes on one enemy force, or on the ships in one harbour, strike by strike;
+  and a day's raids on one of the side's own forces, with its ships first and the raids under them. Over several strikes the
+  hits are counted and not the ships, as two strikes may have hit the same one. A strike on an airfield has none.
+- **"War diary"** is the first key in Messages, set apart, and holds the whole war: ships lost and crippled, bases taken and
+  lost, landings and each report. A line opens its report, or its ship or place. The view carries the last 100; the rest is
+  fetched as it is opened. The lines before those are laid out as they come into sight. With 3,000 the first are drawn in
+  under 20 ms and all in about a quarter of a second, and the chart keeps its 60 frames a second with it open.
+- **One card for one thing:** the forces of a side that go into action together are named on one "Battle begins", and the
+  groups of a raid that fall on a force within ten minutes are lines on one card, even where the card that found them has gone.
+- **Repairs before they are taken on:** "Enter port at Pearl Harbor: 140 days' repairs", on the card and on the alert, and
+  the days at each port in the list over "Return to base". They are the longest of the force's repairs there, as that yard
+  would take them.
+- **"Patch her" against "Mend her here":** the days each way under the switch, by the staff's own reckoning
+  (`src/sim/repairsView.ts`), with the way there counted, also where going on is the slower. Where the staff runs
+  operations it says that the staff sends her on by itself if that is much sooner, or that it leaves her where she was
+  ordered to stay. It is reckoned afresh every ten minutes of the war.
+- **"The staff decides at 07:25 GMT if you don't"** is on a disabled ship's card.
+- **A force with a mission and no route yet** has the mission in words on a lone ship's panel too, and "Destination: The
+  staff sets it as the clock runs" on its "Orders".

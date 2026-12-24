@@ -57,6 +57,10 @@ describe('a line of the war diary', () => {
     expect(describeEntry(entry({ kind: 'strike', contactId: 5, report: report({ strikes: [strike(1)] }) }))).toBe('Strike on contact 5, off Guadalcanal. Claimed hit: 1 fleet carrier. 2 aircraft lost over the target.')
   })
 
+  it('tells a ship lost in it from one that sank later', () => {
+    expect(describeEntry(entry({ kind: 'airAttack', taskForceName: 'Kaga, disabled', report: report({ raids: [{ time: at(13), aircraft: 40, shotDown: 18, met: 41, fightersLost: 3, hits: [] }], own: [own('Kaga', { bombs: 4, sank: at(15) })] }) }))).toBe('Air attack on the disabled Kaga, off Guadalcanal. Sank later: Kaga. 18 aircraft shot down.')
+  })
+
   it('is weighed by what it cost', () => {
     expect(entryWeight(entry({ report: report({ own: [own('Sendai')] }) }))).toBe('notable')
     expect(entryWeight(entry({ report: report({ own: [own('Sendai', { sank: at(20) })] }) }))).toBe('urgent')

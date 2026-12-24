@@ -290,7 +290,7 @@ function fired(state: SimState, engagement: Engagement, forces: ForceShips[], by
     engagement.firedFrom = state.time
     for (const { taskForce } of forces) {
       // The side fired on knows of it only when the shells or torpedoes arrive; told now, it would be warned.
-      if (taskForce.side === by.side) tell(state, { side: taskForce.side, kind: 'battleBegins', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+      if (taskForce.side === by.side) tell(state, { side: taskForce.side, kind: 'battleBegins', engagementId: engagement.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
     }
   }
   engagement.lastFire = state.time

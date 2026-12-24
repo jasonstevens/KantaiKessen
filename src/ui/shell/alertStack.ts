@@ -37,6 +37,8 @@ export function cardKey(message: MessageView): string {
     case 'airRaidDetected':
     case 'baseBombed':
       return message.flightId === undefined ? `message:${message.id}` : `raid:${message.flightId}`
+    case 'battleBegins':
+      return message.engagementId === undefined ? `message:${message.id}` : `begins:${message.engagementId}`
     case 'battleEnds':
     case 'enemyShipSunk':
     case 'strikeAttacked':
@@ -65,6 +67,10 @@ function ofRaid(alert: Alert, message: MessageView): boolean {
   return alert.messages.some(each => each.flightId === message.flightId) || sameRaid(alert.messages[0], message)
 }
 
+/** Whether a card says what other groups did that fell on the same ships within minutes of this one, though it no longer says how they were found. */
+const FELL_TOGETHER_SECONDS = 600
+const fellWith = (alert: Alert, message: MessageView): boolean => message.kind === 'airAttack' && message.report !== undefined && alert.messages.some(each => each.kind === 'airAttack' && each.report === message.report && message.time - each.time < FELL_TOGETHER_SECONDS)
+
 /** Strikes on one enemy within this long are lines on one card; one later than that takes the card's words. */
 const TOGETHER_SECONDS = 3600
 
@@ -72,7 +78,7 @@ const TOGETHER_SECONDS = 3600
 function keptOn(alert: Alert, message: MessageView): MessageView[] {
   // A raid's card has each of its groups once, by the latest told of it.
   if (alert.key.startsWith('raid:')) return alert.messages.filter(each => each.flightId !== message.flightId)
-  if (alert.key.startsWith('action:')) return alert.messages
+  if (alert.key.startsWith('action:') || alert.key.startsWith('begins:')) return alert.messages
   if (alert.key.startsWith('strikes:')) return alert.messages.filter(each => message.time - each.time < TOGETHER_SECONDS)
   return message.kind.startsWith('contact') ? alert.messages : []
 }
@@ -86,7 +92,8 @@ export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
     // A ship that has sunk has no question left to answer.
     if (message.kind === 'shipSunk') next = next.filter(alert => alert.key !== `question:${message.shipId}`)
     const raid = key.startsWith('raid:')
-    const at = next.findIndex(alert => (raid ? ofRaid(alert, message) : alert.key === key))
+    const own = next.findIndex(alert => (raid ? ofRaid(alert, message) : alert.key === key))
+    const at = own >= 0 ? own : next.findIndex(alert => fellWith(alert, message))
     const old = next[at]
     if (!old) {
       next.push({ key, messages: [message], stopped: stops, holding: stops })

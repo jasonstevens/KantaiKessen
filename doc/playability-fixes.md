@@ -238,7 +238,7 @@ decide it, which is group 4's line about the bombers' reach.
 
 ## 3. Being told what happened (C1, C2, C18, C19, A4, A5, J4, J16, Al7, L6, L8, W3)
 
-*Built in the simulation, 24 December 2026: items 1 to 3, the bombs of item 6, and item 5's record (its shape is at the end of this group).*
+*Built, 24 December 2026 (`doc/interface.md`, "Being told what happened"): items 1 to 5 and the bombs of item 6.*
 
 **Causes.**
 - `claimAfterAction` (`src/sim/detect/claims.ts:184-193`) lets every ship claim the same unnamed enemy.
@@ -277,18 +277,22 @@ decide it, which is group 4's line about the bombers' reach.
 side has not identified; the report's rows come only from the side's view (build it from a view with the truth
 withheld and compare). The diary is never imported under `src/sim/ai`, `air`, `combat`.
 
-**The view, as built** (24 December 2026, `src/sim/diaryView.ts`; the screen is a second round's):
+**The view, as built** (24 December 2026, `src/sim/diaryView.ts`):
 
 - `view.diary` is `{ total, latest }`: how many entries the side has, and its last 100, the oldest first. The whole of
   it is `diaryView(state, world, side)`: a long war's runs to thousands, too many to copy with every view, so the
-  worker needs a message that asks for it when "War diary" is pressed.
+  worker is asked for it (`diary`, in `src/worker/protocol.ts`) when "War diary" is pressed.
 - An entry (`DiaryView`) has `id`, `time`, `kind` and, where they apply, `position`, `baseId` and `baseName`, `shipId`,
-  `shipName` and `shipNavy`, `taskForceName`, and `detail`, in the words the side was told in. The kinds: `action`, `airAttack`,
+  `shipName` and `shipNavy`, `taskForceName`, `contactId`, `near` (where it was, in words), and `detail`, in the words the side was told in. The kinds: `action`, `airAttack`,
   `baseLost`, `baseTaken`, `landing` (with `enemys` where it is his on the side's base), `merchantsLost` (a day's nameless
   ships together, `count`), `shipCrippled` (once a ship a day), `shipLost` (a submarine's never says how) and `strike` (on ships; raids on bases
   are left to the log).
-- An `action` entry carries `action`: `began`, `lost`, `crippled` and `hit` (the side's own ships, `{ id, name, navy }`) and
-  `claims` (the enemy's, in words). It is only what the side was told.
+- An `action`, a `strike` (a day's on one contact, or on the ships in one harbour) and an `airAttack` (a day's raids on one force
+  or harbour) carry `report` (`ReportView`): `began`, `ended`, `night`, `forces`; `enemy`, his forces as made out; `attacked`,
+  his ships fired on, each with the hits believed, when and how she was last seen, and `claim`, `claimed` or `seen`; `own`, the
+  side's ships lost, crippled and hit, with `sank` for one that went down within a day; and the `strikes` and `raids` one by
+  one. It is only what the side could know: a name only where the ship had been identified.
+- The messages an entry stands for carry its id (`report`) or the action's (`engagementId`), which nothing in the war reads.
 - It is written by `tell`, in `detect/messages.ts`, and a test finds any other file of the simulation that names it.
 - What a strike attacked is in the words of its message (`hitsClaimedText` in `claims.ts`), not worked out in `describe.ts`: only the
   simulation has the claims section by section.
@@ -472,9 +476,11 @@ window.
 - "Patch her" against "Mend her here": the staff's reckoning exists (`mendsIn`, `passage.ts`; `portsFor`,
   `src/sim/ai/sendOn.ts`, private); carry it in the view.
 
+Built 24 December 2026, the words and the days (`doc/interface.md`, "Being told what happened").
+
 ## 10. Panels that cover, rows that move (A8, A14, J8, J13, C11, C15, C16, W11, W15)
 
-Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a force clicked on the chart under its own panel is not moved.
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a force clicked on the chart under its own panel is not moved, by the user's rule of 11 December.
 
 - "Go to" and a clicked message centre the place in the window's middle, under the panel. Mend: centre on the part
   of the chart left clear, and only when it would otherwise be hidden; never move the chart for a panel opened by
@@ -531,7 +537,7 @@ Each is S unless said. "sim" means wars may change: run the benches.
 | A base under attack opens on "No ships in port"; the enemy ashore shows on Stocks only | `BasePanel.tsx:66`; say it on Garrison and under the name | interface |
 | A search of the full circle drawn solid | fill is 13% and 16% by `layerDraw.ts:75-76`; cause not found | not settled |
 | The refusal card survives "Dismiss all"; "Clock paused" stays when running | `Alerts.tsx` | interface |
-| The card contradicts the staff's orders until the clock runs | show the mission's sentence | interface |
+| The card contradicts the staff's orders until the clock runs (built 24 December 2026) | show the mission's sentence | interface |
 | "Find out" gives its reason in a tooltip only | `StaffPlans.tsx:48` | left |
 
 ## Not settled

@@ -95,7 +95,7 @@ export function ActionReport({ entry, onClose, onGoTo, onDiary, onShip, canOpen 
           {entry.kind !== 'strike' && (
             <div>
               <h4>Your own ships</h4>
-              {report.forces.length > 0 && <p>{report.forces.join(', ')}</p>}
+              {report.forces.length > 0 && <p>{report.forces.map(force => force.replace(', disabled', ' (disabled)')).join(', ')}</p>}
               {report.own.length === 0 ? <p>None was hit.</p> : (
                 <ul>
                   {worstFirst(report.own).map(ship => (

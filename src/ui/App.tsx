@@ -111,7 +111,7 @@ export function App() {
   /** The task force just ordered formed or detached, so it can be selected when it appears. */
   const [awaited, setAwaited] = useState<AwaitedForce>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
-  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean; asIs?: boolean }>()
+  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean }>()
   /** The task force the chart stays with in its battle, by "Battle view". */
   const [battleViewId, setBattleViewId] = useState<number>()
   /** The refusal the player has dismissed, by its count. */
@@ -460,7 +460,7 @@ export function App() {
     if (message.position) goTo(message.position)
   }
   /** The report of what a message tells of: by its entry in the diary, or for the claims made as an action ended by the action. */
-  const reportFor = (message: MessageView): DiaryView | undefined => current.diary.latest.find(entry => entry.report && (message.report === undefined ? message.engagementId !== undefined && entry.report.engagementId === message.engagementId : entry.id === message.report))
+  const reportFor = (message: MessageView): DiaryView | undefined => message.kind === 'battleBegins' ? undefined : current.diary.latest.find(entry => entry.report && (message.report === undefined ? message.engagementId !== undefined && entry.report.engagementId === message.engagementId : entry.id === message.report))
   /** An entry of the war diary opens its report, or its ship, base and place. */
   function goToEntry(entry: DiaryView): void {
     if (entry.report) {
@@ -637,12 +637,7 @@ export function App() {
             roads={view.roads}
             selectedMarchId={selectedMarch?.id}
             onMarch={id => select(undefined, undefined, undefined, id)}
-            onSelect={(taskForceId, baseId, contactId) => {
-              select(taskForceId, baseId, contactId)
-              // The panel it opens may lie over it: the chart gives way then, and only then.
-              const force = view.taskForces.find(each => each.id === taskForceId)
-              if (force) setFocus({ position: force.position, key: (focus?.key ?? 0) + 1, asIs: true })
-            }}
+            onSelect={(taskForceId, baseId, contactId) => select(taskForceId, baseId, contactId)}
             onDestination={(position, baseId) => {
               // A click on a base sends the task force to the base itself, close enough to enter port, or off an enemy's.
               const base = view.bases.find(candidate => candidate.id === baseId)

@@ -29,6 +29,23 @@ describe('one event, one card', () => {
       expect(tell(alerts, 'show', claim({}))).toHaveLength(2)
     })
 
+    it('is one card as it begins, naming the forces in it', () => {
+      const begins = (taskForceName: string): MessageView => message({ kind: 'battleBegins', engagementId: 9, taskForceName })
+      const alerts = tell([], 'pause', begins('Sweeping unit'), begins('Screening unit'), begins('Bombardment unit'))
+      expect(alerts).toHaveLength(1)
+      expect(linesOf(alerts[0]!.messages).map(line => line.text)).toEqual(['Sweeping unit, Screening unit and Bombardment unit are in action.'])
+      expect(linesOf(tell([], 'pause', begins('Sweeping unit'))[0]!.messages)[0]!.text).toBe('Sweeping unit is in action.')
+    })
+
+    it('is one card of what the groups of a raid did, though the card that found them is gone', () => {
+      const attack = (flightId: number, time: number): MessageView => message({ kind: 'airAttack', flightId, report: 60, time, taskForceName: 'Task Force 16', detail: `${flightId} aircraft: no hits.` })
+      const alerts = tell([], 'show', attack(20, 1000), attack(21, 1120))
+      expect(alerts).toHaveLength(1)
+      expect(linesOf(alerts[0]!.messages)).toHaveLength(2)
+      // Two hours on it is another raid.
+      expect(tell(alerts, 'show', attack(22, 8200))).toHaveLength(2)
+    })
+
     it('is a line for each of the strikes that went in together, with what it claims sunk, and a later one takes the card', () => {
       const alerts = tell([], 'show', strike('5 bomb hits claimed on a carrier.'), claim({ report: 50, detail: 'A carrier of contact 7' }), strike('No hits claimed.', { time: 1600 }))
       expect(alerts).toHaveLength(1)

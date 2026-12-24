@@ -62,6 +62,11 @@ export function linesOf(messages: readonly MessageView[], report?: DiaryView): {
   // An action's end is one line, by its report; a strike's is its own words, with what it claims sunk.
   if (report?.kind === 'action' && messages.some(message => message.kind === 'battleEnds')) return [{ message: messages.findLast(message => message.kind === 'battleEnds') as MessageView, text: `${reportTitle(report)}. ${reportSummary(report)}` }]
   if (messages.some(message => message.kind === 'strikeAttacked')) return strikeLines(messages)
+  const begun = messages.filter(message => message.kind === 'battleBegins')
+  if (begun.length > 1) {
+    const names = begun.map(message => message.taskForceName ?? 'A task force')
+    return [{ message: begun.at(-1) as MessageView, text: `${names.slice(0, -1).join(', ')} and ${names.at(-1)} are in action.` }]
+  }
   const [first, ...rest] = messages.filter(message => message.kind === 'airRaidDetected')
   const told = messages.filter(message => message.kind !== 'airRaidDetected').map(message => ({ message, text: describeMessage(message) }))
   if (!first) return told
@@ -72,7 +77,7 @@ export function linesOf(messages: readonly MessageView[], report?: DiaryView): {
 
 /** A raid as the watch reports it: how many, where, who found it, when it would be overhead and what is up to meet it. */
 function raidWords(message: MessageView, raid: NonNullable<MessageView['raid']>, groups: number): string {
-  const watcher = message.taskForceName ?? message.baseName ?? 'a lookout'
+  const watcher = message.taskForceName === undefined ? message.baseName ?? 'a lookout' : forceCalled(message.taskForceName)
   const seen = message.by === 'radar' ? `found by radar from ${watcher}` : `seen from ${watcher}`
   const overhead = raid.overheadAt === undefined ? '' : ` Overhead about ${formatTime(raid.overheadAt).split(', ')[1] ?? ''}.`
   const aloft = raid.fighters === 0 ? 'No fighters aloft to meet them.' : `${raid.fighters.toLocaleString('en-GB')} ${raid.fighters === 1 ? 'fighter' : 'fighters'} aloft to meet them.`
@@ -80,11 +85,15 @@ function raidWords(message: MessageView, raid: NonNullable<MessageView['raid']>,
 }
 
 /** A message as the log shows it. Many of its details are sentences already, so a stop is not put after a stop. */
-export const describeMessage = (message: MessageView, groups = 1): string => (message.kind === 'airRaidDetected' && message.raid ? raidWords(message, message.raid, groups) : wordsOf(message, groups)).replace(/(?<!\.)\.\.(?!\.)/g, '.')
+export const describeMessage = (message: MessageView, groups = 1): string => (message.kind === 'airRaidDetected' && message.raid ? raidWords(message, message.raid, groups) : wordsOf(message, groups)).replace(/(?<!\.)\.\.(?!\.)/g, '.').replace('Claims 0 aircraft', 'Claims no aircraft')
 
 const inGroups = (groups: number): string => (groups > 1 ? ` in ${groups} groups` : '')
 
-function wordsOf(message: MessageView, groups: number): string {
+/** A force made up for a disabled ship, "Kaga, disabled", as a sentence names it. */
+export const forceCalled = (name: string): string => name.replace(/^(.*), disabled$/, 'the disabled $1')
+
+function wordsOf(given: MessageView, groups: number): string {
+  const message = given.taskForceName?.endsWith(', disabled') ? { ...given, taskForceName: forceCalled(given.taskForceName).replace(/^t/, 'T') } : given
   const near = message.near === undefined ? '' : ` ${message.near}`
   const estimate = message.estimate ? describeEstimate(message.estimate) : 'ships'
   const means = message.by === 'radar' ? ' by radar' : message.by === 'aircraft' ? ' by aircraft' : message.by === 'sound' ? ' by hydrophone' : ''
@@ -101,7 +110,7 @@ function wordsOf(message: MessageView, groups: number): string {
     case 'airUnitArrived': return `${home}: ${message.detail}`
     case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${detail}.`
     case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${detail && detail !== message.baseName ? `: ${detail}` : ''}.`
-    case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail?.replace(/: 0 aircraft/, ': no aircraft')}`
     case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${detail ? `: ${detail}` : ''}.`
     case 'baseGrown': return `${message.baseName ?? 'A base'} ${detail ?? 'has grown'}.`
     case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${detail ? `: ${detail}` : ''}.`
@@ -140,14 +149,14 @@ function wordsOf(message: MessageView, groups: number): string {
     case 'shipArrived': return detail ? `${shipName(message)} has come out ${detail}.` : `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
     case 'shipCrippled': return `${shipName(message)} is crippled${detail ? `: ${detail.charAt(0).toLowerCase()}${detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
-    case 'shipHit': return `${shipName(message)} has been hit${detail ? ` ${detail}` : ''}.`
+    case 'shipHit': return `${shipName(message)} has been hit${detail ? ` ${detail.replace(/^by (\d+) (\d+ mm) shells$/, 'by $1 shells of $2')}` : ''}.`
     case 'shipPatched': return `${shipName(message)} is patched for passage${message.baseName ? ` at ${message.baseName}` : ''}. ${message.detail ?? ''}`.trimEnd()
     case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${detail ? ` as ${detail}` : ''}.`
     case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
     case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${detail ? ` as ${detail}` : ''}.`
     case 'shipDisabled': return `${message.detail ?? 'A ship is disabled.'} Take her in tow, stand by her, sink her or leave her.`
     case 'shipRunningDry': return `${message.taskForceName}: ${message.detail ?? 'a ship is running dry.'} Leave her with an escort to wait for oil, take her in tow, or slow so she can be fuelled.`
-    case 'shipSunk': return `${shipName(message)} has sunk${detail ? `: ${detail}` : ''}.`
+    case 'shipSunk': return `${shipName(message)} has sunk${detail ? `: ${detail.charAt(0).toLowerCase()}${detail.slice(1)}` : ''}.`
     case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}${detail ? ` ${detail}` : ''}.`
     case 'shortOfFuel': return `${message.taskForceName}: ${message.detail ?? 'not enough fuel to get there.'}`
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'

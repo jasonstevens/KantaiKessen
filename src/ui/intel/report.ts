@@ -2,7 +2,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipType } from '../../sim/data/schema.ts'
 import type { AttackedView, DiaryName, DiaryView, OwnHurtView, ReportView } from '../../sim/diaryView.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
-import { describeEstimate } from './describe.ts'
+import { describeEstimate, forceCalled } from './describe.ts'
 
 /** The words of the war diary and of the report of an action (`doc/interface.md`, "Being told what happened"): a claim is always called one. */
 
@@ -136,10 +136,11 @@ function hurtByStrikes(report: ReportView): string {
 /** The side's own losses in a report, by name. */
 function lossesInWords(own: readonly OwnHurtView[]): string {
   const names = (of: (ship: OwnHurtView) => boolean): string => listed(worstFirst(own).filter(of).map(ship => ship.name))
-  const lost = names(ship => ship.how === 'lost' || ship.sank !== undefined)
+  const lost = names(ship => ship.how === 'lost')
+  const later = names(ship => ship.how !== 'lost' && ship.sank !== undefined)
   const crippled = names(ship => ship.how === 'crippled' && ship.sank === undefined)
   const hurt = names(ship => ship.how === 'hit' && ship.sank === undefined)
-  return [lost && `Lost: ${lost}.`, crippled && `Crippled: ${crippled}.`, hurt && `Hit: ${hurt}.`].filter(Boolean).join(' ') || 'None of your ships was hit.'
+  return [lost && `Lost: ${lost}.`, later && `Sank later: ${later}.`, crippled && `Crippled: ${crippled}.`, hurt && `Hit: ${hurt}.`].filter(Boolean).join(' ') || 'None of your ships was hit.'
 }
 
 /** What a report is of: "Night action off Savo Island", "Strikes on contact 114", "Air attacks on Task Force 16". */
@@ -147,7 +148,7 @@ export function reportTitle(entry: DiaryView): string {
   const { report, near, baseName } = entry
   if (entry.kind === 'action') return `${report?.night ? 'Night action' : 'Action'} ${near ?? 'at sea'}`
   if (entry.kind === 'strike') return `${(report?.strikes.length ?? 1) === 1 ? 'Strike' : 'Strikes'} on ${baseName === undefined ? (entry.contactId === undefined ? 'ships' : `contact ${entry.contactId}`) : `ships at ${baseName}`}`
-  return `${(report?.raids.length ?? 1) === 1 ? 'Air attack' : 'Air attacks'} on ${baseName === undefined ? entry.taskForceName ?? 'a task force' : `ships at ${baseName}`}`
+  return `${(report?.raids.length ?? 1) === 1 ? 'Air attack' : 'Air attacks'} on ${baseName === undefined ? forceCalled(entry.taskForceName ?? 'a task force') : `ships at ${baseName}`}`
 }
 
 /** What a report comes to. */
