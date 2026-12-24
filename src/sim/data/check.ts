@@ -238,6 +238,16 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`nightFighting: ${navy} has ships and no entry from ${WAR_OPENS}.`)
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`nightFighting: ${navy} has two entries from one day.`)
   }
+  // Each side has what its air forces could keep up from before the war (`air/effort.ts`), one entry a day for a navy.
+  for (const navy of ['japan', 'unitedStates'] as const) {
+    const entries = Object.values(data.airOperations).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`airOperations: ${navy} has no entry from ${WAR_OPENS}.`)
+  }
+  for (const [id, entry] of Object.entries(data.airOperations)) {
+    const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
+    if (!names.includes(id)) problems.push(`airOperations/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
+    if (Object.entries(data.airOperations).some(([other, each]) => other !== id && each.navy === entry.navy && each.from === entry.from)) problems.push(`airOperations: ${entry.navy} has two entries from one day.`)
+  }
   // A navy with a flight deck in the data has its air practice from before the war, and one entry a day.
   for (const navy of new Set(Object.values(data.classes).filter(shipClass => shipClass.aircraft.flightDeck).map(shipClass => shipClass.navy))) {
     const entries = Object.values(data.airPractice).filter(entry => entry.navy === navy)

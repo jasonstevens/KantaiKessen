@@ -8,6 +8,7 @@ import { fromChartLon } from '../world/extent.ts'
 import { TROPICAL_STORM_KNOTS, type Typhoon, typhoonsAt, vortexWind } from '../world/typhoons.ts'
 import { STORM_KNOTS, weatherAt } from '../world/weather.ts'
 import { applyStormDamage } from './damage.ts'
+import { comeBack } from '../air/squadrons.ts'
 
 /**
  * Heavy weather at sea (`doc/simulation/weather.md`, "Typhoons"): every ten minutes of the war each ship at sea in
@@ -70,6 +71,7 @@ function loseAircraft(state: SimState, home: { shipId: string } | { baseId: stri
     const out = state.flights.reduce((sum, flight) => sum + flight.parts.filter(part => part.squadronId === squadron.id).reduce((total, part) => total + part.count, 0), 0)
     const gone = lossesOf(state, Math.max(0, squadron.strength - out), share)
     squadron.strength -= gone
+    comeBack(squadron, gone)
     lost += gone
   }
   return lost

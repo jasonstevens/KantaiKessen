@@ -47,11 +47,11 @@ import type { LandMask } from './world/landMask.ts'
  * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
  * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
  * shafts thrown by a torpedo; 58: what is wrong with a ship in a yard's hands, those being patched for passage, and the
- * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 62: the submarine war as
- * `doc/simulation/submarines.md` has it: boats' approaches, attacks with real torpedoes, hunts, crews and refits, 53 to 56, 59
- * and 60 being other branches'); a save from another format is refused, not converted.
+ * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
+ * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
+ * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 62
+export const STATE_FORMAT = 66
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -538,6 +538,8 @@ export interface BaseState {
   lostAt?: Partial<Record<Side, SimTime>>
   /** Since when a convoy for it has waited for an escort (`logistics/convoy.ts`). */
   convoyWaits?: SimTime
+  /** When a convoy last waited here for an escort: the escorts that come in are kept for it. */
+  wantsEscorts?: SimTime
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
   /** Aerial torpedoes flown off its field that had not been made up at a time (`air/torpedoStock.ts`). */
@@ -672,6 +674,8 @@ export interface SimState {
   airUnitsIn?: string[]
   flights: Flight[]
   airOrders: AirOrder[]
+  /** Where the enemy's fighters have lately cut up a side's strikes and raids, and when (`air/effort.ts`). */
+  cutUp?: { side: Side; position: Position; time: SimTime }[]
   /** The local day on which each home last flew its morning search or its raid, by its key. */
   airDays: Record<string, number>
   log: LoggedCommand[]

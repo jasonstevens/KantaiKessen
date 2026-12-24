@@ -11,7 +11,7 @@ function idOf(path: string): string {
  * files are trusted as the tests have already held them.
  */
 export function assembleData(files: Record<string, unknown>, validate: boolean): GameData {
-  const data: GameData = { admirals: {}, airPractice: {}, airUnits: {}, aircraft: {}, antiSubmarine: {}, aswWeapons: {}, bases: {}, carrierPractice: {}, classes: {}, craft: {}, crews: {}, flotillas: {}, groundUnits: {}, guns: {}, landRoutes: {}, merchants: {}, nightFighting: {}, patrolAreas: {}, prisoners: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, shippingPractice: {}, submarinePractice: {}, surrenderPractice: {}, torpedoes: {}, whatIfs: {} }
+  const data: GameData = { admirals: {}, airOperations: {}, airPractice: {}, airUnits: {}, aircraft: {}, antiSubmarine: {}, aswWeapons: {}, bases: {}, carrierPractice: {}, classes: {}, craft: {}, crews: {}, flotillas: {}, groundUnits: {}, guns: {}, landRoutes: {}, merchants: {}, nightFighting: {}, patrolAreas: {}, prisoners: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, shippingPractice: {}, submarinePractice: {}, surrenderPractice: {}, torpedoes: {}, whatIfs: {} }
   const scenarioNavies: Record<string, ScenarioNavy[]> = {}
   const airGroups: Record<string, ScenarioAirGroup[]> = {}
   const paths = Object.keys(files).sort()

@@ -514,7 +514,7 @@ function sailPatrols(state: SimState, world: World, side: Side, ready: Ready[]):
   }
 }
 
-/** Escorts lying ready near where an enemy submarine was lately reported go out after her: one group to a boat, and one out from a base at a time. */
+/** Escorts lying ready near where an enemy submarine was lately reported go out after her: one group to a boat, and one out from a base at a time. A port where a convoy waits for an escort keeps those it has for it. */
 function dayOfHunters(state: SimState, world: World): void {
   const data = world.data
   const index = shipsById(state)
@@ -526,7 +526,7 @@ function dayOfHunters(state: SimState, world: World): void {
     if (boats?.submerged === undefined) continue
     for (const base of state.bases) {
       const at = data.bases[base.id]?.position
-      if (base.side !== contact.side || !at || busy.has(base.id) || foughtFor(base) || Math.abs(at.lat - contact.position.lat) * 60 > HUNT_WITHIN_NMI || distanceNmi(at, contact.position) > HUNT_WITHIN_NMI) continue
+      if (base.side !== contact.side || !at || busy.has(base.id) || foughtFor(base) || state.time - (base.wantsEscorts ?? -Infinity) < SECONDS_PER_DAY || Math.abs(at.lat - contact.position.lat) * 60 > HUNT_WITHIN_NMI || distanceNmi(at, contact.position) > HUNT_WITHIN_NMI) continue
       const lying = state.ships.filter(ship => ship.base === base.id && ship.side === base.side && !ship.sunk && !ship.laidUp && !ship.elsewhere && !ship.withdraw && !ship.damage && index.has(ship.id) && classOf(data, ship.id)?.type === 'escort')
       if (lying.length < HUNTERS.least) continue
       const force = formTaskForce(state, world, base.side, base.id, lying.slice(0, HUNTERS.most), `${data.bases[base.id]?.name.replace(/ \(.*/, '') ?? base.id} hunting group`)

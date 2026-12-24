@@ -24,7 +24,7 @@ import { dropBombs, dropTorpedoes } from './drop.ts'
 import { type Flak, HEAVY_CALIBRE_MM, gunFlak, heavyFlak, servedBy } from './flak.ts'
 import { practiceFor } from './practice.ts'
 import { readinessOf } from './readiness.ts'
-import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
+import { EXPERIENCE_FACTOR, chance, comeBack, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, lowFighters, moveOn, reach, seesLevel, stationOf, weaponOf } from './height.ts'
 import { directed, heightKnown, watcherOver } from './direction.ts'
 import type { AttackKind, AttackSection, Flight, MetLevel, SectionRun, StrikeMeeting } from './types.ts'
@@ -337,7 +337,10 @@ function wreckAboard(state: SimState, shipId: string, share: number): void {
     if (!('shipId' in squadron.home) || squadron.home.shipId !== shipId) continue
     let out = 0
     for (const flight of state.flights) for (const part of flight.parts) if (part.squadronId === squadron.id) out += part.count
-    squadron.strength -= Math.min(squadron.strength - out, chance(state, (squadron.strength - out) * share))
+    const gone = Math.min(squadron.strength - out, chance(state, (squadron.strength - out) * share))
+    squadron.strength -= gone
+    // Their crews were not in them.
+    comeBack(squadron, gone)
   }
 }
 
@@ -669,6 +672,7 @@ export function damageField(state: SimState, world: World, baseId: string, effec
     const grounded = own.strength - up
     const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effect * 0.008 + strafing * 0.004) * crowded * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
     own.strength -= gone
+    comeBack(own, gone)
     wrecked += gone
     // Those wrecked come first from flights not yet off.
     for (const flight of state.flights) {

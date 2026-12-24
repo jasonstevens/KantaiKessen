@@ -213,7 +213,7 @@ describe('the hunt', () => {
   })
 
   it('is taken up by a group of escorts from a port near where a boat was reported, one group to a boat', () => {
-    const groups = (nmi: number): number => {
+    const groups = (nmi: number, waiting = false): number => {
       const state = empty('1943-01-10')
       // The enemy's own staff has the running of it.
       state.human = 'allies'
@@ -226,12 +226,14 @@ describe('the hunt', () => {
       const [boat] = ofClass(state, 'allies', 'gato')
       const boats = force(state, [boat!], destination(data.bases['truk']!.position, 90, nmi), { submerged: false })
       state.contacts = [{ id: state.nextId++, side: 'japan', taskForceId: boats.id, level: 'classified', by: 'visual', firstSeen: state.time, lastSeen: state.time, held: false, position: { ...boats.position }, estimate: { count: 1, types: { submarine: 1 } } }]
+      if (waiting) state.bases.find(each => each.id === 'truk')!.wantsEscorts = state.time
       dayOfPatrols(state, world)
       dayOfPatrols(state, world)
       return state.taskForces.filter(each => each.mission?.kind === 'intercept').length
     }
     expect(groups(100)).toBe(1)
     expect(groups(300)).toBe(0)
+    expect(groups(100, true)).toBe(0)
   })
 })
 
@@ -427,9 +429,12 @@ describe('what a side\'s staff does with its submarines', () => {
       const flight = { side: 'allies', position: destination(SEA, 90, nmi), parts: [{ squadronId: 5, count: 40 }] } as unknown as Flight
       expect(lose(state, flight, [0], 40)).toBe(40)
       const rescued = state.squadrons[0]!.rescued ?? 0
-      state.squadrons[0]!.strength = 20
-      state.airPool.allies = 100
-      dayOfReplacements(state, world)
+      // Ten places to fill, over the days replacements take to come (`air/wear.ts`).
+      state.squadrons[0]!.strength = 30
+      for (let day = 0; day < 30 && state.squadrons[0]!.strength < 40; day++) {
+        state.airPool.allies = 100
+        dayOfReplacements(state, world)
+      }
       return { rescued, fresh: state.squadrons[0]!.newCrews ?? 0 }
     }
     const near = lost(30)

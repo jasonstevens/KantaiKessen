@@ -317,6 +317,10 @@ export const shippingPracticeSchema = z.strictObject({
   routesByLosses: z.boolean(),
   /** The fewest and the most merchant ships it sailed together. A cargo waits for the fewest, within reason. */
   shipsPerSailing: z.strictObject({ least: z.number().int().positive(), most: z.number().int().positive() }),
+  /** The days a convoy lies in port for an escort, with none there to give it and danger on its way. */
+  waitsForEscortDays: z.number().min(0),
+  /** Whether its escort carriers sailed with its large convoys. */
+  escortCarriers: z.boolean(),
   /** The share of its cargo ships, and of its tankers, left to bring its country what it lives on; the forces had the rest. Left out for one whose country is not on the chart. */
   tradeShare: z.strictObject({ oil: z.number().min(0).max(1), supplies: z.number().min(0).max(1) }).optional(),
   ...sourced,
@@ -668,6 +672,23 @@ export const crewsSchema = z.strictObject({
  * How a navy's carriers worked their aircraft from a day (`doc/simulation/air.md`): their searches, their strikes and
  * their patrols. A navy's practice on a day is its latest entry on or before it.
  */
+export const airOperationsSchema = z.strictObject({
+  navy,
+  /** The day these figures hold from. */
+  from: date,
+  /** The sorties a field's bomber flew in a month, over all there were on hand, fit to fly or not. */
+  bomberSortiesAMonth: z.number().positive(),
+  /** The most fighters a field keeps at a time over ships of its side's that the enemy's aircraft can reach: a force with troops, or stores for a base being fought for; and any other convoy. */
+  fightersOver: z.strictObject({ convoy: z.number().int().min(0), operation: z.number().int().min(0) }),
+  /** The share of its aircraft lost on each sortie to something other than the enemy: crashes, weather, lost their way, engines. */
+  lostASortie: z.strictObject({ bomber: z.number().positive().max(0.1), fighter: z.number().positive().max(0.1) }),
+  /** The share of all on hand lost in a month apart from sorties against the enemy: test flights, training, ferrying, accidents on the ground. */
+  lostAMonth: z.number().positive().max(0.5),
+  /** The share of the crews of lost aircraft that come back to fly: shot down in a bomber or a fighter, from a carrier, or lost to something other than the enemy. */
+  crewsBack: z.strictObject({ bomber: z.number().min(0).max(1), carrier: z.number().min(0).max(1), fighter: z.number().min(0).max(1), operations: z.number().min(0).max(1) }),
+  ...sourced,
+})
+
 export const airPracticeSchema = z.strictObject({
   navy,
   /** The day this practice came in. */
@@ -1284,6 +1305,7 @@ export const rangeTableSchema = z.strictObject({
 export type Admiral = z.infer<typeof admiralSchema>
 export type AdmiralRank = (typeof ADMIRAL_RANKS)[number]
 export type AirUnit = z.infer<typeof airUnitSchema>
+export type AirOperations = z.infer<typeof airOperationsSchema>
 export type AirPractice = z.infer<typeof airPracticeSchema>
 export type Aircraft = z.infer<typeof aircraftSchema>
 export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
@@ -1324,6 +1346,7 @@ export type ShipType = (typeof SHIP_TYPES)[number]
 /** Every kind of data, each entry under its id (its file's name). */
 export interface GameData {
   admirals: Record<string, Admiral>
+  airOperations: Record<string, AirOperations>
   airPractice: Record<string, AirPractice>
   airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
@@ -1359,6 +1382,7 @@ export interface GameData {
  */
 export const DATA_KINDS = {
   admirals: admiralSchema,
+  airOperations: airOperationsSchema,
   airPractice: airPracticeSchema,
   airUnits: airUnitSchema,
   aircraft: aircraftSchema,

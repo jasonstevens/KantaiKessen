@@ -246,7 +246,9 @@ export function lose(state: SimState, flight: Flight, indices: number[], count: 
         const squadron = squadronOf(state, part.squadronId)
         if (squadron) {
           squadron.strength = Math.max(0, squadron.strength - 1)
-          if (pickedUp(state, flight)) squadron.rescued = (squadron.rescued ?? 0) + 1
+          // One a submarine picks up is back for certain; what becomes of the rest is told each day (`wear.ts`).
+          if (pickedUp(state, flight)) comeBack(squadron, 1)
+          else squadron.downed = (squadron.downed ?? 0) + 1
         }
         lost++
         break
@@ -254,6 +256,12 @@ export function lose(state: SimState, flight: Flight, indices: number[], count: 
     }
   }
   return lost
+}
+
+/** Crews without aircraft wait for them, no more than there are places for. */
+export function comeBack(squadron: Squadron, crews: number): void {
+  if (crews <= 0) return
+  squadron.rescued = Math.min(Math.max(0, (squadron.establishment ?? Infinity) - squadron.strength), (squadron.rescued ?? 0) + crews)
 }
 
 /** A whole number near a value: its whole part, and one more as often as its fraction. */

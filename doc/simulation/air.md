@@ -84,7 +84,7 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
   bound for) that lies within three quarters of their radius, sending the next patrol as one turns for home; sends fighters up when
   a raid is seen or the enemy is within 300 miles; flies morning searches when the enemy could be within
   1,200 miles, and from a force at sea a second search after noon (a force that came up during the forenoon
-  has not yet looked round it); sends a strike at the best contact report under three hours old, with four hours of daylight
+  has not yet looked round it); sends what is needed ("What a target is worth sending" below) at the best contact report under three hours old, with four hours of daylight
   left; and sends half of a base's bombers against the nearest enemy airfield once a day, keeping the rest armed for
   ships that are reported (with all of them on the dawn raid, the bombers at Saigon let Prince of Wales and
   Repulse pass). It runs the other side's air
@@ -475,6 +475,135 @@ Not built in it:
 - The field is where the base is: a base has no position for its airfield apart from its harbour's, so the bombs
   fall about it (at Midway the strip on Eastern Island was a mile and a half east).
 
+## Air operations: what is sent, lost and kept back (24 December 2026)
+
+The user approved this section's four parts on 24 December 2026 ("Yes, please do that"): send what the target needs; lose
+aircraft and crews in operations; put fighters over convoys; and find why bypassed fields still flew in force. The figures
+and the ways of doing it are Claude's calls. Special attack is apart from it.
+
+### What a target is worth sending
+
+Until then a staff sent everything that reached at the one best report, again and again: some 25 to 35 aircraft at a lone
+freighter or a small warship, from each field that heard of her. Now (`src/sim/air/effort.ts`, `staff.ts`):
+
+- **Bombers for each ship** a strike would go for: 9 for a merchantman, a destroyer or anything smaller, 12 for a light cruiser, 18 for a heavy
+  one, 36 for a battleship, all there are for a carrier. Ships in company that it isn't sent for count for half as much. Fewer than
+  6 are never sent.
+- **A carrier sends twice that**, and all she can at ships not made out, which may be carriers.
+- **Fighters to go with them**: one to each bomber, two where the enemy has a carrier there or a field within 200 miles; never
+  more than the share of the home's fighters that went before.
+- **No second flight at what the first will deal with**: the bombers any home of the side has on their way are taken off the number,
+  until they have been in. If the ship is still there she is struck again.
+- **Not without fighters where fighters have been met.** Where a strike or a raid lost a third of its aircraft to fighters in the last 14 days,
+  a field sends no more within 100 miles without a fighter to each bomber, and no more bombers than it has fighters for. It takes another
+  target, or none. A force with a carrier in it is worth going for all the same, and a carrier's own strikes aren't held to it. The
+  table has Japan's raids of 1943 on defended shipping going with 1.6 and 3.3 fighters to a bomber; the third, the 14 days and
+  the 100 miles are judgement. Without the rule sixes of bombers went day after day to be shot down off Port Moresby.
+- **A field's bombers tire.** Each has 4 sorties in hand and gets back so many a month (`src/data/airOperations/`): 2.1 for each on hand
+  in 1942, 2.4 and 4.3 in the halves of 1943, 4.0 in 1944 and 5.5 in 1945. With none in hand a squadron flies no strike or raid of the
+  staff's. Searches don't count: the figures are of sorties against the enemy.
+- The player's own orders are never cut. Their sorties count.
+
+What was sent, from the sources opened:
+
+| Target | Sent |
+|---|---|
+| Langley, seaplane tender, and two destroyers, 27 February 1942 | 16 bombers, 15 fighters |
+| Pecos, oiler, 1 March 1942 | 18 dive bombers, then 18 (from carriers) |
+| Koolama, coaster, 20 February 1942 | 1 flying boat |
+| De Haven, destroyer, 1 February 1943 | 6 dive bombers |
+| Armidale, corvette, 1 December 1942 | 14 bombers, then 13 aircraft |
+| Mutsuki, destroyer, stopped by a transport, 25 August 1942 | 8 B-17 |
+| Two destroyers, 28 July 1943 | 15 B-25 |
+| Five destroyers, November 1942 | 7 B-17 |
+| Myoko and Kumano, heavy cruisers, 14 September 1942 | 10 B-17 |
+| Chicago and her force, 29 and 30 January 1943 | 32 torpedo bombers, then 11 |
+| Convoy to Buna, July 1942 | 5 B-26, 7 A-24, 8 B-17 |
+| Marblehead and Houston's force, 4 February 1942 | 60 bombers |
+| Hermes and a destroyer, 9 April 1942 | 85 dive bombers, 9 fighters (from carriers) |
+| Prince of Wales and Repulse, 10 December 1941 | 85 bombers |
+| Shipping off Guadalcanal, 7 April 1943 | 67 dive bombers, 110 fighters |
+| Shipping in Oro Bay, 11 April 1943 | 22 dive bombers, 72 fighters |
+
+The American bombers' own staff would not have them sent at "small detachments of cruisers and destroyers at long range because
+of the improbability of obtaining hits... except by employment of more planes than the target was worth", and put 18 to 20 at a
+carrier; "only six formations went over their targets with more than six aircraft" from 31 July to 15 November 1942 (*The Army Air
+Forces in World War II*, volume IV, chapter 3). The numbers by type are judgement from the table. So are the half for ships in company, the
+carrier's double and the 4 sorties in hand, which is what Japan's bombers flew in the eight days of I-Go, April 1943. The monthly
+figures are counted from the *Army Air Forces Statistical Digest*; Japan's 4.0 is judgement, for no count of its sorties was found.
+
+### Losses in operations
+
+Until then no aircraft was lost but to the enemy, for want of fuel, or landing on a carrier's deck in the dark. In the war more
+went in crashes, in weather, lost and with failed engines: the Japanese Navy counted 10,370 lost in combat and 16,750 in operations. Now (`src/sim/air/wear.ts`; rates in
+`src/data/airOperations/`):
+
+| | Lost on a sortie, not to the enemy | Lost in a month, apart from sorties |
+|---|---|---|
+| Allied bombers | 0.25% to the end of 1943, then 0.32% | 4% of those on hand |
+| Allied fighters | 0.07%, 0.25% in 1944, 0.32% in 1945 | 4% |
+| Japanese | 0.25% | 4% |
+
+- **Sourced:** the Allied rates, from the Far East Air Forces' sorties, losses by cause and aircraft on hand (*Army Air Forces Statistical
+  Digest*). They cover the Navy's aircraft too, whose own statistics could not be opened. The 4% has some aircraft wrecked on the ground by
+  the enemy in it, which the sources don't part.
+- **Judgement:** Japan's rates are the American ones, for no count of its sorties was found. They come to about its Navy's recorded 6% a month in the first
+  sixteen months.
+- **Crews.** Green crews lose 2.5 times as many: the Japanese Navy's own losses in operations rose by 2.4 and 3.2 times in the
+  two years after its new crews began to come half trained (its training units' losses are in that). Veterans 0.7 times (judgement).
+- **Carrier, night, weather, distance** are not told apart in any source opened. Judgement: twice as many from a carrier; twice on a field in
+  the dark; twice in rain, fog or under 3 miles' sight; and half of the risk grows with the hours out, against four. A search extract of the Navy's own statistics, which could not be opened, gives
+  0.64% of its carriers' action sorties, about twice the Army's.
+- **Crews that come back.** Of Allied aircraft shot down, 68% of fighters' crews and 55% of bombers' (the Digest), and 80% of a carrier's
+  (Santa Cruz: 26 men lost with 81 aircraft). Of Japan's 26% (Santa Cruz: 148 men with 99 aircraft). Of aircraft lost to other causes 60% and 50%
+  (judgement). Crews are not in aircraft wrecked on the ground or put over the side. Those who come back wait for new aircraft, and are not new crews when they get them.
+- An aircraft lost on a search or a patrol is not reported. A strike's report says how many "were lost in accidents".
+
+### Fighters over convoys
+
+Until then a field's fighters went over a landing and over no other ships. Now, where the enemy's fields can reach a convoy (within some 420
+miles of one the side believes in use) and it lies within three quarters of a field's fighters' radius, one field keeps a
+patrol over it by day, a third of its ready fighters and no more than its air force sent (`fightersOver`, `src/data/airOperations/`; `coverWanted`, `staff.ts`):
+
+| | Over troops, or stores for a base being fought for | Over any other convoy |
+|---|---|---|
+| Japan | 18 | 2 |
+| Allies, 1942 | 8 | none |
+| Allies, from January 1943 | 16 | 8 |
+
+- **Sourced:** "some forty naval and sixty army planes operating on a definite schedule" for Japan's convoy to Lae, March 1943; "sometimes there were two planes,
+  almost always one" over its ordinary convoys (Interrogation Nav 45). For the Allies one P-40 for the Houston's convoy off Darwin,
+  February 1942; no cover for the boats off Buna, November 1942; sixteen fighters over Empress Augusta Bay, November 1943; and the order to the Allied air forces to
+  "provide fighter cover for convoys and naval task forces".
+- **Judgement:** 18 at a time out of those hundred, the Allies' 8s, and January 1943 as the date.
+- A landing comes first and is covered as before, then troops, then other convoys, the nearest first.
+- **Escort carriers.** Japan's went with its large convoys from 1944 (`logistics.md`). The Allies' were used off landings, and the staff
+  sends them there already; none is recorded with a merchant convoy in the Pacific in the sources opened.
+
+### Fields cut off
+
+Traced in two June 1942 wars at April and October 1944, where Maloelap, Wotje, Rabaul and Truk, long passed by, had every squadron at full strength. What was found:
+
+- **New aircraft came by magic.** Any base with stores was made up to strength each day, wherever it lay. Mended (`src/sim/air/ferry.ts`): new aircraft
+  and crews start from a country's own ports and fly from field to field, 800 miles at most (Truk to Rabaul, which Japan flew, is 700), or go by sea where the
+  danger from the enemy's fields is under 0.3 (some 420 miles from one). None is flown into a field where the enemy's aircraft within 300 miles are three times
+  its own squadrons at full strength. A carrier is made up only in a port they reach. It holds for both sides. The numbers are judgement.
+- **Squadrons broke into ones and twos.** Each scout or bomber that came down on another field became a squadron of its own, and each got an aircraft a day: 581 of the
+  1,102 squadrons in one war had an establishment of two or fewer. Mended: aircraft join their own squadron's detachment where there is one, a small detachment is made
+  up as slowly as its share of a squadron would be, and one with nothing left is dropped.
+- **Nobody raided them.** A field's daily raid went for the nearest enemy airfield, out of action or not, so none went to those beyond: Maloelap was never bombed.
+  Mended: it goes for the nearest its side believes in use, if enough of its bombers reach one.
+- **Fuel is no fault here.** Truk still had 43,000 tons of stores and Rabaul 14,000 in October 1944, and a sortie takes half a ton to seven. A small atoll does run out
+  (Wotje and Jaluit had none left).
+
+Not mended, for each is larger than a fault:
+
+- Every aircraft on hand is fit to fly, at a depot or on an atoll: there are no spares and no repair, only the wear above.
+- No staff takes its airmen out of a field that is cut off, as Japan took its naval aircraft out of Rabaul in February 1944, nor moves squadrons up behind an advance: in October 1944
+  the Allies still had 256 aircraft at Guadalcanal and 157 at Espiritu Santo.
+- Japan stopped sending aircraft to Rabaul after the carrier raid on Truk of 16 and 17 February 1944 (Interrogation Nav 40), with the way still open. Here it goes on
+  until the way is lost.
+
 ## Seaplanes, tenders and transfers (with step 3b)
 
 - A seaplane carrier is a ship with her own floatplane squadron, flown off her catapults or hoisted out. A seaplane
@@ -500,7 +629,7 @@ made up from its side's output:
   rising to 110 in 1945; Japan 6 rising to 22 in 1944 and falling to 16 in 1945. What is not wanted waits, up to
   30 days of it.
 - Each day the emptiest squadrons are filled first, each by no more than a tenth of its establishment, and only
-  where they can be reached: on a base of their own side that has supplies and no enemy ashore, or in a carrier
+  where they can be reached ("Fields cut off" above): on a base of their own side that has supplies and no enemy ashore, or in a carrier
   lying in port. A carrier at sea is not made up.
 - New crews come at their side's standard for the date (Japan's falls to green from July 1943; the Allies' are
   trained throughout). A squadron that is more than half new crews drops to their experience, so a group that is

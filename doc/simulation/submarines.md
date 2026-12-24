@@ -64,7 +64,7 @@ Where the code is:
   about their fields and forces. A boat on the surface there is seen by chance and goes down for half an hour; one time in four she is
   caught up, half that with a radar that warns her, and then an attack does what it did in that year.
 - **Hunting groups and harbours.** Two to four escorts lying ready within 200 miles of a boat reported in the last 12 hours go out
-  after her, one group from a port at a time. Craft with depth charges search the ten miles about their harbour.
+  after her, one group from a port at a time, and none from a port where a convoy waits for an escort. Craft with depth charges search the ten miles about their harbour.
 - **Patrols.** `SetPatrol` gives a force a station and what to hunt. The staff sails up to four boats a day for each side. Each goes to
   the task (commerce or fleet) furthest below its navy's share, and to the area with most to be found for the days she could work there,
   divided among the boats already on it: what was found in an area lately, and sunk there, counts for it and is forgotten by half in 30
