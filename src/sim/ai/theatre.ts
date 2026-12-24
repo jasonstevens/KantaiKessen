@@ -32,7 +32,7 @@ import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, inBattle, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
-import { safestWay, sailSafely } from '../logistics/routing.ts'
+import { clearOfGuns, safestWay, sailSafely } from '../logistics/routing.ts'
 import { patchedKnots } from '../logistics/passage.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
@@ -1851,7 +1851,8 @@ function getUnderWay(state: SimState, world: World, taskForce: TaskForce, to: Po
   if (way && fastestToMake(state, world.data, taskForce, way.nmi * STAFF_FUEL_MARGIN) !== undefined) {
     nmi = way.nmi
     taskForce.route = way.route.map(point => ({ ...point }))
-  } else if (!sailTo(world, taskForce, to)) return false
+  } else if (sailTo(world, taskForce, to)) taskForce.route = clearOfGuns(state, world, taskForce.side, taskForce.position, taskForce.route)
+  else return false
   taskForce.speedKnots = tow ? tow.speedKnots : cruise(state, world, taskForce, (nmi + spare) * 1.15, ceiling)
   return true
 }

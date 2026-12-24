@@ -1,11 +1,12 @@
 import { fieldsInUse, portSeen } from '../ai/estimate.ts'
+import { gunsKnown } from '../combat/shore.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy, ShippingPractice } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../world/extent.ts'
-import { type Position, distanceNmi, interpolate } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi, interpolate } from '../world/geometry.ts'
 import { BLOCKS_PER_DEGREE, BLOCK_COLS, BLOCK_ROWS, LAND_BLOCK, type LandMask, anySea } from '../world/landMask.ts'
 import { findRoute } from '../world/pathfinding.ts'
 
@@ -293,8 +294,12 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
   const direct = seaLeg(world, from, to, passing ? undefined : `${first.id}>${last.id}`)
   if (!direct || direct.nmi > most) return undefined
   const straightOn: Way = { ...direct, ...along(state, side, from, direct.route, to, byLosses, ownEnd) }
+  const offGuns = (way: Way): Way => {
+    const route = clearOfGuns(state, world, side, from, way.route)
+    return route === way.route ? way : { ...way, route, nmi: lengthOf(from, route) }
+  }
   // With nothing to fear on it no way is better.
-  if (straightOn.mean === 0) return straightOn
+  if (straightOn.mean === 0) return offGuns(straightOn)
   // Only what this search has asked for is known to it, so that a war saved and loaded finds the same ways.
   const known = new Map<string, Priced | null>([[priceKey(net, first, last), { nmi: direct.nmi, mean: straightOn.mean }]])
   const passed = new Map<string, Leg | null>()
@@ -341,7 +346,93 @@ export function safestWay(state: SimState, world: World, side: Side, from: Posit
     bestCost = cost
   }
   const route = best && passingOff(world, from, best)
-  return route ? { route, nmi: lengthOf(from, route), ...along(state, side, from, route, to, byLosses, ownEnd) } : straightOn
+  return offGuns(route ? { route, nmi: lengthOf(from, route), ...along(state, side, from, route, to, byLosses, ownEnd) } : straightOn)
+}
+
+/** Ships pass the enemy's coast guns this far outside their reach, turning no more than so many degrees at a time round them. */
+const GUNS_CLEAR_NMI = 3
+const TURN_DEGREES = 45
+
+interface Guns {
+  at: Position
+  nmi: number
+}
+
+/** Each side's list of the enemy's coast guns, while it has the second in hand: asked for with every way it looks for. Never saved. */
+const batteries = new WeakMap<SimState, { time: SimTime; bySide: Map<Side, Guns[]> }>()
+
+function gunsAgainst(state: SimState, world: World, side: Side): Guns[] {
+  let known = batteries.get(state)
+  if (known?.time !== state.time) batteries.set(state, (known = { time: state.time, bySide: new Map() }))
+  let guns = known.bySide.get(side)
+  if (!guns) {
+    guns = state.bases.flatMap(base => {
+      const record = base.side === side ? undefined : world.data.bases[base.id]
+      const nmi = record ? gunsKnown(state, world, base).nmi : 0
+      return record && nmi > 0 ? [{ at: record.marker ?? record.position, nmi: nmi + GUNS_CLEAR_NMI }] : []
+    })
+    known.bySide.set(side, guns)
+  }
+  return guns
+}
+
+/** Where a way first comes within so far of a place and where it is last so near, each with the turning place it is before. Undefined if it never is. */
+function crosses(from: Position, route: readonly Position[], { at, nmi }: Guns): { enters: Position; leaves: Position; before: number; after: number } | undefined {
+  let found: { enters: Position; leaves: Position; before: number; after: number } | undefined
+  let last = from
+  for (const [index, point] of route.entries()) {
+    const leg = distanceNmi(last, point)
+    let off = distanceNmi(last, at)
+    // No place on the leg is nearer than its start less its length, so it is looked along in steps of what is sure to be clear.
+    for (let gone = 0; gone < leg && off - (leg - gone) < nmi;) {
+      gone = Math.min(leg, gone + Math.max(1, Math.abs(off - nmi)))
+      const here = interpolate(last, point, gone / leg)
+      const now = distanceNmi(here, at)
+      if (now < nmi || off < nmi) found = found ? { ...found, leaves: here, after: index } : { enters: interpolate(last, point, Math.max(0, gone - 1) / leg), leaves: here, before: index, after: index }
+      off = now
+    }
+    last = point
+  }
+  return found
+}
+
+/**
+ * A way by sea taken round the enemy's coast guns, as far as they are known, but for those that reach either end of it: the shorter way about
+ * each that is by sea and clear of them. One with no such way round, as in a strait they cover, is left as it is.
+ */
+export function clearOfGuns(state: SimState, world: World, side: Side, from: Position, way: Position[]): Position[] {
+  const end = way.at(-1)
+  if (!end) return way
+  let route = way
+  for (const guns of gunsAgainst(state, world, side)) {
+    if (distanceNmi(from, guns.at) < guns.nmi || distanceNmi(end, guns.at) < guns.nmi) continue
+    const crossed = crosses(from, route, guns)
+    if (!crossed) continue
+    const [first, final] = [bearingDegrees(guns.at, crossed.enters), bearingDegrees(guns.at, crossed.leaves)]
+    const right = (final - first + 360) % 360
+    let best: Position[] | undefined
+    for (const turn of [right, right - 360]) {
+      const steps = Math.max(2, Math.ceil(Math.abs(turn) / TURN_DEGREES))
+      // The chords between the turning places are nearer than the places.
+      const out = guns.nmi / Math.cos((Math.abs(turn) / steps / 2) * (Math.PI / 180))
+      const round: Position[] = []
+      let last = crossed.enters
+      for (let step = 1; step <= steps && last; step++) {
+        const next = step === steps ? crossed.leaves : destination(guns.at, first + (turn * step) / steps, out)
+        const leg = findRoute(world.mask, last, next)
+        if (!leg || lengthOf(last, leg) > guns.nmi * 3) {
+          round.length = 0
+          break
+        }
+        round.push(...leg)
+        last = next
+      }
+      if (round.length === 0 || (best && lengthOf(crossed.enters, round) >= lengthOf(crossed.enters, best))) continue
+      best = round
+    }
+    if (best) route = [...route.slice(0, crossed.before), crossed.enters, ...best, ...route.slice(crossed.after)]
+  }
+  return route
 }
 
 /** The approaches to a place are followed over squares of the chart this many a degree across, which is so many blocks. */
