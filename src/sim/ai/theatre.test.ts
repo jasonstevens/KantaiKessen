@@ -370,10 +370,11 @@ describe('the garrison of a place won from the enemy', () => {
     expect(guardOf(state, world, base)).toBe(2000)
     expect(spareMen(state, world, base)).toBeLessThanOrEqual(13_000)
     expect(spareMen(state, world, base)).toBeLessThanOrEqual(before)
-    // A fight in hand has them, unless the place was only just taken.
-    expect(guardOf(state, world, base, true)).toBe(0)
+    // A fight in hand has half of them, but not at the next island, nor where the place was only just taken.
+    expect(guardOf(state, world, base, 'munda')).toBe(1000)
+    expect(guardOf(state, world, base, 'tulagi')).toBe(2000)
     base.taken = state.time - 30 * SECONDS_PER_DAY
-    expect(guardOf(state, world, base, true)).toBe(2000)
+    expect(guardOf(state, world, base, 'munda')).toBe(2000)
     // One never his needs none.
     delete base.lostAt
     expect(guardOf(state, world, base)).toBe(0)

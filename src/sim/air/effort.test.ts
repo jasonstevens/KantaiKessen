@@ -90,6 +90,29 @@ describe('what the staff sends at ships', () => {
 })
 
 describe('a field\'s bombers', () => {
+  it('go at troopships coming for a base of their side\'s though they are owed a rest, wave after wave, and at nothing else', () => {
+    const waves = (types: Partial<Record<ShipType, number>>, theirs?: string): number[] => {
+      const { state, contact } = setup(types, ['tenedos'])
+      for (const each of state.squadrons) each.flown = { sorties: 4 * each.strength, asOf: state.time }
+      if (theirs) {
+        state.bases.push({ ...structuredClone(state.bases[0]!), id: theirs, side: 'allies' })
+        contact.position = { ...world.data.bases[theirs]!.position }
+      }
+      airStaff(state, world)
+      const first = sent(state, 'g4m1')
+      for (const flight of strikes(state)) flight.phase = 'returning'
+      airStaff(state, world)
+      return [first, sent(state, 'g4m1') - first]
+    }
+    expect(waves({ destroyer: 2 })).toEqual([0, 0])
+    expect(waves({ cargoShip: 2 })).toEqual([0, 0])
+    const [first, second] = waves({ transport: 2 }) as [number, number]
+    expect(first).toBeGreaterThanOrEqual(18)
+    expect(second).toBeGreaterThan(0)
+    // Those lying at a base of their own are not coming for one of ours.
+    expect(waves({ transport: 2 }, 'green-islands')).toEqual([0, 0])
+  })
+
   it('have so many sorties in hand, and get them back as they rest', () => {
     const { state } = setup({}, ['tenedos'])
     const info = homeInfo(state, world, { baseId: 'rabaul' })!

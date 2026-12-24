@@ -183,6 +183,9 @@ const BACK_MOST_MEN = 5000
 /** Troopships lost this near a place were lost going there, as far as the staff is concerned; fewer than so many teach it nothing (judgement). */
 const TROOPSHIP_WATERS_NMI = 300
 const TROOPSHIPS_LOST_LEAST = 3
+/** He could land by one morning at a place this near another he is at: a night's steaming. A fight further off than that has this share of a garrison (judgement). */
+const NEXT_ISLAND_NMI = 100
+const GUARD_SHARE_IN_A_FIGHT = 0.5
 /** A garrison sent to a place won is no fewer than this, as a party of builders is; and so many places are thought of in a day. */
 const GARRISON_FEWEST = 500
 const GARRISONS_TRIED = 4
@@ -465,7 +468,7 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
   if (keepsItsMen(state, base, kind)) return undefined
   // An enemy with a road to it is not to find it stripped by the ships.
   const bound = state.bases.find(each => each.id === target)
-  const fight = bound !== undefined && bound.side === base.side && foughtFor(bound)
+  const fight = bound !== undefined && bound.side === base.side && foughtFor(bound) ? bound.id : undefined
   const keep = Math.max(keptAt(state, world, base, fight), Math.min(all, threatByRoad(state, world, base.side, base) / MEN_FOR_EACH_OVERDUE))
   const guard = Math.min(all, guardOf(state, world, base, fight))
   // The fewest formations that are enough: the smallest that covers what is still wanted, else the largest and on.
@@ -1225,8 +1228,8 @@ function wantsBuilders(state: SimState, world: World, base: BaseState): boolean 
   return (port || (work !== undefined && work <= soon)) && !foughtFor(base) && menOf(base.garrison) < BUILDERS
 }
 
-/** The men the staff leaves at a base: some at a port or a place that is to be one, none at any other anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. `fight`: for one of the side's own being fought for. */
-export function keptAt(state: SimState, world: World, base: BaseState, fight = false): number {
+/** The men the staff leaves at a base: some at a port or a place that is to be one, none at any other anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. `fight`: for this one of the side's own, being fought for. */
+export function keptAt(state: SimState, world: World, base: BaseState, fight?: string): number {
   const record = world.data.bases[base.id]
   const men = menOf(base.garrison)
   const work = record && nextFieldWork(record, base, state.time)
@@ -1240,7 +1243,7 @@ export function keptAt(state: SimState, world: World, base: BaseState, fight = f
 }
 
 /** The men a base can give up and still be held. */
-export function spareMen(state: SimState, world: World, base: BaseState, fight = false): number {
+export function spareMen(state: SimState, world: World, base: BaseState, fight?: string): number {
   return Math.floor(menOf(base.garrison) - keptAt(state, world, base, fight))
 }
 
@@ -1261,12 +1264,13 @@ export function comesBySea(state: SimState, world: World, side: Side, at: Positi
 const guards = new WeakMap<SimState, { time: SimTime; men: Map<string, number> }>()
 
 /**
- * The men a place won from the enemy is held with against his coming back (`menToHold`), once he has shown that he comes. None are
- * kept from a base of the side's being fought for, but at a place itself taken lately. A counter-landing has none of them: the garrisons
+ * The men a place won from the enemy is held with against his coming back (`menToHold`), once he has shown that he comes. A
+ * fight for one of the side's bases may have half of them, but not from a place itself taken lately, nor from one so near the fight that
+ * he could as well land there next: the last 2,053 men left Guadalcanal, and 136 aircraft, for Tulagi across the water. A counter-landing has none of them: the garrisons
  * sent to the Solomons had gone on from there to Guadalcanal, 28,000 men at once.
  */
-export function guardOf(state: SimState, world: World, base: BaseState, fight = false): number {
-  if (base.lostAt?.[base.side === 'japan' ? 'allies' : 'japan'] === undefined || (fight && !lately(state, base.taken))) return 0
+export function guardOf(state: SimState, world: World, base: BaseState, fight?: string): number {
+  if (base.lostAt?.[base.side === 'japan' ? 'allies' : 'japan'] === undefined) return 0
   let known = guards.get(state)
   if (known?.time !== state.time) guards.set(state, (known = { time: state.time, men: new Map() }))
   const key = `${base.side} ${base.id}`
@@ -1275,7 +1279,8 @@ export function guardOf(state: SimState, world: World, base: BaseState, fight = 
     const at = world.data.bases[base.id]?.position
     known.men.set(key, (men = at && comesBySea(state, world, base.side, at) ? menToHold(state, world, base.side, base) : 0))
   }
-  return men
+  const [here, there] = [world.data.bases[base.id]?.position, fight === undefined ? undefined : world.data.bases[fight]?.position]
+  return here && there && !lately(state, base.taken) && distanceNmi(here, there) > NEXT_ISLAND_NMI ? men * GUARD_SHARE_IN_A_FIGHT : men
 }
 
 /** The men a side's base is short of to hold it, less those on their way: a garrison is sent (`GARRISON_FEWEST` at the least). */
@@ -1315,15 +1320,15 @@ function reliefsFrom(state: SimState, world: World, side: Side): Map<BaseState, 
   }
   for (const contest of state.contests) {
     const at = contest.side === side && contest.runs && contest.staging !== undefined ? world.data.bases[contest.staging]?.position : undefined
-    const near = at && basesNear(state, world, side, at).find(({ base, nmi }) => nmi <= STAGING_REACH_NMI && base.id !== contest.staging && !foughtFor(base) && spareMen(state, world, base, true) >= FERRY_FOR_MEN)
-    if (near) wants(near.base, spareMen(state, world, near.base, true))
+    const near = at && basesNear(state, world, side, at).find(({ base, nmi }) => nmi <= STAGING_REACH_NMI && base.id !== contest.staging && !foughtFor(base) && spareMen(state, world, base, contest.base) >= FERRY_FOR_MEN)
+    if (near) wants(near.base, spareMen(state, world, near.base, contest.base))
   }
   for (const target of state.bases) {
     const fought = foughtFor(target)
     const at = target.side === side && (fought || wantsBuilders(state, world, target)) ? world.data.bases[target.id]?.position : undefined
     if (!at) continue
     const men = fought ? Math.max(BUILDERS, Math.round(menOf(target.ashore?.troops ?? []) * 0.5)) : BUILDERS
-    const near = basesNear(state, world, side, at).find(({ base, nmi }) => nmi <= STAGING_REACH_NMI && base !== target && !keepsItsMen(state, base, 'reinforce') && spareMen(state, world, base, fought) >= men)
+    const near = basesNear(state, world, side, at).find(({ base, nmi }) => nmi <= STAGING_REACH_NMI && base !== target && !keepsItsMen(state, base, 'reinforce') && spareMen(state, world, base, fought ? target.id : undefined) >= men)
     if (near) wants(near.base, men)
   }
   return from

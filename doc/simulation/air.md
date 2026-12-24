@@ -512,6 +512,12 @@ freighter or a small warship, from each field that heard of her. Now (`src/sim/a
 - **A field's bombers tire.** Each has 4 sorties in hand and gets back so many a month (`src/data/airOperations/`): 2.1 for each on hand
   in 1942, 2.4 and 4.3 in the halves of 1943, 4.0 in 1944 and 5.5 in 1945. With none in hand a squadron flies no strike or raid of the
   staff's. Searches don't count: the figures are of sorties against the enemy.
+- **But not with troopships coming ashore** (24 December 2026). Where a report has transports within 200 miles of one of the side's bases, and no
+  base of their own nearer, every bomber that reaches them goes, rested or not, one strike after another, whatever else the field has out. They are owed the rest
+  afterwards. On 14 November 1942 a convoy was found "about 150 miles from Guadalcanal", and the aircraft there "struck the
+  transports continuously throughout the day": seven of eleven were sunk (Miller, *Guadalcanal: The First Offensive*, ch. 7). Until then 24 dive
+  bombers and 29 B-17s, worn out on raids, stood on Guadalcanal while 14,200 men landed there from six transports, lying 50 miles off all
+  the day before.
 - The player's own orders are never cut. Their sorties count.
 
 What was sent, from the sources opened:

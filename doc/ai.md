@@ -420,7 +420,8 @@ What that did to the opening is in `doc/verification.md` ("The theatre staff, st
   (`comesBySea`). Japan had 43 men in the Gilberts until the raid on Makin in August 1942, and 1,500 within the month.
   So Japan's opening is not held back by it, and her islands are garrisoned from the autumn of 1942.
   - The men reckoned are 3,334 at most, or more where he has lately put more ashore on one of the side's bases near (`hasBrought`).
-  - A relief or a run for a base being fought for may take them, but not from a place itself won in the last 120 days. A landing may not.
+  - A relief or a run for a base being fought for may take half of them, but not from a place itself won in the last 120 days, nor from
+    one within 100 miles of the fight, where he could land next. A landing may take none.
   - A formation the plan has for elsewhere leaves them behind, and goes on with the rest.
 - **It is sent them** (`thinnest`). Each day one garrison sails, for the barest of the places that lack 500 or more, as builders do,
   and cargo ships with room for men are brought to where they wait (`ferryLift`). Before, nobody was ever sent as a garrison.
