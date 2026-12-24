@@ -477,6 +477,10 @@ Claude's calls but where a source is named:
 - **Escort carriers** are brought up from the rear, up to four, to a port 300 to 1,500 miles from a landing held for want of cover (`gatherEscortCarriers`). Eight of them were lent for
   Hollandia (Smith, *The Approach to the Philippines*, ch. II), and three went to Kwajalein (Crowl and Love, ch. XI).
 - **Ships and cover are brought up while the men are.** A landing that waits for men is weighed as if it had them, and what it would lack is sent for.
+- **Stations are at sea** (`standOff`). A force stands so far off a base towards its own port; where that point is land it takes the nearest sea to either side at the same
+  distance. Biak from Port Moresby had been a point in the hills of New Guinea, and carriers sent to it stayed in harbour.
+- **What was weighed is what sails** (`launch`). The carriers a landing or relief is weighed with are reckoned from the destroyers its own escort leaves in port, and are formed before
+  the covering force.
 
 ### Overland
 
