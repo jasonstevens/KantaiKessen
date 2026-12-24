@@ -36,6 +36,7 @@ import { hourOfPatching } from './logistics/passage.ts'
 import { hourOfRendezvous } from './logistics/rendezvous.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import { dayOfTrade } from './logistics/trade.ts'
+import { countInPort } from './logistics/turning.ts'
 import type { SimState, World } from './state.ts'
 import { dayOfAdmirals, hourOfAdmirals } from './unit/admiral.ts'
 import { hourOfFleets } from './unit/fleetCommand.ts'
@@ -88,6 +89,7 @@ function theatre(state: SimState, world: World): void {
   if (state.time % HEAVY_WEATHER_SECONDS === 0) heavyWeatherStep(state, world)
   if (state.time % 3600 === 0) {
     hourOfPatching(state, world)
+    countInPort(state)
     updateShips(state, world.data)
     for (const ship of hourOfCanal(state, world)) addAirGroup(state, world.data, ship)
     updateRebuilds(state, world)
