@@ -82,7 +82,7 @@ function ownStatus(flight: FlightView, time: number): string {
 
 /** What a height's aircraft are called: those flown into ships as the side that flies them says; the other side has its own words. One per line, in name order. */
 const ATTACKERS: Record<AttackKind, string> = {
-  crash: 'special aircraft',
+  crash: 'kamikazes',
   dive: 'dive bombers',
   level: 'level bombers',
   strafe: 'fighters',
@@ -99,9 +99,9 @@ function metText(met: readonly MetLevelView[] | undefined, kind: AttackKind): st
 /** A raid's heights as the side has seen them, the highest first: "dive bombers at 17,000 ft, not met; torpedo planes at 5,000 ft, met on the way in by 6 fighters". */
 function raidHeights(raid: RaidView, met: boolean): string {
   // Until one has been seen to go into a ship, none can know what they are for.
-  const suicide = met || raid.attack?.sections.some(section => section.fate !== undefined)
+  const known = met || raid.attack?.sections.some(section => section.fate !== undefined)
   const line = (text: string): string => (raid.levels.some(level => level.attack === 'crash') ? capital(text) : text)
-  const called = (kind: AttackKind): string => (kind !== 'crash' ? ATTACKERS[kind] : suicide ? 'suicide aircraft' : 'aircraft')
+  const called = (kind: AttackKind): string => (kind !== 'crash' ? ATTACKERS[kind] : known ? 'kamikazes' : 'aircraft')
   if (raid.levels.length === 0) return raid.attack?.ended === undefined ? 'Height not known' : ''
   return line(raid.levels.map(level => `${called(level.attack)} at ${formatFeet(level.altitudeFt)}, ${metText(raid.met?.levels, level.attack) || (raid.met && raid.attack ? 'not seen until they came down' : 'not met')}`).join('; '))
 }
@@ -142,9 +142,9 @@ export function watchedStrike(view: SideView, watched: Watched): WatchedStrike |
   const baseName = base && view.bases.find(each => each.id === base.id)?.name
   const nearest = nearestForce(view, raid.position)
   const what = force?.name ?? (base ? `${base.what === 'airfield' ? 'the airfield at ' : `the ${base.what} at `}${baseName ?? 'the base'}` : 'our ships')
-  const suicides = raid.attack?.sections.some(section => section.fate !== undefined) ?? false
-  const status = raid.attack ? `${suicides ? '' : `attacking ${what}, `}${attackStatus(raid.attack, false, view.time)}` : raid.met && raid.met.engaged > 0 ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
-  return { position: force?.position ?? base?.position ?? raid.position, title: suicides ? `Raid on ${what}, ${plural(raid.aircraft, 'aircraft', 'aircraft')}` : `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, heights: raidHeights(raid, view.war.special?.met !== undefined), close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
+  const kamikazes = raid.attack?.sections.some(section => section.fate !== undefined) ?? false
+  const status = raid.attack ? `${kamikazes ? '' : `attacking ${what}, `}${attackStatus(raid.attack, false, view.time)}` : raid.met && raid.met.engaged > 0 ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
+  return { position: force?.position ?? base?.position ?? raid.position, title: kamikazes ? `Raid on ${what}, ${plural(raid.aircraft, 'aircraft', 'aircraft')}` : `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, heights: raidHeights(raid, view.war.special?.met !== undefined), close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
 }
 
 /** Where a watched strike has got to, as far as the watch goes: on its way, in close, or its attack over. */

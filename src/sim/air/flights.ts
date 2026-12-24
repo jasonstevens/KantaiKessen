@@ -228,9 +228,9 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     const why = cannotOperate(state, world, info, aircraft, false, false, to !== undefined)
     if (why) return why
     if (part.special) {
-      if (!mayFlySpecial(state, world, side)) return 'Special attack has not been authorised.'
+      if (!mayFlySpecial(state, world, side)) return 'Kamikaze attacks have not been authorised.'
       if (!canBeSpecial(aircraft)) return `${squadron.name}'s aircraft can't be flown so.`
-      if (plan.hold || !(plan.mission === 'strike' || (plan.mission === 'baseAttack' && plan.target?.what === 'ships'))) return 'Special attack is flown only against ships.'
+      if (plan.hold || !(plan.mission === 'strike' || (plan.mission === 'baseAttack' && plan.target?.what === 'ships'))) return 'Kamikaze attacks are flown only against ships.'
     }
     if (!Number.isInteger(part.count) || parts.reduce((sum, each) => sum + (each.squadronId === part.squadronId ? each.count : 0), 0) > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
     if (plan.mission === 'cap' && aircraft.role !== 'fighter' && !(plan.low && aircraft.role === 'diveBomber')) return 'Only fighters fly a combat air patrol.'

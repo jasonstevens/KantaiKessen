@@ -1,6 +1,6 @@
-# Special attack: design and build brief
+# Kamikaze attacks: design and build brief
 
-Japan's special attacks of 1944 and 1945: aircraft flown into ships, the Ohka and the aircraft that carried it, and the
+Japan's kamikaze attacks of 1944 and 1945: aircraft flown into ships, the Ohka and the aircraft that carried it, and the
 explosive boats. A design, 22 December 2026; approved by the user on 23 December 2026 and built from 24 December ("As built"
 at the end says what was). It was written for a builder who knows only the
 repo and this document (`CLAUDE.md`, "Which model does the work": the build is for a sub-session on Opus).
@@ -16,8 +16,8 @@ on both sides' screens. It gives no reward for it and no penalty for refusing it
 Whose calls: the user approved it on 23 December 2026 ("yes, to kamikazes"), with section 1's recommendations put to
 them. So these are the user's: it begins by the state of the war, with no date in the rule; a player who is Japan is asked and
 decides, with no penalty for refusing, and may be asked again; aircraft, the Ohka and explosive boats, and no Kaiten or other
-manned torpedoes; the Allies answer with patrols and picket ships further out; "special attack" for Japan and "suicide
-aircraft" for the Allies, stated plainly as history, with nothing glorifying and no reward. Everything else below is Claude's
+manned torpedoes; the Allies answer with patrols and picket ships further out; kamikazes called what they were (section 1, "The word"), stated plainly as history, with
+nothing glorifying and no reward. Everything else below is Claude's
 call; section 12 lists the ones most likely to be overruled.
 
 Sources are given by key (`[P9]`, `[AAS]`, `[SBS]`, `[WK ...]`) and listed in section 13. A figure with a key was seen
@@ -28,7 +28,8 @@ it is used as data.
 
 **Approved, 25 December 2026: "Yeah, approve the special attack mockups".** They were asked to approve the mockups of its screens
 (`mockups/special-attack/`), and in the same question two changes to the rule in call 1 for when it begins, since by the rule as first approved it began in
-none of the long wars played:
+none of the long wars played. Asked again whether they were happy for kamikazes to start under the changed rule, their answer, given with the wording below, began
+"Yeah", and was taken as yes. So the changed rule is accepted, 25 December 2026:
 
 - **The losses are those of strikes on forces with a carrier**, and are met when half or more were lost over any 180 days that ended within the past
   year. At first they were those of every strike on ships in the last 180 days.
@@ -38,11 +39,34 @@ none of the long wars played:
 So the rule below in call 1 is the first one put; 4.1 has the rule as it is. The screens are as drawn: the proposal as an alert card with "Refuse" and "Authorise"
 of one size, which can't be dismissed unanswered; words beside the marks on the chart; and the counts in "War" from the first attack.
 
+**The word: "kamikaze".** The user asked why the game said "special attack", was shown the wording below and agreed to it, and then said: "Yeah, I don't believe in
+using euphemisms here. We know exactly what it means. Add a reference to the Japanese and update it to be kamikaze." (25 December 2026). So both sides read
+"kamikaze" everywhere, and nothing the player reads, nor these documents, says "special attack" for it except to say what Japan called it:
+
+| Where | Words |
+| --- | --- |
+| The proposal to Japan's player | "Kamikaze attacks proposed" |
+| Air operations | "Kamikaze attacks" |
+| Ordering a strike, the column | "Kamikaze" |
+| The Allies' alert | "First kamikaze attack" |
+| The War panel | "Kamikaze attacks" |
+
+The proposal still says what it is: "aircraft flown into the enemy's ships, their crews not to return". Explosive boats are "explosive boats". Names in the code
+(`special`, `specialAttack`) stay as they were, and so do the titles of sources and what is quoted from them. The names of units that had the words in them,
+such as the midget submarines' of 1941, are names and stay.
+
+The Japanese is given in two places, the note under the War panel's counts and a line on the proposal, as what Japan called it. The facts, all from
+`[WK Kamikaze]`, `[WK ja Special attack unit]` and `[WK ja Shinpū unit]`:
+
+- Kamikaze, 神風, is "divine wind". The navy's units were officially the Shinpū Tokubetsu Kōgekitai, 神風特別攻撃隊: the same characters read shinpū. The reading
+  "kamikaze" was informal in Japan's press during the war, and was the one that lasted.
+- The official term was tokubetsu kōgeki, 特別攻撃, "special attack", shortened to tokkō, 特攻.
+
 **Approved, 23 December 2026: "yes, to kamikazes"**, with each recommendation below as put. Call 3 is moot: the user took the
 score out of the game the same day (`doc/simulation/war.md`), and what is left of it is the plain figures beside history's in the war's
 comparison (`src/sim/war/comparison.ts`).
 
-1. **Does Japan come to special attack by the state of the war alone?** Recommended: yes. Three things, all from
+1. **Does Japan come to kamikaze attacks by the state of the war alone?** Recommended: yes. Three things, all from
    Japan's own records, must hold on the same day: more than half the aircraft it has sent against ships in the last
    half year did not come back; most of its squadrons are of new crews; and the enemy is ashore inside the line Japan
    meant to hold at all costs (the Philippines, Formosa, the Ryukyus, the home islands). There is no date in the rule.
@@ -57,7 +81,7 @@ comparison (`src/sim/war/comparison.ts`).
    withdraw it. The other course is history's, where Imperial General Headquarters ordered every aircraft converted
    (1 April 1945) over any commander's head; not recommended, since the player keeps the powers he has.
 3. **Score.** Recommended: leave the formula as it is (ships lost and bases held against history's ledger, which
-   already holds the ships special attack sank). Add to the summary of the war, for both sides to read at its end, the
+   already holds the ships kamikaze attacks sank). Add to the summary of the war, for both sides to read at its end, the
    sorties flown, the aircraft and airmen expended and what they hit, beside history's figures. The other course,
    counting airmen in the score, is a change to the score for every aircraft of both sides and belongs with that
    decision, not here.
@@ -66,13 +90,12 @@ comparison (`src/sim/war/comparison.ts`).
    are left to the submarine design; their recorded effect is small (two or three ships sunk for eight submarines
    lost).
    Nothing else (section 11).
-5. **Words on the screen.** Recommended: Japan's side reads "special attack", the navy's own term; the Allied side's
-   reports read "suicide aircraft", the US Navy's term in 1945; "kamikaze" stays in the docs and the Field Manual. No
+5. **Words on the screen.** Each side was at first to have a word of its own, neither of them "kamikaze". That is overruled ("The word", above). No
    slogans, no poetry, no pilots' names; units keep the names of the squadrons their aircraft came from.
 
 ## 2. Causes found
 
-What the code does now, and why special attack can't be had from it by a new number.
+What the code does now, and why kamikaze attacks can't be had from it by a new number.
 
 | What | Where | Why it matters |
 | --- | --- | --- |
@@ -87,7 +110,7 @@ What the code does now, and why special attack can't be had from it by a new num
 | Replacements are one pool a side, new Japanese crews green from 1 July 1943, 180 days to trained from 1944. | main `air/replacements.ts` 20-60. | This is what makes Japan's squadrons green, and so is one of the three conditions. It also bounds how many can be sent: nothing more is needed. |
 | Nothing records how many aircraft a side sent on strikes and how many came back. | `state.airDays` (main `state.ts` 420) is the staff's once-a-day marks only. | The first condition needs it. |
 | Admirals' strain rises at sea, in a surface action and by losses; an air attack is not an action. | main `unit/admiral.ts` 196-201, 691, 706-716. There is no morale or fatigue of crews anywhere in `src/sim`. | Section 4.11. |
-| The score counts ships lost by type against history's ledger, and bases. Aircraft, men and damaged ships are not in it. | main `war/score.ts` 25, 74, 80-126. | Section 4.12. The ships special attack sank are in history's ledger by their `fate` (for instance `src/data/ships/st-lo.json`). |
+| The score counts ships lost by type against history's ledger, and bases. Aircraft, men and damaged ships are not in it. | main `war/score.ts` 25, 74, 80-126. | Section 4.12. The ships kamikaze attacks sank are in history's ledger by their `fate` (for instance `src/data/ships/st-lo.json`). |
 | Torpedo boats go out by night after what comes within 25 miles of their base, as a count. | main `logistics/flotilla.ts` 19-24, 99-118. | The explosive boats fit this as it is. |
 | Data: no Ohka, no G4M2e, no Ki-51 or trainer, no 721st Air Group, no explosive boat, no Kaiten; no aircraft's weight or fuel; the Essex and Fletcher classes stop at their 1943 fits; wars open only in 1941 and 1942. | `src/data/aircraft`, `airUnits`, `craft`, `classes`, `scenarios`. | Section 5. With no late start, the conditions of 1944 must arise from the war as played. |
 
@@ -120,7 +143,7 @@ What the code does now, and why special attack can't be had from it by a new num
   the manual told a pilot who found no target to come back, and not to waste his life `[WK Kamikaze]`. On 1 April
   1945 Imperial General Headquarters ordered "the conversion to special attack aircraft of all Army and Navy
   warplanes" `[WK Kikusui]`.
-- Why it was kept up: 300 aircraft sent conventionally lost 220 for 12 hits; 60 sent as suicide aircraft lost 60 for
+- Why it was kept up: 300 aircraft sent conventionally lost 220 for 12 hits; 60 sent as kamikazes lost 60 for
   12 hits. "Only one-fifth as many sorties to score a specific number of hits", and "plane and pilot losses are only
   27 percent as high" `[P9 I, tables I and II; a worked example of the US staff's, not a count]`.
 - Japan "ignored the advice of their technicians that a heavier explosive head was required to sink large ships", and
@@ -151,10 +174,10 @@ What the code does now, and why special attack can't be had from it by a new num
 - At Okinawa 86 in 100 were aimed at destroyers and smaller, against 61 off the Philippines: "partly due to
   opportunity" and because "the enemy concentrated much effort on radar picket ships" `[AAS V]`.
 - Massed raids: ten "Kikusui" operations from Kyushu and Formosa between 6 April and 22 June 1945. Aircraft in each,
-  with the special attackers among them: I, 6 April, 524 (297); II, 12 April, 478 (175); III, 16 April, 507 (228);
+  with the kamikazes among them: I, 6 April, 524 (297); II, 12 April, 478 (175); III, 16 April, 507 (228);
   IV, 21 to 29 April, 856 (126); V, 3 May, 449 (160); VI, 11 May, 345 (86), and 237 (47) more to the 15th; VII, 23 to
   25 May, 561 (168); VIII, 28 and 29 May, 288 (108); IX, 3 to 7 June, 438 (54); X, 16 to 22 June, 271 (67) `[WK
-  Kikusui]`. In all 1,465 special sorties in the massed raids, 185 singly from Kyushu and 250 singly from Formosa
+  Kikusui]`. In all 1,465 kamikaze sorties in the massed raids, 185 singly from Kyushu and 250 singly from Formosa
   `[WK Okinawa]`.
 
 ### 3.3 What became of them
@@ -163,7 +186,7 @@ What the code does now, and why special attack can't be had from it by a new num
 target ... an unhindered and undamaged plane has virtually a 100 percent chance of crashing a ship of any size
 regardless of her evasive action" `[P9 I]`.
 
-Suicide aircraft that tried to crash ships, by month `[AAS II]` (the figures of `[P9 II]` for October to January
+Kamikazes that tried to crash ships, by month `[AAS II]` (the figures of `[P9 II]` for October to January
 differ by one or two):
 
 | | Attempts | Hit | Damaging near miss | Missed clear | Ships sunk |
@@ -180,7 +203,7 @@ differ by one or two):
 | July and August | 13 | 4 | 4 | 5 | 1 |
 | All | 999 | 314 (31%) | 160 (16%) | 525 (53%) | 46 |
 
-- With those shot down before they showed what they meant to do, an estimated 1,192 suicide aircraft came within the
+- With those shot down before they showed what they meant to do, an estimated 1,192 kamikazes came within the
   guns' range from October 1944 to August 1945, 30 in 100 of all aircraft that did; 314 (26%) hit. Of 2,732 others,
   62 (2%) hit and 459 (17%) were shot down `[AAS II]`.
 - Japan flew 2,550 such missions to the end of Okinawa, of which 475 (18.6%) hit or made damaging near misses; about
@@ -214,7 +237,7 @@ differ by one or two):
 ### 3.4 The guns
 
 - A "kill" in these counts is an aircraft destroyed or "so deflected from its course that it misses" `[P9 I]`.
-- Kills in suicide actions by weapon, October to January: 5-inch with time fuzes 8 in 100, 5-inch with proximity
+- Kills in kamikaze actions by weapon, October to January: 5-inch with time fuzes 8 in 100, 5-inch with proximity
   fuzes 11, 3-inch 3, 40 mm 50, 20 mm 27, machine guns 1. Rounds fired for each aircraft shot down: 5-inch time-fuzed
   1,162; 5-inch proximity 310; 3-inch 710; 40 mm 2,272; 1.1-inch 2,231; 20 mm 8,972; .50 calibre 28,069 `[P9 II]`.
 - "Of the suicide planes shot down all but a few crashed dangerously close to ships"; a 5-inch burst is what makes
@@ -331,7 +354,7 @@ run: aim, guns, wrecks), `src/sim/ai/pickets.ts` (4.10). Every constant below is
 first designed (`src/sim/air/special.ts` has it as built):
 
 ```ts
-/** Special attack: whether the side whose practice has it has come to it, and what it has cost and done. */
+/** Kamikaze attacks: whether the side whose practice has it has come to it, and what it has cost and done. */
 export interface SpecialAttack {
   /** When the staff first put it to its commander, for which landing (a base's id), and when it may ask again. */
   proposed?: SimTime
@@ -372,7 +395,7 @@ On the first day all three hold and it is neither authorised nor waiting on `ask
 are set. Then:
 
 - **The staff's side** (`state.human` is the other side): `authorised` is set that day, and its log gets a
-  `staffOrder` message: "Special attack units are to be formed. Of 412 aircraft sent against carrier forces in the last 180
+  `staffOrder` message: "Kamikaze units are to be formed. Of 412 aircraft sent against carrier forces in the last 180
   days, 268 did not return; 71 in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at Leyte."
 - **The player's side:** a `specialAttackProposed` message with the same three reasons and figures, which pauses the
   war as "Captain's decision needed" does (4.13). Nothing more happens until he answers. The staff forms no units
@@ -401,24 +424,24 @@ nor a reward.
 
 ### 4.2 Who flies, and in what
 
-A special attacker is a part of a flight, not a kind of squadron: `FlightPart` (`air/types.ts`) gains
+A kamikaze is a part of a flight, not a kind of squadron: `FlightPart` (`air/types.ts`) gains
 `special?: true`. The same squadron can send some aircraft so and others as escort or in the ordinary way. A part can
-be special if special attack is authorised and its aircraft has bombs, or a `specialBombKg` (a fighter's, section 5),
+be flown so if kamikaze attacks are authorised and its aircraft has bombs, or a `specialBombKg` (a fighter's, section 5),
 or carries an Ohka (4.3). `OrderStrike` and `OrderBaseAttack` on `ships` take such parts as they are, since their
-`squadrons` are `FlightPart`s; the command is refused with a reason if one can't be special. Both commands, and
-`Flight`, gain `approach?: 'high' | 'low'` for a flight with special parts (4.4).
+`squadrons` are `FlightPart`s; the command is refused with a reason if one can't be. Both commands, and
+`Flight`, gain `approach?: 'high' | 'low'` for a flight with kamikaze parts (4.4).
 
-- **Arming.** A special part carries its type's bomb (`bombs.kg`, one) or its `specialBombKg`. It arms as any strike
+- **Arming.** A kamikaze part carries its type's bomb (`bombs.kg`, one) or its `specialBombKg`. It arms as any strike
   does (carrier-battles' arming and loads are untouched).
-- **Reach.** A special part needs fuel one way: it can be sent to `ONE_WAY_SHARE × rangeNmi`. A flight with escorts
-  is held to its escorts' radius, as now. Special aircraft that find nothing turn back, as the manual told them
+- **Reach.** A kamikaze part needs fuel one way: it can be sent to `ONE_WAY_SHARE × rangeNmi`. A flight with escorts
+  is held to its escorts' radius, as now. Kamikazes that find nothing turn back, as the manual told them
   `[WK Kamikaze]`; those then beyond their own `radiusNmi` are lost on the way, and counted as lost, not expended.
-- **Expended.** Every aircraft of a special part that goes in on a ship is lost with its crew, whatever it does.
+- **Expended.** Every aircraft of a kamikaze part that goes in on a ship is lost with its crew, whatever it does.
   `lose` (`squadrons.ts`) takes it from its squadron as it takes any loss, and the squadron is made up again from the
   side's pool at the pool's rate (`replacements.ts`: 22 aircraft a day in 1944, 16 in 1945, of green crews). That
   pool is what bounds the effort. Nothing new is needed to bound it.
 - **How the staff draws them** (the player draws his own):
-  - attackers from squadrons at that home whose crews are `green` and whose aircraft can be special, the oldest type
+  - attackers from squadrons at that home whose crews are `green` and whose aircraft can be flown so, the oldest type
     first (the earliest `from`);
   - escorts from the fighters there with the best crews, then the newest type: `escortsPerAttacker` of the practice
     entry in force, as many as there are, none if there are none;
@@ -433,15 +456,15 @@ on 11 March 1945 an aircraft that "had flown almost 4000 km from Japan" struck a
 
 ### 4.3 The forms
 
-**Single flights with escorts** (the Philippines). Where a home has special attack authorised and `runHome`
-(`air/staff.ts`) would look for a strike, the staff also forms special flights against the best contact in reach:
-each of `flight.attackers` special aircraft at most and `SPECIAL_LEAST` at least, with its escorts; one flight after
+**Single flights with escorts** (the Philippines). Where a home has kamikaze attacks authorised and `runHome`
+(`air/staff.ts`) would look for a strike, the staff also forms kamikaze flights against the best contact in reach:
+each of `flight.attackers` kamikazes at most and `SPECIAL_LEAST` at least, with its escorts; one flight after
 another, `FLIGHTS_APART_SECONDS` apart, each given `high` or `low` by lot (4.4); against a force with no carrier and
 no transport known in it, `SMALL_PREY_FLIGHTS` flights and no more. The rule of six strikers (main `staff.ts` 204)
 does not apply to them. They go by day, on contacts as fresh as any strike needs.
 
 **Massed raids** (Okinawa). The staff masses where it can: when the enemy is ashore at a base inside the line
-(`massed.baseId`) and the establishments of the squadrons that could be special at its homes within one-way reach of
+(`massed.baseId`) and the establishments of the squadrons that could fly so at its homes within one-way reach of
 that base come to `MASS_LEAST` aircraft or more. While it is massing, those homes send no single flights except
 against a carrier force within `CARRIERS_NEAR_NMI`. A massed raid goes on the first day on which the special
 attackers ready at those homes number `MASS_LEAST`, or `MASS_WAIT_DAYS` after the last if any are ready: every home
@@ -456,18 +479,18 @@ staff's design (section 6). Until that is built a massed raid uses what is based
 those squadrons.
 
 **The Ohka.** Data: the aircraft `g4m2e` has `carries: 'mxy7-ohka-11'`, and `mxy7-ohka-11` is an aircraft entry of
-the new role `pilotedBomb` (section 5). A special part of such aircraft is an Ohka attack. Each carrier flies in with
+the new role `pilotedBomb` (section 5). A kamikaze part of such aircraft is an Ohka attack. Each carrier flies in with
 one Ohka at its entry's `cruiseKnots` (slower than a G4M2's for the load), at the practice's `highFt`, and is met by the
 patrol on the way like any bomber. Each that reaches `OHKA_RELEASE_NMI` from the ship it chose lets go: that is a
 crash section of one (4.6) with the Ohka's speed, weight and warhead and a dive of `OHKA_DIVE_DEGREES`, committed at
 the moment of release. The carrier turns for home as a strike that has dropped, and can be caught retiring
 (`meetRetiring`). A carrier shot down takes its Ohka and its pilot with it. One that turns back unreleased lands with
 it. The unit (`721st Air Group`, section 5) has `special: true` in its `airUnits` entry: it arrives on its date if
-special attack is authorised by then, else on the day it is.
+kamikaze attacks are authorised by then, else on the day it is.
 
 **Explosive boats.** A craft of the new kind `explosiveMotorBoat` with a `chargeKg`. `hourOfFlotillas`
 (`logistics/flotilla.ts` 99-118) sends them out as it sends torpedo boats, by night against what comes within
-`BOATS_REACH_NMI` of their base, if special attack is authorised. Each boat that gets in is expended. Each hits with
+`BOATS_REACH_NMI` of their base, if kamikaze attacks are authorised. Each boat that gets in is expended. Each hits with
 `BOAT_HITS`' chance (0.05, as a torpedo boat's tube does), and a hit is `applyTorpedoHit` with a warhead of
 `chargeKg × CONTACT_CHARGE_SHARE` on a ship picked by lot. Boats are lost to the ships' fire as torpedo boats are,
 before they get in. The reports say "explosive boats". The army's depth-charge boats are the same craft entry for the
@@ -480,7 +503,7 @@ game (its crews seldom got away).
 | `SPECIAL_LEAST` | 2 | The captured order's two attackers and two escorts `[P9 III]`. |
 | `FLIGHTS_APART_SECONDS` | 900 | Two groups 5 to 30 minutes apart `[P9 III]`. |
 | `SMALL_PREY_FLIGHTS` | 2 | Judgement. |
-| `MASS_LEAST` | 60 | The smallest Kikusui had 54 and 67 special aircraft `[WK Kikusui]`. |
+| `MASS_LEAST` | 60 | The smallest Kikusui had 54 and 67 kamikazes `[WK Kikusui]`. |
 | `MASS_WAIT_DAYS` | 10 | The ten went 4 to 13 days apart `[WK Kikusui]`. |
 | `MASS_HOURS` | 6 | Judgement. |
 | `CARRIERS_NEAR_NMI` | 150 | Judgement. |
@@ -491,17 +514,17 @@ game (its crews seldom got away).
 
 ### 4.4 The approach
 
-- **Height.** A flight with special parts goes in `high` or `low` (`Flight.approach`), set when it is formed: by the
+- **Height.** A flight with kamikaze parts goes in `high` or `low` (`Flight.approach`), set when it is formed: by the
   player's order, else by lot with the practice entry's `highShare`. `levelsOf` (carrier-battles `air/height.ts` 49)
-  puts its special parts at `highFt` or `lowFt` as one level of the kind `crash`, and counts fighters flown as special
+  puts its kamikaze parts at `highFt` or `lowFt` as one level of the kind `crash`, and counts fighters flown as special
   among that level's bombers, not its escorts. Everything carrier-battles' height rules say then follows untouched: a
   patrol sees what is within 5,000 feet of its own height; a low raid is seen from the ships and met over them; a high
   one a patrol doesn't see goes by. A crash section never retires, so one that went by unseen is never met at all.
-- **Fighters.** `intercept` and `fight` (carrier-battles `attack.ts` 99-194) are unchanged. Special aircraft fly no
+- **Fighters.** `intercept` and `fight` (carrier-battles `attack.ts` 99-194) are unchanged. Kamikazes fly no
   differently in a fight, and their escorts hold off what they can.
 - **Warning and direction** are the intelligence design's (section 6). This design asks only that a crash level is
   a level like any other to `direction.ts`.
-- **The first ships met.** A flight with special parts that passes within `SIGHT_SHIPS_NMI` of an enemy task force
+- **The first ships met.** A flight with kamikaze parts that passes within `SIGHT_SHIPS_NMI` of an enemy task force
   that is not its target may turn on it: once for each such force, with the chance `DIVERT` by the best crews in the
   flight, escorts counted, doubled if the patrol has already been among its bombers. A flight that turns on it
   attacks it as its target. This is what makes a picket line draw them, with 4.5.
@@ -528,7 +551,7 @@ for crash sections, both recorded:
 
 `ATTACK_KINDS` gains `'crash'`, first in name order. `weaponOf` (carrier-battles `height.ts` 43) takes whether the
 part is special, and gives `crash` for one whatever its aircraft's role. `planSections` (`attack.ts` 316) makes one
-section for each aircraft of a special part (`count: 1`), fighters included. `RELEASE.crash` is `{ first: 90, apart:
+section for each aircraft of a kamikaze part (`count: 1`), fighters included. `RELEASE.crash` is `{ first: 90, apart:
 15 }` (judgement: "planes commenced individual attacks", `[P9 V]`). Each section's `from` is the flight's bearing of
 approach turned by up to `CRASH_SPREAD_DEGREES` either way, by lot.
 
@@ -603,7 +626,7 @@ do not quarrel. Ordinary attacks keep carrier-battles' fire untouched.
 | `close` | 19 to under 27 mm | 2,500 | 0 | 8,972 |
 | `machineGun` | under 19 mm | 1,000 | 0 | 28,069 |
 
-The rounds are `[P9 II]`'s for suicide actions from October 1944 to January 1945. The opening ranges: 10,000 yards
+The rounds are `[P9 II]`'s for kamikaze actions from October 1944 to January 1945. The opening ranges: 10,000 yards
 `[P9 IV]`; 4,000 and 2,500, Lunga Point's `[P9 V]`; 6,000, 1,000 and the inner limits, judgement (a proximity fuze
 armed at 500 yards, `[AAS IV]`). Heavy guns fire `VT_SHARE` of their rounds proximity-fuzed where and when `flakOf`
 gives them the fuze (ships of the US Navy from `PROXIMITY_FUZE_FROM`, 5 January 1943; the test is lifted out of
@@ -728,10 +751,10 @@ makes a ship sink or float.
   `nearMisses` those that fell close aboard, stopped or not. `AttackResult.hit` gains `crashes`, and `suffered()`
   says "St. Lo struck by 1 aircraft".
 - **The side attacked** gets its `airAttack` message as now. The first time a crash section strikes or closely
-  misses one of its ships, `special.met` is set and the message ends: "It was flown into her deliberately." From
-  then its reports call them "suicide aircraft". Its view (`view.ts`) shows crash sections coming, as it shows
+  misses one of its ships, `special.met` is set and the message ends: "At least one aircraft was flown at a ship deliberately, the first kamikaze attack." From
+  then its reports call them "kamikazes". Its view (`view.ts`) shows crash sections coming, as it shows
   other sections, and nothing of Japan's standing: not whether it is proposed, authorised or refused.
-- **Japan's side** gets `strikeAttacked` when the escorts or the carrier aircraft turn for home: "Special attack:
+- **Japan's side** gets `strikeAttacked` when the escorts or the carrier aircraft turn for home: "Kamikaze attack:
   5 aircraft went in; the escort claims 3 ships struck." What is claimed is every aircraft that struck or fell
   close aboard, and `CLAIMED_STOPPED` of those shot down inside 1,000 yards, which looked like hits from above. A
   flight with no escort and no carrier aircraft left reports nothing: "None returned to report." The staff, and the
@@ -792,10 +815,10 @@ adds no new number.
 
 The score's formula is not changed (the user's call 3). `special.ledger` is kept as flights end:
 
-- `sorties`: special aircraft that left; `returned`: those that landed again; `expended`: those that went in on
+- `sorties`: kamikazes that left; `returned`: those that landed again; `expended`: those that went in on
   ships; `crashed`, `nearMisses`, `sunk`: what they did, known to the side attacked; `claimed`: what Japan believes.
 - `view.ts` gives Japan `sorties`, `returned`, `expended` and `claimed`; the Allies `crashed`, `nearMisses`, `sunk`
-  and their own count of suicide aircraft shot down. The War panel (`src/ui/war/WarPanel.tsx`) shows a side its own
+  and their own count of kamikazes shot down. The War panel (`src/ui/war/WarPanel.tsx`) shows a side its own
   once there is anything to show; the dialog at the war's end (`WarEndDialog.tsx`) shows both, and history's beside
   them: 2,550 missions and 475 that did damage `[SBS]`; 314 hits, 160 damaging near misses and 46 ships sunk
   `[AAS II]`; 2,525 naval and 1,387 army airmen `[WK Kamikaze]`.
@@ -804,16 +827,16 @@ The score's formula is not changed (the user's call 3). `special.ledger` is kept
 
 New controls follow `doc/interface.md`. The mockups were approved on 25 December 2026 (section 1) and it is built.
 
-- **The proposal** is an alert card of a new kind, "Special attack proposed" (`specialAttackProposed`, in
+- **The proposal** is an alert card of a new kind, "Kamikaze attacks proposed" (`specialAttackProposed`, in
   `MESSAGE_KINDS` between `signalsIntelligence` and `squadronReequipped`), which pauses as first installed. It gives
   the three reasons with their figures in one sentence each, and two buttons of one size: "Authorise" and "Refuse".
   No picture, no flourish. It can't be dismissed unanswered: "Dismiss" is disabled on it, in its place.
 - **Air operations**, for a home of the side that can come to it: one line under "Fighters aloft", its room kept
-  from the war's first day: "Special attack", then "Not proposed" (dimmed), or "Refused" with "Authorise", or
+  from the war's first day: "Kamikaze attacks", then "Not proposed" (dimmed), or "Refused" with "Authorise", or
   "Authorised 20 October 1944" with "Withdraw". The buttons are one width.
-- **Strike**: beside each squadron's count in the "Strike" box, a second count, "Special", disabled and dimmed until
+- **Strike**: beside each squadron's count in the "Strike" box, a second count, "Kamikaze", disabled and dimmed until
   it is authorised and for types that can't be; and one switch for the flight, "High" or "Low", the same size either
-  way. Where a special count is given the range shown is one way, and the box says so: "Special aircraft do not
+  way. Where a kamikaze count is given the range shown is one way, and the box says so: "Kamikazes do not
   return."
 - **The strike watch** (carrier-battles' `StrikeWatch`): a crash section is drawn as its own mark, and its result
   reads "struck her", "fell close aboard", "shot down".
@@ -895,7 +918,7 @@ Every entry names its sources, as the rule is; what is marked UNSURE here is ent
 **Schema** (`src/sim/data/schema.ts`; the kinds also in `GameData`, `assemble.ts`, `readData.ts`, `vite.config.ts`'s
 `virtual:game-data`, and `doc/data/sources.md`):
 
-- `aircraftSchema`: optional `specialBombKg` (the bomb hung on a fighter for special attack), `loadedKg` (its weight
+- `aircraftSchema`: optional `specialBombKg` (the bomb hung on a fighter for kamikaze attacks), `loadedKg` (its weight
   fuelled and manned, without bombs or torpedo), `fuelKg` (the petrol it holds), and `carries` (the id of a
   `pilotedBomb` it carries).
   `AIRCRAFT_ROLES` gains `pilotedBomb`, between `levelBomber` and `torpedoBomber`.
@@ -910,7 +933,7 @@ Every entry names its sources, as the rule is; what is marked UNSURE here is ent
     from: date,
     /** What was to be held at all costs: boxes on the chart, by name. A base inside any of them is inside the line. */
     line: z.array(z.strictObject({ name: z.string().min(1), south: z.number(), north: z.number(), west: z.number(), east: z.number() })).min(1),
-    /** A flight: the most special aircraft in it, and the escorts sent with each. */
+    /** A flight: the most kamikazes in it, and the escorts sent with each. */
     flight: z.strictObject({ attackers: z.number().int().min(1), escortsPerAttacker: z.number().min(0) }),
     /** The heights flights go in at, in feet, and the share that go in high. */
     approach: z.strictObject({ highFt: z.number().positive(), lowFt: z.number().positive(), highShare: z.number().min(0).max(1) }),
@@ -918,7 +941,7 @@ Every entry names its sources, as the rule is; what is marked UNSURE here is ent
   })
   ```
 
-- New kind `specialDefence`, a navy's answers by the days since it first met special attack. A navy with none goes
+- New kind `specialDefence`, a navy's answers by the days since it first met kamikaze attacks. A navy with none goes
   by its side's largest navy's, as `practiceOf` does:
 
   ```ts
@@ -974,14 +997,14 @@ Every entry names its sources, as the rule is; what is marked UNSURE here is ent
 | --- | --- | --- |
 | `src/sim/air/special.ts`, `crash.ts`, `src/sim/ai/pickets.ts` | New. | This build's. |
 | `src/sim/air/types.ts` | `ATTACK_KINDS` gains `crash`; `FlightPart.special`; `SectionRun.crashed`. | Carrier-battles has rewritten this file: build after its merge. |
-| `src/sim/air/attack.ts` | `RELEASE.crash`; `planSections` makes sections of one for special parts; `runSection` hands a crash section to `runCrash`; `chooseShip`'s two additions; `AttackResult.hit.crashes`, `suffered`. `flakOf` and the lumped fire are not touched. | Carrier-battles'. |
-| `src/sim/air/height.ts` | `weaponOf` and `levelsOf` know special parts. | Carrier-battles'. |
+| `src/sim/air/attack.ts` | `RELEASE.crash`; `planSections` makes sections of one for kamikaze parts; `runSection` hands a crash section to `runCrash`; `chooseShip`'s two additions; `AttackResult.hit.crashes`, `suffered`. `flakOf` and the lumped fire are not touched. | Carrier-battles'. |
+| `src/sim/air/height.ts` | `weaponOf` and `levelsOf` know kamikaze parts. | Carrier-battles'. |
 | `src/sim/air/drop.ts` | `sightOn` takes its lag; `bellRoll` and `onHull` are used as they are. | Carrier-battles'. |
 | `src/sim/air/helm.ts` | The rule for a crash section. | Carrier-battles'. |
 | `src/sim/air/strike.ts`, `action.ts` | Commit of crash sections (`strike.ts` 188); the Ohka's release. | Carrier-battles'. |
 | `src/sim/air/direction.ts` | Nothing. | The intelligence design's: see below. |
 | `src/sim/air/flights.ts` | `strikeDays`; one-way reach; turning on the first ships met; a flight met over its own field by a patrol standing there. | Carrier-battles has changed it. |
-| `src/sim/air/staff.ts` | Special flights and massed raids in `runHome`; `keepPatrols` by the answers; fighters over airfields. | Carrier-battles has changed it; the theatre staff design may. |
+| `src/sim/air/staff.ts` | Kamikaze flights and massed raids in `runHome`; `keepPatrols` by the answers; fighters over airfields. | Carrier-battles has changed it; the theatre staff design may. |
 | `src/sim/combat/damage.ts` | `applyCrash`; `bombPenetrationMm`'s obliquity. | The damage design's, if it restructures the file: `applyCrash` is written only in terms of `burst`, `applyBombHit`, `applyNearMiss` and `applyTorpedoHit`, so it moves with them. |
 | `src/sim/unit/admiral.ts` | Strain from air attack. | The fleet-level work has this file open. |
 | `src/sim/ai/theatre.ts` | One call to `pickets.ts` from `dayOfTheatre`. | The theatre staff design's. |
@@ -1001,7 +1024,7 @@ What is needed of the other designs, and what is left to them:
   `flight.detected`. Until it is built, pickets warn as any ships with radar do now.
 - **Theatre staff**: moving Japan's squadrons to the fields within reach of a landing, and what is held back for the
   home islands (over 5,000 aircraft were, `[SBS]`); that Allied landings keep ships lying off the beachhead for
-  pickets to be drawn from; the call to `pickets.ts`; the surface special attack of 7 April 1945 (Yamato's sortie),
+  pickets to be drawn from; the call to `pickets.ts`; the one-way sortie of 7 April 1945 (Yamato's),
   if it is wanted.
 - **Damage**: where `applyCrash` lives; that ships hit so are as long in dock as they were (`repairDays`,
   `logistics/supply.ts` 319-333, counts a crash as one bomb hit and whatever it wrecked); whether a ship past
@@ -1020,7 +1043,7 @@ Each leaves the game playable and has its tests (section 8). After the merge of 
    `strikeDays`; `STATE_FORMAT`; `strikeDays` written as flights end. Nothing behaves differently yet.
 2. **Standing.** `dayOfSpecialAttack`, the three conditions, the proposal, `SetSpecialAttack`, the message; the view
    gives Japan its standing and the Allies nothing. The staff's side authorises; nothing flies yet.
-3. **The run.** `crash` as a kind; special parts by command; sections of one; commit; the aim; the guns; wrecks;
+3. **The run.** `crash` as a kind; kamikaze parts by command; sections of one; commit; the aim; the guns; wrecks;
    `applyCrash`; reports and `special.met`; the ledger. The benches `taffy-3` and `ormoc-bay` (section 9). A player
    can now order it through the command; the staff does not yet.
 4. **Helm, the ship chosen, the first ships met.** 4.4 to 4.6's rules.
@@ -1054,8 +1077,8 @@ tests check a rule every entry must follow, never a list.
   the staff asks again only for another base and after it; the command is refused before a proposal. Nothing in the
   rule reads `state.time` except through `LOOK_BACK_DAYS` and `askAgain` (a test runs the same state in 1943 and
   1945 and gets the same answer).
-- **Orders.** `OrderStrike` with a special part is refused unless authorised, and for a type that can't be special;
-  a special part can be sent past its radius and not past `ONE_WAY_SHARE` of its range.
+- **Orders.** `OrderStrike` with a kamikaze part is refused unless authorised, and for a type that can't be flown so;
+  a kamikaze part can be sent past its radius and not past `ONE_WAY_SHARE` of its range.
 - **The run.** A crash section's aircraft is always lost, whatever it does. With every gun taken off the target: a
   trained crew strikes a 266-metre carrier in 80 to 92 of 100 and a 115-metre destroyer in 40 to 55; a ship lying
   still is struck more often than the same ship at 30 knots end-on; an aircraft at 500 knots strikes less often
@@ -1074,8 +1097,8 @@ tests check a rule every entry must follow, never a list.
   does there; `bombPenetrationMm` at 30 degrees is 0.58 of its value in a dive.
 - **Helm.** A ship not conned turns a high crash section onto her beam and a low one onto her bow or stern, and a
   conned ship is left alone.
-- **The staff.** With special attack authorised and green squadrons at a home, a contact in reach draws flights of
-  no more than `flight.attackers` with escorts; trained squadrons still strike in the ordinary way; nothing special
+- **The staff.** With kamikaze attacks authorised and green squadrons at a home, a contact in reach draws flights of
+  no more than `flight.attackers` with escorts; trained squadrons still strike in the ordinary way; no kamikaze
   flies before authorisation; a massed raid goes on the day `MASS_LEAST` are ready and not before, and after
   `MASS_WAIT_DAYS` with fewer.
 - **The answers.** No `specialDefence` entry is in force before `special.met`; the entry at 50 days brings pickets
@@ -1094,9 +1117,9 @@ reported with its cause looked for in the mechanism. No constant is turned to br
 
 | Bench | The day | Recorded | Bracket for the test |
 | --- | --- | --- | --- |
-| `taffy-3` | 25 October 1944: five special Zeros and their escort from the Philippines against six escort carriers and their screen, with few fighters up. | Of the five, one burst on Kitkun Bay's catwalk, two were shot down, one sank St. Lo `[WK Kamikaze]`. That day 14 attacked, 12 of them at escort carriers `[P9 V]`. | Of those that reach the guns, 25 to 60 in 100 strike; an escort carrier is lost in 10 to 50 of 100 seeds. |
+| `taffy-3` | 25 October 1944: five kamikaze Zeros and their escort from the Philippines against six escort carriers and their screen, with few fighters up. | Of the five, one burst on Kitkun Bay's catwalk, two were shot down, one sank St. Lo `[WK Kamikaze]`. That day 14 attacked, 12 of them at escort carriers `[P9 V]`. | Of those that reach the guns, 25 to 60 in 100 strike; an escort carrier is lost in 10 to 50 of 100 seeds. |
 | `ormoc-bay` | 7 December 1944: 45 to 50 aircraft over nine hours against thirteen destroyers and their convoy, under army fighters. | 12 to 16 lost to fighters, 14 to 18 to the guns; eight struck six ships; two sunk `[P9 V]`. | 5 to 14 strike; 1 to 5 ships sunk or abandoned. |
-| `kikusui-1` | 6 April 1945: 297 special and 227 other aircraft from Kyushu against the pickets and the ships off Okinawa, with Task Force 58's fighters. | April in all: 354 tried, 87 struck (25%), 62 fell close aboard; on the day two picket destroyers and four other ships sunk `[AAS II, WK Kikusui]`. | 35 to 60 in 100 of the special aircraft reach the guns; of those 18 to 35 strike and 10 to 25 fall close aboard; destroyers and smaller are 65 to 95 in 100 of the ships gone for. |
+| `kikusui-1` | 6 April 1945: 297 kamikazes and 227 other aircraft from Kyushu against the pickets and the ships off Okinawa, with Task Force 58's fighters. | April in all: 354 tried, 87 struck (25%), 62 fell close aboard; on the day two picket destroyers and four other ships sunk `[AAS II, WK Kikusui]`. | 35 to 60 in 100 of the kamikazes reach the guns; of those 18 to 35 strike and 10 to 25 fall close aboard; destroyers and smaller are 65 to 95 in 100 of the ships gone for. |
 | `ohka-12-april` | 12 April 1945: nine carriers with Ohkas, among other raids. | Of 74 flown in the campaign 13 attacked, 4 struck, 1 fell close aboard `[WK Ohka, AAS III]`. | 5 to 35 in 100 of the Ohkas are released at ships; of those 15 to 45 strike. |
 
 To measure when there is power, each on the built tree, and the results written into `doc/verification.md`:
@@ -1108,12 +1131,12 @@ To measure when there is power, each on the built tree, and the results written 
   record 28).
 - The four carrier benches that exist (`node scripts/airBench.ts coral-sea 200` and the others): unchanged to the
   aircraft, since nothing of theirs is touched. This is a check that it wasn't.
-- `npm run headless`, with its printout given the day special attack was proposed, the three figures that day, and
+- `npm run headless`, with its printout given the day kamikaze attacks were proposed, the three figures that day, and
   the ledger at the war's end, over ten seeds with both sides the staff's. Expect the proposal between mid 1944 and
   early 1945 where the war has run near history's course, and none where Japan still holds the Philippines
   unlanded-on at the end. Of the sorties, 12 to 25 in 100 doing damage (the record 18.6); ships sunk by them 20 to
   90 (the record about 46), the bulk destroyers and smaller, nothing larger than an escort carrier in most seeds;
-  special aircraft 20 to 45 in 100 of those reaching the guns once it has begun. A proposal before 1944, or a fleet
+  kamikazes 20 to 45 in 100 of those reaching the guns once it has begun. A proposal before 1944, or a fleet
   carrier sunk by them in more than a seed or two in ten, is a finding to report with its cause.
 - Whether Okinawa's lower rate (23 struck in 100 against 32) appears at all once the ships' 1945 fits are in the
   data. 4.14 says it will appear only in part.
@@ -1142,9 +1165,9 @@ To measure when there is power, each on the built tree, and the results written 
 
 - Kaiten (the submarine design), the Kairyu and Koryu midget submarines, the Fukuryu divers, the Ki-115 and the
   later Ohkas, none of which saw action or more than a little.
-- Ramming of B-29s; the surface special attack of April 1945 (the theatre staff's, if wanted); the attacks on the
+- Ramming of B-29s; the one-way surface sortie of April 1945 (the theatre staff's, if wanted); the attacks on the
   Red Army in August 1945.
-- Special attacks by night and at dusk as a thing of their own: flights go by day. The record has many at dusk.
+- Kamikaze attacks by night and at dusk as a thing of their own: flights go by day. The record has many at dusk.
 - What a raid gains by low flight under radar, land behind it, or hiding among returning strikes: the intelligence
   design's.
 - The support landing craft and rocket ships that stood with the picket destroyers: a picket station here is its
@@ -1167,7 +1190,7 @@ All Claude's, made to get on; each is small to change.
    who fires how many rounds at what. The other course is to stretch carrier-battles' lumped fire, which can't say
    where an aircraft was stopped.
 2. **The Allied answers come by days since first met** (0, 50, 150), not by date.
-3. **Every green crew at a home flies special once it is authorised**, and trained and veteran crews never do unless
+3. **Every green crew at a home flies kamikaze attacks once they are authorised**, and trained and veteran crews never do unless
    the player sends them. History drew on some of its best at first and drafted whole squadrons later.
 4. **Refusal is honoured without limit**, and withdrawal is allowed. A stricter reading of history would not let a
    fleet commander undo it.
@@ -1177,9 +1200,9 @@ All Claude's, made to get on; each is small to change.
 7. **The line is boxes on the chart**, with the home islands and the Bonins added to the four Sho areas by judgement.
 8. **The explosive boats are built, and need the same authority as the aircraft.** They did little; they could be
    left out.
-9. **The Ohka's unit comes on its date if special attack is authorised by then**, else on the day it is. Its
+9. **The Ohka's unit comes on its date if kamikaze attacks are authorised by then**, else on the day it is. Its
    development is not modelled.
-10. **Words**: "special attack" on Japan's screens, "suicide aircraft" on the Allies', "explosive boats".
+10. **Words**: the user's since 25 December 2026 (section 1, "The word").
 11. **The proposal can't be dismissed unanswered.** Every other alert can.
 12. **Aircraft and men stay out of the score** (the user's call 3 put the other way would move this).
 
@@ -1199,13 +1222,21 @@ Opened and read, 22 December 2026:
   Ōnishi"; "Invasion of Lingayen Gulf"; "Battle of Okinawa"; "Battle of Leyte Gulf"; "3-inch/50-caliber gun".
   https://en.wikipedia.org/wiki/Kamikaze and the like.
 
+Opened and read, 25 December 2026, for the words:
+
+- `[WK Kamikaze]` again, revision 1390988903.
+- `[WK ja Special attack unit]` Japanese Wikipedia, 特別攻撃隊, revision 111688149: the attack itself is 特別攻撃 (tokubetsu kōgeki), shortened to 特攻 (tokkō).
+  https://ja.wikipedia.org/wiki/特別攻撃隊
+- `[WK ja Shinpū unit]` Japanese Wikipedia, 神風特別攻撃隊, revision 111751103: read shinpū by the officer who named it, and kamikaze from a newsreel of the time.
+  https://ja.wikipedia.org/wiki/神風特別攻撃隊
+
 Roman numerals after `[P9]` and `[AAS]` are chapters. Not opened, and so not sources here: 3.9's list.
 
 ## As built (24 and 25 December 2026)
 
-Every step is built; step 7, the interface, from the mockups (`mockups/special-attack/`; `doc/interface.md`, "Special attack"). How it works now is
-in `doc/simulation/air.md`, `doc/ai.md` ("Special attack" in both), `doc/simulation/damage.md` ("Aircraft that crash into ships"), `doc/admirals.md`
-("Strain and the record") and `doc/simulation/logistics.md`; what the benches gave is in `doc/verification.md`, "Special attack". The files are
+Every step is built; step 7, the interface, from the mockups (`mockups/special-attack/`; `doc/interface.md`, "Kamikaze attacks"). How it works now is
+in `doc/simulation/air.md`, `doc/ai.md` ("Kamikaze attacks" in both), `doc/simulation/damage.md` ("Aircraft that crash into ships"), `doc/admirals.md`
+("Strain and the record") and `doc/simulation/logistics.md`; what the benches gave is in `doc/verification.md`, "Kamikaze attacks". The files are
 `src/sim/air/special.ts`, `specialStaff.ts`, `specialDefence.ts` and `crash.ts`, `src/sim/combat/damage/crash.ts` and `src/sim/ai/pickets.ts`.
 `STATE_FORMAT` is 71.
 
@@ -1215,7 +1246,7 @@ Where it differs from the sections above, all Claude's calls:
 - **A massed raid's flights** each have one of the forces lately reported off the landing, by lot, weighted by how many ships it has, and go where it
   was reported: ships off a landing stay there, and aiming where their course would have taken them put whole raids in empty sea. The flights are spread
   over the raid's six hours.
-- **A special flight isn't turned to a better target on its way.** The staff's rule that sends strikes at carriers reported later took the
+- **A kamikaze flight isn't turned to a better target on its way.** The staff's rule that sends strikes at carriers reported later took the
   massed raids off the ships they were for.
 - **New crews are left out of patrols** where the field has other fighters; otherwise the patrols used them up.
 - **Fighters over his fields, and pickets toward them, leave out a field the side's own men are ashore at**: no aircraft come from it.

@@ -634,9 +634,9 @@ Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.
 
-## Special attack (24 December 2026)
+## Kamikaze attacks (24 December 2026)
 
-The rules of the flights are in `doc/simulation/air.md`, "Special attack". The numbers here are judgement unless a source is given beside
+The rules of the flights are in `doc/simulation/air.md`, "Kamikaze attacks". The numbers here are judgement unless a source is given beside
 them in the code or in `doc/kamikaze-design.md`.
 
 - **Whether Japan has come to it** (`air/special.ts`, once a day). Three things on the same day: of at least 150 aircraft sent against forces with a
@@ -659,4 +659,4 @@ them in the code or in `doc/kamikaze-design.md`.
   patrol, half of a carrier's fighters over the enemy's fields that threaten its ships, and four destroyers 50 miles out from each
   carrier force that has eight. After 99 days: guns served as well as in 1945. After 150 days: pairs of destroyers on up to fifteen stations round a landing, where there are the ships.
 - **Pickets** steam up and down on their stations, go home when the threat is gone, and rejoin a carrier force that goes out of its reach.
-- **Explosive boats** go only where special attack is authorised (`doc/simulation/logistics.md`).
+- **Explosive boats** go only where kamikaze attacks are authorised (`doc/simulation/logistics.md`).

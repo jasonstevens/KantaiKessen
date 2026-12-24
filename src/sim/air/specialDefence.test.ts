@@ -13,7 +13,7 @@ import { defenceFor } from './specialDefence.ts'
 import { flightCount } from './squadrons.ts'
 import { specialOf } from './special.ts'
 
-/** What a staff does once its ships have met special attack (`doc/ai.md`, "Special attack"). */
+/** What a staff does once its ships have met special attack (`doc/ai.md`, "Kamikaze attacks"). */
 
 const world = loadWorld()
 const DAY = timeFromGmt(1945, 4, 6, 0, 0)

@@ -2570,7 +2570,7 @@ aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was 
 - **Merchantmen sunk by Allied aircraft** come near the record to the end of 1943, but for the second half of 1942, about half. In 1944 they are a third of it, then a quarter. Before, they were about
   right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 is in the next part.
 - **Japan's crews.** Green among those of its bombers and fighters: 42 and 50 in a hundred in June 1944 (35 and 44 before), 50 and 51 in December (41 and 44 before). None are green in June 1943.
-- **The condition for special attack** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
+- **The condition for kamikaze attacks** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
   more than about 3 in 10 are lost after, and at most 57 in a hundred crews are green.
 - **Processor time**: the June wars take 4,592 and 4,753 seconds for 5,897 and 5,661 before. The December ones 675, 614 and 619 for 873, 816 and 563.
 
@@ -2630,7 +2630,7 @@ From that save, 1 and 2 give 68 and 55 in the halves of 1944 where main gives 50
 - **Carriers raid once in 14 days**, at one place, and with torpedo planes that only bomb. A torpedo sank Aikoku Maru in Truk lagoon (Wikipedia, "Operation Hailstone", revision 1382433105). With nothing in
   the harbours neither can be measured yet.
 
-**The condition for special attack**, all three mended. Over 180 days no more than 29 and 32 in a hundred of the aircraft sent at ships are lost (50 needed), and at most 52 and 48 in a hundred crews are green (60 needed).
+**The condition for kamikaze attacks**, all three mended. Over 180 days no more than 29 and 32 in a hundred of the aircraft sent at ships are lost (50 needed), and at most 52 and 48 in a hundred crews are green (60 needed).
 
 | | Lost on all missions, both services | Lost by the Navy alone, recorded: in combat, in operations |
 | --- | --- | --- |
@@ -2906,7 +2906,7 @@ From the run of seed 1 before these changes:
 - 0.6 million of the war's 52 million seconds had some force in action, and the run took 307 seconds. The time
   is measured, not a target (`CLAUDE.md`).
 
-## Special attack (24 December 2026)
+## Kamikaze attacks (24 December 2026)
 
 Four benches in `src/sim/air/airBench.ts`, each a recorded day's forces with the staffs left to fly it (`node scripts/airBench.ts taffy3`,
 `ormocBay`, `kikusui1`, `ohka12April`). The brackets are the design's (`doc/kamikaze-design.md`, 9), set before anything was run. **No constant was
@@ -2968,7 +2968,7 @@ Of the aircraft the guns stopped at `taffy3`, 5-inch stopped 6 in 100, 40 mm and
 ### In whole wars: it never came (24 December 2026)
 
 Two wars with both sides the staff's, `node scripts/headless.ts 1350 1941-12-08 --seed=1` and `1160 1942-06-08 --seed=2`, to August 1945.
-**Special attack was proposed in neither.** Of the three things it hangs on:
+**Kamikaze attacks were proposed in neither.** Of the three things it hangs on:
 
 - **The enemy inside the line:** met, from late October 1944 (Leyte, thrown back within the month) and for good from March 1945 in the second war,
   and from March 1945 in the first.
@@ -3036,7 +3036,7 @@ bring the rule to pass in late 1944 can't be said without building them. The rul
 
 ### What follows, in a late war (24 December 2026)
 
-Since no war came to it, the second war was saved on 25 October 1944, when Leyte had fallen, special attack was authorised by hand, though the war's
+Since no war came to it, the second war was saved on 25 October 1944, when Leyte had fallen, kamikaze attacks were authorised by hand, though the war's
 state did not call for it, and it was played on for 100 days, to 2 February 1945. Twice: as first built, and again from a war played anew with the light guns, the
 crews that turn aside and the gunnery of 1945 (which comes in on the 99th day, so it hardly bore on this).
 

@@ -9,7 +9,7 @@ import { type HomeInfo, type Ready, flightCount } from './squadrons.ts'
 import type { Flight, FlightPart } from './types.ts'
 
 /**
- * What a side's staff does about special attack once its ships have met it (`doc/ai.md`, "Special attack"): larger patrols,
+ * What a side's staff does about special attack once its ships have met it (`doc/ai.md`, "Kamikaze attacks"): larger patrols,
  * fighters kept over the enemy's fields, and pickets (`ai/pickets.ts`). It comes by days since the first, not by the calendar.
  */
 

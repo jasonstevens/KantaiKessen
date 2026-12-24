@@ -55,8 +55,8 @@ function SpecialLine({ special, onSpecial }: { special: SpecialAttackView; onSpe
   const { standing, since } = special
   const authorised = standing === 'authorised'
   return (
-    <div className={standing === 'notProposed' ? 'field air-cap air-special off' : 'field air-cap air-special'} role="group" aria-label="Special attack">
-      <span>Special attack<span className="hint">{STANDING_LABELS[standing]}{since !== undefined && ` ${formatTime(since).split(',')[0]}`}</span></span>
+    <div className={standing === 'notProposed' ? 'field air-cap air-special off' : 'field air-cap air-special'} role="group" aria-label="Kamikaze attacks">
+      <span>Kamikaze attacks<span className="hint">{STANDING_LABELS[standing]}{since !== undefined && ` ${formatTime(since).split(',')[0]}`}</span></span>
       <button type="button" disabled={standing === 'notProposed'} {...whyTip('Authorise', standing === 'notProposed' && 'The staff has not proposed it.')} onClick={() => onSpecial(!authorised)}>{authorised ? 'Withdraw' : 'Authorise'}</button>
     </div>
   )
@@ -418,7 +418,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               <div className="strike-squadrons">
                 <table className="air-squadrons air-send">
                   <thead>
-                    <tr><th scope="col">Squadron</th><th scope="col" className="number">Radius</th><th scope="col" className="number">To spare</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Send</th>{special && <th scope="col" className="number">Special</th>}</tr>
+                    <tr><th scope="col">Squadron</th><th scope="col" className="number">Radius</th><th scope="col" className="number">To spare</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Send</th>{special && <th scope="col" className="number">Kamikaze</th>}</tr>
                   </thead>
                   <tbody>
                     {able.map(squadron => {
@@ -429,7 +429,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
                       const way = squadron.specialNmi !== undefined && typedSpecial.has(squadron.id) && !typed.has(squadron.id) ? squadron.specialNmi : squadron.radiusNmi
                       const short = aimed ? Math.round(aimed.nmi - way) : undefined
                       const isShort = short !== undefined && short > 0
-                      const noSpecial = squadron.specialNmi === undefined ? `${typeCode(squadron)}s can't be flown so.` : !mayBeSpecial ? 'Special attack has not been authorised.' : !atShips ? 'Special attack is flown only against ships.' : !specialReaches(squadron) && 'The target is beyond them even one way.'
+                      const noSpecial = squadron.specialNmi === undefined ? `${typeCode(squadron)}s can't be flown so.` : !mayBeSpecial ? 'Kamikaze attacks have not been authorised.' : !atShips ? 'Kamikaze attacks are flown only against ships.' : !specialReaches(squadron) && 'The target is beyond them even one way.'
                       return (
                         <tr key={squadron.id} className={isShort ? 'short' : undefined}>
                           <td><span className="air-roster-name">{squadron.name}</span><span className="air-roster-sub" {...tip(`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]})`)}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></span></td>
@@ -437,7 +437,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
                           <td className={isShort ? 'number shortfall' : 'number'}>{short === undefined ? '–' : isShort ? `${short} short` : formatNmi(-short)}</td>
                           <td className="number">{squadron.ready}</td>
                           <td className="number" {...whyTip(`Send from ${squadron.name}`, !plainly && `${typeCode(squadron)}s carry nothing for an ordinary strike.`, cannot && `${squadron.name}'s ${typeCode(squadron)}s fall ${plain} nmi short of the target.`)}><input type="number" aria-label={`Send from ${squadron.name}`} min={0} max={squadron.ready} step={1} disabled={cannot} value={cannot ? '' : send[squadron.id] ?? ''} onChange={event => setSend({ ...send, [squadron.id]: event.target.value })} /></td>
-                          {special && <td className="number" {...whyTip(`Special from ${squadron.name}`, noSpecial)}><input type="number" aria-label={`Special from ${squadron.name}`} min={0} max={squadron.ready - (typed.get(squadron.id) ?? 0)} step={1} disabled={noSpecial !== false} value={noSpecial === false ? sendSpecial[squadron.id] ?? '' : ''} onChange={event => setSendSpecial({ ...sendSpecial, [squadron.id]: event.target.value })} /></td>}
+                          {special && <td className="number" {...whyTip(`Kamikaze from ${squadron.name}`, noSpecial)}><input type="number" aria-label={`Kamikaze from ${squadron.name}`} min={0} max={squadron.ready - (typed.get(squadron.id) ?? 0)} step={1} disabled={noSpecial !== false} value={noSpecial === false ? sendSpecial[squadron.id] ?? '' : ''} onChange={event => setSendSpecial({ ...sendSpecial, [squadron.id]: event.target.value })} /></td>}
                         </tr>
                       )
                     })}
@@ -446,9 +446,9 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               </div>
               {special && (
                 <div className={mayBeSpecial ? 'field air-special' : 'field air-special off'}>
-                  <span>Special aircraft come in<span className="hint">They do not return; range is one way.</span></span>
-                  <span role="group" aria-label="Special aircraft come in">
-                    {(['high', 'low'] as const).map(each => <button key={each} type="button" aria-pressed={approach === each} disabled={!mayBeSpecial} {...whyTip(each === 'high' ? 'High' : 'Low', !mayBeSpecial && 'Special attack has not been authorised.')} onClick={() => setApproach(each)}>{each === 'high' ? 'High' : 'Low'}</button>)}
+                  <span>Kamikazes come in<span className="hint">They do not return; range is one way.</span></span>
+                  <span role="group" aria-label="Kamikazes come in">
+                    {(['high', 'low'] as const).map(each => <button key={each} type="button" aria-pressed={approach === each} disabled={!mayBeSpecial} {...whyTip(each === 'high' ? 'High' : 'Low', !mayBeSpecial && 'Kamikaze attacks have not been authorised.')} onClick={() => setApproach(each)}>{each === 'high' ? 'High' : 'Low'}</button>)}
                   </span>
                 </div>
               )}

@@ -196,7 +196,7 @@ export function hitsClaimedText(world: World, attacked: readonly EnemyAttacked[]
     const others = lines.some(each => each !== line && each.type === line.type && each.name === undefined && lines.indexOf(each) < lines.indexOf(line))
     const what = CALLED[line.type].replace(/^An? /, '')
     const on = line.name ?? (line.ships > 1 ? `${line.ships} ${others ? 'other ' : ''}${what}s` : others ? `another ${what}` : `${CALLED[line.type].charAt(0).toLowerCase()}${CALLED[line.type].slice(1)}`)
-    const made = [line.torpedoes > 0 ? counted(line.torpedoes, 'torpedo hit') : '', line.bombs > 0 ? counted(line.bombs, 'bomb hit') : '', line.crashes > 0 ? `${counted(line.crashes, 'hit')} by special attack` : ''].filter(Boolean)
+    const made = [line.torpedoes > 0 ? counted(line.torpedoes, 'torpedo hit') : '', line.bombs > 0 ? counted(line.bombs, 'bomb hit') : '', line.crashes > 0 ? `${counted(line.crashes, 'hit')} by ${line.crashes === 1 ? 'a kamikaze' : 'kamikazes'}` : ''].filter(Boolean)
     const hits = made.length === 0 ? 'no hits' : made.length === 3 ? `${made[0]}, ${made[1]} and ${made[2]}` : made.join(' and ')
     // One they didn't hit was burning before they came.
     const how = ([['sunk', 'seen to sink'], ['burning', hits === 'no hits' ? 'already burning' : 'left burning'], ['stopped', 'left stopped']] as const).flatMap(([key, words]) => (line[key] === 0 ? [] : [line.ships === 1 ? words : `${line[key]} ${words}`]))

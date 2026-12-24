@@ -43,7 +43,7 @@ describe('aircraft to be flown into ships', () => {
   })
 
   it('are said as what they are, with the fighters going with them', () => {
-    expect(specialLine(able, new Map([[1, 4]]), new Map([[1, 5]]))).toEqual({ tone: 'good', text: '5 special aircraft and 4 fighters as escort.' })
+    expect(specialLine(able, new Map([[1, 4]]), new Map([[1, 5]]))).toEqual({ tone: 'good', text: '5 kamikazes and 4 fighters as escort.' })
     expect(specialLine(able, new Map(), new Map([[1, 5]])).tone).toBe('warn')
   })
 

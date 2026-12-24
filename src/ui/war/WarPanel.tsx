@@ -45,7 +45,7 @@ export function SpecialAttack({ of: { flown, met, inHistory } }: { of: SpecialFi
   return (
     <>
       <table className="war-table">
-        <CompareHead of="Special attack" />
+        <CompareHead of="Kamikaze attacks" />
         <tbody>
           {flown && <CompareRow of="Aircraft sent" now={flown.sorties} then={inHistory.sorties} />}
           {met ? (
@@ -57,7 +57,8 @@ export function SpecialAttack({ of: { flown, met, inHistory } }: { of: SpecialFi
           ) : flown && <CompareRow of="Claimed to have struck" now={flown.claimed} then={inHistory.crashed} />}
         </tbody>
       </table>
-      <p className="hint">History's are for the whole of it, October 1944 to August 1945, in which {inHistory.airmen.toLocaleString('en-GB')} Japanese airmen died. "Special attack" was Japan's name for aircraft flown into ships.</p>
+      <p className="hint">History's are for the whole of it, October 1944 to August 1945, in which {inHistory.airmen.toLocaleString('en-GB')} Japanese airmen died.</p>
+      <p className="hint">Kamikaze (<span lang="ja">神風</span>) means "divine wind". The navy's first units were the <span lang="ja-Latn">Shinpū Tokubetsu Kōgekitai</span> (<span lang="ja">神風特別攻撃隊</span>). Japan's official term was <span lang="ja-Latn">tokubetsu kōgeki</span> (<span lang="ja">特別攻撃</span>), "special attack", shortened to <span lang="ja-Latn">tokkō</span> (<span lang="ja">特攻</span>).</p>
     </>
   )
 }

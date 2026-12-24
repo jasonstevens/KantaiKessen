@@ -6,7 +6,7 @@ import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 
 /**
- * Picket ships (`doc/ai.md`, "Special attack"): destroyers a side's staff puts out toward the enemy's fields once its ships
+ * Picket ships (`doc/ai.md`, "Kamikaze attacks"): destroyers a side's staff puts out toward the enemy's fields once its ships
  * have met special attack, from its carrier forces and from those off a landing. They are where a raid from there first meets ships.
  */
 

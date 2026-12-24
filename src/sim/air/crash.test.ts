@@ -264,7 +264,7 @@ describe('the attack', () => {
     const told = state.messages.find(message => message.kind === 'airAttack' && message.side === 'allies')!
     expect(told.detail).toContain('10 aircraft')
     expect(state.special!.met).toBeDefined()
-    expect(told.detail).toContain('At least one aircraft was flown at a ship deliberately, the first such attack.')
+    expect(told.detail).toContain('At least one aircraft was flown at a ship deliberately, the first kamikaze attack.')
     // The first stops the clock, once.
     expect(told).toMatchObject({ alertKind: 'firstSpecialAttack', flightId: raid.id })
     expect(state.messages.filter(message => message.alertKind === 'firstSpecialAttack')).toHaveLength(1)
@@ -277,13 +277,13 @@ describe('the attack', () => {
     expect(flown.lost + 8 + raid.parts.reduce((sum, part) => sum + part.count, 0)).toBe(flown.aircraft)
     expect(buildView(state, world, 'allies').specialAttack).toBeUndefined()
     const own = state.messages.find(message => message.kind === 'strikeAttacked' && message.side === 'japan')!
-    expect(own.detail).toMatch(/^Special attack: 8 aircraft went in\. .*(by special attack claimed|[Nn]o hits claimed) on /)
+    expect(own.detail).toMatch(/^Kamikaze attack: 8 aircraft went in\. .*(by (a kamikaze|kamikazes) claimed|[Nn]o hits claimed) on /)
   })
 
   it('claims nothing where no one is left to tell of it', () => {
     const { state, raid } = scene(['kitkun-bay', 'abbot'], { escorts: 0 })
     runOut(state, world, raid)
-    expect(raid.report).toBe('Special attack: 5 aircraft went in. None returned to report.')
+    expect(raid.report).toBe('Kamikaze attack: 5 aircraft went in. None returned to report.')
     expect(diaryView(state, world, 'japan').find(entry => entry.kind === 'strike')!.report!.strikes[0]).toMatchObject({ special: { wentIn: 5, silent: true }, lost: 0, attacked: [] })
     expect([state.special!.ledger.claimed, state.estimates.japan.claims.length]).toEqual([0, 0])
     advanceSeconds(state, world, 120)
@@ -314,7 +314,7 @@ describe('the orders', () => {
     state.contacts.push({ id: 900, side: 'japan', taskForceId: state.taskForces[0]!.id, level: 'classified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: true, position: { ...AT }, estimate: { count: 1 } })
     const [special] = state.squadrons.filter(each => each.side === 'japan')
     const order = (count = 3) => applyCommand(state, world, 'japan', { type: 'OrderStrike', contactId: 900, squadrons: [{ squadronId: special!.id, count, special: true }] })
-    expect(order()).toMatchObject({ ok: false, reason: 'Special attack has not been authorised.' })
+    expect(order()).toMatchObject({ ok: false, reason: 'Kamikaze attacks have not been authorised.' })
     specialOf(state).authorised = state.time
     expect(order()).toMatchObject({ ok: true })
     // The same squadron may send some so and some as escort, but no more than it has.
@@ -342,7 +342,7 @@ describe('the days that are recorded', () => {
     return { reached, struck: (100 * struck) / reached, near: (100 * near) / reached }
   }
 
-  // Of the five on the day two struck. That an escort carrier was lost with them is not held here: `doc/verification.md`, "Special attack".
+  // Of the five on the day two struck. That an escort carrier was lost with them is not held here: `doc/verification.md`, "Kamikaze attacks".
   it('off Samar on 25 October 1944: 25 to 60 in 100 of those that reached the guns struck', () => {
     const { reached, struck } = flownOver('taffy3', 12)
     expect(reached).toBeGreaterThan(40)

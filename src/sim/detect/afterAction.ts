@@ -62,7 +62,7 @@ export interface RaidReport {
   /** Fighters of the side's that met it, and those of them lost. */
   met: number
   fightersLost: number
-  /** Suicide aircraft among them, once the side knows of such attacks. */
+  /** Kamikazes among them, once the side knows of such attacks. */
   special?: number
   hits: { shipId: string; bombs: number; torpedoes: number; crashes?: number }[]
 }

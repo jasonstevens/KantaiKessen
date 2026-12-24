@@ -144,4 +144,4 @@ while (state.time < end && !state.ended) {
 }
 look(true)
 for (const what of ['new crews', 'enemy inside the line', ...COUNTS.map(count => `losses (${count})`), ...COUNTS.map(count => `all three (${count})`), ...LEASTS.flatMap(least => [`losses (the rule, ${least})`, `all three (the rule, ${least})`])]) console.log(`First met, ${what}: ${firstMet.get(what) ?? 'never'}`)
-if (state.special?.authorised !== undefined) console.log(`Special attack began ${day(state.special.authorised)}.`)
+if (state.special?.authorised !== undefined) console.log(`Kamikaze attacks began ${day(state.special.authorised)}.`)

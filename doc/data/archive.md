@@ -26,7 +26,7 @@ full-size drawing, or checking a figure. The plans the ships are traced from sta
 | `freeboard/` | Hull depths: the American booklets of general plans, and the pages quoting Japan's tables (`doc/damage-design.md`, section 14) |
 | `japan-damage-control/`, `damage-design/` | Damage reports and studies behind `doc/damage-design.md` and `doc/japan-damage-control-design.md` |
 | `torpedo-damage/`, `patched-ships/`, `early-losses/` | Reports on ships hit, and what became of them: the hits along the hull, ships patched for passage, the first weeks' losses |
-| `kamikazes/`, `kamikazes-2/`, `air-war/`, `troopships/`, `submarine-war/` | Sources for the special attacks, the air war against ships, the troopships and the submarine war |
+| `kamikazes/`, `kamikazes-2/`, `air-war/`, `troopships/`, `submarine-war/` | Sources for the kamikaze attacks, the air war against ships, the troopships and the submarine war |
 | `mines-design/`, `overland-design/`, `kamikaze-design/`, `start-1944/` and the like | Sources for the design of that name in `doc/` |
 | `experiments/` | Trial code from benches that was never committed |
 

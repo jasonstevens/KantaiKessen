@@ -15,7 +15,7 @@ import { EXPERIENCE_FACTOR, flightCount, homeInfo, lose, roll, squadronOf } from
 import type { AttackSection, Flight, GunClass, SectionRun } from './types.ts'
 
 /**
- * An aircraft flown into a ship (`doc/simulation/air.md`, "Special attack"): it is steered until it strikes, so there is no chance
+ * An aircraft flown into a ship (`doc/simulation/air.md`, "Kamikaze attacks"): it is steered until it strikes, so there is no chance
  * to hit. The ships' guns stop it or don't, by the rounds they fire at it while it is in their reach; then there is where it
  * comes down, shot out of control or not, and whether her hull is there.
  */
@@ -426,9 +426,9 @@ export function crashReport(state: SimState, raid: Flight): CrashReport {
     expended: runs.length - released,
     shotDown: runs.reduce((sum, run) => sum + (run.released ? 0 : run.downed), 0),
     silent,
-    theirs: `Special attack: ${released > 0 ? `${released} piloted bomb${released === 1 ? '' : 's'} let go` : `${runs.length} aircraft went in`}.${silent ? ' None returned to report.' : ''}`,
+    theirs: `Kamikaze attack: ${released > 0 ? `${released} piloted bomb${released === 1 ? '' : 's'} let go` : `${runs.length} aircraft went in`}.${silent ? ' None returned to report.' : ''}`,
     known: met ? runs.length : 0,
-    among: met ? (released > 0 ? `, ${released} with piloted bombs` : `, ${runs.length} of them suicide aircraft`) : '',
+    among: met ? (released > 0 ? `, ${released} of them launching kamikazes in piloted bombs` : `, ${runs.length} of them ${runs.length === 1 ? 'a kamikaze' : 'kamikazes'}`) : '',
     first,
   }
 }

@@ -226,11 +226,11 @@ export function dayOfSpecialAttack(state: SimState, world: World): void {
   delete special.askAgain
   const words = caseInWords(world, found, landing)
   if (state.human === side) {
-    tell(state, { side, kind: 'specialAttackProposed', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `The staff proposes special attack: aircraft flown into the enemy's ships, their crews not to return. ${words}` })
+    tell(state, { side, kind: 'specialAttackProposed', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `The staff proposes kamikaze attacks: aircraft flown into the enemy's ships, their crews not to return. ${words}` })
     return
   }
   special.authorised = state.time
-  tell(state, { side, kind: 'staffOrder', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `Special attack units are to be formed. ${words}`, staff: true })
+  tell(state, { side, kind: 'staffOrder', baseId: landing, position: { ...world.data.bases[landing]!.position }, detail: `Kamikaze units are to be formed. ${words}`, staff: true })
 }
 
 /** The smallest of the ten massed raids off Okinawa had 54 and 67 special aircraft; they went 4 to 13 days apart (Wikipedia, "Operation Kikusui"). */
@@ -267,7 +267,7 @@ function gather(state: SimState, world: World, side: Side, special: SpecialAttac
 /** A commander's answer to the proposal, or a change of mind since. Returns why not, if it can't be given. */
 export function setSpecialAttack(state: SimState, world: World, side: Side, authorised: boolean): string | undefined {
   const special = state.special
-  if (specialSide(world.data) !== side || special?.proposed === undefined) return 'Special attack has not been proposed.'
+  if (specialSide(world.data) !== side || special?.proposed === undefined) return 'Kamikaze attacks have not been proposed.'
   if (authorised) {
     special.authorised ??= state.time
     delete special.askAgain

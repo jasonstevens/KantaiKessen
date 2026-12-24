@@ -166,7 +166,7 @@ attack among them. The rules and figures are Claude's calls.
 
 ## Aircraft that crash into ships (24 December 2026)
 
-`combat/damage/crash.ts`, for special attack (`doc/simulation/air.md`). It adds no kind of damage: each part of the blow is one the model had.
+`combat/damage/crash.ts`, for kamikaze attacks (`doc/simulation/air.md`). It adds no kind of damage: each part of the blow is one the model had.
 
 - **The airframe** bursts as a charge got from half its energy at that weight and speed: about 2 to 5 kg of TNT for a Zero, no more than 25 for anything.
 - **Its petrol**, what is left after the flight, feeds the fire where it struck: 400 kg about as a 250 kg bomb does.

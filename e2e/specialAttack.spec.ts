@@ -7,7 +7,7 @@ import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { loadWar } from './support/loadWar.ts'
 
 /** Off Samar on 25 October 1944, as the first aircraft flown into ships on purpose are coming in on Taffy 3. */
-test('the first special attack stops the clock on its raid\'s card, and its report says what was done', async ({ page }) => {
+test('the first kamikaze attack stops the clock on its raid\'s card, and its report says what was done', async ({ page }) => {
   const world = loadWorld()
   const state = airBenchState(world, 3, AIR_BENCHES['taffy3']!)
   state.human = 'allies'
@@ -16,13 +16,13 @@ test('the first special attack stops the clock on its raid\'s card, and its repo
   expect(state.messages.some(message => message.alertKind === 'firstSpecialAttack')).toBe(false)
   await loadWar(page, state, 'allies', 'Off Samar')
   await page.keyboard.press('Space')
-  const card = page.locator('.alert.stopping').filter({ hasText: 'First suicide attack' })
-  await expect(card).toContainText('the first such attack')
+  const card = page.locator('.alert.stopping').filter({ hasText: 'First kamikaze attack' })
+  await expect(card).toContainText('the first kamikaze attack')
   await expect(card.getByRole('button', { name: 'Dismiss and resume' })).toBeVisible()
   await card.getByRole('button', { name: 'Report', exact: true }).click()
   const report = page.getByRole('region', { name: 'Action report' })
   await expect(report).toContainText('Air attack')
-  await expect(report).toContainText('suicide aircraft')
+  await expect(report).toContainText('kamikaze')
   if (process.env['SHOT']) await page.screenshot({ path: `${process.env['SHOT']}-report.png` })
 })
 
@@ -48,14 +48,15 @@ function beforeProposal(): SimState {
   return state
 }
 
-test('the staff proposes special attack, and the player refuses it, authorises it, orders one and withdraws it', async ({ page }) => {
+test('the staff proposes kamikaze attacks, and the player refuses it, authorises it, orders one and withdraws it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await loadWar(page, beforeProposal(), 'japan', 'Before Leyte')
   await page.getByRole('button', { name: '1 min a second', exact: true }).click()
-  const card = page.locator('.alert').filter({ hasText: 'Special attack proposed' })
+  const card = page.locator('.alert').filter({ hasText: 'Kamikaze attacks proposed' })
   await expect(card).toContainText('Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return.')
   await expect(card).toContainText('The enemy is ashore at Leyte Gulf')
   await expect(card).toContainText('The clock goes on when you have answered.')
+  await expect(card.locator('[lang="ja"]')).toHaveText(['神風', '特攻'])
   const refuse = card.getByRole('button', { name: 'Refuse', exact: true })
   const authorise = card.getByRole('button', { name: 'Authorise', exact: true })
   // Neither answer is offered before the other, and there is no way round them.
@@ -73,10 +74,10 @@ test('the staff proposes special attack, and the player refuses it, authorises i
 
   await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Manila/ }).first().click()
   await page.getByRole('tab', { name: 'Air operations' }).click()
-  const line = page.getByRole('group', { name: 'Special attack', exact: true })
+  const line = page.getByRole('group', { name: 'Kamikaze attacks', exact: true })
   await expect(line).toContainText('Refused 25 October 1944')
   await page.getByRole('tab', { name: 'Strike', exact: true }).click()
-  const special = page.getByRole('spinbutton', { name: 'Special from 201st Air Group' })
+  const special = page.getByRole('spinbutton', { name: 'Kamikaze from 201st Air Group' })
   await expect(special).toBeDisabled()
   const before = [await line.boundingBox(), await special.boundingBox(), await line.getByRole('button').boundingBox()]
   await line.getByRole('button', { name: 'Authorise' }).click()
@@ -86,7 +87,7 @@ test('the staff proposes special attack, and the player refuses it, authorises i
 
   await special.fill('5')
   await page.getByRole('spinbutton', { name: 'Send from 203rd Air Group' }).fill('4')
-  await expect(page.locator('.strike-escort')).toHaveText('5 special aircraft and 4 fighters as escort.')
+  await expect(page.locator('.strike-escort')).toHaveText('5 kamikazes and 4 fighters as escort.')
   await page.getByRole('button', { name: 'Low', exact: true }).click()
   await page.getByRole('button', { name: 'Choose target' }).click()
   await page.getByRole('button', { name: /Contact 41/ }).last().click()

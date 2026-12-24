@@ -11,7 +11,7 @@ import { type HomeInfo, type Ready, homeKey, roll } from './squadrons.ts'
 import type { FlightPart, FlightTarget, Home } from './types.ts'
 
 /**
- * How a staff sends special attackers once it has been authorised (`doc/ai.md`, "Special attack"): from its squadrons of new crews,
+ * How a staff sends special attackers once it has been authorised (`doc/ai.md`, "Kamikaze attacks"): from its squadrons of new crews,
  * a few at a time with the best fighters there as escort, at what is reported; or gathered for a massed raid on the ships off a landing.
  */
 

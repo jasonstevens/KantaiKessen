@@ -61,12 +61,12 @@ describe('watching aircraft flown into ships', () => {
     const strike = watchedStrike(view([crash(0, 'struck'), crash(1, 'close'), crash(2, 'down'), crash(3), crash(4)]), { kind: 'raid', id: 3 })!
     expect(strike.title).toBe('Raid on Taffy 3, 9 aircraft')
     expect(strike.status).toBe('3 of 5 in: 1 struck, 1 close aboard, 1 shot down')
-    expect(strike.heights).toMatch(/^Suicide aircraft at 23,000 ft/)
+    expect(strike.heights).toMatch(/^Kamikazes at 23,000 ft/)
   })
 
   it('does not say what they are for before the first has gone in, unless the side has met it before', () => {
     expect(watchedStrike(view([crash(0)]), { kind: 'raid', id: 3 })!.heights).toMatch(/^Aircraft at 23,000 ft/)
-    expect(watchedStrike(view([crash(0)], true), { kind: 'raid', id: 3 })!.heights).toMatch(/^Suicide aircraft/)
+    expect(watchedStrike(view([crash(0)], true), { kind: 'raid', id: 3 })!.heights).toMatch(/^Kamikazes/)
   })
 
   it('has for the side that flew them only what its crews believe', () => {

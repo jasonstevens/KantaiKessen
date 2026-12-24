@@ -151,7 +151,7 @@ These are its own words and counts, and they shape the design more than any one 
 - The limit for a destroyer whose girder is cut: flooding "somewhat greater than two machinery spaces for the
   smaller classes, and somewhat greater than three machinery spaces for the larger". A hit outside the middle half
   of her length takes the bow or stern off and she floats [W50].
-- Destroyers, to August 1945: 251 times damaged. By gunfire, bomb or suicide aircraft, 30 sunk and 162 survived
+- Destroyers, to August 1945: 251 times damaged. By gunfire, bomb or kamikaze, 30 sunk and 162 survived
   (84%). By torpedo or mine, 27 sunk and 21 survived (44%). Of the 30: flooding 14, structural failure 6, magazine
   explosion 5 (one on the hit, four after fire). "More destroyer losses are attributable to progressive flooding
   than to fire." "Fires normally must be brought under control before control of flooding can be undertaken."
@@ -211,11 +211,11 @@ was applied, so the hold-out guards the builder's tuning and not my reading. "Lo
 | 22 | Denver | CL, US | 13 Nov 1943 | 1 aircraft torpedo, starboard frame 100, 9 ft down | 76 ft of her length flooded; list 7 degrees growing to 12 before the flooding was stopped | Saved | Fit | W52 |
 | 23 | Duncan | DD, US | 11-12 Oct 1942 | At least 14 shell hits | Fires; flooding by the head | Abandoned and burned through the night; salvage failed next day | Fit | S41, W51 |
 | 24 | Enterprise (Eastern Solomons) | CV, US | 24 Aug 1942 | 3 bombs and 4 near misses | Ready powder burned in a gun gallery; steering lost for 38 minutes; list 3 degrees | Fires put out; flew aircraft on; repairs complete 7 Oct | Held out | EWH |
-| 25 | Enterprise (off Kyushu) | CV, US | 14 May 1945 | 1 suicide aircraft and its bomb at the forward lift | Fire in the hangar; cut fire mains and hoses put about 2,000 tons of water forward | Fires out in about half an hour; down 6 ft by the head, no list; saved | Fit | EWH |
+| 25 | Enterprise (off Kyushu) | CV, US | 14 May 1945 | 1 kamikaze and its bomb at the forward lift | Fire in the hangar; cut fire mains and hoses put about 2,000 tons of water forward | Fires out in about half an hour; down 6 ft by the head, no list; saved | Fit | EWH |
 | 26 | Enterprise (Santa Cruz) | CV, US | 26 Oct 1942 | 2 bombs and 2 near misses | Aircraft alight in the hangar, put out at once by the sprinklers; wing tanks opened | Fought on with two lifts | Fit | EWH |
 | 27 | Foote | DD, US | 1943 | 1 torpedo, stern | Stern lost, no propulsion, list 5 degrees | Towed at 4 knots; saved | Held out | W50 |
 | 28 | Franklin (off Japan) | CV, US | 19 Mar 1945 | 2 bombs in the hangar while launching: 31 armed and fuelled aircraft on deck, 22 below | Fire-fighting gear lost early; bombs and rockets exploding for five hours; machinery spaces left for smoke, all power lost; list 13 degrees from hose water | Not abandoned (706 stayed); towed; steam after 15 hours; saved | Fit | W56 |
-| 29 | Franklin (off Samar) | CV, US | 30 Oct 1944 | 1 suicide aircraft and bomb through the flight deck; about 90 aircraft fuelled, petrol system purged | Great fires on flight and hangar decks; fire main kept | Fires out in about two and a half hours; home under her own power; back 26 Jan 1945 | Fit | W56 |
+| 29 | Franklin (off Samar) | CV, US | 30 Oct 1944 | 1 kamikaze and bomb through the flight deck; about 90 aircraft fuelled, petrol system purged | Great fires on flight and hangar decks; fire main kept | Fires out in about two and a half hours; home under her own power; back 26 Jan 1945 | Fit | W56 |
 | 30 | Furutaka | CA, Japan | 11-12 Oct 1942 | Many shell hits: a turret, torpedo tubes (fire), three engine rooms | All power lost 17 minutes after the first hit; flooding spread | Capsized 2 h 40 min after the first hit | Held out | J3 |
 | 31 | Hamakaze | DD, Japan | 7 Apr 1945 | Near misses, then 1 aircraft torpedo amidships | Broke in two | At once | Fit | J3 |
 | 32 | Hambleton | DD, US (1,630 t) | 1942 | 1 German submarine torpedo amidships | Two machinery spaces flooded and 4 ft in a third; no electrical power; 15% of her girder left | Saved in a calm anchorage with other ships' pumps; back in service 15 Nov 1943 | Fit | W50 |
@@ -282,7 +282,7 @@ was applied, so the hold-out guards the builder's tuning and not my reading. "Lo
 | 93 | Yorktown (bombs) | CV, US | 4 Jun 1942 | 3 bombs, one in the uptakes; petrol system purged | Boilers out, stopped for an hour; fires | Fires under control in an hour; 20 knots 1 h 36 min after | Held out | W25 |
 | 94 | Yorktown (torpedoes) | CV, US | 4-7 Jun 1942 | 2 aircraft torpedoes to port; two days later 2 submarine torpedoes to starboard | List 17 then 23 degrees; all power lost, so no counter-flooding | Abandoned 17 minutes after; afloat 62 hours; capsized 15.5 hours after the submarine's two | Fit | W25 |
 | 95 | Yubari | CL, Japan | 27-28 Apr 1944 | 1 submarine torpedo, port, No. 1 fireroom | No steam; oil fire 7 minutes after; flooding spread aft for hours | Towed at 3 knots; plunged by the bow at 24 hours | Fit | J3 |
-| 96 | Zellars, Hadley and Stormes | DD, US | 1945 | A suicide aircraft each | Severe petrol and ammunition fires | Fires out in 15, 25 and 20 minutes; saved | Held out | W51 |
+| 96 | Zellars, Hadley and Stormes | DD, US | 1945 | A kamikaze each | Severe petrol and ammunition fires | Fires out in 15, 25 and 20 minutes; saved | Held out | W51 |
 | 97 | Zuiho (Cape Engano) | CVL, Japan | 25 Oct 1944 | 1 bomb, then a torpedo aft and seven close near misses | Large fire in the lower hangar put out in 12 minutes; later two firerooms flooded and all power lost | Sank 2 hours after the torpedo | Fit | J3 |
 | 98 | Zuiho (Santa Cruz) | CVL, Japan | 26 Oct 1942 | 1 bomb by the after lift | Flight deck out | Saved | Fit | U16 |
 
@@ -404,8 +404,7 @@ J, to be checked by how long Quincy and Vincennes last (section 9).
 A shell bursting in a magazine, or flash from a turret pierced (4% of such hits, as now), starts a **powder fire**:
 the magazine's fire goes to 0.8 and its heat to 0.5, its turrets are out, and it explodes by the rule of 4.11 unless
 flooded. It detonates on the hit one time in a hundred, plus `charge / 1000`. S: Boise's forward magazine burned
-and was drowned by the sea through the same hole [W24]; one destroyer of the 30 lost to gunfire, bombs or suicide
-aircraft blew up on the hit [W51]; no magazine went up on a hit among the 93 and more on Quincy and Vincennes [W29].
+and was drowned by the sea through the same hole [W24]; one destroyer of the 30 lost to gunfire, bombs or kamikazes blew up on the hit [W51]; no magazine went up on a hit among the 93 and more on Quincy and Vincennes [W29].
 
 ### 4.4 Bombs and near misses
 
@@ -807,7 +806,7 @@ What this design needs from others and leaves to them:
   `airPractice.fuelPurged` is used as it stands; whether Japan purged after Midway is its call (its section 9, item
   9), and this design takes whatever the data says. This design removes `LINES_DRAINED`, which was standing in for
   that entry.
-- **Kamikaze design**: a suicide aircraft's hit is a bomb hit with petrol. It should call `applyBombHit` with the
+- **Kamikaze design**: a kamikaze's hit is a bomb hit with petrol. It should call `applyBombHit` with the
   aircraft's bomb and add its fuel as fire in the compartment struck; the fire rules here do the rest. It needs no
   change to this design.
 - **Submarine design**: torpedo data (`tntFactor`, warheads by date). Its hits come through `applyTorpedoHit` as now.
@@ -1004,7 +1003,7 @@ None of these was run for this design. The benches are a check on it and never a
 - **Jettisoning** aircraft, depth charges and topweight. Torpedoes only, as now.
 - **Slowing or turning to fight a fire**, and the wind over the deck.
 - **Men saved and lost** as a thing the war counts. `crewLost` is kept and used as now.
-- **Suicide aircraft**, left to the kamikaze design.
+- **Kamikazes**, left to the kamikaze design.
 - **Shock from her own guns** (South Dakota's power).
 - **Tows that part**, and weather on a tow, beyond the girder's hazard.
 - **Ships sunk in shallow water and raised**, which `state.ts` has for ports and this does not change.

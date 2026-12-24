@@ -48,7 +48,7 @@ function rowsOf(strike: StrikeView, day: number): AttackedRow[] {
 
 /** Those lost, and apart from them those flown into ships. */
 function lostOf({ lost, special }: StrikeView): string {
-  return special ? `${special.wentIn} in special attack${lost > 0 ? `, ${lost === 1 ? '1 other' : `${lost} others`}` : ''}` : `${lost}`
+  return special ? `${special.wentIn} as kamikazes${lost > 0 ? `, ${lost === 1 ? '1 other' : `${lost} others`}` : ''}` : `${lost}`
 }
 
 /** The day's strikes, each with the ships it went for. */
@@ -70,7 +70,7 @@ function Raids({ report }: { report: ReportView }) {
     <Table heads={['Raid', 'Aircraft', 'Shot down', 'Your fighters', 'Hits']}>
       {report.raids.map((raid, index) => (
         <tr key={index} className="report-first">
-          <td>{timeOn(raid.time, report.ended)}</td><td>{raid.aircraft}{raid.special ? `, ${raid.special} of them suicide aircraft` : ''}</td><td>{raid.shotDown}</td>
+          <td>{timeOn(raid.time, report.ended)}</td><td>{raid.aircraft}{raid.special ? `, ${raid.special} of them ${raid.special === 1 ? 'a kamikaze' : 'kamikazes'}` : ''}</td><td>{raid.shotDown}</td>
           <td>{raid.met === 0 ? 'None met it' : `${raid.met} met it, ${raid.fightersLost === 0 ? 'none' : raid.fightersLost} lost`}</td>
           <td>{raid.hits.length === 0 ? 'None' : raid.hits.map(hit => `${hit.name}: ${hitsInWords({ ...hit, shells: 0 }, false)}`).join('; ')}</td>
         </tr>

@@ -43,7 +43,7 @@ export function hitsInWords({ bombs, crashes = 0, shells, torpedoes }: Hits, bel
   return listed([
     torpedoes > 0 ? many(torpedoes, 'torpedo hit') : '',
     bombs > 0 ? many(bombs, 'bomb hit') : '',
-    crashes > 0 ? (believed ? `${many(crashes, 'hit')} by special attack` : `struck by ${crashes === 1 ? 'a' : crashes} suicide aircraft`) : '',
+    crashes > 0 ? (believed ? `${many(crashes, 'hit')} by ${crashes === 1 ? 'a kamikaze' : 'kamikazes'}` : `struck by ${crashes === 1 ? 'a kamikaze' : `${crashes} kamikazes`}`) : '',
     shells > 0 ? `${about ? 'about ' : ''}${many(about ? Math.round(shells / 5) * 5 : shells, 'shell hit')}` : '',
   ].filter(Boolean))
 }
@@ -164,12 +164,12 @@ export function reportSummary(entry: DiaryView): string {
     const wentIn = report.strikes.reduce((sum, strike) => sum + (strike.special?.wentIn ?? 0), 0)
     // Nothing is claimed where nobody came back to claim it.
     const claims = report.strikes.every(strike => strike.special?.silent) ? 'None returned to report.' : claimsInWords(report)
-    if (wentIn > 0) return `Special attack: ${wentIn} went in. ${claims}${lost === 0 ? '' : ` ${lost === 1 ? '1 other' : `${lost} others`} lost over the target.`}`
+    if (wentIn > 0) return `Kamikaze attack: ${wentIn} went in. ${claims}${lost === 0 ? '' : ` ${lost === 1 ? '1 other' : `${lost} others`} lost over the target.`}`
     return `${claims} ${lost === 0 ? 'No aircraft lost over the target.' : `${many(lost, 'aircraft', 'aircraft')} lost over the target.`}`
   }
   const down = report.raids.reduce((sum, raid) => sum + raid.shotDown, 0)
   const special = report.raids.reduce((sum, raid) => sum + (raid.special ?? 0), 0)
-  return `${lossesInWords(report.own)}${special === 0 ? '' : ` ${special} suicide aircraft.`} ${down === 0 ? 'None shot down.' : `${many(down, 'aircraft', 'aircraft')} shot down.`}`
+  return `${lossesInWords(report.own)}${special === 0 ? '' : ` ${many(special, 'kamikaze')}.`} ${down === 0 ? 'None shot down.' : `${many(down, 'aircraft', 'aircraft')} shot down.`}`
 }
 
 /** An entry of the war diary as a line. */

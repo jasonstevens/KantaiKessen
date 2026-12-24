@@ -10,7 +10,7 @@ import { planStrike } from './planStrike.ts'
 import { MASS_LEAST, MASS_WAIT_DAYS, dayOfSpecialAttack, specialOf } from './special.ts'
 import type { Flight } from './types.ts'
 
-/** What the staff does with special attack once it has it (`doc/ai.md`, "Special attack"). */
+/** What the staff does with special attack once it has it (`doc/ai.md`, "Kamikaze attacks"). */
 
 const world = loadWorld()
 const DAY = timeFromGmt(1944, 11, 25, 0, 0)

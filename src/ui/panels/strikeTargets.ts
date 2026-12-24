@@ -156,7 +156,7 @@ export function specialLine(able: readonly SquadronView[], send: ReadonlyMap<num
   const going = count(squadron => special.get(squadron.id) ?? 0)
   const fighters = count(squadron => (squadron.role === 'fighter' ? send.get(squadron.id) ?? 0 : 0))
   const bombers = count(squadron => (squadron.role === 'fighter' ? 0 : send.get(squadron.id) ?? 0))
-  const what = `${going} special aircraft${bombers > 0 ? `, ${bombers} ${bombers === 1 ? 'bomber' : 'bombers'}` : ''}`
+  const what = `${going} ${going === 1 ? 'kamikaze' : 'kamikazes'}${bombers > 0 ? `, ${bombers} ${bombers === 1 ? 'bomber' : 'bombers'}` : ''}`
   return fighters > 0 ? { tone: 'good', text: `${what} and ${fighters} ${fighters === 1 ? 'fighter' : 'fighters'} as escort.` } : { tone: 'warn', text: `No escort: ${what}, no fighters.` }
 }
 

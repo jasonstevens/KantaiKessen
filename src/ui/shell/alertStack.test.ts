@@ -28,8 +28,8 @@ describe('the staff\'s proposal of special attack', () => {
   })
 
   it('gives each of its reasons a line', () => {
-    expect(proposalLines('The staff proposes special attack: aircraft flown into the enemy\'s ships, their crews not to return. Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return; 71 in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at Leyte.')).toEqual({
-      proposed: 'The staff proposes special attack: aircraft flown into the enemy\'s ships, their crews not to return.',
+    expect(proposalLines('The staff proposes kamikaze attacks: aircraft flown into the enemy\'s ships, their crews not to return. Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return; 71 in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at Leyte.')).toEqual({
+      proposed: 'The staff proposes kamikaze attacks: aircraft flown into the enemy\'s ships, their crews not to return.',
       reasons: ['Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return.', '71 in 100 of our aircraft are in squadrons of new crews.', 'The enemy is ashore at Leyte.'],
     })
   })

@@ -1008,7 +1008,7 @@ or protected tanks, as TAIC found.
   now have sources where any was found ("Bases" at the
   end), the ship sets not.
 
-## Special attack (24 December 2026)
+## Kamikaze attacks (24 December 2026)
 
 What was opened, all of it on 22 to 24 December 2026: COMINCH P-009 and Information Bulletin No. 29 (the US Fleet's antiaircraft summaries, at
 ibiblio.org/hyperwar); Wikipedia's "Kamikaze", "Yokosuka MXY-7 Ohka", "Shinyo (suicide motorboat)", "Operation Kikusui", "Big blue blanket",

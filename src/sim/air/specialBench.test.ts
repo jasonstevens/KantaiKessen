@@ -4,7 +4,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { AIR_BENCHES } from './airBench.ts'
 
 /**
- * The days of special attack played a few times over (`doc/verification.md`, "Special attack"). Where a bench misses its record the
+ * The days of special attack played a few times over (`doc/verification.md`, "Kamikaze attacks"). Where a bench misses its record the
  * document says so and why; what is held here is what the rules do give.
  */
 

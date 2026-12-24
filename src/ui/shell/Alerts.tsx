@@ -94,12 +94,13 @@ function Lines({ lines, onGoTo }: { lines: ReturnType<typeof linesOf>; onGoTo: (
   )
 }
 
-/** The staff's proposal of special attack: what it proposes, each of its reasons, and that the answer is the player's. */
+/** The staff's proposal of kamikaze attacks: what it proposes, what Japan called it, each of its reasons, and that the answer is the player's. */
 function Proposal({ text }: { text: string }) {
   const { proposed, reasons } = proposalLines(text)
   return (
     <>
       <p>{proposed}</p>
+      <p className="hint alert-japanese">Kamikaze (<span lang="ja">神風</span>): "divine wind". Officially <span lang="ja-Latn">tokkō</span> (<span lang="ja">特攻</span>).</p>
       <p>{reasons.map(reason => <span key={reason} className="alert-reason">{reason}</span>)}</p>
     </>
   )

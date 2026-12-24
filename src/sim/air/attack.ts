@@ -673,7 +673,7 @@ function strikeInWords(world: World, special: CrashReport, attacked: StrikeRepor
   return `${special.theirs}${special.theirs && ' '}${hitsClaimedText(world, attacked)}${others}.`
 }
 /** What a side is told the first time it meets one. */
-const FIRST_MET = ' At least one aircraft was flown at a ship deliberately, the first such attack.'
+const FIRST_MET = ' At least one aircraft was flown at a ship deliberately, the first kamikaze attack.'
 
 /** Both sides' reports of a strike on a task force, once its last section has gone in. */
 export function reportAttack(state: SimState, world: World, raid: Flight, taskForce: TaskForce, result: AttackResult, before: number, met: StrikeMeeting | undefined): void {

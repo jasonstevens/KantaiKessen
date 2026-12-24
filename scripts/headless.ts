@@ -101,7 +101,7 @@ function specialReport(): void {
   const practice = specialPractice(world.data, state.time)
   if (!practice) return
   const { sent, lost: gone, green, landings } = specialCase(state, world, 'japan', practice)
-  console.log(`  Special attack: ${gone} of ${sent} aircraft sent at ships lost in ${LOOK_BACK_DAYS} days (${LOSS_SHARE * 100}% of ${LEAST_SENT} wanted), ${Math.round(green * 100)}% in squadrons of new crews (${GREEN_SHARE * 100}% wanted), the enemy inside the line at ${landings.join(', ') || 'nowhere'}`)
+  console.log(`  Kamikaze attacks: ${gone} of ${sent} aircraft sent at ships lost in ${LOOK_BACK_DAYS} days (${LOSS_SHARE * 100}% of ${LEAST_SENT} wanted), ${Math.round(green * 100)}% in squadrons of new crews (${GREEN_SHARE * 100}% wanted), the enemy inside the line at ${landings.join(', ') || 'nowhere'}`)
   const special = state.special
   if (special?.proposed === undefined) return
   console.log(`    proposed ${formatTime(special.proposed).split(',')[0]} for ${special.proposedFor}${special.met === undefined ? '' : `, first met ${formatTime(special.met).split(',')[0]}`}; ${Object.entries(special.ledger).map(([what, count]) => `${what} ${count}`).join(', ')}`)

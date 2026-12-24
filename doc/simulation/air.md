@@ -501,7 +501,7 @@ Not built in it:
 
 The user approved this section's four parts on 24 December 2026 ("Yes, please do that"): send what the target needs; lose
 aircraft and crews in operations; put fighters over convoys; and find why bypassed fields still flew in force. The figures
-and the ways of doing it are Claude's calls. Special attack is apart from it.
+and the ways of doing it are Claude's calls. Kamikaze attacks are apart from it.
 
 ### What a target is worth sending
 
@@ -739,18 +739,18 @@ have left. One whose men are all in the war already, shipped elsewhere, does not
 The rates, the days and every later type's figures are from memory: UNSURE, and listed in
 `doc/data/sources.md`.
 
-## Special attack (24 December 2026)
+## Kamikaze attacks (24 December 2026)
 
 Aircraft flown into ships on purpose, by the design in `doc/kamikaze-design.md`, whose "As built" says where this differs and
 what the user decided. Who may do it is data (`src/data/specialAttack/`, Japan's navy only); when is the state of the war
-(`doc/ai.md`, "Special attack").
+(`doc/ai.md`, "Kamikaze attacks").
 
 - **Ordering.** A part of a strike or of a raid on ships in harbour can be `special`, and the flight's `approach` high or low
-  (`OrderStrike`, `OrderBaseAttack`). It is refused unless special attack is authorised, and for a type with neither a bomb, a
+  (`OrderStrike`, `OrderBaseAttack`). It is refused unless kamikaze attacks are authorised, and for a type with neither a bomb, a
   recorded special load nor a piloted bomb.
 - **Reach** (`specialReach`): four fifths of the type's range, since it needs petrol one way. Its escorts go only as far as their radius.
   A flight that finds nothing turns for home, and one past its petrol is lost in the sea.
-- **Ships met on the way.** A special flight strikes the first ships it sees within reach of its course if they are worth it, which
+- **Ships met on the way.** A kamikaze flight strikes the first ships it sees within reach of its course if they are worth it, which
   is what puts pickets in the way of raids.
 - **The ship chosen.** Each is told off for one of those worth most. A crew that turns aside (`TURNS_ASIDE`: half of new ones, a quarter of trained, a tenth of veterans)
   takes the nearest instead, as every one does that fighters have been at.
@@ -767,7 +767,7 @@ what the user decided. Who may do it is data (`src/data/specialAttack/`, Japan's
 - **What it does to a ship** is in `doc/simulation/damage.md`, "Aircraft that crash into ships".
 - **What each side is told.** The attacker counts what its escorts claim, which is more than struck; with no one left to come home it hears nothing
   (the escorts were there to "report on the results", Wikipedia, "Kamikaze"; off Okinawa 2 flights in 100 have none left).
-  The attacked side is told its attackers were suicide aircraft, and the first time that they meant it, and never how
+  The attacked side is told its attackers were kamikazes, and the first time that they meant it, and never how
   Japan stands to it. Both sides' reports count them apart (`detect/afterAction.ts`): those who went in are not among the aircraft lost,
   and an aircraft flown into a ship is not a bomb hit, though it is reckoned as one towards holding her sunk.
 - **The account** (`state.special.ledger`): sorties, expended, returned, struck, close aboard, shot down, claimed, and ships sunk within three
