@@ -56,9 +56,9 @@ import type { LandMask } from './world/landMask.ts'
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
  * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70:
  * special attack, whether Japan has come to it and what it has cost and done, the strikes each side has flown at ships and lost
- * by the day, and aircraft crashing into ships and reported so); a save from another format is refused, not converted.
+ * by the day, and aircraft crashing into ships and reported so; 71: those strikes only at forces with a carrier, for a year and a half); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 70
+export const STATE_FORMAT = 71
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -690,7 +690,7 @@ export interface SimState {
   rebuilt?: Record<string, string>
   /** Special attack: whether the side whose practice has it has come to it (`air/special.ts`). Unset until there is something to keep. */
   special?: SpecialAttack
-  /** The aircraft each side sent against ships and did not get back, by the day their flights ended, for the last half year. */
+  /** The aircraft each side sent against forces with a carrier and did not get back, by the day their flights ended, for the last year and a half (`air/special.ts`). */
   strikeDays: { day: number; side: Side; sent: number; lost: number }[]
   squadrons: Squadron[]
   /** The air units that have come into the theatre during this war, by id (`air/arrivals.ts`). */

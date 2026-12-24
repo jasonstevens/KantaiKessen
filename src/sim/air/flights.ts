@@ -312,7 +312,7 @@ function formUp(state: SimState, world: World, flight: Flight): void {
   flight.phase = 'formingUp'
   flight.phaseEnds = state.time + FORM_UP_SECONDS
   flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
-  strikeSent(state, flight)
+  strikeSent(state, world, flight)
 }
 
 /** A ship has entered port or been abandoned: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */

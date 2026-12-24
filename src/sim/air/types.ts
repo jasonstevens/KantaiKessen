@@ -154,8 +154,8 @@ export interface Flight {
   noDeck?: true
   /** When its fuel is gone. */
   enduranceEnds?: SimTime
-  /** The aircraft of a strike on ships as it left, and those of them flown to crash; kept until it ends. */
-  sent?: { count: number; special: number; released?: number }
+  /** The aircraft of a strike on ships as it left, those of them flown to crash, and whether it went at a force with a carrier; kept until it ends. */
+  sent?: { count: number; special: number; released?: number; carriers?: true }
   /** Still carrying its bombs or torpedoes. */
   armed: boolean
   /** When the other side found it, by radar or by eye. */

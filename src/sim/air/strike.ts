@@ -13,6 +13,7 @@ import { openAirAction } from './action.ts'
 import { noteCutUp } from './effort.ts'
 import { foundBy, watcherOver } from './direction.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
+import { strikeCameTo } from './special.ts'
 import type { AttackKind, AttackSection, Flight } from './types.ts'
 import type { BaseTarget } from '../land/targets.ts'
 
@@ -69,6 +70,7 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
   const sections = targets.length === 0 ? [] : planSections(state, world, flight, false, (kind, nth) => ({ at: releaseTime(began, kind, nth), from: comesInFrom(kind, nth, way, taskForce.heading) }))
   tellOff(state, world, flight, sections, targets, taskForce.id)
   flight.attack = { taskForceId: taskForce.id, began, approach: way, before, sections }
+  strikeCameTo(state, world, flight, taskForce.id)
   flight.phase = 'attacking'
   stepAttack(state, world, flight)
 }

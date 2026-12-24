@@ -1,31 +1,37 @@
 /**
  * Measures how near Japan comes to special attack through a war played without a browser, by more ways of counting than the
- * game's own (`doc/kamikaze-design.md`, 4.1). It measures only: the game's rule is the first of them, and nothing here is read by the game.
+ * game's own (`doc/kamikaze-design.md`, 4.1). It measures only: the game's rule goes by the second of them, and nothing here is read by the game.
  *
- *   node scripts/specialWatch.ts <root> <opening> <seed> <until>
+ *   node scripts/specialWatch.ts <root> <opening> <seed> <until> [saved state] [where to save]
  *   node scripts/specialWatch.ts . 1941-12-08 1 1945-09-02
  *
+ * With a saved state it goes on from there, with no strikes yet on record. With somewhere to save, it stops the day special
+ * attack begins and writes the state as it was at the end of the day before.
+ *
  * `root` is the folder of the game to run, so one copy of this can measure any branch that has special attack. Each month it prints, over the
- * last 180 days, the strike aircraft lost of those sent (a) at ships of any kind, at sea or in harbour, as the rule counts them; (b) at
- * forces with a carrier; (c) at forces with a carrier or six or more destroyers and escorts; the share of the aircraft in
+ * last 180 days, the strike aircraft lost of those sent (a) at ships of any kind, at sea or in harbour; (b) at
+ * forces with a carrier, as the rule counts them; (c) at forces with a carrier or six or more destroyers and escorts; the share of the aircraft in
  * squadrons of new crews; and where the enemy stands inside the inner defences. (b) and (c) go by the force a strike
- * attacked, or the one it was sent at if it never attacked, as that force truly was; ships in harbour are only in (a). The last
- * column is the rule's own count, which (a) should match. It ends with the first day each condition was met, and all three together, by each count.
+ * attacked, or the one it was sent at if it never attacked, as that force truly was; ships in harbour are only in (a). The rule's own
+ * column is the last 180 days that ended within the year in which half were lost, or those to today if there are none. It ends with the first day
+ * each condition was met, and all three together, by each count over the last 180 days, and by the rule with a least number sent of 100 and of 150.
  */
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { ShipType } from '../src/sim/data/schema.ts'
 import type { SpecialCase } from '../src/sim/air/special.ts'
 import type { Flight } from '../src/sim/air/types.ts'
+import type { SimState } from '../src/sim/state.ts'
 
-const [root, opening, seed, until] = process.argv.slice(2)
+const [root, opening, seed, until, saved, save] = process.argv.slice(2)
 const end = Date.parse(until ?? '') / 1000
 if (root === undefined || opening === undefined || Number.isNaN(Number(seed)) || Number.isNaN(end)) {
-  console.error('node scripts/specialWatch.ts <root> <opening> <seed> <until>')
+  console.error('node scripts/specialWatch.ts <root> <opening> <seed> <until> [saved state] [where to save]')
   process.exit(1)
 }
 const from = (path: string): string => pathToFileURL(resolve(root, 'src/sim', path)).href
-const { specialCase, specialPractice, specialSide, GREEN_SHARE, LEAST_SENT, LOOK_BACK_DAYS, LOSS_SHARE } = (await import(from('air/special.ts'))) as typeof import('../src/sim/air/special.ts')
+const { specialCase, specialPractice, specialSide, GREEN_SHARE, LEAST_SENT, LOOK_BACK_DAYS, LOSS_SHARE, REMEMBERED_DAYS } = (await import(from('air/special.ts'))) as typeof import('../src/sim/air/special.ts')
 const { classOf } = (await import(from('logistics/fuel.ts'))) as typeof import('../src/sim/logistics/fuel.ts')
 const { tick } = (await import(from('step.ts'))) as typeof import('../src/sim/step.ts')
 const { createWar } = (await import(from('war/scenario.ts'))) as typeof import('../src/sim/war/scenario.ts')
@@ -41,7 +47,8 @@ const COUNTS = ['a', 'b', 'c'] as const
 type Count = (typeof COUNTS)[number]
 
 const world = loadWorld()
-const state = createWar(world, opening, Number(seed))
+const state = saved === undefined ? createWar(world, opening, Number(seed)) : (JSON.parse(readFileSync(saved, 'utf8')) as SimState)
+if (saved !== undefined) state.strikeDays = []
 const side = specialSide(world.data)
 if (!side) throw new Error('No navy has a practice of special attack.')
 
@@ -74,6 +81,19 @@ function followStrikes(): void {
   }
 }
 
+/** Whether half of so many were lost over any 180 days that ended within the year, as the rule has it but for the number. */
+function failingOf(least: number): boolean {
+  const today = Math.floor(state.time / DAY)
+  for (let last = today; last > today - REMEMBERED_DAYS; last--) {
+    const over = state.strikeDays.filter(each => each.side === side && each.day <= last && each.day > last - LOOK_BACK_DAYS)
+    const sent = over.reduce((sum, each) => sum + each.sent, 0)
+    if (sent >= least && over.reduce((sum, each) => sum + each.lost, 0) / sent >= LOSS_SHARE) return true
+  }
+  return false
+}
+/** The least numbers sent that are compared. */
+const LEASTS = [100, 150] as const
+
 const percent = (share: number): string => `${Math.round(share * 100)}%`
 const within = (of: Count): { sent: number; lost: number } => ended.reduce((sum, each) => (each.counts.includes(of) ? { sent: sum.sent + each.sent, lost: sum.lost + each.lost } : sum), { sent: 0, lost: 0 })
 const shown = ({ sent, lost }: { sent: number; lost: number }): string => `${sent === 0 ? '-' : percent(lost / sent)} of ${sent}`
@@ -96,19 +116,32 @@ function look(print: boolean): void {
     met(`losses (${count})`, failing)
     met(`all three (${count})`, failing && found.newCrews && found.broken)
   }
+  for (const least of LEASTS) {
+    const failing = failingOf(least)
+    met(`losses (the rule, ${least})`, failing)
+    met(`all three (the rule, ${least})`, failing && found.newCrews && found.broken)
+  }
   if (print) line(day(state.time), ...COUNTS.map(count => shown(within(count))), percent(found.green), shown(found), found.landings.join(', ') || 'nowhere')
 }
 
-console.log(`${root}, ${opening}, seed ${seed}. Wanted: ${percent(LOSS_SHARE)} lost of ${LEAST_SENT} or more sent in ${LOOK_BACK_DAYS} days, ${percent(GREEN_SHARE)} new crews, the enemy inside the line.`)
+console.log(`${root}, ${opening}, seed ${seed}. Wanted: ${percent(LOSS_SHARE)} lost of ${LEAST_SENT} or more sent in ${LOOK_BACK_DAYS} days that ended within ${REMEMBERED_DAYS}, ${percent(GREEN_SHARE)} new crews, the enemy inside the line.`)
 line('', '(a) all ships', '(b) carriers', '(c) covered', 'new crews', 'the rule', 'enemy inside at')
 let today = Math.floor(state.time / DAY)
+/** The state in the last minute of a day, and which day. */
+let kept = { day: 0, state: '' }
 while (state.time < end && !state.ended) {
+  if (save !== undefined && kept.day !== today && Math.floor((state.time + 60) / DAY) !== today) kept = { day: today, state: JSON.stringify(state) }
   tick(state, world)
   followStrikes()
+  if (save !== undefined && state.special?.authorised !== undefined) {
+    writeFileSync(save, kept.state)
+    look(true)
+    break
+  }
   if (Math.floor(state.time / DAY) === today) continue
   today = Math.floor(state.time / DAY)
   look(day(state.time).endsWith('-01'))
 }
 look(true)
-for (const what of ['new crews', 'enemy inside the line', ...COUNTS.map(count => `losses (${count})`), ...COUNTS.map(count => `all three (${count})`)]) console.log(`First met, ${what}: ${firstMet.get(what) ?? 'never'}`)
+for (const what of ['new crews', 'enemy inside the line', ...COUNTS.map(count => `losses (${count})`), ...COUNTS.map(count => `all three (${count})`), ...LEASTS.flatMap(least => [`losses (the rule, ${least})`, `all three (the rule, ${least})`])]) console.log(`First met, ${what}: ${firstMet.get(what) ?? 'never'}`)
 if (state.special?.authorised !== undefined) console.log(`Special attack began ${day(state.special.authorised)}.`)

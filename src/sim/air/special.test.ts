@@ -6,7 +6,7 @@ import { type SimState, createState } from '../state.ts'
 import { buildView } from '../view.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { ASK_AGAIN_DAYS, LEAST_SENT, dayOfSpecialAttack, specialPractice } from './special.ts'
+import { ASK_AGAIN_DAYS, LEAST_SENT, dayOfSpecialAttack, specialCase, specialPractice } from './special.ts'
 
 const world = loadWorld()
 const DAY = 86400
@@ -48,16 +48,49 @@ describe('special attack: whether Japan has come to it', () => {
     back.strikeDays[0]!.lost = 60
     expect(proposed(back)).toBe(false)
     const old = ripe('1944-10-20')
-    old.strikeDays[0]!.day -= 200
+    old.strikeDays[0]!.day -= 540
     expect(proposed(old)).toBe(false)
     const skilled = ripe('1944-10-20')
-    skilled.squadrons[1]!.strength = 60
+    skilled.squadrons[1]!.strength = 61
     expect(proposed(skilled)).toBe(false)
     const outside = ripe('1944-10-20')
     outside.bases[0]!.side = 'japan'
     expect(proposed(outside)).toBe(false)
     outside.bases[0]!.ashore = { side: 'allies', troops: [], suppliesTons: 0 } as never
     expect(proposed(outside)).toBe(true)
+  })
+
+  it('remembers for a year the worst 180 days it has had, and says which they were', () => {
+    const state = ripe('1944-10-20')
+    const today = Math.floor(state.time / DAY)
+    // Half a year of cheap strikes since: 250 of 760 lost over the last 180 days, though 110 of 160 in the 180 before 1 May.
+    state.strikeDays = [{ day: today - 172, side: 'japan', sent: 160, lost: 110 }, { day: today - 150, side: 'japan', sent: 600, lost: 140 }]
+    const practice = specialPractice(world.data, state.time)!
+    expect(specialCase(state, world, 'japan', practice)).toMatchObject({ sent: 160, lost: 110, until: today - 151, failing: true })
+    expect(proposed(state)).toBe(true)
+    expect(state.messages.at(-1)!.detail).toContain('Of 160 aircraft sent against carrier forces in the 180 days to 22 May 1944, 110 did not return; 67 in 100')
+    // The last days to hold them ended on the 151st day before; past a year they count no longer.
+    const later = (days: number): boolean => specialCase({ ...state, time: state.time + days * DAY }, world, 'japan', practice).failing
+    expect(later(213)).toBe(true)
+    expect(later(214)).toBe(false)
+  })
+
+  it('cannot come in April 1942, though the enemy is inside the line: few have been sent at carriers and few crews are new', () => {
+    // As two long wars had it then: 12 lost of 23, and 2 in 100 of its aircraft with new crews.
+    const early = (): SimState => {
+      const state = ripe('1942-04-08')
+      state.strikeDays = [{ day: Math.floor(state.time / DAY) - 20, side: 'japan', sent: 23, lost: 12 }]
+      state.squadrons[0]!.strength = 1
+      state.squadrons[1]!.strength = 49
+      return state
+    }
+    expect(proposed(early())).toBe(false)
+    const losses = early()
+    losses.strikeDays[0] = { ...losses.strikeDays[0]!, sent: LEAST_SENT, lost: LEAST_SENT }
+    expect(proposed(losses)).toBe(false)
+    const crews = early()
+    crews.squadrons[0]!.strength = 49
+    expect(proposed(crews)).toBe(false)
   })
 
   it('goes by the state of the war and by no date', () => {

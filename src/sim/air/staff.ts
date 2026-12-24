@@ -368,7 +368,7 @@ function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: r
   const objectives = info.kind === 'base' ? [] : objectivesOfShip(state, world, info.ship.id)
   const score = strikeScore(state, info, objectives, best)
   for (const flight of ours) {
-    if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.parts.some(part => part.special) || flight.target.taskForceId === best.taskForceId) continue
+    if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || isSpecial(flight) || flight.target.taskForceId === best.taskForceId) continue
     const sent = state.contacts.find(contact => contact.side === info.side && contact.taskForceId === flight.target?.taskForceId)
     // Nothing is better than troopships coming for a base of the side's.
     if (sent && info.kind === 'base' && comesToLand(state, world, sent)) continue
@@ -430,9 +430,12 @@ function reachOf(ready: readonly Ready[]): number {
   return 0
 }
 
-/** Sends a field's bombers at the troopships reported coming for one of its side's bases, if they reach them and none of its own are on their way there. True if it did. */
+/** Whether a flight has aircraft that are to be flown into ships. */
+const isSpecial = (flight: Flight): boolean => flight.parts.some(part => part.special)
+
+/** Sends a field's bombers at the troopships reported coming for one of its side's bases, if they reach them and none of its own are on their way there, but for any to be flown into them, which are few. True if it did. */
 function strikeLanding(state: SimState, world: World, home: Home, info: HomeInfo, ready: Ready[], ours: readonly Flight[], contacts: readonly Contact[], enemyFields: readonly Position[]): boolean {
-  const out = new Set(ours.flatMap(flight => (flight.mission === 'strike' && flight.armed && !isHeld(flight) && flight.target?.taskForceId !== undefined ? [flight.target.taskForceId] : [])))
+  const out = new Set(ours.flatMap(flight => (flight.mission === 'strike' && flight.armed && !isHeld(flight) && !isSpecial(flight) && flight.target?.taskForceId !== undefined ? [flight.target.taskForceId] : [])))
   const landings = contacts.filter(contact => !out.has(contact.taskForceId) && strikeScore(state, info, [], contact) > 0 && comesToLand(state, world, contact))
   if (landings.length === 0) return false
   const all = withHeld(state, world, ready, ours, true)
@@ -518,7 +521,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
 
   // A strike on the best report in reach, if it gets there before the sun sets: it may come home in the dark.
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
-  const striking = ours.some(flight => flight.mission === 'strike' && flight.armed && !isHeld(flight))
+  // Nor does it wait for the few sent to be flown into ships.
+  const striking = ours.some(flight => flight.mission === 'strike' && flight.armed && !isHeld(flight) && !isSpecial(flight))
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
   const free = rested(state, world, withHeld(state, world, ready, ours, true))
   const found = bestTarget(state, world, home, info, contacts, enemyFields, free)

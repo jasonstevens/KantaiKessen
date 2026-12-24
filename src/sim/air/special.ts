@@ -1,7 +1,8 @@
 import { insideLine, sideOf, timeOfDate } from '../data/check.ts'
-import type { Aircraft, AircraftRole, Experience, GameData, SpecialAttackPractice } from '../data/schema.ts'
-import type { SimTime } from '../core/clock.ts'
+import type { Aircraft, AircraftRole, Experience, GameData, ShipType, SpecialAttackPractice } from '../data/schema.ts'
+import { type SimTime, formatTime } from '../core/clock.ts'
 import { tell } from '../detect/messages.ts'
+import { classOf } from '../logistics/fuel.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -14,14 +15,16 @@ import type { Flight, Squadron } from './types.ts'
  * Japan's has. No date decides it.
  */
 
-/** Judgement: long enough to hold a lost battle and what followed it (the Philippine Sea was 123 days before the first units were formed). */
+/** Judgement: the losses are counted over so many days on end, long enough to hold a lost battle and what followed it (the Philippine Sea was 123 days before the first units were formed). */
 export const LOOK_BACK_DAYS = 180
+/** The user's call (25 December 2026): any such run of days that ended within this long counts. A navy doesn't forget such a loss because it has since had no one left to send. */
+export const REMEMBERED_DAYS = 365
 /** Judgement: enough sorties to be evidence. */
 export const LEAST_SENT = 150
 /** Judgement, guided by COMINCH P-009, chapter I: 220 of 300 lost on ordinary sorties. Past a half, a crew's second sortie is likelier than not its last. */
 export const LOSS_SHARE = 0.5
-/** Judgement: "many of their best pilots had been killed, and skilled replacements could not be trained fast enough" (Wikipedia, "Kamikaze"). */
-export const GREEN_SHARE = 0.6
+/** The user's call (25 December 2026), first put at 0.6: "many of their best pilots had been killed, and skilled replacements could not be trained fast enough" (Wikipedia, "Kamikaze"). */
+export const GREEN_SHARE = 0.4
 /** Judgement: how long after a refusal the staff may ask again. */
 export const ASK_AGAIN_DAYS = 30
 
@@ -119,8 +122,11 @@ export const TURNS_ASIDE: Record<Experience, number> = { green: 0.5, trained: 0.
 
 /** The three things it hangs on, with their figures (`doc/kamikaze-design.md`, 4.1). */
 export interface SpecialCase {
+  /** Aircraft sent against carrier forces, and those lost, over the 180 days that make the case: the last such days in which it was as bad as this asks, else those to today. */
   sent: number
   lost: number
+  /** The day those days ended, if it was not today. */
+  until?: number
   /** The share of its aircraft in squadrons of new crews. */
   green: number
   /** The bases inside the line the enemy is ashore at or holds, the longest there first. */
@@ -130,16 +136,39 @@ export interface SpecialCase {
   broken: boolean
 }
 
-/** How things stand for a side today, on its own records. */
-export function specialCase(state: SimState, world: World, side: Side, practice: SpecialAttackPractice): SpecialCase {
-  const since = Math.floor(state.time / DAY) - LOOK_BACK_DAYS
+/** The days a side's strikes on carrier forces are kept for: the longest ago a run that still counts can have begun. */
+const KEPT_DAYS = REMEMBERED_DAYS + LOOK_BACK_DAYS
+
+const costly = (sent: number, lost: number): boolean => sent >= LEAST_SENT && lost / sent >= LOSS_SHARE
+
+/** The latest 180 days, of those that ended within the year, in which half of enough were lost; if none, the 180 to today. */
+function lossesOf(state: SimState, side: Side): Pick<SpecialCase, 'lost' | 'sent' | 'until'> {
+  const today = Math.floor(state.time / DAY)
+  const days = state.strikeDays.filter(each => each.side === side && each.day <= today).toSorted((a, b) => a.day - b.day)
+  let first = days.length
+  let last = days.length
   let sent = 0
   let lost = 0
-  for (const each of state.strikeDays) {
-    if (each.side !== side || each.day <= since) continue
-    sent += each.sent
-    lost += each.lost
+  let now: { sent: number; lost: number } | undefined
+  // Back a day at a time: those of the day after leave it, and those of its first day come in.
+  for (let until = today; until > today - REMEMBERED_DAYS; until--) {
+    for (; last > 0 && days[last - 1]!.day > until; last--) {
+      sent -= days[last - 1]!.sent
+      lost -= days[last - 1]!.lost
+    }
+    for (; first > 0 && days[first - 1]!.day > until - LOOK_BACK_DAYS; first--) {
+      sent += days[first - 1]!.sent
+      lost += days[first - 1]!.lost
+    }
+    now ??= { sent, lost }
+    if (costly(sent, lost)) return { sent, lost, ...(until !== today && { until }) }
   }
+  return now ?? { sent: 0, lost: 0 }
+}
+
+/** How things stand for a side today, on its own records. */
+export function specialCase(state: SimState, world: World, side: Side, practice: SpecialAttackPractice): SpecialCase {
+  const losses = lossesOf(state, side)
   let aircraft = 0
   let green = 0
   for (const squadron of state.squadrons) {
@@ -156,18 +185,19 @@ export function specialCase(state: SimState, world: World, side: Side, practice:
     return [{ id: base.id, since: base.side === side ? state.time : base.taken ?? state.time }]
   }).sort((a, b) => a.since - b.since || a.id.localeCompare(b.id)).map(each => each.id)
   const share = aircraft > 0 ? green / aircraft : 0
-  return { sent, lost, green: share, landings, failing: sent >= LEAST_SENT && lost / sent >= LOSS_SHARE, newCrews: share >= GREEN_SHARE, broken: landings.length > 0 }
+  return { ...losses, green: share, landings, failing: costly(losses.sent, losses.lost), newCrews: share >= GREEN_SHARE, broken: landings.length > 0 }
 }
 
 /** The case for it in words: each of the three with its figure. */
 export function caseInWords(world: World, found: SpecialCase, landing: string): string {
-  return `Of ${found.sent} aircraft sent against ships in the last ${LOOK_BACK_DAYS} days, ${found.lost} did not return; ${Math.round(found.green * 100)} in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at ${world.data.bases[landing]?.name ?? landing}.`
+  const when = found.until === undefined ? `in the last ${LOOK_BACK_DAYS} days` : `in the ${LOOK_BACK_DAYS} days to ${formatTime(found.until * DAY).split(',')[0]}`
+  return `Of ${found.sent} aircraft sent against carrier forces ${when}, ${found.lost} did not return; ${Math.round(found.green * 100)} in 100 of our aircraft are in squadrons of new crews; the enemy is ashore at ${world.data.bases[landing]?.name ?? landing}.`
 }
 
 /** Once a day: whether the side that can has come to it, and its staff's proposal. */
 export function dayOfSpecialAttack(state: SimState, world: World): void {
   const day = Math.floor(state.time / DAY)
-  state.strikeDays = state.strikeDays.filter(each => each.day > day - LOOK_BACK_DAYS)
+  state.strikeDays = state.strikeDays.filter(each => each.day > day - KEPT_DAYS)
   const side = specialSide(world.data)
   const practice = specialPractice(world.data, state.time)
   if (!side || !practice) return
@@ -269,25 +299,45 @@ function specialCount(flight: Flight): number {
   return flight.parts.reduce((sum, part) => sum + (part.special ? part.count : 0), 0)
 }
 
-/** A strike on ships has left: what it is, for the account when it ends. */
-export function strikeSent(state: SimState, flight: Flight): void {
+const CARRIERS: ReadonlySet<ShipType> = new Set<ShipType>(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+
+/** Whether a force truly has a carrier of any kind. */
+function carrierForce(state: SimState, world: World, taskForceId: number | undefined): boolean {
+  const force = taskForceId === undefined ? undefined : state.taskForces.find(each => each.id === taskForceId)
+  return force?.shipIds.some(id => {
+    const type = classOf(world.data, id)?.type
+    return type !== undefined && CARRIERS.has(type)
+  }) ?? false
+}
+
+/** A strike on ships has left: what it is and whether it was sent at a carrier force, for the account when it ends. */
+export function strikeSent(state: SimState, world: World, flight: Flight): void {
   if (!againstShips(flight)) return
-  flight.sent = { count: flightCount(flight), special: specialCount(flight) }
+  flight.sent = { count: flightCount(flight), special: specialCount(flight), ...(carrierForce(state, world, flight.target?.taskForceId) && { carriers: true as const }) }
   if (flight.sent.special > 0) specialOf(state).ledger.sorties += flight.sent.special
+}
+
+/** A strike has come to a force and attacks it: it counts by that one, whatever it was sent at. */
+export function strikeCameTo(state: SimState, world: World, flight: Flight, taskForceId: number): void {
+  if (!flight.sent) return
+  if (carrierForce(state, world, taskForceId)) flight.sent.carriers = true
+  else delete flight.sent.carriers
 }
 
 /** A strike on ships is over: `landed` if what is left of it is down again. */
 export function strikeEnded(state: SimState, flight: Flight, landed: boolean): void {
   const sent = flight.sent
   if (!sent) return
-  const day = Math.floor(state.time / DAY)
-  let entry = state.strikeDays.findLast(each => each.day === day && each.side === flight.side)
-  if (!entry) {
-    entry = { day, side: flight.side, sent: 0, lost: 0 }
-    state.strikeDays.push(entry)
+  if (sent.carriers) {
+    const day = Math.floor(state.time / DAY)
+    let entry = state.strikeDays.findLast(each => each.day === day && each.side === flight.side)
+    if (!entry) {
+      entry = { day, side: flight.side, sent: 0, lost: 0 }
+      state.strikeDays.push(entry)
+    }
+    entry.sent += sent.count
+    entry.lost += Math.max(0, sent.count - (landed ? flightCount(flight) : 0))
   }
-  entry.sent += sent.count
-  entry.lost += Math.max(0, sent.count - (landed ? flightCount(flight) : 0))
   if (landed && sent.special > 0) specialOf(state).ledger.returned += Math.max(0, specialCount(flight) - (sent.released ?? 0))
   delete flight.sent
 }
