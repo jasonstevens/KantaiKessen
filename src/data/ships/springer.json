@@ -12,6 +12,12 @@
     "kind": "survived",
     "how": "Transferred to Chile, sold"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-10-18"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Springer (SS-414)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],

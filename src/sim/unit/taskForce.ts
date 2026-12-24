@@ -135,16 +135,25 @@ export interface TaskForce {
   convoy?: { from: string; to: string; back?: boolean; topUp?: true; /** It is in its country's trade (`logistics/trade.ts`): on a voyage with a cargo and back, or light on its way to where one waits. */ trade?: 'cargo' | 'light' }
   /** A convoy making for a port to lie there till a typhoon has passed, or lying there (`ai/weatherAvoid.ts`). */
   sheltering?: { base: string }
-  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is to leave it, and `then` where she goes on to. */
-  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean; leaves?: number; then?: { centre: Position; leaves?: number } }
-  /** When a submarine force last attacked: it is held down for a while after. */
+  /** A submarine force's patrol (`logistics/patrols.ts`). */
+  patrol?: Patrol
+  /** When a submarine force last fired. */
   attackedAt?: number
   /** When a submarine last fired on this force: it is alert for some hours after. */
   submarineAlert?: number
-  /** Submarines: the force that last went by without their getting in on it, and when. */
-  passedBy?: { taskForceId: number; time: number }
-  /** Submarines running under water. */
+  /** Submarines running under water, and how deep: unset, at periscope depth. */
   submerged?: boolean
+  deep?: true
+  /** Submarines on the surface until their batteries have some charge again. */
+  charging?: true
+  /** Submarines kept under until then by an aircraft or a hunt. */
+  keptDown?: SimTime
+  /** Submarines going for a force they know of (`combat/submarineAi.ts`). */
+  approach?: Approach
+  /** Submarines: the forces they have given up on, by id, and until when. */
+  gaveUp?: Record<number, SimTime>
+  /** Submarines being hunted (`combat/submarineHunt.ts`). */
+  hunted?: Hunt
   /** Troops it has been ordered to land at an enemy base. */
   landing?: { base: string }
   /** When it last put men or stores ashore on a beach the enemy's guns there don't cover (`combat/shore.ts`). */
@@ -184,6 +193,77 @@ export interface TaskForce {
   intoWind?: IntoWind
   /** Steering clear of enemy warships its carriers must not come near (`ai/keepClear.ts`): its course and speed in place of its route's, and since when. */
   keepingClear?: { heading: number; speedKnots: number; since: number }
+}
+
+/** What a submarine force is sent for. One per line, in name order. */
+export type PatrolTask =
+  | 'commerce'
+  | 'fleet'
+  | 'lifeguard'
+  | 'supply'
+
+/**
+ * A submarine force's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is
+ * to leave it, and `then` where she goes on to.
+ */
+export interface Patrol {
+  centre: Position
+  radiusNmi: number
+  targets: 'merchants' | 'warships'
+  task?: PatrolTask
+  /** The base she takes stores to, or lies off to pick up airmen. */
+  to?: string
+  /** The two ends of the line she works to and fro, across the way ships pass. */
+  line?: [Position, Position]
+  onStation?: boolean
+  home?: string
+  /** The way by sea from her station home, in nautical miles. */
+  homeNmi?: number
+  sailed?: SimTime
+  /** Air crews she has picked up on lifeguard. */
+  pickedUp?: number
+  /** The stores she has aboard for it, in tons. */
+  stores?: number
+  until?: number
+  back?: boolean
+  leaves?: number
+  then?: { centre: Position; leaves?: number }
+  /** Boats out together: the force of the first of them, by id. */
+  pack?: number
+}
+
+/** A submarine force's approach to an enemy it holds a contact on. */
+export interface Approach {
+  contactId: number
+  began: SimTime
+  /** Closing on it, running round it on the surface to get ahead, or keeping out of sight until dark. */
+  phase: 'ahead' | 'closing' | 'shadowing'
+  /** How long she has held it near enough to plot, in seconds. */
+  plotted: number
+  /** The attacks she has made on it. */
+  attacks: number
+  /** By night: whether she makes it on the surface. */
+  surface?: boolean
+  /** The speed she was ordered before it. */
+  before: number
+}
+
+/** A hunt for a submarine force that has been found. */
+export interface Hunt {
+  side: Side
+  /** The force whose escorts hunt her, or none where a harbour's craft do. */
+  forceId?: number
+  shipIds: string[]
+  /** Small craft hunting with them, and what they have to drop. */
+  craft: number
+  /** Where she was last known to be. */
+  datum: Position
+  next: SimTime
+  passes: number
+  /** Passes on end in which nobody had her. */
+  missed: number
+  /** The passes before it is given up; none for ships sent out to hunt. */
+  limit?: number
 }
 
 /** A force's run into the wind: its route waits for it, unchanged. */

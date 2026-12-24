@@ -1,0 +1,17 @@
+{
+  "name": "Marshall Islands, eastern approaches",
+  "side": "japan",
+  "task": "fleet",
+  "centre": {
+    "lat": 11.5,
+    "lon": 173.5
+  },
+  "radiusNmi": 90,
+  "lane": 60,
+  "line": true,
+  "sources": [
+    "combinedfleet.com, \"Submarines of the Imperial Japanese Navy\" (http://www.combinedfleet.com/ss.htm, read 22 December 2026): boats kept for the fleet, to locate, shadow and attack enemy naval forces, and stationed off bases and across the ways to them.",
+    "Wikipedia, \"6th Fleet (Imperial Japanese Navy)\" (read 22 December 2026): the boats' bases and their stations for the fleet."
+  ],
+  "notes": "The point, the width and the way ships cross it are Claude's judgement. For the fleet: where the enemy's warships lie and pass."
+}

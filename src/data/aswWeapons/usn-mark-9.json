@@ -1,0 +1,24 @@
+{
+  "name": "Mark 9 depth charge",
+  "navy": "unitedStates",
+  "from": "1943-07-01",
+  "kind": "depthCharge",
+  "chargeKg": 91,
+  "sinkMps": 5.8,
+  "depthsM": [
+    15,
+    30,
+    46,
+    61,
+    91,
+    183
+  ],
+  "fullPattern": 9,
+  "sinks": 0.06,
+  "damages": 0.06,
+  "sources": [
+    "NavWeaps, \"United States ASW Weapons\" (http://www.navweaps.com/Weapons/WAMUS_ASW.php, read 24 December 2026): in service 1943, the standard charge late in the war, 14.5 to 22.7 feet a second, set to 300 or 600 feet; near 6 per cent a pattern.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), Figure 14."
+  ],
+  "notes": "The month is judgement."
+}

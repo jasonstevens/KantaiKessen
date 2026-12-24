@@ -144,7 +144,7 @@ export function hourOfFuel(state: SimState, data: GameData): void {
     if (taskForce.disabled?.left !== undefined) continue
     if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, towingKnots(taskForce))
     // A boat under water runs on her battery: she burns the oil that charges it again, taken as what the speed she makes would cost.
-    const knots = taskForce.submerged && isUnderWay(taskForce) ? submergedKnots(data, taskForce) : speedMade(state, data, taskForce)
+    const knots = taskForce.approach ? taskForce.speedKnots : taskForce.submerged && isUnderWay(taskForce) ? submergedKnots(data, taskForce) : speedMade(state, data, taskForce)
     for (const id of taskForce.shipIds) {
       const ship = ships.get(id)
       if (ship) ship.fuelTons = Math.max(0, ship.fuelTons - shipBurn(data, taskForce, id, knots))

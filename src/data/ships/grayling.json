@@ -8,6 +8,12 @@
     "date": "1943-09-09",
     "how": "Lost off Manila around{{cite book"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Grayling (SS-209)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]

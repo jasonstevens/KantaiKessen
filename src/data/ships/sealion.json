@@ -8,6 +8,12 @@
     "date": "1941-12-25",
     "how": "Scuttled at Cavite after being damaged by Japanese aircraft"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Sealion (SS-195)\", and the works it cites: commissioning and fate from the article's summary box."
   ]

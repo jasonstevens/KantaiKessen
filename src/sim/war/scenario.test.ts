@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hourOfPatrols } from '../combat/submarine.ts'
+import { hourOfPatrols } from '../logistics/patrols.ts'
 import { applyCommand } from '../command.ts'
 import { scenarioStart } from '../data/check.ts'
 import { isUnnamed } from '../data/ships.ts'

@@ -8,6 +8,12 @@
     "date": "1943-09-20",
     "how": "Lost with all hands off northern Honshu in September 1943, possibly mined; the day is not known"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Pompano (SS-181)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Wikipedia, \"USS Pompano (SS-181)\": her loss."

@@ -37,16 +37,16 @@ const EARLY_FAILS = 0.1
 const BY_MOUNT_YARDS = 6500
 const BY_MOUNT_SECONDS = 120
 /** A torpedo's exploder arms only after this much of its run. */
-const ARMING_YARDS = 450
+export const ARMING_YARDS = 450
 /**
  * What a ship judges of her target's speed and course before she fires, wrong by up to so much: a share of the speed,
  * and degrees of course. Half as wrong where a radar plot gives them.
  */
-const JUDGED = { day: { speed: 0.2, course: 15 }, night: { speed: 0.35, course: 30 } }
+export const JUDGED = { day: { speed: 0.2, course: 15 }, night: { speed: 0.35, course: 30 } }
 /** A snap shot, at a ship her fire control has no solution on, is this many times as wrong as one well plotted. */
-const SNAP_SHOT = 2.5
+export const SNAP_SHOT = 2.5
 /** Each torpedo wanders off its set course by up to this many degrees. */
-const GYRO_DEGREES = 1
+export const GYRO_DEGREES = 1
 /** Tubes are reloaded this long after firing, where a ship carries reloads. */
 export const RELOAD_SECONDS = 20 * 60
 
@@ -177,7 +177,7 @@ export const tntKg = (torpedo: TorpedoData): number => torpedo.warheadKg * (torp
 /** The chance a torpedo of a type runs as it should and works when it hits, at a time. */
 export function reliability(torpedo: TorpedoData, time: number): number {
   let works = 1 - FAILS
-  for (const fault of torpedo.faults) if (fault.until === undefined || timeOfDate(fault.until) > time) works *= 1 - (fault.share ?? FAULT_FAILS)
+  for (const fault of torpedo.faults) if (fault.effect !== 'circular' && (fault.until === undefined || timeOfDate(fault.until) > time)) works *= 1 - (fault.share ?? FAULT_FAILS)
   return works
 }
 
@@ -188,7 +188,8 @@ export function reliability(torpedo: TorpedoData, time: number): number {
 export function goesOff(torpedo: TorpedoData, time: number, square: number, draughtM: number, random: () => number): boolean {
   if (random() < FAILS) return false
   for (const fault of torpedo.faults) {
-    if (fault.until !== undefined && timeOfDate(fault.until) <= time) continue
+    // One that circles does it as it runs, not as it strikes (`submarineTubes.ts`).
+    if (fault.effect === 'circular' || (fault.until !== undefined && timeOfDate(fault.until) <= time)) continue
     if (fault.effect === 'deep') {
       if (DEEP_M + (random() + random() - 1) * 2 * DEEP_SPREAD_M > STRIKES_ABOVE_KEEL * draughtM) return false
     } else if (random() < (fault.effect === 'contactSquare' ? GLANCING_HIT_FAILS + (SQUARE_HIT_FAILS - GLANCING_HIT_FAILS) * square : fault.effect === 'early' ? EARLY_FAILS : fault.share ?? FAULT_FAILS)) return false
@@ -205,6 +206,8 @@ export interface TorpedoEvent {
   firerId?: string
   /** An air torpedo's flight and section. */
   air?: { flightId: number; section: number }
+  /** The spread it was of, where a submarine fired it. */
+  spread?: number
 }
 
 /** Runs every torpedo on for a number of seconds, and explodes those that meet an enemy hull. */
@@ -213,6 +216,7 @@ export function stepTorpedoes(state: SimState, world: World, targets: ShipState[
   if (state.torpedoes.length === 0) return events
   const kept: typeof state.torpedoes = []
   for (const torpedo of state.torpedoes) {
+    if (torpedo.circles !== undefined) torpedo.course = (torpedo.course + torpedo.circles * seconds + 360) % 360
     const stepNmi = Math.min(torpedo.runLeftNmi, (torpedo.knots * seconds) / 3600)
     const samples = Math.max(1, Math.ceil((stepNmi * METRES_PER_NMI) / 6))
     let struck: ShipState | undefined
@@ -240,7 +244,7 @@ export function stepTorpedoes(state: SimState, world: World, targets: ShipState[
       const data = world.data.torpedoes[torpedo.torpedo]
       // One dropped from the air was tried for its faults as it went in (`air/drop.ts`).
       const works = data !== undefined && torpedo.armsInNmi === undefined && (torpedo.air !== undefined || goesOff(data, state.time, Math.abs(Math.sin(((torpedo.course - (struck.battle?.heading ?? 0)) * Math.PI) / 180)), classOf(world.data, struck.id)?.dimensions.draughtM ?? 5, () => nextRandom(state.random, state.seed, 'torpedo')))
-      events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side, ...(torpedo.air ? { air: torpedo.air } : { firerId: torpedo.firerId }) })
+      events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side, ...(torpedo.air ? { air: torpedo.air } : { firerId: torpedo.firerId }), ...(torpedo.spread !== undefined && { spread: torpedo.spread }) })
       if (works && data) applyTorpedoHit({ state, world }, struck, { along, from: across > 0 ? 'starboard' : 'port', warheadKg: tntKg(data) })
       continue
     }

@@ -17,20 +17,29 @@
   "faults": [
     {
       "fault": "Ran deeper than set",
+      "effect": "deep",
       "until": "1942-08-01"
     },
     {
       "fault": "Mark 6 magnetic exploder fired early or not at all",
+      "effect": "early",
       "until": "1943-06-24"
     },
     {
       "fault": "Contact exploder failed on a square hit",
+      "effect": "contactSquare",
       "until": "1943-09-30"
+    },
+    {
+      "fault": "Ran in a circle",
+      "effect": "circular",
+      "share": 0.0017
     }
   ],
   "sources": [
     "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 21\" Mark 14, Mod 0 507 lb (230 kg) of TNT, Mod 3 668 lb (303 kg) of Torpex; 4,500 yards at 46 knots, 9,000 yards at 31 knots (Mod 0) or 30.5 (Mod 3).",
-    "Wikipedia, \"Mark 14 torpedo\" (read 22 December 2026): the net tests of 20 June 1942 and the Bureau of Ordnance's admission of deep running on 1 August 1942; the order of 24 June 1943 to put the magnetic exploder out of use; the first torpedoes with new contact pistols in September 1943."
+    "Wikipedia, \"Mark 14 torpedo\" (read 22 December 2026): the net tests of 20 June 1942 and the Bureau of Ordnance's admission of deep running on 1 August 1942; the order of 24 June 1943 to put the magnetic exploder out of use; the first torpedoes with new contact pistols in September 1943.",
+    "Frederick J. Milford, \"U.S. Navy Torpedoes, Part Seven\" (The Submarine Review, 1998; https://archive.navalsubleague.org/1998/u-s-navy-torpedoes-part-seven-dr-milford, read 24 December 2026): over 14,000 torpedoes fired in the war, and at least 20 circular runs reported."
   ],
-  "notes": "The warhead is the Mod 3's, the war production, for the whole war: the Mod 0 of the first months carried 230 kg. The last fault ends with September 1943, the article giving no day."
+  "notes": "The warhead is the Mod 3's, the war production, for the whole war: the Mod 0 of the first months carried 230 kg. The last fault ends with September 1943, the article giving no day. The share that circled is 24 reported cases (Wikipedia, \"Mark 14 torpedo\") over 14,000 fired, taken for this type and the other alike."
 }

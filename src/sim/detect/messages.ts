@@ -12,6 +12,7 @@ export const MESSAGE_KINDS = [
   'airUnitArrived',
   'aircraftSighted',
   'airfieldBuilt',
+  'airmenPickedUp',
   'baseBombed',
   'baseCaptured',
   'baseGrown',
@@ -103,7 +104,7 @@ export interface Message {
   planId?: number
   shipId?: string
   estimate?: Estimate
-  by?: 'aircraft' | 'radar' | 'visual'
+  by?: 'aircraft' | 'radar' | 'sound' | 'visual'
   /** How many aircraft, as near as could be told. */
   aircraft?: number
   /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them. */

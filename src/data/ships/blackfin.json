@@ -14,6 +14,12 @@
   "fate": {
     "kind": "survived"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-07-04"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Blackfin (SS-322)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Blackfin (SS-322)\")."

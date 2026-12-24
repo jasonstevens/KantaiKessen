@@ -8,6 +8,12 @@
     "date": "1944-07-04",
     "how": "Lost with all hands in a training dive off Oahu"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS S-28 (SS-133)\", and the works it cites: commissioning and fate from the article's summary box."
   ]

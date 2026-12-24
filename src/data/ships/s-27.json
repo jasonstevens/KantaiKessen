@@ -8,6 +8,12 @@
     "date": "1942-06-19",
     "how": "Wrecked on Amchitka, in the Aleutians; her crew were taken off over the next days"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS S-27 (SS-132)\", and the works it cites: commissioning and fate from the article's summary box."
   ]

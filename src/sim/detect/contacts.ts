@@ -45,7 +45,7 @@ export interface Contact {
   taskForceId: number
   /** The best it has been made out. */
   level: ContactLevel
-  by: 'aircraft' | 'radar' | 'visual'
+  by: 'aircraft' | 'radar' | 'sound' | 'visual'
   firstSeen: SimTime
   lastSeen: SimTime
   /** Whether it is in sight or on a screen now. */
@@ -112,10 +112,26 @@ function radarOf(data: GameData, shipId: string, time: SimTime): number {
   return best
 }
 
+/**
+ * What a submarine sees and hears. Her lookouts found ships at 6 to 9 miles before she had radar, whatever the geometry
+ * allows, and her periscope swept a lane under ten miles wide (`doc/data/sources.md`, "Submarine practice").
+ */
+const BOAT_SEES_NMI = 9
+const PERISCOPE_SEES_NMI = 6
+const PERISCOPE_M = 1.5
+/** How far off she hears a force's screws under water: one ship or a few, and four or more. Judgement: I-11 and I-19 (twice) heard the carriers they went for before they saw them. */
+const HEARS_NMI = { few: 3, many: 6 }
+const MANY_SHIPS = 4
+/** Ships' lookouts sight a submarine on the surface by day no further off than this. Judgement. */
+const BOAT_SEEN_NMI = 8
+
 interface Observer {
   position: Position
   lookoutM: number
   radarNmi: number
+  /** A submarine's lookouts see no further than this, and under water she hears this far; down deep she sees nothing. */
+  seesNmi?: number
+  hears?: true
   /** An aircraft, which sees by its own rule. */
   flight?: Flight
 }
@@ -124,6 +140,11 @@ function observersOf(state: SimState, world: World, side: Side): Observer[] {
   const observers: Observer[] = []
   for (const taskForce of state.taskForces) {
     if (taskForce.side !== side) continue
+    // A boat has only her periscope and what she hears once she is down, and only that when she is deep.
+    if (taskForce.submerged === true) {
+      if (taskForce.shipIds.length > 0) observers.push({ position: taskForce.position, lookoutM: taskForce.deep ? 0 : PERISCOPE_M, radarNmi: 0, seesNmi: taskForce.deep ? 0 : PERISCOPE_SEES_NMI, hears: true })
+      continue
+    }
     let lookoutM = 0
     let radarNmi = 0
     for (const id of taskForce.shipIds) {
@@ -131,7 +152,7 @@ function observersOf(state: SimState, world: World, side: Side): Observer[] {
       if (shipClass) lookoutM = Math.max(lookoutM, lookoutHeightM(shipClass.type))
       radarNmi = Math.max(radarNmi, radarOf(world.data, id, state.time))
     }
-    if (lookoutM > 0) observers.push({ position: taskForce.position, lookoutM, radarNmi })
+    if (lookoutM > 0) observers.push({ position: taskForce.position, lookoutM, radarNmi, ...(taskForce.submerged === false && { seesNmi: BOAT_SEES_NMI }) })
   }
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
@@ -153,7 +174,7 @@ function typesOf(data: GameData, taskForce: TaskForce): Partial<Record<ShipType,
 
 interface Sighting {
   level: ContactLevel
-  by: 'aircraft' | 'radar' | 'visual'
+  by: 'aircraft' | 'radar' | 'sound' | 'visual'
   rangeNmi: number
   flight?: Flight
 }
@@ -162,7 +183,10 @@ interface Sighting {
  * The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. `glow`: it is
  * fighting by night, so its gunfire, searchlights, fires or star shell show from further than its ships would.
  */
-function sight(state: SimState, side: Side, observers: readonly Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
+const UNSEEN = { detected: -1, classified: -1, identified: -1 }
+/** A force no faster than this makes too little noise to be heard. */
+const QUIET_KNOTS = 3
+function sight(state: SimState, data: GameData, side: Side, observers: readonly Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
   let best: Sighting | undefined
   let conditions: { light: ReturnType<typeof lightAt>; weather: ReturnType<typeof weatherAt> } | undefined
   const { lat, lon } = target.position
@@ -175,7 +199,7 @@ function sight(state: SimState, side: Side, observers: readonly Observer[], targ
     if (rangeNmi > FURTHEST_DEGREES * 60) continue
     conditions ??= { light: lightAt(state.time, target.position), weather: weatherAt(state.seed, state.time, target.position) }
     let level: ContactLevel | undefined
-    let by: 'aircraft' | 'radar' | 'visual' = 'visual'
+    let by: Contact['by'] = 'visual'
     if (observer.flight) {
       // From the air a force is seen as far as the air is clear, and its ships told apart from nearer in; never by name.
       const reach = airSightNmi(state, observer.position, observer.flight.mission === 'search' || observer.flight.mission === 'look')
@@ -186,8 +210,9 @@ function sight(state: SimState, side: Side, observers: readonly Observer[], targ
       continue
     }
     // The largest ship is seen first; every type present can be told once any is.
+    const looks = rangeNmi <= (observer.seesNmi ?? Infinity) && (target.submerged === undefined || rangeNmi <= BOAT_SEEN_NMI)
     for (const type of types) {
-      const ranges = sightingRanges(observer.lookoutM, side, type, conditions.light, conditions.weather)
+      const ranges = !looks ? UNSEEN : sightingRanges(observer.lookoutM, side, type, conditions.light, conditions.weather)
       const seen: ContactLevel | undefined = rangeNmi <= ranges.identified ? 'identified' : rangeNmi <= ranges.classified ? 'classified' : rangeNmi <= ranges.detected ? 'detected' : undefined
       if (seen && (!level || LEVEL_RANK[seen] > LEVEL_RANK[level])) level = seen
       if (!level && observer.radarNmi > 0 && rangeNmi <= radarRangeNmi(observer.radarNmi, type)) {
@@ -195,7 +220,11 @@ function sight(state: SimState, side: Side, observers: readonly Observer[], targ
         by = 'radar'
       }
     }
-    if (!level && conditions.light.daylight < 0.5 && rangeNmi <= Math.min(GLOW_NMI, conditions.weather.visibilityNmi) && glow()) level = 'detected'
+    if (!level && observer.hears && target.submerged !== true && rangeNmi <= (target.shipIds.length >= MANY_SHIPS ? HEARS_NMI.many : HEARS_NMI.few) && speedMade(state, data, target) > QUIET_KNOTS) {
+      level = 'detected'
+      by = 'sound'
+    }
+    if (!level && observer.lookoutM > 0 && looks && conditions.light.daylight < 0.5 && rangeNmi <= Math.min(GLOW_NMI, conditions.weather.visibilityNmi) && glow()) level = 'detected'
     if (level && (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level] || (level === best.level && rangeNmi < best.rangeNmi))) best = { level, by, rangeNmi }
   }
   return best
@@ -207,6 +236,19 @@ function estimateOf(state: SimState, world: World, target: TaskForce, level: Con
   // Hull down or a blur on a screen: the count is a guess, off by up to a third.
   const guess = Math.round(target.shipIds.length * (0.67 + 0.66 * nextRandom(state.random, state.seed, 'detect')))
   return { count: Math.max(1, guess) }
+}
+
+/** An aircraft of a side's on patrol against submarines has come on boats of the enemy's: reported where they were (`air/antiSubmarine.ts`). */
+export function reportBoats(state: SimState, side: Side, boats: TaskForce): void {
+  const known = state.contacts.find(contact => contact.side === side && contact.taskForceId === boats.id)
+  const estimate: Estimate = { count: boats.shipIds.length, types: { submarine: boats.shipIds.length } }
+  if (known) {
+    Object.assign(known, { lastSeen: state.time, position: { ...boats.position }, estimate, ...(known.level === 'detected' && { level: 'classified', by: 'aircraft' }) })
+    return
+  }
+  const contact: Contact = { id: state.nextId++, side, taskForceId: boats.id, level: 'classified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: false, position: { ...boats.position }, estimate }
+  state.contacts.push(contact)
+  tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: { ...contact.position }, estimate, by: 'aircraft' })
 }
 
 /** Works out what each side sights of the other, and keeps its contacts. */
@@ -223,7 +265,7 @@ export function detect(state: SimState, world: World): void {
       if (types.length === 0) continue
       let glows: boolean | undefined
       const glow = (): boolean => (glows ??= glowing(state, target.shipIds.flatMap(id => ships.get(id) ?? []), target.position))
-      const sighting = sight(state, side, observers, target, types, glow)
+      const sighting = sight(state, world.data, side, observers, target, types, glow)
       if (!sighting) continue
       let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       // An aircraft's report is out by its own navigation as well: more the further it has flown.

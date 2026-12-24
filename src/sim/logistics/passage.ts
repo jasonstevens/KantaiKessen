@@ -1,3 +1,4 @@
+import { REFIT } from '../combat/submarine.ts'
 import { damageActive } from '../combat/damage.ts'
 import { GIRDER_CUT, girderGone } from '../combat/damage/girder.ts'
 import { repairBill } from '../combat/damage/repair.ts'
@@ -279,10 +280,16 @@ export function mendsIn(state: SimState, world: World, ship: ShipState, baseId: 
 
 /**
  * Whether a laid-up ship can be got to sea at once from a port that is falling, and gets her ready to: the yard has only
- * begun on her patch, she isn't in dock, and she can still steam. She goes with her holes as they are.
+ * begun on her patch, she isn't in dock, and she can still steam. She goes with her holes as they are. A submarine refitting
+ * after a patrol has nothing wrong with her and goes too.
  */
 export function leavesAsSheIs(state: SimState, world: World, ship: ShipState): boolean {
   const { repair, base } = ship
+  if (!repair && !ship.refitting && !ship.rebuilding && (ship.passage?.before.why ?? ship.laidUp?.why) === REFIT) {
+    delete ship.laidUp
+    delete ship.passage
+    return true
+  }
   if (!ship.laidUp || !repair || base === undefined || ship.refitting || ship.rebuilding || ship.settled) return false
   const model = modelOf(world.data, ship.id)?.model
   const { damage } = repair

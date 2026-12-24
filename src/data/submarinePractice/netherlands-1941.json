@@ -1,0 +1,28 @@
+{
+  "navy": "netherlands",
+  "tasks": {
+    "commerce": 1,
+    "fleet": 0
+  },
+  "salvo": {
+    "capital": 6,
+    "cruiser": 4,
+    "escort": 2,
+    "merchant": 4
+  },
+  "merchantsWhenAfterWarships": "always",
+  "nightSurface": 0.4,
+  "endAround": false,
+  "daySubmergedWithinNmi": 300,
+  "packSize": 1,
+  "lifeguard": false,
+  "airWarning": false,
+  "patrolDays": 60,
+  "refitDays": 21,
+  "plot": false,
+  "from": "1941-12-07",
+  "sources": [
+    "Wikipedia, \"Allied submarines in the Pacific War\" (read 22 December 2026): British flotillas from Ceylon, and Dutch boats from the East Indies and then with them; nothing of their practice."
+  ],
+  "notes": "All of it is Claude's judgement."
+}

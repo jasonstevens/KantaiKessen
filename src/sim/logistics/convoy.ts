@@ -15,6 +15,7 @@ import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
 import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
+import { endPatrol } from './patrols.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
 import { OFF_BASE_NMI, capacityOf, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { lieInPort } from './turning.ts'
@@ -235,6 +236,7 @@ export function berth(state: SimState, world: World, taskForce: TaskForce, base:
     }
     ship.base = base.id
     dock(state, world, ship, base.id)
+    if (taskForce.submerged !== undefined) endPatrol(state, world, ship, base)
   }
   if (gone.size > 0) {
     state.ships = state.ships.filter(ship => !gone.has(ship.id))
@@ -413,7 +415,10 @@ export function dayOfConvoys(state: SimState, world: World): void {
           return each.type === type && shipClass !== undefined && rangeNmi(shipClass, each.ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
         })).slice(0, most).map(each => each.ship)
         // With none to be had and danger on the way it waits, but not for long, nor where the want is great.
-        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < best.practice.waitsForEscortDays * 86_400) continue
+        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < best.practice.waitsForEscortDays * 86_400) {
+          best.from.wantsEscorts = state.time
+          continue
+        }
         escorts.push(...carrierWith(best.practice, best.ships, fit))
         const amount = best.ships * best.each
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {

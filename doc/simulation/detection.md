@@ -16,6 +16,10 @@
 
 ## As built
 
+- **Submarines (24 December 2026).** On the surface a boat's lookouts see no further than 9 miles and ships see her no further than 8 by day. At
+  periscope depth she sees 6. Below she hears a force making more than 3 knots at 3 miles, or 6 if it has four ships or more, and it is
+  `detected` by `sound`. Under water she is not sighted; an escort finds her by its sonar (`submarines.md`).
+
 Ships and bases sight ships; aircraft, submarines and intelligence come with their steps (`doc/build-order.md`).
 
 - **When.** Every five minutes of the war each side's task forces and bases look for the other's task forces

@@ -15,6 +15,12 @@
     "kind": "survived",
     "how": "Transferred to Turkey *Transferred to United States 1975 *Sold for scrap"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-08-28"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Blueback (SS-326)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Blueback (SS-326)\")."

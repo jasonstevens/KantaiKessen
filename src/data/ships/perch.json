@@ -8,6 +8,12 @@
     "date": "1942-03-03",
     "how": "Scuttled in the Java Sea after being damaged by Japanese destroyers; wreck illegally scrapped"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Perch (SS-176)\", and the works it cites: commissioning and fate from the article's summary box."
   ]
