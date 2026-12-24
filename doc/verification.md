@@ -2269,6 +2269,133 @@ sources (334.5 miles, 96 of it track) than the design had it. `scripts/fightBenc
 
 Processor time for `scripts/headless.ts`, seed 1, the mean of three each: 4 days from December 1941 29.4 seconds before and 27.9 after; 6 days from
 June 1942 29.7 and 30.0. The 150-day wars took 613 to 661 seconds before and 601 to 645 after. The marches cost nothing that shows.
+### What the air forces send and lose (24 December 2026)
+
+Before and after `doc/simulation/air.md`, "Air operations: what is sent, lost and kept back", from main at `5034e532`. Recorded: Japanese merchantmen of 500 tons and over sunk by
+aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was not found recorded by half year. Two and three seeds show faults, not balance.
+
+**December 1941, 150 days, seeds 1; 2; 3 (the second half ends on 7 May 1942)**
+
+| | Before | After | Recorded |
+| --- | --- | --- | --- |
+| Allies, December 1941: aircraft sent at ships | 2,562; 3,167; 2,620 | 776; 947; 846 |  |
+| Allies, December 1941: aircraft in a strike | 12; 14; 14 | 12; 12; 13 |  |
+| Allies, December 1941: lost of those sent, and to fighters, guns, other | 3% (3, 0, 0); 2% (2, 0, 0); 5% (5, 0, 0) | 3% (2, 0, 1); 3% (2, 0, 0); 4% (4, 0, 0) |  |
+| Allies, December 1941: aircraft sent on raids on fields | 811; 961; 824 | 336; 251; 304 |  |
+| Allies, December 1941: the other side's merchantmen sunk by air: ships, thousand tons | 10, 53; 14, 72; 9, 46 | 5, 26; 9, 46; 5, 26 | 3, 17 |
+| Allies, December 1941: warships sunk by air | 0; 2; 2 | 1; 0; 1 |  |
+| Allies, January to June 1942: aircraft sent at ships | 9,959; 8,872; 9,441 | 753; 1,328; 1,339 |  |
+| Allies, January to June 1942: aircraft in a strike | 18; 17; 15 | 9; 11; 11 |  |
+| Allies, January to June 1942: lost of those sent, and to fighters, guns, other | 1% (1, 0, 0); 1% (1, 0, 0); 1% (1, 0, 0) | 2% (1, 0, 0); 3% (2, 1, 1); 2% (2, 0, 0) |  |
+| Allies, January to June 1942: aircraft sent on raids on fields | 4,280; 2,768; 3,280 | 262; 615; 387 |  |
+| Allies, January to June 1942: the other side's merchantmen sunk by air: ships, thousand tons | 57, 288; 53, 284; 68, 346 | 11, 63; 5, 26; 10, 49 | 12, 72 |
+| Allies, January to June 1942: warships sunk by air | 4; 9; 4 | 0; 3; 5 |  |
+| Japan, December 1941: aircraft sent at ships | 4,288; 3,757; 3,778 | 1,337; 1,199; 1,186 |  |
+| Japan, December 1941: aircraft in a strike | 21; 27; 23 | 12; 12; 12 |  |
+| Japan, December 1941: lost of those sent, and to fighters, guns, other | 1% (1, 0, 0); 1% (1, 0, 0); 1% (1, 0, 0) | 3% (1, 1, 1); 3% (1, 0, 1); 3% (1, 0, 1) |  |
+| Japan, December 1941: aircraft sent on raids on fields | 4,345; 4,417; 4,273 | 2,563; 2,442; 2,549 |  |
+| Japan, December 1941: the other side's merchantmen sunk by air: ships, thousand tons | 15, 43; 13, 39; 12, 46 | 5, 18; 6, 18; 5, 20 |  |
+| Japan, December 1941: warships sunk by air | 11; 4; 12 | 2; 5; 5 |  |
+| Japan, January to June 1942: aircraft sent at ships | 12,841; 10,641; 10,500 | 3,912; 3,124; 3,353 |  |
+| Japan, January to June 1942: aircraft in a strike | 14; 14; 15 | 8; 9; 9 |  |
+| Japan, January to June 1942: lost of those sent, and to fighters, guns, other | 2% (2, 0, 0); 3% (3, 0, 0); 3% (2, 1, 0) | 2% (1, 1, 0); 3% (2, 1, 0); 4% (3, 1, 1) |  |
+| Japan, January to June 1942: aircraft sent on raids on fields | 13,796; 16,302; 15,799 | 5,257; 8,343; 5,995 |  |
+| Japan, January to June 1942: the other side's merchantmen sunk by air: ships, thousand tons | 58, 202; 40, 146; 42, 170 | 27, 118; 15, 62; 33, 126 |  |
+| Japan, January to June 1942: warships sunk by air | 17; 9; 15 | 9; 2; 6 |  |
+
+**June 1942 to the end of 1944, seeds 1; 2**
+
+| | Before | After | Recorded |
+| --- | --- | --- | --- |
+| Allies, July to December 1942: aircraft sent at ships | 6,869; 7,494 | 2,919; 2,070 |  |
+| Allies, July to December 1942: aircraft in a strike | 26; 27 | 14; 14 |  |
+| Allies, July to December 1942: lost of those sent, and to fighters, guns, other | 1% (1, 0, 0); 1% (1, 0, 0) | 3% (2, 0, 0); 3% (2, 0, 0) |  |
+| Allies, July to December 1942: aircraft sent on raids on fields | 24,652; 25,312 | 4,647; 3,854 |  |
+| Allies, July to December 1942: the other side's merchantmen sunk by air: ships, thousand tons | 33, 179; 34, 173 | 18, 98; 16, 82 | 34, 194 |
+| Allies, July to December 1942: warships sunk by air | 7; 9 | 2; 5 |  |
+| Allies, January to June 1943: aircraft sent at ships | 30,356; 20,949 | 5,288; 4,834 |  |
+| Allies, January to June 1943: aircraft in a strike | 38; 40 | 14; 15 |  |
+| Allies, January to June 1943: lost of those sent, and to fighters, guns, other | 1% (1, 0, 0); 1% (1, 0, 0) | 4% (3, 0, 0); 4% (4, 0, 0) |  |
+| Allies, January to June 1943: aircraft sent on raids on fields | 50,608; 52,554 | 7,222; 9,012 |  |
+| Allies, January to June 1943: the other side's merchantmen sunk by air: ships, thousand tons | 103, 481; 78, 372 | 20, 103; 23, 120 | 34, 140 |
+| Allies, January to June 1943: warships sunk by air | 26; 3 | 8; 1 |  |
+| Allies, July to December 1943: aircraft sent at ships | 33,447; 41,879 | 8,591; 10,050 |  |
+| Allies, July to December 1943: aircraft in a strike | 45; 37 | 17; 20 |  |
+| Allies, July to December 1943: lost of those sent, and to fighters, guns, other | 0% (0, 0, 0); 0% (0, 0, 0) | 4% (4, 0, 0); 1% (1, 0, 0) |  |
+| Allies, July to December 1943: aircraft sent on raids on fields | 67,333; 60,011 | 21,060; 25,167 |  |
+| Allies, July to December 1943: the other side's merchantmen sunk by air: ships, thousand tons | 117, 557; 132, 604 | 54, 258; 54, 266 | 59, 181 |
+| Allies, July to December 1943: warships sunk by air | 28; 34 | 14; 6 |  |
+| Allies, January to June 1944: aircraft sent at ships | 29,138; 23,490 | 6,921; 9,244 |  |
+| Allies, January to June 1944: aircraft in a strike | 39; 29 | 15; 17 |  |
+| Allies, January to June 1944: lost of those sent, and to fighters, guns, other | 0% (0, 0, 0); 1% (1, 0, 0) | 2% (1, 0, 0); 2% (1, 0, 1) |  |
+| Allies, January to June 1944: aircraft sent on raids on fields | 75,265; 50,438 | 27,827; 29,399 |  |
+| Allies, January to June 1944: the other side's merchantmen sunk by air: ships, thousand tons | 96, 494; 112, 553 | 49, 234; 53, 248 | 151, 566 |
+| Allies, January to June 1944: warships sunk by air | 32; 11 | 9; 17 |  |
+| Allies, July to December 1944: aircraft sent at ships | 24,646; 13,456 | 4,386; 5,654 |  |
+| Allies, July to December 1944: aircraft in a strike | 31; 29 | 13; 14 |  |
+| Allies, July to December 1944: lost of those sent, and to fighters, guns, other | 0% (0, 0, 0); 1% (1, 0, 0) | 2% (1, 0, 1); 3% (2, 0, 0) |  |
+| Allies, July to December 1944: aircraft sent on raids on fields | 93,473; 56,829 | 28,222; 32,023 |  |
+| Allies, July to December 1944: the other side's merchantmen sunk by air: ships, thousand tons | 81, 359; 66, 327 | 44, 205; 59, 299 | 204, 713 |
+| Allies, July to December 1944: warships sunk by air | 27; 16 | 13; 16 |  |
+| Japan, July to December 1942: aircraft sent at ships | 4,949; 3,203 | 2,252; 2,372 |  |
+| Japan, July to December 1942: aircraft in a strike | 17; 17 | 14; 13 |  |
+| Japan, July to December 1942: lost of those sent, and to fighters, guns, other | 13% (12, 1, 0); 10% (9, 1, 0) | 17% (13, 2, 2); 12% (9, 2, 1) |  |
+| Japan, July to December 1942: aircraft sent on raids on fields | 16,160; 17,045 | 6,338; 6,792 |  |
+| Japan, July to December 1942: the other side's merchantmen sunk by air: ships, thousand tons | 20, 85; 27, 146 | 11, 53; 17, 147 |  |
+| Japan, July to December 1942: warships sunk by air | 1; 2 | 1; 1 |  |
+| Japan, January to June 1943: aircraft sent at ships | 4,554; 3,439 | 3,648; 2,760 |  |
+| Japan, January to June 1943: aircraft in a strike | 10; 9 | 13; 10 |  |
+| Japan, January to June 1943: lost of those sent, and to fighters, guns, other | 27% (26, 0, 0); 31% (29, 1, 0) | 15% (13, 1, 0); 22% (20, 1, 1) |  |
+| Japan, January to June 1943: aircraft sent on raids on fields | 7,485; 5,374 | 7,118; 4,202 |  |
+| Japan, January to June 1943: the other side's merchantmen sunk by air: ships, thousand tons | 21, 82; 18, 151 | 20, 158; 15, 84 |  |
+| Japan, January to June 1943: warships sunk by air | 2; 1 | 4; 1 |  |
+| Japan, July to December 1943: aircraft sent at ships | 5,189; 3,811 | 3,848; 2,562 |  |
+| Japan, July to December 1943: aircraft in a strike | 11; 10 | 11; 8 |  |
+| Japan, July to December 1943: lost of those sent, and to fighters, guns, other | 23% (21, 2, 0); 32% (30, 2, 0) | 20% (17, 2, 1); 31% (25, 4, 3) |  |
+| Japan, July to December 1943: aircraft sent on raids on fields | 3,525; 6,808 | 5,312; 2,292 |  |
+| Japan, July to December 1943: the other side's merchantmen sunk by air: ships, thousand tons | 17, 81; 18, 95 | 10, 48; 4, 22 |  |
+| Japan, July to December 1943: warships sunk by air | 0; 1 | 2; 3 |  |
+| Japan, January to June 1944: aircraft sent at ships | 6,184; 13,202 | 5,441; 6,210 |  |
+| Japan, January to June 1944: aircraft in a strike | 13; 15 | 12; 10 |  |
+| Japan, January to June 1944: lost of those sent, and to fighters, guns, other | 15% (14, 1, 0); 8% (6, 2, 0) | 23% (20, 3, 1); 20% (15, 3, 1) |  |
+| Japan, January to June 1944: aircraft sent on raids on fields | 4,176; 12,673 | 5,403; 1,274 |  |
+| Japan, January to June 1944: the other side's merchantmen sunk by air: ships, thousand tons | 22, 124; 59, 255 | 26, 133; 14, 60 |  |
+| Japan, January to June 1944: warships sunk by air | 4; 6 | 6; 3 |  |
+| Japan, July to December 1944: aircraft sent at ships | 3,191; 17,785 | 5,357; 5,616 |  |
+| Japan, July to December 1944: aircraft in a strike | 10; 17 | 10; 11 |  |
+| Japan, July to December 1944: lost of those sent, and to fighters, guns, other | 12% (11, 1, 0); 7% (4, 3, 0) | 13% (10, 3, 1); 18% (13, 3, 1) |  |
+| Japan, July to December 1944: aircraft sent on raids on fields | 2,661; 16,071 | 4,573; 2,194 |  |
+| Japan, July to December 1944: the other side's merchantmen sunk by air: ships, thousand tons | 15, 63; 76, 359 | 23, 120; 22, 115 |  |
+| Japan, July to December 1944: warships sunk by air | 1; 7 | 6; 2 |  |
+
+**Step by step**, December 1941, seed 1, 1 January to 7 May 1942:
+
+| | Before | What the target needs | and losses in operations | and fighters over convoys | and fields cut off | and no bombers without fighters |
+| --- | --- | --- | --- | --- | --- | --- |
+| Allied aircraft sent at ships | 9,959 | 1,579 | 1,431 | 1,057 | 1,387 | 753 |
+| Japanese | 12,841 | 3,095 | 3,257 | 3,700 | 3,588 | 3,912 |
+| Japanese raids on fields, aircraft | 13,796 | 7,379 | 3,405 | 4,539 | 5,044 | 5,257 |
+| Japanese merchantmen sunk by air | 57 | 14 | 13 | 10 | 16 | 11 |
+| Allied | 58 | 26 | 33 | 25 | 25 | 27 |
+| Sorties over convoys and landings, both sides | 1,024 | 997 | 1,054 | 3,620 | 2,303 | 3,015 |
+
+- **A search is not a sortie against the enemy.** As first built, searches used up a bomber's sorties, and Japan's raids fell to 600 aircraft. The steps above are without that fault.
+- **Sixes of bombers without fighters.** With strikes cut to size Japan lost about half of what it sent at ships in the first half of 1943 in seed 1, most of it off Port Moresby. In 60 days from 1 January 1943
+  the rule cut the bombers that went there without fighters from 363 to 130 and all lost on strikes from 295 to 195.
+- **Merchantmen sunk by Allied aircraft** come near the record to the end of 1943, but for the second half of 1942, about half. In 1944 they are a third of it, then a quarter. Before, they were about
+  right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 was not traced.
+- **Japan's crews.** Green among those of its bombers and fighters: 42 and 50 in a hundred in June 1944 (35 and 44 before), 50 and 51 in December (41 and 44 before). None are green in June 1943.
+- **The condition for special attack** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
+  more than about 3 in 10 are lost after, and at most 57 in a hundred crews are green.
+- **Processor time**: the June wars take 4,592 and 4,753 seconds for 5,897 and 5,661 before. The December ones 675, 614 and 619 for 873, 816 and 563.
+
+**The older carrier benches**, 30 seeds, sunk in so many of a hundred, before and after: Neosho 100, 97; Shoho 83, 93; Lexington 33, 20; Yorktown at the Coral Sea 10, 7; Ryujo 90, 67; Yorktown at Midway 23,
+33; Enterprise at Santa Cruz 70, 53; Hornet there 10, 3. Japan loses 3.07 and 3.10 carriers at Midway.
+
+*Ryujo* was looked into. Over 210 seeds she sinks in 75 before and 64 after. The first step changes nothing in that bench, not one hit; the second does. In 60 watched seeds as many strikes go,
+and as many aircraft drop at her (56 dive bombers and 20 torpedo planes; 52 and 20 before): only the hits differ, and nothing in how they are scored was changed. The old code with one more random number drawn at the start gives 70. So
+it looks like chance, though 210 seeds don't rule out a few in the hundred.
+
 ### Small warships lost early (23 December 2026)
 
 In wars from 8 December 1941 the Allies lose 15 to 28 destroyers and escorts in the first month. History's ledger has six warships of every kind to
