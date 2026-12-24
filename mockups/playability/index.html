@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kantai Kessen: what gets in the way of playing, and what to do about it</title>
+    <style>
+      /* The page's own look. The game's screens are in frames, each with the game's own stylesheet. */
+      :root { --accent: #d9a441; --pressed-ink: #f3d089; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: #14181b; color: #d5dde3; font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { max-width: 1480px; margin: 0 auto; padding: 24px 20px 90px; }
+      h1 { font-size: 26px; margin: 0 0 6px; }
+      h2 { font-size: 21px; margin: 70px 0 6px; padding-top: 16px; border-top: 1px solid #2c343a; scroll-margin-top: 76px; }
+      h2 .num { display: inline-grid; place-items: center; min-width: 28px; height: 28px; margin-right: 8px; padding: 0 6px; border-radius: 14px; background: #2b3239; color: var(--pressed-ink); font-size: 16px; vertical-align: 1px; }
+      h3 { font-size: 15.5px; margin: 26px 0 4px; color: #e6ebee; scroll-margin-top: 76px; }
+      .prose { max-width: 920px; color: #a9b6c0; }
+      .prose p { margin: 4px 0 12px; }
+      .prose ul, .prose ol { margin: 4px 0 14px; padding-left: 22px; }
+      li { margin: 4px 0; }
+      main b, main strong { color: #d5dde3; font-weight: 600; }
+      .lede { font-size: 16px; color: #bcc7cf; max-width: 920px; }
+      q { color: #d5dde3; quotes: '“' '”'; }
+      .note { max-width: 920px; margin: 14px 0; padding: 10px 14px 10px 16px; background: #1d2327; border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0; color: #b6c1c9; }
+      .note > b:first-child { color: var(--pressed-ink); }
+      .note p { margin: 0 0 8px; }
+      .note p:last-child { margin-bottom: 0; }
+      .note ul, .note ol { margin: 6px 0 6px; padding-left: 20px; }
+      .choice { border-left-color: #7fb6e2; scroll-margin-top: 60px; }
+      .choice > b:first-child { color: #a9d3f3; }
+      .against { border-left-color: #d97a6a; }
+      .against > b:first-child { color: #f0b0a4; }
+      .recommended { color: var(--pressed-ink); font-weight: 600; }
+      table { border-collapse: collapse; margin: 8px 0 16px; font-size: 14px; }
+      th, td { padding: 6px 14px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #262d33; }
+      th { color: #8d9aa4; font-weight: 500; }
+      td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .groups td:nth-child(2) { white-space: nowrap; }
+      .groups td:nth-child(2) a { color: #e6ebee; font-weight: 600; text-decoration: none; }
+      .groups td:nth-child(2) a:hover { text-decoration: underline; }
+      .groups td { color: #a9b6c0; }
+      .size { display: inline-block; padding: 0 8px; border: 1px solid #45525c; border-radius: 10px; color: #c7d6e2; font-size: 12.5px; white-space: nowrap; }
+      .drawn { color: var(--pressed-ink); font-size: 12.5px; white-space: nowrap; }
+      .faults { max-width: 1100px; margin: 8px 0; padding-left: 26px; color: #a9b6c0; columns: 2 420px; column-gap: 40px; }
+      .faults li { break-inside: avoid; margin: 0 0 7px; }
+      .where { color: #6f7c86; font-size: 13px; white-space: nowrap; }
+
+      /* The page's own controls, which are not the game's: plain and blue, so they are never taken for part of a mockup. */
+      .page-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 12px -20px 0; padding: 9px 20px; background: rgba(20, 24, 27, 0.95); border-bottom: 1px solid #2c343a; font-size: 13px; color: #8d9aa4; }
+      .page-bar nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+      .page-bar a, .prose a, .note a { color: #9fc4e2; text-decoration: none; }
+      .page-bar a:hover, .prose a:hover, .note a:hover { text-decoration: underline; }
+      .viewer { margin: 18px 0 8px; }
+      .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 10px; font-size: 13px; color: #8d9aa4; }
+      .pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .pick button { font: 13px system-ui, sans-serif; padding: 3px 11px; color: #c7d6e2; background: #1c2a36; border: 1px solid #35506a; border-radius: 13px; cursor: pointer; }
+      .pick button:hover:enabled { border-color: #6fa5d0; }
+      .pick button[aria-pressed='true'] { background: #2b5378; border-color: #7fb6e2; color: #fff; }
+      .pick button:disabled { opacity: 0.35; cursor: default; }
+      .pick.shows button[aria-pressed='true'] { background: #7a5a1c; border-color: var(--accent); }
+      .open-alone { margin-left: auto; color: #9fc4e2; font-size: 13px; }
+      /* The game's window, at its own size, scaled to the page's width. */
+      .stage { position: relative; overflow: hidden; background: #0b0e10; border: 1px solid #39424a; border-radius: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+      .stage iframe { display: block; border: 0; transform-origin: 0 0; background: #0b0e10; }
+      .tally { margin: 9px 0 0; min-height: 1.5em; font-size: 14px; color: #c7d6e2; font-variant-numeric: tabular-nums; }
+      .tally b { color: var(--pressed-ink); }
+      .caption { margin: 9px 0 0; max-width: 1000px; font-size: 13.5px; color: #a9b6c0; min-height: 4.5em; }
+      .caption b { color: var(--pressed-ink); }
+      .scale-note { color: #6f7c86; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kantai Kessen: what gets in the way of playing, and what to do about it</h1>
+      <p class="lede">
+        For you to choose from, 24 December 2026. Nothing here is built and nothing is approved. Six players went through the game as a
+        person would (the opening hour on each side, carrier and night battles, landings, a war run for months, and a count of every
+        alert), and two checkers then tried to prove each thing they reported wrong. What stood is below, joined into twelve groups by
+        cause and ranked by how much each hurts. The aim is yours: <q>Just want it all to be very natural and easy to figure out how to
+        play</q> and <q>I don't want a lot of games to be too pushy</q>. Nothing here takes depth out of the game; each group is about
+        reaching it.
+      </p>
+      <div class="note">
+        <b>How to read it.</b> The table is the whole of it in a minute. Each of the first eight groups then has working mockups: the
+        game's own screen, frozen from the running game, as it is <b>now</b> and as <b>proposed</b>, at 1440 by 900 and 1100 by 680, on
+        the globe, and on the flat chart where the chart itself changes. Buttons work where the behaviour is the point, and each caption
+        says which. The blue controls above a screen are this page's, not the game's. A blue-edged box is a call that is yours, with
+        what I would do and why. After the groups: the plain faults that need no decision, and what was looked at and left alone.
+      </div>
+
+      <div class="page-bar">
+        <nav>
+          <a href="#groups">The twelve groups</a>
+          <a href="#g1">1 Clock</a>
+          <a href="#g2">2 Who runs what</a>
+          <a href="#g3">3 What happened</a>
+          <a href="#g4">4 Destination</a>
+          <a href="#g5">5 Landings</a>
+          <a href="#g6">6 Bases</a>
+          <a href="#g7">7 Carrier timings</a>
+          <a href="#g8">8 Small windows</a>
+          <a href="#g9to12">9 to 12</a>
+          <a href="#faults">Plain faults</a>
+          <a href="#calls">Your calls</a>
+          <a href="#alone">Left alone</a>
+        </nav>
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="groups">The twelve groups, worst first</h2>
+      <div class="prose">
+        <p>
+          Ranked by how often each bites, how badly, and for how many ways of playing. Size is the building: small is hours, medium a
+          day or two, large more, and most large ones can be built in parts.
+        </p>
+      </div>
+      <table class="groups">
+        <tr><th></th><th>Group</th><th>What is wrong</th><th>How often it bites</th><th>What would change</th><th>Size</th></tr>
+        <tr><td class="n">1</td><td><a href="#g1">The clock and alerts</a><br /><span class="drawn">mockups</span></td><td>The clock stops for things you can do nothing about, and getting it going again is different on every card.</td><td>Every few seconds of every war: 300 to 1,100 stops in thirty days, 39 on the first day of the Allies' December war.</td><td>It stops for what an admiral would be woken for (13 that same day); one event is one card; one “Resume” that puts the clock back at your speed.</td><td><span class="size">large</span></td></tr>
+        <tr><td class="n">2</td><td><a href="#g2">Who runs what</a><br /><span class="drawn">mockups</span></td><td>Nothing says which forces are yours to run, which the staff has, and which nobody is running at all.</td><td>From the first minute. It left a whole fleet idle for a month, carriers with no aircraft up, and forces lying stopped that the staff was thought to have.</td><td>Asked as a war begins and kept in sight; forces with no orders marked and counted; a carrier force says who flies its aircraft; the staff takes all of what it is given.</td><td><span class="size">medium</span></td></tr>
+        <tr><td class="n">3</td><td><a href="#g3">Being told what happened</a><br /><span class="drawn">mockups</span></td><td>After a fight you are told the wrong result, and what matters scrolls out of the log in under two days.</td><td>Every battle and every strike; every sitting longer than two game days.</td><td>One report after each action, saying only what your side could know; a strike says what it hit; a record of losses and gains kept for the whole war.</td><td><span class="size">large</span></td></tr>
+        <tr><td class="n">4</td><td><a href="#g4">Giving a force its destination</a><br /><span class="drawn">mockups</span></td><td>Sending a force anywhere is an unmarked right-click, the place is shown as a latitude and longitude, and a force sent to an enemy base sails onto its guns.</td><td>Every order to every force. It put six carriers three miles off Wake under shore fire.</td><td>A “Set destination” button; places by name; a stop at a safe distance off an enemy base unless told to go in; a word on how long the route lies within reach of enemy bombers.</td><td><span class="size">medium</span></td></tr>
+        <tr><td class="n">5</td><td><a href="#g5">Landings</a><br /><span class="drawn">mockups</span></td><td>A landing by hand is found out by being refused: where the troops and ships are, whether they fit, where the order to land is, and how the fight is going are all somewhere else or nowhere.</td><td>Every landing you plan yourself: about 165 clicks the first time, and men who could not be taken off again.</td><td>The loading form says whether the men fit before you order; arrival is told, with “Land troops” on it; the force's card holds the landing, the orders ashore and “Take the men off”.</td><td><span class="size">large</span></td></tr>
+        <tr><td class="n">6</td><td><a href="#g6">Seeing your bases together</a><br /><span class="drawn">mockups</span></td><td>There is no one place to see your bases, and a base with no ship or aircraft in it cannot be found by name.</td><td>Whenever supply matters or a place is wanted. Finding troops and transports for one landing took 60 clicks and a pencil.</td><td>A “Bases” section in the list, each base one compact row, and a search that finds any place, the enemy's too.</td><td><span class="size">medium</span></td></tr>
+        <tr><td class="n">7</td><td><a href="#g7">Carrier battle timings</a><br /><span class="drawn">mockups</span></td><td>Nothing in a carrier battle has a time on it: when a strike will be ready, when a raid arrives, when a damaged deck works again.</td><td>Every carrier action. In one played, two carriers were lost with armed aircraft still in the hangar.</td><td>Each flight says its next time; a raid's card says when it will be overhead; the deck says when it is free.</td><td><span class="size">medium</span></td></tr>
+        <tr><td class="n">8</td><td><a href="#g8">The top bar and small windows</a><br /><span class="drawn">mockups</span></td><td>The top bar needs 1,477 pixels, so in a smaller window its buttons are off the screen.</td><td>Always at 1100 wide: no Save, Load or Alert settings, and “Start” is below the front page. At 1440 wide Settings is cut off.</td><td>The bar gives way in a narrow window (the seal without the name, shorter speed names) so every button is on screen.</td><td><span class="size">small</span></td></tr>
+        <tr><td class="n">9</td><td><a href="#g9">Crippled ships, tows and repairs</a></td><td>The same question about a crippled ship comes back every six hours, and the staff answers it for you after one game hour without the card saying so.</td><td>Every ship that is stopped by damage; every damaged ship brought into port.</td><td>The card says when the staff will decide; the question is asked again only when something has changed; a port says how long a repair will take before you commit to it.</td><td><span class="size">medium</span></td></tr>
+        <tr><td class="n">10</td><td><a href="#g10">Panels that cover, rows that move</a></td><td>Panels open on top of the thing they are about, and a few buttons shift under the pointer.</td><td>Steadily, in every sitting; worst at 1100 by 680.</td><td>The chart centres what you chose in the part left clear; the log and the card's buttons keep their place.</td><td><span class="size">small to medium</span></td></tr>
+        <tr><td class="n">11</td><td><a href="#g11">Starting a war, and coming back to one</a></td><td>A war opens stopped without saying so, and a loaded war opens zoomed far out at a speed you did not choose.</td><td>Every start and every load.</td><td>The strip says the clock is stopped and how to start it; a war comes back at the place and speed you left it.</td><td><span class="size">small</span></td></tr>
+        <tr><td class="n">12</td><td><a href="#g12">Long lists</a></td><td>By mid-war the forces list is a hundred rows, two-thirds of them submarines; Alert settings is 134 lists, and “Reset” undoes them all without asking.</td><td>From a few weeks into any war; whenever the alerts are tuned.</td><td>Mostly eased by groups 1, 2 and 6. What is left is small: “Reset” asks first; whether the staff's submarines fold into one row is yours to say.</td><td><span class="size">small</span></td></tr>
+      </table>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g1"><span class="num">1</span>The clock and alerts</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> Thirty days of war at “1 hr a second” is twelve minutes of running. As installed it is broken 300 to 1,100 times.
+          Of 92 stops met in three days of play as the Allies, ten were worth stopping for and three could be acted on.
+        </p>
+        <ul>
+          <li><b>Most stops are old news.</b> Seven in ten of the sightings that stop the clock are of a force already seen, lost for a few minutes and found again. The rest are mostly raids already overhead, and single submarines.</li>
+          <li><b>Leaving things to the staff hardly quietens it</b> (1,070 stops to 935): a raid on a base or a sighting counts as yours whoever runs the place.</li>
+          <li><b>Getting going again differs by card.</b> Only a sighting has “Resume”. After a raid, a landing or a battle beginning you must find Space or the speed again. “Slow to 1×” forgets the speed you chose, so the clock crawls until you notice.</li>
+          <li><b>One event comes as several cards</b> (a raid coming in, then its result three minutes later: two stops), four cards show, and the one that stopped the clock can be among those hidden.</li>
+        </ul>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li>
+            <b>The clock stops for:</b> an enemy force of four or more ships, or any with a carrier or battleship, when it is new, when it
+            is first made out to be so, or when found again after a day; an enemy landing on a base of yours; the loss or crippling of
+            a cruiser or larger of yours, whoever runs her; a raid coming in on a force you command while there is still time to act;
+            a force out of fuel; and anything that asks you a question (a ship disabled, a ship running dry, a captain's decision, a
+            battle beginning, the staff advising the fleet to leave).
+          </li>
+          <li><b>Shown as a card, the clock running on:</b> small new contacts, your own landings, raids already overhead, ships hit and sunk.</li>
+          <li><b>In the log only:</b> a contact lost or found again, single aircraft sighted, and what happens at a base whose aircraft the staff is flying.</li>
+          <li>
+            <b>One way to go on.</b> Every card that stopped the clock has “Resume at 1 hr a second”, naming the speed you chose, and
+            Space does the same. A stop or a slow never changes the speed you chose. Nothing is installed as “Slow to 1×”; it stays as
+            one of the four things you can set a kind to.
+          </li>
+          <li><b>One event, one card.</b> The raid's result takes the place of the raid's warning; a ship's hits, crippling and loss are one card; sightings at the same minute are one card.</li>
+          <li><b>The card that stopped the clock is always the lowest, in view.</b> “4 more” opens Messages. Your four actions, the two columns in Alert settings and the bell on each card stay as they are.</li>
+        </ul>
+      </div>
+      <table>
+        <tr><th>Stops in thirty days, with no orders given</th><th class="n">As installed</th><th class="n">Proposed</th><th class="n">Proposed, and arrivals stop it</th></tr>
+        <tr><td>Allies from December 1941</td><td class="n">1,119</td><td class="n">112</td><td class="n">129</td></tr>
+        <tr><td>Japan from December 1941</td><td class="n">506</td><td class="n">28</td><td class="n">43</td></tr>
+        <tr><td>Allies from June 1942</td><td class="n">566</td><td class="n">8</td><td class="n">14</td></tr>
+        <tr><td>Japan from June 1942</td><td class="n">296</td><td class="n">9</td><td class="n">22</td></tr>
+        <tr><td>Allies, January 1944, running the fleet (28 days)</td><td class="n">732</td><td class="n">78</td><td class="n"></td></tr>
+        <tr><td>Japan, January 1944, running the fleet (28 days)</td><td class="n">739</td><td class="n">73</td><td class="n"></td></tr>
+      </table>
+      <div class="prose">
+        <p>
+          A stop here is the clock stopping or dropping to “1 s a second”: either way you must act to get going again. Counted on
+          recorded wars by replaying every message through each set; a second run of two of them agreed. The mockup below
+          plays one recorded day both ways: the messages, their times and what each does to the clock are the recording's own.
+        </p>
+      </div>
+      <div class="viewer" data-viewer="clock"></div>
+      <div class="note choice" id="call-arrivals">
+        <b>Your call: should the clock stop when a force you command arrives?</b>
+        <p>
+          A force that reaches the end of its route lies there until you give it something to do. Today that is a card and no stop,
+          and in play Task Force 16 lay stopped off Pearl Harbor for eleven days unnoticed. Stopping for it adds 0 to 17 stops in
+          thirty days (the last column above); it is the third choice of “Show” over the mockup, so you can feel it on the same day.
+        </p>
+        <ul>
+          <li><span class="recommended">Stop, recommended:</span> an arrival is the one moment a force needs you, and it is few stops.</li>
+          <li><b>Show only:</b> quieter; you would rely on the “Awaiting orders” count of group 2 to catch it.</li>
+        </ul>
+        Only for forces you command. The staff's arrivals never stop the clock either way.
+      </div>
+      <div class="note choice" id="call-hits">
+        <b>Your call: should a hit on a carrier or battleship of yours stop the clock?</b>
+        <p>
+          In the proposed set a ship's loss or crippling stops the clock and a mere hit does not. Play the 8 June 1942 day in the
+          mockup: Enterprise is torpedoed and burning from the afternoon, and the first stop is her scuttling at 20:29, too late to
+          do anything. Counted, stopping for hits on cruisers and larger adds 0 to 7 stops in thirty days.
+        </p>
+        <span class="recommended">Recommended: yes, for carriers and battleships,</span> since a hit is when a choice is still open
+        (turn for home, send cover) and it is rare.
+      </div>
+      <div class="note choice" id="call-leave">
+        <b>Your call: should a card of news leave by itself?</b>
+        <p>
+          Today no card ever leaves: the stack is four cards for as long as you play, over the bottom left of the chart. In the mockup
+          a card that did not stop the clock goes after twenty seconds; it is still in Messages. A card that stopped the clock, or that
+          asks something, never leaves by itself.
+        </p>
+        <span class="recommended">Recommended: yes, twenty seconds.</span> The other way is that they stay until dismissed, as now.
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g2"><span class="num">2</span>Who runs what</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> Whether your staff runs the fleet is one switch of six, “Fleet operations”, at the very foot of the forces list:
+          3,800 pixels down as a war opens. It is off, so warships wait in port for you, and nothing says so. On top of that:
+        </p>
+        <ul>
+          <li><b>Forces with nothing to do look like any other.</b> As Japan on day 31, eleven of fifteen carrier and surface forces were lying stopped with no destination, the six carriers among them. Telling them from the four at work took fifteen clicks.</li>
+          <li><b>A carrier's aircraft are a separate matter that nobody mentions.</b> Every carrier force of yours opens with nobody flying its aircraft and no fighters up, whoever commands it. The only sign is a switch inside “Air operations”.</li>
+          <li><b>Giving the fleet to the staff does not give it the aircraft</b> (a plain fault): the carriers sail under the staff and still fly nothing.</li>
+          <li><b>Forces fall out of the staff's hands without a word</b> (a plain fault): ships that flee a fallen base, that stand by a cripple, or that wait for oil are left as yours with no orders, even with every switch the staff's. Six such forces lay about on 26 April 1942 in one played war.</li>
+        </ul>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li><b>As a war begins,</b> “New war” asks it as a third row: <b>Fleet</b>: “You run it” or “The staff runs it”. “You run it” is chosen to start with, which is how every war opens today.</li>
+          <li><b>In the war,</b> the same two keys stay in sight at the foot of the forces list (and of the rail when the list is folded), with a line saying what the choice means and a way to the other five switches. They and “Fleet operations” are one setting.</li>
+          <li><b>“The staff runs it” means all of it:</b> the staff flies the carriers it sails, and picks up within the hour any force the game itself leaves without orders.</li>
+          <li><b>“Awaiting orders”:</b> a force of yours at sea with nothing to do is marked with its own diamond filled amber, on the chart, in the list and on its card; the count at the head of the list narrows the list to them.</li>
+          <li><b>A force with aircraft says on its card</b> whether any fighters are up and who is flying its aircraft, with the one press that hands them to the staff or takes them back.</li>
+        </ul>
+        <p>
+          One thing this does not do. The carriers lost off Wake in play were not lost for want of a patrol: sent there in eight
+          replays, 16 of 48 carriers were sunk with nobody flying their aircraft, 12 with the staff flying them, 17 with six fighters
+          up from each. What sank them was the slow course inside the reach of Oahu's bombers, which is group 4's business.
+        </p>
+      </div>
+      <div class="viewer" data-viewer="who"></div>
+      <div class="note choice" id="call-air">
+        <b>Your call: who flies a carrier's aircraft as a war opens?</b>
+        <p>
+          Today nobody does until you say, and nothing tells you. You made it a switch on 11 December (<q>Instead of just a checkbox we
+          do do that as a toggle</q>) with one for a whole force (<q>a master toggle: it on or off for the entire fleet</q>); what it
+          starts as was never yours to decide until now.
+        </p>
+        <ul>
+          <li><span class="recommended">A, recommended and drawn:</span> leave it starting as nobody's, and say so on the card with the one press that changes it. Air is the heart of the game, and having the staff launch your aircraft unasked is the pushy way.</li>
+          <li><b>B:</b> your carriers open with the staff flying them, as your bases do. Safer for someone who never opens “Air operations”; the card's line would then read that the staff has them.</li>
+        </ul>
+      </div>
+      <div class="note choice" id="call-stay">
+        <b>Your call: a force you mean to leave where it is.</b>
+        <p>A guardship or a blockade has no destination on purpose, so it would stay marked “Awaiting orders” and counted for good.</p>
+        <ul>
+          <li><span class="recommended">A, recommended:</span> leave that be. It is the interface alone, and play will show whether the count sticks often enough to matter.</li>
+          <li><b>B, the third choice of “Show” above:</b> a “Stay here” button takes such a force out of the count until it is given a destination. It needs a new order in the simulation, and saved games from before it would no longer load.</li>
+        </ul>
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g3"><span class="num">3</span>Being told what happened</h2>
+      <div class="prose">
+        <p><b>Now.</b></p>
+        <ul>
+          <li><b>A night action ends in a burst of wrong claims.</b> In the second night of Guadalcanal as Japan, every message for 75 minutes was about my own ships being hit; then six cards at once claimed both American battleships and all four destroyers sunk. None had sunk. I had lost a battleship, a cruiser and a destroyer.</li>
+          <li><b>Why</b> (two plain faults): every ship of yours that hit the same burning enemy claims her, so one ship is sunk several times over; and a claim is given the type the enemy force has most of, so a carrier hit becomes “a destroyer claimed sunk”. Over a whole war one side had claimed no fleet carrier though it had sunk four, and its staff went on planning against all four.</li>
+          <li><b>A strike says “Claims 3 bomb hits”</b> and never on what. A strike of yours on an enemy base is worded as that base's strike on you (a plain fault).</li>
+          <li><b>The log holds 200 lines for everything:</b> under two days in December 1941, half of it single aircraft sighted. A base taken and lost again had gone from the log before it was looked for.</li>
+        </ul>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li><b>One card when an action ends,</b> with “Report”. The report says only what your side could know: the enemy as your ships made him out; each enemy ship attacked, with the hits claimed and how she looked when last seen; your own losses and damage, which you do know; which way he drew off. A claim is called a claim.</li>
+          <li><b>A claim is one per enemy ship, of the type attacked.</b> Overclaiming stays, as in history (claims ran at two to four times the truth); what goes is one ship sunk six times as the wrong type.</li>
+          <li><b>A strike's report names what it attacked:</b> “3 hits claimed on a carrier, left burning”.</li>
+          <li><b>A “War diary”</b> in Messages keeps the lasting news for the whole war, apart from the latest 200 routine reports: ships lost and crippled, bases taken and lost, landings, and each action's report.</li>
+        </ul>
+      </div>
+      <div class="viewer" data-viewer="told"></div>
+      <div class="note">
+        <b>What the report must not do.</b> It must never give away the truth: no enemy ship is named unless your side had identified
+        her, and nothing is “sunk” that was not seen to sink. The mockup's report is written from the six cards the game showed and the
+        losses its log reported; the hits and times in it are for the picture. A trap for whoever builds it: the simulation itself reads
+        the message log in four places, so messages must keep their kinds and their number or wars play out differently. The build note
+        says where.
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g4"><span class="num">4</span>Giving a force its destination</h2>
+      <div class="prose">
+        <p><b>Now.</b></p>
+        <ul>
+          <li><b>A force is sent somewhere by a right-click on the chart</b>, a two-finger click on a trackpad. The only words for it are a grey line on the card of a force that has no destination. A left click deselects the force instead.</li>
+          <li><b>The destination is shown as a position</b> (“To 34°00′N 132°24′E”) even when it is your own anchorage, and there is no way to look a place up by name.</li>
+          <li><b>A force sent to an enemy base goes onto the base.</b> The Carrier Striking Force, sent to Wake by the card's own advice (“right-click the chart, or a base on it”), ended three miles off under its shore guns.</li>
+          <li><b>Any right-click silently wipes what the force was doing</b>: a landing force right-clicked onto the very island it was bound for lost its order to land.</li>
+          <li><b>“Return to base” leaves the force lying stopped</b> until the next full hour, longer with an enemy near (a plain fault): 50 minutes under air attack, three times out of three.</li>
+        </ul>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li><b>“Set destination”</b> on the card, always there. Pressed, the next click on the chart is the destination, or the base when the click is on one. Esc gives it up. The right-click still works.</li>
+          <li><b>A base is named:</b> “To Hilo”, “To Hashirajima”. Open sea stays a position.</li>
+          <li><b>Sent to an enemy base, a force stops short</b> unless it has troops to land or a bombardment ordered: the card says where it will stop and offers “Go right in”.</li>
+          <li><b>The card says how long the route lies within reach of the enemy's bombers</b>, from the reach the chart already draws, so the price of a slow course is plain when it is chosen.</li>
+          <li><b>A destination no longer cancels a landing or bombardment already ordered for that same place</b>, and “Return to base” turns the force for home at once.</li>
+        </ul>
+      </div>
+      <div class="viewer" data-viewer="dest"></div>
+      <div class="note choice" id="call-standoff">
+        <b>Your call: how far off an enemy base a force stops.</b>
+        <p>
+          The staff's own distances are to hand: it raids from 170 nautical miles with carriers and covers a landing from 25 with other
+          warships (the longest shore gun in the game reaches 24). A force with troops aboard, or ordered to bombard, goes right in as
+          now. Your own bases and the open sea are untouched.
+        </p>
+        <span class="recommended">Recommended: those two, 170 and 25,</span> with “Go right in” one press away, so the stop is never a
+        cage. The mockup draws the 170.
+      </div>
+      <div class="note choice against" id="call-port">
+        <b>Not drawn as settled: going into port by itself. It touches a call of yours.</b>
+        <p>
+          Two players asked that a force arriving off its own port go in without being told, having left forces circling outside for
+          days. On 11 December you said of this: <q>When they reach a destination they have to be manually entered into port. That
+          doesn't seem great ... even if it's just a check with a pop-up</q>, and what was built from it is the “Enter port at …”
+          button on the arrival card: the force is never taken in unasked.
+        </p>
+        <ul>
+          <li><span class="recommended">A, recommended:</span> keep it your choice at arrival, as built. With arrivals stopping the clock (group 1) and “Awaiting orders” (group 2) a force can no longer wait unnoticed.</li>
+          <li><b>B, the third choice of “Show” above:</b> a tick, “Go into port on arrival”, offered when the destination is a base of yours. Still your choice, made when the order is given.</li>
+        </ul>
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g5"><span class="num">5</span>Landings</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> Taking Guadalcanal by hand as the Allies took about 165 clicks: 60 hunting for troops and ships, 20 on refused
+          loads, 30 quietening alerts.
+        </p>
+        <ul>
+          <li><b>The loading form answers only by refusing.</b> Tick more men than the ships hold and the answer is “Order refused: There is room for 3360 men, and those troops are 12000”, with every tick wiped (a plain fault).</li>
+          <li><b>The force arrives and says nothing.</b> If an enemy force is within 50 miles as it arrives, no arrival is ever told (a plain fault). Watchtower lay off Guadalcanal for 37 hours under air attack. The order, “Land troops at …”, is the last thing in the “Orders” sheet.</li>
+          <li><b>Men ashore wait for an order that lives on the enemy base's panel</b>, which cannot be opened while your own force lies on top of it; and they cannot be taken off again at all. 827 men were lost on Tulagi with empty transports lying offshore.</li>
+          <li><b>The fight ashore sends no word:</b> one sentence on the enemy base's panel changes once a day.</li>
+          <li><b>An air attack can push a waiting force off its beach;</b> past ten miles its order to land is dropped without a word, the men still aboard (a plain fault).</li>
+        </ul>
+        <p><b>Proposed.</b></p>
+        <ul>
+          <li><b>The form says whether the men fit as you tick:</b> the room in the ships chosen against the men ticked, and how many more ships would do. It keeps what you entered.</li>
+          <li><b>Arrival is always told,</b> and its card carries “Land troops at …” as an arrival off your own port carries “Enter port at …”.</li>
+          <li><b>The force's card holds the whole landing:</b> the men aboard and what is believed of the enemy there; “Land troops”; the order to the men ashore (attack, hold, leave to the staff); and “Take the men off”, a new order.</li>
+          <li><b>A line each day while a fight lasts,</b> in Messages and the War diary, with both sides' strength as you know it.</li>
+        </ul>
+      </div>
+      <div class="viewer" data-viewer="land"></div>
+      <div class="note">
+        <b>Where the troops and ships are</b> is group 6: the “Bases” section lists every base's men and the transports lying there.
+        <b>Whether a landing will win</b> can only be said as far as your side knows: the believed garrison and how old that belief is
+        are available now, and are on the card above; the staff's fuller weighing of a landing would be a later, larger piece.
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g6"><span class="num">6</span>Seeing your bases together</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> A base's own panel is good. But the Allies have 179 bases, and the list shows only those with ships in port or
+          aircraft. Whether any base is short of oil or supplies can be answered only by opening them one at a time on the globe. Type
+          “Tulagi” or “Johnston” in the search and nothing comes back.
+        </p>
+        <p>
+          <b>Proposed.</b> A “Bases” section in the forces list, closed until wanted like “Outside the theatre”. Each base is one
+          compact row in the list's own style: its name, then oil, supplies, men, room in the transports lying there, and aircraft,
+          each only where there is any. Four keys narrow it: all, those running short (shortest first), those with troops, those with
+          transports. The search finds any base by name, the enemy's too. Choosing a row opens the base's panel, as a row of “Ships in
+          port” does. Everything in it is already known to your side; nothing in the simulation changes.
+        </p>
+      </div>
+      <div class="viewer" data-viewer="bases"></div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g7"><span class="num">7</span>Carrier battle timings</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> In the Eastern Solomons as Japan a raid of 31 aircraft was detected 42 miles off at 05:00. A strike ordered at
+          05:06 read “fuelling and arming”, with no time. The bombs came at 05:18 with armed aircraft in the hangar, and both carriers
+          were abandoned. The choice the battle turned on (get the strike off, or strike it below and put fighters up) could not be
+          made, because nothing says when a deckload will be ready, when a raid will arrive, when squadrons that have landed can fly
+          again, or when a damaged flight deck will work. The game holds every one of those times.
+        </p>
+        <p>
+          <b>Proposed.</b> Each line of “Flights” ends with its next times. A raid's card says when it will be overhead, who saw it
+          (today it names the nearest force as though it were the target), and whether any fighters are up to meet it. The deck says
+          when it is next free. Times are “about”, as an estimate should be.
+        </p>
+      </div>
+      <div class="viewer" data-viewer="times"></div>
+      <div class="note">
+        <b>Not in this group's drawing, and yours to weigh later:</b> a search is flown once, so keeping one up is a fresh order every
+        five hours for each carrier. A “keep this search up” tick would mend it; it needs a change to the simulation's orders and very
+        likely to saved games.
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g8"><span class="num">8</span>The top bar and small windows</h2>
+      <div class="prose">
+        <p>
+          <b>Now.</b> The top bar is one row: the name, the date, the clock's eight keys and ten icon buttons, 1,477 pixels in all. In
+          a window 1440 wide the last button, Settings, is cut off. At 1100 wide the bar ends at “War”: Alert settings, New war, Save,
+          Load, the gallery, the Field Manual and Settings are off the right edge, reached only by scrolling the whole window
+          sideways. The front page at 1100 wide stacks into one column and “Start” is below the window.
+        </p>
+        <p>
+          <b>Proposed.</b> In a window narrower than 1,500 pixels the bar shows the seal without the name; narrower than 1,200 each
+          speed drops its second line and “a second” is said once at the strip's end. Every icon stays an icon and stays in its place
+          in the row. The front page keeps its two columns down to 940 wide. In a wide window nothing changes.
+        </p>
+      </div>
+      <div class="viewer" data-viewer="bar"></div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="g9to12"><span class="num">9 to 12</span>Not drawn: the smaller groups</h2>
+      <div class="prose">
+        <h3 id="g9">9. Crippled ships, tows and repairs</h3>
+        <ul>
+          <li><b>“Ship disabled” is asked again every six hours</b> for as long as she floats, and if you let the clock run the staff answers for you after one game hour, which is one second at “1 hr a second”. The force's card says so; the alert's card does not. That is how Akagi came to be scuttled unasked. <b>Change:</b> the card says “the staff decides at 07:25”; the question returns only when something has changed (a tow has become possible, the enemy is closer).</li>
+          <li><b>Bringing a lightly hit carrier into port put her under repair for six months</b> without a word first. The length is the model's rule and stays; <b>the change</b> is that “Enter port at …” and “Return to base” say how long her repair there would take before you press.</li>
+          <li><b>“Patch her” has nothing to judge it by:</b> the staff already reckons where a ship is best mended and how long each way takes; the port's list could show the same figures.</li>
+          <li><b>A towed cripple brought to her port lies outside it</b> with “She is in tow for port” on her card, waiting for one press. This is the same recorded call as in group 4: nothing goes into port unasked.</li>
+        </ul>
+        <h3 id="g10">10. Panels that cover, and rows that move</h3>
+        <ul>
+          <li>A message clicked in “Messages” centres its place under the Messages panel; “Air operations” opens over the force it is ordering for, and at 1100 by 680 shows a third of itself. <b>Change:</b> the chart centres what was chosen in the part of it left clear, and only when it would otherwise be hidden.</li>
+          <li>“Messages” lies over the foot of a base's panel, so “Form task force” cannot be reached; the alert cards cover the chart's own buttons when the log is open.</li>
+          <li>Two places break your own rule that a switch never moves what is round it: a card's six function buttons shift down when the admiral's line wraps, and the log's filters jump when a filter changes the log's height. They are in the plain faults.</li>
+        </ul>
+        <h3 id="g11">11. Starting a war, and coming back to one</h3>
+        <ul>
+          <li><b>A war opens stopped, and only a red “Stop” says so.</b> Change (drawn under group 1, “As a war opens”): the strip at the foot says the clock is stopped and how to start it, once.</li>
+          <li><b>A loaded war opens on the whole ocean at “1 min a second”</b>, whatever you were doing. Change: it comes back where you were looking, at the speed you last chose, still stopped.</li>
+          <li><b>Nothing says what is going on as a war begins.</b> A few lines on the opening situation would help; they would be history, so the words are yours to choose.</li>
+        </ul>
+        <h3 id="g12">12. Long lists</h3>
+        <ul>
+          <li>By April 1942 the list is about a hundred rows, two-thirds of them submarines one to a row, nearly all the staff's. Whether the staff's submarines fold into one row that opens is a matter of taste, and yours.</li>
+          <li>“Alert settings” is 67 kinds twice over, with no way to set a whole group. With group 1 built it needs opening far less; what remains is that “Reset” puts all 134 back with no question.</li>
+          <li>Saving asks for a name every time and Escape does not close the box.</li>
+        </ul>
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="faults">Plain faults: no decision needed</h2>
+      <div class="prose">
+        <p>
+          Wrong numbers, messages that say the wrong thing, controls that do nothing or break a rule you have already set. Each was
+          checked in the code or by replay. Those marked <span class="where">simulation</span> change how wars play out, so each needs
+          its benches run again; the rest are the screen alone. The build note has the file and line of each.
+        </p>
+      </div>
+      <ol class="faults">
+        <li>Handing a carrier force to the staff (“Fleet operations”, or “Return to base”) does not hand over its aircraft: it flies nothing. <span class="where">simulation</span></li>
+        <li>Ships that flee a fallen base, stand by a cripple or wait for oil are left as yours with no orders, even when the staff has the fleet. <span class="where">simulation</span></li>
+        <li>A force that arrives with an enemy within 50 miles is never said to have arrived. <span class="where">simulation</span></li>
+        <li>“Return to base” leaves the force lying stopped until the next full hour, and longer with an enemy near. <span class="where">simulation</span></li>
+        <li>A force lying idle is warned about fuel only when the oil is already out of reach: at half of one per cent of its tanks, 25 miles from Pearl Harbor. <span class="where">simulation</span></li>
+        <li>After an action every ship of yours that hit the same enemy claims her, so one ship is claimed sunk several times. <span class="where">simulation</span></li>
+        <li>A claim takes the type the enemy force has most of, so carriers and battleships hit become destroyers sunk. <span class="where">simulation</span></li>
+        <li>A landing force pushed more than ten miles off its beach by an air attack has its landing dropped without a word, men still aboard. <span class="where">simulation</span></li>
+        <li>Stores landed beyond a base's room vanish; when a ship of a convoy is sunk, men drown as though destroyers that carried none had been full. <span class="where">simulation</span></li>
+        <li>A force on a covering order reports “reached the end of its route” every hour: 42 times in thirty days for one force. <span class="where">simulation</span></li>
+        <li>Flights stay “fuelling and arming” on a carrier that has been abandoned. <span class="where">simulation</span></li>
+        <li>A force standing by a cripple keeps her name (“Kaga, disabled”) after she has sunk. <span class="where">simulation</span></li>
+        <li>“Ship hit”, “Ship crippled”, “Ship badly damaged” and strike results about a force the staff runs are counted as yours. <span class="where">simulation</span></li>
+        <li>Your strike on an enemy base is worded as that base's own strike (“Takao's strike has attacked”).</li>
+        <li>A bombed, burning ship shows “Hits 0” and “Nothing has happened to her”: bombs are left out of both.</li>
+        <li>The loading form empties itself when an order is refused.</li>
+        <li>“Airfield: Open” on a base that has no airfield.</li>
+        <li>“None of his heavy ships is believed afloat” shows from a war's opening until the clock has run a minute.</li>
+        <li>A lone ship lying stopped shows the speed she was last set as if she were steaming, beside “Best speed 0”.</li>
+        <li>“Found by: Lookouts” for a contact its own card says aircraft found.</li>
+        <li>An air raid's card names the nearest force that saw it as though it were the target.</li>
+        <li>The “Ship disabled” card does not say that the staff decides for you after one game hour.</li>
+        <li>A new war opens with the last war's alert, tip, chart place and speed.</li>
+        <li>“Clock paused” and “Clock slowed to 1×” stay on cards after the clock is running again; “Stop” always reads “paused”.</li>
+        <li>“Transfer” and “Search” vanish from a base's air orders when the staff holds every aircraft, where your rule is that a control is dimmed in its place.</li>
+        <li>A card's six function buttons move down when the admiral's line wraps to two lines; the log's filters jump when a filter changes its height. Both break the rule that controls never move.</li>
+        <li>In the “Orders” sheet “Contact” runs over “Arrives” and “Clear route”; at 1100 wide “Meet” is cut off, and on a landing force lies over the landing's own hint.</li>
+        <li>“4 more” above the alert cards looks like a way to open them and is only a label; with the log open the cards cover the chart's own buttons.</li>
+        <li>“Messages” lies over the foot of a base's panel: “Form task force” cannot be pressed.</li>
+        <li>“Patrol height” shows “1000(” for 10000: the field is too narrow for its number.</li>
+        <li>The switch that hands all of a force's aircraft to the staff is labelled “All ships” and looks like the first of the ships' tabs.</li>
+        <li>“Class class” under a lone ship's name; “Task force 1” beside “Task Force 1”; a doubled full stop; “16000” and “3360” without their commas; “miles” where nautical miles are meant.</li>
+        <li>“0 rounds fired in 0 minutes” for the first half hour of a bombardment; “No fuelling at sea at this speed” when stopped; raw dates in admirals' messages.</li>
+        <li>The War screen's “In history: None” counts from the day the war began without saying so.</li>
+        <li>A search of the full circle is drawn as a solid disc that hides the ships under it when zoomed in. <span class="where">cause not found</span></li>
+        <li>The Admirals panel names a one-ship force by the force's name where everything else uses the ship's.</li>
+      </ol>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="calls">The calls that are yours</h2>
+      <div class="prose">
+        <p>Each is written out in full where it stands, in a blue-edged box. Follow a link to read it there with its mockup.</p>
+        <ul>
+          <li><a href="#call-arrivals">Group 1: whether the clock stops when a force you command arrives</a></li>
+          <li><a href="#call-hits">Group 1: whether a hit on a carrier or battleship of yours stops the clock</a></li>
+          <li><a href="#call-leave">Group 1: whether a card of news leaves by itself</a></li>
+          <li><a href="#call-air">Group 2: who flies a carrier's aircraft as a war opens</a></li>
+          <li><a href="#call-stay">Group 2: a force you mean to leave where it is</a></li>
+          <li><a href="#call-standoff">Group 4: how far off an enemy base a force stops</a></li>
+          <li><a href="#call-port">Group 4: going into port by itself, which touches a call you made on 11 December</a></li>
+        </ul>
+        <p>
+          And which groups to build, in what order. I would take 1 and 2 first: they are what a person meets in the first ten minutes,
+          and most of the plain faults that cost ships sit under them. Then 4, which is small for what it saves. Group 8 is an
+          afternoon and could go with any of them.
+        </p>
+      </div>
+
+      <!-- ------------------------------------------------------------------------------------------------------ -->
+      <h2 id="alone">Looked at and left alone</h2>
+      <div class="prose">
+        <h3>Worked well: keep as it is</h3>
+        <ul>
+          <li>The bell on an alert card that sets what that kind does, on the spot; “Go to”; “Dismiss all”; a decision's choices on its own card, each with what it costs.</li>
+          <li>The search over the forces list (a ship, a type, a force's other name); the staff's mark on everything the staff runs, and the staff's reasons in words; “The staff's plans” with Hold, Go and Find out.</li>
+          <li>A base's own panel, above all “Stocks”; “fit for sea” dates on laid-up ships; “Patch her” against “Mend her here”.</li>
+          <li>The strike target plot; a deckload's states in words; the clock slowing itself as a strike goes in, with its running count; the close view of an air attack.</li>
+          <li>The warnings before a surface action, the battle orders box, and the night picture: searchlights, gun flashes, torpedo tracks.</li>
+          <li>Convoys named for what they do; “Outside the theatre”; saves and “Continue”; the Admirals panel.</li>
+        </ul>
+        <h3>Reported, and found not to be faults</h3>
+        <ul>
+          <li><b>“Nobody flying her aircraft lost the carriers off Wake.”</b> Not so: course and speed did (see group 2).</li>
+          <li><b>The strike radius reading 340 on the chart and 280 in the form.</b> The ring is the longest-ranged aircraft aboard, the form the squadron chosen. Both are right.</li>
+          <li><b>Claims two to four times the truth.</b> By design and by history; only the repeats and the wrong types are faults.</li>
+          <li><b>An enemy landing “not showing” on your base.</b> It shows on the base's “Stocks” tab; it should also be on “Garrison”, which is small.</li>
+          <li><b>Six months to mend a lightly hit carrier.</b> The model's rule for the port she was taken into; only the missing warning is a fault (group 9).</li>
+          <li><b>An airfield that cannot be built before its date.</b> By design: construction follows the record.</li>
+          <li><b>The chart's tints round a base.</b> “Layers” turns them off; what to draw there is taste.</li>
+          <li><b>“Find out” in the staff's plans always greyed.</b> It is offered only when a scout can reach a harbour nobody has looked into lately, so greyed is often right.</li>
+          <li><b>“No battle could be brought about in 66 days.”</b> One war and partly the player's own course: not settled either way.</li>
+        </ul>
+        <h3>Asked for, and against a call you have made</h3>
+        <ul>
+          <li><b>One name for a one-ship force.</b> A player wanted the force's name shown beside the ship's. On 11 December you said single-ship task forces <q>should probably command just like they're a single ship rather than using the task force interface</q>, and she has been her own title everywhere since. Left as it is; the one place that disagrees is in the plain faults.</li>
+          <li><b>“Go to” folding the forces list away.</b> A player lost their place. The fold was your ask of 11 December (<q>a contextual way we can hide the left panel</q>). Left as it is; a way back to where you were is the smaller mend, noted in the build note.</li>
+        </ul>
+        <h3>Parked before this began</h3>
+        <p>Special attack screens, the conn of a submarine, sound, and the rewriting of the Field Manual (its page on the clock and alerts is still to be written, and should follow group 1).</p>
+      </div>
+    </main>
+
+    <script>
+      // What each viewer can show. `frame` is the frozen screen in frames/, without its size.
+      const SIZES = { big: { label: '1440 × 900', width: 1440, height: 900 }, small: { label: '1100 × 680', width: 1100, height: 680 } }
+      const PICTURE = ' <span class="scale-note">The chart is a picture; what the mockup draws on it the game would draw itself.</span>'
+      const VIEWERS = {
+        clock: {
+          fix: 'day', start: 'now', tally: true, extras: [{ id: 'auto', label: 'Keep it going for me' }, { id: 'again', label: 'Start the day again' }],
+          options: { now: 'Now', a: 'Proposed', b: 'Proposed, and arrivals stop it' },
+          screens: [
+            { id: 'dec', label: '8 December 1941, Allies', frame: 'open', view: 'dec', captions: {
+              now: '<b>Try it:</b> press “1 hr a second” in the top bar and play the first day of the war with the alerts as installed. When it stops, do what the card allows: “Resume” where there is one, otherwise Space or a speed. Watch for the clock dropping to “1 s a second” by itself after a ship is hit. Or press “Keep it going for me” above, which presses what a person would half a second after each stop, and counts. The whole day breaks the clock 39 times: 34 stops and 5 drops to “1 s a second”.',
+              a: '<b>Try it:</b> press “1 hr a second”. The same day, the same messages: 13 stops, each with “Resume at 1 hr a second”. One event is one card, the card that stopped the clock is the lowest, and news goes by itself. A sighting says where it is.',
+              b: 'As “Proposed”, and the clock also stops when a force you command reaches the end of its route (03:11, 08:58, 21:41): 16 stops. This is your call, in the box below.' } },
+            { id: 'jun', label: '8 June 1942, Allies, staff running the fleet', frame: 'open42', view: 'jun', captions: {
+              now: '<b>Try it:</b> press “1 hr a second”. Everything is left to the staff, and the clock still stops 12 times, for raids on bases an ocean away and for single submarines. Enterprise is torpedoed, burns and is scuttled at 20:29 without a stop.',
+              a: '<b>Try it:</b> the same day: one stop, the loss of Enterprise at 20:29, whoever runs her. That it comes only when she is lost is the second call below.',
+              b: 'The same as “Proposed” on this day: the staff has the fleet, and its arrivals never stop the clock.' } },
+            { id: 'opens', label: 'As a war opens', frame: 'open', fix: 'clock', only: ['now', 'a'], captions: {
+              now: 'The clock is stopped: “Stop” is red in the top bar. Nothing says the war is waiting for you.',
+              a: '<b>Try it:</b> choose any speed in the top bar, or click the screen and press Space. The note at the foot goes and the first message is back. “Stop” afterwards does not bring it back.' } },
+          ],
+        },
+        who: {
+          fix: 'who', flat: true,
+          options: { now: 'Now', a: 'Proposed', b: 'With “Stay here”' },
+          screens: [
+            { id: 'front', label: 'New war, front page', frame: 'front', globeOnly: true, only: ['now', 'a'], captions: {
+              now: 'The form asks a start date and a side, and nothing of who runs the fleet. At 1100 wide it is one column and “Start” is below the window.',
+              a: '<b>Works:</b> the keys. A third row in the form\'s own keys, “You run it” pressed in as the form opens. At 1100 wide the page keeps its two columns (group 8), so “Start” is in the window.' } },
+            { id: 'newwar', label: 'New war, top bar', frame: 'newwar', globeOnly: true, only: ['now', 'a'], captions: {
+              now: 'The same two rows, from the top bar during a war.',
+              a: '<b>Works:</b> the keys. The same third row.' } },
+            { id: 'open', label: 'In the war', frame: 'open', captions: {
+              now: 'A war as it opens. The fleet\'s switch is 3,800 pixels down this list, and two forces at sea have no orders: nothing says which.',
+              a: '<b>Try it:</b> the two keys at the list\'s foot, which stay there as the list scrolls; “Left to the staff: 2 of 6” under them goes to the six switches. “Awaiting orders 2” at the head narrows the list to Task Force 1 and USS Indianapolis; on the chart they are amber, at the right edge by Hawaii.' + PICTURE,
+              b: 'As “Proposed” on this screen: “Stay here” is on a force\'s card. See “A force with no orders”.' } },
+            { id: 'foot', label: 'The list at its foot', frame: 'open', view: 'foot', captions: {
+              now: 'The list scrolled to its end: “Fleet operations”, third of six, off.',
+              a: '<b>Try it:</b> the keys and “Fleet operations”. They are one setting: switch either and the other follows, and the count beside “Left to the staff” with them.',
+              b: 'As “Proposed”.' } },
+            { id: 'tf1', label: 'A force with no orders', frame: 'tf1', captions: {
+              now: 'Task Force 1, 27 ships off Oahu with nothing to do. Its diamond has no course line; that is the only sign. The list is folded to a rail, so the staff\'s switches are out of sight.',
+              a: '<b>Try it:</b> “Set destination”, then click the chart: its diamond goes back to blue, “Awaiting orders” leaves the card and the rail\'s count drops to 1. The rail\'s foot has the fleet\'s two keys; hover says what each means.' + PICTURE,
+              b: '<b>Try it:</b> “Stay here”. The force is no longer marked or counted, and its card says so. Press it again, or set a destination, to end it.' } },
+            { id: 'lone', label: 'A ship alone', frame: 'lone', globeOnly: true, captions: {
+              now: 'USS Indianapolis, a task force of one ship, so her card is the ship\'s. Nothing on it or the chart says she has no orders.',
+              a: '<b>Try it:</b> “Set destination”, then the chart: her diamond goes back to blue and the count drops. <span class="scale-note">Frozen on the globe only.</span>',
+              b: '<b>Try it:</b> “Stay here”: the same, and her “Orders” say she is staying.' } },
+            { id: 'tf8', label: 'A carrier force', frame: 'tf8', globeOnly: true, only: ['now', 'a'], captions: {
+              now: 'Task Force 8 under Halsey: Enterprise with 75 aircraft ready. Nobody is flying them and none is up. Nothing on the card says so.',
+              a: '<b>Try it:</b> “Leave them to the staff” on the card, and back. The line is always there on a force with aircraft and keeps two lines\' room, so nothing below it moves. The Aircraft tile says none is aloft.' } },
+            { id: 'strays', label: 'What fell out of the staff\'s hands', frame: 'strays', globeOnly: true, only: ['now', 'a'], captions: {
+              now: 'A player\'s own war on 26 April 1942, all six switches the staff\'s for four months. Six forces in this list have no staff mark and no orders: “Astoria, disabled”, HMS Emerald, “Sepulga, disabled”, “Ships from Cebu”, “Ships from Singapore” (a cruiser force lying stopped under air attack) and USS Mahan. Nothing points them out.',
+              a: '<b>Try it:</b> the keys at the list\'s foot. With the staff running the fleet those six wear its mark: it takes them within the hour (tried on this very save: all six were in the staff\'s hands 36 hours on, four of them bound for port). Press “You” and they are yours, marked amber and counted at the head of the list.' } },
+          ],
+        },
+        told: {
+          fix: 'report',
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'after', label: 'After a night action', frame: 'after', globeOnly: true, captions: {
+              now: 'The second night of Guadalcanal as Japan, a minute after the enemy was lost to sight. These cards are the result as told: every ship of the contact claimed sunk. None had sunk. <span class="scale-note">The cards are drawn from the player\'s own pictures; the screen behind them is that save played again to 14:00.</span>',
+              a: '<b>Try it:</b> “Report” on the one card. The report is a sheet like the game\'s others: what was made out, what is claimed and why, what was lost. The cross shuts it.' } },
+            { id: 'diary', label: 'The lasting record', frame: 'log', fix: 'diary', globeOnly: true, captions: {
+              now: 'Messages on 26 April 1942: 200 lines, 120 of them “Air”, the oldest from the day before. Everything earlier in the war is gone.',
+              a: '<b>Try it:</b> “War diary” and “All”. The diary here is every ship this player had lost since 8 December, as the game\'s own record has them; built, it would hold bases, landings and action reports too. It does not count against the 200.' } },
+          ],
+        },
+        dest: {
+          fix: 'dest', flat: true,
+          options: { now: 'Now', a: 'Proposed', b: 'With “Go into port on arrival”' },
+          screens: [
+            { id: 'kb', label: 'Carriers sent to an enemy base', frame: 'kb', only: ['now', 'a'], captions: {
+              now: '<b>Try it:</b> right-click Wake Island, the dark star beside “Ro-65” left of centre, as a player did. The Carrier Striking Force is routed onto the island itself, and the card gives a latitude and longitude.',
+              a: '<b>Try it:</b> “Set destination”, then click Wake Island\'s star. The route stops 170 nautical miles off, the card says so and offers “Go right in”, and it says how long the route lies inside the reach of Oahu\'s bombers at this speed. Its present destination reads “To Hashirajima”.' + ' <span class="scale-note">The route is drawn by this page along the great circle; the 650 nautical miles is what the game\'s chart draws for those bombers on this day.</span>' } },
+            { id: 'tf1', label: 'A force with no destination', frame: 'tf1', captions: {
+              now: 'Task Force 1. The grey line under its name is all that says how to give it a destination. A right-click on the chart works, as in the game.',
+              a: '<b>Try it:</b> “Set destination” (it lights, the pointer is a cross); Esc or the button again gives it up; press it and click the chart, or Hilo\'s star for “To Hilo”. A right-click still sets one at once.' + PICTURE,
+              b: '<b>Try it:</b> “Set destination”, then Hilo\'s star: a tick, “Go into port on arrival”, is offered under the buttons. Not settled: see the red-edged box below.' } },
+            { id: 'lone', label: 'A ship alone', frame: 'lone', globeOnly: true, only: ['now', 'a'], captions: {
+              now: 'USS Indianapolis. The hint at the foot of her “Orders” is all that says how to send her anywhere.',
+              a: '<b>Try it:</b> “Set destination”, then the chart. The line in “Orders” says what to do, then becomes the destination as the game lists it, with “Clear route”. <span class="scale-note">Frozen on the globe only.</span>' } },
+          ],
+        },
+        land: {
+          fix: 'load',
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'load', label: 'Loading troops at Sydney', frame: 'base', globeOnly: true, captions: {
+              now: '<b>Try it:</b> at the foot of the panel put 3 in “Attack transport”, tick “1st Australian Division”, and press “Form task force”. The order is refused in a card at the bottom left, and the form comes back empty.',
+              a: '<b>Try it:</b> the same. The line under the troops says the room in the ships chosen, the men ticked, and how many more ships would carry them, as you type. “Form task force” is dimmed with the reason while they do not fit, and nothing you entered is lost. Try 14 KPM steamers.' } },
+            { id: 'arrive', label: 'Off the beach', frame: 'arrive', fix: 'land', globeOnly: true, captions: {
+              now: 'A player\'s own save. Watchtower reached Guadalcanal on 16 June at 14:37 and has lain here for 37 hours under air attack. No message said it had arrived. Its card says “No destination”.',
+              a: '<b>Try it:</b> “Land troops at Guadalcanal (Lunga Point)” on the arrival card or on the force\'s own card; then the three orders ashore; then “Take the men off”. The block is always on the card of a force with troops, so nothing moves as the landing goes on.' } },
+            { id: 'orders', label: 'Where the order is today', frame: 'arrive-orders', fix: 'land', globeOnly: true, only: ['now'], captions: {
+              now: 'The same force with “Orders” open and scrolled to its end: “Land troops at Guadalcanal (Lunga Point)” is the last thing in the sheet, under the fuel.' } },
+          ],
+        },
+        bases: {
+          fix: 'bases',
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'section', label: 'The section', frame: 'open', globeOnly: true, captions: {
+              now: 'The list as a war opens: forces, “Air groups” and “Ships in port”. A base with neither is nowhere in it.',
+              a: '<b>Try it:</b> the four keys (the section is shown open and scrolled to). “Running short” puts the shortest first; “Troops” and “Transports” are where a landing begins. The figures are the Allies\' own on 8 December 1941, from what the game already tells that side. A row is two lines, as an “Air groups” row is.' } },
+            { id: 'find', label: 'Looking a place up', frame: 'open', view: 'Tulagi', globeOnly: true, captions: {
+              now: '<b>Try it:</b> “Tulagi” is typed in the search: nothing. Try “Wake”, “Johnston”, “Truk”.',
+              a: '<b>Try it:</b> “Tulagi” finds the base, though nothing is there. Type “Truk”, “Rabaul” or “Palau”: the enemy\'s bases are found too, in a section that shows only while searching.' } },
+          ],
+        },
+        times: {
+          fix: 'times',
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'air', label: 'Air operations', frame: 'air', globeOnly: true, captions: {
+              now: 'Enterprise, a search just ordered: “fuelling and arming”, with no time on it, and nothing says when the deck will be free for fighters.',
+              a: 'A still picture. The flight\'s line ends with when it will be ready, away and back; the line above it says when fighters could next go up. <span class="scale-note">The times are made up for the picture: the game holds the real ones and shows none of them.</span>' } },
+            { id: 'raid', label: 'A raid coming in', frame: 'tf8', globeOnly: true, captions: {
+              now: 'A raid\'s warning as the game words it: how far off, and never when. It names the force whose radar saw the raid as if it were the target. “Go to” and “Watch”, and no way to start the clock again from the card.',
+              a: 'A still picture. The card says when the raid will be overhead, who saw it, and that no fighters are up to meet it; and it has “Resume” like every card that stops the clock. <span class="scale-note">The raid and its times are made up for the picture.</span>' } },
+          ],
+        },
+        bar: {
+          fix: 'bar', startSize: 'small',
+          options: { now: 'Now', a: 'Proposed' },
+          screens: [
+            { id: 'war', label: 'In the war', frame: 'open', globeOnly: true, captions: {
+              now: 'At 1100 wide the bar ends at “War”; at 1440 wide “Settings”, the last button, is cut off. Scroll sideways inside the screen to find the rest.',
+              a: 'Every button is on screen at both sizes. At 1100 the seal stands for the name, the date takes two lines, and each speed is its figure alone, with “a second” said once at the end of the strip.' } },
+            { id: 'front', label: 'The front page', frame: 'front', globeOnly: true, captions: {
+              now: 'At 1100 wide the page is one column and “Start” is below the window: scroll inside the screen to find it.',
+              a: 'The two columns are kept down to 940 wide, so “Start” is in the window. At 1440 nothing changes.' } },
+          ],
+        },
+      }
+
+      for (const viewer of document.querySelectorAll('.viewer')) {
+        const id = viewer.dataset.viewer
+        const spec = VIEWERS[id]
+        const state = { screen: spec.screens[0].id, v: spec.start ?? Object.keys(spec.options)[1], size: spec.startSize ?? 'big', flat: false }
+        viewer.innerHTML = `
+          <div class="picks">
+            ${spec.screens.length > 1 ? `<span class="pick" data-pick="screen"><span>Screen</span>${spec.screens.map(screen => `<button type="button" value="${screen.id}">${screen.label}</button>`).join('')}</span>` : ''}
+            <span class="pick shows" data-pick="v"><span>Show</span>${Object.entries(spec.options).map(([value, label]) => `<button type="button" value="${value}">${label}</button>`).join('')}</span>
+            <span class="pick" data-pick="size"><span>Window</span>${Object.entries(SIZES).map(([value, size]) => `<button type="button" value="${value}">${size.label}</button>`).join('')}</span>
+            ${spec.flat ? '<span class="pick" data-pick="flat"><span>Chart</span><button type="button" value="false">Globe</button><button type="button" value="true">Flat chart</button></span>' : ''}
+            ${spec.extras ? `<span class="pick" data-pick="extra"><span>This page</span>${spec.extras.map(extra => `<button type="button" value="${extra.id}" aria-pressed="false">${extra.label}</button>`).join('')}</span>` : ''}
+            <a class="open-alone" target="_blank" rel="noopener">Open this screen by itself ↗</a>
+          </div>
+          <div class="stage"><iframe title="${id}" loading="lazy"></iframe></div>
+          ${spec.tally ? '<p class="tally"></p>' : ''}
+          <p class="caption"></p>`
+        const frame = viewer.querySelector('iframe')
+        const stage = viewer.querySelector('.stage')
+        let loaded = ''
+        let asked
+
+        function fit() {
+          const size = SIZES[state.size]
+          const scale = Math.min(1, viewer.clientWidth / (size.width + 2))
+          frame.style.width = `${size.width}px`
+          frame.style.height = `${size.height}px`
+          frame.style.transform = `scale(${scale})`
+          stage.style.width = `${Math.round(size.width * scale) + 2}px`
+          stage.style.height = `${Math.round(size.height * scale) + 2}px`
+          return scale
+        }
+        function show() {
+          const screen = spec.screens.find(each => each.id === state.screen)
+          const allowed = screen.only ?? Object.keys(spec.options)
+          const v = allowed.includes(state.v) ? state.v : allowed.at(-1)
+          const flat = spec.flat && state.flat && !screen.globeOnly
+          const name = `${screen.frame}${flat ? '-flat' : ''}-${state.size}`
+          asked = { fix: screen.fix ?? spec.fix, v, view: screen.view ?? '' }
+          const url = `frames/${name}.html?fix=${asked.fix}&v=${v}&view=${encodeURIComponent(asked.view)}`
+          for (const pick of viewer.querySelectorAll('.pick')) {
+            const kind = pick.dataset.pick
+            for (const button of pick.querySelectorAll('button')) {
+              if (kind === 'extra') {
+                button.setAttribute('aria-pressed', 'false')
+                button.disabled = asked.fix !== 'day'
+                continue
+              }
+              const value = kind === 'flat' ? String(flat) : kind === 'v' ? v : String(state[kind])
+              button.setAttribute('aria-pressed', String(button.value === value))
+              // A switch that has nothing to show is dimmed in its place.
+              button.disabled = (kind === 'flat' && Boolean(screen.globeOnly) && button.value === 'true') || (kind === 'v' && !allowed.includes(button.value))
+            }
+          }
+          viewer.querySelector('.open-alone').href = url
+          const scale = fit()
+          const tally = viewer.querySelector('.tally')
+          if (tally) tally.innerHTML = ''
+          viewer.querySelector('.caption').innerHTML = `${screen.captions[v] ?? ''}${scale < 0.995 ? ` <span class="scale-note">Shown at ${Math.round(scale * 100)}% to fit this page.</span>` : ''}`
+          // The same screen: the frame is asked to change in place, so "now" and "proposed" can be flipped without a flash.
+          if (loaded === name) frame.contentWindow.postMessage({ np: asked }, '*')
+          else {
+            loaded = name
+            frame.src = url
+          }
+        }
+        viewer.addEventListener('click', event => {
+          const button = event.target.closest('.pick button')
+          if (!button) return
+          const pick = button.closest('.pick').dataset.pick
+          if (pick === 'extra') {
+            if (button.value === 'again') show()
+            else frame.contentWindow.postMessage({ npCmd: button.value }, '*')
+            return
+          }
+          state[pick] = pick === 'flat' ? button.value === 'true' : button.value
+          show()
+        })
+        // What the frame says back: the count under the screen, and whether the page's own switch is on.
+        addEventListener('message', event => {
+          if (event.source !== frame.contentWindow) return
+          const tally = viewer.querySelector('.tally')
+          if (event.data?.npTally !== undefined && tally) tally.innerHTML = event.data.npTally
+          if (event.data?.npDid) viewer.querySelector(`.pick[data-pick="extra"] button[value="${event.data.npDid}"]`)?.setAttribute('aria-pressed', String(Boolean(event.data.on)))
+        })
+        addEventListener('resize', fit)
+        show()
+      }
+    </script>
+  </body>
+</html>
