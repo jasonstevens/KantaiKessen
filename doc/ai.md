@@ -104,8 +104,8 @@ Added 5 December 2026, from the benches and the headless wars:
   sent, lost and kept back"): both sides' staffs send at ships what the target needs and not all that reaches, send no second
   flight at what the first will deal with, and rest a field's bombers. Where fighters have lately cut up a strike or a raid, a field sends no more without a fighter to each bomber. The player's own orders are never cut. Their fields put fighters over
   convoys the enemy's aircraft can reach, and their convoys wait for an escort as long as each navy's did.
-- No strike is flown at submarines, and submarines dive as a raid comes in: it attacks only the one time in ten
-  it catches a boat on the surface. Before, air strikes with torpedoes sank some 40 Allied boats in 200 days.
+- No strike is flown at submarines, and submarines dive as a raid comes in: it attacks only the one time in four
+  it catches a boat on the surface, less often one that is warned (`doc/simulation/submarines.md`). Before, air strikes with torpedoes sank some 40 Allied boats in 200 days.
 
 ## As built (step 9): the theatre staff
 
@@ -124,9 +124,12 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   it, right or wrong; no code of the staff's reads the enemy's side of the war.
   - *How many he has.* The enemy's list as the war opens and each new ship from 60 days after she joined (`listed`,
     from the data alone), less the claims standing. A claim is made at the moment of the action from what the men
-    there saw: a ship seen to sink, taken for what her contact was thought to hold; one hit by enough claimed bombs
-    and torpedoes (`SINKS`), true or false; or one last seen burning or stopped by the ship that hit her, so in a night
-    action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
+    there saw: a ship seen to sink; one hit by enough claimed bombs and torpedoes (`SINKS`), true or false; one last
+    seen burning or stopped by the ship that hit her; or one that vanished in the dark under fire, with hits enough
+    believed on her (`src/sim/detect/battleClaims.ts`: near misses, other ships' hits and explosions as torpedoes fall due
+    are taken for hits, the more the worse the target is seen; `theatre-staff-design.md`, 3.1). She is claimed once in an action, however many attacked her, and
+    for the type she is, or the class heavier an aircraft reported her; met again later and not known for the same
+    ship, she can be claimed again (24 December 2026, `playability-fixes.md`, group 3). A claim goes when she is identified again, when more of her type are seen than
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
     last seen before that, if it was within 150 miles, else the sea where it was seen passing, until it is forgotten after three days; where a look of the last seven days counted them (below); where signals intelligence puts
@@ -235,7 +238,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     operation, and pulled out as a covering force is.
   - Met by the enemy within 30 miles two runs in turn, the next brings drums: stores thrown over the side at 12 knots, a
     fifth of which are found.
-  - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer that can't go by
+  - Men given up ashore are brought away the same way, unless the player has a force of their own taking them off. A first landing of 1,800 men or fewer that can't go by
     day goes in by runs, 800 at the least in the first.
 - **Bombardments** (`src/sim/ai/bombardment.ts`, mission `bombard`; design 3.8; the firing is in
   `simulation/gunnery.md`). At local noon, for a base being fought for with an enemy field of 20 aircraft or more at it or
@@ -332,7 +335,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - A fresh contact (seen within six hours, classified), not making for a base of the side's, within 600 nautical miles of a base is gone after by
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or
-    a carrier. Three ships at least go, two of them destroyers, or none. Nothing is sent after a submarine.
+    a carrier. Three ships at least go, two of them destroyers, or none. Escorts go after a submarine by a rule of their own (`doc/simulation/submarines.md`, "Hunting groups").
   - Builders are sent, one party a day. They go after the landings and sorties, with what ships are left (22 December 2026).
   - Every 14 days, carriers in port raid the enemy airfield nearest them where something is believed to be, standing
     170 nautical miles off for two days, if what is there is worth the risk. No force on station lies stopped: it steams up and down a 24-mile line. The Panama Canal's locks are weighed among them as an airfield four times
@@ -343,6 +346,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     of what a ship brought home damaged is worth. It expects the same share of what is believed there now, and the dearest of the raids within 300 miles
     to cost as much again, both in full for 60 days and then for less day by day until they are forgotten after 120. The raid goes only if what it can expect is worth more than that and the aircraft ashore, and,
     at a base raided before, no less than a transport or seven aircraft. Where the last found nothing and a look since has counted heavy ships there, it goes by the look. None sails while the last is still out. The figures are judgement.
+  - Merchantmen in harbour count too, for both sides (24 December 2026): what airmen raiding a base see in its harbour by day, unless cloud hides it, or a look's
+    film shows, is kept by base (`merchants` in `src/sim/ai/estimate.ts`), for less day by day until it is forgotten after 20. It is worth to a raid what the
+    ships are, and once a force has had a day at the field, or the ships are worth more than what is on it, its strikes go for the ships.
   - The enemy's fleet in harbour comes before any airfield (`raidHarbour` in `src/sim/ai/theatre.ts`, 23 December 2026), by the same rule for both sides: a port within
     2,500 miles where heavy ships worth a battleship or more are believed to lie, the most worth for how far off they are first. All the fleet and light
     carriers go of the port in reach that can send the most of them, with a whole group by their navy's practice at least; escort carriers are too slow for it. An aircraft looks first where one can reach, and the raid waits for it, the plan saying so; where none
@@ -393,6 +399,23 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   hands that one force to the staff ("Return to base", or "Intercept" a contact) whether or not the box is
   ticked, and "Take command" takes any staff force back. Giving a staff force a route or a patrol takes it back
   too.
+- **The player's fleet and its aircraft go together (24 December 2026; `staffTakes` and `flownByStaff` in
+  `src/sim/air/squadrons.ts`).** Whenever the staff takes a force of the player's, by "Fleet operations", by a mission or
+  for want of fuel, it flies the force's aircraft, as it always did in forces it formed itself; an order that takes the force back gives
+  its aircraft back, the patrol that is up left up. Aircraft the player leaves to the staff in a force of the player's own stay so.
+- **Ships the game parts from a force (24 December 2026)** are marked as the opening's forces are (`TaskForce.opening`):
+  those that get away from a port as it falls, those left by a disabled ship, those left waiting for oil. Where
+  "Fleet operations" is the staff's, it takes them on the hour (`hourOfStaffFuel`); a question that stands about a disabled
+  ship is the player's until its deadline. Where it isn't they are the player's, and the interface shows them awaiting
+  orders. Before, they were the player's with no orders even when the staff had the fleet.
+- **Turning for home (24 December 2026; `sailHome` in `src/sim/ai/theatre.ts`).** A force whose mission is over, and one the
+  player tells to return to base, is under way for port as it is told. Before, it stopped where it was until the
+  next hour's look at missions, a median of 60 minutes, off enemy bases among other places. One in an engagement in which
+  no shot has been fired goes on home; before, it lay where it was. Both sides alike.
+  Forces lying at sea, more than three miles from port and turned for home with no course, over 120 days with nobody
+  playing (seed 1, before and after): 369 and 89 from December 1941, 166 and 38 from June 1942. Those left are sent home by
+  another road (a run or a plan given up, a force lying idle, the day's moves between ports, a ship picked up disabled) and
+  still get their course at the next hour.
 
 Added 5 December 2026: a base the enemy has landed on keeps all its men for 120 days after, and no landing is
 mounted from it. Before, the staff lifted the garrison of Guadalcanal back off it days after the landing, with

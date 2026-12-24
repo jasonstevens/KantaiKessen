@@ -14,6 +14,12 @@
     "date": "1944-01-05",
     "how": "Probably mined in the Yellow Sea after{{cite book | last = Bauer | first = K"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1942-10-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Scorpion (SS-278)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Scorpion (SS-278)\"); the day she passed it is worked back from her arrival."

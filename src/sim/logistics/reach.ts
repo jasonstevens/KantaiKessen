@@ -159,24 +159,57 @@ export function fuelWarning(state: SimState, world: World, taskForce: TaskForce)
   return outlook.reaches ? undefined : describeShortfall(world.data, taskForce, outlook)
 }
 
+/** A force lying idle is short of fuel once one of its ships is down to this share of her tanks: the forces list marks a ship low at the same. */
+const LOW_TANKS = 0.25
+/** Or once it couldn't go this many times the way to the nearest oil. */
+const WAYS_TO_OIL = 2
+/** The speed its way is reckoned at where it has none set. */
+const IDLE_KNOTS = 12
+
+/** The ship of a force with the smallest share of her tanks left, submarines apart. */
+function lowestTanks(state: SimState, data: GameData, taskForce: TaskForce): { shipId: string; share: number } | undefined {
+  let lowest: { shipId: string; share: number } | undefined
+  const ships = shipsById(state)
+  for (const id of taskForce.shipIds) {
+    const ship = ships.get(id)
+    if (!ship || ship.sunk) continue
+    const tons = classOf(data, id)?.fuel.tons ?? 0
+    const share = tons > 0 ? ship.fuelTons / tons : 1
+    if (!lowest || share < lowest.share) lowest = { shipId: ship.id, share }
+  }
+  return lowest
+}
+
+/** What a force lying idle and short of fuel is said to have left, and where it could fuel. */
+function describeIdle(data: GameData, lowest: { shipId: string; share: number }, outlook: FuelOutlook, knots: number): string {
+  const name = shipRecord(data, lowest.shipId)?.name ?? 'A ship'
+  const oil = outlook.nearestOil
+  const range = outlook.rangeNmi === undefined ? '' : ` The force could go about ${miles(outlook.rangeNmi)} nautical miles at ${knots} knots.`
+  return `Fuel is running low as it lies: ${name} has ${Math.round(lowest.share * 100)}% of hers.${range} ${oil ? `Nearest place to fuel: ${oil.name}, ${miles(oil.nmi)} nautical miles${oil.reaches ? '' : ', beyond its reach'}.` : 'There is no oil within reach.'}`
+}
+
 /**
- * Once an hour, a force that can't get where it is going on what it has at its present speed (or, with nowhere to
- * go, can't reach the nearest oil) is reported short of fuel, once, and again only after it has had the fuel and
- * lost it. The report carries the staff's proposal for oil, where it has one.
+ * Once an hour, a force that can't get where it is going on what it has at its present speed is reported short of fuel,
+ * and so is one lying idle with a quarter of a ship's tanks left, or that couldn't go twice the way to the nearest oil,
+ * whichever is first. It is told once, and again only after it has had the fuel and lost it. The report carries the staff's proposal for
+ * oil, where it has one.
  */
 export function hourOfFuelWatch(state: SimState, world: World): void {
   const data = world.data
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of state.taskForces) {
-    if (engaged.has(taskForce.id) || taskForce.speedKnots <= 0 || taskForce.awaitingOil) continue
+    if (engaged.has(taskForce.id) || taskForce.awaitingOil) continue
     // A force of submarines has its patrol's own reckoning.
     if (taskForce.shipIds.every(id => (classOf(data, id)?.type as ShipType | undefined) === 'submarine')) continue
     const going = toGo(taskForce)
+    if (going && taskForce.speedKnots <= 0) continue
+    const knots = taskForce.speedKnots > 0 ? taskForce.speedKnots : IDLE_KNOTS
+    const lowest = going ? undefined : lowestTanks(state, data, taskForce)
     let short: boolean
-    if (going) short = !canMake(state, data, taskForce, going.nmi, taskForce.speedKnots)
+    if (going) short = !canMake(state, data, taskForce, going.nmi, knots)
     else {
       const oil = nearestOil(state, world, taskForce)
-      short = oil !== undefined && !canMake(state, data, taskForce, oil.nmi, taskForce.speedKnots)
+      short = (lowest !== undefined && lowest.share <= LOW_TANKS) || (oil !== undefined && !canMake(state, data, taskForce, oil.nmi * WAYS_TO_OIL, knots))
     }
     if (!short) {
       delete taskForce.shortOfFuel
@@ -184,8 +217,8 @@ export function hourOfFuelWatch(state: SimState, world: World): void {
     }
     if (taskForce.shortOfFuel) continue
     taskForce.shortOfFuel = true
-    const outlook = fuelOutlook(state, world, taskForce)
+    const outlook = fuelOutlook(state, world, { ...taskForce, speedKnots: knots })
     const proposal = taskForce.side === state.human && !taskForce.staff ? proposeOil(state, world, taskForce) : undefined
-    tell(state, { side: taskForce.side, kind: 'shortOfFuel', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: describeShortfall(data, taskForce, outlook), ...(proposal && { proposal }) })
+    tell(state, { side: taskForce.side, kind: 'shortOfFuel', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: lowest ? describeIdle(data, lowest, outlook, knots) : describeShortfall(data, taskForce, outlook), ...(proposal && { proposal }) })
   }
 }

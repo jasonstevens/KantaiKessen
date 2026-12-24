@@ -54,8 +54,8 @@ const LEEWAY = 0.03
 const FINDS_NMI = 10
 /** Her own side doesn't go back to a hulk it has left before this. */
 const GOES_BACK_SECONDS = 3600
-/** After standing by this long the question is put again. */
-const STAND_BY_SECONDS = 6 * 3600
+/** Standing by, the question is put again for an enemy who could be here within this long, and again when he could be in half the time he was put at. */
+const COMING_SOON_SECONDS = 6 * 3600
 /** The ship to tow her is looked for this far off, in every force of her side that is not fighting. */
 const TOWER_WITHIN_NMI = 25
 /** A ship can tow another up to this many times her own weight; one heavier than herself only slowly. */
@@ -369,6 +369,13 @@ function whyNot(state: SimState, world: World, force: TaskForce, hull: ShipState
   return choice === 'scuttle' && meansFor(state, world, force, hull) === undefined ? NO_MEANS : undefined
 }
 
+/** The ships that lay by a disabled ship under her name take one of their own; a force that lay by one of its own keeps its name. */
+function ownName(world: World, force: TaskForce, hullId: string): void {
+  const [first] = force.shipIds
+  if (first === undefined || force.name !== `${nameOf(world, hullId)}, disabled`) return
+  force.name = force.shipIds.length === 1 ? nameOf(world, first) : `${nameOf(world, first)} and ${force.shipIds.length - 1} more`
+}
+
 /** The nobody-aboard hulk is left: the ships by her go, and she is a force of her own that nobody can give orders to. */
 function castAdrift(state: SimState, world: World, force: TaskForce, hull: ShipState, asked: DisabledShip): void {
   const damage = hull.damage as ShipDamage
@@ -385,14 +392,12 @@ function castAdrift(state: SimState, world: World, force: TaskForce, hull: ShipS
   const others = force.shipIds.filter(id => id !== hull.id)
   const adrift = `${nameOf(world, hull.id)}, adrift`
   if (others.length > 0) {
-    // The ships that lay by her under her name take one of their own; a force that lay by one of its own keeps its name.
-    const named = force.name === `${nameOf(world, hull.id)}, disabled`
     force.shipIds = others
     const alone = newTaskForce(state, world, force.side, adrift, shipPosition(state, hull) ?? force.position, force.heading, [hull])
     splitCargo(state, world.data, force, alone)
     divideWork(state, world, force, alone)
     if (force.staff) alone.staff = true
-    if (named) force.name = others.length === 1 ? nameOf(world, others[0]!) : `${nameOf(world, others[0]!)} and ${others.length - 1} more`
+    ownName(world, force, hull.id)
     alone.speedKnots = 0
     alone.outOfFuel = false
     if (force.staff) bringHome(state, world, force)
@@ -401,6 +406,23 @@ function castAdrift(state: SimState, world: World, force: TaskForce, hull: ShipS
     force.route = []
     force.speedKnots = 0
   }
+}
+
+/** What bears on whether a ship is still to be stood by. */
+function howItStands(state: SimState, world: World, force: TaskForce, hull: ShipState): NonNullable<DisabledShip['stoodBy']> {
+  const coming = enemyComing(state, force)
+  return { tow: towable(world, hull) && towerNear(state, world, force, hull) !== undefined, abandoned: hull.damage?.abandoned !== undefined, since: state.time, ...(coming && { arrivesSeconds: coming.arrivesSeconds }) }
+}
+
+/** What has changed since a ship was ordered stood by that her side would want to be asked about, in words; undefined if nothing has. */
+function changed(state: SimState, world: World, force: TaskForce, hull: ShipState, asked: DisabledShip): string | undefined {
+  const was = asked.stoodBy
+  const now = howItStands(state, world, force, hull)
+  if (!was) return ''
+  if (now.abandoned && !was.abandoned) return 'Her men have left her.'
+  if ((hull.damage?.toldHit ?? -Infinity) > was.since) return 'She has been hit again.'
+  if (now.arrivesSeconds !== undefined && now.arrivesSeconds < Math.min(COMING_SOON_SECONDS, (was.arrivesSeconds ?? Infinity) / 2)) return 'The enemy is nearer.'
+  return now.tow && !was.tow ? 'A ship near enough can now tow her.' : undefined
 }
 
 /** Carries out a choice for a disabled ship. Returns why it can't be done, if it can't. */
@@ -435,7 +457,7 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   if (choice === 'standBy') {
     asked.choice = 'standBy'
     delete asked.leaveAt
-    asked.deadline = state.time + STAND_BY_SECONDS
+    asked.stoodBy = howItStands(state, world, force, hull)
     delete asked.told
     if (force.shipIds.length > 1) hull.damage.alongside = true
     return undefined
@@ -495,6 +517,8 @@ function leaveBehind(state: SimState, world: World, taskForce: TaskForce, hull: 
     }
     force = newTaskForce(state, world, taskForce.side, `${name}, disabled`, position, taskForce.heading, leaving)
     if (taskForce.staff) force.staff = true
+    // Parted by the game and not by an order of the player's: the staff may take them, where it runs the fleet.
+    else if (force.side === state.human) force.opening = true
     splitCargo(state, world.data, taskForce, force)
     divideWork(state, world, taskForce, force)
   } else {
@@ -554,12 +578,12 @@ function spent({ means, fired, worked }: ScuttleTry): string {
   return `${fired === 1 ? 'One torpedo was' : `${fired} torpedoes were`} fired at her and ${worked === 0 ? 'none' : worked === fired ? 'all' : worked} went off`
 }
 
-function ask(state: SimState, world: World, force: TaskForce, hull: ShipState): void {
+function ask(state: SimState, world: World, force: TaskForce, hull: ShipState, news = ''): void {
   const asked = force.disabled as DisabledShip
   const last = asked.tries?.at(-1)
   asked.told = true
   asked.deadline = state.time + ANSWER_SECONDS
-  tell(state, { side: force.side, kind: 'shipDisabled', taskForceId: force.id, taskForceName: force.name, shipId: hull.id, position: { ...force.position }, detail: last?.failed && hull.damage?.abandoned !== undefined ? `She will not sink. ${spent(last)}, and ${nameOf(world, hull.id)} is still afloat.` : hull.damage?.abandoned !== undefined ? `${nameOf(world, hull.id)} is abandoned and still afloat.` : `${nameOf(world, hull.id)} can't make way.` })
+  tell(state, { side: force.side, kind: 'shipDisabled', taskForceId: force.id, taskForceName: force.name, shipId: hull.id, position: { ...force.position }, detail: `${last?.failed && hull.damage?.abandoned !== undefined ? `She will not sink. ${spent(last)}, and ${nameOf(world, hull.id)} is still afloat.` : hull.damage?.abandoned !== undefined ? `${nameOf(world, hull.id)} is abandoned and still afloat.` : `${nameOf(world, hull.id)} can't make way.`}${news === '' ? '' : ` ${news}`}` })
 }
 
 /** The ship is no longer to be dealt with: sunk, or under way again. What is left of the force goes home, or waits for orders. */
@@ -568,6 +592,7 @@ function settle(state: SimState, world: World, force: TaskForce): void {
   delete force.disabled
   force.tows = force.tows?.filter(tow => tow.shipId !== towed)
   if (force.tows?.length === 0) delete force.tows
+  if (towed !== undefined) ownName(world, force, towed)
   if (force.shipIds.length > 0 && force.staff) bringHome(state, world, force)
 }
 
@@ -703,22 +728,24 @@ export function disabledShips(state: SimState, world: World): void {
     if (asked.choice === 'tow') {
       // The tow has parted: the ship towing her is gone.
       delete asked.choice
+      delete asked.told
       delete force.tows
       force.route = []
     }
     if (players) {
-      if (asked.choice === 'standBy' && state.time < asked.deadline) {
-        // The ships by her put a party back aboard once her fires are down.
-        if (hull.damage.abandoned !== undefined && force.shipIds.length > 1 && salvageable(world, hull)) {
-          reboard(state, world, hull, hull.damage)
-          delete asked.tries
-          delete asked.crewAboard
-        }
-        continue
+      // Standing by, the ships by her put a party back aboard once her fires are down.
+      if (asked.choice === 'standBy' && hull.damage.abandoned !== undefined && force.shipIds.length > 1 && salvageable(world, hull)) {
+        reboard(state, world, hull, hull.damage)
+        delete asked.tries
+        delete asked.crewAboard
+        if (asked.stoodBy) asked.stoodBy.abandoned = false
       }
+      const news = asked.choice === 'standBy' ? changed(state, world, force, hull, asked) : ''
+      if (news === undefined) continue
       if (!asked.told) {
         delete asked.choice
-        ask(state, world, force, hull)
+        delete asked.stoodBy
+        ask(state, world, force, hull, news)
         continue
       }
       if (state.time < asked.deadline) continue

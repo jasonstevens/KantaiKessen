@@ -1,0 +1,15 @@
+{
+  "name": "Java Sea",
+  "side": "allies",
+  "task": "commerce",
+  "centre": {
+    "lat": -5.5,
+    "lon": 112
+  },
+  "radiusNmi": 60,
+  "lane": 90,
+  "sources": [
+    "Joint Army-Navy Assessment Committee, \"Japanese Naval and Merchant Shipping Losses During World War II by All Causes\" (1947; https://www.ibiblio.org/hyperwar/Japan/IJN/JANAC-Losses/, read 24 December 2026): the chronological list of merchant ships sunk, each with its place and what sank it."
+  ],
+  "notes": "Counted from that list, 10 merchant ships were sunk by submarines within 100 nautical miles of this point: 0 to the end of 1942, 3 in 1943, 1 in 1944, 6 in 1945. The point, the width and the way ships cross it are Claude's judgement."
+}

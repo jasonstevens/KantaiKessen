@@ -87,6 +87,15 @@ export const PORT_LABELS: Record<BaseView['port'], string> = {
   harbour: 'Harbour',
 }
 
+/** "Portland class", or the name as it stands where the record's own says "class" already ("Dido class (four turrets)"). */
+export const classOf = (className: string): string => (/\bclass\b/i.test(className) ? className : `${className} class`)
+
+/** "Portland class heavy cruiser"; "Dido class (four turrets), light cruiser". */
+export function classAndType(className: string, type: ShipType): string {
+  const name = classOf(className)
+  return `${name}${/class$/i.test(name) ? '' : ','} ${SHIP_TYPE_LABELS[type].one.toLowerCase()}`
+}
+
 export const SIDE_LABELS: Record<Side, string> = {
   allies: 'Allies',
   japan: 'Japan',

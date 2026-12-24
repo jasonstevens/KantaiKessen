@@ -11,6 +11,12 @@
   "fate": {
     "kind": "survived"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-05-22"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Trepang (SS-412)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],

@@ -1,4 +1,4 @@
-import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
+import { SECONDS_PER_DAY, type SimTime, formatTime } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
 import { portNow } from '../data/ports.ts'
@@ -650,7 +650,7 @@ function leaveFleet(state: SimState, world: World, admiral: AdmiralState, record
   delete admiral.travel
   delete admiral.ashore
   admiral.leave = { ...(gone.returns !== undefined && { until: timeOfDate(gone.returns) }), why: gone.why }
-  if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', ...(force && { taskForceId: force.id, taskForceName: force.name, position: { ...force.position } }), detail: `${titleOf(world, admiral)} has left the fleet${gone.returns === undefined ? '' : ` until ${gone.returns}`}: ${gone.why}.` })
+  if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', ...(force && { taskForceId: force.id, taskForceName: force.name, position: { ...force.position } }), detail: `${titleOf(world, admiral)} has left the fleet${gone.returns === undefined ? '' : ` until ${formatTime(timeOfDate(gone.returns)).split(',')[0]}`}: ${gone.why}.` })
   return true
 }
 

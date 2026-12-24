@@ -7,6 +7,12 @@
 - Japanese cruisers and destroyers carry reloads and take time to use them. Ships under AI or captain comb sighted
   tracks.
 
+## A submarine's (24 December 2026)
+
+A submarine's first group of tubes fires ahead and her second astern, and her spread covers 1.2 of her target's lengths (`submarineTubes.ts`; the rest is in
+`submarines.md`, "The attack"). The Mark 14 now fails as the Mark 15 did, by what was wrong with it: it ran deep until 1 August 1942, its magnetic exploder fired
+early until 24 June 1943, and its contact pistol failed on a square hit until the end of September 1943. One in 600 circles.
+
 ## As built (step 6)
 
 `src/sim/combat/torpedo.ts`.
@@ -17,6 +23,8 @@
   outline along its path, 6 metres at a time. It fails at the hull 5% of the time, and more often for each
   recorded fault still standing on the date (`faults` in its data): 30%, unless the data says what the fault did
   (`effect`, below).
+- One in ten of a ship's torpedoes that hit nothing blows up as its run ends (judgement; those of the Java Sea did, how
+  many is not on record). It harms nobody, and can be taken for a hit (`theatre-staff-design.md`, 3.1).
 - A track is sighted at 1,500 yards by day (400 for a faint wake), 35% of that at night. A ship not conned by the
   player turns to comb a sighted track.
 - Ships that carry reloads have them in the tubes 20 minutes after firing.

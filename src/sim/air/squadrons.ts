@@ -5,11 +5,15 @@ import { classOf } from '../logistics/fuel.ts'
 import { hasStrip } from '../land/fields.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import type { Position } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
+import { lightAt } from '../world/sky.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
+import { homeKey } from './homes.ts'
 import type { Flight, FlightPart, FlightPhase, Home, Squadron } from './types.ts'
 import { pressed } from '../land/targets.ts'
 import { sortieTons } from '../logistics/supply.ts'
+
+export { airOrderOf, homeKey, staffRuns } from './homes.ts'
 
 /** How much better or worse than a trained crew one of each experience flies, fights and bombs. */
 export const EXPERIENCE_FACTOR: Record<Experience, number> = { green: 0.7, trained: 1, veteran: 1.3 }
@@ -19,11 +23,6 @@ const AIRBORNE: readonly FlightPhase[] = ['formingUp', 'outbound', 'onStation', 
 
 export function isAirborne(flight: Flight): boolean {
   return AIRBORNE.includes(flight.phase)
-}
-
-/** A home as a string, to tell two apart and to key what is kept by home. */
-export function homeKey(home: Home): string {
-  return 'shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`
 }
 
 /** A home as the fields a message names it by. */
@@ -200,21 +199,45 @@ export function cannotOperate(state: SimState, world: World, info: HomeInfo, air
   return undefined
 }
 
-/** A home's standing orders, made with none where it has none yet. */
-export function airOrderOf(state: SimState, home: Home): { cap: number; staff?: boolean } {
-  const key = homeKey(home)
-  return state.airOrders.find(order => homeKey(order.home) === key) ?? { cap: 0 }
+/**
+ * A force's aircraft go with it: when the player's staff takes the force it flies them, and when the player takes it back
+ * they are the player's to order (`doc/simulation/air.md`). The patrol the staff was keeping stays up until it is changed.
+ */
+export function flownByStaff(state: SimState, shipIds: readonly string[], staff: boolean): void {
+  for (const id of shipIds) {
+    if (!state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === id)) continue
+    const key = homeKey({ shipId: id })
+    const order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
+    if (order) {
+      order.staff = staff
+      // The low patrol of dive bombers is the staff's: it stands down with it.
+      if (!staff) delete order.inner
+    } else if (staff) state.airOrders.push({ home: { shipId: id }, cap: 0, staff: true })
+  }
 }
 
-/** Whether the staff runs a home's air operations: the other side's always, and a base's unless the player has taken them. */
-export function staffRuns(state: SimState, home: Home, side: Side): boolean {
-  if (state.human !== side) return true
-  return airOrderOf(state, home).staff ?? 'baseId' in home
+/** The staff takes a force, and its aircraft with it. One it has already keeps them as they are: the player may be flying them. */
+export function staffTakes(state: SimState, taskForce: TaskForce): void {
+  if (taskForce.staff) return
+  taskForce.staff = true
+  if (taskForce.side === state.human) flownByStaff(state, taskForce.shipIds, true)
 }
 
 /** Whether a strike's torpedoes are still in the water: its report waits for them, though none of it be left. */
 export function torpedoesRunning(state: SimState, flight: Flight): boolean {
   return flight.attack !== undefined && flight.attack.ended === undefined && state.torpedoes.some(torpedo => torpedo.air?.flightId === flight.id)
+}
+
+/** A crew lost by day this near a boat on lifeguard is picked up one time in so many. Judgement. */
+const LIFEGUARD_NMI = 60
+const PICKED_UP_ONE_IN = 4
+
+/** Whether a crew shot down is picked up by a submarine stationed for it: it goes back to its squadron. */
+function pickedUp(state: SimState, flight: Flight): boolean {
+  const near = state.taskForces.find(boats => boats.side === flight.side && boats.patrol?.task === 'lifeguard' && boats.patrol.onStation && !boats.hunted && distanceNmi(boats.position, flight.position) <= LIFEGUARD_NMI)
+  if (!near?.patrol || lightAt(state.time, flight.position).daylight < 0.5 || nextRandom(state.random, state.seed, 'submarine') * PICKED_UP_ONE_IN >= 1) return false
+  near.patrol.pickedUp = (near.patrol.pickedUp ?? 0) + 1
+  return true
 }
 
 /** Takes aircraft out of a flight for good, from the parts given, each chosen by how many it has. Returns how many went. */
@@ -233,7 +256,9 @@ export function lose(state: SimState, flight: Flight, indices: number[], count: 
         const squadron = squadronOf(state, part.squadronId)
         if (squadron) {
           squadron.strength = Math.max(0, squadron.strength - 1)
-          squadron.downed = (squadron.downed ?? 0) + 1
+          // One a submarine picks up is back for certain; what becomes of the rest is told each day (`wear.ts`).
+          if (pickedUp(state, flight)) comeBack(squadron, 1)
+          else squadron.downed = (squadron.downed ?? 0) + 1
         }
         lost++
         break

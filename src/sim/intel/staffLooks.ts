@@ -1,5 +1,5 @@
 import { nightAt } from '../ai/contest.ts'
-import { HEAVY_TYPES, LOOKED_AT_SECONDS, believedShare, fieldsInUse, vacated, worthOf } from '../ai/estimate.ts'
+import { HEAVY_TYPES, LOOKED_AT_SECONDS, believedShare, fieldsInUse, merchantsWorth, vacated, worthOf } from '../ai/estimate.ts'
 import { airfields, denying, refuge } from '../ai/carriers.ts'
 import { type StaffPlan, notePlan, planFor } from '../ai/plans.ts'
 import { type Weighing, doubted, riskOrderFor, typesOfShips, weigh, worthAshore } from '../ai/risk.ts'
@@ -180,10 +180,13 @@ export function raidTarget(state: SimState, world: World, taskForce: TaskForce, 
   if (!record || record.canal) return record?.canal ? 'locks' : 'airfield'
   const { side } = taskForce
   const estimate = state.estimates[side]
-  const field = worthAshore(fieldsInUse(state, side).find(each => each.base.id === target.id)?.aircraft ?? 0)
+  // Its airmen have had a day at the field: what lies in the harbour comes next.
+  const field = mission.field === mission.struck && mission.struck !== undefined ? 0 : worthAshore(fieldsInUse(state, side).find(each => each.base.id === target.id)?.aircraft ?? 0)
   const expected = estimate.groups.reduce((sum, group) => sum + (group.baseId === target.id ? worthOf(group.types) * believedShare(state, group) : 0), 0)
+  // Merchantmen its airmen have seen there, or a look has, are struck once they are worth more than what is left on the field.
+  const merchants = merchantsWorth(state, side, target.id)
   if (mission.looked !== day) {
-    if (expected < SHIPS_WORTH) return 'airfield'
+    if (expected < SHIPS_WORTH) return merchants > field ? 'ships' : 'airfield'
     mission.looked = day
     mission.expected = Math.max(mission.expected ?? 0, expected)
     const squadron = state.squadrons
@@ -197,7 +200,7 @@ export function raidTarget(state: SimState, world: World, taskForce: TaskForce, 
         if (held && !looks) held.count += 1
         return looks
       })
-    return squadron ? 'wait' : 'airfield'
+    return squadron ? 'wait' : merchants > field ? 'ships' : 'airfield'
   }
   // Its aircraft is on its way there still.
   if (state.looks.some(out => out.side === side && out.baseId === target.id && out.over === undefined && state.flights.some(flight => flight.id === out.flightId && flight.parts.some(part => {
@@ -205,9 +208,10 @@ export function raidTarget(state: SimState, world: World, taskForce: TaskForce, 
     return home !== undefined && 'shipId' in home && taskForce.shipIds.includes(home.shipId)
   })))) return 'wait'
   const look = estimate.looks[target.id]?.[0]
-  if (!look || state.time - look.time > LATELY_SECONDS) return 'airfield'
+  if (!look || state.time - look.time > LATELY_SECONDS) return merchants > field ? 'ships' : 'airfield'
   const found = worthOf(Object.fromEntries(HEAVY_TYPES.map(type => [type, look.types[type] ?? 0])))
-  if (found >= (mission.expected ?? 0) * WORTH_A_RAID && found > field) return 'ships'
+  const there = (found >= (mission.expected ?? 0) * WORTH_A_RAID ? found : 0) + merchants
+  if (there > field) return 'ships'
   // One that is there for a landing stays for it, whatever is in the harbour.
-  return field > 0 || mission.on !== undefined || mission.stay !== undefined ? 'airfield' : 'home'
+  return field > 0 || mission.struck !== undefined || mission.on !== undefined || mission.stay !== undefined ? 'airfield' : 'home'
 }

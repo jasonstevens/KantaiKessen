@@ -8,6 +8,7 @@ import type { ShipState, SimState, World } from '../state.ts'
 import { advanceSeconds, tick } from '../step.ts'
 import { type Position, bearingDegrees, destination } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import { diaryView } from '../diaryView.ts'
 import { buildView } from '../view.ts'
 import { fixWeather } from '../world/weather.ts'
 import { AIR_BENCHES, type AirBench, airBenchState, runAirBench } from './airBench.ts'
@@ -262,16 +263,28 @@ describe('the attack', () => {
     runOut(state, world, raid)
     const told = state.messages.find(message => message.kind === 'airAttack' && message.side === 'allies')!
     expect(told.detail).toContain('10 aircraft')
-    if (state.special!.met !== undefined) expect(told.detail).toContain('It was flown into her deliberately.')
+    expect(state.special!.met).toBeDefined()
+    expect(told.detail).toContain('At least one aircraft was flown at a ship deliberately, the first such attack.')
+    // The first stops the clock, once.
+    expect(told).toMatchObject({ alertKind: 'firstSpecialAttack', flightId: raid.id })
+    expect(state.messages.filter(message => message.alertKind === 'firstSpecialAttack')).toHaveLength(1)
+    // Its report has them apart from the bombs, and nobody counts them twice.
+    const crashed = raid.attack!.sections.reduce((sum, section) => sum + (section.run?.crashed ?? 0), 0)
+    const suffered = diaryView(state, world, 'allies').find(entry => entry.kind === 'airAttack')!.report!
+    expect(suffered.own.reduce((sum, ship) => sum + (ship.crashes ?? 0), 0)).toBe(crashed)
+    const flown = diaryView(state, world, 'japan').find(entry => entry.kind === 'strike')!.report!.strikes[0]!
+    expect(flown.special).toEqual({ wentIn: 8 })
+    expect(flown.lost + 8 + raid.parts.reduce((sum, part) => sum + part.count, 0)).toBe(flown.aircraft)
     expect(buildView(state, world, 'allies').specialAttack).toBeUndefined()
     const own = state.messages.find(message => message.kind === 'strikeAttacked' && message.side === 'japan')!
-    expect(own.detail).toMatch(/^Special attack: 8 aircraft went in; the escort claims/)
+    expect(own.detail).toMatch(/^Special attack: 8 aircraft went in\. .*(by special attack claimed|[Nn]o hits claimed) on /)
   })
 
   it('claims nothing where no one is left to tell of it', () => {
     const { state, raid } = scene(['kitkun-bay', 'abbot'], { escorts: 0 })
     runOut(state, world, raid)
     expect(raid.report).toBe('Special attack: 5 aircraft went in. None returned to report.')
+    expect(diaryView(state, world, 'japan').find(entry => entry.kind === 'strike')!.report!.strikes[0]).toMatchObject({ special: { wentIn: 5, silent: true }, lost: 0, attacked: [] })
     expect([state.special!.ledger.claimed, state.estimates.japan.claims.length]).toEqual([0, 0])
     advanceSeconds(state, world, 120)
     expect(state.flights).not.toContain(raid)

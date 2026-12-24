@@ -397,39 +397,38 @@ function strike(context: { state: SimState; world: World }, raid: Flight, aircra
 
 /** The part of both sides' reports of a strike that is about those flown into ships; nothing for a strike with none. */
 export interface CrashReport {
+  /** Aircraft or piloted bombs that went in. */
+  wentIn: number
   /** Aircraft that went in and are gone, and of them those the guns brought down clear of any ship. */
   expended: number
   shotDown: number
-  /** Whether there was nothing else in the strike to tell of; and whether none came away to tell. */
-  only: boolean
+  /** None came away to tell. */
   silent: boolean
   /** What their own side is told. */
   theirs: string
-  /** What the side they went for says of them: how many of the raid they were, and that the first was meant. */
+  /** What the side they went for knows of them: how many of the raid they were, in number and in words, and that this is the first it has met. */
+  known: number
   among: string
-  first: string
+  first: boolean
 }
 
 /** Reads a strike's sections for the reports, once it is over, and puts what its side claims to the account. */
 export function crashReport(state: SimState, raid: Flight): CrashReport {
-  const sections = raid.attack?.sections ?? []
-  const runs = sections.flatMap(section => (section.kind === 'crash' && section.run ? [section.run] : []))
-  if (runs.length === 0) return { expended: 0, shotDown: 0, only: false, silent: false, theirs: '', among: '', first: '' }
+  const runs = (raid.attack?.sections ?? []).flatMap(section => (section.kind === 'crash' && section.run ? [section.run] : []))
+  if (runs.length === 0) return { wentIn: 0, expended: 0, shotDown: 0, silent: false, theirs: '', known: 0, among: '', first: false }
   const silent = flightCount(raid) === 0
   const released = runs.filter(run => run.released).length
-  const claimed = silent ? 0 : runs.reduce((sum, run) => sum + run.claimed, 0)
-  specialOf(state).ledger.claimed += claimed
-  const went = released > 0 ? `${released} piloted bomb${released === 1 ? '' : 's'} let go` : `${runs.length} aircraft went in`
-  const told = silent ? '. None returned to report.' : `; ${released > 0 ? 'their carriers claim' : 'the escort claims'} ${claimed === 0 ? 'no hits' : `${claimed} struck ships`}.`
+  specialOf(state).ledger.claimed += silent ? 0 : runs.reduce((sum, run) => sum + run.claimed, 0)
   const first = raid.attack?.first === true
   const met = specialOf(state).met !== undefined && !first
   return {
+    wentIn: runs.length,
     expended: runs.length - released,
-    shotDown: runs.reduce((sum, run) => sum + run.downed, 0) - (released > 0 ? runs.reduce((sum, run) => sum + (run.released ? run.downed : 0), 0) : 0),
-    only: sections.every(section => section.kind === 'crash'),
+    shotDown: runs.reduce((sum, run) => sum + (run.released ? 0 : run.downed), 0),
     silent,
-    theirs: `Special attack: ${went}${told}`,
+    theirs: `Special attack: ${released > 0 ? `${released} piloted bomb${released === 1 ? '' : 's'} let go` : `${runs.length} aircraft went in`}.${silent ? ' None returned to report.' : ''}`,
+    known: met ? runs.length : 0,
     among: met ? (released > 0 ? `, ${released} with piloted bombs` : `, ${runs.length} of them suicide aircraft`) : '',
-    first: first ? ' It was flown into her deliberately.' : '',
+    first,
   }
 }

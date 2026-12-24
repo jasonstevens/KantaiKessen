@@ -135,20 +135,15 @@ export type WatchStage =
   | 'done'
   | 'out'
 
-/** A watch: the strike, and the clock the player had before it. */
-export interface Watching extends Watched {
-  was: number
-}
-
 export const stageOf = (strike: WatchedStrike): WatchStage => (strike.done ? 'done' : strike.close ? 'close' : 'out')
 
 /**
- * What a watch does as it reaches a stage: the clock it sets, and how close the chart comes. It only ever slows the
- * clock while the strike is on its way or in close, never speeds it, and once the attack is over it puts it back to
- * what the player had, no faster than a minute a second while the strike is still followed home.
+ * What a watch does as it reaches a stage: the most the clock runs at, and how close the chart comes. The speed the
+ * player chose is left as it is, so a watch only ever slows the clock, and once the attack is over it is back at what they
+ * chose, no faster than a minute a second while the strike is still followed home.
  */
-export function atStage(stage: WatchStage, was: number, compression: number): { compression: number; scale?: number } {
-  if (stage === 'out') return { compression: Math.min(compression, WATCH_RATE), scale: WATCH_SCALE }
-  if (stage === 'close') return { compression: Math.min(compression, CLOSE_RATE), scale: CLOSE_SCALE }
-  return { compression: Math.min(was, WATCH_RATE) }
+export function atStage(stage: WatchStage): { limit: number; scale?: number } {
+  if (stage === 'out') return { limit: WATCH_RATE, scale: WATCH_SCALE }
+  if (stage === 'close') return { limit: CLOSE_RATE, scale: CLOSE_SCALE }
+  return { limit: WATCH_RATE }
 }

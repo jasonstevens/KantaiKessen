@@ -13,6 +13,12 @@
     "date": "1943-10-11",
     "how": "Sunk by Japanese ships and aircraft in La Pérouse Strait"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Wahoo (SS-238)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]

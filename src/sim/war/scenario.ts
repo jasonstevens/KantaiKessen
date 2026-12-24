@@ -49,10 +49,14 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     looks: [],
     plans: [],
     messages: [],
+    diary: [],
     engagements: [],
     brokenOff: {},
     salvos: [],
     torpedoes: [],
+    submarineActions: [],
+    spreads: [],
+    patrolLog: { allies: {}, japan: {} },
     effects: [],
     starShells: [],
     smoke: [],
@@ -175,6 +179,15 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   openStocks(state, data, scenarioId)
   markSubmarines(state, data)
   openPatrols(state, world, scenario.forces)
+  // A boat that has been at war for months has patrols behind her.
+  for (const each of state.ships) {
+    const record = data.ships[each.id]
+    if (!record || classOf(data, each.id)?.type !== 'submarine') continue
+    const patrols = Math.floor((start - Math.max(WAR_OPENED, timeOfDate(record.commissioned))) / PATROL_CYCLE_SECONDS)
+    // One long in commission when it came had worked up in peace.
+    const workedUp = timeOfDate(record.commissioned) + WORKS_UP_SECONDS <= WAR_OPENED ? 1 : 0
+    if (patrols + workedUp > 0) each.patrols = patrols + workedUp
+  }
   for (const group of scenario.airGroups) {
     const home = group.ship !== undefined ? { shipId: group.ship } : { baseId: group.base as string }
     const side = group.ship !== undefined ? state.ships.find(candidate => candidate.id === group.ship)?.side : state.bases.find(base => base.id === group.base)?.side
@@ -191,6 +204,12 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   for (const { road, from, doneNmi, troops } of scenario.marches) openMarch(state, world, road, from, doneNmi, troopsOf(data, troops))
   return state
 }
+
+/** A boat makes a patrol in about so long, with the refit after it. Judgement: some 350 American patrols a year by 35 to 50 boats at sea. */
+const PATROL_CYCLE_SECONDS = 85 * 86_400
+/** A crew that has had her so long in peace is trained when the war comes. Judgement. */
+const WORKS_UP_SECONDS = 180 * 86_400
+const WAR_OPENED = timeOfDate('1941-12-08')
 
 const troopsOf = (data: GameData, given: readonly { unit: string; men?: number | undefined }[] | undefined): Troops[] => (given ?? []).map(each => ({ unitId: each.unit, men: each.men ?? data.groundUnits[each.unit]?.men ?? 0 }))
 
@@ -209,7 +228,7 @@ function openOrders(state: SimState, world: World, forces: GameData['scenarios']
     base.landedOn = state.time
     landingSeen(state, base, 'ashore')
     tell(state, { side: force.side, kind: 'landingBegun', baseId: base.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...position }, detail: `${menOf(troops).toLocaleString('en-GB')} men have gone ashore from ${taskForce.name}.` })
-    tell(state, { side: base.side, kind: 'landingBegun', baseId: base.id, position: { ...position }, detail: 'the enemy has landed.' })
+    tell(state, { side: base.side, kind: 'landingBegun', alertKind: 'enemyLanding', baseId: base.id, position: { ...position }, detail: 'the enemy has landed.' })
   }
 }
 

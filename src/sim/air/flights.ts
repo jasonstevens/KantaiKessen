@@ -26,10 +26,10 @@ import { drawSortie, sortieTons } from '../logistics/supply.ts'
 import { LOOK_NMI, leaves, lookCalledOff, lookHome, overBase } from '../intel/looks.ts'
 
 /** A lift brings one aircraft up, or strikes one below, in this long. */
-const LIFT_SECONDS = 45
+export const LIFT_SECONDS = 45
 /** Engines are warmed on deck for this long before a launch; fighters held at readiness need less. */
 export const WARM_UP_SECONDS = 600
-const WARM_UP_CAP_SECONDS = 180
+export const WARM_UP_CAP_SECONDS = 180
 /** One aircraft leaves a carrier's deck in this long, and a runway in this long. */
 const DECK_LAUNCH_SECONDS: Record<Side, number> = { allies: 30, japan: 20 }
 const FIELD_LAUNCH_SECONDS = 20
@@ -37,7 +37,7 @@ const FIELD_LAUNCH_SECONDS = 20
 const CATAPULT_SECONDS = 180
 const HOIST_SECONDS = 300
 /** One aircraft lands on a deck in this long, and on a field in this long. */
-const DECK_LAND_SECONDS = 40
+export const DECK_LAND_SECONDS = 40
 const FIELD_LAND_SECONDS = 30
 /** A flight takes this long to join up once the last of it is off. */
 export const FORM_UP_SECONDS = 300
@@ -46,7 +46,7 @@ export const SERVICE_SECONDS = 1800
 /** A flight turns for home with this much flying left beyond the way back. */
 export const RESERVE_SECONDS = 1800
 /** A fighter patrol comes down with this much fuel left. */
-const CAP_RELIEF_SECONDS = 3600
+export const CAP_RELIEF_SECONDS = 3600
 /**
  * The chance each aircraft landing on a deck after dark is lost, by its crew: judgement; that such landings cost
  * aircraft is recorded (Eastern Solomons, Japan's second wave).
@@ -92,7 +92,7 @@ function ago(seconds: number): string {
  */
 function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
   const miles = Math.round((flight.hunted ?? 0) / 10) * 10
-  const reasons = [huntDone ? `It hunted round where they should have been, ${miles} miles in all, and ${flight.target?.carriers ? 'found no carriers' : 'saw no one'}.` : `Its fuel turned it home before its hunt was done${miles > 0 ? `, ${miles} miles into it` : ''}.`]
+  const reasons = [huntDone ? `It hunted round where they should have been, ${miles} nautical miles in all, and ${flight.target?.carriers ? 'found no carriers' : 'saw no one'}.` : `Its fuel turned it home before its hunt was done${miles > 0 ? `, ${miles} nautical miles into it` : ''}.`]
   if (flight.passed) reasons.push(flight.target?.carriers ? 'It passed a force with no carriers in it.' : 'It passed another force on its way.')
   const report = flight.target?.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === flight.side && contact.taskForceId === flight.target?.taskForceId)
   if (report && !report.held) reasons.push(`The last sighting of them is ${ago(state.time - report.lastSeen)} old.`)
@@ -123,7 +123,7 @@ export function deckOf(info: HomeInfo): DeckRates {
 }
 
 /** How long a home takes to launch each aircraft of a flight, with the wind it wants. */
-function launchEach(deck: DeckRates): number {
+export function launchEach(deck: DeckRates): number {
   if (deck.kind === 'carrier') return DECK_LAUNCH_SECONDS[deck.side]
   if (deck.kind === 'base') return FIELD_LAUNCH_SECONDS
   return deck.catapults > 0 ? CATAPULT_SECONDS / deck.catapults : HOIST_SECONDS
@@ -161,7 +161,7 @@ export function hasCarriers(estimate: Estimate): boolean {
 }
 
 /** How long a type stays up: its range at its cruising speed, and never less than its radius asks, flown out and back with a slower formation. */
-function enduranceSeconds(aircraft: Aircraft): number {
+export function enduranceSeconds(aircraft: Aircraft): number {
   return Math.max((aircraft.rangeNmi / aircraft.cruiseKnots) * 0.9, (2.3 * aircraft.radiusNmi) / aircraft.cruiseKnots + 0.75) * 3600
 }
 
@@ -315,7 +315,7 @@ function formUp(state: SimState, world: World, flight: Flight): void {
   strikeSent(state, flight)
 }
 
-/** A ship has entered port: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
+/** A ship has entered port or been abandoned: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
 export function strikeBelow(state: SimState, world: World, shipId: string): void {
   for (const flight of state.flights.filter(each => 'shipId' in each.home && each.home.shipId === shipId)) {
     if (flight.phase !== 'launching') {
@@ -442,8 +442,12 @@ function divert(state: SimState, world: World, flight: Flight): Home | undefined
   return best?.home
 }
 
-/** Gives a flight a new home: its aircraft leave their squadrons for those of the same squadron already there, or for new ones. */
-function rehome(state: SimState, flight: Flight, home: Home): void {
+/**
+ * Gives a flight a new home: its aircraft leave their squadrons for those of the same squadron already there, or for new ones. What a
+ * squadron is brought back up to goes with aircraft that were ordered away. A carrier still afloat keeps it for those that only
+ * came down elsewhere: she is made up again in port, first with them (`replacements.ts`).
+ */
+export function rehome(state: SimState, flight: Flight, home: Home): void {
   const left = new Set<Squadron>()
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
@@ -452,19 +456,21 @@ function rehome(state: SimState, flight: Flight, home: Home): void {
     const flown = squadron.flown && { sorties: squadron.flown.sorties * share, asOf: squadron.flown.asOf }
     squadron.strength = Math.max(0, squadron.strength - part.count)
     if (squadron.flown && flown) squadron.flown = { ...squadron.flown, sorties: squadron.flown.sorties - flown.sorties }
-    // What a squadron is brought back up to goes with its aircraft.
-    if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - part.count)
+    const carrier = 'shipId' in squadron.home ? squadron.home.shipId : undefined
+    const hers = flight.transferTo === undefined && carrier !== undefined && state.ships.some(ship => ship.id === carrier && !ship.sunk)
+    const full = hers ? 0 : Math.min(part.count, squadron.establishment ?? part.count)
+    if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - full)
     left.add(squadron)
     // Left in ones and twos, each would be made up to strength on its own, and sooner than a whole squadron is.
     const there = state.squadrons.find(each => each !== squadron && each.side === squadron.side && each.name === squadron.name && each.aircraft === squadron.aircraft && each.experience === squadron.experience && !isReequipping(state, each) && homeKey(each.home) === homeKey(home))
     if (there) {
-      there.establishment = (there.establishment ?? there.strength) + part.count
+      there.establishment = (there.establishment ?? there.strength) + full
       there.strength += part.count
       if (flown) there.flown = { sorties: flown.sorties + (there.flown?.sorties ?? 0), asOf: Math.max(flown.asOf, there.flown?.asOf ?? flown.asOf) }
       part.squadronId = there.id
       continue
     }
-    const moved: Squadron = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [], ...(flown && { flown }) }
+    const moved: Squadron = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: full, experience: squadron.experience, servicing: [], ...(flown && { flown }) }
     state.squadrons.push(moved)
     part.squadronId = moved.id
   }
@@ -472,6 +478,22 @@ function rehome(state: SimState, flight: Flight, home: Home): void {
   // One with nothing left, and nothing to be made up to, is no more.
   const gone = [...left].filter(squadron => squadron.strength <= 0 && squadron.establishment === 0 && !squadron.downed && !state.flights.some(other => other.parts.some(part => part.squadronId === squadron.id)))
   if (gone.length > 0) state.squadrons = state.squadrons.filter(squadron => !gone.includes(squadron))
+}
+
+/** How often it is asked whether a flight in the air still has somewhere to come down, in seconds. */
+const NO_DECK_EVERY_SECONDS = 300
+
+/** A flight in the air whose own deck is gone, or can't take it before its fuel is out, and with no other in reach: its side is told, once. */
+function warnNoDeck(state: SimState, world: World, flight: Flight, info: HomeInfo | undefined): void {
+  if (flight.noDeck || flight.transferTo || state.time % NO_DECK_EVERY_SECONDS !== 0 || !isAirborne(flight)) return
+  const ends = flight.enduranceEnds ?? Infinity
+  const damage = info && info.kind !== 'base' ? info.ship.damage : undefined
+  const why = !info ? 'their home is gone' : damage?.abandoned !== undefined ? 'she has been abandoned' : info.kind === 'carrier' && (damage?.deckOutUntil ?? -Infinity) > ends ? 'her flight deck is out of action' : undefined
+  if (why === undefined || divert(state, world, flight)) return
+  flight.noDeck = true
+  const minutes = Math.max(0, Math.round((ends - state.time) / 60))
+  const count = flightCount(flight)
+  tell(state, { side: flight.side, kind: 'noDeckLeft', position: { ...flight.position }, detail: `${why}, and ${count} aircraft in the air have no other deck or field in reach. ${count === 1 ? 'It has' : 'They have'} fuel for about ${minutes} minutes.`, ...homeFields(flight.home) })
 }
 
 /** A flight's aircraft are lost: out of fuel, or with nowhere to come down. */
@@ -675,6 +697,12 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     state.flights = state.flights.filter(candidate => candidate !== flight)
     return
   }
+  // An abandoned ship's aircraft go nowhere: those aboard are struck below, and what is off goes on by itself.
+  if (info && info.kind !== 'base' && info.ship.damage?.abandoned !== undefined && !isAirborne(flight) && flight.phase !== 'landing') {
+    strikeBelow(state, world, info.ship.id)
+    return
+  }
+  warnNoDeck(state, world, flight, info)
   // Whether its home can work its aircraft matters only while they are aboard, taking off or coming down.
   const landing = isAirborne(flight) || flight.phase === 'landing'
   const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp' && flight.phase !== 'attacking'
@@ -807,7 +835,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       }
       if (!next || short) {
         if (lastLook(state, flight, home, fuelLeft)) return
-        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined) })
+        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined), staff: flight.staff === true })
         flight.report = 'Found nothing and brought its bombs home.'
         turnHome(flight)
         return
@@ -936,7 +964,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const crashed = info.kind === 'carrier' && lightAt(state.time, info.position).level === 'night' ? landInTheDark(state, flight) : 0
       const wrecked = lostInOperations(state, world, flight, info.position)
       const down = `${wrecked > 0 ? ` ${wrecked} ${wrecked === 1 ? 'was' : 'were'} lost in accidents.` : ''}${crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''}`
-      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
+      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home), staff: flight.staff === true })
       lookHome(state, flight)
       if (flight.armed) drawTorpedoes(state, world, flight, true)
       strikeEnded(state, flight, true)

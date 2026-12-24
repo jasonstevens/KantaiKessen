@@ -1788,7 +1788,7 @@ The other forces, and the lane each is fired on in:
 - Boats ran dry coming home, 31 of them by the 60th day of a June war, and lay at sea for the rest of it. Under water they were charged oil for the
   surface speed they were ordered, and they turned back at two fifths of their fuel however far they had to go.
 
-**Wars** (`scripts/submarineWatch.ts`), seeds 1, 2 and 3. Three seeds show faults, not balance.
+**Wars** (`scripts/submarineWatch.ts`, now `submarineWar.ts`), seeds 1, 2 and 3. Three seeds show faults, not balance.
 
 | | December 1941, 120 days: before | After | Recorded | June 1942, 200 days: before | After | Recorded |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1813,6 +1813,65 @@ The other forces, and the lane each is fired on in:
 - The 24 Allied boats of December, seed 2, were not lost to these rules. Seven were sent from Manila Bay on the surface in one force with its other ships
   and caught by aircraft, and eleven lay in Subic Bay under siege and were bombed there. That is the staff's evacuation of a port.
 - In December American carriers are now lost to aircraft and other torpedoes in the Java Sea (four in the three wars), where the staff sends them.
+
+### The submarine war (24 December 2026)
+
+`doc/simulation/submarines.md`, against the rules before it. Two pairs of wars stand on one code, main at `47d78a6d` without and with it (`3e3c1f48`): June 1942 and December 1941, seed 1, to the end of 1943. The other June seed stands on the older main (`0d9b520e`). None stands on main with the air
+war (`31995a0b`). `scripts/submarineWar.ts`, and `submarineBench.ts` for the passes. Few seeds show faults, not balance.
+
+**Merchant ships sunk by Allied submarines**, ships and thousand gross tons. History is the Joint Army-Navy Assessment Committee's list, counted by half year.
+
+| | History | June 1: before | After | December 1: before | After | June 2, older main: before | After |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1942, first half | 57, 205 | | | 46, 225 | 10, 64 | | |
+| 1942, second half | 91, 350 | 64, 352 | 50, 286 | 47, 249 | 38, 214 | 86, 458 | 70, 358 |
+| 1943, first half | 128, 558 | 85, 409 | 120, 572 | 49, 266 | 85, 383 | 101, 519 | 134, 696 |
+| 1943, second half | 168, 754 | 74, 394 | 171, 765 | 41, 224 | 109, 546 | 80, 451 | 180, 734 |
+
+**The rest**, over each whole war:
+
+| | History | June 1: before | After | December 1: before | After |
+| --- | --- | --- | --- | --- | --- |
+| Allied boats lost | 18 from June 1942, 30 from December 1941 | 2 | 8 | 13 | 12 |
+| Japanese boats lost | 38, 47 | 26 | 25 | 30 | 26 |
+| Merchant ships sunk by Japan's boats, thousand tons | 184 ships in the whole war | 75, 581 | 12, 88 | 116, 928 | 13, 92 |
+| Torpedoes fired by Allied boats, second half of 1942 and the two halves of 1943 | about 1,000, then 3,700 in the year | 990, 1,100, 862 | 1,061, 1,931, 2,302 | 801, 685, 482 | 1,014, 1,987, 1,513 |
+| Of them struck, and of those failed, the same halves | | 20 to 21%; 41, 40, 18% | 34 to 36%; 73, 65, 53% | 22 to 25%; 48, 37, 20% | 34 to 36%; 74, 75, 57% |
+| Allied carrier forces found by Japan's boats, fired on, hit | one in five sightings attacked; 10 of 21 attacks hit | 29, 6, 3 | 52, 5, 3 | 80, 16, 13 | 44, 5, 3 |
+| Japanese carrier forces found by Allied boats, fired on, hit | | 7, 0, 0 | 27, 3, 0 | 13, 4, 3 | 38, 14, 10 |
+| Allied carriers' sailings, and those torpedoed by submarines | | 702, 3 | 239, 3 | 205, 12 | 343, 1 |
+| Within 50 miles of a port | | 2 | 1 | 7 | 0 |
+| Processor time, seconds | | 2,431 | 2,773 | 2,554 | 3,629 (three jobs at once) |
+
+- **Sinkings follow the record's rise**, a half year at a time, from the practice, crews and torpedoes of the day. June comes within a quarter of it in every half year;
+  December is low throughout.
+- **Carriers.** Before, an attack was a roll each hour against whatever passed, that counted neither the aircraft over it nor where the screen was. Now a boat must get ahead of a force faster than she is under water.
+  Allied carriers torpedoed for each hundred sailings: 1.7 in the two wars before (15 in 907), 0.7 after (4 in 582); off Nouméa and Brisbane, seven and none in December. Of the four, all had
+  six or more screening. So few are in two wars that the size of the change isn't known, only its direction.
+- **Waters off a fleet's own port** are watched by day by the aircraft of its field for 150 miles, and by small craft with depth charges for ten where any lie. Pearl Harbor
+  has twenty in June 1942 and Nouméa and Espiritu Santo none, no craft being in the data for them. Nothing sweeps ahead of a force that sails.
+- **Boats lost in port.** Refits lay boats up, and 25 were scuttled as ports fell (one before). Main's rule that lets a ship go as she is now takes a boat only refitting.
+- **Shore guns and harbour craft** sank some 17 Japanese boats in half a year: their lines ran through Midway. Lines now stop 15 miles short of an enemy's base, and boats don't refit where his bombers reach.
+
+**Passes** (`submarineBench.ts`, 4,000 before and 1,200 after, the branch before its first merge). Hunts are counted after only.
+
+| | Fired on over, miles: before | After, December 1941 | After, November 1943 | Attacks that hit: before, after, after | Hunts that sank her: after, after |
+| --- | --- | --- | --- | --- | --- |
+| American carriers, 16 knots | 3.3 | 3.5 | 4.3 | 51, 54, 49% | 10, 34% |
+| American carriers, 25 knots | 2.2 | 2.5 | 2.6 | 30, 29, 15% | 15, 33% |
+| Allied convoy, 9 knots | 18.3 | 8.2 | 5.3 | 53, 32, 23% | 5, 13% |
+| Japanese carriers, 16 knots | 1.8 | 6.1 | 4.5 | 49, 65, 63% | 0, 7% |
+| Japanese convoy, 9 knots | 21.3 | 8.1 | 8.8 | 52, 86, 87% | 0, 2% |
+
+American hunts in the Pacific to April 1944 sank the boat in 21 per cent by several ships and 9 by one (Operations Evaluation Group, Report 51).
+
+**Still wrong**
+
+- **Japan's boats sink a tenth to a sixth of what they did** and perhaps too little: some 10 ships in a year and a half, against 184 in the whole war with no count by year. They fire one torpedo at a merchant ship (from memory, not a source) and four fifths of them go for warships (judgement).
+- **Both sides' boats are lost below the record**: Allied half of it, without mines and accidents, which took some 15 of 52; Japanese two thirds. American hunter-killer groups are not built.
+- **American torpedoes strike a little too often and sink too little**: 34 to 36 per cent strike, where captains claimed 28 to 35, and one ship goes down for some 14 to 27 fired, against ten or eleven.
+- **A bad solution hardly matters at 1,500 yards.** Four good torpedoes at a ship steering straight explode 2.5 times, on half a solution at one that turns 2.2. The design expected under 1.2.
+- **Processor time** by the clock depended on what else the laptop ran. By instructions executed, which that doesn't change, June costs 13 per cent more and December 11.
 
 ### The home islands' trade (23 December 2026)
 
@@ -2406,7 +2465,7 @@ aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was 
 - **Sixes of bombers without fighters.** With strikes cut to size Japan lost about half of what it sent at ships in the first half of 1943 in seed 1, most of it off Port Moresby. In 60 days from 1 January 1943
   the rule cut the bombers that went there without fighters from 363 to 130 and all lost on strikes from 295 to 195.
 - **Merchantmen sunk by Allied aircraft** come near the record to the end of 1943, but for the second half of 1942, about half. In 1944 they are a third of it, then a quarter. Before, they were about
-  right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 was not traced.
+  right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 is in the next part.
 - **Japan's crews.** Green among those of its bombers and fighters: 42 and 50 in a hundred in June 1944 (35 and 44 before), 50 and 51 in December (41 and 44 before). None are green in June 1943.
 - **The condition for special attack** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
   more than about 3 in 10 are lost after, and at most 57 in a hundred crews are green.
@@ -2418,6 +2477,71 @@ aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was 
 *Ryujo* was looked into. Over 210 seeds she sinks in 75 before and 64 after. The first step changes nothing in that bench, not one hit; the second does. In 60 watched seeds as many strikes go,
 and as many aircraft drop at her (56 dive bombers and 20 torpedo planes; 52 and 20 before): only the hits differ, and nothing in how they are scored was changed. The old code with one more random number drawn at the start gives 70. So
 it looks like chance, though 210 seeds don't rule out a few in the hundred.
+
+### Merchantmen sunk from the air in 1944 (24 December 2026)
+
+**The record** (Joint Army-Navy Assessment Committee, Japanese merchantmen of 500 tons and over; ships, thousand tons). "In harbour" is within 15 miles of a port: judgement.
+
+| | January to June 1944 | July to December 1944 |
+| --- | --- | --- |
+| Carriers, in harbour | 61, 315 | 102, 387 |
+| Carriers, at sea | 23, 90 | 40, 139 |
+| Aircraft from land, in harbour | 12, 29 | 9, 31 |
+| Aircraft from land, at sea | 54, 127 | 53, 157 |
+
+Carriers in harbour are 163 of the 355: Truk 26 in February, Palau 22 in March, Manila and Cavite 41, Takao 10, Cebu 9, Coron 6. Of those from land the Army's are 45 and 39, the Navy and Marines' 13
+and 14, those from China 2 in the first half.
+
+**What was wrong, and mended**, each a commit, both sides alike:
+
+1. Merchantmen in port were only counts, which no raid could touch; and one hit there was taken in hand as whole after six hours. By itself this moves nothing, for no raid went for them.
+2. No staff reckoned merchantmen in a harbour worth a raid, or struck them once there.
+3. A carrier's aircraft that came down elsewhere took her squadron's strength with them for good. Her dive bombers fly searches, and one home after she had entered port landed ashore. By July 1944 America's carriers
+   had 27 and 38 dive bombers between them and over 700 Avengers, which bomb ships in harbour from height and hit with one in about 20. They now have 149 and 216.
+
+**Sunk from the air**, June wars, seeds 1; 2. "Before" is main at `31995a0b`, but for the join of the homeward rule. "1 and 2" was played only from January 1944, seed 1, beside main from the same save.
+
+| | Before | All three | Recorded |
+| --- | --- | --- | --- |
+| July to December 1942 | 18; 16 | 21; 22 | 34 |
+| January to June 1943 | 20; 23 | 27; 21 | 34 |
+| July to December 1943 | 54; 54 | 67; 37 | 59 |
+| January to June 1944 | 49; 53 | 82; 52 | 151 |
+| July to December 1944 | 44; 59 | 42; 80 | 204 |
+
+From that save, 1 and 2 give 68 and 55 in the halves of 1944 where main gives 50 and 48. Two seeds swing by a third or more, so the size of the gain is not settled.
+
+**What is still missing.** In the whole of 1944, all three mended:
+
+| | Game | Recorded |
+| --- | --- | --- |
+| Carriers, at sea | 57; 68 | 63 |
+| Carriers, in harbour | 4; 3 | 163 |
+| Aircraft from land | 63; 61 | 128 |
+
+- **Nothing lies in the forward harbours**, about seven tenths of the gap. In June 1944 Truk has 2 and 3 merchantmen, Palau 1 and 1, Manila 3 and 7, while Osaka and Kobe hold 743 and 738 of about 1,150 in port. One raid on Truk sank 26. Not mended, for it is
+  larger than a fault: `logistics/trade.ts` and `convoy.ts` send ships out and home again, and those not wanted gather at the largest home ports. What it wants is ships in number lying at the
+  forward and Philippine ports, waiting for escort, cargo or orders, as they did.
+- **Aircraft from land**, about three tenths. In January and February 1944 (seed 1) 469 forces with merchantmen were at sea, 85 came within reach of a bomber's field, 41 were found there and 22 attacked. In July to September
+  1942, 97 of 1,100 came within reach, 52 were found there and 22 attacked. So most are never in reach, half of the rest aren't found, and half of those found aren't struck.
+- **Carriers raid once in 14 days**, at one place, and with torpedo planes that only bomb. A torpedo sank Aikoku Maru in Truk lagoon (Wikipedia, "Operation Hailstone", revision 1382433105). With nothing in
+  the harbours neither can be measured yet.
+
+**The condition for special attack**, all three mended. Over 180 days no more than 29 and 32 in a hundred of the aircraft sent at ships are lost (50 needed), and at most 52 and 48 in a hundred crews are green (60 needed).
+
+| | Lost on all missions, both services | Lost by the Navy alone, recorded: in combat, in operations |
+| --- | --- | --- |
+| July to December 1942 | 1,426; 1,505 | 1,130, 842 |
+| January to June 1943 | 2,343; 2,110 | 661, 1,169 |
+| July to December 1943 | 2,649; 2,289 | 1,246, 2,186 |
+| January to June 1944 | 2,853; 2,568 | 1,552, 3,025 |
+| July to December 1944 | 2,213; 2,777 | 1,802, 3,503 |
+
+The record is Interrogation Nav 50, Annex B, and has trainers in its operational losses. No record of the share of green crews was found. What stands in the way is that the rule counts every aircraft sent at any ship. Before these mends, from July 1943
+to the end of 1944, strikes on carriers lost 32 to 50 in a hundred, those on everything else mostly 5 to 30, and only one aircraft in five went at carriers.
+
+**The carrier benches.** Sizing strikes changed nothing in the first 30 seeds of 8 May or of Santa Cruz, not one figure, and 16 of the 30 at Midway. Over 120 seeds, before the air war's changes and after: Lexington sinks in 27 and 24 in a
+hundred, Yorktown at Midway 21 and 28, Enterprise at Santa Cruz 56 and 44. The last is not sizing, and 120 seeds don't settle whether it is chance.
 
 ### Small warships lost early (23 December 2026)
 
@@ -2608,6 +2732,42 @@ Both sides together, war by war:
 - *First tries that were wrong.* Small cripples given up after two hours in any case were scuttled when they would have got under way (42 in four wars, for 16; now 17). Weighed as any passage is, no ship
   ever left a port under his aircraft, and with none but such ports in reach none left one that was falling.
 - The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,248 s before, 3,043 after; June 4,212 and 4,347.
+
+### Convoys loaded for the room there will be, and the playability changes over four Junes (24 December 2026)
+
+Wars of 120 days, on the code before local main was merged in: 8 December 1941, seeds 1 and 2; 8 June 1942, seeds 1 to 4. Staff convoys
+only, but for the last row; each figure is the mean of a war's.
+
+| | December, Allies: before, after | Japan | June, Allies | Japan |
+| --- | --- | --- | --- | --- |
+| Convoys sent | 82, 96 | 203, 225 | 105, 113 | 100, 114 |
+| Merchant ships in them | 117, 111 | 274, 262 | 134, 122 | 128, 133 |
+| Of 7,000 tons or more of stores | 67, 53 | 127, 89 | 96, 70 | 44, 39 |
+| Merchant ships at sea on a day | 14.9, 12.5 | 35.6, 31.6 | 18.8, 12.6 | 15.4, 16.0 |
+| Thousand tons loaded | 899, 439 | 2,470, 1,241 | 1,221, 474 | 1,007, 407 |
+| Thousand tons brought home again | 268, 12 | 568, 43 | 521, 5 | 262, 3 |
+| Days of stores at bases with 500 men or more, home ports left out | 113, 112 | 103, 103 | 109, 109 | 112, 111 |
+| Of their days, with under 14 days' stores | 2.5%, 3.1% | 2.0%, 2.0% | 0.7%, 0.4% | 0.0%, 0.1% |
+| And with under 500 tons of oil | 0.3%, 1.2% | 1.0%, 1.4% | 0.3%, 0.3% | 0.2%, 0.3% |
+| Thousand tons the home trade loaded | | 6,103, 6,250 | | 8,567, 8,572 |
+
+- The bases are as well off on half the tonnage or less: the rest had gone out and come home, or, as oil, been lost over the tanks. Days of stores
+  are counted to 120 at the most.
+- The Allies' bases short in December are mostly Bataan, Corregidor and Cagayan, which the enemy was attacking.
+- What the ships freed did beside was not measured further than the home trade's tons, which hardly moved.
+
+**The score of the script's judge (Japan's, day 120)**, for the first group of playability changes (claims, landings, the fight ashore, abandoned carriers), then with
+what ships in action believe, then with the convoys too:
+
+| | December 1 | 2 | June 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before them | -30 | -36 | -26 | -44 | -21 | -11 |
+| First group | -31 | -29 | -17 | -15 | -47 | +7 |
+| And beliefs | +8 | -12 | -9 | -25 | -13 | -23 |
+| And convoys | -38 | -31 | -17 | -7 | -18 | -21 |
+
+The first two Junes had both moved Japan's way. The next two moved one each way, so that isn't a trend: a war swings by 25 on any change. Nor is
+December's fall with the convoys shown to be one, on two seeds.
 
 ### Earlier findings
 

@@ -105,6 +105,25 @@ describe('the flight deck cycle', () => {
   })
 })
 
+describe('a carrier that is abandoned', () => {
+  it('has what is aboard her struck below, and warns once of what is in the air with no other deck in reach', () => {
+    const state = carriers(600, [['VF-6', 'f4f-4', 8, 'trained'], ['VB-6', 'sbd-3', 18, 'trained'], ['VS-6', 'sbd-3', 12, 'trained']], [])
+    const patrol = order(state, 'allies', { mission: 'cap', parts: [{ squadronId: squadronId(state, 'VF-6'), count: 8 }] })
+    const strike = order(state, 'allies', { mission: 'strike', parts: [{ squadronId: squadronId(state, 'VB-6'), count: 18 }], target: { position: destination(SEA, 90, 150) } })
+    advanceSeconds(state, world, 1200)
+    expect(isAirborne(patrol)).toBe(true)
+    expect(strike.phase).toBe('arming')
+    const enterprise = state.ships.find(ship => ship.id === 'enterprise')!
+    applyBombHit({ state, world }, enterprise, { bombKg: 250, along: 0.5, level: false, aircraft: 0 })
+    enterprise.damage!.abandoned = state.time
+    advanceSeconds(state, world, 1800)
+    expect(state.flights).not.toContain(strike)
+    const told = state.messages.filter(message => message.kind === 'noDeckLeft')
+    expect(told).toHaveLength(1)
+    expect(told[0]!.detail).toMatch(/^she has been abandoned, and 8 aircraft in the air have no other deck or field in reach\. They have fuel for about \d+ minutes\.$/)
+  })
+})
+
 describe('air search', () => {
   it('finds a force its legs pass over and misses one in the gap between them', () => {
     // In fair weather: the seed's could hide the force in fog.

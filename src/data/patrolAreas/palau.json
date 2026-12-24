@@ -1,0 +1,15 @@
+{
+  "name": "Palau",
+  "side": "allies",
+  "task": "fleet",
+  "centre": {
+    "lat": 7.8,
+    "lon": 133.6
+  },
+  "radiusNmi": 60,
+  "lane": 330,
+  "sources": [
+    "Joint Army-Navy Assessment Committee, \"Japanese Naval and Merchant Shipping Losses During World War II by All Causes\" (1947; https://www.ibiblio.org/hyperwar/Japan/IJN/JANAC-Losses/, read 24 December 2026): the chronological list of merchant ships sunk, each with its place and what sank it."
+  ],
+  "notes": "Counted from that list, 16 merchant ships were sunk by submarines within 100 nautical miles of this point: 0 to the end of 1942, 11 in 1943, 5 in 1944, 0 in 1945. The point, the width and the way ships cross it are Claude's judgement. A guarded base, watched for warships."
+}

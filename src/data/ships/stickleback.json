@@ -11,6 +11,12 @@
   "fate": {
     "kind": "survived"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1945-03-29"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Stickleback (SS-415)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],

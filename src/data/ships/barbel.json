@@ -14,6 +14,12 @@
     "date": "1945-02-04",
     "how": "Sunk by Japanese aircraft off Palawan"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-04-03"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Barbel (SS-316)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Barbel (SS-316)\"); the day she passed it is worked back from her arrival."

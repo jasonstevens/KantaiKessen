@@ -79,6 +79,9 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
   it, stays over it as it moves and meets raids on it as a patrol over its own home does, and turns back when
   its fuel says so or the force is gone. Only the air staff orders one so far: there is no control for it in
   "Air operations".
+- **Whose aircraft (24 December 2026).** A base's fly under the staff until the player takes them. A ship's are the
+  player's as a war opens, and nobody flies them until a patrol or a flight is ordered or the staff is given them (the
+  user's approval, 24 December 2026). They go to the staff with their force and come back with it (`../ai.md`).
 - **The air staff** (`staff.ts`), every ten minutes by day: keeps the standing patrol up; keeps a third of a
   base's ready fighters over a landing of its side's (a force landing, or within 100 miles of the beach it is
   bound for) that lies within three quarters of their radius, sending the next patrol as one turns for home; sends fighters up when
@@ -93,7 +96,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
 
 Not built, or simpler than the plan:
 
-- Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
+- Anti-submarine patrols are not flights: what they find and attack is reckoned by the hour (`submarines.md`, "Aircraft").
+- Long-range reconnaissance as its own mission, and transfers between homes.
 - A raid on a base goes in section by section, but each section's run is one step at its moment ("Raids on bases as
   they went in" below).
 - Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`), with a raid's height on
@@ -134,7 +138,10 @@ three miles. Now (`src/sim/air/strike.ts`):
 - **Claims** (judgement): each section's crews claim its hits and 0.09 more for each aircraft that went in, of its
   own kind (bombs for bombers, torpedoes for torpedo bombers). Until now a strike claimed 0.06 false bomb hits and
   0.03 false torpedo hits for each aircraft whatever it carried; the sum is the same. Raids on ships in harbour keep
-  that ("Raids on bases as they went in" below).
+  that ("Raids on bases as they went in" below). The strike's report says what each hit was claimed on and how she was
+  left ("3 bomb hits claimed on a carrier, left burning; no hits claimed on 2 destroyers"), by type, and by name only
+  where she was identified (24 December 2026); a strike on a base is told as a strike on it, by the carrier or base that
+  flew it.
 - **What each side sees** (`src/sim/air/strikeView.ts`): the side that flew the strike sees its own aircraft, the
   fighters that met them, each section's run, the fire it flew through, what it lost and what its crews claim; the
   side it fell on sees the raid come in, its own fighters' fight with what they brought down, and each run at its
@@ -262,10 +269,16 @@ warming up or launching is sent at another contact worth half as much again (`BE
 before sunset. A contact is worth the ships a strike would be told off for (those worth six tenths of the best there), so a
 screen adds nothing to two battleships. At Santa Cruz the strikes went once the carriers were reported.
 
+**No deck left** (24 December 2026). A flight still aboard a ship that is abandoned is struck: what is arming, spotted or
+waiting goes below, and of one taking off, what is off goes on by itself. Aircraft in the air whose home is gone or
+abandoned, or whose deck won't be mended before their fuel is out, and with no other deck or field in reach, are told of
+once (`noDeckLeft`), with the fuel they have, so that a carrier can be brought nearer to them.
+
 **The air action** (`action.ts`, `drop.ts`, `helm.ts`, `state.airActions`):
 
 - A force under air attack has its ships in places of their own, as in a surface action, stepped by the second while
   an attack is going in. The player can take the conn. There are no battle orders for it: there is no ship to fight.
+  One that lay stopped goes back to its place when the raid is over (`land.md`, "A force put off its beach").
 - A dive bomber's bomb falls where its pilot judged she would be eight seconds on, and hits if her hull is there. A
   torpedo goes into the water at its drop, 300 to 2,000 yards off, further the heavier the fire, and runs as any other
   does. Four recorded attacks set the pilot's errors in speed (0.4) and heading (30 degrees): `action.test.ts`.
@@ -450,6 +463,11 @@ a base's airfield, its canal's locks or the ships in its harbour goes in as a st
   - *Ships in harbour:* each section goes for a ship lying there by her worth, through her guns, a share of her
     neighbours' and a share of the base's, through the damage model; between runs their fires burn and their damage
     control works, as at sea.
+  - *Merchantmen in harbour* (24 December 2026). Those lying in a port are only counts, of each class, and until this day no raid
+    could touch them. As a raid on an enemy's ships begins its attack, one is named by lot for each two of its sections (a division of six
+    to a ship, judgement), and gone for like any other; one not hurt is a count again when the raid has gone, one hurt when a yard has mended
+    her. A merchantman whose crew has left her to her fires is lost where she lies once they are out: a yard used to take her in hand as good as whole
+    after six hours, so that one hit by five bombs in port was saved and one hit by two at sea was not.
 - **Claims** (judgement): a section on ships in harbour claims its hits, and 0.06 false bomb hits and 0.03 false
   torpedo hits for each of its aircraft that went in, whatever it carried, each rounded by chance for that section;
   what a raid claims is what its sections claim, so its total is the same as when the raid claimed 0.06 and 0.03 for
@@ -630,6 +648,10 @@ made up from its side's output:
 - Each day the emptiest squadrons are filled first, each by no more than a tenth of its establishment, and only
   where they can be reached ("Fields cut off" above): on a base of their own side that has supplies and no enemy ashore, or in a carrier
   lying in port. A carrier at sea is not made up.
+- What a squadron is made up to goes with aircraft that are ordered to another base. A carrier's that only came down elsewhere, short of fuel with her
+  deck shut or out of reach, leave it with her while she is afloat (24 December 2026): where they are they are made up to nothing, and in a port that replacements reach
+  she has them back before any new ones. Until then it went with them for good, both sides alike: by July 1944 America's
+  carriers had 27 and 38 dive bombers between them in two wars and over 700 Avengers, and 218 dive bombers stood at Espiritu Santo.
 - New crews come at their side's standard for the date (Japan's falls to green from July 1943; the Allies' are
   trained throughout). A squadron that is more than half new crews drops to their experience, so a group that is
   thrown away comes back weaker.

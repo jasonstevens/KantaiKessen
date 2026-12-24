@@ -56,6 +56,8 @@ export interface StaffEstimate {
   torpedoed: { at: Position; time: SimTime }[]
   /** Its carriers' last raid on each enemy base, while that is remembered. */
   raids: Record<string, RaidMade>
+  /** The merchantmen last seen in each of his harbours, in what they are worth, by a look or by airmen raiding the base, and when. */
+  merchants?: Record<string, { worth: number; seen: SimTime }>
 }
 
 /** What a side's carriers did on a raid and what it cost them, in what ships are worth. */
@@ -430,6 +432,7 @@ export function fileLook(state: SimState, world: World, side: Side, look: Look):
   const estimate = state.estimates[side]
   estimate.looks[look.baseId] = [look, ...(estimate.looks[look.baseId] ?? []).filter(each => each.id !== look.id)].sort((a, b) => b.time - a.time).slice(0, 2)
   // What was thought of the base before is settled by what was there.
+  if (look.film) merchantsSeen(state, side, look.baseId, look.types, look.time)
   const ships = shipsIn(heavyOf(look.types))
   estimate.habits = estimate.habits.filter(each => each.baseId !== look.baseId || each.time > look.time || (look.partial === true && each.contactId !== look.id))
   if (ships > 0) estimate.habits.push({ baseId: look.baseId, contactId: look.id, time: look.time, ships })
@@ -443,6 +446,25 @@ export function fileLook(state: SimState, world: World, side: Side, look: Look):
   }
   strikeByCount(state, world, side)
   placeGroups(state, world, side)
+}
+
+const MERCHANT_TYPES: readonly ShipType[] = ['cargoShip', 'oiler', 'transport']
+/** Merchantmen seen in a harbour are looked for there for less day by day, until so long after (judgement: a voyage's time in port and more). */
+const MERCHANTS_HELD_SECONDS = 20 * SECONDS_PER_DAY
+
+/** What was seen in an enemy harbour of merchantmen. */
+export function merchantsSeen(state: SimState, side: Side, baseId: string, types: Partial<Record<ShipType, number>>, time = state.time): void {
+  const merchants = (state.estimates[side].merchants ??= {})
+  if ((merchants[baseId]?.seen ?? -Infinity) > time) return
+  const worth = worthOf(Object.fromEntries(MERCHANT_TYPES.map(type => [type, types[type] ?? 0])))
+  if (worth > 0) merchants[baseId] = { worth, seen: time }
+  else delete merchants[baseId]
+}
+
+/** What the merchantmen believed to lie in an enemy harbour are worth, less the longer ago they were seen. */
+export function merchantsWorth(state: SimState, side: Side, baseId: string): number {
+  const known = state.estimates[side].merchants?.[baseId]
+  return known ? known.worth * Math.max(0, 1 - (state.time - known.seen) / MERCHANTS_HELD_SECONDS) : 0
 }
 
 /** Whether a side has moved its heavy ships from a base of its own because the enemy looked at it, and sends none back yet. */

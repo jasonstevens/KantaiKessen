@@ -1,0 +1,31 @@
+{
+  "navy": "unitedStates",
+  "tasks": {
+    "commerce": 0.7,
+    "fleet": 0.3
+  },
+  "salvo": {
+    "capital": 6,
+    "cruiser": 4,
+    "escort": 2,
+    "merchant": 3
+  },
+  "merchantsWhenAfterWarships": "always",
+  "nightSurface": 0.8,
+  "endAround": true,
+  "daySubmergedWithinNmi": 150,
+  "packSize": 1,
+  "lifeguard": false,
+  "airWarning": true,
+  "patrolDays": 60,
+  "refitDays": 18,
+  "plot": true,
+  "from": "1943-01-01",
+  "sources": [
+    "Richard B. Frank, \"American Subs Were a Far More Lethal Force in the Pacific War Than Previously Known\" (https://www.historynet.com, read 24 December 2026): early doctrine for heavy warships, guarded bases and fast ships; captains cautious in 1942; the weight of the campaign moved to the shipping lanes in 1943.",
+    "Robert Dienesch, \"Radar and the American Submarine War, 1941-1945: A Reinterpretation\" (The Northern Mariner, XIV no. 3, 2004, 27-40; http://cnrs-scrn.org/northern_mariner/vol14/tnm_14_3_27-40.pdf, read 24 December 2026): the SJ on all the boats by early 1943, with it the run round a convoy at 18,000 yards on the surface and the attack by night; the SD against aircraft from early 1942.",
+    "Wikipedia, \"Torpedo Data Computer\" (read 22 December 2026): it tracked the target and set each torpedo's gyro; other navies' gear was not as advanced.",
+    "Frederick J. Milford, \"U.S. Navy Torpedoes, Part Seven\" (The Submarine Review, 1998; https://archive.navalsubleague.org/1998/u-s-navy-torpedoes-part-seven-dr-milford, read 24 December 2026): 6.3 torpedoes fired a patrol in 1941 and 1942, 11.5 in 1943."
+  ],
+  "notes": "The shares of commerce and fleet patrols, the salvoes, the miles, the days of a patrol and of a refit are Claude's judgement."
+}

@@ -1,0 +1,31 @@
+{
+  "navy": "unitedStates",
+  "tasks": {
+    "commerce": 0.85,
+    "fleet": 0.15
+  },
+  "salvo": {
+    "capital": 6,
+    "cruiser": 4,
+    "escort": 2,
+    "merchant": 4
+  },
+  "merchantsWhenAfterWarships": "always",
+  "nightSurface": 0.9,
+  "endAround": true,
+  "daySubmergedWithinNmi": 150,
+  "packSize": 3,
+  "lifeguard": true,
+  "airWarning": true,
+  "patrolDays": 60,
+  "refitDays": 18,
+  "plot": true,
+  "from": "1944-01-01",
+  "sources": [
+    "Robert Dienesch, \"Radar and the American Submarine War, 1941-1945: A Reinterpretation\" (The Northern Mariner, XIV no. 3, 2004, 27-40; http://cnrs-scrn.org/northern_mariner/vol14/tnm_14_3_27-40.pdf, read 24 December 2026): night attacks about 80 per cent of all in 1944, 57 per cent on the surface by Roscoe.",
+    "Wikipedia, \"Wolfpack (naval tactic)\" (read 22 December 2026): the first American coordinated attack group sailed from Midway on 1 October 1943; packs usually had three boats.",
+    "Wikipedia, \"Allied submarines in the Pacific War\" (read 22 December 2026): unrestricted warfare ordered on 7 December 1941; from early 1944 boats stationed to pick up airmen.",
+    "Wikipedia, \"Torpedo Data Computer\" (read 22 December 2026): it tracked the target and set each torpedo's gyro; other navies' gear was not as advanced."
+  ],
+  "notes": "The shares of commerce and fleet patrols, the salvoes, the miles, the days of a patrol and of a refit are Claude's judgement. Four torpedoes at a merchant ship is judgement: the boats had torpedoes enough by then."
+}

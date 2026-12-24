@@ -1,0 +1,32 @@
+{
+  "navy": "newZealand",
+  "from": "1942-07-01",
+  "sonar": {
+    "rangeYards": 2000,
+    "maxKnots": 15,
+    "holds": 0.4
+  },
+  "charge": "usn-mark-6",
+  "stowage": {
+    "destroyer": {
+      "aboard": 24,
+      "pattern": 6
+    },
+    "escort": {
+      "aboard": 60,
+      "pattern": 9
+    }
+  },
+  "huntPasses": 6,
+  "aircraft": {
+    "sinks": 0.06,
+    "damages": 0.05
+  },
+  "sources": [
+    "The Pacific War Online Encyclopedia, \"Sonar\" and \"QC Sonar\" (http://pwencycl.kgbudge.com, read 24 December 2026): 3,635 yards at most, at five knots under perfect conditions; rarely over 3,000; poor above ten knots; some 170 American destroyers had it when the war opened.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), Table 10: of American attacks in the Pacific to April 1944, 9 per cent of the hunts by one ship and 21 of those by several sank the boat.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), chapter 12: of American aircraft attacks on U-boats 4.6 per cent sank or damaged her in the first half of 1942, 11 per cent in the second, and with four bombs 27 per cent in January to July 1943, about half of them kills.",
+    "NavWeaps, \"United States ASW Weapons\" (http://www.navweaps.com/Weapons/WAMUS_ASW.php, read 24 December 2026)"
+  ],
+  "notes": "The share of its passes on which an escort holds the boat is judgement, set so that a hunt sinks about what the tables have; the charges aboard and in a pattern are judgement. This navy's is taken to be the American, no source having been opened for it."
+}

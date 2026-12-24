@@ -66,14 +66,30 @@ function beside(view: ChartView, centre: Position, at: Position, above: number, 
   return { x: point.x, y: point.y + (point.y <= middle.y ? above : below) }
 }
 
-/** The side's air searches: each a wedge out to its range, a faint line down each aircraft's leg, and the part flown so far brighter. */
+/** Several rings or wedges filled as one area, so where they lie over one another it is no darker than where one does. */
+function fillTogether(context: CanvasRenderingContext2D, path: Path, areas: LonLat[][], fill: string): void {
+  if (areas.length === 0) return
+  context.beginPath()
+  path({ type: 'MultiPolygon', coordinates: areas.map(points => [points]) })
+  context.fillStyle = fill
+  context.fill()
+}
+
+/**
+ * The side's air searches: each a wedge out to its range, a faint line down each aircraft's leg, and the part flown so
+ * far brighter. Their areas are filled together: filled one by one, a few searches of the whole circle hid the
+ * sea and the ships under them.
+ */
 export function drawSearches(context: CanvasRenderingContext2D, view: ChartView, path: Path, searches: readonly SearchView[], title: (search: SearchView) => string, names: LayerName[]): void {
-  for (const search of searches) {
+  const wedges = searches.map(({ origin, rangeNmi, fromBearing, toBearing }) => wedgePoints(origin, rangeNmi, fromBearing, toBearing))
+  const flown = searches.filter(search => search.reachedNmi > 0).map(({ origin, reachedNmi, fromBearing, toBearing }) => wedgePoints(origin, reachedNmi, fromBearing, toBearing))
+  fillTogether(context, path, wedges, 'rgba(227, 182, 74, 0.13)')
+  fillTogether(context, path, flown, 'rgba(227, 182, 74, 0.16)')
+  for (const [index, search] of searches.entries()) {
     const { origin, rangeNmi, fromBearing, toBearing } = search
     context.lineWidth = 1.2
     context.setLineDash([])
-    outline(context, path, wedgePoints(origin, rangeNmi, fromBearing, toBearing), 'rgba(227, 182, 74, 0.13)', 'rgba(227, 182, 74, 0.8)')
-    if (search.reachedNmi > 0) outline(context, path, wedgePoints(origin, search.reachedNmi, fromBearing, toBearing), 'rgba(227, 182, 74, 0.16)', undefined)
+    outline(context, path, wedges[index] ?? [], undefined, 'rgba(227, 182, 74, 0.8)')
     context.beginPath()
     path({ type: 'MultiLineString', coordinates: search.legs.map(bearing => {
       // Out along its line, across toward the next, and home between the two.

@@ -8,7 +8,7 @@ import { dayOfFields, openFields } from '../land/fields.ts'
 import { dayOfGuns } from '../land/guns.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
-import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
+import type { Cargo, Lift, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, shipsById } from './fuel.ts'
 import { takeInHand, workOwed } from './passage.ts'
@@ -113,8 +113,20 @@ export function strengthOf(data: GameData, troops: readonly Troops[]): number {
 }
 
 /**
- * Brings a task force's cargo down to what its ships afloat still carry: a ship sunk took her share with her. `now` is
- * what they can carry, where some of them have just been put in another force.
+ * How many men of a force's are in some of its ships, by what those can carry: men go first in the ships built to carry
+ * them, spread over all of them, and in its warships only when those are full.
+ */
+function menIn(men: number, whole: Lift, part: Lift): number {
+  const [warships, theirs] = [whole.warshipTroops, part.warshipTroops]
+  // With no warships to take them, more men than there is room for crowd into the ships there are.
+  const inHolds = warships > 0 ? Math.min(men, whole.troops - warships) : men
+  const share = (some: number, all: number): number => (all <= 0 ? 0 : Math.min(1, some / all))
+  return inHolds * share(part.troops - theirs, whole.troops - warships) + (men - inHolds) * share(theirs, warships)
+}
+
+/**
+ * Brings a task force's cargo down to what its ships afloat still carry: a ship sunk took her share with her, and the
+ * men who were in her. `now` is what they can carry, where some of them have just been put in another force.
  */
 export function settleCargo(state: SimState, data: GameData, taskForce: Pick<TaskForce, 'cargo' | 'shipIds'>, now = capacityOf(state, data, taskForce)): void {
   const cargo = taskForce.cargo
@@ -122,7 +134,8 @@ export function settleCargo(state: SimState, data: GameData, taskForce: Pick<Tas
   const share = (left: number, was: number): number => (was <= 0 ? 0 : Math.min(1, left / was))
   cargo.oilTons *= share(now.oilTons, cargo.capacity.oilTons)
   cargo.suppliesTons *= share(now.suppliesTons, cargo.capacity.suppliesTons)
-  const men = share(now.troops, cargo.capacity.troops)
+  const aboard = menOf(cargo.troops)
+  const men = share(menIn(aboard, cargo.capacity, now), aboard)
   for (const each of cargo.troops) each.men = Math.floor(each.men * men)
   cargo.troops = cargo.troops.filter(each => each.men > 0)
   cargo.capacity = now
@@ -132,13 +145,14 @@ export function settleCargo(state: SimState, data: GameData, taskForce: Pick<Tas
 export function joinCargo(from: Pick<TaskForce, 'cargo'>, into: Pick<TaskForce, 'cargo'>): void {
   const cargo = from.cargo
   if (!cargo) return
-  const there = (into.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity: { oilTons: 0, suppliesTons: 0, troops: 0 } })
+  const there = (into.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity: { oilTons: 0, suppliesTons: 0, troops: 0, warshipTroops: 0 } })
   there.oilTons += cargo.oilTons
   there.suppliesTons += cargo.suppliesTons
   addTroops(there.troops, cargo.troops)
   there.capacity.oilTons += cargo.capacity.oilTons
   there.capacity.suppliesTons += cargo.capacity.suppliesTons
   there.capacity.troops += cargo.capacity.troops
+  there.capacity.warshipTroops += cargo.capacity.warshipTroops
   delete from.cargo
 }
 
@@ -152,7 +166,8 @@ export function splitCargo(state: SimState, data: GameData, from: Pick<TaskForce
   if (!cargo) return
   const theirs = capacityOf(state, data, detached)
   const share = (part: number, whole: number): number => (whole <= 0 ? 0 : Math.min(1, part / whole))
-  const troops = share(theirs.troops, cargo.capacity.troops)
+  const men = menOf(cargo.troops)
+  const troops = share(menIn(men, cargo.capacity, theirs), men)
   const taken = {
     oilTons: cargo.oilTons * share(theirs.oilTons, cargo.capacity.oilTons),
     suppliesTons: cargo.suppliesTons * share(theirs.suppliesTons, cargo.capacity.suppliesTons),
@@ -176,15 +191,13 @@ export function addTroops(to: Troops[], troops: readonly Troops[]): void {
   }
 }
 
-/** A task force's cargo goes ashore at a base of its side's. */
+/** A task force's cargo goes ashore at a base of its side's. Oil and stores there is no room for lie in its ships in the port, and are counted with the base's. */
 export function unload(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
   settleCargo(state, world.data, taskForce)
   const cargo = taskForce.cargo
   if (!cargo) return
-  const written = world.data.bases[base.id]
-  const record = written && recordNow(written, base, state.time)
-  base.oilTons = Math.min(roomOf(record).oilTons, base.oilTons + cargo.oilTons)
-  base.suppliesTons = Math.min(suppliesRoom(state, record, base), base.suppliesTons + cargo.suppliesTons)
+  base.oilTons += cargo.oilTons
+  base.suppliesTons += cargo.suppliesTons
   addTroops(base.garrison, cargo.troops)
   delete taskForce.cargo
 }
@@ -433,6 +446,8 @@ export function fillMagazines(ship: ShipState): void {
   delete ship.reloads
   delete ship.reloadAt
   delete ship.firedSides
+  delete ship.loadsAt
+  delete ship.depthCharges
 }
 
 /** What ships in port take from their base in an hour: oil for their tanks, and shells and stores once they have fired. */
@@ -448,7 +463,7 @@ export function hourOfPort(state: SimState, data: GameData): void {
       ship.fuelTons += fuel
       base.oilTons -= fuel
     }
-    if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined) {
+    if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined || ship.depthCharges !== undefined) {
       const cost = shipClass.displacement.standardTons * REARM_SHARE
       if (base.suppliesTons >= cost) {
         drawSupplies(data, base, cost)

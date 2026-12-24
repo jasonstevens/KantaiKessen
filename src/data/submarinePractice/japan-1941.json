@@ -1,0 +1,30 @@
+{
+  "navy": "japan",
+  "tasks": {
+    "commerce": 0.2,
+    "fleet": 0.8
+  },
+  "salvo": {
+    "capital": 6,
+    "cruiser": 3,
+    "escort": 1,
+    "merchant": 1
+  },
+  "merchantsWhenAfterWarships": "unescorted",
+  "nightSurface": 0.8,
+  "endAround": false,
+  "daySubmergedWithinNmi": 300,
+  "packSize": 1,
+  "lifeguard": false,
+  "airWarning": false,
+  "patrolDays": 60,
+  "refitDays": 25,
+  "plot": false,
+  "from": "1941-12-07",
+  "sources": [
+    "combinedfleet.com, \"Submarines of the Imperial Japanese Navy\" (http://www.combinedfleet.com/ss.htm, read 22 December 2026): boats kept for the fleet, to locate, shadow and attack enemy naval forces, and stationed off bases and across the ways to them.",
+    "Wikipedia, \"Imperial Japanese Navy submarines\" (read 22 December 2026): kept for the fleet, and a German proposal to attack the supply line from the west coast to Hawaii refused.",
+    "Wikipedia, \"6th Fleet (Imperial Japanese Navy)\" (read 22 December 2026): the boats' bases and their stations for the fleet."
+  ],
+  "notes": "The shares of commerce and fleet patrols, the salvoes, the miles, the days of a patrol and of a refit are Claude's judgement. That a merchant ship was given one torpedo is from memory."
+}

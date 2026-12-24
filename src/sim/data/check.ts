@@ -290,6 +290,28 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     const name = `${entry.navy}-${String(entry.afterDays).padStart(3, '0')}`
     if (id !== name) problems.push(`specialDefence/${id}: is named for its navy and the days it comes after, "${name}".`)
   }
+  // What every navy with escorts hunts submarines with, and how every navy with submarines uses them, the same.
+  const withTypes = (types: readonly string[]): Set<string> => new Set(Object.values(data.ships).filter(ship => types.includes(data.classes[ship.class]?.type ?? '')).map(ship => ship.navy))
+  for (const [kind, navies] of [['antiSubmarine', withTypes(['destroyer', 'escort'])], ['submarinePractice', withTypes(['submarine'])]] as const) {
+    const all = Object.entries<{ navy: string; from: string }>(data[kind])
+    for (const navy of navies) if (!all.some(([, entry]) => entry.navy === navy && entry.from <= WAR_OPENS)) problems.push(`${kind}: ${navy} has ships for it and no entry from ${WAR_OPENS}.`)
+    for (const [id, entry] of all) {
+      const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
+      if (!names.includes(id)) problems.push(`${kind}/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
+      if (all.some(([other, each]) => other !== id && each.navy === entry.navy && each.from === entry.from)) problems.push(`${kind}/${id}: another entry is from the same day.`)
+    }
+  }
+  for (const [id, entry] of Object.entries(data.antiSubmarine)) {
+    for (const weapon of [entry.charge, ...(entry.ahead ? [entry.ahead.weapon] : [])]) {
+      const known = data.aswWeapons[weapon]
+      if (!known) problems.push(`antiSubmarine/${id}: its "${weapon}" is not in aswWeapons/.`)
+      else if (known.from > entry.from) problems.push(`antiSubmarine/${id}: has "${weapon}" before it came into service.`)
+      else if (known.kind !== (weapon === entry.charge ? 'depthCharge' : 'aheadThrown')) problems.push(`antiSubmarine/${id}: "${weapon}" is not that kind of weapon.`)
+    }
+  }
+  for (const [id, entry] of Object.entries(data.aswWeapons)) if ((entry.kind === 'depthCharge') !== entry.depthsM.length > 0) problems.push(`aswWeapons/${id}: a depth charge has settings, and a weapon that bursts on touching has none.`)
+  for (const [id, entry] of Object.entries(data.submarinePractice)) if (Math.abs(entry.tasks.commerce + entry.tasks.fleet - 1) > 1e-6) problems.push(`submarinePractice/${id}: its boats' tasks don't add to one.`)
+  for (const [id, entry] of Object.entries(data.patrolAreas)) if (Object.entries(data.patrolAreas).some(([other, each]) => other < id && each.side === entry.side && each.name === entry.name)) problems.push(`patrolAreas/${id}: another area of its side has its name.`)
   for (const [id, entry] of Object.entries(data.airPractice)) {
     const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
     if (!names.includes(id)) problems.push(`airPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)

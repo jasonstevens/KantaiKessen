@@ -8,6 +8,12 @@
     "date": "1945-03-28",
     "how": "Sunk{{cite book"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Trigger (SS-237)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]

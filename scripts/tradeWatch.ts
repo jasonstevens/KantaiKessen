@@ -37,9 +37,8 @@ const grossOf = (id: string): number => (isUnnamed(id) ? GROSS[unnamedClass(id)]
 const struck = new Map<string, number>()
 let shots = 0
 submarineLog.on = event => {
-  if (event.kind !== 'attack') return
-  if (event.boats.side === 'allies') shots++
-  if (event.hits > 0) struck.set(event.ship.id, (struck.get(event.ship.id) ?? 0) + event.hits)
+  if (event.kind === 'hit') struck.set(event.ship.id, (struck.get(event.ship.id) ?? 0) + 1)
+  if (event.kind === 'attack' && event.boats.side === 'allies') shots++
 }
 
 interface Count { ships: number; gross: number; bySubs: number; subGross: number }

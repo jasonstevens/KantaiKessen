@@ -20,7 +20,11 @@ import { navyAt, timeOfDate } from './data/check.ts'
 import { nextPort, recordNow, repairsAs } from './data/ports.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
+import { DIARY_SHOWN, type DiaryView, diaryView } from './diaryView.ts'
+import { type LandingPartyView, landingPartyView, storesDaysAshore } from './landingView.ts'
+import { type MendingWays, mendingWays, repairsByPort } from './repairsView.ts'
 import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
+import { patrolAreasOf } from './combat/submarinePractice.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
 import type { CompartmentKind, CompartmentSide, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
@@ -34,6 +38,7 @@ import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
+import { type AirTimes, type DeckTimes, type FlightTimes, airTimes } from './air/flightTimes.ts'
 import { carries } from './data/lift.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, GroundKind, GunRole, Navy, ShipClass, ShipType, UnloadingOver } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
@@ -45,11 +50,13 @@ import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
+import { standOffNmi } from './logistics/standOff.ts'
 import { OFF_BASE_NMI, dailyUse, homeUse, menOf, outputOf, roomOf, suppliesRoom, tradingSides } from './logistics/supply.ts'
 import { type BaseRoadView, type MarchView, type RoadView, type SiegeView, baseRoadsView, marchViews, roadViews, siegeView } from './marchView.ts'
 import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
+import { placeInWords } from './world/places.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
 import { type BaseTarget, type ShoreTarget, foughtFor } from './land/targets.ts'
@@ -126,6 +133,8 @@ export interface ShipView {
   fuelTons: number
   fuelCapacityTons: number
   maxSpeedKnots: number
+  /** The men she can take aboard besides her own; unset where there is no room for any. */
+  carriesMen?: number
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
   /**
@@ -135,9 +144,9 @@ export interface ShipView {
   refit?: { class: string; as: string; days: number; until?: SimTime; deferred?: true }
   /**
    * Laid up, or patched and waiting to sail: when she would be patched for passage or closed up if it were ordered now, or why she can't be; `state` once it is.
-   * `knots`: what she could make then, 0 for one that must be towed.
+   * `knots`: what she could make then, 0 for one that must be towed. With how long she would be in mending here, and by going on.
    */
-  passage?: { ready: SimTime; knots: number; state?: 'ordered' | 'patched' } | { refused: string }
+  passage?: ({ ready: SimTime; knots: number; state?: 'ordered' | 'patched' } & MendingWays) | { refused: string }
   /** Her recall from the theatre, once her side has heard of it and while she is still here: its day, and whether her side keeps her. */
   recall?: { time: SimTime; kept?: true }
   lengthM: number
@@ -192,6 +201,8 @@ export interface DeckLoad {
   load?: Load
   /** While its load is being changed, when that is done. */
   changedAt?: SimTime
+  /** When it should be off and formed up. */
+  away?: SimTime
 }
 
 export interface DeckView {
@@ -200,6 +211,8 @@ export interface DeckView {
   states: Record<DeckState, { aircraft: string; name: string; role: AircraftRole; count: number }[]>
   /** Why she can't work aircraft just now. */
   cannot?: string
+  /** When her deck is next free, and when fighters could next go up (`air/flightTimes.ts`). */
+  next?: DeckTimes
   /** What is being got ready on her for a strike, in the order it goes. */
   loads: DeckLoad[]
   /** What she has aboard that would burn if she were hit now, 0 to 1; her aircraft with their weapons on; and those of them with weapons loose about them, their load being changed. */
@@ -271,6 +284,8 @@ export interface FlightView {
   launched?: number
   /** When the step it is at ends, for those that run by the clock: arming, warming up, forming up. */
   phaseEnds?: SimTime
+  /** When its own air officers reckon it ready, away and back (`air/flightTimes.ts`). */
+  times?: FlightTimes
   /** Where and when it set out from over its home. */
   departed?: { position: Position; time: SimTime }
   /** A strike's fight with the enemy's fighters on the way in, and its attack (`air/strikeView.ts`). */
@@ -305,6 +320,8 @@ export interface AirOrderView {
   staff: boolean
   /** What it launches with, which a strike's time to get away is reckoned from. */
   deck: DeckRates
+  /** A carrier's deck: when it is next free, and when fighters could next go up (`air/flightTimes.ts`). */
+  next?: DeckTimes
 }
 
 export interface ShipBattleView {
@@ -340,6 +357,7 @@ export interface DamageSummary {
   abandoned: boolean
   /** Only a salvage party is aboard. */
   salvageParty: boolean
+  bombHits: number
   shellHits: number
   torpedoHits: number
 }
@@ -386,6 +404,7 @@ export interface ShipDetail {
   reserveTons: number
   crew: number
   crewLost: number
+  bombHits: number
   shellHits: number
   torpedoHits: number
   parties: (RepairParty & { section: number; level: 'deck' | 'hold' })[]
@@ -522,6 +541,11 @@ export interface MessageView extends Message {
   shipName?: string
   shipNavy?: Navy
   baseName?: string
+  /** What flew a strike, where the message says: a ship's name and navy, or a base's name. */
+  flownFromName?: string
+  flownFromNavy?: Navy
+  /** Of an enemy force sighted, lost or made out: where that was, by the nearest base. */
+  near?: string
 }
 
 /** The view carries this many of the side's latest messages. */
@@ -538,17 +562,26 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   engaged: boolean
   conditions: Conditions
   ships: ShipView[]
+  /** A submarine force: the waters its side's staff sends boats to, by name. */
+  patrolAreas?: { name: string; centre: Position; radiusNmi: number }[]
   /** The speed of its slowest ship. */
   maxSpeedKnots: number
   /** How far it can steam at its present speed before its first ship runs dry; undefined while stopped. */
   rangeNmi: number | undefined
   /** The side's own base it is close enough to enter, if any. */
   atBase: string | undefined
+  /** Lying with nothing to do and the player's to give it something: worked out here, and kept nowhere (`awaitsOrders`). */
+  awaitingOrders: boolean
+  /** How far off an enemy base it stops when it is sent to one, unless told to go right in; 0 where it goes right in of itself. */
+  standOffNmi: number
+  /** Where a ship of it wants a yard: how many days the longest of its repairs would take at each of the side's bases. */
+  repairs?: Record<string, number>
   /** The side's other task forces close enough to join. */
   alongside: number[]
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
-  /** The bombardment it is carrying out. */
+  /** A force with troops aboard, or lying off men of its side's who are fighting ashore: what its card says of the landing (`landingView.ts`). */
+  landingParty?: LandingPartyView
   /** Lying off a port while its cargo goes ashore, and about how long it has to go with the port to itself. */
   unloading?: { base: string; over: UnloadingOver; hours: number }
   bombarding?: { base: string; what: ShoreTarget; minutes: number; rounds: number }
@@ -568,6 +601,17 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   incoming?: { id: string; title: string; arrives: number }
   /** Its carriers and the wind, where it has a carrier afloat (`air/wind.ts`). */
   flightOps?: FlightOpsView
+}
+
+/**
+ * Whether a force of the player's lies stopped with nothing ordered. One the staff has, or takes by the next hour, is the
+ * staff's to mind; a ship adrift with nobody aboard can be given no orders; and one lying by a disabled ship is doing what
+ * was chosen for her, but for a tow, which is over once the route to her port is.
+ */
+export function awaitsOrders(state: SimState, taskForce: TaskForce): boolean {
+  if (taskForce.side !== state.human || taskForce.staff || (taskForce.opening && state.staff.operations && taskForce.submerged === undefined)) return false
+  if (taskForce.disabled && (taskForce.disabled.left !== undefined || (taskForce.disabled.choice !== undefined && taskForce.disabled.choice !== 'tow'))) return false
+  return taskForce.route.length === 0 && !taskForce.mission && !taskForce.patrol && !taskForce.landing && !taskForce.takingOff && !taskForce.convoy && !taskForce.unloading && !taskForce.bombarding && !taskForce.rendezvous && !taskForce.sheltering && !taskForce.awaitingOil
 }
 
 /** How the wind serves a force's carriers: the wind over the deck now, what launching and landing want, and why a deck is held up. */
@@ -689,6 +733,8 @@ export interface BaseView {
   ashore?: {
     side: Side
     men?: number
+    /** How many days the stores of the side's own men in the fight will last. */
+    storesDays?: number
     /** Whether the men ashore are attacking, and whether the garrison is. */
     attacks: boolean
     sallies: boolean
@@ -775,6 +821,8 @@ export interface SideView {
   plans: StaffPlanView[]
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
+  /** The side's war diary: how many entries it has, and the latest of them, the oldest first (`diaryView.ts`). */
+  diary: { total: number; latest: DiaryView[] }
   battle: BattleView
   squadrons: SquadronView[]
   flights: FlightView[]
@@ -883,6 +931,7 @@ function damageSummary(world: World, ship: ShipState): DamageSummary | undefined
     decisions: damage.decisions.length,
     abandoned: damage.abandoned !== undefined,
     salvageParty: damage.salvageParty !== undefined,
+    bombHits: damage.bombHits,
     shellHits: damage.shellHits,
     torpedoHits: damage.torpedoHits,
   }
@@ -923,6 +972,7 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
     reserveTons: model.reserveTons,
     crew: shipClass.crew,
     crewLost: damage?.crewLost ?? 0,
+    bombHits: damage?.bombHits ?? 0,
     shellHits: damage?.shellHits ?? 0,
     torpedoHits: damage?.torpedoHits ?? 0,
     parties: (damage?.parties ?? Array.from({ length: model.parties }, () => ({ compartment: -1, strength: 1, task: 'idle' as const }))).map(party => ({ ...party, section: model.compartments[party.compartment]?.section ?? -1, level: model.compartments[party.compartment]?.level ?? 'deck' })),
@@ -965,7 +1015,7 @@ function homeName(world: World, home: Home): string {
 const GETTING_AWAY: readonly FlightPhase[] = ['arming', 'spotting', 'ready', 'launching']
 
 /** Every aircraft a carrier has, by where it is in the cycle of her deck. */
-function deckView(state: SimState, world: World, ship: ShipState, lifts: number): DeckView {
+function deckView(state: SimState, world: World, ship: ShipState, lifts: number, air: AirTimes): DeckView {
   const key = homeKey({ shipId: ship.id })
   const states = Object.fromEntries(DECK_STATES.map(each => [each, []])) as unknown as DeckView['states']
   let cannot: string | undefined
@@ -1020,8 +1070,9 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
   }
   const loads = state.flights.filter(flight => (flight.mission === 'strike' || flight.mission === 'baseAttack') && 'shipId' in flight.home && flight.home.shipId === ship.id && GETTING_AWAY.includes(flight.phase))
     .toSorted((a, b) => Number(isHeld(a)) - Number(isHeld(b)) || (a.deckload ?? 0) - (b.deckload ?? 0) || a.id - b.id)
-    .map((flight): DeckLoad => ({ flightId: flight.id, aircraft: flightCount(flight), phase: flight.phase, held: isHeld(flight), ...(flight.load && { load: flight.load }), ...(flight.changing !== undefined && flight.phase === 'arming' && flight.phaseEnds !== undefined && flight.phaseEnds > state.time && { changedAt: flight.phaseEnds }) }))
-  return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
+    .map((flight): DeckLoad => ({ flightId: flight.id, aircraft: flightCount(flight), phase: flight.phase, held: isHeld(flight), ...(flight.load && { load: flight.load }), ...(flight.changing !== undefined && flight.phase === 'arming' && flight.phaseEnds !== undefined && flight.phaseEnds > state.time && { changedAt: flight.phaseEnds }), ...(air.flights.get(flight.id)?.away !== undefined && { away: air.flights.get(flight.id)?.away as SimTime }) }))
+  const next = air.decks.get(key)
+  return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }), ...(next && { next }) }
 }
 
 /** Her patching for passage as the interface shows it: for a ship in a yard's hands with damage, one being closed up, and one patched. */
@@ -1029,14 +1080,15 @@ function passageOf(state: SimState, world: World, ship: ShipState): Pick<ShipVie
   if (ship.base === undefined || ship.sunk || ship.elsewhere || ship.refitting) return {}
   if (!ship.laidUp) {
     if (ship.damage?.patched === undefined) return {}
-    return { passage: { ready: ship.damage.patched, knots: steams(world, ship) ? patchedKnots(state, world, { shipIds: [ship.id] }) : 0, state: 'patched' } }
+    const knots = steams(world, ship) ? patchedKnots(state, world, { shipIds: [ship.id] }) : 0
+    return { passage: { ready: ship.damage.patched, knots, state: 'patched', ...mendingWays(state, world, ship, { ready: state.time, knots }) } }
   }
   const offer = passageOffered(state, world, ship)
   if ('refused' in offer) return ship.repair || ship.passage ? { passage: offer } : {}
-  return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }) } }
+  return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }), ...mendingWays(state, world, ship, offer) } }
 }
 
-function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
+function shipView(state: SimState, world: World, ship: ShipState, air: AirTimes): ShipView | undefined {
   const record = shipRecord(world.data, ship.id)
   const shipClass = record && world.data.classes[record.class]
   if (!record || !shipClass) return undefined
@@ -1079,8 +1131,9 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
       },
     }),
     ...(ship.conned && { conned: true }),
+    ...(carries(shipClass).troops > 0 && { carriesMen: carries(shipClass).troops }),
     ...(damage && { damage }),
-    ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts) }),
+    ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts, air) }),
     id: ship.id,
     name: record.name,
     classId: record.class,
@@ -1144,10 +1197,26 @@ function contactView(world: World, contact: Contact): ContactView {
   return { ...known, position: { ...contact.position }, estimate: { ...contact.estimate }, ...(ships && { ships }) }
 }
 
+const NEAR_KINDS: ReadonlySet<Message['kind']> = new Set(['contactIdentified', 'contactLost', 'contactSighted'])
+/** Where each such message was, in words: a message never moves, and the view is built ten times a second. */
+const nearOf = new WeakMap<Message, string>()
+
+function nearPlace(world: World, message: Message): string | undefined {
+  if (!message.position || !NEAR_KINDS.has(message.kind)) return undefined
+  const known = nearOf.get(message)
+  if (known !== undefined) return known
+  const near = placeInWords(world.data.bases, message.position)
+  nearOf.set(message, near)
+  return near
+}
+
 export function messageView(world: World, message: Message): MessageView {
+  const near = nearPlace(world, message)
   const ship = message.shipId === undefined ? undefined : shipRecord(world.data, message.shipId)
   const base = message.baseId === undefined ? undefined : world.data.bases[message.baseId]
-  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }
+  const from = message.flownFrom
+  const flier = from && ('shipId' in from ? shipRecord(world.data, from.shipId) : world.data.bases[from.baseId])
+  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }), ...(flier && { flownFromName: flier.name, ...('navy' in flier && { flownFromNavy: flier.navy as Navy }) }), ...(near !== undefined && { near }) }
 }
 
 /** Star shell and smoke are shown this far from the side's own ships in action, in nautical miles. */
@@ -1182,6 +1251,7 @@ function battleLight(state: SimState, world: World, side: Side, own: readonly Sh
 export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
   syncRebuilds(state, world)
   const own = state.ships.filter(ship => ship.side === side)
+  const air = airTimes(state, world, side)
   const trading = tradingSides(state, world.data)
   const contactOf = new Map(state.contacts.filter(contact => contact.side === side).map(contact => [contact.taskForceId, contact]))
   const marks: EnemyMark[] = []
@@ -1216,7 +1286,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
   const detail = watched && shipDetail(world, watched)
   const views = new Map<string, ShipView>()
   for (const ship of own) {
-    const view = shipView(state, world, ship)
+    const view = shipView(state, world, ship, air)
     if (view) views.set(ship.id, view)
   }
   const ownForces = state.taskForces.filter(taskForce => taskForce.side === side)
@@ -1239,6 +1309,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       })
       const range = forceRangeNmi(state, world.data, taskForce, taskForce.speedKnots)
       const outlook = fuelOutlook(state, world, taskForce)
+      const repairs = repairsByPort(state, world, taskForce)
       const proposal = outlook.reaches === false || (outlook.nearestOil && !outlook.nearestOil.reaches) ? proposeOil(state, world, taskForce) : undefined
       const light = lightAt(state.time, taskForce.position)
       const { orders, unloading, ...rest } = taskForce
@@ -1258,11 +1329,14 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         maxSpeedKnots: Math.min(maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS, patchedKnots(state, world, taskForce)),
         rangeNmi: range,
         fuel: { ...outlook, ...(outlook.reaches === false && taskForce.speedKnots > 0 && { warning: describeShortfall(world.data, taskForce, outlook) }), ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
+        awaitingOrders: awaitsOrders(state, taskForce),
+        standOffNmi: standOffNmi(world, taskForce),
         oilerForce: isOilerForce(state, world.data, taskForce),
         atBase: state.bases.find(base => {
           const record = world.data.bases[base.id]
           return base.side === side && record !== undefined && distanceNmi(taskForce.position, record.position) <= ALONGSIDE_NMI
         })?.id,
+        ...(repairs && { repairs }),
         alongside: ownForces.filter(other => other !== taskForce && distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI).map(other => other.id),
         offBase: state.bases.find(base => {
           const record = world.data.bases[base.id]
@@ -1274,9 +1348,11 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...commanderView(state, world, taskForce),
         ...forceFleetView(state, taskForce),
         ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
+        ...(taskForce.submerged !== undefined && { patrolAreas: patrolAreasOf(world.data, side).map(({ name, centre, radiusNmi }) => ({ name, centre: { ...centre }, radiusNmi })) }),
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
+        ...landingPartyView(state, world, taskForce),
         ...(unloading && at && { unloading: { base: unloading.base, over: at.unloading.over, hours: hoursToUnload(state, world, taskForce, at) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
         ...(taskForce.sheltering && { sheltering: { ...taskForce.sheltering } }),
@@ -1322,6 +1398,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           ashore: {
             side: base.ashore.side,
             ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }),
+            ...((base.side === side || base.ashore.side === side) && { storesDays: storesDaysAshore(base, side) }),
             attacks: base.ashore.attacks === true,
             sallies: base.defence?.attacks === true,
             heldOut: !foughtFor(base),
@@ -1343,6 +1420,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     roads: roadViews(state, world),
     plans: plansView(state, world, side),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
+    diary: { total: state.diary.reduce((sum, entry) => sum + (entry.side === side ? 1 : 0), 0), latest: diaryView(state, world, side, DIARY_SHOWN) },
     battle: {
       marks,
       torpedoes: state.torpedoes.filter(torpedo => torpedo.side === side || torpedo.sighted).map(torpedo => ({ id: torpedo.id, position: { ...torpedo.position }, course: torpedo.course, knots: torpedo.knots, own: torpedo.side === side })),
@@ -1367,7 +1445,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         homeName: homeName(world, squadron.home),
         ...(taskForceId !== undefined && { taskForceId }),
         strength: squadron.strength,
-        establishment: squadron.establishment ?? squadron.strength,
+        establishment: squadron.establishment || squadron.strength,
         ready: available(state, squadron),
         held: state.flights.reduce((sum, flight) => (isHeld(flight) ? sum + flight.parts.reduce((all, part) => all + (part.squadronId === squadron.id ? part.count : 0), 0) : sum), 0),
         aloft: aloft(state, squadron),
@@ -1401,6 +1479,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         heading: flight.heading,
         knots: flight.knots,
         aloft: isAirborne(flight),
+        ...(air.flights.has(flight.id) && { times: air.flights.get(flight.id) as FlightTimes }),
         ...(heightFt !== undefined && { altitudeFt: heightFt }),
         ...(flight.low && { low: true as const }),
         ...(drawn.length > 0 && { drawn }),
@@ -1436,7 +1515,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].flatMap((home): AirOrderView[] => {
       const info = homeInfo(state, world, home)
       const order = state.airOrders.find(candidate => homeKey(candidate.home) === homeKey(home))
-      return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
+      return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 }, ...(air.decks.has(homeKey(home)) && { next: air.decks.get(homeKey(home)) as DeckTimes }) }]
     }),
     war: comparison(state, world, side),
     ...specialView(state, world, side),

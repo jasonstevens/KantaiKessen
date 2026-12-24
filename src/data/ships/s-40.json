@@ -7,6 +7,12 @@
     "kind": "survived",
     "how": "Sold"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS S-40 (SS-145)\", and the works it cites: commissioning and fate from the article's summary box."
   ]

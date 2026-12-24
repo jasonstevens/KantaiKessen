@@ -1,0 +1,28 @@
+{
+  "navy": "germany",
+  "tasks": {
+    "commerce": 1,
+    "fleet": 0
+  },
+  "salvo": {
+    "capital": 6,
+    "cruiser": 4,
+    "escort": 2,
+    "merchant": 3
+  },
+  "merchantsWhenAfterWarships": "always",
+  "nightSurface": 1,
+  "endAround": false,
+  "daySubmergedWithinNmi": 300,
+  "packSize": 1,
+  "lifeguard": false,
+  "airWarning": false,
+  "patrolDays": 60,
+  "refitDays": 25,
+  "plot": false,
+  "from": "1941-12-07",
+  "sources": [
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), chapter 9: tracking until dark and then attacking was the U-boats' usual way."
+  ],
+  "notes": "All else is Claude's judgement: the few German boats that worked from Penang and Batavia."
+}

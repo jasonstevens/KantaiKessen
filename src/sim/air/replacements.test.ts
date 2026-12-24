@@ -4,7 +4,9 @@ import type { SimState } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { VETERAN_IN_ACTIONS, WORKING_UP_DAYS, dayOfReplacements, replacementRate, successor } from './replacements.ts'
+import { rehome } from './flights.ts'
 import { available, sawAction } from './squadrons.ts'
+import type { Flight } from './types.ts'
 
 const world = loadWorld()
 
@@ -62,6 +64,36 @@ describe('replacements', () => {
     state.squadrons = []
     for (let day = 0; day < 90; day++) dayOfReplacements(state, world)
     expect(state.airPool.allies).toBe(replacementRate('allies', state.time).perDay * 30)
+  })
+
+  it('leave a carrier her squadron where part of it came down ashore, and give her those first in port', () => {
+    const state = war()
+    const carrier = state.ships.find(ship => ship.base === 'pearl-harbor' && state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === ship.id && squadron.strength >= 12)) ?? state.ships.find(ship => state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === ship.id && squadron.strength >= 12 && squadron.side === 'allies'))!
+    const force = state.taskForces.find(each => each.shipIds.includes(carrier.id))
+    if (force) force.shipIds = force.shipIds.filter(id => id !== carrier.id)
+    delete carrier.taskForceId
+    delete carrier.laidUp
+    carrier.base = 'pearl-harbor'
+    const squadron = state.squadrons.find(each => 'shipId' in each.home && each.home.shipId === carrier.id && each.strength >= 12)!
+    const full = squadron.strength
+    // Nine are out, and their ship can take nobody when they are short of fuel.
+    const flight: Flight = { id: state.nextId++, side: 'allies', mission: 'strike', parts: [{ squadronId: squadron.id, count: 9 }], home: { shipId: carrier.id }, phase: 'returning', position: { ...world.data.bases['pearl-harbor']!.position }, knots: 120, altitudeFt: 1000, enduranceEnds: state.time + 600 } as unknown as Flight
+    rehome(state, flight, { baseId: 'pearl-harbor' })
+    const stray = state.squadrons.find(each => each.id === flight.parts[0]!.squadronId)!
+    expect([squadron.strength, squadron.establishment, stray.strength, stray.establishment]).toEqual([full - 9, full, 9, 0])
+    state.airPool.allies = 0
+    const before = squadron.strength + stray.strength
+    dayOfReplacements(state, world)
+    expect(squadron.strength).toBeGreaterThanOrEqual(before - 1)
+    expect(state.squadrons.filter(each => each.name === squadron.name).reduce((sum, each) => sum + (each.establishment ?? 0), 0)).toBe(full)
+    // One whose ship is lost belongs to the field.
+    squadron.strength -= 9
+    stray.strength = 9
+    carrier.sunk = { time: state.time, position: { lat: 0, lon: 0 }, how: 'Bombed' }
+    state.squadrons = state.squadrons.filter(each => each !== squadron)
+    state.airPool.allies = 0
+    dayOfReplacements(state, world)
+    expect(stray.establishment).toBeGreaterThanOrEqual(8)
   })
 
   it('reach no squadron on a base with the enemy ashore or without supplies', () => {

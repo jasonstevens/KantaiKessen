@@ -1,9 +1,10 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
 import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts'
 import type { BattleOrdersChange } from '../../sim/command.ts'
-import type { BaseView, ContactView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, ContactView, SideView, TaskForceView } from '../../sim/view.ts'
 import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
+import { boundOf, plainName, reachLine } from '../intel/bound.ts'
 import { describeLight, describeWeather } from '../intel/conditions.ts'
 import { BattleOrders } from './BattleOrders.tsx'
 import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
@@ -11,7 +12,9 @@ import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
 import type { LoneParts } from './ShipPanel.tsx'
+import { describeMission, repairsInWords } from './TaskForceMission.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
+import { AwaitingMark } from '../symbols/AwaitingMark.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { HelpButton } from '../help/HelpButton.tsx'
 import type { ManualPageId } from '../help/manual/pages.ts'
@@ -58,6 +61,13 @@ interface TaskForcePanelProps {
   time: number
   /** The name offered for a task force detached from this one. */
   suggestedName: string
+  /** The enemy's airfields and how far his bombers reach, as the chart draws them. */
+  enemyAir: SideView['enemyAir']
+  /** "Set destination" is pressed: the next click on the chart is where it goes. */
+  aiming: boolean
+  onAim: (on: boolean) => void
+  /** Sends it right in to an enemy base, or has it stop off it. */
+  onRightIn: (base: BaseView, rightIn: boolean) => void
   onSpeed: (knots: number) => void
   onClearRoute: () => void
   onDetach: (shipIds: string[], name: string) => void
@@ -71,12 +81,18 @@ interface TaskForcePanelProps {
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
+  /** Whether the chart is following the force in its battle. */
+  battleView?: boolean | undefined
   /** The sheet that is open, kept by the caller so it stays open from one task force to the next. */
   sheet: TaskForceFunction | undefined
   onSheet: (sheet: TaskForceFunction | undefined) => void
   onClose: () => void
   /** Its aircraft free to be given a mission; undefined where it has no squadrons. */
   aircraftReady: number | undefined
+  /** How many of them are up. */
+  aircraftAloft?: number
+  /** Who is flying its aircraft, where it has any, and the way to leave them to the staff or take them back. */
+  airLine?: ReactNode
   /** Since when it has been under attack from the air, while it is. */
   underAirAttack?: number | undefined
   /** Its air operations, where it has aircraft. */
@@ -85,6 +101,8 @@ interface TaskForcePanelProps {
   logistics?: ReactNode
   /** What its cargo and boats can be ordered to do: land troops, patrol. */
   logisticsOrders?: ReactNode
+  /** The landing: for a force with men aboard, or lying off men of its side's who are fighting ashore. */
+  landing?: ReactNode
   mission?: ReactNode
   /** Its fuel on the card: a ship running dry, ships in tow, a rendezvous for oil, fuelling at sea. */
   fuel?: ReactNode
@@ -98,7 +116,7 @@ interface TaskForcePanelProps {
 const LONE_FUNCTIONS: readonly TaskForceFunction[] = ['airOperations', 'supply', 'conditions']
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
-  const { taskForce, time } = props
+  const { taskForce, time, aircraftAloft: aloft = 0 } = props
   // The speed being typed, until it is entered; undefined shows the task force's own.
   const [typed, setTyped] = useState<string>()
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set())
@@ -129,8 +147,55 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
     supply: true,
   }
   const sheet = props.sheet !== undefined && has[props.sheet] && (!props.lone || LONE_FUNCTIONS.includes(props.sheet)) ? props.sheet : undefined
-  const destination = taskForce.route.at(-1)
+  const bound = boundOf(taskForce, props.bases)
+  /** The enemy's base it has reached, or one of its own being fought for. */
+  const off = props.bases.find(candidate => candidate.id === taskForce.offBase)
+  const { landingParty: party } = taskForce
+  const ashore = party?.at && party.doing && `${party.doing.what === 'takingOff' ? 'Taking men off' : 'Landing'} at ${party.at.name}.`
+  const lone = taskForce.ships.length === 1
+  const it = lone ? 'she' : 'it'
+  const { position, route, speedKnots } = taskForce
+  const reach = useMemo(() => reachLine(position, route, speedKnots, props.enemyAir, props.bases), [position, route, speedKnots, props.enemyAir, props.bases])
+  const enemyBase = bound?.base && bound.base.side !== taskForce.side ? bound.base : undefined
+  // Only a force of the player's own, going there for nothing already ordered, can be told to go in or stand off.
+  const mayChoose = !taskForce.staff && !taskForce.mission && taskForce.landing?.base !== enemyBase?.id && taskForce.bombarding?.base !== enemyBase?.id
+  const carrier = taskForce.standOffNmi > 100
+  const choosing = `Click the chart where ${it} is to go, or a base on it. Esc cancels.`
+  const doing = taskForce.mission && describeMission(taskForce.mission, id => props.bases.find(each => each.id === id)?.name ?? id, id => props.taskForces.find(each => each.id === id)?.name ?? 'a task force')
+  const note = (
+    <div className="route-note" aria-label="The way" role="group">
+      {lone && props.aiming ? <span>{choosing}</span> : (
+        <>
+          {enemyBase && bound?.offNmi !== undefined && (
+            <span>
+              Stops {formatNmi(bound.offNmi)} off {plainName(enemyBase.name)}{carrier ? ': striking distance, clear of its guns' : ', clear of its guns'}.{' '}
+              {mayChoose && <button type="button" className="link" onClick={() => props.onRightIn(enemyBase, true)}>Go right in</button>}
+            </span>
+          )}
+          {enemyBase && bound?.offNmi === undefined && (
+            <span>
+              Goes right in to {plainName(enemyBase.name)}.{' '}
+              {mayChoose && taskForce.standOffNmi > 0 && <button type="button" className="link" onClick={() => props.onRightIn(enemyBase, false)}>Stop {formatNmi(taskForce.standOffNmi)} off</button>}
+            </span>
+          )}
+          {lone && !bound && taskForce.mission && <span>{doing}</span>}
+          {reach && <span className="reach">{reach}</span>}
+        </>
+      )}
+    </div>
+  )
 
+  // Set apart from what comes and goes with its state, and above it, so that never moves them.
+  const way = (
+    <>
+        <div className="panel-buttons force-actions">
+          <button type="button" className="set-destination" aria-pressed={props.aiming} {...tip('Set destination', { line: `Then click the chart where ${it} is to go, or a base. A right-click on the chart does the same.`, page: 'taskForces' })} onClick={() => props.onAim(!props.aiming)}>Set destination</button>
+          <span className={taskForce.awaitingOrders ? 'awaiting-label' : 'awaiting-label none'} aria-hidden={!taskForce.awaitingOrders}><AwaitingMark />Awaiting orders</span>
+        </div>
+        {note}
+        {props.airLine}
+    </>
+  )
   const actions = (
     <>
         {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
@@ -138,10 +203,10 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         {taskForce.intoWind && <p className="hint">Into the wind for flight operations, {formatBearing(taskForce.intoWind.heading)} at {taskForce.intoWind.speedKnots} knots: its route waits until its carriers are done.</p>}
         {!taskForce.intoWind && taskForce.keepingClear && <p className="hint">Keeping its carriers clear of enemy warships, {formatBearing(taskForce.keepingClear.heading)} at {taskForce.keepingClear.speedKnots} knots: its route waits until they are far enough off.</p>}
         {props.underAirAttack !== undefined && <p className="warning">Under attack from the air since {formatTime(props.underAirAttack)} GMT: her ships dodge for themselves, and any of them can be conned.</p>}
-        {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
+        {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} battleView={props.battleView} />}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
-            {base && <button type="button" className="primary" disabled={taskForce.unloading?.base === base.id} {...whyTip(`Enter port at ${base.name}`, taskForce.unloading?.base === base.id && 'Its cargo is going ashore: it goes in when it is empty.')} onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
+            {base && <button type="button" className="primary" disabled={taskForce.unloading?.base === base.id} {...whyTip(`Enter port at ${base.name}`, taskForce.unloading?.base === base.id && 'Its cargo is going ashore: it goes in when it is empty.')} onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}{taskForce.repairs?.[base.id] === undefined ? '' : `: ${repairsInWords(taskForce.repairs[base.id])}`}</button>}
             {alongside.map(other => (
               <button key={other.id} type="button" onClick={() => props.onJoin(other.id)}>Join {other.name}</button>
             ))}
@@ -177,25 +242,19 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                       }}
                     />
                   </label>
-                  {destination ? (
-                    <>
-                      <dl>
-                        <dt>Destination</dt>
-                        <dd>{formatPosition(destination)}</dd>
-                        <dt>Distance to run</dt>
-                        <dd>{formatNmi(remaining)}</dd>
-                        <dt>Arrives</dt>
-                        <dd>
-                          {under
-                            ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
-                            : 'Never, while stopped'}
-                        </dd>
-                      </dl>
-                      <button type="button" onClick={props.onClearRoute}>Clear route</button>
-                    </>
-                  ) : (
-                    <p className="hint">Right-click the chart, or a base on it, to set a destination.</p>
-                  )}
+                  <dl className="orders-route">
+                    <dt>Destination</dt>
+                    <dd>{bound ? bound.where : taskForce.mission ? 'The staff sets it as the clock runs' : 'None yet'}</dd>
+                    <dt>Distance to run</dt>
+                    <dd>{bound ? formatNmi(remaining) : '–'}</dd>
+                    <dt>Arrives</dt>
+                    <dd>
+                      {!bound ? '–' : under
+                        ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
+                        : 'Never, while stopped'}
+                    </dd>
+                  </dl>
+                  <button type="button" disabled={!bound} {...whyTip('Clear route', !bound && 'It has no destination.')} onClick={props.onClearRoute}>Clear route</button>
                 </section>
                 {props.fuelOrders}
                 {props.logisticsOrders}
@@ -204,13 +263,14 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
 
   return (
     <aside className="function-panel" aria-label="Task force">
-      {props.lone ? props.lone({ actions, functions: functions(LONE_FUNCTIONS), orders, mark: taskForce.staff && <StaffMark side={taskForce.side} /> }) : (
+      {props.lone ? props.lone({ actions: <>{way}{props.landing}{actions}</>, functions: functions(LONE_FUNCTIONS), orders, mark: taskForce.staff && <StaffMark side={taskForce.side} /> }) : (
       <PanelFrame
         help="taskForces"
         title={taskForce.name}
-        sub={destination
-          ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-          : 'No destination: right-click the chart, or a base on it, to set one.'}
+        sub={props.aiming ? choosing : bound
+          ? <>To {bound.where}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
+          : doing ?? ashore ?? (off ? `Lying off ${off.name}.` : 'No destination yet.')}
+        subClass="bound-line"
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[
           taskForce.intoWind
@@ -219,10 +279,13 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             ? { label: 'Speed', value: `${taskForce.keepingClear.speedKnots} knots`, note: `clear of the enemy, ${formatBearing(taskForce.keepingClear.heading)}` }
             : { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
           ...(lowest !== undefined ? [{ label: 'Fuel', value: `${lowest}%`, note: 'lowest ship' }] : []),
-          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
+          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: aloft > 0 ? `ready, ${aloft} aloft` : 'ready, none aloft' }] : []),
         ]}
         onClose={props.onClose}
       >
+        {/* First, so nothing said below moves them. */}
+        {functions(TASK_FORCE_FUNCTIONS)}
+        {way}
         <p className="flag-line">
           {taskForce.commander
             ? <>Commanded by <button type="button" className="link" onClick={() => taskForce.commander && props.onAdmiral(taskForce.commander.id)}>{taskForce.commander.title}</button></>
@@ -235,8 +298,8 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             ? <>In <button type="button" className="link" onClick={() => props.onFleet(taskForce.fleet?.id)}>{taskForce.fleet.name}</button>{taskForce.fleet.ordersStand ? ', under its commander\'s orders' : ', which has no commander'}</>
             : <span className="hint">In no <button type="button" className="link" onClick={() => props.onFleet(undefined)}>fleet</button>.</span>}
         </p>
+        {props.landing}
         {actions}
-        {functions(TASK_FORCE_FUNCTIONS)}
         <div className="card-ships">
           {SHIP_TYPE_ORDER.map(type => {
             const ofType = taskForce.ships.filter(ship => ship.type === type).sort((a, b) => a.name.localeCompare(b.name))

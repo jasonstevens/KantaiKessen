@@ -10,6 +10,8 @@ import { WhatIfDialog } from './WhatIfDialog.tsx'
 export interface WarChosen {
   scenario: string
   side: Side
+  /** Who runs the fleet as the war opens; it can be changed at any time in the war. */
+  fleet: 'player' | 'staff'
   /** The what-ifs whose ships come into the war, by id. */
   whatIfs: string[]
 }
@@ -31,8 +33,13 @@ function startWords(time: number): string {
   return words.endsWith(', 00:00') ? words.slice(0, -', 00:00'.length) : `${words} GMT`
 }
 
+const FLEET_CHOICES = [
+  { id: 'player', name: 'You run it', line: 'Ships wait in port' },
+  { id: 'staff', name: 'The staff runs it', line: 'Sails the fleet, flies its aircraft' },
+] as const
+
 /**
- * The two choices a war opens from: its start date and the player's side, each a row of keys, one to a choice, the
+ * The choices a war opens from: its start date, the player's side and who runs the fleet, each a row of keys, one to a choice, the
  * chosen one pressed in (the user's call, 12 December 2026: "instead of the start date being a dropdown, what if it
  * was a selection box ... after Pearl Harbor, after Midway, and likewise for side"). They are radio buttons, so the
  * arrow keys move along a row as they do in any.
@@ -63,6 +70,20 @@ export function WarChoice({ scenarios, value, onChange }: WarChoiceProps) {
               <input type="radio" className="war-key-input" name={`${id}-side`} value={side} checked={value.side === side} onChange={() => onChange({ ...value, side })} />
               <Flag name={SIDE_FLAGS[side]} height={14} decorative />
               <b>{SIDE_LABELS[side]}</b>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="war-keys">
+        <legend>Fleet</legend>
+        <div className="war-keys-row">
+          {FLEET_CHOICES.map(choice => (
+            <label key={choice.id} className="war-key">
+              <input type="radio" className="war-key-input" name={`${id}-fleet`} value={choice.id} checked={value.fleet === choice.id} onChange={() => onChange({ ...value, fleet: choice.id })} />
+              <span>
+                <b>{choice.name}</b>
+                <small>{choice.line}</small>
+              </span>
             </label>
           ))}
         </div>

@@ -17,7 +17,7 @@ interface NewWarDialogProps {
 /** Chooses the start date and side of a new war, in place of the one in progress. */
 export function NewWarDialog({ scenarios, whatIfs, stopped, onClose, onStart }: NewWarDialogProps) {
   const autosave = useAutosave()
-  const [chosen, setChosen] = useState<WarChosen>({ scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies', whatIfs: [] })
+  const [chosen, setChosen] = useState<WarChosen>({ scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies', fleet: 'player', whatIfs: [] })
   return (
     <div className="dialog-backdrop">
       <form

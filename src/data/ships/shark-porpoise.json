@@ -8,6 +8,12 @@
     "date": "1942-02-11",
     "how": "Lost with all hands, probably to the destroyer Yamakaze east of Menado"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Shark (SS-174)\", and the works it cites: commissioning and fate from the article's summary box."
   ]

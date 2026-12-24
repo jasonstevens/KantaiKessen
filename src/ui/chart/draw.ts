@@ -5,8 +5,9 @@ import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidV
 import type { PlacedShips } from '../../sim/staffView.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherMarks, weatherOnSphere } from './layerDraw.ts'
+import { LAYER_COLOURS, contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherMarks, weatherOnSphere } from './layerDraw.ts'
 import type { Ring, RulerReading } from './layers.ts'
+import { contactAge } from '../format.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
 import { harbourOf } from './berths.ts'
@@ -651,7 +652,8 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   context.lineTo(x, y + radius)
   context.lineTo(x - radius, y)
   context.closePath()
-  context.fillStyle = COLOURS.ownFill
+  // One of the player's lying with nothing ordered is filled amber (`doc/interface.md`, "Awaiting orders").
+  context.fillStyle = taskForce.awaitingOrders ? LAYER_COLOURS.amber : COLOURS.ownFill
   context.fill()
   context.stroke()
   if (selected) {
@@ -708,7 +710,6 @@ function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bas
   }
 }
 
-/** How long ago, briefly: "25 min", "7 h", "3 d". */
 /** An aircraft seen from above, nose up the screen, about ten pixels long. */
 const AIRCRAFT = new Path2D('M0 -6 L1.2 -1.5 L6 0.5 L6 2 L1.2 1.2 L0.8 4.5 L2.5 5.6 L2.5 6.4 L0 5.8 L-2.5 6.4 L-2.5 5.6 L-0.8 4.5 L-1.2 1.2 L-6 2 L-6 0.5 L-1.2 -1.5 Z')
 
@@ -728,13 +729,6 @@ function drawAircraft(context: CanvasRenderingContext2D, { view }: ChartScene, p
   context.fill(AIRCRAFT)
   context.restore()
   if (label) names.push({ text: label, x: at.x + 9, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 3, ...(own ? {} : { colour: COLOURS.enemy }) })
-}
-
-export function contactAge(seconds: number): string {
-  const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return `${minutes} min`
-  const hours = Math.round(minutes / 60)
-  return hours < 48 ? `${hours} h` : `${Math.round(hours / 24)} d`
 }
 
 /**

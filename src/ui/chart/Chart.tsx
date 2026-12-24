@@ -20,9 +20,11 @@ import { type FineLand, type LandPiece, loadCoarseLand, loadFineLand } from './l
 import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
-import { type Camera, type ChartView, type Size, clampCamera, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { clearPart, coversOver, inSight, middleOf } from './clearPart.ts'
+import { type Camera, type ChartView, type Size, cameraPlacing, clampCamera, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 import { type WheelGesture, wheelKind, zoomFactor } from './wheel.ts'
 import { tip } from '../help/tip.ts'
+import type { ChartPlace } from '../../worker/saves.ts'
 
 interface ChartProps {
   taskForces: readonly TaskForceView[]
@@ -54,6 +56,8 @@ interface ChartProps {
   weatherNext: WeatherChart
   /** A drag measures with the ruler instead of moving the chart. */
   measuring: boolean
+  /** The next click on the chart is where the selected task force is to go. */
+  aiming: boolean
   /** Controls set over the chart's corner. */
   children?: ReactNode
   /** The war's time. */
@@ -70,15 +74,24 @@ interface ChartProps {
   selectedId: number | undefined
   selectedContactId: number | undefined
   selectedBaseId: string | undefined
-  /** Where the chart is to centre, each time its key changes. */
-  focus: { position: Position; key: number; scale?: number } | undefined
+  /**
+   * The place the chart is to show, each time its key changes: put in the middle of what the panels leave clear, and
+   * only where it could not be seen as the chart is. `follow` keeps it in the middle, for what is being watched.
+   */
+  focus: { position: Position; key: number; scale?: number; follow?: boolean } | undefined
+  /** Another war was opened, each time its key changes: the chart goes where that one was left, or to its opening. */
+  opened: { key: number; place?: ChartPlace | undefined }
+  /** Where the chart has come to rest, for a save to keep. */
+  onRest: (place: ChartPlace) => void
+  /** The player has moved the chart by hand: what was being followed is let go. */
+  onMoved?: (() => void) | undefined
   /** A click on one of the side's ships in action. */
   onShip: (shipId: string, taskForceId: number) => void
   /** A click on an enemy ship in sight: its mark, and the contact it belongs to. */
   onMark: (mark: number, contactId: number | undefined) => void
   /** A click on the chart: the task force under it, else the contact, else the base, else none of them. */
   onSelect: (taskForceId: number | undefined, baseId: string | undefined, contactId: number | undefined) => void
-  /** A right-click on the chart: where the selected task force is to go, and the base there if it was on one. */
+  /** A right-click on the chart, or a click while a destination is being chosen: where the selected task force is to go, and the base there if it was on one. */
   onDestination: (position: Position, baseId: string | undefined) => void
 }
 
@@ -90,6 +103,10 @@ const DRAG_THRESHOLD = 4
 const SCALE_BAR_PIXELS = 160
 /** The chart comes in at least this close, in pixels to a degree, when asked to centre on something. */
 const FOCUS_SCALE = 30
+/** The chart has come to rest once it has been still this long. */
+const REST_MS = 200
+/** How many places "Back" can go back to. */
+const BACK_KEPT = 20
 /** The chart is darkened at night from this many pixels to a degree. */
 const NIGHT_SCALE = 300
 /** How long the chart takes to morph between its projections. */
@@ -122,7 +139,7 @@ interface SafariGestureEvent extends UIEvent {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces: viewTaskForces, battle: viewBattle, selectedShipId, bases, contacts, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring } = props
+  const { taskForces: viewTaskForces, battle: viewBattle, selectedShipId, bases, contacts, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring, aiming } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   /** How much of the canvas's left edge the open forces list lies over, read once: the globe's opening is framed beside it. */
@@ -347,14 +364,52 @@ export function Chart(props: ChartProps) {
     setCamera(next)
   }
 
-  // Centres on what was asked for, at the zoom the chart is at.
+  /** Where the chart was before each time it was sent somewhere: "Back" goes to the last of them. */
+  const [before, setBefore] = useState<readonly Camera[]>([])
+
+  function openAt(place: ChartPlace | undefined): void {
+    const round = place?.globe ?? globe
+    latestCamera.current = place && { lat: place.lat, lon: place.lon, scale: place.scale }
+    setCamera(latestCamera.current)
+    setBefore([])
+    setRuler(undefined)
+    // At once: a morph is for a change of projection the player asked for.
+    blendNow.current = round ? 1 : 0
+    setBlend(blendNow.current)
+    setGlobe(round)
+  }
+  const openedKey = props.opened.key
+  useEffect(() => {
+    if (openedKey > 0) openAt(props.opened.place)
+    // Only as another war is opened.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [openedKey])
+
+  // Told once it is still, and not at each step of a drag.
+  const { onRest } = props
+  const restLat = settled ? view?.camera.lat : undefined
+  const restLon = view?.camera.lon
+  const restScale = view?.camera.scale
+  useEffect(() => {
+    if (restLat === undefined || restLon === undefined || restScale === undefined) return
+    const timer = window.setTimeout(() => onRest({ lat: restLat, lon: restLon, scale: restScale, globe }), REST_MS)
+    return () => window.clearTimeout(timer)
+  }, [restLat, restLon, restScale, globe, onRest])
+
+  // Shows what was asked for, at the zoom the chart is at.
   const focusKey = focus?.key
   useEffect(() => {
-    if (!focus) return
-    if (size.width === 0) return
+    const canvas = canvasRef.current
+    if (!focus || !canvas || size.width === 0) return
     const from = latestCamera.current ?? camera ?? initialCamera(size, globe, covered)
+    // The panel of what was chosen is on the page by now, so what it covers is known.
+    const covers = coversOver(canvas)
+    const seen = settled && from.scale >= FOCUS_SCALE && inSight(project({ camera: clampCamera(from, size, globe), size, blend: globe ? 1 : 0 }, focus.position), size, covers)
+    if (seen && focus.scale === undefined && !focus.follow) return
+    const { x, y } = middleOf(clearPart(size, covers))
+    if (!focus.follow) setBefore(was => [...was.slice(1 - BACK_KEPT), from])
     // Close enough to see what was asked for, if the chart was further out than that.
-    moveCamera({ lat: focus.position.lat, lon: focus.position.lon, scale: Math.max(from.scale, focus.scale ?? FOCUS_SCALE) })
+    moveCamera(cameraPlacing({ ...from, scale: Math.max(from.scale, focus.scale ?? FOCUS_SCALE) }, size, globe, focus.position, x, y))
     // Only when another place is asked for, not as the thing there moves.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey])
@@ -375,6 +430,7 @@ export function Chart(props: ChartProps) {
       const from = latestCamera.current ?? view.camera
       if (kind === 'pan') {
         moveCamera(panBy(from, size, globe, -event.deltaX, -event.deltaY))
+        props.onMoved?.()
         return
       }
       const bounds = (event.currentTarget as HTMLCanvasElement).getBoundingClientRect()
@@ -469,7 +525,7 @@ export function Chart(props: ChartProps) {
       <canvas
         ref={canvasRef}
         aria-label="Chart of the Pacific"
-        className={measuring ? 'chart-canvas measuring' : 'chart-canvas'}
+        className={`chart-canvas${measuring ? ' measuring' : ''}${aiming ? ' aiming' : ''}`}
         onPointerDown={event => {
           if (event.button !== 0) return
           event.currentTarget.setPointerCapture(event.pointerId)
@@ -491,11 +547,17 @@ export function Chart(props: ChartProps) {
           }
           drag.current = { x: event.clientX, y: event.clientY, moved: true }
           moveCamera(panBy(latestCamera.current ?? view.camera, size, globe, deltaX, deltaY))
+          props.onMoved?.()
         }}
         onPointerUp={event => {
           const dragging = drag.current
           drag.current = undefined
           if (!dragging || dragging.moved) return
+          if (aiming) {
+            const position = positionAt(event)
+            if (position) onDestination(position, baseAt(event))
+            return
+          }
           // Close in, a click picks a ship: one of the side's own first, then an enemy in sight.
           if (view && view.camera.scale >= BATTLE_SCALE) {
             const ships = shipsShown(taskForces, bases, { coarse, fine }, view, flotillas)
@@ -538,6 +600,21 @@ export function Chart(props: ChartProps) {
       <div className="chart-projection" role="group" aria-label="Projection">
         <button type="button" {...tip("Globe")} aria-label="Globe" aria-pressed={globe} onClick={() => choose(true)}><FunctionIcon name="globe" height={20} /></button>
         <button type="button" {...tip("Mercator")} aria-label="Mercator" aria-pressed={!globe} onClick={() => choose(false)}><FunctionIcon name="mercator" height={20} /></button>
+      </div>
+      <div className="chart-back">
+        <button
+          type="button"
+          aria-label="Back to where the chart was"
+          disabled={before.length === 0} {...tip('Back to where the chart was', { line: '"Go to" and the forces list send the chart to a place: this brings it back.', why: before.length === 0 ? 'The chart has not been sent anywhere.' : undefined })}
+          onClick={() => {
+            const last = before.at(-1)
+            if (last) moveCamera(last)
+            setBefore(before.slice(0, -1))
+            props.onMoved?.()
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M10 5L4 11L10 17M4 11H14.5A5 5 0 0 1 14.5 21H12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
       </div>
       {bar && (
         <div className="chart-scale" aria-label={`Scale: ${bar.arc} is ${bar.nauticalMiles}, or ${bar.distance}`}>

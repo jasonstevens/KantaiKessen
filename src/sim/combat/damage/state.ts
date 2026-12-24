@@ -1,8 +1,10 @@
 import { nextRandom } from '../../core/random.ts'
 import { carries, hasHold } from '../../data/lift.ts'
 import type { GameData, ShipClass } from '../../data/schema.ts'
+import { hitsOn } from '../../detect/afterAction.ts'
 import { claim } from '../../detect/claims.ts'
 import { tell } from '../../detect/messages.ts'
+import { CAPITAL_TYPES, LARGE_TYPES } from '../../detect/weight.ts'
 import { carryingTo, shipStopped } from '../../land/roads.ts'
 import { classOf } from '../../logistics/fuel.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../../state.ts'
@@ -95,6 +97,45 @@ export function note(state: SimState, damage: ShipDamage, text: string): void {
 export function report(state: SimState, ship: ShipState, detail: string): void {
   const position = shipPosition(state, ship)
   tell(state, { side: ship.side, kind: 'damageReport', shipId: ship.id, detail, ...(position && { position: { ...position } }) })
+}
+
+/** How long after a capital ship's side was told she was hit another hit is news again. */
+const STRUCK_AGAIN_SECONDS = 12 * 3600
+
+/** Counts the enemy's hits on a ship since her side was last told she was struck, and marks the news of them where it is of its own weight. */
+export function struck({ state, world }: Context, ship: ShipState): { detail: string } | undefined {
+  const damage = ship.damage
+  if (!damage) return undefined
+  const { toldStruck } = damage
+  const now = hitsOn(damage)
+  const since = { bombs: now.bombs - (toldStruck?.bombs ?? 0), crashes: now.crashes - (toldStruck?.crashes ?? 0), shells: now.shells - (toldStruck?.shells ?? 0), torpedoes: now.torpedoes - (toldStruck?.torpedoes ?? 0) }
+  if (since.bombs + since.crashes + since.shells + since.torpedoes <= 0 || !CAPITAL_TYPES.has(classOf(world.data, ship.id)?.type ?? 'cargoShip')) return undefined
+  if (toldStruck && state.time - toldStruck.time < STRUCK_AGAIN_SECONDS) return undefined
+  damage.toldStruck = { time: state.time, ...now }
+  const parts = ([['torpedoes', 'torpedo'], ['bombs', 'bomb'], ['shells', 'shell']] as const).flatMap(([what, one]) => (since[what] <= 0 ? [] : [since[what] === 1 ? `a ${one}` : `${since[what]} ${what}`]))
+  if (since.crashes > 0) parts.push(`${since.crashes === 1 ? 'an' : since.crashes} aircraft flown into her`)
+  return { detail: `by ${parts.join(' and ')}` }
+}
+
+/** Tells a side that a carrier, battleship or battlecruiser of its own has been hit, whatever by, once in twelve hours. */
+export function tellStruck(context: Context, ship: ShipState): void {
+  if (ship.sunk) return
+  const news = struck(context, ship)
+  if (!news) return
+  const { state, world } = context
+  const position = shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position)
+  ;(ship.damage as ShipDamage).toldHit = state.time
+  tell(state, { side: ship.side, kind: 'shipHit', alertKind: 'capitalShipHit', shipId: ship.id, detail: news.detail, ...(position && { position: { ...position } }) })
+}
+
+/** Tells a ship's side, once, that she is crippled: at under half her speed, or with no main battery. */
+export function tellCrippled(context: Context, ship: ShipState, shipClass: ShipClass, now: Condition): void {
+  const { state, world } = context
+  const damage = ship.damage
+  if (!damage || damage.toldCrippled || !(now.maxSpeedKnots < shipClass.machinery.maxSpeedKnots * 0.5 || (now.turrets.length > 0 && !now.turrets.some(Boolean)))) return
+  damage.toldCrippled = true
+  const position = shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position)
+  tell(state, { side: ship.side, kind: 'shipCrippled', ...(LARGE_TYPES.has(shipClass.type) && { alertKind: 'largeShipCrippled' }), shipId: ship.id, detail: now.maxSpeedKnots < 1 ? 'Dead in the water' : now.turrets.some(Boolean) ? `Best speed ${Math.round(now.maxSpeedKnots)} knots` : 'Main battery out of action', ...(position && { position: { ...position } }) })
 }
 
 /** A hold laid open to the sea by this much is a job for a dock. */
@@ -302,7 +343,7 @@ export function sinkShip(context: Context, ship: ShipState, cause: string): void
   const crew = classOf(world.data, ship.id)?.crew ?? 0
   if (ship.damage && ship.damage.abandoned === undefined) ship.damage.crewLost += Math.round(Math.max(0, crew - ship.damage.crewLost) * (ship.damage.salvageParty === undefined ? 1 : SALVAGE_SHARE))
   const taskForce = state.taskForces.find(candidate => candidate.id === ship.taskForceId)
-  tell(state, { side: ship.side, kind: 'shipSunk', shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })
+  tell(state, { side: ship.side, kind: 'shipSunk', ...(LARGE_TYPES.has(classOf(world.data, ship.id)?.type ?? 'cargoShip') && { alertKind: 'largeShipSunk' }), shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })
   // The enemy is told if it has her task force in sight, and by name only if it had made her out.
   const contact = taskForce && state.contacts.find(candidate => candidate.taskForceId === taskForce.id && candidate.side !== ship.side && candidate.held)
   if (contact) ship.sunk.seen = true

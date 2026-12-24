@@ -3,12 +3,14 @@ import { TargetMark, TargetPlot } from './TargetPlot.tsx'
 import { type BasePart, PART_LABELS, escortLine, fillSend, judgeTarget, seenText, sendPace, shortfall, strikeReach, strikeSquadrons, strikeTargets, typeCode } from './strikeTargets.ts'
 import { AirTransfer, canTransfer } from './AirTransfer.tsx'
 import type { Command } from '../../sim/command.ts'
+import type { FlightTimes } from '../../sim/air/flightTimes.ts'
 import { PATROL_FT } from '../../sim/air/height.ts'
 import type { Home } from '../../sim/air/types.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView, TaskForceView } from '../../sim/view.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatBearing, formatNmi } from '../format.ts'
+import { deckLine, whenLine } from './airWhen.ts'
 import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
 import { RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
@@ -68,6 +70,7 @@ type OrderTab =
   | 'strike'
   | 'transfer'
 
+const ORDER_TABS: readonly OrderTab[] = ['search', 'strike', 'transfer']
 const ORDER_LABELS: Record<OrderTab, string> = { search: 'Search', strike: 'Strike', transfer: 'Transfer' }
 /** The most aircraft drawn one by one as ready; the rest are counted. */
 const DRAWN = 120
@@ -75,22 +78,23 @@ const DRAWN = 120
 const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`)
 
 /** Flights that read the same in the list: one line for a search's aircraft, not one each. */
-function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined; watchable: boolean }[] {
-  const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
+function flightLines(flights: readonly FlightView[], time: number): { key: string; text: string; when: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined; watchable: boolean }[] {
+  const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView; times: FlightTimes[] }>()
   for (const flight of flights) {
     const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? flight.target.what === 'patrol' ? ` over ${flight.target.baseName}` : ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'airfield' || !flight.target.what ? '' : flight.target.what === 'ships' ? ' harbour' : `'s ${flight.target.what}`}`}` : flight.held ? '' : flight.mission === 'strike' ? ' on a reported position' : ''
     // A carrier's strike goes a deckload at a time, each a flight of its own.
     const load = flight.deckload !== undefined && flights.some(other => other !== flight && other.deckload !== undefined && other.deckload !== flight.deckload && other.mission === flight.mission && keyOf(other.home) === keyOf(flight.home)) ? `, deckload ${flight.deckload + 1}` : ''
     const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${flight.held}|${flight.changing}|${target}${load}`
     const verb = flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' ? 'Cancel' as const : flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation' ? 'Recall' as const : undefined
-    const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
+    const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight, times: [] }
+    if (flight.times) line.times.push(flight.times)
     line.ids.push(flight.id)
     line.aircraft += flight.aircraft
     const state = flight.held ? `held armed for ${flight.load === 'land' ? 'a target on land' : 'ships'}` : flight.changing ? `changing its load for ${flight.load === 'land' ? 'bombs' : 'ships'}` : waits(flight, flights) ? 'waiting for the rest' : PHASE_LABELS[flight.phase]
     line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}${load}, ${line.aircraft} aircraft, ${state}${flight.staff ? ' (staff)' : ''}`
     lines.set(key, line)
   }
-  return [...lines.values()].map(({ key, text, ids, verb, flight }) => ({ key, text, ids, verb, watchable: watchable(flight) }))
+  return [...lines.values()].map(({ key, text, ids, verb, flight, times }) => ({ key, text, when: whenLine(times, time), ids, verb, watchable: watchable(flight) }))
 }
 
 /** Formed up, and circling until the rest of its wave has. */
@@ -177,8 +181,17 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
   const cannot = here.find(squadron => squadron.cannot)?.cannot
   const fighters = here.some(squadron => squadron.role === 'fighter')
   const staffed = order?.staff ?? false
-  const orderTabs: OrderTab[] = [...(scout ? ['search' as const] : []), ...(able.length > 0 ? ['strike' as const] : []), ...(canTransfer(squadrons) ? ['transfer' as const] : [])]
-  const tab = orderTab !== undefined && orderTabs.includes(orderTab) ? orderTab : orderTabs[0]
+  // Every order keeps its tab, disabled while no aircraft could go on it: what was there a minute ago is not gone.
+  const idle = squadrons.filter(squadron => squadron.strength > 0)
+  const busy = squadrons.every(squadron => squadron.cannot) ? cannot : 'No aircraft here is free: they are flying, being readied or held armed.'
+  const whyNot: Record<OrderTab, string | undefined> = {
+    search: scout ? undefined : idle.length > 0 && idle.every(squadron => squadron.role === 'fighter') ? 'Only fighters are based here.' : busy,
+    strike: able.length > 0 ? undefined : busy,
+    transfer: canTransfer(squadrons) ? undefined : idle.length > 0 && idle.every(squadron => squadron.role === 'floatplane') ? 'Floatplanes stay with their ships.' : busy,
+  }
+  const tab = orderTab !== undefined && !whyNot[orderTab] ? orderTab : ORDER_TABS.find(each => !whyNot[each]) ?? orderTab ?? 'search'
+  // The one shown stays in sight, dim, where nothing here could carry it out; the others are only laid out.
+  const laidOut = (each: OrderTab) => ({ className: whyNot[each] && each === tab ? 'air-order cannot' : 'air-order', inert: each !== tab || whyNot[each] !== undefined })
   return (
     <section className="air-operations" aria-label="Air operations">
       <h3>Air operations</h3>
@@ -187,7 +200,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
           <StaffToggle
             side={side}
             label="Staff runs all air operations"
-            text="All ships"
+            text="The staff flies all of them"
             on={homes.every(each => orders.find(other => keyOf(other.home) === keyOf(each.home))?.staff)}
             onChange={on => {
               for (const each of homes) onCommand({ type: 'SetAirOrders', home: each.home, staff: on })
@@ -288,11 +301,12 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             })()}
           </div>
         )}
+        {order?.next && <p className="hint air-deck-line">{deckLine(order.next, time)}</p>}
         {ours.length === 0 && <p className="hint air-flights-none">Nothing is flying or being readied.</p>}
         <ul className="air-flights">
-          {flightLines(ours).map(line => (
+          {flightLines(ours, time).map(line => (
             <li key={line.key}>
-              <span>{line.text}</span>
+              <span>{line.text}{line.when && <span className="air-when">{line.when}</span>}</span>
               {line.watchable && onWatch && <button type="button" aria-pressed={line.ids.includes(watching ?? -1)} onClick={() => onWatch(line.ids[0]!)}>Watch</button>}
               {line.verb && <button type="button" onClick={() => line.ids.forEach(flightId => onCommand({ type: 'CancelFlight', flightId }))}>{line.verb}</button>}
             </li>
@@ -300,43 +314,40 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
         </ul>
       </div>
 
-      {tab && (
         <div className="air-orders">
           <h4>Orders</h4>
           <div className="air-order-tabs" role="tablist" aria-label="Orders">
-            {orderTabs.map(each => <button key={each} type="button" role="tab" aria-selected={each === tab} onClick={() => setOrderTab(each)}>{ORDER_LABELS[each]}</button>)}
+            {ORDER_TABS.map(each => <button key={each} type="button" role="tab" aria-selected={each === tab} disabled={whyNot[each] !== undefined} {...whyTip(ORDER_LABELS[each], whyNot[each])} onClick={() => setOrderTab(each)}>{ORDER_LABELS[each]}</button>)}
           </div>
           {/* All of them are laid out at once, one over another, so the box is as large as the largest and never changes. */}
           <div className="air-order-stack">
-          {orderTabs.includes('search') && scout && (
-            <div className="air-order" inert={tab !== 'search'}>
+            <div {...laidOut('search')}>
             <form
               className="panel-form"
               aria-label="Order search"
               onSubmit={event => {
                 event.preventDefault()
-                onCommand({ type: 'OrderSearch', squadronId: scout.id, aircraft: Math.floor(Number(search.aircraft)), fromBearing: Number(search.from), toBearing: Number(search.to), rangeNmi: Number(search.range) })
+                if (scout) onCommand({ type: 'OrderSearch', squadronId: scout.id, aircraft: Math.floor(Number(search.aircraft)), fromBearing: Number(search.from), toBearing: Number(search.to), rangeNmi: Number(search.range) })
               }}
             >
               <label className="field">
                 <span>Squadron</span>
-                <select value={scout.id} onChange={event => setSearchSquadron(Number(event.target.value))}>
+                <select value={scout?.id ?? ''} onChange={event => setSearchSquadron(Number(event.target.value))}>
+                  {!scout && <option value="">None can go</option>}
                   {scouts.map(squadron => <option key={squadron.id} value={squadron.id}>{squadron.name} ({squadron.ready} {shortAircraft(squadron.aircraftName)})</option>)}
                 </select>
               </label>
               <div className="conn-fields">
-                <label className="field"><span>Aircraft</span><input type="number" min={1} max={scout.ready} step={1} required value={search.aircraft} onChange={event => setSearch({ ...search, aircraft: event.target.value })} /></label>
-                <label className="field"><span>Range (nautical miles)</span><input type="number" min={10} max={Math.round(scout.radiusNmi * 1.2)} step={10} required value={search.range} onChange={event => setSearch({ ...search, range: event.target.value })} /></label>
+                <label className="field"><span>Aircraft</span><input type="number" min={1} max={scout?.ready ?? 1} step={1} required value={search.aircraft} onChange={event => setSearch({ ...search, aircraft: event.target.value })} /></label>
+                <label className="field"><span>Range (nautical miles)</span><input type="number" min={10} max={Math.round((scout?.radiusNmi ?? 250) * 1.2)} step={10} required value={search.range} onChange={event => setSearch({ ...search, range: event.target.value })} /></label>
                 <label className="field"><span>From bearing (degrees)</span><input type="number" min={0} max={360} step={1} required value={search.from} onChange={event => setSearch({ ...search, from: event.target.value })} /></label>
                 <label className="field"><span>To bearing (degrees)</span><input type="number" min={0} max={360} step={1} required value={search.to} onChange={event => setSearch({ ...search, to: event.target.value })} /></label>
               </div>
-              <p className="hint">Each aircraft flies its own leg out, across and back, clockwise from the first bearing to the second. Its radius is {formatNmi(scout.radiusNmi)}.</p>
+              <p className="hint">Each aircraft flies its own leg out, across and back, clockwise from the first bearing to the second.{scout ? ` Its radius is ${formatNmi(scout.radiusNmi)}.` : ''}</p>
               <div className="panel-buttons"><button type="submit" className="primary">Order search</button></div>
             </form>
             </div>
-          )}
-          {orderTabs.includes('strike') && (
-            <div className="air-order" inert={tab !== 'strike'}>
+            <div {...laidOut('strike')}>
             <form
               ref={setStrikeForm}
               className="panel-form strike-form"
@@ -406,11 +417,9 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               />
             )}
             </div>
-          )}
-          {orderTabs.includes('transfer') && <div className="air-order" inert={tab !== 'transfer'}><AirTransfer squadrons={squadrons} bases={bases} side={side} at={at} onCommand={onCommand} /></div>}
+          <div {...laidOut('transfer')}><AirTransfer squadrons={squadrons} bases={bases} side={side} at={at} onCommand={onCommand} /></div>
           </div>
         </div>
-      )}
     </section>
   )
 }

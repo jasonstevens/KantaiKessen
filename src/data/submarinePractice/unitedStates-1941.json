@@ -1,0 +1,31 @@
+{
+  "navy": "unitedStates",
+  "tasks": {
+    "commerce": 0.5,
+    "fleet": 0.5
+  },
+  "salvo": {
+    "capital": 6,
+    "cruiser": 4,
+    "escort": 2,
+    "merchant": 3
+  },
+  "merchantsWhenAfterWarships": "always",
+  "nightSurface": 0.4,
+  "endAround": false,
+  "daySubmergedWithinNmi": 500,
+  "packSize": 1,
+  "lifeguard": false,
+  "airWarning": false,
+  "patrolDays": 60,
+  "refitDays": 18,
+  "plot": true,
+  "from": "1941-12-07",
+  "sources": [
+    "Richard B. Frank, \"American Subs Were a Far More Lethal Force in the Pacific War Than Previously Known\" (https://www.historynet.com, read 24 December 2026): early doctrine for heavy warships, guarded bases and fast ships; captains cautious in 1942; the weight of the campaign moved to the shipping lanes in 1943.",
+    "Robert Dienesch, \"Radar and the American Submarine War, 1941-1945: A Reinterpretation\" (The Northern Mariner, XIV no. 3, 2004, 27-40; http://cnrs-scrn.org/northern_mariner/vol14/tnm_14_3_27-40.pdf, read 24 December 2026): about 20 per cent of attacks were made at night in early 1942; Roscoe has 30 per cent of the year's made at night on the surface.",
+    "Wikipedia, \"Torpedo Data Computer\" (read 22 December 2026): it tracked the target and set each torpedo's gyro; other navies' gear was not as advanced.",
+    "Frederick J. Milford, \"U.S. Navy Torpedoes, Part Seven\" (The Submarine Review, 1998; https://archive.navalsubleague.org/1998/u-s-navy-torpedoes-part-seven-dr-milford, read 24 December 2026): 6.3 torpedoes fired a patrol in 1941 and 1942, 11.5 in 1943."
+  ],
+  "notes": "The shares of commerce and fleet patrols, the salvoes, the miles, the days of a patrol and of a refit are Claude's judgement. So is the share of night attacks made on the surface before the boats had radar to make them by, set against Roscoe's. 500 miles is from memory."
+}

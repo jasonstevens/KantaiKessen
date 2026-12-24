@@ -1,0 +1,13 @@
+{
+  "name": "SJ",
+  "navy": "unitedStates",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1942-06-01",
+  "surfaceRangeNmi": 9.3,
+  "sources": [
+    "Robert Dienesch, \"Radar and the American Submarine War, 1941-1945: A Reinterpretation\" (The Northern Mariner, XIV no. 3, 2004, 27-40; http://cnrs-scrn.org/northern_mariner/vol14/tnm_14_3_27-40.pdf, read 24 December 2026): in ideal conditions a large escorted warship at 25,000 yards, a merchant ship at 17,000 and a warship alone at 10,500; the fleet's manual gave 75 per cent of these as the reliable range; on all submarines by early 1943.",
+    "Wikipedia, \"SJ radar\" (https://en.wikipedia.org/wiki/SJ_radar, read 24 December 2026): introduced in June 1942, on all submarines by early 1943."
+  ],
+  "notes": "The reliable range against a large warship, 18,750 yards. It worked only on the surface. Boats in service before August 1942 have it from 1 February 1943 and later ones as they were completed: a rule by Claude, the sources giving no boat her day."
+}

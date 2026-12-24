@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HEAVY_TYPES, LOOK_HOLDS_SECONDS, afloat, believedShare, dayOfEstimates, fileLook, type PlacedGroup } from '../ai/estimate.ts'
+import { HEAVY_TYPES, LOOK_HOLDS_SECONDS, afloat, believedShare, dayOfEstimates, fileLook, merchantsSeen, type PlacedGroup } from '../ai/estimate.ts'
 import { holdPlan, planFor } from '../ai/plans.ts'
 import { STALE_SECONDS, type Weighing, doubted, weigh } from '../ai/risk.ts'
 import type { Flight } from '../air/types.ts'
@@ -271,7 +271,7 @@ describe('what a look does to the picture of the enemy', () => {
   it('strikes the claims a film shows to be wrong, those only claimed before those seen', () => {
     const state = war()
     const all = afloat(state, world, 'allies').battleship!
-    for (const grounds of ['seen', 'claimed', 'claimed'] as const) state.estimates.allies.claims.push({ id: state.nextId++, time: state.time, position: at('midway'), by: 'aircraft', type: 'battleship', grounds })
+    for (const grounds of ['seen', 'claimed', 'claimed'] as const) state.estimates.allies.claims.push({ id: state.nextId++, time: state.time, position: at('midway'), by: 'aircraft', of: '', type: 'battleship', grounds })
     const struck = () => state.estimates.allies.claims.filter(claim => claim.struck).map(claim => claim.grounds)
     fileLook(state, world, 'allies', { ...look(state, 'kure', { battleship: all }), film: undefined } as unknown as Look)
     expect(struck()).toEqual([])
@@ -484,6 +484,23 @@ describe('a carrier raid on ships in harbour', () => {
     expect(offRabaul({}, 0).then).toBe('home')
     // Nothing was made out: the field, as if it had not looked.
     expect(offRabaul(undefined, 10).then).toBe('airfield')
+  })
+
+  it('goes for merchantmen seen in the harbour when they are worth more than the field, or the day after it has been at the field', () => {
+    const what = (merchants: number, field: number, more: Partial<Extract<Mission, { kind: 'raid' }>> = {}): string => {
+      const state = war()
+      const force = state.taskForces.find(each => each.side === 'allies' && each.shipIds.some(id => classOf(world.data, id)?.type === 'fleetCarrier'))!
+      state.estimates.allies.groups = []
+      state.estimates.allies.fields = { rabaul: { aircraft: field, asOf: state.time } }
+      if (merchants > 0) merchantsSeen(state, 'allies', 'rabaul', { cargoShip: merchants })
+      return raidTarget(state, world, force, { kind: 'raid', base: 'rabaul', home: 'pearl-harbor', ...more }, state.bases.find(base => base.id === 'rabaul')!, 5)
+    }
+    expect(what(0, 40)).toBe('airfield')
+    expect(what(40, 5)).toBe('ships')
+    expect(what(8, 200)).toBe('airfield')
+    expect(what(8, 200, { struck: 4, field: 4 })).toBe('ships')
+    expect(what(8, 200, { struck: 4, field: 3 })).toBe('airfield')
+    expect(what(0, 200, { struck: 4, field: 4 })).toBe('airfield')
   })
 
   it('stays for the landing it came to cover, whatever is in the harbour', () => {

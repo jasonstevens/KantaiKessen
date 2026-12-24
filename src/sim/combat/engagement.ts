@@ -1,6 +1,6 @@
 import { type ForceShips, chooseTarget, forceAi, guideOf, isAuto, steer, torpedoTarget } from '../ai/battleAi.ts'
 import { radarFit } from '../detect/contacts.ts'
-import { claimAfterAction, struckInAction, watchStruck } from '../detect/claims.ts'
+import { afterBattle, claimAfterAction, fallOfShot, mistaken, watchStruck } from '../detect/battleClaims.ts'
 import { tell } from '../detect/messages.ts'
 import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sighting.ts'
 import type { ShipClass, ShipType } from '../data/schema.ts'
@@ -8,17 +8,18 @@ import { shipRecord } from '../data/ships.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipBattle, ShipState, SightKind, SimState, World } from '../state.ts'
 import { actionEnds, actionGoesOn, doctrineOf } from '../unit/admiral.ts'
-import { type TaskForce, rejoinRoute } from '../unit/taskForce.ts'
+import { type Side, type TaskForce, goBack, rejoinRoute } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type Weather, weatherAt } from '../world/weather.ts'
-import { condition, damageActive, damageStep, modelOf } from './damage.ts'
+import { condition, damageActive, damageStep, modelOf, struck, tellCrippled, tellStruck } from './damage.ts'
 import { fittedStations } from './formation.ts'
 import { type FireControl, OPEN_FIRE_SHARE, bears, landSalvo, reachYards, splashPosition, tableAt, trackTarget } from './gunnery.ts'
 import { YARDS_PER_NMI, bearingTo, moveShip, offsetNmi, rangeYards, relativePosition, turnTo } from './kinematics.ts'
 import { FLASH_SECONDS, nightDoctrine, LIT_NMI, type Lighting, SEARCHLIGHT_SEEN_NMI, clearLight, illuminate, laySmoke, litShips, smokeScreen } from './light.ts'
 import { SECONDARY_ROUNDS, secondaryBarrels, secondaryBatteries, secondaryReach, secondaryTarget, secondaryWorking } from './secondary.ts'
+import { inSubmarineAction, moveInSubmarineActions, spreadStruck } from './submarineAction.ts'
 import { launchTorpedoes, reloadTubes, stepTorpedoes, tubesOf } from './torpedo.ts'
 
 /**
@@ -167,6 +168,7 @@ function leaveBattle(world: World, taskForce: TaskForce, ships: ShipState[]): vo
   delete taskForce.caughtAt
   // The fight has taken it off its route: it finds its way on from where its guide is, or stops where it can't.
   if (!rejoinRoute(world.mask, taskForce)) taskForce.route = []
+  goBack(world.mask, taskForce)
 }
 
 /** Opens, joins and closes engagements as task forces come within range of an enemy that one of them knows of. */
@@ -222,6 +224,7 @@ export function updateEngagements(state: SimState, world: World): void {
   const shipsIn = (taskForce: TaskForce): ShipState[] => taskForce.shipIds.flatMap(id => ships.get(id) ?? [])
   const kept: Engagement[] = []
   const engaged = new Set<number>()
+  const was = new Map(state.engagements.flatMap(engagement => engagement.taskForceIds.map(id => [id, engagement] as const)))
   for (const ids of groups.values()) {
     ids.sort((a, b) => a - b)
     const existing = state.engagements.find(engagement => !kept.includes(engagement) && engagement.taskForceIds.some(id => ids.includes(id)))
@@ -231,6 +234,7 @@ export function updateEngagements(state: SimState, world: World): void {
     for (const id of ids) {
       engaged.add(id)
       const taskForce = forces.find(candidate => candidate.id === id) as TaskForce
+      if (!taskForce.battle && taskForce.route.length === 0 && (taskForce.landing || taskForce.takingOff || taskForce.unloading)) taskForce.layAt = { ...taskForce.position }
       enterBattle(world, taskForce, shipsIn(taskForce))
     }
   }
@@ -239,8 +243,17 @@ export function updateEngagements(state: SimState, world: World): void {
   }
   // A force under air attack keeps its ships' places (`air/action.ts`).
   for (const action of state.airActions) engaged.add(action.taskForceId)
+  // As does one with a submarine on it, and she (`submarineAction.ts`).
+  for (const id of inSubmarineAction(state)) engaged.add(id)
   for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) {
-    claimAfterAction(state, world, shipsIn(taskForce))
+    const from = was.get(taskForce.id)
+    const { [taskForce.side]: attacked } = claimAfterAction(state, world, shipsIn(taskForce), from?.id)
+    // The others fight on: what this one has to say is kept for the report.
+    if (from?.lastFire !== undefined && kept.includes(from)) {
+      const left = ((from.left ??= {})[taskForce.side] ??= { taskForceIds: [], attacked: [] })
+      left.taskForceIds.push(taskForce.id)
+      left.attacked.push(...attacked)
+    }
     leaveBattle(world, taskForce, shipsIn(taskForce))
   }
   state.engagements = kept
@@ -257,19 +270,27 @@ export function updateEngagements(state: SimState, world: World): void {
 }
 
 function endBattle(state: SimState, world: World, engagement: Engagement, ships: ReadonlyMap<string, ShipState>): void {
-  claimAfterAction(state, world, state.taskForces.flatMap(taskForce => (engagement.taskForceIds.includes(taskForce.id) ? taskForce.shipIds.flatMap(id => ships.get(id) ?? []) : [])))
+  const attacked = claimAfterAction(state, world, state.taskForces.flatMap(taskForce => (engagement.taskForceIds.includes(taskForce.id) ? taskForce.shipIds.flatMap(id => ships.get(id) ?? []) : [])), engagement.id)
   actionEnds(state, engagement)
+  const told = new Set<Side>()
   for (const taskForce of state.taskForces) {
-    if (engagement.taskForceIds.includes(taskForce.id)) tell(state, { side: taskForce.side, kind: 'battleEnds', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+    if (!engagement.taskForceIds.includes(taskForce.id)) continue
+    // One report for the side, whichever of its forces is told first that it is over.
+    const facts = told.has(taskForce.side) ? undefined : afterBattle(state, engagement, taskForce.side, attacked[taskForce.side])
+    told.add(taskForce.side)
+    tell(state, { side: taskForce.side, kind: 'battleEnds', engagementId: engagement.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } }, facts)
   }
   delete engagement.lastFire
+  delete engagement.firedFrom
+  delete engagement.left
 }
 
 function fired(state: SimState, engagement: Engagement, forces: ForceShips[], by: TaskForce): void {
   if (engagement.lastFire === undefined) {
+    engagement.firedFrom = state.time
     for (const { taskForce } of forces) {
       // The side fired on knows of it only when the shells or torpedoes arrive; told now, it would be warned.
-      if (taskForce.side === by.side) tell(state, { side: taskForce.side, kind: 'battleBegins', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+      if (taskForce.side === by.side) tell(state, { side: taskForce.side, kind: 'battleBegins', engagementId: engagement.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
     }
   }
   engagement.lastFire = state.time
@@ -489,6 +510,42 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
   }
 }
 
+/** Whether a ship has her fight on a radar plot, by a set that works and her navy's drill. */
+function plots(state: SimState, world: World, ship: ShipState): boolean {
+  const found = modelOf(world.data, ship.id)
+  const radar = radarFit(world.data, ship.id, state.time)
+  return found !== undefined && radar.gunnery && radarGunnery(state, world, ship, radar.laying).radarDrill === true && condition(found.shipClass, found.model, ship.damage).radar
+}
+
+/** A ship that has fired on a target this lately watches the shells that fall on her. */
+const WATCHES_SECONDS = 30
+/** An explosion at the target within this of when a ship's torpedoes should reach her is taken for theirs. */
+const DUE_SECONDS = 15
+
+/**
+ * Shells or a torpedo reach a ship: what the ships fighting her make of it (`detect/battleClaims.ts`). They are the one that
+ * fired, all who are firing on the same target, whose hits can't be told from their own, and any whose torpedoes should be
+ * reaching her just then. How well each sees it goes by the range, the light on the target, and her radar.
+ */
+function watchFall(state: SimState, world: World, inBattle: readonly ShipState[], firer: ShipState | undefined, target: ShipState, hits: number, close: number, what: 'shells' | 'torpedoes' = 'shells'): void {
+  if (!firer || !target.battle || hits + close === 0) return
+  const engagement = state.engagements.find(each => target.taskForceId !== undefined && each.taskForceIds.includes(target.taskForceId))
+  const type = classOf(world.data, target.id)?.type
+  if (!engagement || !type) return
+  const sky = skyOf(state, engagement)
+  for (const ship of inBattle) {
+    const battle = ship.battle
+    if (!battle || ship.side !== firer.side) continue
+    const by = battle.sees?.[target.id] ?? (ship === firer ? 'flash' : undefined)
+    const firing = (battle.targetId === target.id || battle.secondary?.targetId === target.id) && battle.firedAt !== undefined && state.time - battle.firedAt <= WATCHES_SECONDS
+    const due = battle.torpedoesDue?.[target.id]
+    if (!by || !(ship === firer || firing || (due !== undefined && Math.abs(state.time - due) <= DUE_SECONDS))) continue
+    const unlit = fireRange(sightingRanges(lookoutHeightM(classOf(world.data, ship.id)?.type ?? 'destroyer'), ship.side, type, sky.light, sky.weather))
+    const reach = target.battle.lit ? Math.max(unlit, Math.min(LIT_NMI, sky.weather.visibilityNmi)) : unlit
+    fallOfShot(state, ship, target, hits, close, mistaken({ by, plotted: plots(state, world, ship), yards: rangeYards(battle.position, target.battle.position), reachYards: reach * YARDS_PER_NMI }), what)
+  }
+}
+
 /** Tells a ship's side she has been hit, and when she is crippled, without a message for every shell. */
 function report(state: SimState, world: World, ship: ShipState, what: string): void {
   const damage = ship.damage
@@ -496,15 +553,11 @@ function report(state: SimState, world: World, ship: ShipState, what: string): v
   const position = ship.battle?.position
   if (damage.toldHit === undefined || state.time - damage.toldHit >= 300) {
     damage.toldHit = state.time
-    tell(state, { side: ship.side, kind: 'shipHit', shipId: ship.id, detail: what, ...(position && { position: { ...position } }) })
+    const heavy = struck({ state, world }, ship) !== undefined
+    tell(state, { side: ship.side, kind: 'shipHit', ...(heavy && { alertKind: 'capitalShipHit' }), shipId: ship.id, detail: what, ...(position && { position: { ...position } }) })
   }
   const found = modelOf(world.data, ship.id)
-  if (!found || damage.toldCrippled) return
-  const now = condition(found.shipClass, found.model, damage)
-  if (now.maxSpeedKnots < found.shipClass.machinery.maxSpeedKnots * 0.5 || (now.turrets.length > 0 && !now.turrets.some(Boolean))) {
-    damage.toldCrippled = true
-    tell(state, { side: ship.side, kind: 'shipCrippled', shipId: ship.id, detail: now.maxSpeedKnots < 1 ? 'Dead in the water' : now.turrets.some(Boolean) ? `Best speed ${Math.round(now.maxSpeedKnots)} knots` : 'Main battery out of action', ...(position && { position: { ...position } }) })
-  }
+  if (found && !damage.toldCrippled) tellCrippled({ state, world }, ship, found.shipClass, condition(found.shipClass, found.model, damage))
 }
 
 /** An air torpedo's hit, into the run of the section that dropped it. */
@@ -526,27 +579,32 @@ function moveUnderAirAttack(state: SimState, world: World, seconds: number, ship
   for (const { taskForceId } of state.airActions) {
     const taskForce = state.taskForces.find(candidate => candidate.id === taskForceId)
     if (!taskForce || state.engagements.some(engagement => engagement.taskForceIds.includes(taskForceId))) continue
-    const force: ForceShips = { taskForce, ships: taskForce.shipIds.flatMap(id => ships.get(id) ?? []) }
-    if (force.ships.some(ship => !ship.battle)) enterBattle(world, taskForce, force.ships)
-    steer(state, world, force)
-    for (const ship of force.ships) {
-      const battle = ship.battle
-      const found = modelOf(world.data, ship.id)
-      if (!battle || !found) continue
-      inBattle.push(ship)
-      const now = condition(found.shipClass, found.model, ship.damage)
-      const before = battle.position
-      moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
-      if (battle.position !== before && distanceNmi(before, battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, battle.position)) {
-        battle.position = before
-        battle.speedKnots = 0
-      }
+    sailTogether(state, world, { taskForce, ships: taskForce.shipIds.flatMap(id => ships.get(id) ?? []) }, seconds, inBattle)
+  }
+}
+
+/** Moves the ships of one force that is in no engagement, each on her station. */
+function sailTogether(state: SimState, world: World, force: ForceShips, seconds: number, inBattle: ShipState[]): void {
+  const { taskForce } = force
+  if (force.ships.some(ship => !ship.battle)) enterBattle(world, taskForce, force.ships)
+  steer(state, world, force)
+  for (const ship of force.ships) {
+    const battle = ship.battle
+    const found = modelOf(world.data, ship.id)
+    if (!battle || !found) continue
+    inBattle.push(ship)
+    const now = condition(found.shipClass, found.model, ship.damage)
+    const before = battle.position
+    moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
+    if (battle.position !== before && distanceNmi(before, battle.position) >= seaRoundNmi(world.mask, before) && !segmentIsClear(world.mask, before, battle.position)) {
+      battle.position = before
+      battle.speedKnots = 0
     }
-    const guide = guideOf(world, force)
-    if (guide?.battle) {
-      taskForce.position = { ...guide.battle.position }
-      taskForce.heading = guide.battle.heading
-    }
+  }
+  const guide = guideOf(world, force)
+  if (guide?.battle) {
+    taskForce.position = { ...guide.battle.position }
+    taskForce.heading = guide.battle.heading
   }
 }
 
@@ -577,7 +635,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     if (seconds > 1 || state.time % 5 === 0) {
       for (const force of illuminate(state, world, forces, lighting)) fired(state, engagement, forces, force.taskForce)
       lookOut(state, world, engagement, forces, sky)
-      for (const force of forces) watchStruck(force.ships, ships)
+      for (const force of forces) watchStruck(state, world, force.ships, ships, ship => sky.light.daylight >= 0.5 || plots(state, world, ship))
     }
     for (const force of forces) closeUp(state, force, forces.filter(other => other.taskForce.side !== force.taskForce.side))
     laySmoke(state, world, forces, sky.weather, seconds)
@@ -651,6 +709,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     if (engagement.lastFire !== undefined && state.time - engagement.lastFire > QUIET_SECONDS) endBattle(state, world, engagement, ships)
   }
   moveUnderAirAttack(state, world, seconds, ships, inBattle)
+  if (state.submarineActions.length > 0) moveInSubmarineActions(state, world, seconds, new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...state.airActions.map(action => action.taskForceId)]), force => sailTogether(state, world, force, seconds, inBattle))
 
   // Salvoes that have had their time of flight land.
   if (state.salvos.length > 0) {
@@ -671,8 +730,8 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       const result = landSalvo(state, world, salvo, firer, target, night)
       const calibreMm = world.data.guns[salvo.gun]?.calibreMm ?? 127
       const side = firer?.side ?? (target.side === 'japan' ? 'allies' : 'japan')
+      watchFall(state, world, inBattle, firer, target, result.hits, result.close)
       if (result.hits > 0) {
-        struckInAction(state, firer, target)
         // Hits shake a ship's own shooting: smoke, shock and men down at the directors and guns.
         // A searchlight is shot out, or put out under fire.
         if (target.battle) {
@@ -692,13 +751,23 @@ export function battleStep(state: SimState, world: World, seconds: number): void
   // Torpedoes run on; sighted ones are combed.
   if (state.torpedoes.length > 0) {
     for (const event of stepTorpedoes(state, world, inBattle, seconds)) {
+      if (event.kind === 'spent') {
+        // An explosion out there as a ship's own torpedoes are due at an enemy is taken for a hit as a shell's burst is.
+        const firer = event.firerId === undefined ? undefined : ships.get(event.firerId)
+        for (const [id, due] of Object.entries(firer?.battle?.torpedoesDue ?? {})) {
+          const target = ships.get(id)
+          if (target && !target.sunk && Math.abs(state.time - due) <= DUE_SECONDS) watchFall(state, world, inBattle, firer, target, 0, 1, 'torpedoes')
+        }
+        continue
+      }
       const struck = ships.get(event.shipId)
       if (event.kind === 'hit') {
-        if (struck && event.firerId !== undefined) struckInAction(state, ships.get(event.firerId), struck)
+        if (event.spread !== undefined) spreadStruck(state, event)
+        else if (struck && event.firerId !== undefined) watchFall(state, world, inBattle, ships.get(event.firerId), struck, 1, 0, 'torpedoes')
         if (event.air) countAirHit(state, event.air, event.position)
         state.effects.push({ time: state.time, kind: 'torpedoHit', position: event.position, side: event.side })
-        if (struck) report(state, world, struck, 'by a torpedo')
-      }
+        if (struck && event.spread === undefined) report(state, world, struck, 'by a torpedo')
+      } else if (event.spread !== undefined) spreadStruck(state, event)
     }
     if (state.time % 2 === 0) {
       for (const torpedo of state.torpedoes) {
@@ -726,5 +795,9 @@ export function battleStep(state: SimState, world: World, seconds: number): void
 
 /** Carries forward the flooding, fires and damage control of every ship that has any, in or out of battle. */
 export function damageTick(state: SimState, world: World, seconds: number): void {
-  for (const ship of state.ships) if (ship.damage && damageActive(ship)) damageStep({ state, world }, ship, seconds)
+  for (const ship of state.ships) {
+    if (!ship.damage) continue
+    tellStruck({ state, world }, ship)
+    if (damageActive(ship)) damageStep({ state, world }, ship, seconds)
+  }
 }

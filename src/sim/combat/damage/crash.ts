@@ -74,6 +74,7 @@ export function applyCrash(context: Context, ship: ShipState, hit: CrashHit): vo
   const bombKg = hit.bombKg ?? 0
   const onDeck = hit.onto === 'deck'
   const bombBefore = damage.bombHits
+  const torpedoBefore = damage.torpedoHits
   // The repair bill counts it as the hit of one bomb, whether or not it brought one.
   const bombDone = (): void => {
     if (damage.bombHits === bombBefore) {
@@ -111,6 +112,8 @@ export function applyCrash(context: Context, ship: ShipState, hit: CrashHit): vo
     bombDone()
     if (hit.diveDegrees < LOW_DEGREES) applyNearMiss(context, ship, bombKg, hit.along, hit.from, undefined, hit.warned)
   } else bombDone()
+  const { crashHits } = damage
+  damage.crashHits = { bombs: (crashHits?.bombs ?? 0) + damage.bombHits - bombBefore, torpedoes: (crashHits?.torpedoes ?? 0) + damage.torpedoHits - torpedoBefore }
   if (!ship.sunk) refresh(context, ship, model, damage)
 }
 

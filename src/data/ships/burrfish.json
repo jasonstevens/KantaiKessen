@@ -13,6 +13,12 @@
     "kind": "survived",
     "how": "Transferred to Canada"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-09-13"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Burrfish (SS-312)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Burrfish (SS-312)\"); the day she passed it is worked back from her arrival."

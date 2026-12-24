@@ -10,6 +10,14 @@ export const SIDES: readonly Side[] = ['allies', 'japan']
 
 export const MAX_SPEED_KNOTS = 40
 
+/**
+ * How far off an enemy base a force stops when it is sent there, unless it is told to go right in (the user's settings,
+ * 24 December 2026, `doc/playability-fixes.md`, group 4). With carriers, striking distance: the staff's own for a raid.
+ * Other warships, the staff's distance for a covering force, clear of the longest coast gun in the data (24.3 nmi).
+ */
+export const CARRIERS_STAND_OFF_NMI = 170
+export const WARSHIPS_STAND_OFF_NMI = 25
+
 /** How a task force's ships are disposed about its guide. One per line, in name order. */
 export const FORMATIONS = [
   'abreast',
@@ -96,7 +104,7 @@ export type Mission =
   /** Destroyers out toward an enemy field, so far from the carrier force they came from, or from a base with a landing on it (`ai/pickets.ts`). */
   | { kind: 'picket'; taskForceId?: number; base?: string; toward: string; nmi: number; home: string }
   /** `on`: with a landing, the hour it is wanted off the base; until then it waits further out. `looked`: the day it looked into the harbour before striking, and `expected` what the ships there were thought to be worth. */
-  | { kind: 'raid'; base: string; expected?: number; home: string; looked?: number; until?: number; struck?: number; stay?: number; on?: number; sailed?: number }
+  | { kind: 'raid'; base: string; expected?: number; home: string; looked?: number; until?: number; struck?: number; field?: number; stay?: number; on?: number; sailed?: number }
   /** Men or stores for a base of the side's; `arrive`: when it was to be there as it sailed, which it was weighed for. */
   | { kind: 'reinforce'; base: string; home: string; arrive?: number; timed?: 'day' | 'night'; dawn?: number }
   | { kind: 'retire'; base: string }
@@ -122,6 +130,8 @@ export interface TaskForce {
   outOfFuel: boolean
   /** Waypoints still to reach, the destination last. Empty when the task force has none. */
   route: Position[]
+  /** Where it lay stopped when aircraft, or an enemy off a beach it was landing on, put it under way: it goes back there when they are gone. */
+  layAt?: Position
   /** Its formation in battle; unset, its ships take the one that suits them. */
   formation?: Formation
   orders?: BattleOrders
@@ -137,18 +147,29 @@ export interface TaskForce {
   convoy?: { from: string; to: string; back?: boolean; topUp?: true; /** It is in its country's trade (`logistics/trade.ts`): on a voyage with a cargo and back, or light on its way to where one waits. */ trade?: 'cargo' | 'light' }
   /** A convoy making for a port to lie there till a typhoon has passed, or lying there (`ai/weatherAvoid.ts`). */
   sheltering?: { base: string }
-  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is to leave it, and `then` where she goes on to. */
-  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean; leaves?: number; then?: { centre: Position; leaves?: number } }
-  /** When a submarine force last attacked: it is held down for a while after. */
+  /** A submarine force's patrol (`logistics/patrols.ts`). */
+  patrol?: Patrol
+  /** When a submarine force last fired. */
   attackedAt?: number
   /** When a submarine last fired on this force: it is alert for some hours after. */
   submarineAlert?: number
-  /** Submarines: the force that last went by without their getting in on it, and when. */
-  passedBy?: { taskForceId: number; time: number }
-  /** Submarines running under water. */
+  /** Submarines running under water, and how deep: unset, at periscope depth. */
   submerged?: boolean
+  deep?: true
+  /** Submarines on the surface until their batteries have some charge again. */
+  charging?: true
+  /** Submarines kept under until then by an aircraft or a hunt. */
+  keptDown?: SimTime
+  /** Submarines going for a force they know of (`combat/submarineAi.ts`). */
+  approach?: Approach
+  /** Submarines: the forces they have given up on, by id, and until when. */
+  gaveUp?: Record<number, SimTime>
+  /** Submarines being hunted (`combat/submarineHunt.ts`). */
+  hunted?: Hunt
   /** Troops it has been ordered to land at an enemy base. */
   landing?: { base: string }
+  /** Ordered to take its side's men off the base it lies off, and how many it has so far (`land/takeOff.ts`). */
+  takingOff?: { base: string; men: number }
   /** When it last put men or stores ashore on a beach the enemy's guns there don't cover (`combat/shore.ts`). */
   offBeach?: number
   /** Lying off one of its own side's ports while its cargo goes ashore (`logistics/unloading.ts`), and whether it goes in once it is empty. */
@@ -186,6 +207,77 @@ export interface TaskForce {
   intoWind?: IntoWind
   /** Steering clear of enemy warships its carriers must not come near (`ai/keepClear.ts`): its course and speed in place of its route's, and since when. */
   keepingClear?: { heading: number; speedKnots: number; since: number }
+}
+
+/** What a submarine force is sent for. One per line, in name order. */
+export type PatrolTask =
+  | 'commerce'
+  | 'fleet'
+  | 'lifeguard'
+  | 'supply'
+
+/**
+ * A submarine force's patrol: where, how far round it she hunts, and what she hunts first; `leaves` is the day she is
+ * to leave it, and `then` where she goes on to.
+ */
+export interface Patrol {
+  centre: Position
+  radiusNmi: number
+  targets: 'merchants' | 'warships'
+  task?: PatrolTask
+  /** The base she takes stores to, or lies off to pick up airmen. */
+  to?: string
+  /** The two ends of the line she works to and fro, across the way ships pass. */
+  line?: [Position, Position]
+  onStation?: boolean
+  home?: string
+  /** The way by sea from her station home, in nautical miles. */
+  homeNmi?: number
+  sailed?: SimTime
+  /** Air crews she has picked up on lifeguard. */
+  pickedUp?: number
+  /** The stores she has aboard for it, in tons. */
+  stores?: number
+  until?: number
+  back?: boolean
+  leaves?: number
+  then?: { centre: Position; leaves?: number }
+  /** Boats out together: the force of the first of them, by id. */
+  pack?: number
+}
+
+/** A submarine force's approach to an enemy it holds a contact on. */
+export interface Approach {
+  contactId: number
+  began: SimTime
+  /** Closing on it, running round it on the surface to get ahead, or keeping out of sight until dark. */
+  phase: 'ahead' | 'closing' | 'shadowing'
+  /** How long she has held it near enough to plot, in seconds. */
+  plotted: number
+  /** The attacks she has made on it. */
+  attacks: number
+  /** By night: whether she makes it on the surface. */
+  surface?: boolean
+  /** The speed she was ordered before it. */
+  before: number
+}
+
+/** A hunt for a submarine force that has been found. */
+export interface Hunt {
+  side: Side
+  /** The force whose escorts hunt her, or none where a harbour's craft do. */
+  forceId?: number
+  shipIds: string[]
+  /** Small craft hunting with them, and what they have to drop. */
+  craft: number
+  /** Where she was last known to be. */
+  datum: Position
+  next: SimTime
+  passes: number
+  /** Passes on end in which nobody had her. */
+  missed: number
+  /** The passes before it is given up; none for ships sent out to hunt. */
+  limit?: number
 }
 
 /** A force's run into the wind: its route waits for it, unchanged. */
@@ -242,11 +334,13 @@ export interface DisabledShip {
   shipId: string
   /** Since when she has been abandoned, or been lying there. */
   since: SimTime
-  /** The answer is wanted by then; after it the staff decides. */
+  /** Once its side has been asked, the answer is wanted by then; after it the staff decides. */
   deadline: SimTime
   /** Its side has been asked. */
   told?: true
   choice?: DisabledChoice
+  /** How things stood when she was ordered stood by: her side is asked again only when they have changed. */
+  stoodBy?: { tow: boolean; abandoned: boolean; since: SimTime; arrivesSeconds?: number }
   /** When the first shot is fired at her, or her sea valves are opened, once she is ordered sunk. Gone if she will not sink. */
   scuttleAt?: SimTime
   /** Men of hers were still aboard when she was ordered sunk, and can open her sea valves. */
@@ -323,13 +417,21 @@ export interface FuellingNote {
   seaState?: number
 }
 
+/** What ships can carry between them. Of the men, those that would be in warships lent to it, which take only what the ships built for it haven't room for. */
+export interface Lift {
+  oilTons: number
+  suppliesTons: number
+  troops: number
+  warshipTroops: number
+}
+
 /** What a task force's ships carry between them. */
 export interface Cargo {
   oilTons: number
   suppliesTons: number
   troops: { unitId: string; men: number }[]
   /** What its ships could carry when it loaded. */
-  capacity: { oilTons: number; suppliesTons: number; troops: number }
+  capacity: Lift
 }
 
 /** Sails a task force along its route for a number of seconds, by great circle from waypoint to waypoint. */
@@ -349,6 +451,30 @@ export function moveTaskForce(taskForce: Pick<TaskForce, 'heading' | 'position' 
       remaining = 0
     }
   }
+}
+
+/** A force this near the place it lay has come back to it, in nautical miles. */
+const BACK_NMI = 0.6
+
+/** Whether a force put off the place where it lay is on its way back to it: a route given it since is not that. */
+export function goingBack(taskForce: Pick<TaskForce, 'layAt' | 'route'>): boolean {
+  const end = taskForce.route.at(-1)
+  return taskForce.layAt !== undefined && end !== undefined && distanceNmi(end, taskForce.layAt) < BACK_NMI
+}
+
+/** An action over, a force that lay stopped before it sets off back to where it lay, if it was put off it. */
+export function goBack(mask: LandMask, taskForce: Pick<TaskForce, 'layAt' | 'position' | 'route'>): void {
+  if (taskForce.layAt === undefined || goingBack(taskForce)) return
+  const route = taskForce.route.length === 0 && distanceNmi(taskForce.position, taskForce.layAt) >= BACK_NMI ? findRoute(mask, taskForce.position, taskForce.layAt) : undefined
+  if (route) taskForce.route = route
+  else delete taskForce.layAt
+}
+
+/** A force's route has run out: whether that is news, and not only its coming back to where it lay. */
+export function newlyThere(taskForce: Pick<TaskForce, 'layAt' | 'position'>): boolean {
+  const back = taskForce.layAt !== undefined && distanceNmi(taskForce.position, taskForce.layAt) < BACK_NMI
+  delete taskForce.layAt
+  return !back
 }
 
 /**

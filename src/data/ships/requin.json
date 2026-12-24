@@ -15,6 +15,12 @@
     "kind": "survived",
     "how": "Museum ship *Tampa 1972-1986{{cite book"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1945-04-28"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Requin (SS-481)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Requin (SS-481)\"); the day she passed it is from the article."

@@ -12,6 +12,12 @@
   "fate": {
     "kind": "survived"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-09-04"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Archerfish (SS-311)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Archerfish (SS-311)\"); the day she passed it is worked back from her arrival."

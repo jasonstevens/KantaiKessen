@@ -1,0 +1,23 @@
+{
+  "name": "Type 2 depth charge",
+  "navy": "japan",
+  "from": "1943-07-01",
+  "kind": "depthCharge",
+  "chargeKg": 162,
+  "sinkMps": 3,
+  "depthsM": [
+    30,
+    60,
+    90,
+    120,
+    145
+  ],
+  "fullPattern": 6,
+  "sinks": 0.02,
+  "damages": 0.12,
+  "sources": [
+    "NavWeaps, \"Japanese ASW Weapons\" (http://www.navweaps.com/Weapons/WAMJAP_ASW.php, read 24 December 2026): Type 2, in service 1943, 105 to 162 kg, 3 metres a second, set to 145 metres.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), Table 8: of Japanese attacks on American submarines between July 1943 and March 1944, those by listening alone sank none and did major damage in 1 per cent; those by echo ranging sank 1 per cent and did major damage in 12. Of American attacks on U-boats by echo ranging, 5 per cent sank her and 10 did major damage in 1943, 30 and 5 in 1944."
+  ],
+  "notes": "What a pattern dropped in contact does is Table 8's for echo ranging, taken as patterns of this size at a boat within its settings. That a pattern of it sank twice as often as the Type 95's, being half as heavy again and sinking half as fast again, is judgement."
+}

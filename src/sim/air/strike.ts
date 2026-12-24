@@ -1,5 +1,6 @@
 import type { SimTime } from '../core/clock.ts'
 import type { BaseState, SimState, World } from '../state.ts'
+import { nameInPort } from '../logistics/turning.ts'
 import { struckFromAir } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
@@ -97,12 +98,14 @@ export function beginBaseAttack(state: SimState, world: World, flight: Flight, b
   const at = (kind: AttackKind, nth: number): { at: SimTime; from: number } => ({ at: releaseTime(began, kind, nth), from: comesInFrom(kind, nth, way, 0) })
   let sections: AttackSection[]
   if (what === 'ships') {
+    sections = planSections(state, world, flight, true, at)
+    // Merchantmen in port are only counts: some of them are ships for it to go for.
+    if (base.side !== flight.side) nameInPort(state, world, base, Math.ceil(sections.length / SECTIONS_A_SHIP))
     const targets = harbourTargets(state, world, flight, baseId)
-    sections = targets.length === 0 ? [] : planSections(state, world, flight, true, at)
+    if (targets.length === 0) sections = []
     // Those to be flown into ships pick theirs now, for the guns to share themselves among.
     for (const section of sections) if (section.kind === 'crash') section.aim = chooseShip(state, world, flight, section, targets).ship.id
-  }
-  else {
+  } else {
     sections = planSections(state, world, flight, true, at).filter(section => bombsOnField(state, world, flight, section.part))
     if (what === 'airfield' && met.engaged === 0) sections.push(...strafing(state, world, flight, at))
   }
@@ -111,6 +114,9 @@ export function beginBaseAttack(state: SimState, world: World, flight: Flight, b
   flight.phase = 'attacking'
   stepAttack(state, world, flight)
 }
+
+/** How many sections of three a raid on merchantmen in port has for each it goes for (judgement: a division of six to a ship). */
+const SECTIONS_A_SHIP = 2
 
 /** A raid's fighters with nothing to fight over a field go down and strafe it, in sections of three. */
 function strafing(state: SimState, world: World, flight: Flight, at: (kind: AttackKind, nth: number) => { at: SimTime; from: number }): AttackSection[] {
@@ -255,17 +261,9 @@ function finishAttack(state: SimState, world: World, flight: Flight, taskForce: 
   if (!attack) return
   attack.ended = state.time
   const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
-  const claimed = { bombs: 0, torpedoes: 0 }
-  for (const section of attack.sections) {
-    if (!section.run) continue
-    addRun(result, section.run)
-    if (section.kind === 'crash') continue
-    const falsely = section.run.claimed - section.run.bombHits - section.run.torpedoHits
-    claimed.bombs += section.run.bombHits + (section.kind === 'torpedo' ? 0 : falsely)
-    claimed.torpedoes += section.run.torpedoHits + (section.kind === 'torpedo' ? falsely : 0)
-  }
+  for (const { run } of attack.sections) if (run) addRun(result, run)
   if (taskForce) struckFromAir(state, world, taskForce, new Set(attack.sections.flatMap(({ run }) => (run?.shipId !== undefined && run.bombHits + run.torpedoHits + run.nearMisses + (run.crashed ?? 0) > 0 ? [run.shipId] : []))))
-  if (taskForce) reportAttack(state, world, flight, taskForce, result, claimed, attack.before, flight.met)
+  if (taskForce) reportAttack(state, world, flight, taskForce, result, attack.before, flight.met)
   else flight.report = 'The ships it went for were gone.'
 }
 

@@ -1,14 +1,24 @@
-import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
-import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
+import { type ComponentProps, type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { formatTime } from '../sim/core/clock.ts'
+import type { DiaryView } from '../sim/diaryView.ts'
+import type { BaseView, FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
+import { alertKindOf } from '../worker/alerts.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
+import type { ChartPlace } from '../worker/saves.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
+import { ActionReport } from './panels/ActionReport.tsx'
+import { AirLine } from './panels/AirLine.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
+import { LandHere } from './panels/LandHere.tsx'
+import { LandingBlock } from './panels/LandingBlock.tsx'
+import { type LandingPlace, forceOff, placeOf } from './panels/landingWords.ts'
 import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { LookOrder } from './panels/LookOrder.tsx'
+import { forceAir } from './panels/forceAir.ts'
 import { lookForPlan, lookers, whyNoLook } from './panels/lookers.ts'
 import { MarchPanel } from './panels/MarchPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
@@ -47,7 +57,7 @@ import { KeysCard } from './help/KeysTable.tsx'
 import { useStaffNotes } from './help/staffNotes.ts'
 import { SettingsDialog } from './shell/SettingsDialog.tsx'
 import { StrikeWatch } from './shell/StrikeWatch.tsx'
-import { type WatchStage, type Watched, type Watching, atStage, stageOf, watchedStrike } from './shell/strikeWatch.ts'
+import { type WatchStage, type Watched, atStage, stageOf, watchedStrike } from './shell/strikeWatch.ts'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
 const NO_MESSAGES: readonly MessageView[] = []
@@ -60,8 +70,11 @@ const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module =
 
 export function App() {
   const sim = useSim()
-  const { view, paused, compression, setPaused, setCompression } = sim
-  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES)
+  const { view, clock, setPaused, setCompression, setLimit } = sim
+  const { paused } = clock
+  /** Counts the wars opened, each with where its chart was left, if it is a save that kept it. */
+  const [opened, setOpened] = useState<{ key: number; place?: ChartPlace | undefined }>({ key: 0 })
+  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES, opened.key)
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
@@ -87,6 +100,10 @@ export function App() {
   const [clearRadius, setClearRadius] = useState(CLEAR_SIZE_START)
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
+  /** "Set destination": the task force the next click on the chart is the destination of. */
+  const [aimingFor, setAimingFor] = useState<number>()
+  /** The name the war in progress was last saved or loaded under. */
+  const [savedAs, setSavedAs] = useState<string>()
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
   /** The Field Manual, while it is open: the page it is at, and whether it is folded to a tab. */
   const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
@@ -97,7 +114,9 @@ export function App() {
   /** The task force just ordered formed or detached, so it can be selected when it appears. */
   const [awaited, setAwaited] = useState<AwaitedForce>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
-  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
+  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean }>()
+  /** The task force the chart stays with in its battle, by "Battle view". */
+  const [battleViewId, setBattleViewId] = useState<number>()
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
   /** The warning on an order the player has dismissed, by its count. */
@@ -110,7 +129,11 @@ export function App() {
   /** Folded by "Hide forces": it stays a rail, pinned or not and whatever is selected, until "Show forces". */
   const [forcesHidden, setForcesHidden] = useState(false)
   /** The strike being watched (`doc/interface.md`, "Watching a strike"). */
-  const [watching, setWatching] = useState<Watching>()
+  const [watching, setWatching] = useState<Watched>()
+  /** How many times the message log has been asked for, by "N more" over the alerts or a report's "War diary", and which part of it. */
+  const [logAsked, setLogAsked] = useState<{ times: number; for: 'all' | 'diary' }>({ times: 0, for: 'all' })
+  /** The report open, as it was when it was opened. */
+  const [reading, setReading] = useState<DiaryView>()
   /** How far the watched strike had got at the last view, to set the clock again only as it reaches the next stage. */
   const watchStage = useRef<WatchStage>(undefined)
 
@@ -123,26 +146,40 @@ export function App() {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [loneId])
 
+  // Esc gives up choosing a destination, before anything else it would close.
+  useEffect(() => {
+    if (aimingFor === undefined) return
+    const onKey = (event: KeyboardEvent) => {
+      if (!isKey('close', event) || typing(event)) return
+      event.stopImmediatePropagation()
+      setAimingFor(undefined)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [aimingFor])
+
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (typing(event) || dialog || !view) return
-      const index = COMPRESSIONS.indexOf(compression)
+      // From the speed it goes at, or would. Where an alert has slowed it, faster is back to the speed chosen.
+      const slowed = clock.slowed && !paused
+      const index = COMPRESSIONS.indexOf(slowed ? clock.speed : clock.resumesAt)
       if (isKey('pause', event)) {
         event.preventDefault()
         setPaused(!paused)
       } else if (isKey('faster', event) && index < COMPRESSIONS.length - 1) {
-        setCompression(COMPRESSIONS[index + 1]!)
+        setCompression(slowed ? clock.chosen : COMPRESSIONS[index + 1]!)
       } else if (isKey('slower', event) && index > 0) {
         setCompression(COMPRESSIONS[index - 1]!)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paused, compression, dialog, view, setPaused, setCompression])
+  }, [paused, clock, dialog, view, setPaused, setCompression])
 
-  // A watched strike is followed view by view, and the clock set again as it reaches each stage; once it has landed or
-  // gone from the plot the clock goes back to what the player had.
+  // A watched strike is followed view by view, and the clock held to its rate as it reaches each stage; once it has landed or
+  // gone from the plot the clock is let go, at the speed the player chose.
   const viewTime = view?.time
   useEffect(() => {
     if (!view || !watching) return
@@ -153,14 +190,22 @@ export function App() {
     }
     const stage = stageOf(strike)
     if (stage === watchStage.current) {
-      goTo(strike.position)
+      goTo(strike.position, undefined, true)
       return
     }
     watchStage.current = stage
-    const next = atStage(stage, watching.was, compression)
-    if (next.compression !== compression) setCompression(next.compression)
-    goTo(strike.position, next.scale)
+    const next = atStage(stage)
+    setLimit(next.limit)
+    goTo(strike.position, next.scale, true)
     // Only as the war moves on, not as the player changes the clock.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewTime])
+
+  // And a force in its battle view, until its action is over or it is no longer the one selected.
+  const inBattleView = battleViewId === selectedId && selectedForce?.engaged ? selectedForce : undefined
+  if (battleViewId !== undefined && !inBattleView) setBattleViewId(undefined)
+  useEffect(() => {
+    if (inBattleView && !watching) goTo(inBattleView.position, undefined, true)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [viewTime])
 
@@ -227,6 +272,7 @@ export function App() {
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
     setBaseOnAir(undefined)
+    setAimingFor(undefined)
     selectShip(undefined)
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined || marchId !== undefined) {
       setAdmirals(false)
@@ -241,6 +287,7 @@ export function App() {
   /** Opens a ship's own panel, and has the simulation send everything about her. */
   function selectShip(shipId: string | undefined): void {
     if (shipId === selectedShipId) return
+    setAimingFor(undefined)
     setSelectedShipId(shipId)
     sim.watch(shipId)
   }
@@ -316,8 +363,19 @@ export function App() {
     setManual({ place, folded: false })
   }
 
-  function goTo(position: Position, scale?: number): void {
-    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }) })
+  /** Shows a place on the chart, moving it only where that could not be seen; `follow` keeps it in the middle. */
+  function goTo(position: Position, scale?: number, follow?: boolean): void {
+    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }), ...(follow && { follow }) })
+  }
+
+  /** "Battle view": the chart closes in on a force in action and stays with it. Pressed again, it is let go. */
+  function battleView(taskForce: TaskForceView): void {
+    if (battleViewId === taskForce.id) {
+      setBattleViewId(undefined)
+      return
+    }
+    setBattleViewId(taskForce.id)
+    goTo(taskForce.position, BATTLE_SCALE * 4)
   }
 
   /** "Watch": the chart goes to the strike and follows it, and the clock is slowed to see it. Pressed again, it stops. */
@@ -330,19 +388,33 @@ export function App() {
     const strike = watchedStrike(view, watched)
     if (!strike) return
     const stage = stageOf(strike)
-    const was = watching?.was ?? compression
-    const next = atStage(stage, was, compression)
-    if (next.compression !== compression) setCompression(next.compression)
+    const next = atStage(stage)
+    setLimit(next.limit)
     goTo(strike.position, next.scale)
     watchStage.current = stage
-    setWatching({ ...watched, was })
+    setWatching(watched)
   }
 
   /** "Stop watching", or the strike home or gone: the chart stays where it is, and the clock goes back to what it was. */
   function stopWatching(): void {
     if (!watching) return
-    if (watching.was !== compression) setCompression(watching.was)
+    setLimit(undefined)
     setWatching(undefined)
+  }
+
+  /** Another war takes the last one's place: nothing said of that one, or set for it, is left over. */
+  function warOpened(place?: ChartPlace, name?: string): void {
+    setSavedAs(name)
+    setOpened({ key: opened.key + 1, place })
+    setDismissed(sim.refusal?.count ?? 0)
+    setDismissedWarning(sim.warning?.count ?? 0)
+    setDismissedAutosave(sim.autosaveFailure?.count ?? 0)
+    stopWatching()
+    setBattleViewId(undefined)
+    setMeasuring(false)
+    setAimingFor(undefined)
+    setSheet(undefined)
+    setReading(undefined)
   }
 
   /** What the saved games can do, on the front page and in "Load game". */
@@ -351,6 +423,7 @@ export function App() {
       select(undefined, undefined)
       setAwaited(undefined)
       await sim.load(save)
+      warOpened(save.asLeft?.chart, save.autosave ? save.autosave.of : save.name)
       setEndSeen(undefined)
     },
     onToFile: async save => keepFile(await sim.saveFile({ save })),
@@ -360,7 +433,8 @@ export function App() {
   function startWar(chosen: WarChosen): void {
     select(undefined, undefined)
     setAwaited(undefined)
-    sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
+    warOpened()
+    sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs, chosen.fleet === 'staff')
   }
 
   if (sim.notReady) return <Trouble title="The game could not be loaded" text="Part of it did not arrive, or could not be read. Check the connection, then try again. Your saved games are untouched." action="Try again" onAction={sim.tryAgain} />
@@ -388,9 +462,39 @@ export function App() {
     else if (message.baseId !== undefined) select(undefined, message.baseId)
     if (message.position) goTo(message.position)
   }
+  /** The report of what a message tells of: by its entry in the diary, or for the claims made as an action ended by the action. */
+  const reportFor = (message: MessageView): DiaryView | undefined => message.kind === 'battleBegins' ? undefined : current.diary.latest.find(entry => entry.report && (message.report === undefined ? message.engagementId !== undefined && entry.report.engagementId === message.engagementId : entry.id === message.report))
+  /** An entry of the war diary opens its report, or its ship, base and place. */
+  function goToEntry(entry: DiaryView): void {
+    if (entry.report) {
+      setReading(entry)
+      return
+    }
+    if (!goToShip(entry.shipId) && entry.baseId !== undefined) select(undefined, entry.baseId)
+    const at = entry.position ?? current.bases.find(base => base.id === entry.baseId)?.marker
+    if (at) goTo(at)
+  }
+  const portOfShip = (shipId: string): BaseView | undefined => current.bases.find(base => base.ships.some(ship => ship.id === shipId))
+  /** Opens the panel of one of the side's ships, at sea or by the base she lies at; false where she is gone. */
+  function goToShip(shipId: string | undefined): boolean {
+    if (shipId === undefined) return false
+    const owner = current.taskForces.find(taskForce => taskForce.shipIds.includes(shipId))
+    const port = owner ? undefined : portOfShip(shipId)
+    if (port) {
+      select(undefined, port.id)
+      goTo(port.marker)
+    }
+    if (!owner) return port !== undefined
+    select(owner.id, undefined)
+    selectShip(shipId)
+    goTo(owner.position)
+    return true
+  }
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
+  const aiming = selected !== undefined && aimingFor === selected.id
+  const air = selected && forceAir(ownSquadrons, view.flights, view.airOrders)
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
   const selectedMarch = view.marches.find(march => march.own && march.id === selectedMarchId)
@@ -402,11 +506,30 @@ export function App() {
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   const warning = sim.warning && sim.warning.count > dismissedWarning ? sim.warning : undefined
   const autosaveFailure = sim.autosaveFailure && sim.autosaveFailure.count > dismissedAutosave ? sim.autosaveFailure : undefined
-  // The next number not yet used by a "Task force N" of the side's.
-  const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
+  // The next number not yet used by a "Task force N" of the side's, or by one of the war's own "Task Force N".
+  const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/i.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
+  const landingBlock = (force: TaskForceView | undefined, place: LandingPlace | undefined, more: Pick<ComponentProps<typeof LandingBlock>, 'force' | 'onBase'>): ReactNode => (
+    <LandingBlock
+      party={force?.landingParty}
+      place={place}
+      time={current.time}
+      onLand={base => force && sim.send({ type: 'Land', taskForceId: force.id, base })}
+      onTakeOff={stop => force && sim.send({ type: 'TakeMenOff', taskForceId: force.id, ...(stop && { stop }) })}
+      onLandOrders={(base, attack) => sim.send({ type: 'SetLandOrders', base, attack })}
+      {...more}
+    />
+  )
+  /** The landing at a base, on its own panel: where the side's men are fighting there, or a force that has or could take men lies off. */
+  const landingAt = (base: BaseView): ReactNode => {
+    const force = forceOff(base.id, current.taskForces)
+    if (!force && !(base.ashore && (base.side === current.side || base.ashore.side === current.side))) return undefined
+    return landingBlock(force, placeOf(base, current.side), { force: force && { name: force.name, onOpen: () => select(force.id, undefined) } })
+  }
   const awaitForce = (): void => setAwaited({ among: view.taskForces.map(taskForce => taskForce.id), refusals: sim.refusal?.count ?? 0 })
   const watched = watching && watchedStrike(view, watching)
+  // What has happened since it was opened is in it: another strike, a ship gone down.
+  const report = reading && (view.diary.latest.find(entry => entry.id === reading.id) ?? reading)
   const watchingFlight = watching?.kind === 'flight' ? watching.id : undefined
 
   return (
@@ -417,7 +540,8 @@ export function App() {
         time={view.time}
         paused={paused}
         stopped={sim.stopped}
-        compression={compression}
+        compression={clock.chosen}
+        speed={clock.speed}
         onPaused={setPaused}
         onCompression={setCompression}
         contactsHeld={view.contacts.filter(contact => contact.held).length}
@@ -466,6 +590,7 @@ export function App() {
             if (pinned) localStorage.setItem(FORCES_KEY, 'pinned')
             else localStorage.removeItem(FORCES_KEY)
           }}
+          onStaffFleet={on => sim.send({ type: 'SetStaff', what: 'operations', on })}
           footer={<StaffSettings side={view.side} staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} plans={view.plans.length} plansOpen={plans} onPlans={openPlans} />}
           onTaskForce={id => {
             select(id, undefined)
@@ -505,6 +630,7 @@ export function App() {
             weather={view.weather}
             weatherNext={view.weatherNext}
             measuring={measuring}
+            aiming={aiming}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -517,22 +643,26 @@ export function App() {
               else if (contactId !== undefined) select(undefined, undefined, contactId)
             }}
             time={view.time}
-            clock={{ at: sim.viewAt, rate: paused ? 0 : compression }}
+            clock={{ at: sim.viewAt, rate: paused ? 0 : clock.speed }}
             mask={sim.mask}
             side={view.side}
             selectedId={selectedId}
             selectedContactId={selectedContact?.id}
             selectedBaseId={selectedBase?.id}
             focus={focus}
+            onMoved={() => setBattleViewId(undefined)}
+            opened={opened}
+            onRest={sim.chartAt}
             marches={view.marches}
             roads={view.roads}
             selectedMarchId={selectedMarch?.id}
             onMarch={id => select(undefined, undefined, undefined, id)}
             onSelect={(taskForceId, baseId, contactId) => select(taskForceId, baseId, contactId)}
             onDestination={(position, baseId) => {
-              // A right-click on a base sends the task force to the base itself, close enough to enter port.
+              // A click on a base sends the task force to the base itself, close enough to enter port, or off an enemy's.
               const base = view.bases.find(candidate => candidate.id === baseId)
-              if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position })
+              if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position, ...(base && { base: base.id }) })
+              setAimingFor(undefined)
             }}
           >
             <ChartLayers
@@ -544,7 +674,10 @@ export function App() {
                 setLayers(next)
               }}
               measuring={measuring}
-              onMeasuring={setMeasuring}
+              onMeasuring={on => {
+                setMeasuring(on)
+                if (on) setAimingFor(undefined)
+              }}
               clearRadius={clearRadius}
               onClearRadius={setClearRadius}
             />
@@ -561,14 +694,31 @@ export function App() {
               contacts={view.contacts}
               time={view.time}
               suggestedName={suggestedName}
-              sheet={sheet}
-              onSheet={setSheet}
+              enemyAir={view.enemyAir}
+              aiming={aiming}
+              onAim={on => {
+                setAimingFor(on ? selected.id : undefined)
+                if (on) setMeasuring(false)
+              }}
+              onRightIn={(base, rightIn) => sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base.position, base: base.id, ...(rightIn && { rightIn }) })}
+              sheet={report ? undefined : sheet}
+              onSheet={next => {
+                setSheet(next)
+                setReading(undefined)
+              }}
               onClose={() => select(undefined, undefined)}
               underAirAttack={view.airActions.find(action => action.taskForceId === selected.id)?.began}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
+              aircraftAloft={ownSquadrons.reduce((sum, squadron) => sum + squadron.aloft, 0)}
+              {...(air && {
+                airLine: <AirLine air={air} side={view.side} lone={loneShip !== undefined} onStaff={on => {
+                  for (const home of air.homes) sim.send({ type: 'SetAirOrders', home, staff: on })
+                }} />,
+              })}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
               fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}
               fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
+              landing={selected.landingParty && landingBlock(selected, selected.landingParty.at, { onBase: id => select(undefined, id) })}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
                 <TaskForceLogistics
@@ -578,7 +728,6 @@ export function App() {
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
                   onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
-                  onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
               }
@@ -590,7 +739,6 @@ export function App() {
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
                   onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
-                  onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
               }
@@ -604,7 +752,8 @@ export function App() {
               onFleet={openFleet}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
-              onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
+              onBattleView={() => battleView(selected)}
+              battleView={battleViewId === selected.id}
               onSpeed={knots => sim.send({ type: 'SetSpeed', taskForceId: selected.id, knots })}
               onClearRoute={() => sim.send({ type: 'ClearRoute', taskForceId: selected.id })}
               onDetach={(shipIds, name) => {
@@ -638,13 +787,17 @@ export function App() {
               })}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
-              onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
+              landing={landingAt(selectedBase)}
+              {...(selectedBase.side !== view.side && {
+                landHere: <LandHere base={selectedBase} side={view.side} bases={view.bases} taskForces={view.taskForces} onBase={id => select(undefined, id)} onTaskForce={id => select(id, undefined)} onSend={id => sim.send({ type: 'SetRoute', taskForceId: id, destination: selectedBase.position, base: selectedBase.id })} />,
+              })}
               onMarch={(to, units) => sim.send({ type: 'March', base: selectedBase.id, to, ...(units.length > 0 && { units }) })}
               onMoveFlotilla={(flotillaId, baseId, suppliesTons, men) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons, men })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
               onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
               onPatchShip={(shipId, patch) => sim.send({ type: 'PatchShip', shipId, patch })}
+              forming={awaited !== undefined}
               onForm={(shipIds, name, loading) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
                 awaitForce()
@@ -722,31 +875,55 @@ export function App() {
             />
           )}
           {war && !selected && !selectedBase && !selectedContact && !selectedMarch && <WarPanel side={view.side} war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
+          {report && (
+            <ActionReport
+              entry={report}
+              onClose={() => setReading(undefined)}
+              onGoTo={() => report.position && goTo(report.position)}
+              onDiary={() => {
+                setReading(undefined)
+                setLogAsked({ times: logAsked.times + 1, for: 'diary' })
+              }}
+              canOpen={shipId => view.taskForces.some(taskForce => taskForce.shipIds.includes(shipId)) || portOfShip(shipId) !== undefined}
+              onShip={goToShip}
+            />
+          )}
           <Alerts
             alerts={sim.alerts}
+            reportFor={reportFor}
+            onReport={setReading}
             side={view.side}
             onGoTo={goToMessage}
             onDismiss={sim.dismissAlerts}
             watchable={message => message.kind === 'airRaidDetected' && message.flightId !== undefined && view.raids.some(raid => raid.id === message.flightId)}
             watching={watching?.kind === 'raid' ? watching.id : undefined}
             onWatch={message => message.flightId !== undefined && watch({ kind: 'raid', id: message.flightId })}
-            onResume={messageId => {
-              sim.dismissAlerts([messageId])
-              setPaused(false)
-            }}
+            resumesAt={clock.resumesAt}
+            onResume={() => setPaused(false)}
+            onMore={() => setLogAsked({ times: logAsked.times + 1, for: 'all' })}
             settings={sim.alertSettings}
             onSet={(message, action) => {
               const forces = message.staff ? 'staff' : 'own'
-              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: action } })
+              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [alertKindOf(message)]: action } })
             }}
             portFor={message => {
-              const baseId = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.atBase
-              const base = view.bases.find(candidate => candidate.id === baseId)
-              return base && { id: base.id, name: base.name }
+              const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
+              const base = view.bases.find(candidate => candidate.id === taskForce?.atBase)
+              const repairs = base && taskForce?.repairs?.[base.id]
+              return base && { id: base.id, name: base.name, ...(repairs !== undefined && { repairs }) }
             }}
+            unansweredFor={message => {
+              const disabled = message.kind === 'shipDisabled' ? view.taskForces.find(each => each.id === message.taskForceId)?.disabled : undefined
+              if (!disabled?.told || disabled.shipId !== message.shipId || disabled.choice !== undefined || disabled.left !== undefined) return undefined
+              return `The staff decides at ${formatTime(disabled.deadline).split(', ')[1]} GMT if you don't.`
+            }}
+            landingFor={message => {
+              const at = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.landingParty
+              return at?.at?.off && at.aboard > 0 && !at.doing && at.at.landRefused === undefined ? { id: at.at.base, name: at.at.name } : undefined
+            }}
+            onLand={(message, base) => message.taskForceId !== undefined && sim.send({ type: 'Land', taskForceId: message.taskForceId, base })}
             onEnterPort={(message, baseId) => {
               if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
-              sim.dismissAlerts([message.id])
               if (selected?.id === message.taskForceId && !selected?.cargo) select(undefined, baseId)
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
@@ -756,13 +933,10 @@ export function App() {
             newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}
             choicesFor={message => {
               const due = message.kind === 'rotationDue' ? view.fleets.find(fleet => fleet.id === message.fleetId) : undefined
-              if (due) return [{ label: `Open ${due.name}`, onChoose: () => openFleet(due.id) }]
+              if (due) return [{ label: `Open ${due.name}`, opens: true, onChoose: () => openFleet(due.id) }]
               const leaving = message.kind === 'leavingAdvised' ? view.plans.find(plan => plan.id === message.planId) : undefined
               if (leaving) {
-                const rule = (ruling: 'go' | 'hold') => () => {
-                  sim.send({ type: 'RulePlan', planId: leaving.id, ruling })
-                  sim.dismissAlerts([message.id])
-                }
+                const rule = (ruling: 'go' | 'hold') => () => sim.send({ type: 'RulePlan', planId: leaving.id, ruling })
                 return leaving.standing === 'intended' ? [{ label: 'Go', onChoose: rule('go') }, { label: 'Hold', onChoose: rule('hold') }] : []
               }
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
@@ -774,11 +948,11 @@ export function App() {
               }
               const disabled = taskForce.disabled
               if (message.kind === 'shipDisabled' && disabled && disabled.shipId === message.shipId) {
-                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: `${label}: ${cost}`, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
+                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: cost ? `${label}: ${cost}` : label, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {
-                return [{ label: proposal.withId !== undefined ? `Meet ${proposal.name}` : `Send an oiler from ${proposal.name}`, onChoose: () => sim.send({ type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }) }) }]
+                return [{ label: proposal.withId !== undefined ? `Meet ${proposal.name}` : `Send ${proposal.name}`, onChoose: () => sim.send({ type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }) }) }]
               }
               return []
             }}
@@ -787,7 +961,17 @@ export function App() {
         <MessageLog
           messages={view.messages}
           side={view.side}
-          onMessage={goToMessage}
+          notStarted={!clock.hasRun && !sim.stopped && !view.ended}
+          asked={logAsked}
+          onMessage={message => {
+            const entry = message.kind === 'battleEnds' ? reportFor(message) : undefined
+            goToMessage(message)
+            if (entry) setReading(entry)
+          }}
+          diary={view.diary}
+          fetched={sim.diary}
+          onAskDiary={sim.askDiary}
+          onEntry={goToEntry}
           notes={staffNotes.notes}
           onDismissNote={staffNotes.dismiss}
         />
@@ -796,8 +980,15 @@ export function App() {
       {dialog === 'save' && (
         <SaveDialog
           onClose={() => setDialog(undefined)}
-          onSave={sim.save}
-          onToFile={async name => keepFile(await sim.saveFile({ name }))}
+          offered={savedAs}
+          onSave={async name => {
+            await sim.save(name)
+            setSavedAs(name)
+          }}
+          onToFile={async name => {
+            keepFile(await sim.saveFile({ name }))
+            setSavedAs(name)
+          }}
         />
       )}
       {view.ended && endSeen !== view.ended.time && !dialog && (

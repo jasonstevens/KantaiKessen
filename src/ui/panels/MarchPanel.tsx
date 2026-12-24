@@ -1,7 +1,7 @@
 import { formatTime } from '../../sim/core/clock.ts'
 import type { MarchView } from '../../sim/marchView.ts'
 import { tip, whyTip } from '../help/tip.ts'
-import { LAND_ORDERS } from './BaseStocks.tsx'
+import { LAND_ORDERS } from './landOrders.ts'
 import { PanelFrame } from './PanelFrame.tsx'
 
 interface MarchPanelProps {

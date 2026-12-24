@@ -8,6 +8,12 @@
     "date": "1944-10-03",
     "how": "Probably sunk by friendly fire from USS Richard M"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Seawolf (SS-197)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ]
