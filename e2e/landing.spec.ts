@@ -67,6 +67,7 @@ test('a force\'s card lands its men, orders those ashore and takes them off, and
 
   await block(page).getByRole('button', { name: 'Land troops at Guadalcanal' }).click()
   await expect(block(page)).toContainText('The men are going ashore.')
+  await expect(page.locator('.bound-line')).toHaveText('Landing at Guadalcanal.')
   await expect(block(page).getByRole('button', { name: 'Land troops at Guadalcanal' })).toBeDisabled()
   expect(await boxes(page)).toEqual(before)
 

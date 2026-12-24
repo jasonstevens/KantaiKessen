@@ -892,7 +892,7 @@ export function App() {
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {
-                return [{ label: proposal.withId !== undefined ? `Meet ${proposal.name}` : `Send an oiler from ${proposal.name}`, onChoose: () => sim.send({ type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }) }) }]
+                return [{ label: proposal.withId !== undefined ? `Meet ${proposal.name}` : `Send ${proposal.name}`, onChoose: () => sim.send({ type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }) }) }]
               }
               return []
             }}

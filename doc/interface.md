@@ -1201,7 +1201,7 @@ goes beyond the mockup is Claude's call.
   its destination. A base opened from it leaves the chart where it is, so "Set destination" can be answered on the
   target still in view.
 - The loading form says after each class of merchant ship how many men one carries ("860 men each"). A force lying off an enemy
-  base with nowhere to go says so under its name: "Lying off Guadalcanal (Lunga Point)."
+  base with nowhere to go says so under its name, "Lying off Guadalcanal (Lunga Point).", and then "Landing at Guadalcanal." or "Taking men off at Guadalcanal."
 - A base taken while the men are still going in keeps its name and its men in the block until the landing is over.
 - **Played through** on 24 December 2026, June 1942, the Allies, Guadalcanal, from the setup screen to the order to land: 25 clicks with
   Sydney's own division, 36 with the ships taken from Sydney to Nouméa for the division there. Eight of the 36 set the clock

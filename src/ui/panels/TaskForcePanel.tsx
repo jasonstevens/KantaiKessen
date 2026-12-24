@@ -150,6 +150,8 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
   const bound = boundOf(taskForce, props.bases)
   /** The enemy's base it has reached, or one of its own being fought for. */
   const off = props.bases.find(candidate => candidate.id === taskForce.offBase)
+  const { landingParty: party } = taskForce
+  const ashore = party?.at && party.doing && `${party.doing.what === 'takingOff' ? 'Taking men off' : 'Landing'} at ${party.at.name}.`
   const lone = taskForce.ships.length === 1
   const it = lone ? 'she' : 'it'
   const { position, route, speedKnots } = taskForce
@@ -267,7 +269,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
           ? <>To {bound.where}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
           : taskForce.mission
             ? describeMission(taskForce.mission, id => props.bases.find(each => each.id === id)?.name ?? id, id => props.taskForces.find(each => each.id === id)?.name ?? 'a task force')
-            : off ? `Lying off ${off.name}.` : 'No destination yet.'}
+            : ashore ?? (off ? `Lying off ${off.name}.` : 'No destination yet.')}
         subClass="bound-line"
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[

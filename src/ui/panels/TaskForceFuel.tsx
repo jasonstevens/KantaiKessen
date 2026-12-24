@@ -106,7 +106,7 @@ export function TaskForceFuel({ part, taskForce, taskForces, onCommand }: TaskFo
             )}
             {fuel.proposal && !meeting && (
               <button type="button" className="primary" onClick={() => onCommand({ type: 'Rendezvous', taskForceId: id, ...(fuel.proposal!.withId !== undefined && { withId: fuel.proposal!.withId }), ...(fuel.proposal!.fromBase !== undefined && { fromBase: fuel.proposal!.fromBase }) })}>
-                {fuel.proposal.withId !== undefined ? `Meet ${fuel.proposal.name} for oil` : `Send an oiler from ${fuel.proposal.name}`}
+                {fuel.proposal.withId !== undefined ? `Meet ${fuel.proposal.name} for oil` : `Send ${fuel.proposal.name}`}
               </button>
             )}
           </div>
