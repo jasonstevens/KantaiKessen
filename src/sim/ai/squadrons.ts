@@ -12,7 +12,7 @@ import { SIDES, type Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { fieldsInUse, portSeen } from './estimate.ts'
 import { allowed, notePlan, planFor } from './plans.ts'
-import { DAY_DANGER_NMI } from './risk.ts'
+import { DAY_DANGER_NMI, coveredByFighters } from './risk.ts'
 import { nameOf } from './theatre.ts'
 
 /**
@@ -38,6 +38,12 @@ const AIR_MOVES_HOUR = 18
 const FERRY_RADII = 1.8
 /** A day's stop on the way is taken for this many miles more. */
 const HOP_NMI = 300
+
+/** A patrol squadron of flying boats goes to a station by so many at the most, and no fewer than its detachments were: twelve, and the six at Johnston Island. */
+const PATROL_PARTY = 12
+const PATROL_FEWEST = 6
+/** Flying boats this near do a forward base's searching for it (judgement: half of how far they search, `air/search.ts`). */
+const PATROLLED_NMI = 350
 
 /** Whether the staff moves a side's air units: the other side's always, the player's where they have left it to them. */
 export function staffMovesAir(state: SimState, side: Side): boolean {
@@ -155,9 +161,64 @@ function clearEmpty(state: SimState, side: Side): void {
   if (empty.size > 0) state.squadrons = state.squadrons.filter(each => !empty.has(each))
 }
 
+/**
+ * Flying boats follow the war forward: one party a day, from the nearest base with some to spare, to a base near the enemy where
+ * they can work and that none search from, in one flight. They need no strip, only a seaplane base or a tender, and take no room at a field.
+ */
+function moveUpPatrols(state: SimState, world: World, side: Side): void {
+  const enemy: Position[] = []
+  const hostile = fieldsInUse(state, side).flatMap(field => {
+    const at = world.data.bases[field.base.id]?.position
+    return at ? [{ at, aircraft: field.aircraft }] : []
+  })
+  for (const base of state.bases) {
+    const at = base.side === side ? undefined : world.data.bases[base.id]?.position
+    if (at && portSeen(state, world, side, base) !== 'anchorage') enemy.push(at)
+  }
+  enemy.push(...hostile.map(each => each.at))
+  const stations = state.bases.flatMap((base): Field[] => {
+    const record = world.data.bases[base.id]
+    if (!record || base.side !== side) return []
+    const near = enemy.filter(each => distanceNmi(each, record.position) <= AIR_FRONT_NMI).length
+    // Under his aircraft with none of its own side's fighters over them, they would be shot up at their moorings.
+    const over = hostile.reduce((sum, each) => sum + (distanceNmi(each.at, record.position) <= DAY_DANGER_NMI ? each.aircraft : 0), 0)
+    const open = !foughtFor(base) && base.suppliesTons > 0 && base.garrison.length > 0 && (over === 0 || coveredByFighters(state, world, side, record.position, DAY_DANGER_NMI, over))
+    return [{ base, at: record.position, weight: near > 0 ? 1 : 0, losing: false, open, harbour: portNow(world.data, base, state.time) !== 'anchorage' }]
+  })
+  const boats = state.squadrons.flatMap(squadron => {
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    const { home } = squadron
+    if (squadron.side !== side || aircraft?.role !== 'flyingBoat' || squadron.strength <= 0 || !('baseId' in home)) return []
+    const field = stations.find(each => each.base.id === home.baseId)
+    return field ? [{ squadron, aircraft, field }] : []
+  })
+  const bound = state.flights.flatMap(flight => {
+    const to = flight.side === side && flight.transferTo && 'baseId' in flight.transferTo ? world.data.bases[flight.transferTo.baseId]?.position : undefined
+    return to && flight.parts.some(part => world.data.aircraft[state.squadrons.find(each => each.id === part.squadronId)?.aircraft ?? '']?.role === 'flyingBoat') ? [to] : []
+  })
+  const watched = (at: Position): boolean => boats.some(each => distanceNmi(each.field.at, at) <= PATROLLED_NMI) || bound.some(each => distanceNmi(each, at) <= PATROLLED_NMI)
+  const wanting = stations.filter(station => station.weight > 0 && station.open && !watched(station.at))
+  const moves = wanting.flatMap(station => boats.flatMap(({ squadron, aircraft, field }) => {
+    const info = homeInfo(state, world, { baseId: station.base.id })
+    // A station near the enemy keeps its squadron, and a harbour behind the front a few; from anywhere else they all go.
+    const count = Math.min(PATROL_PARTY, squadron.strength - (field.weight > 0 ? PATROL_PARTY : field.harbour ? PATROL_FEWEST : 0), available(state, squadron))
+    const nmi = distanceNmi(field.at, station.at)
+    if (!info || count < PATROL_FEWEST || nmi > aircraft.radiusNmi * FERRY_RADII || !staffRuns(state, { baseId: field.base.id }, side) || cannotOperate(state, world, info, aircraft, true)) return []
+    return [{ station, squadron, count, nmi }]
+  })).sort((a, b) => a.nmi - b.nmi || a.station.base.id.localeCompare(b.station.base.id) || a.squadron.id - b.squadron.id)
+  for (const { station, squadron, count } of moves) {
+    if (!allowed(state, side, 'airMove', station.base.id, true)) return
+    if (!applyCommand(state, world, side, { type: 'OrderTransfer', squadrons: [{ squadronId: squadron.id, count }], home: { baseId: station.base.id } }, 'staff').ok) continue
+    const noted = notePlan(state, world, { side, kind: 'airMove', base: station.base.id, standing: 'ordered', why: `Moving ${count} flying boats of ${squadron.name} up to ${nameOf(world, station.base.id)}, near the enemy, where none search from.` })
+    noted.squadrons = [...new Set([...(noted.squadrons ?? []), squadron.name])]
+    return
+  }
+}
+
 /** Once a day: the squadrons at a field being lost are flown out, and the nearest behind the front are sent up to it. */
 export function dayOfSquadrons(state: SimState, world: World, side: Side): void {
   clearEmpty(state, side)
+  moveUpPatrols(state, world, side)
   const fields = fieldsOf(state, world, side)
   const units = unitsOf(state, world, side, fields)
   const whole = (unit: Unit): boolean => available(state, unit.squadron) === unit.squadron.strength

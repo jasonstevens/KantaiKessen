@@ -1,0 +1,29 @@
+{
+  "name": "4th Defense Battalion, Midway detachment",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 200,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "pearl-harbor"
+    },
+    {
+      "from": "1941-12-24",
+      "base": "midway"
+    },
+    {
+      "from": "1942-03-29",
+      "base": "efate"
+    }
+  ],
+  "formedFrom": [
+    "4th-defense-battalion"
+  ],
+  "sources": [
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part V, chapter 1: about 100 officers and men of Batteries A and C in the Wright, 24 December 1941; Battery B, machine gunners and 12 anti-aircraft machine guns in the Tangier, 26 December (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-V-1.html)",
+    "R. D. Heinl, Marines at Midway (USMC, 1948), chapter 3: the same (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/USMC-M-Midway-3.html)",
+    "R. D. Heinl, Marines at Midway (USMC, 1948), appendix VII: none of the 4th in the list of units at the battle (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/USMC-M-Midway-VII.html)"
+  ],
+  "notes": "The men of the Tangier's party are not given: 100 is an estimate, a third battery like the other two and crews for twelve machine guns. When it left Midway was not found: the battalion was at Efate on 29 March 1942, and it is put there with it."
+}

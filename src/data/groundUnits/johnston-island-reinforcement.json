@@ -1,0 +1,16 @@
+{
+  "name": "Johnston Island reinforcement",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 162,
+  "stations": [
+    {
+      "from": "1941-12-30",
+      "base": "johnston-island"
+    }
+  ],
+  "sources": [
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 2, p. 83: a 5-inch battery, a 3-inch battery, 16 machine guns and the men for them on 30 December 1941 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-2.html)"
+  ],
+  "notes": "The men are not given: 162 is an estimate, what the detachment there had for the same guns. The provisional infantry company of January 1942 and the light tanks after it are left out, with no strength or day found."
+}

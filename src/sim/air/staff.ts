@@ -14,7 +14,7 @@ import { nearbyOf } from '../world/nearby.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { COUNTS_SHARE } from './attack.ts'
-import { LEAST_STRIKERS, type StrikeLimits, limitsFor, operationsFor, rested, wasCutUp } from './effort.ts'
+import { LEAST_STRIKERS, type StrikeLimits, comesToLand, limitsFor, operationsFor, rested, wasCutUp } from './effort.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns, torpedoesRunning } from './squadrons.ts'
@@ -348,6 +348,8 @@ function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: r
   for (const flight of ours) {
     if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.target.taskForceId === best.taskForceId) continue
     const sent = state.contacts.find(contact => contact.side === info.side && contact.taskForceId === flight.target?.taskForceId)
+    // Nothing is better than troopships coming for a base of the side's.
+    if (sent && info.kind === 'base' && comesToLand(state, world, sent)) continue
     if (sent && score < strikeScore(state, info, objectives, sent) * (hasCarriers(best.estimate) && !hasCarriers(sent.estimate) ? CARRIERS_FOUND : BETTER_TARGET)) continue
     const at = strikeAim(best, state.time, info.position, flight.knots, 0)
     const nmi = distanceNmi(info.position, at)
@@ -404,6 +406,19 @@ function reachOf(ready: readonly Ready[]): number {
     if (bombers >= LEAST_STRIKERS) return aircraft.radiusNmi
   }
   return 0
+}
+
+/** Sends a field's bombers at the troopships reported coming for one of its side's bases, if they reach them and none of its own are on their way there. True if it did. */
+function strikeLanding(state: SimState, world: World, home: Home, info: HomeInfo, ready: Ready[], ours: readonly Flight[], contacts: readonly Contact[], enemyFields: readonly Position[]): boolean {
+  const out = new Set(ours.flatMap(flight => (flight.mission === 'strike' && flight.armed && !isHeld(flight) && flight.target?.taskForceId !== undefined ? [flight.target.taskForceId] : [])))
+  const landings = contacts.filter(contact => !out.has(contact.taskForceId) && strikeScore(state, info, [], contact) > 0 && comesToLand(state, world, contact))
+  if (landings.length === 0) return false
+  const all = withHeld(state, world, ready, ours, true)
+  const found = bestTarget(state, world, home, info, landings, enemyFields, all)
+  const strike = found && aimedStrike(state, world, info, all, found.contact, ours.some(isHeld), found.limits)
+  if (!strike) return false
+  const flights = planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, ...(strike.torpedoes && { torpedoes: strike.torpedoes }), target: { taskForceId: found.contact.taskForceId, position: strike.at }, staff: true })
+  return typeof flights !== 'string'
 }
 
 /** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
@@ -463,6 +478,9 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       if (flight !== undefined && typeof flight !== 'string') for (const part of parts) for (const each of ready) if (each.squadron.id === part.squadronId) each.count -= part.count
     }
   }
+
+  // Every bomber there is goes at troopships coming for a base of the side's, rested or not, one strike after another, whatever else is out.
+  if (info.kind === 'base' && strikeLanding(state, world, home, info, ready, ours, contacts, enemyFields)) return threatened
 
   // A strike on the best report in reach, if it gets there before the sun sets: it may come home in the dark.
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.

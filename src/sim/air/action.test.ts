@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { rangeYards } from '../combat/kinematics.ts'
 import { timeFromGmt } from '../core/clock.ts'
+import { shipRecord, unnamedId } from '../data/ships.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { advanceSeconds, tick, tickSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
@@ -52,7 +53,7 @@ function scene({ ship, escorts = [], knots, aircraft, base, bombs, squadrons, ex
     delete type.torpedo
     world.data = { ...world.data, aircraft: { ...world.data.aircraft, [aircraft]: type } }
   }
-  const side: Side = world.data.ships[ship]!.navy === 'japan' ? 'japan' : 'allies'
+  const side: Side = shipRecord(world.data, ship)!.navy === 'japan' ? 'japan' : 'allies'
   const other: Side = side === 'japan' ? 'allies' : 'japan'
   const from = other === 'japan' ? 'zuikaku' : 'enterprise'
   const bench: AirBench = {
@@ -292,6 +293,14 @@ describe('dive bombing, against thirteen recorded attacks', () => {
     }, 0) / went
     expect(here).toBeGreaterThan(recorded * 0.75)
     expect(here).toBeLessThan(recorded * 1.25)
+  })
+
+  it('hits merchantmen, which are only counts and have no names, by the same bombs', () => {
+    for (const [classId, aircraft, experience] of [['japanese-transport', 'sbd-3', 'trained'], ['attack-transport', 'd3a1', 'veteran']] as const) {
+      const rate = diveHits(DIVE_TRIALS, { ship: unnamedId(classId, 1), aircraft, squadrons: [18], experience, time: AUGUST_24 })
+      expect(rate, classId).toBeGreaterThan(0.03)
+      expect(rate, classId).toBeLessThan(0.2)
+    }
   })
 })
 

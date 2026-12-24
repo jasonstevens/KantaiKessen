@@ -2,6 +2,7 @@ import { applyNearMiss } from '../combat/damage.ts'
 import { YARDS_PER_NMI, bearingTo, offsetNmi, relativePosition } from '../combat/kinematics.ts'
 import { leadCourse, reliability } from '../combat/torpedo.ts'
 import type { Experience, Torpedo } from '../data/schema.ts'
+import { classOf } from '../logistics/fuel.ts'
 import type { ShipBattle, ShipState, SimState, World } from '../state.ts'
 import { type Position, destination } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
@@ -77,7 +78,8 @@ export function sightOn(state: SimState, battle: ShipBattle): Position {
 
 /** A section's bombs fall at a ship: each about its pilot's mark, hits and near misses where her hull is now. `steady` is 1 for a trained crew nothing has spoiled the aim of. */
 export function dropBombs(state: SimState, world: World, section: AttackSection, ship: ShipState, run: SectionRun, steady: number, bombKg: number, hit: (along: number) => void, warned: boolean): void {
-  const shipClass = world.data.classes[world.data.ships[ship.id]?.class ?? '']
+  // The merchantmen that are only counts have no record of their own.
+  const shipClass = classOf(world.data, ship.id)
   const battle = ship.battle
   if (!shipClass || !battle) return
   const mark = section.commit?.mark ?? sightOn(state, battle)
