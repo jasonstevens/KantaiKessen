@@ -91,8 +91,12 @@ export const NEED: Record<Risk, number> = { high: 0.67, low: 1.5, medium: 1 }
 export const HOURS_UNDER_AIR: Record<Risk, number> = { high: 8, low: 2, medium: 5 }
 /** A field with this many fighters that reach a place holds the air there as far as the staff is concerned. */
 export const OWN_COVER_FIGHTERS = 12
-/** But not against many times their number: there must be this many for each aircraft he is believed to have in reach. */
-const COVER_FOR_EACH = 0.25
+/**
+ * But not against many times their number: there must be this many for each aircraft he is believed to have in reach. Judgement, and it
+ * was a quarter until 24 December 2026: for the convoy to Lae of March 1943 Japan had "almost two hundred planes", perhaps half of them
+ * fighters, against 336, and all eight troopships were sunk (Miller, "Cartwheel", ch. 4).
+ */
+const COVER_FOR_EACH = 0.5
 /** And fields with fewer aircraft than this between them, by what he has been seen to have, don't hold the day over a place. */
 export const HOLDS_THE_DAY = 12
 /**

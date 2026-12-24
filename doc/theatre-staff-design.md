@@ -1260,7 +1260,8 @@ Kota Bharu ordered on the opening day and 18 sent empty to Subic Bay under Japan
   ordered goes on. Landings are not weighed again: they sail with their covering forces for a place the enemy holds.
 - Merchantmen count as one in a force's worth, however many go: 39 steamers had stood for 23.
 - A dozen fighters were cover against any number of aircraft. Now there must also be one for each four the enemy is
-  believed to have in reach (`COVER_FOR_EACH`; judgement).
+  believed to have in reach (`COVER_FOR_EACH`; judgement). 24 December 2026: one for each two, since the convoy to Lae of March
+  1943 had at least that much cover and was sunk.
 
 ### 3.8 Bombardment
 

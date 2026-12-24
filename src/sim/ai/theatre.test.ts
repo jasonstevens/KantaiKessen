@@ -434,11 +434,32 @@ describe('a landing on a place the enemy holds', () => {
     return missionsOf(state, 'japan').filter(each => each.mission!.kind === 'invade' && (each.mission as { base: string }).base === 'lae').reduce((sum, each) => sum + menOf(each.cargo?.troops ?? []), 0)
   }
 
-  it('goes with an escort or not at all', () => {
-    expect(landing(against(10))).toBeGreaterThan(0)
-    const bare = against(10, [5000], 0)
+  it('under his aircraft goes with an escort or not at all', () => {
+    /** Twenty aircraft believed at Lae, and enough fighters at Rabaul to cover a landing there. */
+    const underAir = (destroyers: number): SimState => {
+      const state = against(10, [5000], destroyers)
+      state.estimates.japan.fields = { lae: { aircraft: 20, asOf: state.time } }
+      const squadron = createWar(world, '1942-06-08', 1).squadrons.find(each => each.side === 'japan')!
+      state.squadrons = [{ ...squadron, aircraft: 'a6m2', strength: 40, home: { baseId: 'rabaul' } }]
+      return state
+    }
+    expect(landing(underAir(2))).toBeGreaterThan(0)
+    expect(landing(against(10, [5000], 0))).toBeGreaterThan(0)
+    const bare = underAir(0)
     expect(landing(bare)).toBe(0)
     expect(bare.plans.find(plan => plan.kind === 'landing' && plan.base === 'lae')?.why).toContain('without an escort')
+  })
+
+  it('needs fighters over it for half of what flies there', () => {
+    const covered = (fighters: number): SimState => {
+      const state = against(10)
+      state.estimates.japan.fields = { lae: { aircraft: 100, asOf: state.time } }
+      const squadron = createWar(world, '1942-06-08', 1).squadrons.find(each => each.side === 'japan')!
+      state.squadrons = [{ ...squadron, aircraft: 'a6m2', strength: fighters, home: { baseId: 'rabaul' } }]
+      return state
+    }
+    expect(landing(covered(40))).toBe(0)
+    expect(landing(covered(60))).toBeGreaterThan(0)
   })
 
   it('that it took long ago is in strength to keep the place', () => {

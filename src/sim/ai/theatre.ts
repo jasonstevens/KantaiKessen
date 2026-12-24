@@ -730,11 +730,11 @@ function weighLanding(state: SimState, world: World, side: Side, target: BaseSta
     weighing = weigh(state, world, proposal(go))
   }
   if (!weighing.go) covers = least
-  // Nobody puts men ashore against men from ships with nothing to fight for them.
-  if (weighing.go && need > 0 && believedGarrison(state, world, side, target.id).men > 0 && Object.keys(proposal(go).ships).every(type => type === 'transport')) {
+  // Troopships with nothing to fight for them don't go where his aircraft hold the day, against men ashore.
+  if (weighing.go && need > 0 && weighing.aircraft >= HOLDS_THE_DAY && believedGarrison(state, world, side, target.id).men > 0 && Object.keys(proposal(go).ships).every(type => type === 'transport')) {
     weighing.go = false
     weighing.wantsShips = true
-    weighing.why += ' No landing goes in against men ashore without an escort.'
+    weighing.why += ' No landing goes in under his aircraft without an escort.'
   }
   return { weighing, covers, carriers: go }
 }
@@ -1446,6 +1446,19 @@ function ferryLift(state: SimState, world: World, side: Side): void {
   }
 }
 
+/** The most men he is believed to have put ashore on one of the side's bases within a convoy's reach of a place: what he has done there he could do again. */
+function hasBrought(state: SimState, world: World, side: Side, target: BaseState): number {
+  const at = world.data.bases[target.id]?.position
+  let most = 0
+  for (const base of at ? state.bases : []) {
+    const lost = base.lostAt?.[side]
+    // What holds a place he took long ago is what he has gathered there since.
+    if (lost === undefined || !lately(state, lost) || base.side === side || distanceNmi(world.data.bases[base.id]?.position ?? { lat: 90, lon: 0 }, at as Position) > BACK_REACH_NMI) continue
+    most = Math.max(most, believedGarrison(state, world, side, base.id).men)
+  }
+  return most
+}
+
 /**
  * The men to have ashore on a base taken so as to hold it against what the enemy could bring back within a week, by
  * where his men are believed to be: those the strongest of his bases near enough can spare, by convoy, but only by night
@@ -1453,7 +1466,7 @@ function ferryLift(state: SimState, world: World, side: Side): void {
  * by the side's own rule.
  */
 export function menToHold(state: SimState, world: World, side: Side, target: BaseState): number {
-  return Math.ceil(Math.min(couldBringBack(state, world, side, target), BACK_MOST_MEN) / MEN_FOR_EACH_OVERDUE)
+  return Math.ceil(Math.min(couldBringBack(state, world, side, target), Math.max(BACK_MOST_MEN, hasBrought(state, world, side, target))) / MEN_FOR_EACH_OVERDUE)
 }
 
 /** The men the strongest of the enemy's bases near enough to a base of the side's is believed able to spare to land on it. */
