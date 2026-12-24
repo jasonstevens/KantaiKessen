@@ -6,6 +6,7 @@ import type { Flight } from '../air/types.ts'
 import { timeOfDate } from '../data/check.ts'
 import { shipRecord } from '../data/ships.ts'
 import { detect } from '../detect/contacts.ts'
+import { capture } from '../land/invasion.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { dayOfPatrols, hourOfPatrols, notedAt } from '../logistics/patrols.ts'
 import { SECONDS_PER_DAY } from '../logistics/supply.ts'
@@ -381,21 +382,23 @@ describe('what a side\'s staff does with its submarines', () => {
     expect(homeward(true)).not.toBe('kiska')
   })
 
-  it('breaks off a boat\'s refit when the enemy is ashore at her port, but can\'t move one that is hurt', () => {
+  it('gets a boat away from a port that falls when she is only refitting, even as she is closed up for sea, and not one that is hurt', () => {
     const state = empty()
-    const surabaya = state.bases.find(each => each.id === 'surabaya')!
-    const [refitting, hurt] = ofType(state, 'allies', 'submarine', 2)
-    for (const boat of [refitting!, hurt!]) {
+    const manila = state.bases.find(each => each.id === 'manila')!
+    const [refitting, closing, hurt] = ofType(state, 'allies', 'submarine', 3)
+    const until = state.time + 20 * SECONDS_PER_DAY
+    for (const boat of [refitting!, closing!, hurt!]) {
       delete boat.elsewhere
-      boat.base = 'surabaya'
-      boat.laidUp = { until: state.time + 20 * SECONDS_PER_DAY, why: boat === hurt ? 'Under repair after depth charges' : 'Refit after patrol' }
+      boat.base = 'manila'
+      boat.laidUp = { until, why: boat === hurt ? 'Under repair after depth charges' : 'Refit after patrol' }
     }
-    hourOfPatrols(state, world)
-    expect(refitting!.laidUp).toBeDefined()
-    surabaya.ashore = { side: 'japan', troops: [{ men: 5000, name: 'Landing force' }], suppliesTons: 1000 } as unknown as typeof surabaya.ashore
-    hourOfPatrols(state, world)
-    expect(refitting!.laidUp).toBeUndefined()
-    expect(hurt!.laidUp).toBeDefined()
+    closing!.passage = { since: state.time, ready: until, before: { ...closing!.laidUp! } }
+    closing!.laidUp = { until, why: 'Being closed up for sea' }
+    capture(state, world, manila, 'japan', [])
+    expect(refitting!.sunk).toBeUndefined()
+    expect(closing!.sunk).toBeUndefined()
+    expect(refitting!.taskForceId).toBeDefined()
+    expect(hurt!.sunk).toBeDefined()
   })
 
   it('sends stores to a garrison by night, landed for torpedoes left behind', () => {

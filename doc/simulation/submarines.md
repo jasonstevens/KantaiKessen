@@ -72,7 +72,7 @@ Where the code is:
   with her torpedoes gone. She goes to a much nearer port with oil if there is one. A port that can't refit boats is
   used only 800 miles clear of the enemy's airfields, unless there is no other. Her line stops 15 miles short of any base of the enemy's, and one that fires on her
   sends her down. In port she refits (18 to 25 days, half as long again away from a fleet base or
-  tender). With the enemy ashore at her port the refit is broken off, so she can get away if it falls.
+  tender). If her port falls she breaks off her refit and gets away.
 - **Crews** are green until they have finished a patrol and veteran after five. A boat six months in commission when the war came starts
   trained.
 - **Packs** of three American boats from October 1943 work lines 20 miles apart, and each goes for what another has found within 150

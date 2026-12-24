@@ -17,6 +17,8 @@ import { practiceOf } from './submarinePractice.ts'
 export const DOWN_SECONDS = 1800
 /** With less in her battery than this a boat keeps to her slowest: she will need it to get away. Judgement. */
 export const KEEPS_BATTERY = 0.5
+/** Why a boat is laid up after a patrol that nothing is wrong with. */
+export const REFIT = 'Refit after patrol'
 /** How far round its centre a patrol hunts unless it is told otherwise. */
 export const PATROL_RADIUS_NMI = 60
 /** A battery is charged in this many hours on the surface. */

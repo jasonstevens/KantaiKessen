@@ -3,7 +3,7 @@ import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { CRAFT_AS_ONE, beginHunt, escortsWith, huntOffHarbour } from '../combat/submarineHunt.ts'
 import { type NamedArea, antiSubmarineFor, navyOf, patrolAreasOf, practiceOf } from '../combat/submarinePractice.ts'
-import { PATROL_RADIUS_NMI, boatsIn, staffRunsSubmarines } from '../combat/submarine.ts'
+import { PATROL_RADIUS_NMI, REFIT, boatsIn, staffRunsSubmarines } from '../combat/submarine.ts'
 import { offHerRoute } from '../combat/submarineAi.ts'
 import { torpedoesLeft } from '../combat/submarineTubes.ts'
 import { YARDS_PER_NMI } from '../combat/kinematics.ts'
@@ -61,8 +61,6 @@ const NEARER_BY_NMI = 800
 const PORT_OIL_TONS = 5000
 /** A refit takes this much longer where there is no fleet base or tender. */
 const NO_TENDER = 1.5
-/** Why a boat is laid up that nothing is wrong with. */
-const REFIT = 'Refit after patrol'
 /** A boat hurt by depth charges is this long in the yard. Judgement. */
 const HURT_DAYS = 60
 /** The stores a boat takes to a garrison, where her class has no figure: 20 to 30 tons for a fleet boat off Guadalcanal. */
@@ -231,8 +229,6 @@ function landStores(state: SimState, world: World, boats: TaskForce, patrol: Pat
 
 /** Once an hour: patrols reach their stations, work their lines, and come home when their time, fuel or torpedoes are spent. */
 export function hourOfPatrols(state: SimState, world: World): void {
-  // With the enemy ashore a refit is broken off, so the boat can get away if the port falls.
-  for (const ship of state.ships) if (ship.laidUp?.why === REFIT && state.bases.some(base => base.id === ship.base && foughtFor(base))) delete ship.laidUp
   const data = world.data
   // What each side has found in the last hour, in the waters it was found in.
   for (const contact of state.contacts) if (state.time - contact.firstSeen < 3600 && !contact.estimate.types?.submarine) notedAt(state, world, contact.side, contact.position, 'seen')
