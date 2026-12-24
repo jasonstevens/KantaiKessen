@@ -165,6 +165,8 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
     const port = portOf(message)
     const choices = choicesFor(message)
     const watch = onWatch && watchable?.(message) === true
+    // Several things on one card each go to their own place from their own line.
+    const place = message.position && alert.messages.length === 1
     return (
       <div key={alert.key} className={alert.stopped ? 'alert stopping' : 'alert'} role="alert">
         <div className="alert-head">
@@ -201,9 +203,9 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
             ))}
           </div>
         )}
-        {(alert.holding || message.position || port || watch) && (
+        {(alert.holding || place || port || watch) && (
           <div className="alert-buttons">
-            {message.position && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
+            {place && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
             {watch && <button type="button" aria-pressed={message.flightId !== undefined && message.flightId === watching} onClick={() => onWatch(message)}>Watch</button>}
             {port && (
               <button type="button" className="primary" onClick={() => {
