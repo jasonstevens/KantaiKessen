@@ -429,6 +429,8 @@ describe('what a side\'s staff does with its submarines', () => {
       const flight = { side: 'allies', position: destination(SEA, 90, nmi), parts: [{ squadronId: 5, count: 40 }] } as unknown as Flight
       expect(lose(state, flight, [0], 40)).toBe(40)
       const rescued = state.squadrons[0]!.rescued ?? 0
+      // Without those who come back by other ways, which are the air war's own.
+      delete state.squadrons[0]!.downed
       // Ten places to fill, over the days replacements take to come (`air/wear.ts`).
       state.squadrons[0]!.strength = 30
       for (let day = 0; day < 30 && state.squadrons[0]!.strength < 40; day++) {
