@@ -155,7 +155,7 @@ test('men march by road from a base, and an army on the road is picked on the ch
   const penang = await pagePoint(page, world.data.bases['singapore']!.position, world.data.bases['penang']!.position, false)
   await page.mouse.click(penang.x, penang.y)
   await expect(base.getByRole('heading', { level: 2 })).toContainText('Penang')
-  await expect(base).toContainText(/Garrison believed 1[\d,]+ men \(from patrols by road, /)
+  await expect(base).toContainText(/The enemy at Penang: about 1[\d,]+ men \(from patrols by road, /)
   await expect(base.getByRole('heading', { name: 'From the air' })).toBeVisible()
   await expect(base.getByRole('button', { name: 'March back' }).and(base.locator(':enabled'))).toHaveCount(1)
   await shoot(page, 'enemy-base-top')
