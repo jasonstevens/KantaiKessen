@@ -8,7 +8,8 @@ import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
 import { fieldUsed, merchantsSeen, raidStruck, raidedFrom } from '../ai/estimate.ts'
 import { worthAshore } from '../ai/risk.ts'
-import { claimFromAir, claimedWorth, hitsClaimedText } from '../detect/claims.ts'
+import type { RaidReport, StrikeReport } from '../detect/afterAction.ts'
+import { attackedFromAir, claimFromAir, claimedWorth, hitsClaimedText, madeOut } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { crowding, runwaysOf } from '../land/fields.ts'
 import { fireOn, flakAt, shellGuns } from '../land/guns.ts'
@@ -602,15 +603,23 @@ export function meetRaid(state: SimState, world: World, raid: Flight, over: Posi
   return { time: state.time, position: { ...raid.position }, from: { ...over }, warned, ...met }
 }
 
+/** A strike as its own side reports it, and as the side it fell on does. */
+const strikeReport = (state: SimState, raid: Flight, aircraft: number, attacked: StrikeReport['attacked']): StrikeReport => ({ time: state.time, from: { ...raid.home }, aircraft, lost: aircraft - flightCount(raid), attacked })
+const raidReport = (state: SimState, raid: Flight, aircraft: number, met: StrikeMeeting | undefined, result: AttackResult): RaidReport => ({
+  time: state.time, aircraft, shotDown: aircraft - flightCount(raid), met: met?.engaged ?? 0, fightersLost: met?.patrolLost ?? 0,
+  hits: [...result.hit].flatMap(([shipId, hits]) => (hits.bombs + hits.torpedoes > 0 ? [{ shipId, ...hits }] : [])),
+})
+
 /** Both sides' reports of a strike on a task force, once its last section has gone in. */
 export function reportAttack(state: SimState, world: World, raid: Flight, taskForce: TaskForce, result: AttackResult, before: number, met: StrikeMeeting | undefined): void {
   raidedFrom(state, world, taskForce.side, raid, before, taskForce.position)
   const lost = before - flightCount(raid)
   const contact = state.contacts.find(candidate => candidate.side === raid.side && candidate.taskForceId === taskForce.id)
-  raid.report = `${hitsClaimedText(state, world, raid.attack?.sections ?? [], contact)}; ${lost} aircraft lost over the target.`
-  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...(contact && { contactId: contact.id }), ...homeFields(raid.home), staff: raid.staff === true })
-  claimFromAir(state, world, raid.side, raid.attack?.sections ?? [], contact)
-  tell(state, { side: taskForce.side, kind: 'airAttack', flightId: raid.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` })
+  const attacked = attackedFromAir(state, world, raid.attack?.sections ?? [], contact)
+  raid.report = `${hitsClaimedText(world, attacked)}; ${lost} aircraft lost over the target.`
+  const { report } = tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...(contact && { contactId: contact.id }), ...homeFields(raid.home), staff: raid.staff === true }, { enemy: contact ? [madeOut(contact)] : [], strike: strikeReport(state, raid, before, attacked) })
+  claimFromAir(state, world, raid.side, raid.attack?.sections ?? [], contact, { ...(report !== undefined && { report }) })
+  tell(state, { side: taskForce.side, kind: 'airAttack', flightId: raid.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` }, { enemy: [], raid: raidReport(state, raid, before, met, result) })
 }
 
 /** The ships of the other side lying at a base, as a raid on its harbour finds them now: still, under the base's guns as well as their own. */
@@ -743,11 +752,17 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
   const sum = (of: (run: SectionRun) => number): number => runs.reduce((total, run) => total + of(run), 0)
   if ('shipId' in raid.home) raidStruck(state, raid.side, baseId, raid.home.shipId, what === 'ships' ? claimedWorth(state, world, sections) : what === 'airfield' ? worthAshore(sum(run => run.claimed)) : 0, worthAshore(lost))
   let detail: string
+  // Of ships in harbour both sides have a report to keep; the rest of a siege is only told.
+  let struck: StrikeReport | undefined
+  let suffers: RaidReport | undefined
   if (what === 'ships') {
     const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
     for (const run of runs) addRun(result, run)
-    claimFromAir(state, world, raid.side, sections, undefined)
-    raid.report = `${hitsClaimedText(state, world, sections, undefined)}; ${lost} aircraft lost over the target.`
+    const attacked = attackedFromAir(state, world, sections, undefined)
+    if (attacked.some(each => each.bombs + each.torpedoes > 0)) struck = strikeReport(state, raid, before, attacked)
+    const raided = raidReport(state, raid, before, met, result)
+    if (raided.hits.length > 0) suffers = raided
+    raid.report = `${hitsClaimedText(world, attacked)}; ${lost} aircraft lost over the target.`
     detail = `ships in harbour attacked by ${before} aircraft: ${suffered(world, result)}`
   } else if (what === 'locks') {
     const hits = sum(run => run.bombHits)
@@ -762,6 +777,7 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
     raid.report = `Claims ${sum(run => run.claimed)} aircraft destroyed on the ground; ${lost} aircraft lost over the target.`
     detail = `airfield bombed by ${before} aircraft: ${sum(run => run.wrecked ?? 0)} aircraft wrecked on the ground${(base.airfieldDamage ?? 0) >= 0.5 ? ', and the field is out of action' : ''}`
   }
-  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...record.position }, baseId, flownFrom: { ...raid.home }, detail: raid.report, staff: raid.staff === true })
-  tell(state, { side: under, kind: 'baseBombed', baseId, flightId: raid.id, position: { ...record.position }, detail: `${detail}; ${lost} shot down${met ? fought(met) : ''}.` })
+  const { report } = tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...record.position }, baseId, flownFrom: { ...raid.home }, detail: raid.report, staff: raid.staff === true }, struck && { enemy: [], strike: struck })
+  if (what === 'ships') claimFromAir(state, world, raid.side, sections, undefined, { ...(report !== undefined && { report }) })
+  tell(state, { side: under, kind: 'baseBombed', baseId, flightId: raid.id, position: { ...record.position }, detail: `${detail}; ${lost} shot down${met ? fought(met) : ''}.` }, suffers && { enemy: [], raid: suffers })
 }

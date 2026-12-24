@@ -150,7 +150,7 @@ export function loseBoat(state: SimState, world: World, boats: TaskForce, boat: 
     delete told.detail
   }
   // Told already as she sank where they held a contact on her.
-  if (!boat.sunk?.seen) claim(state, world, side, boat, { by: claimed, grounds: 'seen', position: at }, undefined, who)
+  if (!boat.sunk?.seen) claim(state, world, side, boat, { by: claimed, grounds: 'seen', position: at }, undefined, { told: who })
 }
 
 /** A boat is hurt and not sunk: she goes home. */

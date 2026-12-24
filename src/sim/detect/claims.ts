@@ -7,9 +7,9 @@ import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
-import { alight } from './battleClaims.ts'
+import { type EnemyAttacked, type EnemyMadeOut, looks } from './afterAction.ts'
 import { type Contact, HEAVIER } from './contacts.ts'
-import { tell } from './messages.ts'
+import { type Message, tell } from './messages.ts'
 
 /**
  * What a side claims to have sunk, right or wrong (`doc/ai.md`, "The staff's picture"). A claim is made at the moment
@@ -76,6 +76,9 @@ const CALLED: Record<ShipType, string> = {
   transport: 'A transport',
 }
 
+/** An enemy force as its contact has it now. */
+export const madeOut = ({ id, estimate, lastSeen, held }: Contact): EnemyMadeOut => ({ contactId: id, estimate: structuredClone(estimate), lastSeen, held })
+
 /** The side's contact on a ship at sea, held now or not. */
 export function contactOn(state: SimState, side: Side, ship: ShipState): Contact | undefined {
   return ship.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === side && contact.taskForceId === ship.taskForceId)
@@ -85,7 +88,7 @@ export function contactOn(state: SimState, side: Side, ship: ShipState): Contact
  * What a ship was taken for by those who attacked her: herself, where her contact has her identified; else her type,
  * which is told before she is fired on, or the class heavier an aircraft's report has put it up to.
  */
-function takenFor(world: World, contact: Contact | undefined, ship: ShipState): { type: ShipType; shipId?: string } | undefined {
+export function takenFor(world: World, contact: Contact | undefined, ship: ShipState): { type: ShipType; shipId?: string } | undefined {
   const own = classOf(world.data, ship.id)?.type
   if (!own) return undefined
   if (contact?.level === 'identified' && contact.estimate.shipIds?.includes(ship.id)) return { type: own, shipId: ship.id }
@@ -105,7 +108,7 @@ function claimedAlready(state: SimState, claims: readonly Claim[], ship: ShipSta
 }
 
 /** Puts a claim on a side's list and tells it. A ship is claimed once in an action, and one known by name once while the claim stands. */
-export function claim(state: SimState, world: World, side: Side, ship: ShipState, what: Pick<Claim, 'by' | 'grounds' | 'position'>, contact = contactOn(state, side, ship), told?: string): void {
+export function claim(state: SimState, world: World, side: Side, ship: ShipState, what: Pick<Claim, 'by' | 'grounds' | 'position'>, contact = contactOn(state, side, ship), { told, ...of }: Pick<Message, 'engagementId' | 'report'> & { told?: string } = {}): void {
   const taken = takenFor(world, contact, ship)
   const { claims } = state.estimates[side]
   const already = (taken?.shipId === undefined ? undefined : claims.find(each => each.shipId === taken.shipId && each.struck === undefined)) ?? claimedAlready(state, claims, ship)
@@ -117,7 +120,7 @@ export function claim(state: SimState, world: World, side: Side, ship: ShipState
   if (what.grounds === 'claimed' && (!taken || already || UNCOUNTED.has(taken.type))) return
   const name = contact?.level === 'identified' ? shipRecord(world.data, ship.id)?.name : undefined
   const detail = told ?? name ?? `${CALLED[taken?.type ?? 'destroyer']}${contact ? ` of contact ${contact.id}` : ''}`
-  tell(state, { side, kind: 'enemyShipSunk', ...(contact && { contactId: contact.id }), position: { ...what.position }, detail, ...(what.grounds === 'claimed' && { claim: 'made' as const }) })
+  tell(state, { side, kind: 'enemyShipSunk', ...of, ...(contact && { contactId: contact.id }), position: { ...what.position }, detail, ...(what.grounds === 'claimed' && { claim: 'made' as const }) })
 }
 
 /** Whether hits claimed on a ship are enough for the staff to hold her sunk, as the type she was taken for. */
@@ -126,10 +129,10 @@ function enough(type: ShipType, torpedoes: number, bombs: number): boolean {
 }
 
 /** A ship claimed sunk on the hits claimed on her, where she did not go down in sight. */
-export function claimOnHits(state: SimState, world: World, side: Side, ship: ShipState, by: Claim['by'], hits: { torpedoes: number; bombs: number }, position: Position, contact = contactOn(state, side, ship)): void {
+export function claimOnHits(state: SimState, world: World, side: Side, ship: ShipState, by: Claim['by'], hits: { torpedoes: number; bombs: number }, position: Position, contact = contactOn(state, side, ship), of: Pick<Message, 'report'> = {}): void {
   if (ship.sunk?.seen) return
   const taken = takenFor(world, contact, ship)
-  if (taken && enough(taken.type, hits.torpedoes, hits.bombs)) claim(state, world, side, ship, { by, grounds: 'claimed', position }, contact)
+  if (taken && enough(taken.type, hits.torpedoes, hits.bombs)) claim(state, world, side, ship, { by, grounds: 'claimed', position }, contact, of)
 }
 
 /** The hits each ship's attackers in an air strike believed they had made on her, true and false. */
@@ -147,6 +150,18 @@ function hitsClaimed(sections: readonly AttackSection[]): Map<string, { torpedoe
   return hits
 }
 
+/** What a strike's crews say of each ship they went for. */
+export function attackedFromAir(state: SimState, world: World, sections: readonly AttackSection[], contact: Contact | undefined): EnemyAttacked[] {
+  return [...hitsClaimed(sections)].flatMap(([shipId, { bombs, torpedoes }]) => {
+    const ship = state.ships.find(each => each.id === shipId)
+    const taken = ship && takenFor(world, contact, ship)
+    if (!ship || !taken) return []
+    const looked = looks(ship)
+    const claimed = looked === 'sunk' ? 'seen' : !UNCOUNTED.has(taken.type) && enough(taken.type, torpedoes, bombs) ? 'claimed' : undefined
+    return [{ of: shipId, ...taken, bombs, shells: 0, torpedoes, seen: state.time, looked, ...(claimed && { claim: claimed }) }]
+  })
+}
+
 /** A number and what is counted, the plural by adding an "s". */
 const counted = (count: number, what: string): string => `${count} ${what}${count === 1 ? '' : 's'}`
 
@@ -154,23 +169,20 @@ const counted = (count: number, what: string): string => `${count} ${what}${coun
  * What a strike's crews say of the ships they went for, each type together, those hit first and the greater before the
  * less: "2 bomb hits and 1 torpedo hit claimed on a carrier, left burning; no hits claimed on 2 destroyers".
  */
-export function hitsClaimedText(state: SimState, world: World, sections: readonly AttackSection[], contact: Contact | undefined): string {
+export function hitsClaimedText(world: World, attacked: readonly EnemyAttacked[]): string {
   const by = new Map<string, { type: ShipType; name?: string; ships: number; bombs: number; torpedoes: number; sunk: number; burning: number; stopped: number }>()
-  for (const [shipId, hits] of hitsClaimed(sections)) {
-    const ship = state.ships.find(each => each.id === shipId)
-    const taken = ship && takenFor(world, contact, ship)
-    if (!ship || !taken) continue
-    const hit = hits.bombs + hits.torpedoes > 0
-    const name = taken.shipId === undefined ? undefined : shipRecord(world.data, ship.id)?.name
-    const key = `${name ?? taken.type} ${hit}`
-    const line = by.get(key) ?? { type: taken.type, ...(name !== undefined && { name }), ships: 0, bombs: 0, torpedoes: 0, sunk: 0, burning: 0, stopped: 0 }
+  for (const { type, shipId, bombs, torpedoes, looked } of attacked) {
+    const hit = bombs + torpedoes > 0
+    const name = shipId === undefined ? undefined : shipRecord(world.data, shipId)?.name
+    const key = `${name ?? type} ${hit}`
+    const line = by.get(key) ?? { type, ...(name !== undefined && { name }), ships: 0, bombs: 0, torpedoes: 0, sunk: 0, burning: 0, stopped: 0 }
     by.set(key, line)
     line.ships++
-    line.bombs += hits.bombs
-    line.torpedoes += hits.torpedoes
-    if (ship.sunk?.seen) line.sunk++
-    else if (alight(ship)) line.burning++
-    else if (hit && ship.battle && ship.battle.speedKnots < 2) line.stopped++
+    line.bombs += bombs
+    line.torpedoes += torpedoes
+    if (looked === 'sunk') line.sunk++
+    else if (looked === 'burning') line.burning++
+    else if (hit && looked === 'stopped') line.stopped++
   }
   const lines = [...by.values()].toSorted((a, b) => Number(b.bombs + b.torpedoes > 0) - Number(a.bombs + a.torpedoes > 0) || WARSHIP_VALUE[b.type] - WARSHIP_VALUE[a.type])
   if (lines.length === 0) return 'No hits claimed'
@@ -197,10 +209,10 @@ export function claimedWorth(state: SimState, world: World, sections: readonly A
 }
 
 /** An air strike's claims of ships sunk. */
-export function claimFromAir(state: SimState, world: World, side: Side, sections: readonly AttackSection[], contact: Contact | undefined): void {
+export function claimFromAir(state: SimState, world: World, side: Side, sections: readonly AttackSection[], contact: Contact | undefined, of: Pick<Message, 'report'> = {}): void {
   for (const [shipId, on] of hitsClaimed(sections)) {
     const ship = state.ships.find(candidate => candidate.id === shipId)
-    if (ship) claimOnHits(state, world, side, ship, 'aircraft', on, on.position, contact)
+    if (ship) claimOnHits(state, world, side, ship, 'aircraft', on, on.position, contact, of)
   }
 }
 

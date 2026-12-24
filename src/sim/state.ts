@@ -8,6 +8,7 @@ import type { Contest } from './ai/contest.ts'
 import type { StaffPlan } from './ai/plans.ts'
 import type { LookOut } from './intel/looks.ts'
 import type { Passage, Repair } from './logistics/passage.ts'
+import type { EnemyAttacked } from './detect/afterAction.ts'
 import type { Struck } from './detect/battleClaims.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { DiaryEntry } from './diary.ts'
@@ -52,9 +53,9 @@ import type { LandMask } from './world/landMask.ts'
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
- * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary); a save from another format is refused, not converted.
+ * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 68
+export const STATE_FORMAT = 69
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -457,6 +458,10 @@ export interface Engagement {
   at: Position
   /** When guns or torpedoes were last fired in it; unset until the first. */
   lastFire?: SimTime
+  /** When the firing began that is going on, or has just died away: for the report of it, and read by nothing else. */
+  firedFrom?: SimTime
+  /** What the forces that have left it say of it, for the same. */
+  left?: Partial<Record<Side, { taskForceIds: number[]; attacked: EnemyAttacked[] }>>
 }
 
 /** Troops of a formation in one place: a base's garrison, a landing's men ashore, or a task force's passengers. */

@@ -1,9 +1,11 @@
 import type { SimTime } from './core/clock.ts'
 import { isUnnamed } from './data/ships.ts'
+import { type AfterAction, type EnemyAttacked, type EnemyMadeOut, type RaidReport, type StrikeReport, alight, oneEach } from './detect/afterAction.ts'
 import type { Message } from './detect/messages.ts'
+import { shipsById } from './logistics/fuel.ts'
 import type { SimState } from './state.ts'
 import type { Side } from './unit/taskForce.ts'
-import { type Position, distanceNmi } from './world/geometry.ts'
+import type { Position } from './world/geometry.ts'
 
 /**
  * The war diary: what each side was told that is worth having a year after, kept for the whole war and saved with it.
@@ -33,6 +35,8 @@ export interface DiaryEntry {
   position?: Position
   baseId?: string
   shipId?: string
+  contactId?: number
+  taskForceId?: number
   taskForceName?: string
   /** What the side was told of it, in the words it was told in. */
   detail?: string
@@ -40,15 +44,41 @@ export interface DiaryEntry {
   enemys?: true
   /** Merchant ships without names lost in the day. */
   count?: number
-  /** Of an action: when it began, the side's own ships lost and hit in it, and the enemy's claimed. */
-  action?: { began: SimTime; lost: string[]; crippled: string[]; hit: string[]; claims: string[] }
+  /** Of an action, the strikes of a day on one enemy force or harbour, or the raids of a day on one force of the side's or its ships in one harbour. */
+  report?: DiaryReport
+}
+
+/** One of the side's ships lost or hurt in an action. */
+export interface OwnHurt {
+  shipId: string
+  how: 'crippled' | 'hit' | 'lost'
+  /** What was told of it: how she was lost, or what is left of her. */
+  detail?: string
+  /** The enemy's hits on her, all told since she was last mended, and whether she was well alight as it ended. */
+  shells: number
+  bombs: number
+  torpedoes: number
+  afire?: true
+}
+
+/** What the side can say of an action, a day's strikes or a day's raids (`detect/afterAction.ts`). */
+export interface DiaryReport {
+  engagementId?: number
+  /** Its forces that were in it, by name. */
+  forces: string[]
+  began: SimTime
+  ended: SimTime
+  enemy: EnemyMadeOut[]
+  attacked: EnemyAttacked[]
+  own: OwnHurt[]
+  strikes: StrikeReport[]
+  raids: RaidReport[]
 }
 
 const SECONDS_A_DAY = 86_400
-/** An enemy ship claimed this near a force as its action was fought is one of the action's. */
-const CLAIMED_WITHIN_NMI = 50
 const FROM_MESSAGE: Partial<Record<Message['kind'], DiaryKind>> = {
   airAttack: 'airAttack',
+  baseBombed: 'airAttack',
   baseCaptured: 'baseTaken',
   baseLost: 'baseLost',
   battleEnds: 'action',
@@ -57,43 +87,93 @@ const FROM_MESSAGE: Partial<Record<Message['kind'], DiaryKind>> = {
   shipSunk: 'shipLost',
   strikeAttacked: 'strike',
 }
+const HURTS: Partial<Record<Message['kind'], OwnHurt['how']>> = { shipCrippled: 'crippled', shipHit: 'hit', shipSunk: 'lost' }
+const WORSE: readonly OwnHurt['how'][] = ['hit', 'crippled', 'lost']
 
-/** What a side was told of a force's action, from its beginning or from the last time the firing died away. */
-function actionOf(state: SimState, message: Message): NonNullable<DiaryEntry['action']> {
-  const force = message.taskForceId
-  const all = state.messages.filter(each => each.side === message.side && each !== message)
-  const before = all.findLastIndex(each => each.kind === 'battleEnds' && each.taskForceId === force)
-  const own = all.slice(before + 1)
-  const engagement = state.engagements.find(each => force !== undefined && each.taskForceIds.includes(force))
-  const began = Math.max(engagement?.opened ?? message.time, all[before]?.time ?? -Infinity)
-  const ofForce = new Set(state.ships.filter(ship => ship.taskForceId === force).map(ship => ship.id))
-  const during = own.filter(each => each.time >= began)
-  const ships = (kind: Message['kind']): string[] => [...new Set(during.flatMap(each => (each.kind === kind && each.shipId !== undefined && (each.taskForceId === force || ofForce.has(each.shipId)) ? [each.shipId] : [])))]
-  const lost = ships('shipSunk')
-  const crippled = ships('shipCrippled').filter(id => !lost.includes(id))
-  return {
-    began,
-    lost,
-    crippled,
-    hit: ships('shipHit').filter(id => !lost.includes(id) && !crippled.includes(id)),
-    claims: during.flatMap(each => (each.kind === 'enemyShipSunk' && each.claim !== 'struck' && each.detail !== undefined && each.position && message.position && distanceNmi(each.position, message.position) <= CLAIMED_WITHIN_NMI ? [`${each.detail}${each.claim === 'made' ? ', claimed' : ''}`] : [])),
-  }
+/** The day by the sun where something happened: a carrier battle's morning and afternoon are one, whatever the date is at Greenwich. */
+const dayThere = (time: SimTime, position: Position | undefined): number => Math.floor((time + ((position?.lon ?? 0) / 360) * SECONDS_A_DAY) / SECONDS_A_DAY)
+
+/** What a ship has in her of the enemy's. */
+function hitsIn(state: SimState, shipId: string): Pick<OwnHurt, 'afire' | 'bombs' | 'shells' | 'torpedoes'> {
+  const ship = shipsById(state).get(shipId)
+  const { shellHits = 0, bombHits = 0, torpedoHits = 0, ownHits } = ship?.damage ?? {}
+  return { shells: shellHits - (ownHits?.shells ?? 0), bombs: bombHits, torpedoes: torpedoHits - (ownHits?.torpedoes ?? 0), ...(ship && !ship.sunk && alight(ship) && { afire: true }) }
 }
 
-/** Writes a message just told into the diary, if it is one to keep. */
-export function keepInDiary(state: SimState, message: Message): void {
+/** What the side was told of its own ships in an action: the worst of each. */
+function ownHurt(state: SimState, side: Side, forces: ReadonlySet<number>, began: SimTime): OwnHurt[] {
+  const inThem = new Set(state.taskForces.flatMap(force => (forces.has(force.id) ? force.shipIds : [])))
+  const hurt = new Map<string, OwnHurt>()
+  for (const { side: whose, kind, shipId, taskForceId, time, detail } of state.messages) {
+    const how = HURTS[kind]
+    if (whose !== side || how === undefined || shipId === undefined || time < began || !(inThem.has(shipId) || (taskForceId !== undefined && forces.has(taskForceId)))) continue
+    const known = hurt.get(shipId)
+    if (known && WORSE.indexOf(how) < WORSE.indexOf(known.how)) continue
+    hurt.set(shipId, { shipId, how, ...hitsIn(state, shipId), ...(detail !== undefined && { detail }) })
+  }
+  return [...hurt.values()]
+}
+
+/** One list of what is known of each of several things: the later in place of the earlier. */
+function latest<T, K>(known: readonly T[], told: readonly T[], of: (each: T) => K): T[] {
+  const now = new Map(known.map(each => [of(each), each]))
+  for (const each of told) now.set(of(each), each)
+  return [...now.values()]
+}
+
+/** Puts what is told of an action, a strike or a raid into its entry, which it opens if there is none yet. */
+function reported(state: SimState, message: Message, kind: DiaryKind, facts: AfterAction | undefined): number | undefined {
+  const { id, time, side, position, contactId, engagementId, taskForceId, taskForceName } = message
+  // A strike's message names the base that flew it, unless it was on a base itself.
+  const baseId = kind === 'strike' && !message.flownFrom ? undefined : message.baseId
+  const { battle, strike, raid, enemy = [] } = facts ?? {}
+  const day = dayThere(time, position)
+  // Firing that dies away and begins again is one action; strikes and raids are one for the day.
+  const open = state.diary.findLast(each => each.side === side && each.kind === kind && each.report !== undefined && (kind === 'action'
+    ? engagementId !== undefined && each.report.engagementId === engagementId
+    : dayThere(each.time, each.position) === day && (baseId !== undefined ? each.baseId === baseId : kind === 'strike' ? contactId !== undefined && each.contactId === contactId : each.taskForceId === taskForceId)))
+  // The other forces of an action already reported only have their names put to it.
+  if (!facts && !open) return undefined
+  const began = battle?.began ?? time
+  const report = open?.report ?? { ...(engagementId !== undefined && { engagementId }), forces: [], began, ended: time, enemy: [], attacked: [], own: [], strikes: [], raids: [] }
+  if (taskForceName !== undefined && !report.forces.includes(taskForceName)) report.forces.push(taskForceName)
+  if (facts) {
+    report.ended = battle?.ended ?? time
+    report.enemy = latest(report.enemy, enemy, each => each.contactId)
+    if (battle) {
+      report.attacked = oneEach([...report.attacked, ...battle.attacked])
+      const own = ownHurt(state, side, new Set(battle.taskForceIds), began)
+      report.own = latest(report.own, own.filter(each => !report.own.some(known => known.shipId === each.shipId && WORSE.indexOf(known.how) > WORSE.indexOf(each.how))), each => each.shipId)
+    }
+    if (strike) report.strikes.push(strike)
+    if (raid) report.raids.push(raid)
+  }
+  if (open) return open.id
+  state.diary.push({
+    id, time, side, kind, report,
+    ...(position && { position: { ...position } }),
+    ...(baseId !== undefined && { baseId }),
+    ...(contactId !== undefined && { contactId }),
+    ...(taskForceId !== undefined && { taskForceId }),
+    ...(taskForceName !== undefined && { taskForceName }),
+  })
+  return id
+}
+
+/** Writes a message just told into the diary, if it is one to keep. Gives back the entry that reports what it tells of, if one does. */
+export function keepInDiary(state: SimState, message: Message, facts?: AfterAction): number | undefined {
   const kind = FROM_MESSAGE[message.kind]
-  // A strike on a base is a day's work in a siege: the log has it.
-  if (kind === undefined || (kind === 'strike' && message.flownFrom)) return
+  if (kind === undefined) return undefined
+  if (kind === 'action' || kind === 'airAttack' || kind === 'strike') return reported(state, message, kind, facts)
   const { id, time, side, position, baseId, shipId, taskForceName, detail } = message
   const today = (each: DiaryEntry): boolean => each.side === side && Math.floor(each.time / SECONDS_A_DAY) === Math.floor(time / SECONDS_A_DAY)
   if (kind === 'shipLost' && shipId !== undefined && isUnnamed(shipId)) {
     const lost = state.diary.findLast(each => each.kind === 'merchantsLost' && each.side === side)
     if (lost && today(lost)) lost.count = (lost.count ?? 0) + 1
     else state.diary.push({ id, time, side, kind: 'merchantsLost', count: 1 })
-    return
+    return undefined
   }
-  if (kind === 'shipCrippled' && (shipId === undefined || isUnnamed(shipId) || state.diary.some(each => each.kind === kind && each.shipId === shipId && today(each)))) return
+  if (kind === 'shipCrippled' && (shipId === undefined || isUnnamed(shipId) || state.diary.some(each => each.kind === kind && each.shipId === shipId && today(each)))) return undefined
   state.diary.push({
     id, time, side, kind,
     ...(position && { position: { ...position } }),
@@ -102,6 +182,6 @@ export function keepInDiary(state: SimState, message: Message): void {
     ...(taskForceName !== undefined && { taskForceName }),
     ...(detail !== undefined && { detail }),
     ...(kind === 'landing' && message.taskForceId === undefined && state.bases.some(base => base.id === baseId && base.side === side) && { enemys: true as const }),
-    ...(kind === 'action' && { action: actionOf(state, message) }),
   })
+  return undefined
 }

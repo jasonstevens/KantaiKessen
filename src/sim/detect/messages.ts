@@ -4,6 +4,7 @@ import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { SimState } from '../state.ts'
 import { keepInDiary } from '../diary.ts'
+import type { AfterAction } from './afterAction.ts'
 import { type Side, type TaskForce, newlyThere } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 
@@ -153,6 +154,10 @@ export interface Message {
   raid?: { nmi: number; bearing: number; overheadAt?: SimTime; fighters: number }
   /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them, and for what they did to be told with their coming. */
   flightId?: number
+  /** The engagement it ends, or a claim made as one ended: those are one event to the player. */
+  engagementId?: number
+  /** The entry in the war diary that reports the action, strike or raid it tells of. */
+  report?: number
   /** Of an enemy ship sunk: claimed on the hits made and not seen, or a claim that has been struck out. */
   claim?: 'made' | 'struck'
   /** A few words more, where the kind needs them: what hit a ship, what a decision is. */
@@ -199,17 +204,20 @@ function staffRunsIt(state: SimState, message: Omit<Message, 'id' | 'time'>): bo
   return force !== undefined && state.taskForces.some(taskForce => taskForce.id === force && taskForce.staff === true)
 }
 
-export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
+/** Tells a side something. What more it can report of an action goes to its diary with it (`diary.ts`), and is no part of the message. */
+export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>, facts?: AfterAction): Message {
   const { staff = staffRunsIt(state, message), ...rest } = message
   const told: Message = { id: state.nextId++, time: state.time, ...rest, ...(staff && { staff: true }) }
   state.messages.push(told)
-  keepInDiary(state, told)
+  const report = keepInDiary(state, told, facts)
+  if (report !== undefined) told.report = report
   const daily = message.kind === 'fightAshore'
   const own = state.messages.filter(candidate => candidate.side === message.side && (candidate.kind === 'fightAshore') === daily)
   if (own.length > (daily ? FIGHTS_LENGTH : LOG_LENGTH)) {
     const drop = own[0] as Message
     state.messages.splice(state.messages.indexOf(drop), 1)
   }
+  return told
 }
 
 /**

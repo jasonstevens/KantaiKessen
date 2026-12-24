@@ -2,11 +2,15 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { unnamedId } from './data/ships.ts'
 import { tell } from './detect/messages.ts'
-import { DIARY_SHOWN, diaryView } from './diaryView.ts'
+import type { AfterAction, EnemyAttacked } from './detect/afterAction.ts'
+import { benchState } from './combat/bench.ts'
+import { BENCHES } from './combat/benches.ts'
+import { DIARY_SHOWN, type ReportView, diaryView } from './diaryView.ts'
 import type { SimState } from './state.ts'
 import { newTaskForce } from './logistics/convoy.ts'
 import { buildView } from './view.ts'
 import { createWar } from './war/scenario.ts'
+import { tick } from './step.ts'
 import { loadWorld } from './world/testWorld.ts'
 
 const world = loadWorld()
@@ -49,26 +53,68 @@ describe('the war diary', () => {
     expect(diaryView(state, world, 'allies')[0]).not.toHaveProperty('detail')
   })
 
-  it('reports each action with the ships lost and hit in it and what was claimed', () => {
+  const reportOf = (state: SimState, side: 'allies' | 'japan', kind: string): ReportView | undefined => diaryView(state, world, side).findLast(entry => entry.kind === kind)?.report
+  const enemy = (of: string, given: Partial<EnemyAttacked> = {}): EnemyAttacked => ({ of, type: 'destroyer', bombs: 0, shells: 1, torpedoes: 0, by: 1, seen: -1e9, looked: 'underWay', ...given })
+
+  it('reports an action with the ships lost and hit in it and the enemy fired on, and one that flares up again as the same', () => {
     const state = quiet()
     const ships = ['northampton', 'balch', 'benham'].map(id => state.ships.find(ship => ship.id === id)!)
     const force = newTaskForce(state, world, 'allies', 'Task Force 67', AT, 0, ships)
     const about = { side: 'allies' as const, taskForceId: force.id, taskForceName: force.name, position: AT }
-    state.engagements = [{ id: 1, taskForceIds: [force.id], opened: state.time, at: AT }]
-    tell(state, { ...about, kind: 'battleBegins' })
-    state.time += 60
+    const began = state.time
+    const over = (attacked: EnemyAttacked[]): AfterAction => ({ enemy: [], battle: { began: state.time, ended: state.time, taskForceIds: [force.id], attacked } })
     tell(state, { side: 'allies', kind: 'shipHit', shipId: 'balch', position: AT })
     tell(state, { side: 'allies', kind: 'shipHit', shipId: 'northampton', position: AT })
     tell(state, { ...about, kind: 'shipSunk', shipId: 'northampton' })
-    tell(state, { side: 'allies', kind: 'enemyShipSunk', position: AT, detail: 'A destroyer of contact 7', claim: 'made' })
-    tell(state, { ...about, kind: 'battleEnds' })
-    const action = (): unknown => diaryView(state, world, 'allies').findLast(entry => entry.kind === 'action')
-    expect(action()).toMatchObject({ taskForceName: 'Task Force 67', action: { began: state.time - 60, lost: [{ name: 'Northampton' }], crippled: [], hit: [{ name: 'Balch' }], claims: ['A destroyer of contact 7, claimed'] } })
-    // The firing dies away a second time: only what came after is this action's.
-    state.time += 600
-    tell(state, { ...about, kind: 'battleEnds' })
-    expect(action()).toMatchObject({ action: { lost: [], hit: [], claims: [] } })
+    const first = tell(state, { ...about, kind: 'battleEnds', engagementId: 5 }, over([enemy('a', { claim: 'claimed' }), enemy('b')]))
+    // Another of the side's forces in it is told that it is over, with nothing more to say.
+    expect(tell(state, { side: 'allies', kind: 'battleEnds', engagementId: 5, taskForceId: 9999, taskForceName: 'Task Force 64' }).report).toBe(first.report)
+    expect(reportOf(state, 'allies', 'action')).toMatchObject({ began, forces: ['Task Force 67', 'Task Force 64'], own: [{ name: 'Balch', how: 'hit' }, { name: 'Northampton', how: 'lost' }], attacked: [{ claim: 'claimed' }, { shells: 1 }] })
+    state.time += 3600
+    const second = tell(state, { ...about, kind: 'battleEnds', engagementId: 5 }, over([enemy('b', { shells: 4, looked: 'burning', seen: state.time })]))
+    expect(second.report).toBe(first.report)
+    expect(reportOf(state, 'allies', 'action')).toMatchObject({ began, ended: state.time, own: [{ how: 'hit' }, { how: 'lost' }], attacked: [{ claim: 'claimed' }, { shells: 4, looked: 'burning' }] })
+    expect(state.diary.filter(entry => entry.kind === 'action')).toHaveLength(1)
   })
+
+  it('has one report for a day\'s strikes on one enemy force and one for the day\'s raids on a force, by the sun there', () => {
+    const state = quiet()
+    const at = { lat: 30, lon: -178 }
+    // 22:00 at Greenwich is ten in the morning there; five hours on, the date at Greenwich is the next.
+    state.time = Math.floor(state.time / 86_400) * 86_400 + 22 * 3600
+    const strike = (contactId: number): number | undefined => tell(state, { side: 'allies', kind: 'strikeAttacked', baseId: 'midway', contactId, position: at }, { enemy: [], strike: { time: state.time, from: { baseId: 'midway' }, aircraft: 40, lost: 3, attacked: [enemy('akagi', { type: 'fleetCarrier', bombs: 2 })] } }).report
+    const raid = (): number | undefined => tell(state, { side: 'allies', kind: 'airAttack', taskForceId: 7, taskForceName: 'Task Force 16', position: at }, { enemy: [], raid: { time: state.time, aircraft: 20, shotDown: 2, met: 0, fightersLost: 0, hits: [{ shipId: 'hornet', bombs: 1, torpedoes: 0 }] } }).report
+    const [morning, other, raided] = [strike(1), strike(2), raid()]
+    state.time += 5 * 3600
+    expect(strike(1)).toBe(morning)
+    expect(other).not.toBe(morning)
+    expect(raid()).toBe(raided)
+    state.time += 15 * 3600
+    expect(strike(1)).not.toBe(morning)
+    const entry = diaryView(state, world, 'allies').find(each => each.id === morning)!
+    expect(entry).toMatchObject({ kind: 'strike', contactId: 1, report: { strikes: [{ from: { name: 'Midway' }, lost: 3 }, {}] } })
+    expect(entry).not.toHaveProperty('baseName')
+    expect(reportOf(state, 'allies', 'airAttack')).toMatchObject({ forces: ['Task Force 16'], raids: [{}, {}], own: [{ name: 'Hornet', how: 'hit', bombs: 2 }] })
+  })
+
+  it('never says which enemy ship was attacked unless she had been identified, nor that one sank unseen', () => {
+    const { time, forces } = BENCHES['guadalcanalSecond']!
+    const state = benchState(world, 3, time, forces)
+    for (let second = 0; second < 6000 && !state.diary.some(entry => entry.kind === 'action'); second++) tick(state, world)
+    for (const side of ['allies', 'japan'] as const) {
+      const report = reportOf(state, side, 'action')!
+      expect(report.attacked.length).toBeGreaterThan(0)
+      const names = new Set(state.contacts.filter(contact => contact.side === side && contact.level === 'identified').flatMap(contact => contact.estimate.shipIds ?? []).map(id => world.data.ships[id]?.name))
+      const enemies = state.ships.filter(ship => ship.side !== side && ship.taskForceId !== undefined).map(ship => [ship.id, world.data.ships[ship.id]?.name] as const)
+      const told = JSON.stringify({ ...report, own: [] })
+      for (const [id, name] of enemies) if (!names.has(name)) expect(told.includes(`"${id}"`) || told.includes(`"${name}"`)).toBe(false)
+      expect(report.attacked.filter(each => each.claim === 'seen').length).toBeLessThanOrEqual(state.ships.filter(ship => ship.side !== side && ship.sunk?.seen).length)
+      // The one message that it is over, and the claims made with it, are of one engagement.
+      const { engagementId } = state.messages.findLast(message => message.side === side && message.kind === 'battleEnds')!
+      expect(engagementId).toBeDefined()
+      expect(state.messages.filter(message => message.side === side && message.claim === 'made').every(message => message.engagementId === engagementId)).toBe(true)
+    }
+  }, 60_000)
 
   it('goes with the view as its latest entries and how many there are', () => {
     const state = quiet()

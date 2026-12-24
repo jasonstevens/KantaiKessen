@@ -10,7 +10,7 @@ import { enemyFleetView } from '../staffView.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { claimAfterAction, fallOfShot, mistaken, watchStruck } from './battleClaims.ts'
-import { claimFromAir, hitsClaimedText, sightedAgain } from './claims.ts'
+import { attackedFromAir, claimFromAir, hitsClaimedText, sightedAgain } from './claims.ts'
 import type { Contact } from './contacts.ts'
 
 const world = loadWorld()
@@ -169,10 +169,10 @@ describe('claims', () => {
     const [first, second] = force.shipIds.filter(id => typeOf(id) === 'destroyer')
     sinkShip({ state, world }, state.ships.find(each => each.id === first)!, 'Bombs')
     const sections = [section(ship.id, 'dive', 2, 0, 3), section(ship.id, 'torpedo', 0, 1, 1), section(first!, 'dive', 1, 0, 1), section(second!, 'dive', 0, 0, 0)]
-    expect(hitsClaimedText(state, world, sections, contact)).toBe('1 torpedo hit and 3 bomb hits claimed on a carrier; 1 bomb hit claimed on a destroyer, seen to sink; no hits claimed on another destroyer')
+    expect(hitsClaimedText(world, attackedFromAir(state, world, sections, contact))).toBe('1 torpedo hit and 3 bomb hits claimed on a carrier; 1 bomb hit claimed on a destroyer, seen to sink; no hits claimed on another destroyer')
     contact.level = 'identified'
     contact.estimate.shipIds = [...force.shipIds]
-    expect(hitsClaimedText(state, world, sections.slice(0, 1), contact)).toBe(`3 bomb hits claimed on ${world.data.ships[ship.id]!.name}`)
-    expect(hitsClaimedText(state, world, [], contact)).toBe('No hits claimed')
+    expect(hitsClaimedText(world, attackedFromAir(state, world, sections.slice(0, 1), contact))).toBe(`3 bomb hits claimed on ${world.data.ships[ship.id]!.name}`)
+    expect(hitsClaimedText(world, [])).toBe('No hits claimed')
   })
 })
