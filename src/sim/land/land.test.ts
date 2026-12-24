@@ -50,6 +50,33 @@ describe('troops', () => {
   })
 })
 
+describe('the day ashore', () => {
+  it('is told to each side while the fight lasts, each in its own terms, and pushes nothing else out of the log', () => {
+    const state = war()
+    const truk = baseOf(state, 'truk')
+    truk.garrison = [{ unitId: 'ija-sakaguchi-detachment-56th-infantry-group', men: 5000 }]
+    truk.ashore = { side: 'allies', troops: [{ unitId: Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!, men: 5000 }], suppliesTons: 400, since: state.time, attacks: true }
+    state.messages = Array.from({ length: 400 }, (_, id) => ({ id, time: state.time, side: 'allies' as const, kind: 'strikeAttacked' as const, contactId: 1 }))
+    for (let day = 0; day < 3; day++) {
+      dayOfLand(state, world)
+      state.time += 86_400
+    }
+    const told = (side: 'allies' | 'japan') => state.messages.filter(message => message.kind === 'fightAshore' && message.side === side && message.baseId === 'truk')
+    expect(told('allies')).toHaveLength(3)
+    expect(told('japan')).toHaveLength(3)
+    expect(told('allies')[0]!.detail).toMatch(/^Our men attacked\. We lost [\d,]+ men in the day and have 4,\d{3}, with stores for 19 days\./)
+    expect(told('japan')[0]!.detail).toMatch(/^The enemy attacked\. We lost /)
+    expect(state.messages.filter(message => message.kind === 'strikeAttacked')).toHaveLength(400)
+    // With nobody attacking it is told once a week.
+    truk.ashore.attacks = false
+    for (let day = 3; day < 10; day++) {
+      dayOfLand(state, world)
+      state.time += 86_400
+    }
+    expect(told('allies')).toHaveLength(4)
+  })
+})
+
 describe('a landing', () => {
   it('needs troops, and a task force lying off an enemy base', () => {
     const state = war()

@@ -4,7 +4,7 @@ import { nextRandom } from '../core/random.ts'
 import type { ShipClass, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { claimOnHits } from '../detect/claims.ts'
-import { tell } from '../detect/messages.ts'
+import { tell, tellArrived } from '../detect/messages.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import { notedAt } from '../logistics/patrols.ts'
 import type { ShipState, SimState, Spread, SubmarineAction, World } from '../state.ts'
@@ -96,7 +96,7 @@ export function zigzags(state: SimState, world: World, force: TaskForce, day: bo
 export function followRoute(state: SimState, world: World, force: TaskForce): void {
   const off = force.intoWind ?? force.keepingClear
   const course = off ? undefined : routeCourse(world, force, force.position)
-  if (!off && course === undefined && force.route.length === 0 && force.battle && force.battle.speedKnots > 0 && !force.staff && !force.mission) tell(state, { side: force.side, kind: 'taskForceArrived', taskForceId: force.id, taskForceName: force.name, position: { ...force.position } })
+  if (!off && course === undefined && force.route.length === 0 && force.battle && force.battle.speedKnots > 0) tellArrived(state, force)
   let heading = off?.heading ?? course ?? force.heading
   const speedKnots = force.outOfFuel ? 0 : (off?.speedKnots ?? (course === undefined ? 0 : force.speedKnots))
   if (course !== undefined && zigzags(state, world, force, lightAt(state.time, force.position).daylight >= 0.5)) {

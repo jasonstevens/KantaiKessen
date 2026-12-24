@@ -198,12 +198,14 @@ export function dangerSpace(shipClass: ShipClass, angleOfFallDegrees: number, ta
 
 export interface SalvoResult {
   hits: number
+  /** Shells that fell where she lay and did not hit her: bursts and splashes that can be taken for hits. */
+  close: number
   results: HitResult[]
 }
 
 /** A salvo lands: how many of its shells hit, and what each does. */
 export function landSalvo(state: SimState, world: World, salvo: Salvo, firer: ShipState | undefined, target: ShipState, night: boolean): SalvoResult {
-  const result: SalvoResult = { hits: 0, results: [] }
+  const result: SalvoResult = { hits: 0, close: 0, results: [] }
   const found = modelOf(world.data, target.id)
   const table = world.data.rangeTables[salvo.gun]
   const line = table && tableAt(table, salvo.rangeYards)
@@ -224,7 +226,11 @@ export function landSalvo(state: SimState, world: World, salvo: Salvo, firer: Sh
   for (let shell = 0; shell < salvo.shells; shell++) {
     const over = centreRange + normal(random(), random()) * salvo.rangeYards * DISPERSION_RANGE
     const across = centreLine + normal(random(), random()) * salvo.rangeYards * DISPERSION_LINE
-    if (Math.abs(over) > space.rangeYards / 2 || Math.abs(across) > space.lineYards / 2 || random() > inAction) continue
+    if (Math.abs(over) > space.rangeYards / 2 || Math.abs(across) > space.lineYards / 2) continue
+    if (random() > inAction) {
+      result.close++
+      continue
+    }
     if (target.sunk) break
     result.hits++
     // The side towards the firer takes it: the line of fire comes from her starboard side when it bears between 180 and 360 relative.

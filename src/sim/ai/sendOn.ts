@@ -72,8 +72,8 @@ interface Port {
   underAir: boolean
 }
 
-/** The ports a ship could be sent to, the one that would have her fit soonest first. */
-function portsFor(state: SimState, world: World, side: Side, ship: ShipState, from: BaseState, offer: PassageOffer, threat: (base: BaseState) => Threat): Port[] {
+/** The ports a ship could be sent to, the one that would have her fit soonest first. The interface shows the first of them (`repairsView.ts`). */
+export function portsFor(state: SimState, world: World, side: Side, ship: ShipState, from: BaseState, offer: PassageOffer, threat: (base: BaseState) => Threat): Port[] {
   const here = world.data.bases[from.id]?.position
   const shipClass = classOf(world.data, ship.id)
   if (!here || !shipClass) return []

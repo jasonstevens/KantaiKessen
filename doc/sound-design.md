@@ -202,13 +202,13 @@ plan):
 
 - `actionAlarm`: `battleBegins`, `landingBegun`, `submarineAttacked`; `shoreFire` (bases-build).
 - `airAlarm`: `airAttack`, `airRaidDetected`.
-- `attention`: `decisionNeeded`, `outOfFuel`, `rendezvous`, `rotationDue`, `shipDisabled`, `shipRunningDry`,
+- `attention`: `decisionNeeded`, `noDeckLeft`, `outOfFuel`, `rendezvous`, `rotationDue`, `shipDisabled`, `shipRunningDry`,
   `shortOfFuel`, `storesLow`, `typhoon`; `specialAttackProposed` (kamikaze design).
 - `damage`: `baseBombed`, `canalShut`, `flightLost`, `flotillaAttacked`, `shipCrippled`, `shipHit`, `stormDamage`;
   `damageReport` (damage-build); `mineStruck` (mines design).
 - `loss`: `baseLost`, `shipSunk`, `submarineLost`.
-- `report`: `airUnitArrived`, `airfieldBuilt`, `battleEnds`, `canalOpen`, `contactLost`, `convoyArrived`,
-  `flightOperations`, `reinforcementArrived`, `shipArrived`, `shipFit`, `shipRebuilt`, `shipRefitted`,
+- `report`: `airUnitArrived`, `airfieldBuilt`, `battleEnds`, `canalOpen`, `contactLost`, `convoyArrived`, `fightAshore`,
+  `flightOperations`, `landingOver`, `menTakenOff`, `reinforcementArrived`, `shipArrived`, `shipFit`, `shipRebuilt`, `shipRefitted`,
   `shipWithdrawn`, `squadronReequipped`, `strikeReturned`, `submarineOnStation`, `taskForceArrived`.
 - `sighting`: `aircraftSighted`, `contactIdentified`, `contactSighted`.
 - `signal`: `admiral`, `baseCaptured`, `enemyShipSunk`, `landingFought`, `shipRecalled`, `signalsIntelligence`,

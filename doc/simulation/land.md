@@ -19,6 +19,19 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
   to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave. Reefs, and what the craft
   themselves lose, are under "Reefs and the beach" below.
+- **The day ashore** is told to each side while a fight lasts (`fightAshore`, 24 December 2026): who attacked, its own
+  men, losses and stores as they are, the enemy's men as its staff believes them, and what weighed on the fight. Each day
+  that either side attacks, once a week while neither does, and never of a beaten garrison in the hills. The log keeps 60
+  of them a side, apart from its other 400 messages, because the staffs read the log and these would push theirs out.
+- **Taking men off** (24 December 2026; `land/takeOff.ts`, the command `TakeMenOff`): a force lying within 10 nautical miles of
+  a base takes off its side's men who are fighting there, 600 an hour, until none are left or its ships are full, and its
+  side is told `menTakenOff`. It waits while its ships are in action or are put off the beach. While it is at it the staff
+  keeps off the same men: they hold unless the player has said to attack, no run is sent in or for them, and no more are
+  sent there by sea or road. The staff's own runs for men it has given up (`doc/ai.md`, "Runs") use the same boats.
+- **A force put off its beach** by a raid or a fight goes back to where it lay when that is over (`layAt`, `goBack` in
+  `unit/taskForce.ts`), and its landing waits for it. A landing order is never dropped without a word: its side is told
+  `landingOver`, that nothing is left aboard, that there is no room ashore for more stores, or that the force is no
+  longer off the beach and how many men are still in it.
 - **The fight ashore** is settled once a day. Each side attacks or holds (22 December 2026, the user's yes to the
   staff design's call 1): the staff decides for each (`src/sim/ai/ashore.ts`), or the player for their own men
   (`SetLandOrders`). Each side's strength is its men; the one that holds while the other attacks counts half as much
@@ -123,7 +136,7 @@ Built 23 December 2026: stage 1 of `doc/overland-design.md`, which has the recor
 - **Prisoners** are counted by side (`state.prisoners`) and shown apart in "War". They don't count in the scripts' score, which counts bases and
   ships only.
 - **Not modelled yet** (the design's stages 2 to 4): supply over tracks, rain, New Guinea, armies on the road as targets for ships
-  and aircraft, and garrisons taken off by sea.
+  and aircraft.
 
 ## Reefs and the beach
 

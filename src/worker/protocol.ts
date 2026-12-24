@@ -1,6 +1,7 @@
 import type { Command } from '../sim/command.ts'
 import type { SimTime } from '../sim/core/clock.ts'
 import type { Navy } from '../sim/data/schema.ts'
+import type { DiaryView } from '../sim/diaryView.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../sim/view.ts'
 import type { AlertAction, AlertSettings } from './alerts.ts'
@@ -55,6 +56,8 @@ export type ToWorker =
   /** Where the player has the chart now, to be kept with a save. */
   | { type: 'chart'; place: ChartPlace }
   | { type: 'command'; command: Command }
+  /** The whole of the side's war diary, answered by a `diary`: a view carries only the latest of it. */
+  | { type: 'diary' }
   | { type: 'init'; mask: ArrayBuffer; fineMask: ArrayBuffer }
   /** Puts the war back as the save of this name has it. */
   | { type: 'load'; requestId: number; name: string }
@@ -84,6 +87,7 @@ export type FromWorker =
   | { type: 'alerts'; alerts: { message: MessageView; action: AlertAction }[] }
   /** An autosave could not be stored: said once, until one is again. */
   | { type: 'autosaveFailed'; reason: string }
+  | { type: 'diary'; entries: DiaryView[] }
   | { type: 'done'; requestId: number; answer?: Answer }
   | { type: 'failed'; requestId: number; reason: string }
   /** The new war asked for could not be opened. A war in progress is as it was. */

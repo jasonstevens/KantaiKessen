@@ -1,6 +1,6 @@
 import { sinkShip } from '../combat/damage.ts'
 import { PATROL_RADIUS_NMI, staffRunsSubmarines } from '../combat/submarine.ts'
-import { baseFell, landingSeen, thrownBack } from '../ai/estimate.ts'
+import { baseFell, believedGarrison, landingSeen, thrownBack } from '../ai/estimate.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import { portNow } from '../data/ports.ts'
@@ -11,8 +11,8 @@ import { classOf, shipsById } from '../logistics/fuel.ts'
 import { leavesAsSheIs, steams } from '../logistics/passage.ts'
 import { OFF_BASE_NMI, STARVING, addTroops, menOf, stockRoom, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, FlotillaState, SimState, Troops, World } from '../state.ts'
-import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { distanceNmi } from '../world/geometry.ts'
+import { type Side, type TaskForce, goingBack } from '../unit/taskForce.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
 import { effectOf, working } from '../combat/bombard.ts'
 import { reachYards } from '../combat/gunnery.ts'
 import { yardsOff } from '../combat/shore.ts'
@@ -67,17 +67,38 @@ const UNSUPPLIED = 0.5
 const SUPPORT_NMI = 15
 const GUNFIRE: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'destroyer', 'heavyCruiser', 'lightCruiser'])
 
-/** Orders a task force's troops and stores ashore at the base it lies off: an enemy's, or one of its own being fought for or with no port to enter. Returns why not, if it can't. */
-export function orderLanding(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
+/** The tons of stores a base can still take: any that are over stay in the ships. */
+const spaceFor = (state: SimState, world: World, base: BaseState): number => Math.max(0, stockRoom(state, world.data, base).suppliesTons - base.suppliesTons)
+
+/** Whether a force lying off a base has anything it can put ashore there: men, or stores there is room for. */
+export function canLand(state: SimState, world: World, taskForce: TaskForce, base: BaseState): boolean {
+  const { cargo } = taskForce
+  if (!cargo) return false
+  return menOf(cargo.troops) > 0 || (cargo.suppliesTons > 0 && (base.side !== taskForce.side || spaceFor(state, world, base) >= 1))
+}
+
+/** Why a force can't put its troops and stores ashore at a base now, if it can't. */
+export function whyNotLand(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
   const record = world.data.bases[baseId]
   const base = state.bases.find(candidate => candidate.id === baseId)
   if (!record || !base) return 'No such base.'
   const own = base.side === taskForce.side
   if (own && !foughtFor(base) && portNow(world.data, base, state.time) !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
+  const { cargo } = taskForce
+  const stores = (own || base.ashore?.side === taskForce.side) && (cargo?.suppliesTons ?? 0) > 0
+  if (!cargo || (menOf(cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
+  if (own && !canLand(state, world, taskForce, base)) return 'There is no room ashore for the stores it carries.'
+  return distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI ? `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.` : undefined
+}
+
+/** Orders a task force's troops and stores ashore at the base it lies off: an enemy's, or one of its own being fought for or with no port to enter. Returns why not, if it can't. */
+export function orderLanding(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
+  const record = world.data.bases[baseId]
+  const base = state.bases.find(candidate => candidate.id === baseId)
   settleCargo(state, world.data, taskForce)
-  const stores = (own || base.ashore?.side === taskForce.side) && (taskForce.cargo?.suppliesTons ?? 0) > 0
-  if (!taskForce.cargo || (menOf(taskForce.cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
-  if (distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) return `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.`
+  const why = whyNotLand(state, world, taskForce, baseId)
+  if (why !== undefined || !record || !base || !taskForce.cargo) return why ?? 'No such base.'
+  const own = base.side === taskForce.side
   if (taskForce.landing?.base === baseId) return undefined
   if (own && !foughtFor(base)) {
     // On a quiet beach of its own it is the port's work and no assault (`logistics/unloading.ts`).
@@ -87,6 +108,7 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   }
   delete taskForce.unloading
   taskForce.landing = { base: baseId }
+  delete taskForce.takingOff
   taskForce.route = []
   const men = menOf(taskForce.cargo.troops)
   tell(state, { side: taskForce.side, kind: 'landingBegun', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...record.position }, detail: `${men > 0 ? `${men.toLocaleString('en-GB')} men` : 'Stores'} are going ashore from ${taskForce.name}.` })
@@ -173,7 +195,17 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
 /** Craft that go in over the beach are lost there; a landing ship that puts them in the water isn't. */
 const RUNS_IN: ReadonlySet<CraftKind> = new Set(['barge', 'landingCraft'])
 
-/** Once an hour: each landing puts its next wave ashore. */
+/** Why the rest of a force's stores stay in its ships. */
+export const noRoom = (taskForce: TaskForce): string => `there is no room ashore for more stores, and ${Math.round(taskForce.cargo?.suppliesTons ?? 0).toLocaleString('en-GB')} tons stay aboard.`
+
+/** A landing order is at an end, or stores stay aboard off a port: its side is always told, and why. */
+export function landingOver(state: SimState, world: World, taskForce: TaskForce, baseId: string, detail: string): void {
+  delete taskForce.landing
+  const record = world.data.bases[baseId]
+  tell(state, { side: taskForce.side, kind: 'landingOver', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...(record?.position ?? taskForce.position) }, detail })
+}
+
+/** Once an hour: each landing puts its next wave ashore. One put off its beach by a raid or a fight waits until it is back. */
 export function hourOfLandings(state: SimState, world: World): void {
   const data = world.data
   // What a base's one beach can still take in this hour from ships' boats, shared by the forces landing there.
@@ -185,9 +217,19 @@ export function hourOfLandings(state: SimState, world: World): void {
     const record = data.bases[landing.base]
     settleCargo(state, data, taskForce)
     const cargo = taskForce.cargo
-    if (!base || !record || !cargo || distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI || (menOf(cargo.troops) === 0 && cargo.suppliesTons <= 0)) {
+    if (!base || !record) {
       delete taskForce.landing
+      continue
+    }
+    if (!cargo || !canLand(state, world, taskForce, base)) {
+      landingOver(state, world, taskForce, base.id, cargo && cargo.suppliesTons > 0 ? noRoom(taskForce) : 'it has no men or stores left aboard to land.')
       if (cargo && cargo.oilTons <= 0 && cargo.suppliesTons <= 0 && cargo.troops.length === 0) delete taskForce.cargo
+      continue
+    }
+    if (distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) {
+      if (goingBack(taskForce) || (taskForce.battle && taskForce.layAt)) continue
+      const men = menOf(cargo.troops)
+      landingOver(state, world, taskForce, base.id, `it is no longer off the beach, and ${men > 0 ? `${men.toLocaleString('en-GB')} men are` : 'its stores are'} still aboard.`)
       continue
     }
     if (base.side !== taskForce.side && !coversBeaches(record, base.side, state.time)) taskForce.offBeach = state.time
@@ -216,7 +258,7 @@ export function hourOfLandings(state: SimState, world: World): void {
       if (going > 0) wave.push({ unitId: each.unitId, men: going })
     }
     cargo.troops = cargo.troops.filter(each => each.men > 0)
-    const landed = Math.min(tons, cargo.suppliesTons)
+    const landed = Math.min(tons, cargo.suppliesTons, base.side === taskForce.side ? spaceFor(state, world, base) : Infinity)
     cargo.suppliesTons -= landed
     beach.set(base.id, Math.max(0, boats - landed))
     if (menOf(wave) > 0 || landed > 0) shipCalled(state, base, taskForce.side)
@@ -230,7 +272,7 @@ export function putAshore(state: SimState, world: World, base: BaseState, side: 
   if (base.side === side) {
     // The base has fallen since: the rest walk ashore.
     addTroops(base.garrison, wave)
-    base.suppliesTons = Math.min(Math.max(base.suppliesTons, stockRoom(state, data, base).suppliesTons), base.suppliesTons + landed)
+    base.suppliesTons += landed
     return
   }
   if (menOf(base.garrison) <= 0) {
@@ -354,6 +396,29 @@ function factorsOf(base: BaseState, fights: readonly Fight[], to: Side): string 
   ].join(' ')
 }
 
+/** A fight ashore in which nobody attacks is told of once in this many days. */
+const QUIET_DAYS = 7
+
+/** The word each side has of a day's fight ashore that goes on: its own men, losses and stores as they are, and the enemy's men as its staff believes them. */
+function tellFight(state: SimState, world: World, base: BaseState, fights: Record<Side, Fight>, lost: Record<Side, number>, position: Position): void {
+  const { ashore, defence } = base
+  if (!ashore || !foughtFor(base)) return
+  const attacks: Record<Side, boolean> = { allies: false, japan: false, [ashore.side]: ashore.attacks === true, [base.side]: defence?.attacks === true }
+  if (!attacks.allies && !attacks.japan && Math.floor((state.time - ashore.since) / SECONDS_PER_DAY) % QUIET_DAYS !== 0) return
+  const figure = (count: number): string => Math.round(count).toLocaleString('en-GB')
+  for (const side of ['allies', 'japan'] as const) {
+    const enemy = side === 'allies' ? 'japan' : 'allies'
+    const holds = base.side === side
+    const men = menOf(holds ? base.garrison : ashore.troops)
+    const stores = holds ? base.suppliesTons : ashore.suppliesTons
+    const days = Math.floor(stores / Math.max(0.001, men * TONS_PER_MAN))
+    const believed = holds ? state.estimates[side].ashore[base.id] : believedGarrison(state, world, side, base.id)
+    const how = attacks[side] ? (attacks[enemy] ? 'Both sides attacked' : 'Our men attacked') : attacks[enemy] ? 'The enemy attacked' : 'Neither side is attacking'
+    const factors = factorsOf(base, [fights[side], fights[enemy]], side)
+    tell(state, { side, kind: 'fightAshore', baseId: base.id, position, detail: `${how}. We lost ${figure(lost[side])} men in the day and have ${figure(men)}, with ${days < 1 ? 'no stores left' : `stores for ${figure(days)} ${days === 1 ? 'day' : 'days'}`}.${believed && believed.men > 0 ? ` The enemy is put at ${figure(believed.men)}.` : ''}${factors === '' ? '' : ` ${factors}`}` })
+  }
+}
+
 /** Once a day: the fight ashore at each base with the enemy on it. */
 export function dayOfLand(state: SimState, world: World): void {
   for (const base of state.bases) {
@@ -407,7 +472,16 @@ export function dayOfLand(state: SimState, world: World): void {
     // Beaten by men still attacking it, a garrison falls back by a road that is open; or gives up, if its army does and it
     // is cut off; or, with country behind it, leaves the base and fights on from there.
     const beaten = strengthOf(world.data, base.garrison) * (garrison.fed ? 1 : UNSUPPLIED) < FALLS * strengthOf(world.data, ashore.troops) * (fed ? 1 : UNSUPPLIED)
-    if (!ashore.attacks || !beaten || fallBack(state, world, base) || givesUpBeaten(state, world, base)) continue
-    if (hasCountry(record)) capture(state, world, base, ashore.side, ashore.troops, base.garrison)
+    if (ashore.attacks && beaten) {
+      if (fallBack(state, world, base) || givesUpBeaten(state, world, base)) continue
+      if (hasCountry(record)) {
+        capture(state, world, base, ashore.side, ashore.troops, base.garrison)
+        continue
+      }
+    }
+    const byTheirs = attackers - menOf(ashore.troops)
+    const byOurs = menOf(garrisonWas) - menOf(base.garrison)
+    const ashoreIsAllied = ashore.side === 'allies'
+    tellFight(state, world, base, ashoreIsAllied ? { allies: landed, japan: garrison } : { allies: garrison, japan: landed }, ashoreIsAllied ? { allies: byTheirs, japan: byOurs } : { allies: byOurs, japan: byTheirs }, position)
   }
 }

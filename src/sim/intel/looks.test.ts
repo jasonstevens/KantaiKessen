@@ -271,7 +271,7 @@ describe('what a look does to the picture of the enemy', () => {
   it('strikes the claims a film shows to be wrong, those only claimed before those seen', () => {
     const state = war()
     const all = afloat(state, world, 'allies').battleship!
-    for (const grounds of ['seen', 'claimed', 'claimed'] as const) state.estimates.allies.claims.push({ id: state.nextId++, time: state.time, position: at('midway'), by: 'aircraft', type: 'battleship', grounds })
+    for (const grounds of ['seen', 'claimed', 'claimed'] as const) state.estimates.allies.claims.push({ id: state.nextId++, time: state.time, position: at('midway'), by: 'aircraft', of: '', type: 'battleship', grounds })
     const struck = () => state.estimates.allies.claims.filter(claim => claim.struck).map(claim => claim.grounds)
     fileLook(state, world, 'allies', { ...look(state, 'kure', { battleship: all }), film: undefined } as unknown as Look)
     expect(struck()).toEqual([])

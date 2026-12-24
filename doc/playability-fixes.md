@@ -238,6 +238,8 @@ decide it, which is group 4's line about the bombers' reach.
 
 ## 3. Being told what happened (C1, C2, C18, C19, A4, A5, J4, J16, Al7, L6, L8, W3)
 
+*Built, 24 December 2026 (`doc/interface.md`, "Being told what happened"): items 1 to 5 and the bombs of item 6.*
+
 **Causes.**
 - `claimAfterAction` (`src/sim/detect/claims.ts:184-193`) lets every ship claim the same unnamed enemy.
 - `takenFor` (`claims.ts:89-103`) gives a claim the type the contact holds most of, not the type attacked; `SINKS`
@@ -274,6 +276,26 @@ decide it, which is group 4's line about the bombers' reach.
 **Tests.** Unit: six ships hitting one burning enemy make one claim of her type; a claim never names a ship the
 side has not identified; the report's rows come only from the side's view (build it from a view with the truth
 withheld and compare). The diary is never imported under `src/sim/ai`, `air`, `combat`.
+
+**The view, as built** (24 December 2026, `src/sim/diaryView.ts`):
+
+- `view.diary` is `{ total, latest }`: how many entries the side has, and its last 100, the oldest first. The whole of
+  it is `diaryView(state, world, side)`: a long war's runs to thousands, too many to copy with every view, so the
+  worker is asked for it (`diary`, in `src/worker/protocol.ts`) when "War diary" is pressed.
+- An entry (`DiaryView`) has `id`, `time`, `kind` and, where they apply, `position`, `baseId` and `baseName`, `shipId`,
+  `shipName` and `shipNavy`, `taskForceName`, `contactId`, `near` (where it was, in words), and `detail`, in the words the side was told in. The kinds: `action`, `airAttack`,
+  `baseLost`, `baseTaken`, `landing` (with `enemys` where it is his on the side's base), `merchantsLost` (a day's nameless
+  ships together, `count`), `shipCrippled` (once a ship a day), `shipLost` (a submarine's never says how) and `strike` (on ships; raids on bases
+  are left to the log).
+- An `action`, a `strike` (a day's on one contact, or on the ships in one harbour) and an `airAttack` (a day's raids on one force
+  or harbour) carry `report` (`ReportView`): `began`, `ended`, `night`, `forces`; `enemy`, his forces as made out; `attacked`,
+  his ships fired on, each with the hits believed, when and how she was last seen, and `claim`, `claimed` or `seen`; `own`, the
+  side's ships lost, crippled and hit, with `sank` for one that went down within a day; and the `strikes` and `raids` one by
+  one. It is only what the side could know: a name only where the ship had been identified.
+- The messages an entry stands for carry its id (`report`) or the action's (`engagementId`), which nothing in the war reads.
+- It is written by `tell`, in `detect/messages.ts`, and a test finds any other file of the simulation that names it.
+- What a strike attacked is in the words of its message (`hitsClaimedText` in `claims.ts`), not worked out in `describe.ts`: only the
+  simulation has the claims section by section.
 
 ## 4. Giving a force its destination (J3, J10, J11, A15, C4, L13, Q3)
 
@@ -326,7 +348,9 @@ right-click with the button out; the card's box the same in every state; a drag 
 
 ## 5. Landings (L1, L2, L4, L7, L8, L9, L11, J6, A11)
 
-Item 1 built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+*Built in the simulation, 24 December 2026: items 2 and 4 to 7, and what item 3's block needs (its shape is at the end of this group).*
+
+Item 1 built 24 December 2026 (`doc/interface.md`, "The panels after the playing"). Items 2 and 3 built 24 December 2026 (`doc/interface.md`, "Landings").
 
 **Causes.**
 - The loading form's `onSubmit` clears itself whatever the answer (`BasePanel.tsx`); nothing says the room before.
@@ -371,6 +395,19 @@ raised. 1 and 3 are the interface.
 hour and ends with none ashore. Browser: the form's line at 3 attack transports and one division; the form after a
 refusal; the card's block the same size before, during and after a landing.
 
+**The view, as built** (24 December 2026, `src/sim/landingView.ts`; the block is a second round's):
+
+- `taskForce.landingParty` is there for a force with troops aboard, one lying off men of its side's who are fighting
+  ashore, and one taking men off. `aboard` and `room` are men; `doing` is `{ what: 'landing' }` or
+  `{ what: 'takingOff', men }`, the men it has so far.
+- `at` is the base it lies off (`off: true`) or that its route ends at (`off: false`), and is missing at sea with neither: `base`,
+  `name`, `ours` (`men`, `storesDays`), `enemy` (`men`, `asOf`, `from`: `record`, `landingSeen`, `patrols` or `fought`),
+  `landRefused` and `takeOffRefused` (why not now, in words; missing when it can), `takeOffHours`, `attacking` (`ours`,
+  `theirs`; only with a fight ashore) and `ordered` (true to attack, false to hold, null for the staff).
+- The keys send `Land` (`taskForceId`, `base`), `TakeMenOff` (`taskForceId`, and `stop: true` to leave off) and `SetLandOrders`
+  (`base`, `attack`: true, false or null).
+- New messages: `fightAshore`, each day of a fight; `landingOver`, the end of a landing order and why; `menTakenOff`.
+
 ## 6. Seeing the bases together (W5, L3, L13, J11)
 
 Built 24 December 2026: `interface.md`, "The bases together".
@@ -391,6 +428,8 @@ shown only while searching. A row opens the base's panel.
 finds one row; the keys never move as they are pressed; 179 rows scroll without the pinned block moving.
 
 ## 7. Carrier battle timings (C8, C9, C10, C13, C21)
+
+*Built in the simulation, 24 December 2026: flights on an abandoned carrier are struck, and aircraft in the air with no deck left are warned of once (`noDeckLeft`).*
 
 Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the flights of an abandoned carrier, which go with the simulation's faults.
 
@@ -426,6 +465,8 @@ window.
 
 ## 9. Crippled ships, tows and repairs (J1, C7, W7)
 
+*Built in the simulation, 24 December 2026: "Ship disabled" is asked again only when something has changed. The time the staff decides by is `taskForce.disabled.deadline`, in the view already, once `told` is set.*
+
 - "Ship disabled" is asked again each `STAND_BY_SECONDS` (six hours) and answered by the staff after
   `ANSWER_SECONDS` (3600) if the clock runs (`disabled.ts`). Mend: the alert's card says "The staff decides at
   07:25"; ask again only when something has changed (a tow now possible, the enemy nearer). S for the words, M in
@@ -435,9 +476,11 @@ window.
 - "Patch her" against "Mend her here": the staff's reckoning exists (`mendsIn`, `passage.ts`; `portsFor`,
   `src/sim/ai/sendOn.ts`, private); carry it in the view.
 
+Built 24 December 2026, the words and the days (`doc/interface.md`, "Being told what happened").
+
 ## 10. Panels that cover, rows that move (A8, A14, J8, J13, C11, C15, C16, W11, W15)
 
-Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a force clicked on the chart under its own panel is not moved.
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a force clicked on the chart under its own panel is not moved, by the user's rule of 11 December.
 
 - "Go to" and a clicked message centre the place in the window's middle, under the panel. Mend: centre on the part
   of the chart left clear, and only when it would otherwise be hidden; never move the chart for a panel opened by
@@ -472,6 +515,8 @@ The first item, "Reset" and a whole group at once, built 24 December 2026 on the
 
 ## Plain faults not already under a group
 
+*Built, 24 December 2026: the idle force's fuel, nautical miles in looks, the doubled full stop and the commas. "0 rounds fired in 0 minutes" is the interface's.*
+
 Interface and words: built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the two in `Alerts.tsx`, which go with group 1.
 
 Each is S unless said. "sim" means wars may change: run the benches.
@@ -492,7 +537,7 @@ Each is S unless said. "sim" means wars may change: run the benches.
 | A base under attack opens on "No ships in port"; the enemy ashore shows on Stocks only | `BasePanel.tsx:66`; say it on Garrison and under the name | interface |
 | A search of the full circle drawn solid | fill is 13% and 16% by `layerDraw.ts:75-76`; cause not found | not settled |
 | The refusal card survives "Dismiss all"; "Clock paused" stays when running | `Alerts.tsx` | interface |
-| The card contradicts the staff's orders until the clock runs | show the mission's sentence | interface |
+| The card contradicts the staff's orders until the clock runs (built 24 December 2026) | show the mission's sentence | interface |
 | "Find out" gives its reason in a tooltip only | `StaffPlans.tsx:48` | left |
 
 ## Not settled

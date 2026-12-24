@@ -1,7 +1,7 @@
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ContactView, LostShip } from '../../sim/view.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS } from '../labels.ts'
-import { contactAge } from '../chart/draw.ts'
+import { contactAge } from '../format.ts'
 import { LEVEL_LABELS, describeContact } from '../intel/describe.ts'
 import type { EnemyFleetView } from '../../sim/staffView.ts'
 import { EnemyFleet } from './EnemyFleet.tsx'

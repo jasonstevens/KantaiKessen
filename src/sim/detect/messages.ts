@@ -1,8 +1,11 @@
 import { staffRuns } from '../air/homes.ts'
+import type { Home } from '../air/types.ts'
 import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { SimState } from '../state.ts'
-import type { Side } from '../unit/taskForce.ts'
+import { keepInDiary } from '../diary.ts'
+import type { AfterAction } from './afterAction.ts'
+import { type Side, type TaskForce, newlyThere } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 
 /** The kinds of thing a side is told of. One per line, in name order; each feature adds its own. */
@@ -32,6 +35,7 @@ export const MESSAGE_KINDS = [
   'damageReport',
   'decisionNeeded',
   'enemyShipSunk',
+  'fightAshore',
   'flightLost',
   'flightOperations',
   'flotillaAttacked',
@@ -39,9 +43,12 @@ export const MESSAGE_KINDS = [
   'garrisonSurrendered',
   'landingBegun',
   'landingFought',
+  'landingOver',
   'leavingAdvised',
   'look',
   'lookedAt',
+  'menTakenOff',
+  'noDeckLeft',
   'outOfFuel',
   'reinforcementArrived',
   'rendezvous',
@@ -137,6 +144,8 @@ export interface Message {
   /** The staff's plan it proposes. */
   planId?: number
   shipId?: string
+  /** The carrier or base that flew a strike on a base, which `baseId` then names. */
+  flownFrom?: Home
   estimate?: Estimate
   by?: 'aircraft' | 'radar' | 'sound' | 'visual'
   /** How many aircraft, as near as could be told. */
@@ -145,6 +154,10 @@ export interface Message {
   raid?: { nmi: number; bearing: number; overheadAt?: SimTime; fighters: number }
   /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them, and for what they did to be told with their coming. */
   flightId?: number
+  /** The engagement it ends, or a claim made as one ended: those are one event to the player. */
+  engagementId?: number
+  /** The entry in the war diary that reports the action, strike or raid it tells of. */
+  report?: number
   /** Of an enemy ship sunk: claimed on the hits made and not seen, or a claim that has been struck out. */
   claim?: 'made' | 'struck'
   /** A few words more, where the kind needs them: what hit a ship, what a decision is. */
@@ -160,6 +173,8 @@ export interface Message {
 
 /** A side's log keeps this many messages; older ones go. */
 const LOG_LENGTH = 400
+/** And this many of the daily word of the fights ashore, kept apart so that they push nothing else out: the staffs read the log. */
+const FIGHTS_LENGTH = 60
 
 /** The kinds about a home's air, which are the staff's while it runs that home's air (`air/squadrons.ts`, `staffRuns`). One per line, in name order. */
 const AIR_KINDS: ReadonlySet<MessageKind> = new Set([
@@ -189,12 +204,27 @@ function staffRunsIt(state: SimState, message: Omit<Message, 'id' | 'time'>): bo
   return force !== undefined && state.taskForces.some(taskForce => taskForce.id === force && taskForce.staff === true)
 }
 
-export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
-  const { staff = staffRunsIt(state, message), ...told } = message
-  state.messages.push({ id: state.nextId++, time: state.time, ...told, ...(staff && { staff: true }) })
-  const own = state.messages.filter(candidate => candidate.side === message.side)
-  if (own.length > LOG_LENGTH) {
+/** Tells a side something. What more it can report of an action goes to its diary with it (`diary.ts`), and is no part of the message. */
+export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>, facts?: AfterAction): Message {
+  const { staff = staffRunsIt(state, message), ...rest } = message
+  const told: Message = { id: state.nextId++, time: state.time, ...rest, ...(staff && { staff: true }) }
+  state.messages.push(told)
+  const report = keepInDiary(state, told, facts)
+  if (report !== undefined) told.report = report
+  const daily = message.kind === 'fightAshore'
+  const own = state.messages.filter(candidate => candidate.side === message.side && (candidate.kind === 'fightAshore') === daily)
+  if (own.length > (daily ? FIGHTS_LENGTH : LOG_LENGTH)) {
     const drop = own[0] as Message
     state.messages.splice(state.messages.indexOf(drop), 1)
   }
+  return told
+}
+
+/**
+ * A force's route has run out, sailing or in an action. The staff's own convoys and patrols report when they unload or
+ * reach their station, not at each leg's end; nor does a force on a mission, whose route is laid afresh each hour
+ * (`ai/contest.ts`, `hourOffBase`): its legs' ends are no arrival.
+ */
+export function tellArrived(state: SimState, taskForce: TaskForce): void {
+  if (newlyThere(taskForce) && !taskForce.staff && !taskForce.mission) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
 }

@@ -1,5 +1,6 @@
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { atCrossing } from '../land/march.ts'
+import { beingTakenOff } from '../land/takeOff.ts'
 import { menOf, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, LandForce, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
@@ -23,11 +24,11 @@ export function facing(state: SimState, world: World, side: Side, base: BaseStat
   return believed ? believed.men * believed.quality : 0
 }
 
-/** One side's order for the day at a base: `fresh` where its men have only just landed, and attack whatever they believe. */
-function decide(state: SimState, force: LandForce, men: number, strength: number, faced: number, fresh: boolean): void {
+/** One side's order for the day at a base: `fresh` where its men have only just landed, and attack whatever they believe; `leaving` where a player is taking them off, and they hold. */
+function decide(state: SimState, force: LandForce, men: number, strength: number, faced: number, fresh: boolean, leaving: boolean): void {
   const attacked = force.attacks === true
   // An attack once begun goes on until it has cost too much, and is then broken off for a day at the least.
-  const attack = force.ordered ?? (attacked ? men >= (force.began ?? men) * (1 - BREAK_OFF) : fresh || strength >= faced * MEN_FOR_EACH_OVERDUE)
+  const attack = force.ordered ?? (leaving ? false : attacked ? men >= (force.began ?? men) * (1 - BREAK_OFF) : fresh || strength >= faced * MEN_FOR_EACH_OVERDUE)
   if (attack) {
     if (!attacked) force.began = men
     // Reinforced, it is a larger attack.
@@ -53,9 +54,10 @@ export function dayOfOrdersAshore(state: SimState, world: World): void {
     const men = menOf(ashore.troops)
     const strength = strengthOf(world.data, ashore.troops)
     const faced = facing(state, world, ashore.side, base)
-    decide(state, ashore, men, strength, faced, state.time - ashore.since < SECONDS_PER_DAY)
-    decide(state, defence, menOf(base.garrison), strengthOf(world.data, base.garrison), facing(state, world, base.side, base), false)
-    if (ashore.heldSince !== undefined && state.time - ashore.heldSince >= GIVE_UP_SECONDS && ashore.suppliesTons <= 0 && strength < faced * GIVE_UP_ODDS) ashore.takeOff = true
+    const leaving = beingTakenOff(state, ashore.side, base.id)
+    decide(state, ashore, men, strength, faced, state.time - ashore.since < SECONDS_PER_DAY, leaving)
+    decide(state, defence, menOf(base.garrison), strengthOf(world.data, base.garrison), facing(state, world, base.side, base), false, beingTakenOff(state, base.side, base.id))
+    if (!leaving && ashore.heldSince !== undefined && state.time - ashore.heldSince >= GIVE_UP_SECONDS && ashore.suppliesTons <= 0 && strength < faced * GIVE_UP_ODDS) ashore.takeOff = true
     else delete ashore.takeOff
   }
   waitAtTheWater(state, world)

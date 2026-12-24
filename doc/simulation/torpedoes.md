@@ -23,6 +23,8 @@ early until 24 June 1943, and its contact pistol failed on a square hit until th
   outline along its path, 6 metres at a time. It fails at the hull 5% of the time, and more often for each
   recorded fault still standing on the date (`faults` in its data): 30%, unless the data says what the fault did
   (`effect`, below).
+- One in ten of a ship's torpedoes that hit nothing blows up as its run ends (judgement; those of the Java Sea did, how
+  many is not on record). It harms nobody, and can be taken for a hit (`theatre-staff-design.md`, 3.1).
 - A track is sighted at 1,500 yards by day (400 for a faint wake), 35% of that at night. A ship not conned by the
   player turns to comb a sighted track.
 - Ships that carry reloads have them in the tubes 20 minutes after firing.

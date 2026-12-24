@@ -133,7 +133,7 @@ export function overBase(state: SimState, world: World, flight: Flight): void {
   if (!out || !base || !record || out.over !== undefined || base.side === flight.side) return
   out.over = state.time
   const name = plainName(record)
-  const say = (detail: string, estimate?: { count: number; types: Look['types'] }): void => tell(state, { side: flight.side, kind: 'look', baseId: base.id, position: { ...record.position }, detail, ...(estimate && { estimate }), ...(out.staff && { staff: true }) })
+  const say = (detail: string, estimate?: { count: number; types: Look['types'] }): void => void tell(state, { side: flight.side, kind: 'look', baseId: base.id, position: { ...record.position }, detail, ...(estimate && { estimate }), ...(out.staff && { staff: true }) })
   if (lightAt(state.time, record.position).level === 'night') {
     say(`It was dark over ${name}: the aircraft sent to look saw nothing.`)
     return
@@ -194,7 +194,7 @@ export function stepLooks(state: SimState, world: World): void {
     const record = world.data.bases[out.baseId]
     if (!record || (out.landed !== undefined && !out.film)) continue
     const name = plainName(record)
-    const say = (detail: string, estimate?: { count: number; types: Look['types'] }): void => tell(state, { side: out.side, kind: 'look', baseId: out.baseId, position: { ...record.position }, detail, ...(estimate && { estimate }), ...(out.staff && { staff: true }) })
+    const say = (detail: string, estimate?: { count: number; types: Look['types'] }): void => void tell(state, { side: out.side, kind: 'look', baseId: out.baseId, position: { ...record.position }, detail, ...(estimate && { estimate }), ...(out.staff && { staff: true }) })
     if (out.landed === undefined) {
       say(`The aircraft sent to look at ${name} did not come home. ${out.film ? 'What its crew reported is all there is.' : 'Nothing was heard of what it saw.'}`)
       continue

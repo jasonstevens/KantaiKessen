@@ -263,3 +263,34 @@ describe('a port that falls', () => {
     expect(ship.passage).toBeUndefined()
   })
 })
+
+describe('the days of repair shown before an order', () => {
+  it('are those a yard then takes, and the ways to mend her those the staff reckons with', () => {
+    const state = war()
+    const ship = hurt(state, 'marblehead', 'surabaya')
+    const before = JSON.stringify(state)
+    const shown = buildView(state, world, 'allies').bases.find(base => base.id === 'surabaya')!.ships.find(each => each.id === 'marblehead')!.passage!
+    // Looking changes nothing in the war.
+    expect(JSON.stringify(state)).toBe(before)
+    if ('refused' in shown) throw new Error(shown.refused)
+    expect(shown.here).toBe(Math.ceil((ship.laidUp!.until - state.time) / SECONDS_PER_DAY))
+    // Cruisers of her side went from Java to better yards; the staff's own reckoning includes the way there.
+    expect(shown.onward!.base).not.toBe('surabaya')
+    expect(shown.onward!.days).toBeGreaterThan((shown.ready - state.time) / SECONDS_PER_DAY)
+    expect(shown.staff).toBe(state.staff.operations ? 'sends' : undefined)
+  })
+
+  it('are given for each port of the side\'s to a force with a ship that wants a yard, and to no other', () => {
+    const state = war()
+    const force = state.taskForces.find(each => each.side === 'allies' && each.shipIds.includes('enterprise'))!
+    expect(buildView(state, world, 'allies').taskForces.find(each => each.id === force.id)!.repairs).toBeUndefined()
+    const ship = state.ships.find(each => each.id === 'enterprise')!
+    const damage = ensureDamage(ship, modelOf(world.data, ship.id)!.model)
+    for (const at of [0, 1, 2, 3, 4, 5]) openToSea(damage, at, 5)
+    const later = structuredClone(state)
+    const { repairs } = buildView(later, world, 'allies').taskForces.find(each => each.id === force.id)!
+    expect(repairs!['pearl-harbor']).toBe(repairDays(state, world, ship, 'pearl-harbor'))
+    expect(repairs!['pearl-harbor']).toBeGreaterThan(0)
+    expect(repairs!.truk).toBeUndefined()
+  })
+})

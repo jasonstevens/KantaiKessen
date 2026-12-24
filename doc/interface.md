@@ -175,8 +175,8 @@
     next (the user's call), and is shut for a force that hasn't that function.
   - Its ships, always on the card (the user's call): each with her type, fuel and a mark of her state, her name
     opening her own panel. A type with more than six ships folds into one line ("9 destroyers").
-  - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", landing troops and a
-    submarine's patrol; "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left, "In the hangar" in a column of its own with a line for each type, and the rest of the cycle in a third, the sheet one height whichever carrier it is; each aircraft is drawn in the shape of its role as well as its colour (`src/ui/symbols/RoleSymbol.tsx`); "Ships"
+  - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", a bombardment and a
+    submarine's patrol (a landing is on the card itself: "Landings"); "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left, "In the hangar" in a column of its own with a line for each type, and the rest of the cycle in a third, the sheet one height whichever carrier it is; each aircraft is drawn in the shape of its role as well as its colour (`src/ui/symbols/RoleSymbol.tsx`); "Ships"
     the full list, with ticking ships to detach; "Supply" cargo, troops, small craft in company, "Top speed",
     "Fuel" and "Range"; "Conditions" position, local time, light, weather ("Typhoon, 110 knots" inside a tropical storm), visibility and wind.
   - The icons are solid silhouettes (`src/ui/symbols/FunctionIcon.tsx`), of the period (the user's call):
@@ -472,10 +472,11 @@ The rest are Claude's calls:
 - **What stops the clock** as installed: a large enemy force (four ships or more that aren't all submarines, or any carrier,
   battleship or battlecruiser), when it is new, when a contact is first made out as one, and when it is found again after a day; the enemy landing at a base of the
   side's; a cruiser or larger lost or crippled, whoever runs her; a raid coming in on a force or a base's air the player runs;
-  out of fuel; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
+  out of fuel; aircraft in the air with no deck left; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
   "Fleet advised to leave"). For the staff's forces only the loss, crippling or hit of a large ship does.
 - **Shown:** small enemy forces, the side's own landings, raids already overhead, other ships hit, crippled and sunk, enemy
-  ships sunk, bases lost, coast guns. **Only logged:** a contact lost, identified, or found again within a day; aircraft sighted;
+  ships sunk, bases lost, coast guns, a landing of the player's own at its end, men taken off. **Only logged:** the day's word of a fight
+  ashore; a staff convoy's stores that had no room ashore; a contact lost, identified, or found again within a day; aircraft sighted;
   ships arrived; and what happens in the air at a base whose air the staff runs, which is the staff's (`staffRunsIt`,
   `src/sim/detect/messages.ts`). Nothing is installed as "Slow to 1×". The table is `AS_INSTALLED` in `src/worker/alerts.ts`.
 - **A kind divided:** where one kind of message covered what stops the clock and what doesn't, the message carries an
@@ -1014,6 +1015,8 @@ way to put the little aircraft icons in there?"
   arrester wires, which the view doesn't carry.
 - An empty deck is dimmed (the user's call: "fade it out when it's blank ... as if it's like night"): her picture
   darkens when nothing is spotted, on a lift, just down or taking off.
+- **An arrival is told** with an enemy near as with none (24 December 2026): the route's last point is reached in an
+  action too, and its side is told then, once.
 - **Arriving off a port** (the user's call, 11 December 2026: "When they reach a destination they have to be manually
   entered into port. That doesn't seem great ... even if it's just a check with a pop-up"): the alert that a task
   force has reached the end of its route carries "Enter port at {port}" when it lies off one it can enter, which
@@ -1125,7 +1128,7 @@ What isn't put down to the user below is Claude's call.
 - **In the war** the same two keys stand at the foot of the forces list whatever it is scrolled to
   (`shell/FleetKeys.tsx`), with a line that says what the choice means and "Left to the staff: 2 of 6", which goes to
   the six switches. It is the one setting, "Fleet operations", in two places. The rail has the two keys small.
-- **Awaiting orders.** A force of the player's at sea with no route, mission, patrol, landing, bombardment or cargo
+- **Awaiting orders.** A force of the player's at sea with no route, mission, patrol, landing, men coming off, bombardment or cargo
   work, that isn't waiting on a question about a ship, awaits orders: worked out in the view (`awaitsOrders`,
   `src/sim/view.ts`) and kept nowhere. Its diamond on the chart is filled amber, its row in the list has the same
   mark at the right, and its card says "Awaiting orders". A key under the search counts them and shows only them; the
@@ -1175,6 +1178,34 @@ Group 6 of `playability-fixes.md`, approved by the user with the rest on 24 Dece
   keep a screen's height under the keys, so the keys stay where they are when one leaves few rows.
 - **The list's search finds any base by name.** The enemy's are in a section of their own, "Enemy bases", there only while
   searching.
+
+## Landings (24 December 2026)
+
+Group 5 of `playability-fixes.md`, approved by the user with the rest on 24 December 2026, as its mockup draws it. What
+goes beyond the mockup is Claude's call.
+
+- **The landing block** (`panels/LandingBlock.tsx`, its words in `panels/landingWords.ts`) is on the card of a force with
+  men aboard, of one lying off men of its side's who are fighting ashore, and of one taking men off (`taskForce.landingParty`).
+  It says how many men are aboard and the room for them; what is believed of the enemy there, how that is known and how
+  old it is; "Land troops at ..." and "Take the men off" (pressed again to leave off); the order to those ashore as three
+  keys, "Attack", "Hold" and "Leave to the staff"; and how it stands, with the days the men's stores will last. An
+  order that waits for the day's reckoning is said to: "They attack from 00:00 GMT, as ordered."
+- **Nothing in it moves.** Each line keeps three lines' room, and what can't be done yet is dimmed in its place with why.
+- **The base's own panel has the same block** where the side has men in a fight there or a force with men lies off, with that
+  force's name as the way to it; with no force there, the two buttons are dimmed and the keys still work. The base's
+  name in the force's block opens the base, which its force covers on the chart.
+- **The arrival's card** has "Land troops at ..." first when the force can land there now.
+- **"To land here",** closed until it is opened, is last on an enemy base's panel (`panels/LandHere.tsx`): the three
+  nearest of the side's bases with 500 men or more and the three nearest with transports, each with how far off it is, its men and
+  how many men its transports carry; and the three nearest of the player's forces with men aboard, each with "Send here", which sets the base as
+  its destination. A base opened from it leaves the chart where it is, so "Set destination" can be answered on the
+  target still in view.
+- The loading form says after each class of merchant ship how many men one carries ("860 men each"). A force lying off an enemy
+  base with nowhere to go says so under its name, "Lying off Guadalcanal (Lunga Point).", and then "Landing at Guadalcanal." or "Taking men off at Guadalcanal."
+- A base taken while the men are still going in keeps its name and its men in the block until the landing is over.
+- **Played through** on 24 December 2026, June 1942, the Allies, Guadalcanal, from the setup screen to the order to land: 25 clicks with
+  Sydney's own division, 36 with the ships taken from Sydney to Nouméa for the division there. Eight of the 36 set the clock
+  going again or stopped it.
 
 ## Flags (11 December 2026)
 
@@ -1305,6 +1336,7 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   ago: they could be here in 55 min."); then four buttons, always the same four in the same places, "Tow her", "Stand by her", "Sink her" and "Leave her",
   each with a line beside it: the ship that would tow her, the port and the hours; the torpedoes it would take of those there are, the minutes, and
   that she may not sink; and "The enemy could be here first" where he could. A choice that can't be made is greyed with why in place of its line.
+  Stood by, she is asked about again only when something changes: a tow can be had, the enemy is nearer, or she is hit (24 December 2026).
   While she is being sunk the card counts what has been fired, and she can still be left. The alert "Ship disabled" has a button for
   each choice that can be made, with its cost ("Sink her: 4 torpedoes, 45 min"). The rules are in `doc/simulation/damage.md`, "Ships disabled".
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
@@ -1566,7 +1598,7 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
     low, and each aircraft wrecked on the ground burns for ten minutes, flame at the foot of its smoke (further out, a
     glow). In a harbour its runs on the side's own ships go in on them where they lie at their berths, with hits and
     splashes as at sea; the raiders see only the harbour.
-  - What the side sees only: its own strike's claims, never its true hits; of a raid on it, its own ships' true
+  - What the side sees only: its own strike's claims, on what and how she was left, never its true hits; of a raid on it, its own ships' true
     hits and its own fighters' fight. A raid over its ships is drawn whether or not it was reported.
   - Further out than two pixels to the mile a strike is its formation, its track and a flash for a hit; closer in,
     the runs, flak and fights. The aircraft are the chart's own, a size on the screen at any zoom.
@@ -1768,3 +1800,39 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 - **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
   first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
   then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.
+
+## Being told what happened (24 December 2026)
+
+Groups 3 and 9 of `doc/playability-fixes.md`. The user chose the report and the diary from the mockups; what each does
+beyond its mockup is Claude's call.
+
+- **One card as an action ends** ("Action over"): where it was, by day or night, what was seen to sink, what is claimed
+  sunk, what was hit, and the side's own ships lost, crippled and hit, by name. It stands for the claims made as the action
+  ended, which have lines of their own in Messages and no cards. "Report" opens the report and the card goes, unless it is
+  holding the clock.
+- **The report** is a sheet across the foot of the chart, in a task force's sheet's place. The enemy as he was made out and
+  when he was lost to sight; a row for each of his ships that was hit, claimed or known by name, and one for those of a type
+  that were not hit; the side's own ships, the worst hurt first, each of which opens her panel.
+  - Only what the side could know is in it. A claim is called one, "Seen to sink" is kept for a ship that was seen to, and a
+    ship has a name only where she had been identified. Shell hits believed are given to the nearest five where there are
+    more than ten.
+  - The mockup's words "Contact 7, made out as 2 battleships" are "Contact 7: 2 battleships", and "None claimed" is "None".
+- **Strikes and raids have one too:** a day's strikes on one enemy force, or on the ships in one harbour, strike by strike;
+  and a day's raids on one of the side's own forces, with its ships first and the raids under them. Over several strikes the
+  hits are counted and not the ships, as two strikes may have hit the same one. A strike on an airfield has none.
+- **"War diary"** is the first key in Messages, set apart, and holds the whole war: ships lost and crippled, bases taken and
+  lost, landings and each report. A line opens its report, or its ship or place. The view carries the last 100; the rest is
+  fetched as it is opened. The lines before those are laid out as they come into sight. With 3,000 the first are drawn in
+  under 20 ms and all in about a quarter of a second, and the chart keeps its 60 frames a second with it open.
+- **One card for one thing:** the forces of a side that go into action together are named on one "Battle begins", and the
+  groups of a raid that fall on a force within ten minutes are lines on one card, even where the card that found them has gone.
+- **Repairs before they are taken on:** "Enter port at Pearl Harbor: 140 days' repairs", on the card and on the alert, and
+  the days at each port in the list over "Return to base". They are the longest of the force's repairs there, as that yard
+  would take them.
+- **"Patch her" against "Mend her here":** the days each way under the switch, by the staff's own reckoning
+  (`src/sim/repairsView.ts`), with the way there counted, also where going on is the slower. Where the staff runs
+  operations it says that the staff sends her on by itself if that is much sooner, or that it leaves her where she was
+  ordered to stay. It is reckoned afresh every ten minutes of the war.
+- **"The staff decides at 07:25 GMT if you don't"** is on a disabled ship's card.
+- **A force with a mission and no route yet** has the mission in words on a lone ship's panel too, and "Destination: The
+  staff sets it as the clock runs" on its "Orders".

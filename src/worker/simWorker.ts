@@ -3,6 +3,7 @@ import { applyCommand } from '../sim/command.ts'
 import { bundledData } from '../data/bundle.ts'
 import { scenarioStart, timeOfDate } from '../sim/data/check.ts'
 import type { GameData } from '../sim/data/schema.ts'
+import { diaryView } from '../sim/diaryView.ts'
 import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
 import { advance, tickSeconds } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
@@ -290,6 +291,9 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       if (result.ok) changed = true
       break
     }
+    case 'diary':
+      if (state && world) post({ type: 'diary', entries: diaryView(state, world, side) })
+      return
     case 'init':
       try {
         world = { mask: createLandMask(new Uint8Array(message.mask), new Uint8Array(message.fineMask)), data: bundledData() }
