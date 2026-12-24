@@ -2,11 +2,12 @@ import { REFIT } from '../combat/submarine.ts'
 import { damageActive } from '../combat/damage.ts'
 import { GIRDER_CUT, girderGone } from '../combat/damage/girder.ts'
 import { repairBill } from '../combat/damage/repair.ts'
-import { condition, ensureDamage, modelOf } from '../combat/damage/state.ts'
+import { condition, ensureDamage, modelOf, sinkShip } from '../combat/damage/state.ts'
 import type { ShipModel, SystemKind } from '../combat/shipModel.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { recordNow, repairsAs } from '../data/ports.ts'
 import type { Base } from '../data/schema.ts'
+import { isUnnamed } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
@@ -304,6 +305,11 @@ export function leavesAsSheIs(state: SimState, world: World, ship: ShipState): b
 /** Damage done to a ship as she lay in port is taken in hand once her fires are out; one in hand already has it on top of what she was in for. */
 function takeUpNew(state: SimState, world: World, ship: ShipState, model: ShipModel, damage: ShipDamage, base: string): void {
   if (damage.fire.some(fire => fire > 0) || state.time - (damage.toldHit ?? -Infinity) < SETTLES_SECONDS) return
+  // A merchantman her crew has left to burn out is not worth a yard's time: she is lost where she lies.
+  if (damage.abandoned !== undefined && isUnnamed(ship.id)) {
+    sinkShip({ state, world }, ship, `Burnt out at ${(world.data.bases[base]?.name ?? base).replace(/ \(.*/, '')}`)
+    return
+  }
   if (!ship.laidUp) {
     dock(state, world, ship, base)
     return

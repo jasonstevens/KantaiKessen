@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { timeFromGmt } from '../core/clock.ts'
 import type { Experience } from '../data/schema.ts'
+import { isUnnamed } from '../data/ships.ts'
+import { countInPort, nameInPort } from '../logistics/turning.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import { buildView } from '../view.ts'
@@ -234,6 +236,40 @@ describe('a raid on ships in harbour as it goes in', () => {
     expect(taken).toBe(hits)
   })
 
+  it('sinks merchantmen that are only counts there, and those not hurt are counts again afterwards', () => {
+    const merchants = (state: SimState): number => Object.values(state.bases[0]!.shipping).reduce((sum, count) => sum + count, 0) + (state.bases[0]!.turning ?? []).reduce((sum, each) => sum + each.count, 0)
+    const named = (state: SimState): SimState['ships'] => state.ships.filter(ship => isUnnamed(ship.id))
+    let sunk = 0
+    for (let seed = 1; seed <= 6; seed++) {
+      const { state, flight } = raid('ships', { seed })
+      state.ships = state.ships.filter(ship => !IN_PORT.includes(ship.id))
+      state.bases[0]!.shipping = { 'liberty-ship': 30 }
+      state.bases[0]!.turning = [{ classId: 'liberty-ship', count: 10, until: state.time + 5 * 86400 }]
+      until(state, () => flight.phase === 'attacking')
+      expect(named(state).length).toBe(Math.ceil(flight.attack!.sections.length / 2))
+      expect(merchants(state) + named(state).length).toBe(40)
+      until(state, () => flight.attack?.ended !== undefined)
+      advanceSeconds(state, world, 30 * 3600)
+      // Whoever is not a count is hurt or sunk, and nobody is lost sight of.
+      expect(named(state).every(ship => ship.sunk || ship.damage || ship.laidUp)).toBe(true)
+      expect(merchants(state) + named(state).length).toBe(40)
+      sunk += named(state).filter(ship => ship.sunk).length
+    }
+    expect(sunk).toBeGreaterThan(0)
+  })
+
+  it('makes counts again of merchantmen a raid lasting past the hour has kept as ships, their time in port over', () => {
+    const { state } = raid('ships', {})
+    const base = state.bases[0]!
+    base.shipping = { 'liberty-ship': 3 }
+    nameInPort(state, world, base, 3)
+    expect(base.shipping['liberty-ship']).toBe(0)
+    for (const ship of state.ships) if (isUnnamed(ship.id)) delete ship.laidUp
+    countInPort(state)
+    expect(base.shipping['liberty-ship']).toBe(3)
+    expect(state.ships.some(ship => isUnnamed(ship.id))).toBe(false)
+  })
+
   it('claims 0.06 false bomb hits and 0.03 false torpedo hits for each aircraft that went in, spread over its sections', () => {
     let dropped = 0
     let falseBombs = 0
@@ -333,7 +369,7 @@ describe('a raid on a base as a whole', () => {
         state = JSON.parse(JSON.stringify(state)) as SimState
         flight = state.flights.find(each => each.id === flight.id)!
       }
-      advanceSeconds(state, world, 2 * 3600)
+      advanceSeconds(state, world, 30 * 3600)
       return state
     }
     expect(run(true)).toEqual(run(false))

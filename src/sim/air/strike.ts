@@ -1,5 +1,6 @@
 import type { SimTime } from '../core/clock.ts'
 import type { BaseState, SimState, World } from '../state.ts'
+import { nameInPort } from '../logistics/turning.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
@@ -94,8 +95,12 @@ export function beginBaseAttack(state: SimState, world: World, flight: Flight, b
   const way = Number.isFinite(from) ? from : 0
   const at = (kind: AttackKind, nth: number): { at: SimTime; from: number } => ({ at: releaseTime(began, kind, nth), from: comesInFrom(kind, nth, way, 0) })
   let sections: AttackSection[]
-  if (what === 'ships') sections = harbourTargets(state, world, flight, baseId).length === 0 ? [] : planSections(state, world, flight, true, at)
-  else {
+  if (what === 'ships') {
+    sections = planSections(state, world, flight, true, at)
+    // Merchantmen in port are only counts: some of them are ships for it to go for.
+    if (base.side !== flight.side) nameInPort(state, world, base, Math.ceil(sections.length / SECTIONS_A_SHIP))
+    if (harbourTargets(state, world, flight, baseId).length === 0) sections = []
+  } else {
     sections = planSections(state, world, flight, true, at).filter(section => bombsOnField(state, world, flight, section.part))
     if (what === 'airfield' && met.engaged === 0) sections.push(...strafing(state, world, flight, at))
   }
@@ -104,6 +109,9 @@ export function beginBaseAttack(state: SimState, world: World, flight: Flight, b
   flight.phase = 'attacking'
   stepAttack(state, world, flight)
 }
+
+/** How many sections of three a raid on merchantmen in port has for each it goes for (judgement: a division of six to a ship). */
+const SECTIONS_A_SHIP = 2
 
 /** A raid's fighters with nothing to fight over a field go down and strafe it, in sections of three. */
 function strafing(state: SimState, world: World, flight: Flight, at: (kind: AttackKind, nth: number) => { at: SimTime; from: number }): AttackSection[] {

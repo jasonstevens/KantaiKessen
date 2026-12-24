@@ -94,7 +94,7 @@ export type Mission =
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
   /** `on`: with a landing, the hour it is wanted off the base; until then it waits further out. `looked`: the day it looked into the harbour before striking, and `expected` what the ships there were thought to be worth. */
-  | { kind: 'raid'; base: string; expected?: number; home: string; looked?: number; until?: number; struck?: number; stay?: number; on?: number; sailed?: number }
+  | { kind: 'raid'; base: string; expected?: number; home: string; looked?: number; until?: number; struck?: number; field?: number; stay?: number; on?: number; sailed?: number }
   /** Men or stores for a base of the side's; `arrive`: when it was to be there as it sailed, which it was weighed for. */
   | { kind: 'reinforce'; base: string; home: string; arrive?: number; timed?: 'day' | 'night'; dawn?: number }
   | { kind: 'retire'; base: string }

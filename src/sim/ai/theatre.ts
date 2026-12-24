@@ -10,7 +10,7 @@ import { boundByRoad, dayOfOverland, marchingOn, threatByRoad, wantedElsewhere }
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
 import { dayOfHeavies, dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
-import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, portSeen, raidIsOut, raidLearnt, worthOf } from './estimate.ts'
+import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, merchantsWorth, portSeen, raidIsOut, raidLearnt, worthOf } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, type Proposal, type Types, type Weighing, addTypes, bolder, coveredByFighters, lengthOf, riskOrderFor, strikeAircraftNear, typesOfShips, weigh, worthAshore } from './risk.ts'
 import { gunsKnown } from '../combat/shore.ts'
@@ -903,15 +903,15 @@ function landingDue(state: SimState, world: World, side: Side, target: BaseState
   return state.time + (hours.length > 0 ? Math.min(...hours) : 0) * 3600
 }
 
-/** What a raid on a base may destroy, by the staff's picture: the aircraft on its field and the heavy ships in its port, in what they are worth. The canal is worth any. */
+/** What a raid on a base may destroy, by the staff's picture: the aircraft on its field, and the heavy ships and the merchantmen seen in its port, in what they are worth. The canal is worth any. */
 function raidWorth(state: SimState, world: World, side: Side, target: BaseState): number {
   if (world.data.bases[target.id]?.canal) return Infinity
   const aircraft = fieldsInUse(state, side).find(field => field.base.id === target.id)?.aircraft ?? 0
-  return worthAshore(aircraft) + state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === target.id ? worthOf(group.types) : 0), 0)
+  return worthAshore(aircraft) + merchantsWorth(state, side, target.id) + state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === target.id ? worthOf(group.types) : 0), 0)
 }
 
-/** What the heavy ships believed to lie in an enemy harbour are worth, a guess for less the older it is. */
-const shipsIn = (state: SimState, side: Side, base: BaseState): number => state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === base.id ? worthOf(group.types) * believedShare(state, group) : 0), 0)
+/** What the heavy ships and merchantmen believed to lie in an enemy harbour are worth, a guess for less the older it is. */
+const shipsIn = (state: SimState, side: Side, base: BaseState): number => merchantsWorth(state, side, base.id) + state.estimates[side].groups.reduce((sum, group) => sum + (group.baseId === base.id ? worthOf(group.types) * believedShare(state, group) : 0), 0)
 
 /**
  * A raid on the enemy's fleet in harbour, by all the carriers of a port that has a group of them or more. An aircraft looks
@@ -1869,6 +1869,7 @@ export function hourOfMissions(state: SimState, world: World): void {
           continue
         }
         mission.struck = day
+        if (what === 'airfield') mission.field = day
         strike(state, world, taskForce, target.id, distanceNmi(taskForce.position, record.position), what)
       }
       continue
