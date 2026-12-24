@@ -208,6 +208,15 @@ describe('how the player left the chart and the clock', () => {
     expect(store.left).toEqual([{ chart: place, compression: 3600 }])
   })
 
+  it('keeps the speed chosen, not the one a watched strike holds it to', () => {
+    start()
+    send({ type: 'time', compression: 3600 })
+    send({ type: 'time', limit: 10 })
+    order()
+    send({ type: 'autosave' })
+    expect(store.left.at(-1)).toMatchObject({ compression: 3600 })
+  })
+
   it('is what a loaded war opens at, stopped, and is not carried to a new one', async () => {
     start()
     send({ type: 'time', compression: 14400 })
