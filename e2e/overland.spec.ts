@@ -7,7 +7,8 @@ import type { Position } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { startMarch } from '../src/sim/land/march.ts'
 import { placeOf, pocketOf, shipStopped } from '../src/sim/land/roads.ts'
-import { project } from '../src/ui/chart/projection.ts'
+import { clearPart, middleOf } from '../src/ui/chart/clearPart.ts'
+import { cameraPlacing, project } from '../src/ui/chart/projection.ts'
 import { loadWar } from './support/loadWar.ts'
 
 /** With SHOTS set to a folder, the test leaves pictures there. */
@@ -67,11 +68,16 @@ function malaya(): { state: SimState; army: Position } {
   return { state, army: placeOf(world.data, ours!) }
 }
 
-/** Where a place is on the page, with the chart centred on another. */
+/** Where a place is on the page, with the chart just sent to another: that one is in the middle of what the list and the panel leave clear. */
 async function pagePoint(page: Page, centre: Position, position: Position, globe: boolean): Promise<{ x: number; y: number }> {
   const box = (await page.locator('canvas.chart-canvas').boundingBox())!
   const scale = Number((await page.locator('.chart-zoom').innerText()).replace(/[^\d.]/g, ''))
-  const point = project({ camera: { ...centre, scale }, size: { width: box.width, height: box.height }, blend: globe ? 1 : 0 }, position)!
+  const size = { width: box.width, height: box.height }
+  const list = await page.locator('canvas.chart-canvas').evaluate(canvas => Number.parseFloat(getComputedStyle(canvas).getPropertyValue('--forces-over')) || 0)
+  const panel = (await page.locator('.panel.framed').boundingBox())!.x - box.x
+  const middle = middleOf(clearPart(size, { list, panel: { left: panel, top: 0, right: size.width, bottom: size.height }, foot: [] }))
+  const camera = cameraPlacing({ ...centre, scale }, size, globe, centre, middle.x, middle.y)
+  const point = project({ camera, size, blend: globe ? 1 : 0 }, position)!
   return { x: box.x + point.x, y: box.y + point.y }
 }
 
@@ -118,10 +124,12 @@ test('men march by road from a base, and an army on the road is picked on the ch
     await shoot(page, `quiet-${projection.toLowerCase()}`)
   }
 
-  // The army is picked on the globe first, then on the flat chart, with the chart centred on Singapore.
+  // The army is picked on the globe first, then on the flat chart, with the chart sent to Singapore.
   for (const [projection, globe] of [['Globe', true], ['Mercator', false]] as const) {
     await page.getByRole('button', { name: projection }).click()
     await page.waitForTimeout(1500)
+    // From out of sight of it, so the chart is sent there: a place in sight is left where it is.
+    await garrisonOf('Pearl Harbor')
     await garrisonOf('Singapore')
     await page.waitForTimeout(600)
     await shoot(page, `roads-${projection.toLowerCase()}`)
@@ -147,7 +155,7 @@ test('men march by road from a base, and an army on the road is picked on the ch
   const penang = await pagePoint(page, world.data.bases['singapore']!.position, world.data.bases['penang']!.position, false)
   await page.mouse.click(penang.x, penang.y)
   await expect(base.getByRole('heading', { level: 2 })).toContainText('Penang')
-  await expect(base).toContainText(/Garrison believed 1[\d,]+ men \(from patrols by road, /)
+  await expect(base).toContainText(/The enemy at Penang: about 1[\d,]+ men \(from patrols by road, /)
   await expect(base.getByRole('heading', { name: 'From the air' })).toBeVisible()
   await expect(base.getByRole('button', { name: 'March back' }).and(base.locator(':enabled'))).toHaveCount(1)
   await shoot(page, 'enemy-base-top')

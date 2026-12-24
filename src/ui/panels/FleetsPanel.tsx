@@ -9,6 +9,7 @@ import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
 import type { AdmiralsPanelProps } from './AdmiralsPanel.tsx'
 import { OrdersFields } from './OrdersFields.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
+import { forceTitle } from './ShipList.tsx'
 import { RANK_LABELS, day, flagLine, shortDay, statusLabel } from './admiralLabels.ts'
 
 /** The names offered for a new fleet: those the war's fleets had (`doc/admirals.md`, "Fleets"). One per line, in name order. */
@@ -175,7 +176,7 @@ function FleetCommandTab(props: AdmiralsPanelProps & { fleet: FleetView }) {
           <span>Flag</span>
           <select value={place} onChange={event => setPlace(event.target.value)}>
             <option value="">In its heaviest ship at sea</option>
-            {forces.map(each => <option key={each.id} value={`force ${each.id}`}>With {each.name}</option>)}
+            {forces.map(each => <option key={each.id} value={`force ${each.id}`}>With {forceTitle(each)}</option>)}
             {props.bases.map(each => <option key={each.id} value={`base ${each.id}`}>Ashore at {each.name}</option>)}
           </select>
         </label>
@@ -236,7 +237,7 @@ function FleetCommandTab(props: AdmiralsPanelProps & { fleet: FleetView }) {
 /** The side's task forces, by name, each ticked where it is in the fleet: a row is the same size either way. */
 function FleetForces(props: AdmiralsPanelProps & { fleet: FleetView }) {
   const { fleet } = props
-  const forces = props.taskForces.filter((each: TaskForceView) => !each.convoy && !each.ships.every(ship => ship.type === 'submarine')).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+  const forces = props.taskForces.filter((each: TaskForceView) => !each.convoy && !each.ships.every(ship => ship.type === 'submarine')).sort((a, b) => forceTitle(a).localeCompare(forceTitle(b), 'en', { numeric: true }))
   return (
     <section aria-label="Task forces">
       <h3>Task forces at sea</h3>
@@ -248,7 +249,7 @@ function FleetForces(props: AdmiralsPanelProps & { fleet: FleetView }) {
             <li key={taskForce.id} className="fleet-force">
               <label>
                 <input type="checkbox" checked={taskForce.fleet?.id === fleet.id} onChange={event => props.onCommand({ type: 'SetTaskForceFleet', taskForceId: taskForce.id, fleetId: event.target.checked ? fleet.id : null })} />
-                <span className="fleet-force-name">{taskForce.name}</span>
+                <span className="fleet-force-name">{forceTitle(taskForce)}</span>
               </label>
               <button type="button" className="link" onClick={() => props.onTaskForce(taskForce.id)}>Go to</button>
               <span className="fleet-force-note">{count(taskForce.ships.length, 'ship')}, {taskForce.commander?.title ?? 'no flag officer'}{elsewhere ? `, in ${elsewhere}` : ''}</span>

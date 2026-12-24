@@ -311,7 +311,7 @@ function figures(detail: ShipDetail): PanelTile[] {
     { label: 'Trim', value: Math.abs(detail.trimM) < 0.1 ? 'Level' : `${Math.abs(detail.trimM).toFixed(1)} m`, ...(Math.abs(detail.trimM) >= 0.1 && { note: `by the ${detail.trimM > 0 ? 'bow' : 'stern'}` }) },
     { label: 'Buoyancy', value: `${buoyancy}%`, note: 'in reserve' },
     { label: 'Water aboard', value: `${Math.round(detail.floodTons).toLocaleString('en-GB')} tons` },
-    { label: 'Hits', value: `${detail.shellHits} shell`, note: `${detail.torpedoHits} torpedo` },
+    { label: 'Hits', value: `${detail.shellHits} shell`, note: `${detail.bombHits} bomb, ${detail.torpedoHits} torpedo` },
     { label: 'Casualties', value: detail.crewLost.toLocaleString('en-GB'), note: `of ${detail.crew.toLocaleString('en-GB')}` },
     { label: 'Best speed', value: `${Math.round(detail.condition.maxSpeedKnots)} knots` },
   ]

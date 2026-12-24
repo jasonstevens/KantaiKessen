@@ -174,7 +174,7 @@ describe('a base being fought for', () => {
     const unit = baseOf(state, 'guadalcanal').garrison[0]!.unitId
     const transport = state.ships.find(ship => ship.side === 'allies' && ship.base !== undefined && (classOf(world.data, ship.id)?.type === 'destroyer'))!
     delete transport.base
-    const force = { id: state.nextId++, side: 'allies' as const, name: 'Relief', position: { ...world.data.bases.guadalcanal!.position }, heading: 0, speedKnots: 0, route: [], formation: 'column' as const, shipIds: [transport.id], outOfFuel: false, staff: true, mission: { kind: 'reinforce' as const, base: 'guadalcanal', home: 'brisbane' }, cargo: { oilTons: 0, suppliesTons: 0, troops: [{ unitId: unit, men: 150 }], capacity: { oilTons: 0, suppliesTons: 30, troops: 150 } } }
+    const force = { id: state.nextId++, side: 'allies' as const, name: 'Relief', position: { ...world.data.bases.guadalcanal!.position }, heading: 0, speedKnots: 0, route: [], formation: 'column' as const, shipIds: [transport.id], outOfFuel: false, staff: true, mission: { kind: 'reinforce' as const, base: 'guadalcanal', home: 'brisbane' }, cargo: { oilTons: 0, suppliesTons: 0, troops: [{ unitId: unit, men: 150 }], capacity: { oilTons: 0, suppliesTons: 30, troops: 150, warshipTroops: 150 } } }
     transport.taskForceId = force.id
     transport.fuelTons = classOf(world.data, transport.id)!.fuel.tons
     state.taskForces.push(force as unknown as SimState['taskForces'][number])

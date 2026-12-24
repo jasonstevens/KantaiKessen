@@ -1,11 +1,13 @@
 import type { Loading } from '../../sim/logistics/convoy.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import { tip } from '../help/tip.ts'
+import type { LoadingRoom } from './loadingRoom.ts'
 
 interface BaseLoadingProps {
   base: BaseView
   flotillas: readonly FlotillaView[]
   loading: Loading
+  room: LoadingRoom
   onChange: (loading: Loading) => void
 }
 
@@ -21,14 +23,14 @@ function carrying(shipping: BaseView['shipping'][number]): string {
 }
 
 /** What a task force forming at a base takes with it: merchant ships, small craft, oil, supplies and troops. */
-export function BaseLoading({ base, flotillas, loading, onChange }: BaseLoadingProps) {
+export function BaseLoading({ base, flotillas, loading, room, onChange }: BaseLoadingProps) {
   const toggle = <T,>(list: readonly T[] | undefined, item: T, on: boolean): T[] => (on ? [...(list ?? []), item] : (list ?? []).filter(each => each !== item))
   return (
     <fieldset className="loading">
       <legend>Merchant ships and cargo</legend>
       {base.shipping.map(shipping => (
         <label className="field" key={shipping.classId} {...tip(carrying(shipping))}>
-          <span>{shipping.name} (of {shipping.count})</span>
+          <span>{shipping.name} (of {shipping.count}){shipping.troops > 0 && <small>{shipping.troops.toLocaleString('en-GB')} men each</small>}</span>
           <input
             type="number"
             min={0}
@@ -53,13 +55,14 @@ export function BaseLoading({ base, flotillas, loading, onChange }: BaseLoadingP
           <span>{troops.name} ({troops.men.toLocaleString('en-GB')} men)</span>
         </label>
       ))}
+      {base.garrison.length > 0 && <p className={room.over > 0 ? 'loading-room warning' : 'loading-room'} role="status">{room.says}</p>}
       {flotillas.map(flotilla => (
         <label className="check" key={flotilla.id}>
           <input type="checkbox" checked={loading.flotillas?.includes(flotilla.id) ?? false} onChange={event => onChange({ ...loading, flotillas: toggle(loading.flotillas, flotilla.id, event.target.checked) })} />
           <span>{flotilla.name} ({flotilla.count} {flotilla.craftName})</span>
         </label>
       ))}
-      <p className="hint">Cargo is loaded up to what the ships can carry and the base has. Oil goes in tankers and oilers, supplies in cargo ships and transports, troops in transports. Destroyers and light cruisers sailing with none of these take 30 or 60 tons of supplies and 150 or 300 men each, and leave their torpedo reloads ashore when they carry supplies.</p>
+      <p className="hint">Cargo is loaded up to what the ships can carry and the base has. Oil goes in tankers and oilers, supplies in cargo ships and transports, troops in transports. A destroyer takes 150 men as well, and a light cruiser 300. Where none of those ships sails with them they also take 30 or 60 tons of supplies each, and leave their torpedo reloads ashore for it.</p>
     </fieldset>
   )
 }

@@ -557,7 +557,9 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
   some of which name a set or the light guns.
 - DANFS, on history.navy.mil, read through the Internet Archive for about 60 ships.
 - The Office of Naval Intelligence's Combat Narratives (ibiblio.org/hyperwar): which ships had SG at Cape Esperance, off
-  Guadalcanal on 12-13 November 1942 and at Tassafaronga.
+  Guadalcanal on 12-13 November 1942 and at Tassafaronga. Those of the Java Sea, Savo Island, Cape Esperance, Guadalcanal
+  and Tassafaronga, and the Naval War College's analysis of Savo Island there, were read on 24 December 2026 for what
+  ships in action believed they had sunk (`theatre-staff-design.md`, 3.1).
 - G. B. Mason's service histories again, for the Type 271, 273 and 284.
 - combinedfleet.com again, for the losses.
 

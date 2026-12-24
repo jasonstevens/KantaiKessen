@@ -39,3 +39,11 @@ export function formatDuration(seconds: number): string {
   const daysText = `${days} ${days === 1 ? 'day' : 'days'}`
   return rest === 0 ? daysText : `${daysText} ${hoursText}`
 }
+
+/** How long ago, briefly: "25 min", "7 h", "3 d". */
+export function contactAge(seconds: number): string {
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 60) return `${minutes} min`
+  const hours = Math.round(minutes / 60)
+  return hours < 48 ? `${hours} h` : `${Math.round(hours / 24)} d`
+}

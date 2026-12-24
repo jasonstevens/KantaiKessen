@@ -1,3 +1,4 @@
+import { beingTakenOff } from '../land/takeOff.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
 import { type Road, isOpen, roadBetween, roadsFrom, seesMarch } from '../land/roads.ts'
@@ -244,7 +245,7 @@ function advance(state: SimState, world: World, side: Side): void {
   const goneOnFrom = new Set<string>()
   for (const { base: aim, due } of wanted) {
     const roads = roadsFrom(world.data, aim.id).filter(road => baseOf(state, road.to)?.side === side)
-    if (roads.length === 0 || (aim.ashore?.side === side && aim.ashore.takeOff)) continue
+    if (roads.length === 0 || (aim.ashore?.side === side && aim.ashore.takeOff) || beingTakenOff(state, side, aim.id)) continue
     const believed = believedAt(state, world, side, aim)
     const ahead = bySea(state, world, side, aim.id) + (aim.ashore?.side === side ? worth(world, aim.ashore.troops) : 0) + boundByRoad(state, side, aim.id).reduce((sum, march) => sum + worth(world, march.troops), 0)
     const chased = aim.refuge !== undefined && state.time - aim.refuge < FOLLOWED_SECONDS

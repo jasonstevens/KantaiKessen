@@ -3,12 +3,13 @@ import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import { portNow } from '../data/ports.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
-import { shipCalled, shipStopped } from '../land/roads.ts'
+import { shipStopped } from '../land/roads.ts'
+import { beingTakenOff, draw, embark } from '../land/takeOff.ts'
 import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, addTroops, capacityOf, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
-import type { BaseState, SimState, Troops, World } from '../state.ts'
+import type { BaseState, SimState, World } from '../state.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { facing } from './ashore.ts'
@@ -42,8 +43,6 @@ const MET_RUNS = 2
 const MET_NMI = 30
 const DRUM_KNOTS = 12
 const DRUM_RECOVERED = 0.2
-/** Men taken aboard from a beach in an hour, as many as are put ashore. */
-const MEN_PER_HOUR = 600
 /** One run to a base in a night. */
 const BETWEEN_RUNS_SECONDS = 18 * 3600
 const RUNNERS: ReadonlySet<ShipType> = new Set(['destroyer', 'lightCruiser'])
@@ -59,18 +58,6 @@ export function wantsAt(state: SimState, world: World, side: Side, base: BaseSta
   return { men: Math.max(0, first, Math.ceil(wanted - strengthOf(world.data, own))), stores: Math.max(0, menOf(own) * TONS_PER_MAN_DAY * STORES_DAYS - stock) }
 }
 
-/** The men for a run out of a garrison's spare: whole formations' shares, the largest first. */
-function draw(garrison: readonly Troops[], men: number): Troops[] {
-  const drawn: Troops[] = []
-  let left = men
-  for (const each of [...garrison].sort((a, b) => b.men - a.men || a.unitId.localeCompare(b.unitId))) {
-    const going = Math.min(left, each.men)
-    if (going > 0) drawn.push({ unitId: each.unitId, men: going })
-    left -= going
-  }
-  return drawn
-}
-
 /** Sends a run to a contested base if this is the hour to sail for the night to come. */
 export function runTonight(state: SimState, world: World, contest: Contest): void {
   const { side } = contest
@@ -79,7 +66,7 @@ export function runTonight(state: SimState, world: World, contest: Contest): voi
   const staging = state.bases.find(each => each.id === contest.staging && each.side === side && !foughtFor(each))
   const at = data.bases[contest.base]?.position
   const from = contest.staging !== undefined ? data.bases[contest.staging]?.position : undefined
-  if (!contest.runs || !base || !staging || !at || !from || (contest.lastRun !== undefined && state.time - contest.lastRun < BETWEEN_RUNS_SECONDS)) return
+  if (!contest.runs || !base || !staging || !at || !from || beingTakenOff(state, side, base.id) || (contest.lastRun !== undefined && state.time - contest.lastRun < BETWEEN_RUNS_SECONDS)) return
   const off = base.ashore?.side === side && base.ashore.takeOff === true
   const wants = wantsAt(state, world, side, base, contest.first)
   const drums = (contest.met ?? 0) >= MET_RUNS
@@ -208,27 +195,10 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
   goTo(world, taskForce, homeAt, ALONGSIDE_NMI, knots)
 }
 
-/** An hour's boats bring men off a beach to the ships lying there. */
-function embark(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
-  const ashore = base.ashore
-  if (!ashore) return
-  const capacity = capacityOf(state, world.data, taskForce)
-  const cargo = (taskForce.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity })
-  const going = draw(ashore.troops, Math.min(MEN_PER_HOUR, capacity.troops - menOf(cargo.troops)))
-  for (const each of ashore.troops) each.men -= going.find(other => other.unitId === each.unitId)?.men ?? 0
-  ashore.troops = ashore.troops.filter(each => each.men > 0)
-  addTroops(cargo.troops, going)
-  if (menOf(going) > 0) shipCalled(state, base, taskForce.side)
-  if (ashore.troops.length > 0) return
-  // The last are off: there is no one left to fight.
-  delete base.ashore
-  delete base.defence
-}
-
 /** Whether men or stores are to go in to a base by night: the enemy holds the day, and there is something to carry. */
 function runsWanted(state: SimState, world: World, contest: Contest): boolean {
   const base = state.bases.find(each => each.id === contest.base)
-  if (!base || dayAir(state, world, contest.side, contest.base) !== 'theirs') return false
+  if (!base || beingTakenOff(state, contest.side, contest.base) || dayAir(state, world, contest.side, contest.base) !== 'theirs') return false
   if (base.ashore?.side === contest.side && base.ashore.takeOff) return true
   if (base.side !== contest.side && base.ashore?.side !== contest.side && contest.first === undefined) return false
   const wants = wantsAt(state, world, contest.side, base, contest.first)

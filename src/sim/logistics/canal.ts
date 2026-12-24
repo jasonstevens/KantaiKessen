@@ -2,7 +2,7 @@ import { formatTime, SECONDS_PER_DAY as DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
-import { homeKey } from '../air/squadrons.ts'
+import { staffTakes } from '../air/squadrons.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Mission, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
@@ -34,20 +34,13 @@ const LEFT_WITHIN_NMI = 20
 
 /**
  * A force put under the staff, as the theatre's staff orders one (`ai/theatre.ts`'s `order`, which this module can't
- * import: the theatre's staff imports it): its mission, the player told, and a carrier's aircraft under the staff too.
+ * import: the theatre's staff imports it): its mission, the player told, and its aircraft under the staff too.
  */
-function order(state: SimState, world: World, taskForce: TaskForce, mission: Mission, detail: string): void {
+function order(state: SimState, taskForce: TaskForce, mission: Mission, detail: string): void {
   taskForce.mission = mission
-  taskForce.staff = true
+  staffTakes(state, taskForce)
   if (taskForce.side !== state.human) return
   tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail, staff: true })
-  for (const id of taskForce.shipIds) {
-    if (!classOf(world.data, id)?.aircraft.flightDeck) continue
-    const key = homeKey({ shipId: id })
-    const kept = state.airOrders.find(candidate => homeKey(candidate.home) === key)
-    if (kept) kept.staff = true
-    else state.airOrders.push({ home: { shipId: id }, cap: 0, staff: true })
-  }
 }
 
 /** The base holding the canal's locks, by the data. */
@@ -194,7 +187,7 @@ export function hourOfCanal(state: SimState, world: World): ShipState[] {
     const target = key.slice(key.indexOf(' ') + 1)
     const at = data.bases[target]?.position
     if (!at) continue
-    order(state, world, taskForce, { kind: 'retire', base: target }, `The staff is bringing ${taskForce.name} on to ${data.bases[target]?.name ?? target}.`)
+    order(state, taskForce, { kind: 'retire', base: target }, `The staff is bringing ${taskForce.name} on to ${data.bases[target]?.name ?? target}.`)
     sailTo(world, taskForce, at)
   }
   return came
@@ -215,7 +208,7 @@ export function recallByCanal(state: SimState, world: World, ship: ShipState): b
     if (choice === 'come') return false
     if (choice === 'horn') {
       const taskForce = newTaskForce(state, world, ship.side, `${data.ships[ship.id]?.name ?? ship.id}, recalled`, data.bases[canal]?.position ?? HORN_EDGE, 0, [ship])
-      order(state, world, taskForce, { kind: 'leave', at: { ...HORN_EDGE }, by: 'round Cape Horn' }, `The staff is sending ${taskForce.name} home round Cape Horn: the Panama Canal is shut.`)
+      order(state, taskForce, { kind: 'leave', at: { ...HORN_EDGE }, by: 'round Cape Horn' }, `The staff is sending ${taskForce.name} home round Cape Horn: the Panama Canal is shut.`)
       sailTo(world, taskForce, HORN_EDGE)
     }
     return true
@@ -223,7 +216,7 @@ export function recallByCanal(state: SimState, world: World, ship: ShipState): b
   const at = data.bases[canal]?.position
   if (!at) return false
   const taskForce = newTaskForce(state, world, ship.side, `${data.ships[ship.id]?.name ?? ship.id}, recalled`, data.bases[ship.base]?.position ?? at, 0, [ship])
-  order(state, world, taskForce, { kind: 'retire', base: canal }, `The staff is sending ${taskForce.name} to ${data.bases[canal]?.name ?? canal}, for the Panama Canal.`)
+  order(state, taskForce, { kind: 'retire', base: canal }, `The staff is sending ${taskForce.name} to ${data.bases[canal]?.name ?? canal}, for the Panama Canal.`)
   sailTo(world, taskForce, at)
   return true
 }

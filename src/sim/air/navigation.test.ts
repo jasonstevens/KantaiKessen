@@ -167,7 +167,7 @@ describe('a strike on its way out', () => {
     expect(distanceNmi(legs[3]!, legs[4]!)).toBeCloseTo(60, 0)
     expect(distanceNmi(legs[7]!, legs[8]!)).toBeCloseTo(120, 0)
     until(state, () => strike.phase === 'returning', 8)
-    expect(state.messages.find(message => message.kind === 'strikeMissed')?.detail).toMatch(/^Its fuel turned it home before its hunt was done, \d+ miles into it\.|^It hunted round where they should have been, \d+ miles in all/)
+    expect(state.messages.find(message => message.kind === 'strikeMissed')?.detail).toMatch(/^Its fuel turned it home before its hunt was done, \d+ nautical miles into it\.|^It hunted round where they should have been, \d+ nautical miles in all/)
     expect(strike.hunted).toBeGreaterThan(90)
   })
 

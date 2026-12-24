@@ -2818,6 +2818,42 @@ Both sides together, war by war:
   ever left a port under his aircraft, and with none but such ports in reach none left one that was falling.
 - The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,248 s before, 3,043 after; June 4,212 and 4,347.
 
+### Convoys loaded for the room there will be, and the playability changes over four Junes (24 December 2026)
+
+Wars of 120 days, on the code before local main was merged in: 8 December 1941, seeds 1 and 2; 8 June 1942, seeds 1 to 4. Staff convoys
+only, but for the last row; each figure is the mean of a war's.
+
+| | December, Allies: before, after | Japan | June, Allies | Japan |
+| --- | --- | --- | --- | --- |
+| Convoys sent | 82, 96 | 203, 225 | 105, 113 | 100, 114 |
+| Merchant ships in them | 117, 111 | 274, 262 | 134, 122 | 128, 133 |
+| Of 7,000 tons or more of stores | 67, 53 | 127, 89 | 96, 70 | 44, 39 |
+| Merchant ships at sea on a day | 14.9, 12.5 | 35.6, 31.6 | 18.8, 12.6 | 15.4, 16.0 |
+| Thousand tons loaded | 899, 439 | 2,470, 1,241 | 1,221, 474 | 1,007, 407 |
+| Thousand tons brought home again | 268, 12 | 568, 43 | 521, 5 | 262, 3 |
+| Days of stores at bases with 500 men or more, home ports left out | 113, 112 | 103, 103 | 109, 109 | 112, 111 |
+| Of their days, with under 14 days' stores | 2.5%, 3.1% | 2.0%, 2.0% | 0.7%, 0.4% | 0.0%, 0.1% |
+| And with under 500 tons of oil | 0.3%, 1.2% | 1.0%, 1.4% | 0.3%, 0.3% | 0.2%, 0.3% |
+| Thousand tons the home trade loaded | | 6,103, 6,250 | | 8,567, 8,572 |
+
+- The bases are as well off on half the tonnage or less: the rest had gone out and come home, or, as oil, been lost over the tanks. Days of stores
+  are counted to 120 at the most.
+- The Allies' bases short in December are mostly Bataan, Corregidor and Cagayan, which the enemy was attacking.
+- What the ships freed did beside was not measured further than the home trade's tons, which hardly moved.
+
+**The score of the script's judge (Japan's, day 120)**, for the first group of playability changes (claims, landings, the fight ashore, abandoned carriers), then with
+what ships in action believe, then with the convoys too:
+
+| | December 1 | 2 | June 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before them | -30 | -36 | -26 | -44 | -21 | -11 |
+| First group | -31 | -29 | -17 | -15 | -47 | +7 |
+| And beliefs | +8 | -12 | -9 | -25 | -13 | -23 |
+| And convoys | -38 | -31 | -17 | -7 | -18 | -21 |
+
+The first two Junes had both moved Japan's way. The next two moved one each way, so that isn't a trend: a war swings by 25 on any change. Nor is
+December's fall with the convoys shown to be one, on two seeds.
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:

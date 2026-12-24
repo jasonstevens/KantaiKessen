@@ -298,8 +298,10 @@ describe('a raid on ships in harbour as it goes in', () => {
     const torpedoes = runs.reduce((sum, run) => sum + (run.claimedTorpedoes ?? 0), 0)
     const bombs = runs.reduce((sum, run) => sum + run.claimed, 0) - torpedoes
     const report = state.messages.find(message => message.kind === 'strikeAttacked')!.detail!
-    if (bombs > 0) expect(report).toContain(`${bombs} bomb hit`)
-    if (torpedoes > 0) expect(report).toContain(`${torpedoes} torpedo hit`)
+    // Told type by type of the ships attacked.
+    const told = (what: string): number => [...(report ?? '').matchAll(new RegExp(`(\\d+) ${what} hit`, 'g'))].reduce((sum, match) => sum + Number(match[1]), 0)
+    expect(told('bomb')).toBe(bombs)
+    expect(told('torpedo')).toBe(torpedoes)
   })
 })
 

@@ -11,7 +11,7 @@ function named(taskForce: TaskForceView): string {
 }
 
 const clock = (time: number): string => `${formatTime(time).split(', ')[1]} GMT`
-const nmi = (miles: number): string => `${Math.round(miles)} nmi`
+const nmi = (miles: number): string => `${Math.round(miles).toLocaleString('en-GB')} nmi`
 /** A length of time to the five minutes, to the hour where it is many, or in days. */
 function about(seconds: number): string {
   const minutes = Math.round(seconds / 300) * 5
@@ -59,7 +59,7 @@ export function disabledShipChoices(taskForce: TaskForceView): DisabledShipChoic
   const noTow = inTow ? 'She is in tow for port.' : disabled.scuttleAt !== undefined ? outlook.refused.standBy : towable ? undefined : tow && 'refused' in tow ? tow.refused : 'No ship near enough can tow her.'
   return [
     choice('tow', outlook.tow ? `${about(outlook.tow.seconds)} to ${outlook.tow.port}` : `${towable?.knots ?? 0} knots`, `${towable?.by ?? 'A ship'} at ${towable?.knots ?? 0} knots${outlook.tow ? `: ${nmi(outlook.tow.nmi)} to ${outlook.tow.port}, about ${about(outlook.tow.seconds)}` : ', with no port known to make for'}.${risk(outlook.tow?.seconds ?? Infinity)}`, noTow),
-    choice('standBy', '6 h', `${inTow ? 'The tow is cast off. ' : ''}${taskForce.shipIds.length > 1 ? 'Hoses and pumps are passed to her.' : 'Her own people fight her damage.'} Asked again in 6 h.${risk(6 * 3600)}`, outlook.refused.standBy),
+    choice('standBy', '', `${inTow ? 'The tow is cast off. ' : ''}${taskForce.shipIds.length > 1 ? 'Hoses and pumps are passed to her.' : 'Her own people fight her damage.'} You are asked again only if something changes.${risk(6 * 3600)}`, outlook.refused.standBy),
     choice('scuttle', sink ? `${AMMUNITION[sink.means](sink.count)}, ${about(sink.seconds)}` : '', sink ? `${sink.means === 'torpedoes' ? `Up to ${AMMUNITION.torpedoes(sink.count)} of ${sink.ready}` : sink.means === 'guns' ? `Up to ${AMMUNITION.guns(sink.count)}` : 'Her sea valves are opened'}, about ${about(sink.seconds)}. She may not sink: that is known an hour after.${risk(sink.seconds)}` : '', outlook.refused.scuttle),
     choice('leave', outlook.leaveSeconds > 0 ? about(outlook.leaveSeconds) : 'at once', `${outlook.leaveSeconds > 0 ? `${about(outlook.leaveSeconds)} to take off her men, then she drifts` : 'At once: she drifts'}. The enemy may find her, or we may go back.${outlook.leaveSeconds > 0 ? risk(outlook.leaveSeconds) : ''}`, outlook.refused.leave),
   ]
@@ -79,7 +79,7 @@ function standing(taskForce: TaskForceView): string {
   if (disabled.leaveAt !== undefined) return `Her men are being taken off. She will be left about ${clock(disabled.leaveAt)}.`
   const still = now?.failed ? 'She will not sink. ' : ''
   if (disabled.choice === 'tow') return 'She is in tow for port.'
-  if (disabled.choice === 'standBy') return `${still}Standing by her: the question comes again about ${clock(disabled.deadline)}.`
+  if (disabled.choice === 'standBy') return `${still}Standing by her. You will be asked again if a tow can be had, the enemy is nearer or she is hit.`
   return `${still}${disabled.told ? `Unanswered by ${clock(disabled.deadline)}, the staff will decide.` : 'Her force has just been told.'}`
 }
 

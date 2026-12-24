@@ -1,21 +1,25 @@
 import { useEffect, useState } from 'react'
 import { type SaveSummary, listSaves } from '../../worker/saves.ts'
 import { tip, whyTip } from '../help/tip.ts'
+import { useCloseKey } from '../help/useCloseKey.ts'
 
 interface SaveDialogProps {
+  /** The name this war was last saved or loaded under, offered again. */
+  offered: string | undefined
   onSave: (name: string) => Promise<void>
   /** Hands the player a file of the war as it is now, under a name. */
   onToFile: (name: string) => Promise<void>
   onClose: () => void
 }
 
-export function SaveDialog({ onSave, onToFile, onClose }: SaveDialogProps) {
-  const [name, setName] = useState('')
+export function SaveDialog({ offered, onSave, onToFile, onClose }: SaveDialogProps) {
+  const [name, setName] = useState(offered ?? '')
   const [saves, setSaves] = useState<SaveSummary[]>([])
   /** The name the player has been asked about replacing. */
   const [asked, setAsked] = useState<string>()
   const [error, setError] = useState<string>()
 
+  useCloseKey(onClose)
   useEffect(() => {
     let cancelled = false
     listSaves().then(list => {
@@ -62,6 +66,8 @@ export function SaveDialog({ onSave, onToFile, onClose }: SaveDialogProps) {
             autoFocus
             required
             value={name}
+            // The name offered is replaced by the first letter typed.
+            onFocus={event => event.target.select()}
             onChange={event => {
               setName(event.target.value)
               setAsked(undefined)

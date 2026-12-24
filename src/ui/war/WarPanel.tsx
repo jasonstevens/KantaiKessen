@@ -60,6 +60,7 @@ export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanel
           <CompareRow of="The enemy holds" now={basesHeld(war.enemy)} then={basesHeld(war.enemyInHistory)} />
         </tbody>
       </table>
+      <p className="hint">Losses and prisoners, yours and history's, are counted since this war began, on {formatTime(startTime).split(',')[0]}.</p>
       <table className="war-table">
         <CompareHead of="Your ships lost" />
         <tbody>

@@ -3,6 +3,7 @@ import type { Command } from '../../sim/command.ts'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { DryShipChoice } from '../../sim/unit/taskForce.ts'
 import type { TaskForceView } from '../../sim/view.ts'
+import { distanceNmi } from '../../sim/world/geometry.ts'
 import { formatNmi, formatPosition } from '../format.ts'
 import { shipTitle } from './ShipList.tsx'
 
@@ -45,6 +46,8 @@ export function TaskForceFuel({ part, taskForce, taskForces, onCommand }: TaskFo
   if (part === 'card') {
     const decision = taskForce.dryShip
     const note = taskForce.fuelling
+    // The note is an hour's: one that has stopped since is not told to slow.
+    const stopped = taskForce.route.length === 0 && !taskForce.intoWind && !taskForce.keepingClear
     return (
       <>
         {decision && (
@@ -74,11 +77,11 @@ export function TaskForceFuel({ part, taskForce, taskForces, onCommand }: TaskFo
           </div>
         )}
         {note && (note.tookTons > 0 || note.gaveTons > 0 || note.held) && (
-          <p className={note.held ? 'warning' : 'hint'}>
+          <p className={note.held && !(note.held === 'speed' && stopped) ? 'warning' : 'hint'}>
             {note.tookTons > 0 && `Fuelling at sea: ${Math.round(note.tookTons)} tons this hour${note.from ? ` from ${note.from}` : ''}. `}
             {note.gaveTons > 0 && note.tookTons === 0 && `Giving oil at sea: ${Math.round(note.gaveTons)} tons this hour. `}
             {note.held === 'sea' && `No fuelling at sea in this weather: wind ${note.windKnots ?? '?'} knots, sea state ${note.seaState ?? '?'}.`}
-            {note.held === 'speed' && 'No fuelling at sea at this speed: slow to 12 knots or less for a big ship to fuel a small one, 14 knots from an oiler.'}
+            {note.held === 'speed' && (stopped ? 'Stopped: fuelling at sea can begin within the hour.' : 'No fuelling at sea at this speed: slow to 12 knots or less for a big ship to fuel a small one, 14 knots from an oiler.')}
             {note.held === 'action' && 'No fuelling at sea while in action.'}
           </p>
         )}
@@ -88,6 +91,8 @@ export function TaskForceFuel({ part, taskForce, taskForces, onCommand }: TaskFo
 
   const fuel = taskForce.fuel
   const oilers = taskForces.filter(each => each.id !== id && each.oilerForce && each.atBase === undefined)
+    .map(each => ({ ...each, nmi: distanceNmi(taskForce.position, each.position) }))
+    .sort((a, b) => a.nmi - b.nmi || a.id - b.id)
   const chosen = oilers.find(each => each.id === meetId) ?? oilers[0]
   const destination = taskForce.route.at(-1)
   return (
@@ -101,7 +106,7 @@ export function TaskForceFuel({ part, taskForce, taskForces, onCommand }: TaskFo
             )}
             {fuel.proposal && !meeting && (
               <button type="button" className="primary" onClick={() => onCommand({ type: 'Rendezvous', taskForceId: id, ...(fuel.proposal!.withId !== undefined && { withId: fuel.proposal!.withId }), ...(fuel.proposal!.fromBase !== undefined && { fromBase: fuel.proposal!.fromBase }) })}>
-                {fuel.proposal.withId !== undefined ? `Meet ${fuel.proposal.name} for oil` : `Send an oiler from ${fuel.proposal.name}`}
+                {fuel.proposal.withId !== undefined ? `Meet ${fuel.proposal.name} for oil` : `Send ${fuel.proposal.name}`}
               </button>
             )}
           </div>
@@ -112,7 +117,7 @@ export function TaskForceFuel({ part, taskForce, taskForces, onCommand }: TaskFo
           <label className="field">
             <span>Meet for oil</span>
             <select value={chosen.id} onChange={event => setMeetId(Number(event.target.value))}>
-              {oilers.map(each => <option key={each.id} value={each.id}>{each.name}</option>)}
+              {oilers.map(each => <option key={each.id} value={each.id}>{each.name} ({formatNmi(each.nmi)})</option>)}
             </select>
           </label>
           <button type="button" onClick={() => onCommand({ type: 'Rendezvous', taskForceId: id, withId: chosen.id })}>Meet</button>

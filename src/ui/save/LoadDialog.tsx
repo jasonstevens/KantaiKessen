@@ -1,3 +1,4 @@
+import { useCloseKey } from '../help/useCloseKey.ts'
 import { useAutosave } from './autosaveSetting.ts'
 import { replacedNote } from './replacedNote.ts'
 import { type SavesActions, SavesList } from './SavesList.tsx'
@@ -10,6 +11,7 @@ interface LoadDialogProps extends SavesActions {
 
 export function LoadDialog({ onLoad, onToFile, onFromFile, stopped, onClose }: LoadDialogProps) {
   const autosave = useAutosave()
+  useCloseKey(onClose)
   return (
     <div className="dialog-backdrop">
       <div className="dialog saves-dialog" role="dialog" aria-label="Load game">

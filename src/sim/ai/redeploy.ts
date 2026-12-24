@@ -1,3 +1,4 @@
+import { beingTakenOff } from '../land/takeOff.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
 import { foughtFor } from '../land/targets.ts'
@@ -89,7 +90,7 @@ function gather(state: SimState, world: World, side: Side): number {
     if (sent >= TROOP_MOVES_A_DAY) break
     const base = state.bases.find(each => each.id === contest.base)
     const staging = state.bases.find(each => each.id === contest.staging)
-    if (contest.side !== side || !contest.runs || !base || !staging || (base.ashore?.side === side && base.ashore.takeOff)) continue
+    if (contest.side !== side || !contest.runs || !base || !staging || (base.ashore?.side === side && base.ashore.takeOff) || beingTakenOff(state, side, base.id)) continue
     const short = wantsAt(state, world, side, base, contest.first).men - spareMen(state, world, staging, contest.base) - boundTo(state, side, staging.id)
     const at = world.data.bases[staging.id]?.position
     if (short < FEWEST_GATHERED || !at) continue

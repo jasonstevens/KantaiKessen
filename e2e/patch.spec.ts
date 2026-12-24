@@ -45,6 +45,7 @@ for (const [width, height] of [[1440, 900], [1100, 680]] as const) for (const pr
     const row = base.getByRole('listitem').filter({ hasText: 'Marblehead' })
     const patch = row.getByRole('button', { name: 'Patch her' })
     await expect(row).toContainText(/Could be patched by \d+ December 1941, for 12 knots/)
+    await expect(row).toContainText(/Mended here in \d+ days; at .+ in \d+ days, with the way there\./)
     await patch.scrollIntoViewIfNeeded()
     // A switch that can be pressed is as bright as the panel's other buttons.
     const look = (button: Locator) => button.evaluate(each => [getComputedStyle(each).color, getComputedStyle(each).opacity])

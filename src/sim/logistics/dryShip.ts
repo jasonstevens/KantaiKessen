@@ -152,6 +152,8 @@ export function decideDryShip(state: SimState, world: World, taskForce: TaskForc
       behind.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(data, behind) ?? taskForce.speedKnots)
       behind.awaitingOil = true
       if (taskForce.staff) behind.staff = true
+      // Left by the game and not by an order of the player's: the staff may take them, where it runs the fleet.
+      else if (behind.side === state.human) behind.opening = true
       splitCargo(state, data, taskForce, behind)
       divideWork(state, world, taskForce, behind)
     } else {

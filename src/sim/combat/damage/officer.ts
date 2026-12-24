@@ -103,6 +103,7 @@ export function decide(context: Context, ship: ShipState, decisionId: number, ac
     case 'abandonShip':
       damage.abandoned = state.time
       damage.parties = []
+      report(state, ship, 'Abandoned')
       break
     case 'counterFlood':
     case 'floodMagazine':

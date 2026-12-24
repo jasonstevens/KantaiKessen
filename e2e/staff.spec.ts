@@ -61,11 +61,11 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await expect(mission.getByRole('button', { name: 'Return to base' })).toBeVisible()
   await expect(tautog.getByRole('img', { name: 'Run by the staff' })).toHaveCount(0)
 
-  // Each kind of alert has a setting for the staff's forces, which as installed never stops the clock.
+  // Each kind of alert has a setting for the staff's forces, which as installed stops the clock only for a large ship hit, crippled or lost.
   await page.getByRole('button', { name: 'Alert settings' }).click()
   const settings = page.getByRole('dialog', { name: 'Alert settings' })
-  await expect(settings.getByLabel('Enemy force sighted: your forces')).toHaveValue('log')
-  await expect(settings.getByLabel('Enemy force sighted: staff forces')).toHaveValue('log')
+  await expect(settings.getByLabel('Small enemy force sighted: your forces')).toHaveValue('log')
+  await expect(settings.getByLabel('Small enemy force sighted: staff forces')).toHaveValue('log')
   await expect(settings.getByLabel('Ship sunk: staff forces', { exact: true })).toHaveValue('show')
   await settings.getByLabel('Ship sunk: staff forces', { exact: true }).selectOption('pause')
   await settings.getByRole('button', { name: 'Close' }).click()

@@ -1,7 +1,7 @@
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { runOn } from '../air/aim.ts'
 import { isHeld } from '../air/readiness.ts'
-import { available } from '../air/squadrons.ts'
+import { available, staffTakes } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, landingOn, pullsOut, tellPullingOut } from './contest.ts'
@@ -13,7 +13,6 @@ import { dayOfHeavies, dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, 
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedShare, believedStrength, fieldsInUse, merchantsWorth, portSeen, raidIsOut, raidLearnt, worthOf } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan, planFor } from './plans.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, type Proposal, type Types, type Weighing, addTypes, bolder, coveredByFighters, lengthOf, riskOrderFor, strikeAircraftNear, typesOfShips, weigh, worthAshore } from './risk.ts'
-import { gunsKnown } from '../combat/shore.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
@@ -25,9 +24,10 @@ import { isUnnamed, unnamedClass } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { lookFirst, raidTarget } from '../intel/staffLooks.ts'
-import { orderLanding } from '../land/invasion.ts'
+import { canLand, orderLanding } from '../land/invasion.ts'
+import { beingTakenOff } from '../land/takeOff.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
-import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, inBattle, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { safestWay, sailSafely } from '../logistics/routing.ts'
@@ -40,7 +40,7 @@ import { shipStopped } from '../land/roads.ts'
 import { OFF_BASE_NMI, addTroops, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { type Risk, doctrineOf, staffAppoints } from '../unit/admiral.ts'
-import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
+import { CARRIERS_STAND_OFF_NMI, type Mission, type Side, type TaskForce, WARSHIPS_STAND_OFF_NMI } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
@@ -121,7 +121,7 @@ const FERRY_KNOTS = 14
 export const CARRIERS_FROM_NMI = 2500
 const CARRIERS_FOR_MEN = 2000
 /** A carrier force stands this far off what it raids, for this long, and a side raids no oftener than this. */
-const RAID_STANDOFF_NMI = 170
+const RAID_STANDOFF_NMI = CARRIERS_STAND_OFF_NMI
 const RAID_KNOTS = 20
 const RAID_SECONDS = 2 * SECONDS_PER_DAY
 /** With a landing they come the day before it and stay two more, if it takes so long: as Nagumo's off Rabaul in January 1942, and Fletcher's off Guadalcanal, who left on the second evening. */
@@ -311,13 +311,11 @@ export function aims(state: SimState, world: World, side: Side, lead = LEAD_SECO
 
 export function order(state: SimState, world: World, taskForce: TaskForce, mission: Mission, detail: string): void {
   taskForce.mission = mission
-  taskForce.staff = true
+  // Carriers under the staff fly under the staff.
+  staffTakes(state, taskForce)
   // A force sent out on an operation goes under a flag officer, where the staff runs the side's operations.
   staffAppoints(state, world, taskForce)
   if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail, staff: true })
-  // Carriers under the staff fly under the staff.
-  if (taskForce.side !== state.human) return
-  for (const id of taskForce.shipIds) if (CARRIERS.has(classOf(world.data, id)?.type as ShipType)) applyCommand(state, world, taskForce.side, { type: 'SetAirOrders', home: { shipId: id }, staff: true }, 'staff')
 }
 
 /**
@@ -667,7 +665,7 @@ function sendCover(state: SimState, world: World, side: Side, target: BaseState,
   const covering = formTaskForce(state, world, side, cover.base.id, cover.ships, `${to} covering force`, cover.loading)
   if (typeof covering === 'string') return
   order(state, world, covering, { kind: 'cover', base: target.id, home: cover.base.id, until: state.time + COVER_SECONDS }, `The staff has sent a covering force from ${nameOf(world, cover.base.id)} for the landing at ${to}.`)
-  sail(state, world, covering, standOff(world, target.id, cover.base.id, 25), cover.base.id, COVER_KNOTS)
+  sail(state, world, covering, standOff(world, target.id, cover.base.id, WARSHIPS_STAND_OFF_NMI), cover.base.id, COVER_KNOTS)
 }
 
 /** The ships and men out on an operation at a base: every force of the side's whose mission is there. */
@@ -1412,7 +1410,7 @@ function ferryLift(state: SimState, world: World, side: Side): void {
     const force = formTaskForce(state, world, side, from.id, escorts.ships, `Transports for ${nameOf(world, to.id)}`, { ...escorts.loading, merchants: { ...escorts.loading.merchants, [classId]: ships } })
     if (typeof force === 'string') return false
     force.mission = { kind: 'retire', base: to.id }
-    force.staff = true
+    staffTakes(state, force)
     return sail(state, world, force, at, from.id, FERRY_KNOTS)
   }
   for (const [index, base] of order.entries()) {
@@ -1494,7 +1492,7 @@ function landOn(state: SimState, world: World, side: Side, base: BaseState, due:
   // Men already ashore there count, and are not reinforced when they are enough or are to be brought away.
   const there = base.ashore?.side === side ? strengthOf(world.data, base.ashore.troops) : 0
   const wanted = Math.ceil(believedStrength(state, world, side, base.id) * odds) - there
-  if (there > 0 && (wanted <= 0 || base.ashore?.takeOff || contestFor(state, side, base.id)?.runs)) return false
+  if (there > 0 && (wanted <= 0 || base.ashore?.takeOff || beingTakenOff(state, side, base.id) || contestFor(state, side, base.id)?.runs)) return false
   const need = Math.max(FEWEST_MEN, wanted)
   // One going in by night counts among those on at once from its first run: until then it takes no ships from the rest,
   // and goes by day if it can.
@@ -1553,7 +1551,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
       const port = comingInTo(state, world, side, taskForce.position)
       if (port === undefined) continue
       taskForce.mission = { kind: 'retire', base: port }
-      taskForce.staff = true
+      staffTakes(state, taskForce)
       taskForce.route = []
     }
 
@@ -1692,8 +1690,8 @@ export function hourOfStaffFuel(state: SimState, world: World): void {
   const data = world.data
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of [...state.taskForces]) {
-    if (taskForce.side === state.human && state.staff.operations && taskForce.opening && taskForce.submerged === undefined) {
-      taskForce.staff = true
+    if (taskForce.side === state.human && state.staff.operations && taskForce.opening && taskForce.submerged === undefined && !(taskForce.disabled && taskForce.disabled.choice === undefined && state.time < taskForce.disabled.deadline)) {
+      staffTakes(state, taskForce)
       delete taskForce.opening
     }
     if (taskForce.side === state.human && !taskForce.staff) continue
@@ -1736,7 +1734,7 @@ export function hourOfStaffFuel(state: SimState, world: World): void {
       continue
     }
     taskForce.mission = { kind: 'retire', base: port.baseId }
-    taskForce.staff = true
+    staffTakes(state, taskForce)
     taskForce.route = []
     if (sailTo(world, taskForce, world.data.bases[port.baseId]?.position ?? taskForce.position)) taskForce.speedKnots = knots
   }
@@ -1780,6 +1778,42 @@ export function wayLeft(taskForce: TaskForce, to: Position): number {
   return nmi + distanceNmi(from, to)
 }
 
+/** Whether a ship of a force has only just the fuel to go so far, with the margin its admiral keeps (`doc/admirals.md`). */
+function shortFor(state: SimState, world: World, taskForce: TaskForce, index: ReadonlyMap<string, ShipState> = shipsById(state)): (nmi: number) => boolean {
+  const margin = doctrineOf(state, world, taskForce).homeMargin
+  return nmi => taskForce.shipIds.some(id => {
+    const ship = index.get(id)
+    const shipClass = classOf(world.data, id)
+    return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < nmi * margin
+  })
+}
+
+/** Gets a force under way to a place: the safest way where its mission wants that, `spare` more miles of oil allowed for. False without a way there. */
+function getUnderWay(state: SimState, world: World, taskForce: TaskForce, to: Position, ceiling: number, low: boolean, spare: number): boolean {
+  let nmi = distanceNmi(taskForce.position, to)
+  // The safest way, if the oil will take it there and it has no ship in tow.
+  const tow = taskForce.tows?.find(each => each.disabled)
+  const way = GOES_SAFELY.has(taskForce.mission?.kind ?? '') && !tow && !low ? safestWay(state, world, taskForce.side, taskForce.position, to) : undefined
+  if (way && fastestToMake(state, world.data, taskForce, way.nmi * STAFF_FUEL_MARGIN) !== undefined) {
+    nmi = way.nmi
+    taskForce.route = way.route.map(point => ({ ...point }))
+  } else if (!sailTo(world, taskForce, to)) return false
+  taskForce.speedKnots = tow ? tow.speedKnots : cruise(state, world, taskForce, (nmi + spare) * 1.15, ceiling)
+  return true
+}
+
+/** The speed forces go home at, oil allowing. */
+const HOME_KNOTS = 16
+
+/** A force told to go back to a port sails for it at once: one off it already goes in on the hour (`hourOfMissions`). */
+export function sailHome(state: SimState, world: World, taskForce: TaskForce, port: string): void {
+  const at = world.data.bases[port]?.position
+  if (!at) return
+  const nmi = distanceNmi(taskForce.position, at)
+  if (nmi <= ALONGSIDE_NMI) return
+  getUnderWay(state, world, taskForce, at, HOME_KNOTS, !taskForce.cargo?.oilTons && shortFor(state, world, taskForce)(nmi), 0)
+}
+
 /** Once an hour: every task force with a mission gets on with it. */
 export function hourOfMissions(state: SimState, world: World): void {
   const data = world.data
@@ -1790,7 +1824,8 @@ export function hourOfMissions(state: SimState, world: World): void {
     // One lying by a disabled ship waits by her, until she is in tow (`combat/disabled.ts`).
     if (!mission || taskForce.outOfFuel || (taskForce.disabled && taskForce.disabled.choice !== 'tow')) continue
     const side = taskForce.side
-    if (engaged.has(taskForce.id)) {
+    // One going home goes on home till a shot is fired.
+    if (engaged.has(taskForce.id) && (mission.kind !== 'retire' || inBattle(state, taskForce.id))) {
       // In action its ships are fought, not sailed; but a landing force that has reached its beach lands under fire.
       const at = mission.kind === 'invade' || mission.kind === 'reinforce' ? data.bases[mission.base]?.position : undefined
       if ((mission.kind === 'invade' || mission.kind === 'reinforce') && at && !taskForce.landing && distanceNmi(taskForce.position, at) <= OFF_BASE_NMI && state.bases.some(base => base.id === mission.base && (mission.kind === 'invade' ? base.side !== side : base.side === side && base.ashore))) orderLanding(state, world, taskForce, mission.base)
@@ -1804,10 +1839,7 @@ export function hourOfMissions(state: SimState, world: World): void {
       else {
         taskForce.mission = { kind: 'retire', base: port }
         taskForce.route = []
-        // It doesn't lie the next hour under an enemy base's guns before it goes.
-        const at = data.bases[port]?.position
-        const off = 'base' in mission ? state.bases.find(base => base.id === mission.base && base.side !== side) : undefined
-        if (at && off && gunsKnown(state, world, off).nmi > distanceNmi(taskForce.position, data.bases[off.id]?.position ?? at)) make(at, ALONGSIDE_NMI, 16)
+        sailHome(state, world, taskForce, port)
       }
     }
     if (mission.kind === 'leave') {
@@ -1821,13 +1853,8 @@ export function hourOfMissions(state: SimState, world: World): void {
     }
     const homeAt = data.bases[mission.kind === 'retire' ? mission.base : mission.home]?.position
     const toHome = homeAt ? distanceNmi(taskForce.position, homeAt) : 0
-    // Time to turn back: a ship of it has only just the fuel to get home, with the margin its admiral keeps (`doc/admirals.md`).
-    const margin = doctrineOf(state, world, taskForce).homeMargin
-    const short = (nmi: number): boolean => taskForce.shipIds.some(id => {
-      const ship = index.get(id)
-      const shipClass = classOf(data, id)
-      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < nmi * margin
-    })
+    // Time to turn back: a ship of it has only just the fuel to get home.
+    const short = shortFor(state, world, taskForce, index)
     const low = !taskForce.cargo?.oilTons && short(toHome) && !(mission.kind === 'reinforce' && makesPort(state, world, taskForce, mission.base, short))
     // Within a day or two of the place, a run or a covering force is timed to arrive by night or by day, as its admiral inclines.
     const timeArrival = (to: Position, within: number, ceiling: number): void => {
@@ -1840,30 +1867,20 @@ export function hourOfMissions(state: SimState, world: World): void {
       mission.timed = want
     }
     const make = (to: Position, within: number, ceiling = 18): boolean => {
-      let nmi = distanceNmi(taskForce.position, to)
-      if (nmi <= within) return true
+      if (distanceNmi(taskForce.position, to) <= within) return true
       if (taskForce.route.length > 0 && taskForce.speedKnots > 0) {
         timeArrival(to, within, ceiling)
         return false
       }
-      // The safest way here too, if the oil will take it there and it has no ship in tow.
-      const tow = taskForce.tows?.find(each => each.disabled)
-      const way = GOES_SAFELY.has(mission.kind) && !tow && !low ? safestWay(state, world, side, taskForce.position, to) : undefined
-      if (way && fastestToMake(state, data, taskForce, way.nmi * STAFF_FUEL_MARGIN) !== undefined) {
-        nmi = way.nmi
-        taskForce.route = way.route.map(point => ({ ...point }))
-      } else if (!sailTo(world, taskForce, to)) delete taskForce.mission
-      if (taskForce.mission) {
-        taskForce.speedKnots = tow ? tow.speedKnots : cruise(state, world, taskForce, (nmi + (mission.kind === 'retire' || !homeAt ? 0 : distanceNmi(to, homeAt))) * 1.15, ceiling)
-        timeArrival(to, within, ceiling)
-      }
+      if (getUnderWay(state, world, taskForce, to, ceiling, low, mission.kind === 'retire' || !homeAt ? 0 : distanceNmi(to, homeAt))) timeArrival(to, within, ceiling)
+      else delete taskForce.mission
       return false
     }
     if (mission.kind === 'retire') {
       const base = state.bases.find(candidate => candidate.id === mission.base && candidate.side === side)
       const record = base && data.bases[base.id]
       if (!base || !record) goHome(mission.base)
-      else if (make(record.position, ALONGSIDE_NMI, 16)) enterPort(state, world, taskForce, base)
+      else if (make(record.position, ALONGSIDE_NMI, HOME_KNOTS)) enterPort(state, world, taskForce, base)
       continue
     }
     if (mission.kind === 'escort') {
@@ -1934,8 +1951,7 @@ export function hourOfMissions(state: SimState, world: World): void {
       else if (foughtFor(target)) {
         // At a base being fought for it lies off, puts its men ashore and comes away with its escort.
         settleCargo(state, data, taskForce)
-        const aboard = menOf(taskForce.cargo?.troops ?? []) > 0 || (taskForce.cargo?.suppliesTons ?? 0) > 0
-        if (!aboard) goHome(mission.home)
+        if (!canLand(state, world, taskForce, target)) goHome(mission.home)
         else if (make(record.position, OFF_BASE_NMI - 2)) {
           taskForce.route = []
           if (!taskForce.landing) orderLanding(state, world, taskForce, target.id)
@@ -2009,7 +2025,7 @@ export function hourOfMissions(state: SimState, world: World): void {
     if (target.side === side) {
       // Taken: what is still aboard goes ashore, and the force lies there, its transports ready for the next landing.
       if (taskForce.landing) continue
-      if (taskForce.cargo && (men > 0 || taskForce.cargo.suppliesTons > 0) && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI) taskForce.landing = { base: target.id }
+      if (canLand(state, world, taskForce, target) && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI) taskForce.landing = { base: target.id }
       else goHome(target.id)
       continue
     }
