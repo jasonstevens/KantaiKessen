@@ -7,7 +7,7 @@ import { foughtFor } from '../land/targets.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
-import { type Kind, formTaskForce, keptBack, stockOf } from './convoy.ts'
+import { type Kind, carrierWith, formTaskForce, keptBack, stockOf } from './convoy.ts'
 import { classOf, rangeNmi } from './fuel.ts'
 import { type Way, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 import { homeUse, outputOf, roomOf, suppliesRoom } from './supply.ts'
@@ -122,10 +122,12 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
     const shipClass = data.classes[classId] as ShipClass
     const wanted = Math.min(practice.escortsMost, Math.ceil(ships / SHIPS_AN_ESCORT))
     // Only ships built for it: the fleet's destroyers are the fleet's.
-    const escorts = fitShips(state, data, from.base.id, side).filter(({ ship, type }) => {
+    const fit = fitShips(state, data, from.base.id, side)
+    const escorts = fit.filter(({ ship, type }) => {
       const escort = classOf(data, ship.id)
       return type === 'escort' && escort !== undefined && rangeNmi(escort, ship.fuelTons, Math.min(shipClass.machinery.maxSpeedKnots, escort.machinery.maxSpeedKnots)) >= way.nmi * ESCORT_RANGE
     }).slice(0, wanted).map(each => each.ship)
+    escorts.push(...carrierWith(practice, ships, fit))
     const taskForce = formTaskForce(state, world, side, from.base.id, escorts, name, { merchants: { [classId]: ships }, ...(kind === 'oil' ? { oilTons: tons } : { suppliesTons: tons }) })
     if (typeof taskForce === 'string') return undefined
     taskForce.staff = true

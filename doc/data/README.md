@@ -13,6 +13,7 @@ from GNB II's files. Rough counts:
 | `torpedoes/` | torpedo | 15 | settings, warhead, wake, reliability by date |
 | `sensors/` | radar or sonar | 30 | range by target size, reliability, limits |
 | `aircraft/` | type | 80 | role, speeds, radius, loads, guns, durability, service dates |
+| `airOperations/` | navy and date | 6 | what its air force could keep up: a bomber's sorties a month, aircraft lost on a sortie and in a month to something other than the enemy, crews that come back |
 | `airUnits/` | air unit that arrives during the war | 134 | type, strength, crews, base, the day it arrives |
 | `bases/` | base | 250 | position, owner by date, port, yard, airfield, stores, garrison, guns |
 | `groundUnits/` | formation | 222 | navy, service, strength, where it was by date |

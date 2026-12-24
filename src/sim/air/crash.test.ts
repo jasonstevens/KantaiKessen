@@ -245,6 +245,8 @@ describe('the attack', () => {
       runOut(state, world, raid)
       const runs = raid.attack!.sections.flatMap(section => section.run ?? [])
       expect(squadron.strength).toBe(9 - runs.length)
+      // They are not crews shot down, of whom some come back.
+      expect(squadron.downed).toBeUndefined()
       expect(raid.parts[1]!.count).toBe(2)
       const { ledger } = state.special!
       expect(ledger.expended).toBe(runs.length)

@@ -80,6 +80,22 @@ describe('the staff\'s single flights', () => {
     }
     expect(flights).toBe(2)
   })
+
+  it('go at transports only until as many are on their way as they need', () => {
+    const state = scene([['New Zeros', 'a6m5', 60, 'green']], { ships: ['abbot'] })
+    const sentAt = (transports: number): number => {
+      const war = structuredClone(state)
+      const sent = new Map<number, number>()
+      for (let step = 0; step < 8; step++) {
+        report(war)
+        war.contacts.at(-1)!.estimate = { count: transports, types: { transport: transports } }
+        advanceSeconds(war, world, 600)
+        for (const flight of special(war)) sent.set(flight.id, Math.max(sent.get(flight.id) ?? 0, flight.parts.reduce((sum, part) => sum + (part.special ? part.count : 0), 0)))
+      }
+      return [...sent.values()].reduce((sum, count) => sum + count, 0)
+    }
+    expect(sentAt(1)).toBeLessThan(sentAt(6))
+  })
 })
 
 describe('one way', () => {

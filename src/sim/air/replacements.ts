@@ -3,8 +3,10 @@ import type { Experience, GameData } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { committed, fromWater, homeFields, homeInfo, isReequipping } from './squadrons.ts'
+import { chance, committed, fromWater, homeFields, homeInfo, isReequipping } from './squadrons.ts'
+import { reinforced } from './ferry.ts'
 import type { Squadron } from './types.ts'
+import { dayOfWear } from './wear.ts'
 import { pressed } from '../land/targets.ts'
 
 /**
@@ -47,7 +49,7 @@ const NEW_CREWS: Record<Side, [string, Experience][]> = {
 
 /** A squadron is no better than its new crews once they are more than this share of it. */
 const MOSTLY_NEW = 0.5
-/** No more than this share of what a squadron opened with joins it in a day. */
+/** About this share of what a squadron opened with joins it in a day: a detachment of two gets one in five days, not one a day. */
 const JOIN_A_DAY = 0.1
 /** Days of output held back for losses: squadrons take a newer type only from what the side has above it. */
 const KEPT_FOR_LOSSES_DAYS = 10
@@ -79,32 +81,40 @@ export function replacementRate(side: Side, time: number): { perDay: number; cre
   return { perDay: latest(PER_DAY[side], time), crews: latest(NEW_CREWS[side], time) }
 }
 
-/** Whether a squadron is somewhere replacements can reach it: a base with supplies, or a carrier lying in port. */
-function reachable(state: SimState, world: World, squadron: Squadron): boolean {
+/** Whether a squadron is somewhere replacements can reach it: at one of the bases they get to (`ferry.ts`), or in a carrier lying in one. */
+function reachable(state: SimState, world: World, squadron: Squadron, bases: ReadonlySet<string>): boolean {
   const info = homeInfo(state, world, squadron.home)
   if (!info || info.side !== squadron.side) return false
-  if (info.kind === 'base') return info.base.suppliesTons > 0 && !pressed(world.data, info.base)
-  return info.ship.base !== undefined && !info.ship.laidUp
+  if (info.kind === 'base') return info.base.suppliesTons > 0 && !pressed(world.data, info.base) && bases.has(info.base.id)
+  return info.ship.base !== undefined && bases.has(info.ship.base) && !info.ship.laidUp
 }
 
 /** Once a day: each side's new aircraft and crews join its squadrons, the emptiest first. */
 export function dayOfReplacements(state: SimState, world: World): void {
-  for (const squadron of state.squadrons) squadron.establishment ??= squadron.strength
+  for (const squadron of state.squadrons) {
+    squadron.establishment ??= squadron.strength
+    dayOfWear(state, world, squadron)
+  }
   for (const side of ['allies', 'japan'] as const) {
     const { perDay, crews } = replacementRate(side, state.time)
     // What is not wanted today waits, up to a month's worth.
     state.airPool[side] = Math.min(perDay * 30, state.airPool[side] + perDay)
+    const bases = reinforced(state, world, side)
     const short = state.squadrons
-      .filter(squadron => squadron.side === side && squadron.strength < (squadron.establishment ?? 0) && reachable(state, world, squadron))
+      .filter(squadron => squadron.side === side && squadron.strength < (squadron.establishment ?? 0) && reachable(state, world, squadron, bases))
       .sort((a, b) => a.strength / (a.establishment as number) - b.strength / (b.establishment as number) || a.id - b.id)
     for (const squadron of short) {
       const establishment = squadron.establishment as number
-      const join = Math.min(Math.floor(state.airPool[side]), establishment - squadron.strength, Math.max(1, Math.ceil(establishment * JOIN_A_DAY)))
-      if (join <= 0) break
+      const join = Math.min(Math.floor(state.airPool[side]), establishment - squadron.strength, chance(state, establishment * JOIN_A_DAY))
+      if (state.airPool[side] < 1) break
+      if (join <= 0) continue
       state.airPool[side] -= join
-      squadron.newCrews = ((squadron.newCrews ?? 0) * squadron.strength + join) / (squadron.strength + join)
+      // Its own crews without aircraft take the first of them: they are not new.
+      const back = Math.min(join, squadron.rescued ?? 0)
+      if (back > 0) squadron.rescued = (squadron.rescued ?? 0) - back
+      squadron.newCrews = ((squadron.newCrews ?? 0) * squadron.strength + join - back) / (squadron.strength + join)
       // What the old hands had learnt is spread over more crews.
-      const old = squadron.strength / (squadron.strength + join)
+      const old = (squadron.strength + back) / (squadron.strength + join)
       squadron.seasoning = (squadron.seasoning ?? 0) * old
       squadron.actions = (squadron.actions ?? 0) * old
       squadron.strength += join
@@ -115,7 +125,7 @@ export function dayOfReplacements(state: SimState, world: World): void {
         squadron.actions = 0
       }
     }
-    reequip(state, world, side, perDay)
+    reequip(state, world, side, perDay, bases)
   }
   for (const squadron of state.squadrons) season(state, squadron)
 }
@@ -165,10 +175,10 @@ export function successor(data: GameData, type: string, time: number, deck: bool
  * first: where replacements can reach them, with none of their aircraft out, and from what their side has made
  * beyond what it keeps for losses. They are then out of the line while they learn it.
  */
-function reequip(state: SimState, world: World, side: Side, perDay: number): void {
+function reequip(state: SimState, world: World, side: Side, perDay: number, bases: ReadonlySet<string>): void {
   const spare = perDay * (30 - KEPT_FOR_LOSSES_DAYS)
   const due = state.squadrons.flatMap(squadron => {
-    if (squadron.side !== side || squadron.strength <= 0 || isReequipping(state, squadron) || squadron.servicing.length > 0 || committed(state, squadron) > 0 || !reachable(state, world, squadron)) return []
+    if (squadron.side !== side || squadron.strength <= 0 || isReequipping(state, squadron) || squadron.servicing.length > 0 || committed(state, squadron) > 0 || !reachable(state, world, squadron, bases)) return []
     const info = homeInfo(state, world, squadron.home)
     const newer = successor(world.data, squadron.aircraft, state.time, info?.kind === 'carrier')
     return newer ? [{ squadron, newer, from: world.data.aircraft[squadron.aircraft]?.from ?? '' }] : []

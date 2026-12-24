@@ -1,0 +1,11 @@
+{
+  "navy": "australia",
+  "class": "attack-transport",
+  "count": 2,
+  "base": "sydney",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Wikipedia, \"SS Katoomba\" and \"SS Zealandia (1910)\", read 24 December 2026"
+  ],
+  "notes": "Counted by name: Katoomba and Zealandia, the coastal liners that took the garrisons to Rabaul, Darwin and Timor in 1941. INFERRED: the port. They stand as the American attack transport: near their size, and 1,070 men where the three landing ships took 1,004, 1,230 and 1,380. The data has no Australian class, and nothing is drawn for them."
+}

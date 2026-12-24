@@ -329,7 +329,13 @@ export function runCrash(state: SimState, world: World, raid: Flight, section: A
   const expected = fire.expected + ashore
   const run: SectionRun = { shipId: ship.id, position: { ...target.position }, fire: expected * 100, downed: 0, dropped: 0, bombHits: 0, torpedoHits: 0, nearMisses: 0, claimed: 0, crashed: 0, ...(released && { released: true as const }) }
   if (released && raid.sent) raid.sent.released = (raid.sent.released ?? 0) + 1
-  else if (!released) lose(state, raid, [section.part], 1)
+  else if (!released) {
+    // He isn't one of the crews shot down, some of whom come back (`wear.ts`).
+    const { downed } = squadron
+    lose(state, raid, [section.part], 1)
+    if (downed === undefined) delete squadron.downed
+    else squadron.downed = downed
+  }
   let spread: { across: number; along: number } | undefined
   if (roll(state) < 1 - Math.exp(-expected)) {
     let pick = roll(state) * expected - ashore

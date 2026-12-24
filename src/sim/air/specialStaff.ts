@@ -77,7 +77,8 @@ function worthMany(contact: Contact): boolean {
 }
 
 /**
- * One field's special flights for now. `score`: what a report is worth to a strike from there, nothing for one too old or too vague.
+ * One field's special flights for now. `score`: what a report is worth to a strike from there, nothing for one too old or too vague, or with as many
+ * already on their way to it as it needs (`effort.ts`).
  * What they take is gone from `ready`, and so are the other new crews: they are kept for this.
  */
 export function flySpecial(state: SimState, world: World, home: Home, info: HomeInfo, ready: Ready[], contacts: readonly Contact[], score: (contact: Contact) => number): void {

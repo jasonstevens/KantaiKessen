@@ -7,8 +7,10 @@
     "least": 1,
     "most": 6
   },
+  "waitsForEscortDays": 3,
+  "escortCarriers": false,
   "sources": [
     "None opened."
   ],
-  "notes": "UNSURE: a judgement, no source opened for it."
+  "notes": "UNSURE: a judgement, no source opened for it. Three days' wait for an escort is a judgement too."
 }

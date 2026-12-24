@@ -9,6 +9,7 @@ import { chance, flightCount, partsOf, torpedoesRunning } from './squadrons.ts'
 import { BOMB_LAG_SECONDS, DIVE_SECONDS, TORPEDO_RUN_IN_SECONDS, sightOn } from './drop.ts'
 import { CRASH_LAG_SECONDS } from './crash.ts'
 import { openAirAction } from './action.ts'
+import { noteCutUp } from './effort.ts'
 import { foundBy, watcherOver } from './direction.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
 import type { AttackKind, AttackSection, Flight } from './types.ts'
@@ -46,6 +47,7 @@ export function approach(state: SimState, world: World, flight: Flight, over: Po
   if (distanceNmi(flight.position, over) > CAP_COVER_NMI) return
   if (taskForce) openAirAction(state, world, taskForce)
   flight.met = meetRaid(state, world, flight, over)
+  noteCutUp(state, flight, over)
 }
 
 /** The strike has reached the force: the patrol meets it now if it hasn't yet, and its sections are told off for their runs. */
@@ -58,6 +60,7 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
   openAirAction(state, world, taskForce)
   const before = flightCount(flight) + (flight.met?.raidLost ?? 0)
   flight.met ??= meetRaid(state, world, flight, taskForce.position)
+  noteCutUp(state, flight, taskForce.position)
   const began = state.time
   const from = bearingDegrees(taskForce.position, flight.position)
   const way = Number.isFinite(from) ? from : 0
@@ -87,6 +90,7 @@ export function beginBaseAttack(state: SimState, world: World, flight: Flight, b
   }
   const before = flightCount(flight) + (flight.met?.raidLost ?? 0)
   const met = (flight.met ??= meetRaid(state, world, flight, record.position))
+  noteCutUp(state, flight, record.position)
   const began = state.time
   const from = bearingDegrees(record.position, flight.position)
   const way = Number.isFinite(from) ? from : 0

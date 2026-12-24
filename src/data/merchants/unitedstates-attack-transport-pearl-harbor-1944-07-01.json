@@ -1,0 +1,12 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 12,
+  "base": "pearl-harbor",
+  "from": "1944-07-01",
+  "sources": [
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships"
+  ],
+  "notes": "Counted by name: Adair, Alpine, Barnstable, Baxter, Cape Johnson, Golden City, Herald of the Morning, John Land, Lamar, Starlight, Storm King and Winged Arrow, out between June and August 1944. INFERRED: the month for Golden City, Herald of the Morning, John Land, Storm King and Winged Arrow, found only as commissioned by the spring of 1944."
+}

@@ -1,3 +1,4 @@
+import { patchedKnots, towsFromPort } from './passage.ts'
 import { fitShips, sparing } from '../ai/theatre.ts'
 import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
@@ -64,6 +65,7 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
   for (const ship of ships) {
     // A refit put off is put off until she sails from port (`refit.ts`).
     if (ship.base !== undefined) delete ship.refitDeferred
+    delete ship.staysInYard
     delete ship.base
     delete ship.berth
     delete ship.settled
@@ -112,6 +114,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (ships.some(ship => ship.base !== baseId || ship.side !== side)) return 'Those ships are not all at that base.'
   if (ships.some(ship => ship.laidUp)) return 'A ship that is laid up cannot sail.'
   if (ships.some(ship => !classOf(world.data, ship.id))) return 'Those ships are not all known.'
+  const tows = towsFromPort(world, ships)
+  if (typeof tows === 'string') return tows
   const merchants = Object.entries(loading.merchants ?? {}).filter(([, count]) => count > 0)
   for (const [classId, count] of merchants) {
     if (!Number.isInteger(count) || count > (base.shipping[classId] ?? 0)) return 'There are not that many merchant ships of that class there.'
@@ -141,6 +145,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (all.length > ships.length) state.ships = [...state.ships, ...all.slice(ships.length)]
   for (const [classId, count] of merchants) base.shipping[classId] = (base.shipping[classId] ?? 0) - count
   const taskForce = newTaskForce(state, world, side, name.trim(), record.position, 0, all)
+  if (tows.length > 0) taskForce.tows = tows
+  taskForce.speedKnots = Math.min(taskForce.speedKnots, patchedKnots(state, world, taskForce), ...tows.map(tow => tow.speedKnots))
   if (taskForce.submerged === undefined) shipCalled(state, base, side)
   const oilTons = Math.min(want.oilTons, capacity.oilTons, base.oilTons)
   const suppliesTons = Math.min(want.suppliesTons, capacity.suppliesTons, base.suppliesTons)
@@ -298,9 +304,8 @@ const ESCORT_MARGIN = 1.2
 const SHIPS_AN_ESCORT = 3
 const ESCORT_MORE_AT = 0.3
 const ESCORTS_MORE = 2
-/** With no escort to be had it waits so long, where the danger is this much all along, unless its port has less than this share of what it wants. */
+/** With no escort to be had it waits as long as its navy had it do, where the danger is this much all along, unless its port has less than this share of what it wants. */
 const WAIT_AT = 0.2
-const WAIT_SECONDS = 3 * 86_400
 const URGENT_SHARE = 0.2
 
 export type Kind = 'oil' | 'supplies'
@@ -321,6 +326,11 @@ export const keptBack = (state: SimState, world: World, base: BaseState, kind: K
 /** Whether the staff runs a side's convoys: the other side's always, the player's unless they have taken them. */
 export function staffRunsConvoys(state: SimState, side: Side): boolean {
   return state.human !== side || state.staff.convoys
+}
+
+/** The escort carrier that goes with a large convoy, where its navy sent hers with them and one is there. */
+export function carrierWith(practice: ShippingPractice, ships: number, fit: ReturnType<typeof fitShips>): ShipState[] {
+  return practice.escortCarriers && ships >= practice.shipsPerSailing.least ? fit.filter(each => each.type === 'escortCarrier').slice(0, 1).map(each => each.ship) : []
 }
 
 /** Once a day each side's staff sends convoys from bases with oil or supplies to spare to those running short. */
@@ -403,7 +413,8 @@ export function dayOfConvoys(state: SimState, world: World): void {
           return each.type === type && shipClass !== undefined && rangeNmi(shipClass, each.ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
         })).slice(0, most).map(each => each.ship)
         // With none to be had and danger on the way it waits, but not for long, nor where the want is great.
-        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < WAIT_SECONDS) continue
+        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < best.practice.waitsForEscortDays * 86_400) continue
+        escorts.push(...carrierWith(best.practice, best.ships, fit))
         const amount = best.ships * best.each
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {
           merchants: { [best.classId]: best.ships },

@@ -4,9 +4,10 @@ import { rangeYards } from '../combat/kinematics.ts'
 import { reliability, tntKg } from '../combat/torpedo.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
-import { fieldUsed, raidedFrom } from '../ai/estimate.ts'
+import { fieldUsed, raidStruck, raidedFrom } from '../ai/estimate.ts'
+import { worthAshore } from '../ai/risk.ts'
 import { crashReport, crashSection, runCrash } from './crash.ts'
-import { claimFromAir } from '../detect/claims.ts'
+import { claimFromAir, claimedWorth } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { crowding, runwaysOf } from '../land/fields.ts'
 import { fireOn, flakAt, shellGuns } from '../land/guns.ts'
@@ -23,7 +24,7 @@ import { type Flak, HEAVY_CALIBRE_MM, gunFlak, heavyFlak, servedBy } from './fla
 import { practiceFor } from './practice.ts'
 import { readinessOf } from './readiness.ts'
 import { TURNS_ASIDE } from './special.ts'
-import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
+import { EXPERIENCE_FACTOR, chance, comeBack, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, lowFighters, moveOn, reach, seesLevel, stationOf, weaponOf } from './height.ts'
 import { directed, heightKnown, watcherOver } from './direction.ts'
 import type { AttackKind, AttackSection, Flight, MetLevel, SectionRun, StrikeMeeting } from './types.ts'
@@ -360,7 +361,10 @@ export function wreckAboard(state: SimState, shipId: string, share: number): voi
     if (!('shipId' in squadron.home) || squadron.home.shipId !== shipId) continue
     let out = 0
     for (const flight of state.flights) for (const part of flight.parts) if (part.squadronId === squadron.id) out += part.count
-    squadron.strength -= Math.min(squadron.strength - out, chance(state, (squadron.strength - out) * share))
+    const gone = Math.min(squadron.strength - out, chance(state, (squadron.strength - out) * share))
+    squadron.strength -= gone
+    // Their crews were not in them.
+    comeBack(squadron, gone)
   }
 }
 
@@ -724,6 +728,7 @@ export function damageField(state: SimState, world: World, baseId: string, effec
     const grounded = own.strength - up
     const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effect * 0.008 + strafing * 0.004) * crowded * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
     own.strength -= gone
+    comeBack(own, gone)
     wrecked += gone
     // Those wrecked come first from flights not yet off.
     for (const flight of state.flights) {
@@ -792,6 +797,7 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
   const lost = before - flightCount(raid) - special.expended
   const runs = sections.flatMap(section => section.run ?? [])
   const sum = (of: (run: SectionRun) => number): number => runs.reduce((total, run) => total + of(run), 0)
+  if ('shipId' in raid.home) raidStruck(state, raid.side, baseId, raid.home.shipId, what === 'ships' ? claimedWorth(state, world, sections) : what === 'airfield' ? worthAshore(sum(run => run.claimed)) : 0, worthAshore(lost))
   let detail: string
   if (what === 'ships') {
     const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }

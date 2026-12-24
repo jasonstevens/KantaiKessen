@@ -231,13 +231,22 @@ export function lose(state: SimState, flight: Flight, indices: number[], count: 
       if (pick < 0) {
         part.count--
         const squadron = squadronOf(state, part.squadronId)
-        if (squadron) squadron.strength = Math.max(0, squadron.strength - 1)
+        if (squadron) {
+          squadron.strength = Math.max(0, squadron.strength - 1)
+          squadron.downed = (squadron.downed ?? 0) + 1
+        }
         lost++
         break
       }
     }
   }
   return lost
+}
+
+/** Crews without aircraft wait for them, no more than there are places for. */
+export function comeBack(squadron: Squadron, crews: number): void {
+  if (crews <= 0) return
+  squadron.rescued = Math.min(Math.max(0, (squadron.establishment ?? Infinity) - squadron.strength), (squadron.rescued ?? 0) + crews)
 }
 
 /** A whole number near a value: its whole part, and one more as often as its fraction. */

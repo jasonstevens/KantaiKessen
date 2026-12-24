@@ -78,6 +78,16 @@ describe('massing carriers', () => {
     expect(groupsOf(massed('japan', '1944-06-15', 'truk', 3, 0), 'japan', 'truk')).toEqual([])
   })
 
+  it('gives a force round one carrier the screen of one, and whole screens to the first groups that go against the enemy', () => {
+    const state = massed('allies', '1942-08-01', 'pearl-harbor', 1, 20)
+    expect(groupsOf(state, 'allies', 'pearl-harbor').map(group => count(group.ships, 'destroyer'))).toEqual([6])
+    const thin = massed('japan', '1944-06-15', 'truk', 6, 11)
+    const truk = thin.bases.find(each => each.id === 'truk')!
+    const groups = carrierGroups(thin, world, 'japan', truk, flyingFrom(thin, 'japan'), 500, { whole: true })
+    expect(groups.map(group => count(group.ships, 'destroyer'))).toEqual([9, 2])
+    expect(groups.map(group => fitForward(thin, world, [group]))).toEqual([true, false])
+  })
+
   it('sends one group where it is far the stronger, and all where it is not', () => {
     const weighing = (go: boolean, odds?: number): Weighing => ({ ours: 1, theirs: 1, aircraft: 0, daylightHours: 0, go, why: '', ...(odds !== undefined && { odds }) })
     expect([groupsWanted(weighing(true), [1, 2, 3]), groupsWanted(weighing(true, 4), [1, 2, 3])]).toEqual([1, 1])

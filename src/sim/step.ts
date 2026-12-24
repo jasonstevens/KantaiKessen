@@ -32,6 +32,8 @@ import { hourOfDryShips } from './logistics/dryShip.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel, submergedKnots } from './logistics/fuel.ts'
 import { hourOfFuelWatch } from './logistics/reach.ts'
+import { hourOfSendingOn } from './ai/sendOn.ts'
+import { hourOfPatching } from './logistics/passage.ts'
 import { hourOfRendezvous } from './logistics/rendezvous.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import { dayOfTrade } from './logistics/trade.ts'
@@ -86,6 +88,7 @@ function theatre(state: SimState, world: World): void {
   if (state.time % DISABLED_EVERY_SECONDS === 0) disabledShips(state, world)
   if (state.time % HEAVY_WEATHER_SECONDS === 0) heavyWeatherStep(state, world)
   if (state.time % 3600 === 0) {
+    hourOfPatching(state, world)
     updateShips(state, world.data)
     for (const ship of hourOfCanal(state, world)) addAirGroup(state, world.data, ship)
     updateRebuilds(state, world)
@@ -108,6 +111,7 @@ function theatre(state: SimState, world: World): void {
     hourOfFleetStaff(state, world)
     hourOfContest(state, world)
     hourOfLeaving(state, world)
+    hourOfSendingOn(state, world)
     hourOfMissions(state, world)
     hourOfWaitingLandings(state, world)
     hourOfRendezvous(state, world)
