@@ -16,5 +16,5 @@
 
 
 
-<script>document.querySelector(".air-operations .air-cap:last-of-type").scrollIntoView({ block: "end" })</script></body>
+<script>[...document.querySelectorAll(".air-operations .air-cap")].at(-1).scrollIntoView({ block: "end" })</script></body>
 </html>
