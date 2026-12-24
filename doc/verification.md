@@ -1788,7 +1788,7 @@ The other forces, and the lane each is fired on in:
 - Boats ran dry coming home, 31 of them by the 60th day of a June war, and lay at sea for the rest of it. Under water they were charged oil for the
   surface speed they were ordered, and they turned back at two fifths of their fuel however far they had to go.
 
-**Wars** (`scripts/submarineWatch.ts`), seeds 1, 2 and 3. Three seeds show faults, not balance.
+**Wars** (`scripts/submarineWatch.ts`, now `submarineWar.ts`), seeds 1, 2 and 3. Three seeds show faults, not balance.
 
 | | December 1941, 120 days: before | After | Recorded | June 1942, 200 days: before | After | Recorded |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1813,6 +1813,65 @@ The other forces, and the lane each is fired on in:
 - The 24 Allied boats of December, seed 2, were not lost to these rules. Seven were sent from Manila Bay on the surface in one force with its other ships
   and caught by aircraft, and eleven lay in Subic Bay under siege and were bombed there. That is the staff's evacuation of a port.
 - In December American carriers are now lost to aircraft and other torpedoes in the Java Sea (four in the three wars), where the staff sends them.
+
+### The submarine war (24 December 2026)
+
+`doc/simulation/submarines.md`, against the rules before it. Two pairs of wars stand on one code, main at `47d78a6d` without and with it (`3e3c1f48`): June 1942 and December 1941, seed 1, to the end of 1943. The other June seed stands on the older main (`0d9b520e`). None stands on main with the air
+war (`31995a0b`). `scripts/submarineWar.ts`, and `submarineBench.ts` for the passes. Few seeds show faults, not balance.
+
+**Merchant ships sunk by Allied submarines**, ships and thousand gross tons. History is the Joint Army-Navy Assessment Committee's list, counted by half year.
+
+| | History | June 1: before | After | December 1: before | After | June 2, older main: before | After |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1942, first half | 57, 205 | | | 46, 225 | 10, 64 | | |
+| 1942, second half | 91, 350 | 64, 352 | 50, 286 | 47, 249 | 38, 214 | 86, 458 | 70, 358 |
+| 1943, first half | 128, 558 | 85, 409 | 120, 572 | 49, 266 | 85, 383 | 101, 519 | 134, 696 |
+| 1943, second half | 168, 754 | 74, 394 | 171, 765 | 41, 224 | 109, 546 | 80, 451 | 180, 734 |
+
+**The rest**, over each whole war:
+
+| | History | June 1: before | After | December 1: before | After |
+| --- | --- | --- | --- | --- | --- |
+| Allied boats lost | 18 from June 1942, 30 from December 1941 | 2 | 8 | 13 | 12 |
+| Japanese boats lost | 38, 47 | 26 | 25 | 30 | 26 |
+| Merchant ships sunk by Japan's boats, thousand tons | 184 ships in the whole war | 75, 581 | 12, 88 | 116, 928 | 13, 92 |
+| Torpedoes fired by Allied boats, second half of 1942 and the two halves of 1943 | about 1,000, then 3,700 in the year | 990, 1,100, 862 | 1,061, 1,931, 2,302 | 801, 685, 482 | 1,014, 1,987, 1,513 |
+| Of them struck, and of those failed, the same halves | | 20 to 21%; 41, 40, 18% | 34 to 36%; 73, 65, 53% | 22 to 25%; 48, 37, 20% | 34 to 36%; 74, 75, 57% |
+| Allied carrier forces found by Japan's boats, fired on, hit | one in five sightings attacked; 10 of 21 attacks hit | 29, 6, 3 | 52, 5, 3 | 80, 16, 13 | 44, 5, 3 |
+| Japanese carrier forces found by Allied boats, fired on, hit | | 7, 0, 0 | 27, 3, 0 | 13, 4, 3 | 38, 14, 10 |
+| Allied carriers' sailings, and those torpedoed by submarines | | 702, 3 | 239, 3 | 205, 12 | 343, 1 |
+| Within 50 miles of a port | | 2 | 1 | 7 | 0 |
+| Processor time, seconds | | 2,431 | 2,773 | 2,554 | 3,629 (three jobs at once) |
+
+- **Sinkings follow the record's rise**, a half year at a time, from the practice, crews and torpedoes of the day. June comes within a quarter of it in every half year;
+  December is low throughout.
+- **Carriers.** Before, an attack was a roll each hour against whatever passed, that counted neither the aircraft over it nor where the screen was. Now a boat must get ahead of a force faster than she is under water.
+  Allied carriers torpedoed for each hundred sailings: 1.7 in the two wars before (15 in 907), 0.7 after (4 in 582); off Nouméa and Brisbane, seven and none in December. Of the four, all had
+  six or more screening. So few are in two wars that the size of the change isn't known, only its direction.
+- **Waters off a fleet's own port** are watched by day by the aircraft of its field for 150 miles, and by small craft with depth charges for ten where any lie. Pearl Harbor
+  has twenty in June 1942 and Nouméa and Espiritu Santo none, no craft being in the data for them. Nothing sweeps ahead of a force that sails.
+- **Boats lost in port.** Refits lay boats up, and 25 were scuttled as ports fell (one before). Main's rule that lets a ship go as she is now takes a boat only refitting.
+- **Shore guns and harbour craft** sank some 17 Japanese boats in half a year: their lines ran through Midway. Lines now stop 15 miles short of an enemy's base, and boats don't refit where his bombers reach.
+
+**Passes** (`submarineBench.ts`, 4,000 before and 1,200 after, the branch before its first merge). Hunts are counted after only.
+
+| | Fired on over, miles: before | After, December 1941 | After, November 1943 | Attacks that hit: before, after, after | Hunts that sank her: after, after |
+| --- | --- | --- | --- | --- | --- |
+| American carriers, 16 knots | 3.3 | 3.5 | 4.3 | 51, 54, 49% | 10, 34% |
+| American carriers, 25 knots | 2.2 | 2.5 | 2.6 | 30, 29, 15% | 15, 33% |
+| Allied convoy, 9 knots | 18.3 | 8.2 | 5.3 | 53, 32, 23% | 5, 13% |
+| Japanese carriers, 16 knots | 1.8 | 6.1 | 4.5 | 49, 65, 63% | 0, 7% |
+| Japanese convoy, 9 knots | 21.3 | 8.1 | 8.8 | 52, 86, 87% | 0, 2% |
+
+American hunts in the Pacific to April 1944 sank the boat in 21 per cent by several ships and 9 by one (Operations Evaluation Group, Report 51).
+
+**Still wrong**
+
+- **Japan's boats sink a tenth to a sixth of what they did** and perhaps too little: some 10 ships in a year and a half, against 184 in the whole war with no count by year. They fire one torpedo at a merchant ship (from memory, not a source) and four fifths of them go for warships (judgement).
+- **Both sides' boats are lost below the record**: Allied half of it, without mines and accidents, which took some 15 of 52; Japanese two thirds. American hunter-killer groups are not built.
+- **American torpedoes strike a little too often and sink too little**: 34 to 36 per cent strike, where captains claimed 28 to 35, and one ship goes down for some 14 to 27 fired, against ten or eleven.
+- **A bad solution hardly matters at 1,500 yards.** Four good torpedoes at a ship steering straight explode 2.5 times, on half a solution at one that turns 2.2. The design expected under 1.2.
+- **Processor time** by the clock depended on what else the laptop ran. By instructions executed, which that doesn't change, June costs 13 per cent more and December 11.
 
 ### The home islands' trade (23 December 2026)
 

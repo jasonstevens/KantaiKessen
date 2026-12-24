@@ -23,6 +23,7 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   airAttack: 'slow',
   airRaidDetected: 'pause',
   airUnitArrived: 'log',
+  airmenPickedUp: 'log',
   aircraftSighted: 'log',
   baseLost: 'slow',
   battleBegins: 'pause',

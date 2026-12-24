@@ -1,0 +1,32 @@
+{
+  "navy": "japan",
+  "from": "1943-09-01",
+  "sonar": {
+    "rangeYards": 1400,
+    "maxKnots": 12,
+    "holds": 0.15
+  },
+  "charge": "ijn-type-95-mod-1",
+  "stowage": {
+    "destroyer": {
+      "aboard": 20,
+      "pattern": 6
+    },
+    "escort": {
+      "aboard": 40,
+      "pattern": 6
+    }
+  },
+  "huntPasses": 3,
+  "aircraft": {
+    "sinks": 0.02,
+    "damages": 0.03
+  },
+  "sources": [
+    "enk.html.xdomain.jp, \"Sonar\" (seen only as a search engine quoted it, 24 December 2026: the page would not open): Type 93 Model 3, 1,300 metres at 12 knots and 1,000 at 14; Type 3, 2,000 and 1,200.",
+    "NavWeaps, \"Japanese ASW Weapons\" (http://www.navweaps.com/Weapons/WAMJAP_ASW.php, read 24 December 2026): destroyers carried almost no charges early in the war and about 30 late; coast defence ships 12 to 18, and about 120 late; they had no way to tell a boat's depth, and broke off too soon.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), Table 8: of Japanese attacks on American submarines between July 1943 and March 1944, those by listening alone sank none and did major damage in 1 per cent; those by echo ranging sank 1 per cent and did major damage in 12. Of American attacks on U-boats by echo ranging, 5 per cent sank her and 10 did major damage in 1943, 30 and 5 in 1944.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), chapter 12: of American aircraft attacks on U-boats 4.6 per cent sank or damaged her in the first half of 1942, 11 per cent in the second, and with four bombs 27 per cent in January to July 1943, about half of them kills."
+  ],
+  "notes": "The share of its passes on which an escort holds the boat is judgement, set so that a hunt sinks about what the tables have; the charges aboard and in a pattern are judgement. So is the number of passes before a hunt is given up. What Japan's aircraft did to a boat they caught is taken to be what American ones did in early 1942."
+}

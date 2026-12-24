@@ -163,6 +163,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   back. An oil convoy slows to 14 knots to fuel an escort below 70% from its cargo, and takes up its speed again
   once none is.
 
+A submarine's patrols, her refits and the stores she takes to a garrison cut off are in `submarines.md`.
+
 ## The home islands' trade (23 December 2026)
 
 The user's call: "yes to home trade" (`doc/submarine-design.md`, 4.17). `src/sim/logistics/trade.ts` and `turning.ts`; the numbers

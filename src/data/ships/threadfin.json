@@ -13,6 +13,12 @@
     "kind": "survived",
     "how": "Transferred to Turkey, sold to Turkey"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-08-30"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Threadfin (SS-410)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Threadfin (SS-410)\"); the day she passed it is worked back from her arrival."

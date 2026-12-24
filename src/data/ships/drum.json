@@ -8,6 +8,12 @@
     "kind": "survived",
     "how": "Museum ship"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Drum (SS-228)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Drum (SS-228)\"); the day she passed it is worked back from her arrival."

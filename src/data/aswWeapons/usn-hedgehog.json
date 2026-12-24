@@ -1,0 +1,17 @@
+{
+  "name": "Hedgehog",
+  "navy": "unitedStates",
+  "from": "1942-11-01",
+  "kind": "aheadThrown",
+  "chargeKg": 16,
+  "sinkMps": 7,
+  "depthsM": [],
+  "fullPattern": 24,
+  "sinks": 0.08,
+  "damages": 0.02,
+  "sources": [
+    "NavWeaps, \"United States ASW Weapons\" (http://www.navweaps.com/Weapons/WAMUS_ASW.php, read 24 December 2026): in service late in 1942, 24 contact-fuzed bombs; 8 per cent a pattern by mid-1944, 10 by mid-1945.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), chapter 11: British attacks with it, 7.5 per cent in 1943 and over 20 in late 1944."
+  ],
+  "notes": "The Navy's own figure for mid-1944 is taken for the war. A bomb that misses does nothing, so few boats are damaged and live: judgement."
+}

@@ -32,7 +32,7 @@ export function ContactPanel({ contact, time, onClose }: ContactPanelProps) {
         <dt>Strength</dt>
         <dd>{describeEstimate(contact.estimate)}</dd>
         <dt>Found by</dt>
-        <dd>{contact.by === 'radar' ? 'Radar' : 'Lookouts'}</dd>
+        <dd>{contact.by === 'radar' ? 'Radar' : contact.by === 'sound' ? 'Hydrophones' : 'Lookouts'}</dd>
         <dt>Reported at</dt>
         <dd>{formatPosition(contact.position)}</dd>
         <dt>Local time</dt>

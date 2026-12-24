@@ -2,7 +2,7 @@ import type { SimTime } from './core/clock.ts'
 import type { RandomState } from './core/random.ts'
 import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
-import type { GameData } from './data/schema.ts'
+import type { GameData, ShipType } from './data/schema.ts'
 import { type StaffEstimate, newEstimate } from './ai/estimate.ts'
 import type { Contest } from './ai/contest.ts'
 import type { StaffPlan } from './ai/plans.ts'
@@ -48,9 +48,10 @@ import type { LandMask } from './world/landMask.ts'
  * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
  * shafts thrown by a torpedo; 58: what is wrong with a ship in a yard's hands, those being patched for passage, and the
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
- * records (`doc/simulation/air.md`), 53 to 56, 59, 60 and 62 being other branches'); a save from another format is refused, not converted.
+ * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
+ * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 63
+export const STATE_FORMAT = 66
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -115,6 +116,16 @@ export interface ShipState {
   sunk?: { time: SimTime; position: Position; how: string; seen?: boolean }
   /** A submarine's battery, 0 to 1; unset, it is full. */
   battery?: number
+  /** A submarine: the patrols she has finished, which make her crew (`combat/submarinePractice.ts`). */
+  patrols?: number
+  /** A submarine: she has been on her station since she was last in port, and is due a refit there (`logistics/patrols.ts`). */
+  patrolled?: true
+  /** A submarine hurt by the escorts: she goes home, and is easier sunk until she is mended. */
+  shaken?: true
+  /** A submarine: when the next torpedo is loaded at each end, as she reloads one at a time (`combat/torpedo.ts`). */
+  loadsAt?: (SimTime | null)[]
+  /** Depth charges she has left; unset, all she carries (`combat/submarineHunt.ts`). */
+  depthCharges?: number
   /** Ordered out of the theatre: she goes when she is next in port. */
   withdraw?: boolean
   /** In a yard being rebuilt: the class she comes out as, and when (`logistics/rebuild.ts`). */
@@ -372,6 +383,52 @@ export interface Torpedo {
   sighted?: boolean
   /** Dropped by an aircraft: its flight, and which section of its attack, by index. */
   air?: { flightId: number; section: number }
+  /** Fired by a submarine: the spread it is of (`combat/submarineAction.ts`). */
+  spread?: number
+  /** Its rudder has jammed and it runs in a circle: how far it turns, in degrees a second. */
+  circles?: number
+}
+
+/** A submarine's place in an attack: close on a force, whose ships have places of their own while it lasts. */
+export interface SubmarineAction {
+  boatsId: number
+  targetId: number
+  opened: SimTime
+  /** The boat of the force that makes it. */
+  boatId: string
+  /** The ship she is after. */
+  shipId?: string
+  /** She is making it on the surface, by night. */
+  surfaced?: true
+  /** The range of her target a minute ago, in yards, and the course that ship was on. */
+  yards?: number
+  course?: number
+  /** She has fired, or been found: she is getting clear. */
+  done?: true
+}
+
+/** A spread of torpedoes a submarine has fired, until the last of them has run out. */
+export interface Spread {
+  id: number
+  boatsId: number
+  boatId: string
+  targetId: number
+  /** The ship it was fired at, and what she was. */
+  shipId: string
+  type: ShipType
+  fired: number
+  /** The torpedoes that went off on each ship, and those that struck and failed. */
+  hits: Record<string, number>
+  duds: number
+  sighted?: true
+  at: SimTime
+  from: Position
+  night: boolean
+  surfaced: boolean
+  knots: number
+  /** How far off she fired, and how good her solution was. */
+  yards: number
+  solution: number
 }
 
 /** Something to draw for a few seconds: where a salvo fell, a hit. */
@@ -481,6 +538,8 @@ export interface BaseState {
   lostAt?: Partial<Record<Side, SimTime>>
   /** Since when a convoy for it has waited for an escort (`logistics/convoy.ts`). */
   convoyWaits?: SimTime
+  /** When a convoy last waited here for an escort: the escorts that come in are kept for it. */
+  wantsEscorts?: SimTime
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
   /** Aerial torpedoes flown off its field that had not been made up at a time (`air/torpedoStock.ts`). */
@@ -588,6 +647,11 @@ export interface SimState {
   torpedoes: Torpedo[]
   /** Task forces at sea under air attack, since when, and when a raid was last coming in on each (`air/action.ts`). */
   airActions: { taskForceId: number; began: SimTime; pressed: SimTime }[]
+  /** Submarines close in on a force to fire on it, and the spreads they have in the water (`combat/submarineAction.ts`). */
+  submarineActions: SubmarineAction[]
+  spreads: Spread[]
+  /** What each side has found and hit in each of the waters it patrols, by id: each loses half its worth in a month (`logistics/patrols.ts`). */
+  patrolLog: Record<Side, Record<string, { seen: number; hit: number; at: SimTime }>>
   effects: BattleEffect[]
   starShells: StarShell[]
   smoke: SmokePuff[]
@@ -629,5 +693,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], submarineActions: [], spreads: [], patrolLog: { allies: {}, japan: {} }, effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

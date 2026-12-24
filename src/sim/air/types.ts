@@ -19,7 +19,7 @@ export interface Squadron {
   strength: number
   /** What it opened with: replacements bring it back up to this. Set the first day it is counted. */
   establishment?: number
-  /** Aircraft shot down or ditched since its crews were last counted, and the crews back from lost aircraft with none to fly yet (`wear.ts`). */
+  /** Aircraft shot down or ditched since its crews were last counted, and the crews back from lost aircraft, those a submarine picked up among them, with none to fly yet (`wear.ts`). */
   downed?: number
   rescued?: number
   /** The share of its crews that came as replacements since it was last judged, 0 to 1. */

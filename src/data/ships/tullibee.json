@@ -13,6 +13,12 @@
     "date": "1944-03-26",
     "how": "Sunk by own torpedo north of Palau"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-15"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Tullibee (SS-284)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],

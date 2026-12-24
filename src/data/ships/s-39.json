@@ -8,6 +8,12 @@
     "date": "1942-08-14",
     "how": "Wrecked on rocks off Rossel Island in the Louisiades; HMAS Katoomba took off her crew"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-02-01"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS S-39 (SS-144)\", and the works it cites: commissioning and fate from the article's summary box."
   ],

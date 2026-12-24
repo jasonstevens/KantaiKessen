@@ -460,7 +460,8 @@ this list when it is fixed.
     Africa, which want a way to enter the chart at sea at its edge, as ships do at Balboa and the Horn.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
-    anti-submarine air patrols, and the conn of a submarine.
+    and the conn of a submarine.
+  - **The submarine war (24 December 2026).** Steps 1 to 7 of `doc/submarine-design.md`: `doc/simulation/submarines.md`. `STATE_FORMAT` 66.
   - **The home islands' trade (23 December 2026).** The user's call: "yes to home trade". Home ports use oil and supplies, resource ports
     make them, and the ships left to the country carry them, alone or in convoy as Japan did at the date (`doc/simulation/logistics.md`,
     "The home islands' trade"; `STATE_FORMAT` 46).

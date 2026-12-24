@@ -161,7 +161,7 @@ export function clearOfLand(world: World, from: Position, heading: number, reach
  * fighting off her route) she heads for it all the same, turning from the land she meets, and the route is found
  * afresh by sea once the force is out of action (`rejoinRoute`). Undefined when it has no route left.
  */
-function routeCourse(world: World, taskForce: TaskForce, from: Position): number | undefined {
+export function routeCourse(world: World, taskForce: TaskForce, from: Position): number | undefined {
   while (taskForce.route[0] && rangeYards(from, taskForce.route[0]) < 1000) taskForce.route.shift()
   const next = taskForce.route[0]
   if (!next) return undefined

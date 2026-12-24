@@ -13,6 +13,12 @@
     "kind": "survived",
     "how": "Converted to GUPPY IB and transferred to Italy"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-07-23"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Dace (SS-247)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Dace (SS-247)\"); the day she passed it is worked back from her arrival."

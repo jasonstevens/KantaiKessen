@@ -1,3 +1,4 @@
+import { DOWN_SECONDS, dive } from './submarine.ts'
 import { nextRandom } from '../core/random.ts'
 import type { RangeTable } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -212,6 +213,11 @@ export function minuteOfShore(state: SimState, world: World): void {
     }
     const index = shipsById(state)
     for (const [taskForce, action] of fired) {
+      // A submarine under fire dives, and stays down.
+      if (taskForce.submerged === false) {
+        dive(taskForce, true, true)
+        taskForce.keptDown = state.time + DOWN_SECONDS
+      }
       opened(state, base, record.position, taskForce, action.batteries)
       let effect = 0
       for (const shipId of taskForce.shipIds) {

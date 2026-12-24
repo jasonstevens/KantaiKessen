@@ -13,6 +13,12 @@
     "date": "1944-10-25",
     "how": "Sunk by own torpedo off China in the Taiwan Strait"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1943-10-15"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Tang (SS-306)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],

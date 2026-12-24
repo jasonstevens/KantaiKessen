@@ -433,6 +433,8 @@ export function fillMagazines(ship: ShipState): void {
   delete ship.reloads
   delete ship.reloadAt
   delete ship.firedSides
+  delete ship.loadsAt
+  delete ship.depthCharges
 }
 
 /** What ships in port take from their base in an hour: oil for their tanks, and shells and stores once they have fired. */
@@ -448,7 +450,7 @@ export function hourOfPort(state: SimState, data: GameData): void {
       ship.fuelTons += fuel
       base.oilTons -= fuel
     }
-    if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined) {
+    if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined || ship.depthCharges !== undefined) {
       const cost = shipClass.displacement.standardTons * REARM_SHARE
       if (base.suppliesTons >= cost) {
         drawSupplies(data, base, cost)

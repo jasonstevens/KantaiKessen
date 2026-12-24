@@ -93,7 +93,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
 
 Not built, or simpler than the plan:
 
-- Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
+- Anti-submarine patrols are not flights: what they find and attack is reckoned by the hour (`submarines.md`, "Aircraft").
+- Long-range reconnaissance as its own mission, and transfers between homes.
 - A raid on a base goes in section by section, but each section's run is one step at its moment ("Raids on bases as
   they went in" below).
 - Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`), with a raid's height on

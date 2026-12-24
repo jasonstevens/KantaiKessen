@@ -13,6 +13,12 @@
     "kind": "survived",
     "how": "Sold to Peru for spare parts"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sj",
+      "from": "1944-10-06"
+    }
+  ],
   "sources": [
     "Wikipedia, \"USS Tench (SS-417)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Tench (SS-417)\"); the day she passed it is worked back from her arrival."

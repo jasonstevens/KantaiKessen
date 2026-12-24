@@ -1,0 +1,22 @@
+{
+  "name": "Mark 6 depth charge",
+  "navy": "unitedStates",
+  "from": "1938-01-01",
+  "kind": "depthCharge",
+  "chargeKg": 136,
+  "sinkMps": 2.4,
+  "depthsM": [
+    15,
+    30,
+    46,
+    61,
+    91
+  ],
+  "fullPattern": 9,
+  "sinks": 0.03,
+  "damages": 0.05,
+  "sources": [
+    "NavWeaps, \"United States ASW Weapons\" (http://www.navweaps.com/Weapons/WAMUS_ASW.php, read 24 December 2026): 300 lb of TNT, 8 feet a second, set to 300 feet; a pattern sank about 3 per cent.",
+    "Operations Evaluation Group, Report No. 51, \"Antisubmarine Warfare in World War II\" (Sternhell and Thorndike, 1946; https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/, read 24 December 2026), Figure 14: about 5 per cent damaged in each attack, January 1943 to February 1944."
+  ]
+}
