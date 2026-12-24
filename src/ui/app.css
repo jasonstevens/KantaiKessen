@@ -678,6 +678,10 @@ dd {
 .chart-canvas.measuring {
   cursor: crosshair;
 }
+/* The next click is a task force's destination. */
+.chart-canvas.aiming {
+  cursor: crosshair;
+}
 
 /* The ruler's reading, at the middle of the line it measures. */
 .chart-ruler {
@@ -4066,6 +4070,34 @@ button:focus-visible {
 }
 .fleet-keys-rail .war-key:has(input:checked) {
   color: var(--accent);
+}
+/* Where a force is bound: two lines' room under its name, and four under its buttons for what is to be known of the way. */
+.panel-sub.bound-line {
+  min-height: 2lh;
+}
+.route-note {
+  min-height: 4lh;
+  margin: -4px 0 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+.panel-lone .route-note {
+  margin: 0;
+}
+.route-note > span {
+  display: block;
+}
+.route-note .reach {
+  color: var(--warn);
+}
+.panel-orders .orders-route,
+.sheet-body .orders-route {
+  margin-bottom: 8px;
+}
+.panel-buttons .set-destination[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 /* Who flies a force's aircraft, on its card: two lines' room, whichever it says. */
 .air-line {

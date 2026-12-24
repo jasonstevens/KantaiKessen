@@ -1,9 +1,10 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
 import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts'
 import type { BattleOrdersChange } from '../../sim/command.ts'
-import type { BaseView, ContactView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, ContactView, SideView, TaskForceView } from '../../sim/view.ts'
 import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
+import { boundOf, plainName, reachLine } from '../intel/bound.ts'
 import { describeLight, describeWeather } from '../intel/conditions.ts'
 import { BattleOrders } from './BattleOrders.tsx'
 import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
@@ -59,6 +60,13 @@ interface TaskForcePanelProps {
   time: number
   /** The name offered for a task force detached from this one. */
   suggestedName: string
+  /** The enemy's airfields and how far his bombers reach, as the chart draws them. */
+  enemyAir: SideView['enemyAir']
+  /** "Set destination" is pressed: the next click on the chart is where it goes. */
+  aiming: boolean
+  onAim: (on: boolean) => void
+  /** Sends it right in to an enemy base, or has it stop off it. */
+  onRightIn: (base: BaseView, rightIn: boolean) => void
   onSpeed: (knots: number) => void
   onClearRoute: () => void
   onDetach: (shipIds: string[], name: string) => void
@@ -134,7 +142,37 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
     supply: true,
   }
   const sheet = props.sheet !== undefined && has[props.sheet] && (!props.lone || LONE_FUNCTIONS.includes(props.sheet)) ? props.sheet : undefined
-  const destination = taskForce.route.at(-1)
+  const bound = boundOf(taskForce, props.bases)
+  const lone = taskForce.ships.length === 1
+  const it = lone ? 'she' : 'it'
+  const { position, route, speedKnots } = taskForce
+  const reach = useMemo(() => reachLine(position, route, speedKnots, props.enemyAir, props.bases), [position, route, speedKnots, props.enemyAir, props.bases])
+  const enemyBase = bound?.base && bound.base.side !== taskForce.side ? bound.base : undefined
+  // Only a force of the player's own, going there for nothing already ordered, can be told to go in or stand off.
+  const mayChoose = !taskForce.staff && !taskForce.mission && taskForce.landing?.base !== enemyBase?.id && taskForce.bombarding?.base !== enemyBase?.id
+  const carrier = taskForce.standOffNmi > 100
+  const choosing = `Click the chart where ${it} is to go, or a base on it. Esc cancels.`
+  const note = (
+    <div className="route-note" aria-label="The way" role="group">
+      {lone && props.aiming ? <span>{choosing}</span> : (
+        <>
+          {enemyBase && bound?.offNmi !== undefined && (
+            <span>
+              Stops {formatNmi(bound.offNmi)} off {plainName(enemyBase.name)}{carrier ? ': striking distance, clear of its guns' : ', clear of its guns'}.{' '}
+              {mayChoose && <button type="button" className="link" onClick={() => props.onRightIn(enemyBase, true)}>Go right in</button>}
+            </span>
+          )}
+          {enemyBase && bound?.offNmi === undefined && (
+            <span>
+              Goes right in to {plainName(enemyBase.name)}.{' '}
+              {mayChoose && taskForce.standOffNmi > 0 && <button type="button" className="link" onClick={() => props.onRightIn(enemyBase, false)}>Stop {formatNmi(taskForce.standOffNmi)} off</button>}
+            </span>
+          )}
+          {reach && <span className="reach">{reach}</span>}
+        </>
+      )}
+    </div>
+  )
 
   const actions = (
     <>
@@ -145,8 +183,10 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         {props.underAirAttack !== undefined && <p className="warning">Under attack from the air since {formatTime(props.underAirAttack)} GMT: her ships dodge for themselves, and any of them can be conned.</p>}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         <div className="panel-buttons force-actions">
+          <button type="button" className="set-destination" aria-pressed={props.aiming} {...tip('Set destination', { line: `Then click the chart where ${it} is to go, or a base. A right-click on the chart does the same.`, page: 'taskForces' })} onClick={() => props.onAim(!props.aiming)}>Set destination</button>
           <span className={taskForce.awaitingOrders ? 'awaiting-label' : 'awaiting-label none'} aria-hidden={!taskForce.awaitingOrders}><AwaitingMark />Awaiting orders</span>
         </div>
+        {note}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
             {base && <button type="button" className="primary" disabled={taskForce.unloading?.base === base.id} {...whyTip(`Enter port at ${base.name}`, taskForce.unloading?.base === base.id && 'Its cargo is going ashore: it goes in when it is empty.')} onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
@@ -186,25 +226,19 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                       }}
                     />
                   </label>
-                  {destination ? (
-                    <>
-                      <dl>
-                        <dt>Destination</dt>
-                        <dd>{formatPosition(destination)}</dd>
-                        <dt>Distance to run</dt>
-                        <dd>{formatNmi(remaining)}</dd>
-                        <dt>Arrives</dt>
-                        <dd>
-                          {under
-                            ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
-                            : 'Never, while stopped'}
-                        </dd>
-                      </dl>
-                      <button type="button" onClick={props.onClearRoute}>Clear route</button>
-                    </>
-                  ) : (
-                    <p className="hint">Right-click the chart, or a base on it, to set a destination.</p>
-                  )}
+                  <dl className="orders-route">
+                    <dt>Destination</dt>
+                    <dd>{bound ? bound.where : 'None yet'}</dd>
+                    <dt>Distance to run</dt>
+                    <dd>{bound ? formatNmi(remaining) : '–'}</dd>
+                    <dt>Arrives</dt>
+                    <dd>
+                      {!bound ? '–' : under
+                        ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
+                        : 'Never, while stopped'}
+                    </dd>
+                  </dl>
+                  <button type="button" disabled={!bound} {...whyTip('Clear route', !bound && 'It has no destination.')} onClick={props.onClearRoute}>Clear route</button>
                 </section>
                 {props.fuelOrders}
                 {props.logisticsOrders}
@@ -217,9 +251,10 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
       <PanelFrame
         help="taskForces"
         title={taskForce.name}
-        sub={destination
-          ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-          : 'No destination: right-click the chart, or a base on it, to set one.'}
+        sub={props.aiming ? choosing : bound
+          ? <>To {bound.where}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
+          : 'No destination yet.'}
+        subClass="bound-line"
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[
           taskForce.intoWind

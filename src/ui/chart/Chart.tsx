@@ -54,6 +54,8 @@ interface ChartProps {
   weatherNext: WeatherChart
   /** A drag measures with the ruler instead of moving the chart. */
   measuring: boolean
+  /** The next click on the chart is where the selected task force is to go. */
+  aiming: boolean
   /** Controls set over the chart's corner. */
   children?: ReactNode
   /** The war's time. */
@@ -78,7 +80,7 @@ interface ChartProps {
   onMark: (mark: number, contactId: number | undefined) => void
   /** A click on the chart: the task force under it, else the contact, else the base, else none of them. */
   onSelect: (taskForceId: number | undefined, baseId: string | undefined, contactId: number | undefined) => void
-  /** A right-click on the chart: where the selected task force is to go, and the base there if it was on one. */
+  /** A right-click on the chart, or a click while a destination is being chosen: where the selected task force is to go, and the base there if it was on one. */
   onDestination: (position: Position, baseId: string | undefined) => void
 }
 
@@ -122,7 +124,7 @@ interface SafariGestureEvent extends UIEvent {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces: viewTaskForces, battle: viewBattle, selectedShipId, bases, contacts, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring } = props
+  const { taskForces: viewTaskForces, battle: viewBattle, selectedShipId, bases, contacts, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring, aiming } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   /** How much of the canvas's left edge the open forces list lies over, read once: the globe's opening is framed beside it. */
@@ -469,7 +471,7 @@ export function Chart(props: ChartProps) {
       <canvas
         ref={canvasRef}
         aria-label="Chart of the Pacific"
-        className={measuring ? 'chart-canvas measuring' : 'chart-canvas'}
+        className={`chart-canvas${measuring ? ' measuring' : ''}${aiming ? ' aiming' : ''}`}
         onPointerDown={event => {
           if (event.button !== 0) return
           event.currentTarget.setPointerCapture(event.pointerId)
@@ -496,6 +498,11 @@ export function Chart(props: ChartProps) {
           const dragging = drag.current
           drag.current = undefined
           if (!dragging || dragging.moved) return
+          if (aiming) {
+            const position = positionAt(event)
+            if (position) onDestination(position, baseAt(event))
+            return
+          }
           // Close in, a click picks a ship: one of the side's own first, then an enemy in sight.
           if (view && view.camera.scale >= BATTLE_SCALE) {
             const ships = shipsShown(taskForces, bases, { coarse, fine }, view, flotillas)

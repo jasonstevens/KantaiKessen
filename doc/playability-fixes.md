@@ -275,6 +275,8 @@ withheld and compare). The diary is never imported under `src/sim/ai`, `air`, `c
 
 ## 4. Giving a force its destination (J3, J10, J11, A15, C4, L13, Q3)
 
+Built 24 December 2026: `interface.md`, "Giving a force its destination"; `ai.md`, "Turning for home".
+
 **Causes.**
 - A destination is a right-click only (`Chart.tsx:530`, `App.tsx:532`); the words for it are the card's line when
   none is set.

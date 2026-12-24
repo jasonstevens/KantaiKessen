@@ -263,7 +263,7 @@ export function sailTo(world: World, taskForce: TaskForce, destination: Position
 }
 
 /** Ends a force's route where it first comes within so far of a place, rather than at the place itself. */
-export function stopShort(taskForce: TaskForce, of: Position, nmi: number): void {
+export function stopShort(taskForce: Pick<TaskForce, 'position' | 'route'>, of: Position, nmi: number): void {
   let from = taskForce.position
   for (const [index, to] of taskForce.route.entries()) {
     if (distanceNmi(from, of) > nmi) {

@@ -405,6 +405,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   "Fleet operations" is the staff's, it takes them on the hour (`hourOfStaffFuel`); a question that stands about a disabled
   ship is the player's until its deadline. Where it isn't they are the player's, and the interface shows them awaiting
   orders. Before, they were the player's with no orders even when the staff had the fleet.
+- **Turning for home (24 December 2026; `sailHome` in `src/sim/ai/theatre.ts`).** A force whose mission is over, and one the
+  player tells to return to base, is under way for port as it is told. Before, it stopped where it was until the
+  next hour's look at missions, a median of 60 minutes, off enemy bases among other places. One in an engagement in which
+  no shot has been fired goes on home; before, it lay where it was. Both sides alike.
 
 Added 5 December 2026: a base the enemy has landed on keeps all its men for 120 days after, and no landing is
 mounted from it. Before, the staff lifted the garrison of Guadalcanal back off it days after the landing, with

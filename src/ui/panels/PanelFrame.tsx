@@ -21,6 +21,8 @@ interface PanelFrameProps<Id extends string> {
   title: ReactNode
   /** A line under the title: what she is, where it is. */
   sub?: ReactNode
+  /** A class of its own for that line, where it keeps room for more than it says. */
+  subClass?: string
   /** The way back to what the panel was opened from, above the title. */
   back?: { label: string; onBack: () => void }
   /** The staff mark, where the staff runs what the panel shows. */
@@ -53,7 +55,7 @@ export function PanelFrame<Id extends string>(props: PanelFrameProps<Id>) {
         <div className="panel-title">
           {props.back && <button type="button" className="link" onClick={props.back.onBack}>← {props.back.label}</button>}
           <h2>{props.title}</h2>
-          {props.sub !== undefined && <p className="panel-sub">{props.sub}</p>}
+          {props.sub !== undefined && <p className={props.subClass === undefined ? 'panel-sub' : `panel-sub ${props.subClass}`}>{props.sub}</p>}
         </div>
         {props.mark}
         {props.help && <HelpButton page={props.help} />}

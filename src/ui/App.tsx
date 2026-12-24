@@ -89,6 +89,8 @@ export function App() {
   const [clearRadius, setClearRadius] = useState(CLEAR_SIZE_START)
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
+  /** "Set destination": the task force the next click on the chart is the destination of. */
+  const [aimingFor, setAimingFor] = useState<number>()
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
   /** The Field Manual, while it is open: the page it is at, and whether it is folded to a tab. */
   const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
@@ -124,6 +126,18 @@ export function App() {
     sim.watch(loneId)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [loneId])
+
+  // Esc gives up choosing a destination, before anything else it would close.
+  useEffect(() => {
+    if (aimingFor === undefined) return
+    const onKey = (event: KeyboardEvent) => {
+      if (!isKey('close', event) || typing(event)) return
+      event.stopImmediatePropagation()
+      setAimingFor(undefined)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [aimingFor])
 
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
@@ -229,6 +243,7 @@ export function App() {
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
     setBaseOnAir(undefined)
+    setAimingFor(undefined)
     selectShip(undefined)
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined || marchId !== undefined) {
       setAdmirals(false)
@@ -243,6 +258,7 @@ export function App() {
   /** Opens a ship's own panel, and has the simulation send everything about her. */
   function selectShip(shipId: string | undefined): void {
     if (shipId === selectedShipId) return
+    setAimingFor(undefined)
     setSelectedShipId(shipId)
     sim.watch(shipId)
   }
@@ -393,6 +409,7 @@ export function App() {
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
+  const aiming = selected !== undefined && aimingFor === selected.id
   const air = selected && forceAir(ownSquadrons, view.flights, view.airOrders)
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
@@ -509,6 +526,7 @@ export function App() {
             weather={view.weather}
             weatherNext={view.weatherNext}
             measuring={measuring}
+            aiming={aiming}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -534,9 +552,10 @@ export function App() {
             onMarch={id => select(undefined, undefined, undefined, id)}
             onSelect={(taskForceId, baseId, contactId) => select(taskForceId, baseId, contactId)}
             onDestination={(position, baseId) => {
-              // A right-click on a base sends the task force to the base itself, close enough to enter port.
+              // A click on a base sends the task force to the base itself, close enough to enter port, or off an enemy's.
               const base = view.bases.find(candidate => candidate.id === baseId)
-              if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position })
+              if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position, ...(base && { base: base.id }) })
+              setAimingFor(undefined)
             }}
           >
             <ChartLayers
@@ -548,7 +567,10 @@ export function App() {
                 setLayers(next)
               }}
               measuring={measuring}
-              onMeasuring={setMeasuring}
+              onMeasuring={on => {
+                setMeasuring(on)
+                if (on) setAimingFor(undefined)
+              }}
               clearRadius={clearRadius}
               onClearRadius={setClearRadius}
             />
@@ -565,6 +587,13 @@ export function App() {
               contacts={view.contacts}
               time={view.time}
               suggestedName={suggestedName}
+              enemyAir={view.enemyAir}
+              aiming={aiming}
+              onAim={on => {
+                setAimingFor(on ? selected.id : undefined)
+                if (on) setMeasuring(false)
+              }}
+              onRightIn={(base, rightIn) => sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base.position, base: base.id, ...(rightIn && { rightIn }) })}
               sheet={sheet}
               onSheet={setSheet}
               onClose={() => select(undefined, undefined)}

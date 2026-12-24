@@ -1097,6 +1097,30 @@ What isn't put down to the user below is Claude's call.
   In "Air operations" the switch for them all is "The staff flies all of them", which was "All ships".
 - The Admirals panel names a force of one ship as the list and the chart do, by her title.
 
+## Giving a force its destination (24 December 2026)
+
+Group 4 of `playability-fixes.md`, approved by the user with the rest on 24 December 2026. The settings they were shown
+and approved: carriers sent to an enemy base stop 170 nmi off and other warships 25, with "Go right in"; landings and
+bombardments go right in. Not built, as recommended to them: "Stay here", and "Go into port on arrival". The rest is Claude's call.
+
+- **"Set destination"** is on every force's card, a lone ship's too. Pressed it stays lit, the pointer is a cross over the
+  chart, the line under the name says "Click the chart where it is to go, or a base on it. Esc cancels." (on a lone
+  ship's card the line under the button says it), and the next click is the destination. Esc, the button again, the
+  ruler, or choosing anything else gives it up. A drag still moves the chart and sets nothing. A right-click does what it always did.
+- **A base is named**: "To Hilo, 214 nmi, arrives ...", "To 170 nmi off Wake Island, ...". A point at sea stays a position. The
+  name is worked out from where the route ends (`src/ui/intel/bound.ts`); nothing of it is kept in the war.
+- **Off an enemy base** (`SetRoute`'s `base` and `rightIn`; `src/sim/logistics/standOff.ts`): a force with carriers stops
+  170 nmi short along its way, the distance the staff raids from; other warships 25, the distance it covers a landing from and past the
+  longest coast gun. One already nearer stands out to it. With troops or supplies aboard it goes right in. The card
+  says "Stops 170 nmi off Wake Island: striking distance, clear of its guns." with "Go right in", and then "Goes right
+  in to Wake Island." with "Stop 170 nmi off".
+- **A force already ordered to land at a base, or to bombard it, keeps that order** when it is sent to the same base.
+- **The enemy's bombers**: under the buttons, "Within reach of bombers from Palau and 2 others (690 nmi) for the first 1 day
+  14 hours at 13 knots.", for the part of the way inside the reach the chart draws (`enemyAir`), which is all it goes by.
+- **"Return to base" sails at once** and not on the next hour (`ai.md`).
+- The name's line keeps two lines' room and what is under the buttons four; in "Orders" the destination's figures stand as
+  dashes until there is one, and "Clear route" is dimmed: nothing moves.
+
 ## Flags (11 December 2026)
 
 The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese
