@@ -340,6 +340,7 @@ export interface DamageSummary {
   abandoned: boolean
   /** Only a salvage party is aboard. */
   salvageParty: boolean
+  bombHits: number
   shellHits: number
   torpedoHits: number
 }
@@ -386,6 +387,7 @@ export interface ShipDetail {
   reserveTons: number
   crew: number
   crewLost: number
+  bombHits: number
   shellHits: number
   torpedoHits: number
   parties: (RepairParty & { section: number; level: 'deck' | 'hold' })[]
@@ -522,6 +524,9 @@ export interface MessageView extends Message {
   shipName?: string
   shipNavy?: Navy
   baseName?: string
+  /** What flew a strike, where the message says: a ship's name and navy, or a base's name. */
+  flownFromName?: string
+  flownFromNavy?: Navy
 }
 
 /** The view carries this many of the side's latest messages. */
@@ -883,6 +888,7 @@ function damageSummary(world: World, ship: ShipState): DamageSummary | undefined
     decisions: damage.decisions.length,
     abandoned: damage.abandoned !== undefined,
     salvageParty: damage.salvageParty !== undefined,
+    bombHits: damage.bombHits,
     shellHits: damage.shellHits,
     torpedoHits: damage.torpedoHits,
   }
@@ -923,6 +929,7 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
     reserveTons: model.reserveTons,
     crew: shipClass.crew,
     crewLost: damage?.crewLost ?? 0,
+    bombHits: damage?.bombHits ?? 0,
     shellHits: damage?.shellHits ?? 0,
     torpedoHits: damage?.torpedoHits ?? 0,
     parties: (damage?.parties ?? Array.from({ length: model.parties }, () => ({ compartment: -1, strength: 1, task: 'idle' as const }))).map(party => ({ ...party, section: model.compartments[party.compartment]?.section ?? -1, level: model.compartments[party.compartment]?.level ?? 'deck' })),
@@ -1147,7 +1154,9 @@ function contactView(world: World, contact: Contact): ContactView {
 export function messageView(world: World, message: Message): MessageView {
   const ship = message.shipId === undefined ? undefined : shipRecord(world.data, message.shipId)
   const base = message.baseId === undefined ? undefined : world.data.bases[message.baseId]
-  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }
+  const from = message.flownFrom
+  const flier = from && ('shipId' in from ? shipRecord(world.data, from.shipId) : world.data.bases[from.baseId])
+  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }), ...(flier && { flownFromName: flier.name, ...('navy' in flier && { flownFromNavy: flier.navy as Navy }) }) }
 }
 
 /** Star shell and smoke are shown this far from the side's own ships in action, in nautical miles. */

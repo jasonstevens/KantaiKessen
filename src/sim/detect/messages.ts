@@ -1,3 +1,4 @@
+import type { Home } from '../air/types.ts'
 import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { SimState } from '../state.ts'
@@ -103,6 +104,8 @@ export interface Message {
   /** The staff's plan it proposes. */
   planId?: number
   shipId?: string
+  /** The carrier or base that flew a strike on a base, which `baseId` then names. */
+  flownFrom?: Home
   estimate?: Estimate
   by?: 'aircraft' | 'radar' | 'sound' | 'visual'
   /** How many aircraft, as near as could be told. */

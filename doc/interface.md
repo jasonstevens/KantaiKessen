@@ -1459,7 +1459,7 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
     low, and each aircraft wrecked on the ground burns for ten minutes, flame at the foot of its smoke (further out, a
     glow). In a harbour its runs on the side's own ships go in on them where they lie at their berths, with hits and
     splashes as at sea; the raiders see only the harbour.
-  - What the side sees only: its own strike's claims, never its true hits; of a raid on it, its own ships' true
+  - What the side sees only: its own strike's claims, on what and how she was left, never its true hits; of a raid on it, its own ships' true
     hits and its own fighters' fight. A raid over its ships is drawn whether or not it was reported.
   - Further out than two pixels to the mile a strike is its formation, its track and a flash for a hit; closer in,
     the runs, flak and fights. The aircraft are the chart's own, a size on the screen at any zoom.

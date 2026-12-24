@@ -25,6 +25,9 @@ export function describeContact(contact: ContactView): string {
   return contact.ships ? contact.ships.map(ship => ship.name).join(', ') : describeEstimate(contact.estimate)
 }
 
+/** The carrier or base that flew a strike. */
+const flier = (message: MessageView): string => `${message.flownFromNavy ? SHIP_PREFIXES[message.flownFromNavy] : ''} ${message.flownFromName ?? 'A base'}`.trim()
+
 function shipName(message: MessageView): string {
   const prefix = message.shipNavy ? SHIP_PREFIXES[message.shipNavy] : ''
   return `${prefix} ${message.shipName ?? 'A ship'}`.trim()
@@ -96,7 +99,7 @@ export function describeMessage(message: MessageView): string {
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
     case 'stormDamage': return `Storm damage: ${message.detail ?? 'a ship has been damaged by the weather.'}`
     case 'storesLow': return `${message.baseName ?? 'A base'} is out of supplies: its garrison is going hungry.`
-    case 'strikeAttacked': return `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
+    case 'strikeAttacked': return message.flownFrom ? `${flier(message)}'s strike has attacked ${message.baseName ?? 'a base'}. ${message.detail}` : `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
     case 'strikeMissed': return `${home}'s strike found nothing where it was sent and is coming back.${message.detail ? ` ${message.detail}` : ''}`
     case 'strikeReturned': return `${home}'s strike has landed: ${message.detail}`
     case 'submarineAttack': return `${shipName(message)} ${message.detail}`

@@ -254,15 +254,8 @@ function finishAttack(state: SimState, world: World, flight: Flight, taskForce: 
   if (!attack) return
   attack.ended = state.time
   const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
-  const claimed = { bombs: 0, torpedoes: 0 }
-  for (const section of attack.sections) {
-    if (!section.run) continue
-    addRun(result, section.run)
-    const falsely = section.run.claimed - section.run.bombHits - section.run.torpedoHits
-    claimed.bombs += section.run.bombHits + (section.kind === 'torpedo' ? 0 : falsely)
-    claimed.torpedoes += section.run.torpedoHits + (section.kind === 'torpedo' ? falsely : 0)
-  }
-  if (taskForce) reportAttack(state, world, flight, taskForce, result, claimed, attack.before, flight.met)
+  for (const { run } of attack.sections) if (run) addRun(result, run)
+  if (taskForce) reportAttack(state, world, flight, taskForce, result, attack.before, flight.met)
   else flight.report = 'The ships it went for were gone.'
 }
 

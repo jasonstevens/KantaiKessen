@@ -135,7 +135,10 @@ three miles. Now (`src/sim/air/strike.ts`):
 - **Claims** (judgement): each section's crews claim its hits and 0.09 more for each aircraft that went in, of its
   own kind (bombs for bombers, torpedoes for torpedo bombers). Until now a strike claimed 0.06 false bomb hits and
   0.03 false torpedo hits for each aircraft whatever it carried; the sum is the same. Raids on ships in harbour keep
-  that ("Raids on bases as they went in" below).
+  that ("Raids on bases as they went in" below). The strike's report says what each hit was claimed on and how she was
+  left ("3 bomb hits claimed on a carrier, left burning; no hits claimed on 2 destroyers"), by type, and by name only
+  where she was identified (24 December 2026); a strike on a base is told as a strike on it, by the carrier or base that
+  flew it.
 - **What each side sees** (`src/sim/air/strikeView.ts`): the side that flew the strike sees its own aircraft, the
   fighters that met them, each section's run, the fire it flew through, what it lost and what its crews claim; the
   side it fell on sees the raid come in, its own fighters' fight with what they brought down, and each run at its
