@@ -18,8 +18,8 @@ const NOON = timeFromGmt(1944, 2, 1, 2, 0)
 beforeEach(() => fixWeather(FAIR))
 afterEach(() => fixWeather())
 
-function setup(side: Side, aircraft: string, crews: Experience, count = 1000): { state: SimState; squadron: Squadron } {
-  const state = airBenchState(world, 1, { name: 'test', recorded: '', time: NOON, hours: 0, forces: [], bases: [{ id: 'rabaul', side }], groups: [{ home: { baseId: 'rabaul' }, side, squadrons: [['Test', aircraft, count, crews]] }], opening: [] })
+function setup(side: Side, aircraft: string, crews: Experience, count = 1000, baseId = 'rabaul'): { state: SimState; squadron: Squadron } {
+  const state = airBenchState(world, 1, { name: 'test', recorded: '', time: NOON, hours: 0, forces: [], bases: [{ id: baseId, side }], groups: [{ home: { baseId }, side, squadrons: [['Test', aircraft, count, crews]] }], opening: [] })
   const squadron = state.squadrons[0]!
   squadron.establishment = count
   return { state, squadron }
@@ -74,7 +74,7 @@ describe('crews', () => {
 
   it('that wait for aircraft are not new when they get them', () => {
     const joined = (waiting: number): Squadron => {
-      const { state, squadron } = setup('japan', 'a6m2', 'veteran', 20)
+      const { state, squadron } = setup('japan', 'a6m2', 'veteran', 20, 'yokosuka')
       squadron.strength = 8
       squadron.rescued = waiting
       state.airPool.japan = 100
