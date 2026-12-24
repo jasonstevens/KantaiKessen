@@ -117,7 +117,7 @@ export function strengthOf(data: GameData, troops: readonly Troops[]): number {
  * them, spread over all of them, and in its warships only when those are full.
  */
 function menIn(men: number, whole: Lift, part: Lift): number {
-  const [warships, theirs] = [whole.warshipTroops ?? 0, part.warshipTroops ?? 0]
+  const [warships, theirs] = [whole.warshipTroops, part.warshipTroops]
   // With no warships to take them, more men than there is room for crowd into the ships there are.
   const inHolds = warships > 0 ? Math.min(men, whole.troops - warships) : men
   const share = (some: number, all: number): number => (all <= 0 ? 0 : Math.min(1, some / all))
@@ -145,14 +145,14 @@ export function settleCargo(state: SimState, data: GameData, taskForce: Pick<Tas
 export function joinCargo(from: Pick<TaskForce, 'cargo'>, into: Pick<TaskForce, 'cargo'>): void {
   const cargo = from.cargo
   if (!cargo) return
-  const there = (into.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity: { oilTons: 0, suppliesTons: 0, troops: 0 } })
+  const there = (into.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity: { oilTons: 0, suppliesTons: 0, troops: 0, warshipTroops: 0 } })
   there.oilTons += cargo.oilTons
   there.suppliesTons += cargo.suppliesTons
   addTroops(there.troops, cargo.troops)
   there.capacity.oilTons += cargo.capacity.oilTons
   there.capacity.suppliesTons += cargo.capacity.suppliesTons
   there.capacity.troops += cargo.capacity.troops
-  there.capacity.warshipTroops = (there.capacity.warshipTroops ?? 0) + (cargo.capacity.warshipTroops ?? 0)
+  there.capacity.warshipTroops += cargo.capacity.warshipTroops
   delete from.cargo
 }
 

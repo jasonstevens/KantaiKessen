@@ -412,7 +412,7 @@ export interface Lift {
   oilTons: number
   suppliesTons: number
   troops: number
-  warshipTroops?: number
+  warshipTroops: number
 }
 
 /** What a task force's ships carry between them. */

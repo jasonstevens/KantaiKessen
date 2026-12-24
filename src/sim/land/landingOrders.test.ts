@@ -127,7 +127,7 @@ describe('men aboard', () => {
   it('are in the ships built for them, and go down only with those', () => {
     const state = quiet()
     const force = landingForce(state, { lat: 8, lon: 160 }, { men: 1000, others: [classOfType('destroyer')] })
-    expect(force.cargo!.capacity.troops - force.cargo!.capacity.warshipTroops!).toBeGreaterThan(1000)
+    expect(force.cargo!.capacity.troops - force.cargo!.capacity.warshipTroops).toBeGreaterThan(1000)
     const destroyer = state.ships.find(ship => ship.id === force.shipIds.at(-1))!
     sinkShip({ state, world }, destroyer, 'Lost.')
     settleCargo(state, world.data, force)
@@ -144,6 +144,6 @@ describe('men aboard', () => {
     force.cargo!.troops = [{ unitId: UNIT, men: troops }]
     sinkShip({ state, world }, state.ships.find(ship => ship.id === force.shipIds.at(-1))!, 'Lost.')
     settleCargo(state, world.data, force)
-    expect(menOf(force.cargo!.troops)).toBe(troops - warshipTroops!)
+    expect(menOf(force.cargo!.troops)).toBe(troops - warshipTroops)
   })
 })

@@ -90,7 +90,7 @@ describe('coast guns against ships', () => {
       const there: World = { ...world, data: { ...world.data, bases: { ...world.data.bases, manila: near } } }
       const { state, force } = off(3)
       force.route = [position]
-      if (men > 0) force.cargo = { oilTons: 0, suppliesTons: 0, troops: [{ unitId: 'ija-sakaguchi-detachment-56th-infantry-group', men }], capacity: { oilTons: 0, suppliesTons: 0, troops: men } }
+      if (men > 0) force.cargo = { oilTons: 0, suppliesTons: 0, troops: [{ unitId: 'ija-sakaguchi-detachment-56th-infantry-group', men }], capacity: { oilTons: 0, suppliesTons: 0, troops: men, warshipTroops: men } }
       if (offBeach) force.offBeach = state.time
       hourOfShoreWatch(state, there)
       for (let minute = 0; minute < 30; minute++) minuteOfShore(state, there)
