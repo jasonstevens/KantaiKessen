@@ -687,6 +687,7 @@ export function App() {
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
               onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
               onPatchShip={(shipId, patch) => sim.send({ type: 'PatchShip', shipId, patch })}
+              forming={awaited !== undefined}
               onForm={(shipIds, name, loading) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
                 awaitForce()

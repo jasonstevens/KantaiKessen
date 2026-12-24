@@ -320,6 +320,8 @@ right-click with the button out; the card's box the same in every state; a drag 
 
 ## 5. Landings (L1, L2, L4, L7, L8, L9, L11, J6, A11)
 
+Item 1 built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+
 **Causes.**
 - The loading form's `onSubmit` clears itself whatever the answer (`BasePanel.tsx`); nothing says the room before.
 - An arrival within 50 nmi of an enemy force is never told: the engagement opens, `routeCourse`

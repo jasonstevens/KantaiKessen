@@ -126,6 +126,8 @@ export interface ShipView {
   fuelTons: number
   fuelCapacityTons: number
   maxSpeedKnots: number
+  /** The men she can take aboard besides her own; unset where there is no room for any. */
+  carriesMen?: number
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
   /**
@@ -1079,6 +1081,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
       },
     }),
     ...(ship.conned && { conned: true }),
+    ...(carries(shipClass).troops > 0 && { carriesMen: carries(shipClass).troops }),
     ...(damage && { damage }),
     ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts) }),
     id: ship.id,

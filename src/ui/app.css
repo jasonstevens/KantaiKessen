@@ -2946,6 +2946,14 @@ button.link {
   border-radius: 4px;
 }
 
+/* The room for the men ticked: three lines kept, so what is below stays as it is filled. */
+.loading-room {
+  min-height: 3lh;
+  margin: 6px 0 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
 .loading legend,
 .staff-settings legend {
   padding: 0 4px;

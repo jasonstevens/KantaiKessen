@@ -1644,3 +1644,8 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 - **A new war has nothing of the last:** its alerts, a refusal or warning, the staff's note, the sheet open, a strike being
   watched, the ruler, the chart's place and the speed all go.
 - **"War"** says that losses and prisoners are counted, in history's column too, from the day this war began.
+- **The loading form says the room as it is filled** (`src/ui/panels/loadingRoom.ts`): under the troops, in three lines
+  kept, the men the ships chosen carry, the men ticked, and by how many they are over, with the ships lying there that
+  would carry them. "Form task force" is dimmed in its place while they don't fit. Destroyers and light cruisers count
+  beside transports, as they do when the force is formed; the form's note said they did not.
+- **A refused order leaves the form as it was.** What leaves the base meanwhile drops out of what was chosen.
