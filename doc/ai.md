@@ -445,6 +445,8 @@ What that did to the opening is in `doc/verification.md` ("The theatre staff, st
   - A formation the plan has for elsewhere leaves them behind, and goes on with the rest.
 - **It is sent them** (`thinnest`). Each day one garrison sails, for the barest of the places that lack 500 or more, as builders do,
   and cargo ships with room for men are brought to where they wait (`ferryLift`). Before, nobody was ever sent as a garrison.
+  It is supplied as any base with men is: sixty days of what they use, by convoys loaded for the room there will be. Those convoys leave
+  the ships with room for men to the garrisons unless no other lies there (`shipsFor`).
 - **A place lost longer ago than 120 days is taken back in strength to keep it, or not at all** (`landOn`). For Vella Lavella
   Japan's staff wanted two brigades or nothing.
 - **What was lost there counts** (`troopshipsLostNear`). No landing or relief sails to a place where, within 300 miles and 120 days, as many of the

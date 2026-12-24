@@ -2213,7 +2213,7 @@ branch, the June wars to the end of 1944 and the December ones to 8 June 1942.
 
 **The 1942 fighting**, four June wars (seeds 1 to 4) to 5 February 1943: Guadalcanal, once taken, was lost again in two before and in none after. Convoys of Japan's within reach of 12
 bombers or more seen 100 miles out, seeds 3 and 4: 6 of 38 before, 8 of 20 after; seeds 1 and 2 after, 22 of 34. Ships sunk in them on the way or off the beach: 16 of 250 and 1 of 173; seeds 1 and
-2 after, 24 of 233. So a convoy that is found is still often not stopped. February to June 1943, seeds 1 and 2: 14 of 84 before, 14 of 63 after, and of 98,000 and 96,000 men, 98,000 and 84,000 got ashore.
+2 after, 24 of 233. Why is under "Bombs that never fell", below; these figures are from before it was mended. February to June 1943, seeds 1 and 2: 14 of 84 before, 14 of 63 after, and of 98,000 and 96,000 men, 98,000 and 84,000 got ashore.
 From July 1943 to the end of 1944, after: 36 of 187, and 122,000 of 209,000.
 **The opening**, two December wars: bases Japan had by 8 June 1942, 86 and 85 before, 86 and 84 after, a day later and a day earlier on average.
 
@@ -2230,12 +2230,30 @@ Processor time for the whole wars: 5,497 and 5,650 seconds before, 4,763 and 5,4
 
 - **Still wrong.** Attu and Makin (seed 1) and Torokina, Abemama and Aitape (seed 2) were taken back in 1944, by convoys of 5,000 to 11,000 men, most seen late or not at all. Tulagi is fought
   for again and again in 1942 and 1943. In its operation to bring the American carriers out (`drawOut`) Japan now takes Midway for some weeks in three June wars
-  of four, where it went only for Johnston before: Midway has the 843 men of the 6th Defense Battalion, though parts of the 3rd and two raider companies had joined them by 26 May 1942 (Heinl, *Marines at Midway*).
+  of four, where it went only for Johnston before. Midway had the 843 men of December 1941 in those wars. It has since been given its garrison of 8 June 1942 (Heinl, *Marines at Midway*; *Pearl Harbor to
+  Guadalcanal*, part V, ch. 1): 1,700 men (Melson, *Condition Red*), of whom 591 are an estimate, with the guns of the 3rd Defense Battalion to the middle of July. The wars have not been played again.
 - **Tried and left out.** Bombers searching far from every field: Coral Sea went wrong, for they were not there to strike. So only where no flying boats are near. An escort for every landing: Batavia was not
   taken by 22 April. So only under twelve aircraft or more. Garrisons free to go to any fight: 28,000 men left the Solomons for Guadalcanal at once, and later the
   last 2,053 left it for Tulagi.
 - **Judgement**: a fighter for two of his aircraft, 300 miles and 120 days for ships lost, 100 miles for the next island, half a garrison for a fight, 200 miles for troopships coming ashore,
   four to eight bombers on search, twelve boats at a front station.
+
+**Bombs that never fell** (25 December 2026). Every flight sent at Japan's forces with troops aboard was followed from 7 August to 6 October 1942, from the saved June wars of seeds 3 and 4: main's rules before, the rules
+above, and those with the fault mended. A force's ships that fall out and sink later are counted here, as they were not in the 16 and the 1.
+
+| | Main before, seeds 3; 4 | The rules above | Bombs mended |
+| --- | --- | --- | --- |
+| Bombers that attacked them | 610; 203 | 767; 1,069 | 561; 996 |
+| Bombs dropped by dive bombers going alone, and hits | 305, 0; 102, 2 | 18, 0; 539, 0 | 27, 0; 294, 25 |
+| Ships lost | 12; 20 | 12; 6 | 14; 23 |
+| Of those, hit by ships' guns | 4; 18 | 5; 0 | 3; 2 |
+
+- **The strikes were sent, and arrived.** Few were called off and few found nothing. No bomb a dive bomber dropped at a merchantman had ever done anything, on either side, since bombs were let go at the hull (`9dda4657`,
+  22 December): merchantmen are only counts, and `dropBombs` looked for her class in the list of named ships and gave up. It asks for it now as everything else does, and `action.test.ts` bombs two of them. Torpedoes and level
+  bombers were not touched by it.
+- **What had sunk the 16** was mostly American warships lying off Guadalcanal and Tulagi, which finished two whole convoys in seed 4, and torpedo planes. The new rules sent more dive bombers and Japan fewer forces to
+  those two islands, so what did nothing was sent and what sank them was met less.
+- Seed 3 gains nothing to speak of in those two months, for few dive bombers were in reach. Dive bombers now sink merchantmen everywhere, for both sides, so every war's shipping losses will change: not played yet.
 
 ### When a garrison is cut off (24 December 2026)
 

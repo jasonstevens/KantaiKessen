@@ -290,6 +290,7 @@ once (`noDeckLeft`), with the fuel they have, so that a carrier can be brought n
 - Thirteen recorded attacks set how far a dive bomber's bomb falls from its mark (a spread of 40 metres across the dive
   and 95 along it, 22 December 2026): about 15 in 100 of those that went in hit. It was 25 and 60, set to match the
   chance the attack had before the helm was in it, and hit with 25 in 100.
+  Merchantmen are bombed by the same rule. From 22 to 25 December 2026 no bomb fell on one at all (`doc/verification.md`, "Bombs that never fell").
 - **The helm**, every five seconds where the player hasn't the conn: she steers clear of torpedoes sighted within
   2,500 yards, else end-on to torpedo planes coming in, else full helm under the dives.
   The helm saves a carrier about a fifth of the dive bombers' bombs, for she moves some ten metres off her course in the
