@@ -450,6 +450,11 @@ a base's airfield, its canal's locks or the ships in its harbour goes in as a st
   - *Ships in harbour:* each section goes for a ship lying there by her worth, through her guns, a share of her
     neighbours' and a share of the base's, through the damage model; between runs their fires burn and their damage
     control works, as at sea.
+  - *Merchantmen in harbour* (24 December 2026). Those lying in a port are only counts, of each class, and until this day no raid
+    could touch them. As a raid on an enemy's ships begins its attack, one is named by lot for each two of its sections (a division of six
+    to a ship, judgement), and gone for like any other; one not hurt is a count again when the raid has gone, one hurt when a yard has mended
+    her. A merchantman whose crew has left her to her fires is lost where she lies once they are out: a yard used to take her in hand as good as whole
+    after six hours, so that one hit by five bombs in port was saved and one hit by two at sea was not.
 - **Claims** (judgement): a section on ships in harbour claims its hits, and 0.06 false bomb hits and 0.03 false
   torpedo hits for each of its aircraft that went in, whatever it carried, each rounded by chance for that section;
   what a raid claims is what its sections claim, so its total is the same as when the raid claimed 0.06 and 0.03 for
@@ -630,6 +635,10 @@ made up from its side's output:
 - Each day the emptiest squadrons are filled first, each by no more than a tenth of its establishment, and only
   where they can be reached ("Fields cut off" above): on a base of their own side that has supplies and no enemy ashore, or in a carrier
   lying in port. A carrier at sea is not made up.
+- What a squadron is made up to goes with aircraft that are ordered to another base. A carrier's that only came down elsewhere, short of fuel with her
+  deck shut or out of reach, leave it with her while she is afloat (24 December 2026): where they are they are made up to nothing, and in a port that replacements reach
+  she has them back before any new ones. Until then it went with them for good, both sides alike: by July 1944 America's
+  carriers had 27 and 38 dive bombers between them in two wars and over 700 Avengers, and 218 dive bombers stood at Espiritu Santo.
 - New crews come at their side's standard for the date (Japan's falls to green from July 1943; the Allies' are
   trained throughout). A squadron that is more than half new crews drops to their experience, so a group that is
   thrown away comes back weaker.

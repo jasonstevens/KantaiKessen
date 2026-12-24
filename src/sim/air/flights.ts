@@ -431,8 +431,12 @@ function divert(state: SimState, world: World, flight: Flight): Home | undefined
   return best?.home
 }
 
-/** Gives a flight a new home: its aircraft leave their squadrons for those of the same squadron already there, or for new ones. */
-function rehome(state: SimState, flight: Flight, home: Home): void {
+/**
+ * Gives a flight a new home: its aircraft leave their squadrons for those of the same squadron already there, or for new ones. What a
+ * squadron is brought back up to goes with aircraft that were ordered away. A carrier still afloat keeps it for those that only
+ * came down elsewhere: she is made up again in port, first with them (`replacements.ts`).
+ */
+export function rehome(state: SimState, flight: Flight, home: Home): void {
   const left = new Set<Squadron>()
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
@@ -441,19 +445,21 @@ function rehome(state: SimState, flight: Flight, home: Home): void {
     const flown = squadron.flown && { sorties: squadron.flown.sorties * share, asOf: squadron.flown.asOf }
     squadron.strength = Math.max(0, squadron.strength - part.count)
     if (squadron.flown && flown) squadron.flown = { ...squadron.flown, sorties: squadron.flown.sorties - flown.sorties }
-    // What a squadron is brought back up to goes with its aircraft.
-    if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - part.count)
+    const carrier = 'shipId' in squadron.home ? squadron.home.shipId : undefined
+    const hers = flight.transferTo === undefined && carrier !== undefined && state.ships.some(ship => ship.id === carrier && !ship.sunk)
+    const full = hers ? 0 : Math.min(part.count, squadron.establishment ?? part.count)
+    if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - full)
     left.add(squadron)
     // Left in ones and twos, each would be made up to strength on its own, and sooner than a whole squadron is.
     const there = state.squadrons.find(each => each !== squadron && each.side === squadron.side && each.name === squadron.name && each.aircraft === squadron.aircraft && each.experience === squadron.experience && !isReequipping(state, each) && homeKey(each.home) === homeKey(home))
     if (there) {
-      there.establishment = (there.establishment ?? there.strength) + part.count
+      there.establishment = (there.establishment ?? there.strength) + full
       there.strength += part.count
       if (flown) there.flown = { sorties: flown.sorties + (there.flown?.sorties ?? 0), asOf: Math.max(flown.asOf, there.flown?.asOf ?? flown.asOf) }
       part.squadronId = there.id
       continue
     }
-    const moved: Squadron = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [], ...(flown && { flown }) }
+    const moved: Squadron = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: full, experience: squadron.experience, servicing: [], ...(flown && { flown }) }
     state.squadrons.push(moved)
     part.squadronId = moved.id
   }

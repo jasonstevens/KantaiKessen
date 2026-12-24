@@ -3,7 +3,7 @@ import type { Experience, GameData } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { chance, committed, fromWater, homeFields, homeInfo, isReequipping } from './squadrons.ts'
+import { available, chance, committed, fromWater, homeFields, homeInfo, isReequipping } from './squadrons.ts'
 import { reinforced } from './ferry.ts'
 import type { Squadron } from './types.ts'
 import { dayOfWear } from './wear.ts'
@@ -89,12 +89,37 @@ function reachable(state: SimState, world: World, squadron: Squadron, bases: Rea
   return info.ship.base !== undefined && bases.has(info.ship.base) && !info.ship.laidUp
 }
 
+/** A carrier's aircraft that came down elsewhere and wait to go back to her: they are made up to nothing where they are. */
+const astray = (squadron: Squadron): boolean => squadron.establishment === 0 && squadron.strength > 0
+
+/** A carrier in port has her own aircraft back from the fields and ships they came down on, where replacements could come from there. */
+function gatherIn(state: SimState, world: World, squadron: Squadron, bases: ReadonlySet<string>): void {
+  if (!('shipId' in squadron.home)) return
+  for (const stray of state.squadrons) {
+    const room = (squadron.establishment ?? 0) - squadron.strength
+    if (room <= 0) return
+    if (stray === squadron || !astray(stray) || stray.side !== squadron.side || stray.name !== squadron.name || stray.aircraft !== squadron.aircraft || !reachable(state, world, stray, bases)) continue
+    const back = Math.min(room, available(state, stray))
+    stray.strength -= back
+    squadron.strength += back
+  }
+}
+
+/** Those whose carrier is gone are a squadron of the field they are on. */
+function settleStrays(state: SimState): void {
+  if (!state.squadrons.some(astray)) return
+  const afloat = new Set(state.ships.flatMap(ship => (ship.sunk ? [] : [ship.id])))
+  const aboard = new Set(state.squadrons.flatMap(squadron => ('shipId' in squadron.home && afloat.has(squadron.home.shipId) && (squadron.establishment ?? 0) > 0 ? [`${squadron.side}:${squadron.name}`] : [])))
+  for (const squadron of state.squadrons) if (astray(squadron) && !aboard.has(`${squadron.side}:${squadron.name}`)) squadron.establishment = squadron.strength
+}
+
 /** Once a day: each side's new aircraft and crews join its squadrons, the emptiest first. */
 export function dayOfReplacements(state: SimState, world: World): void {
   for (const squadron of state.squadrons) {
     squadron.establishment ??= squadron.strength
     dayOfWear(state, world, squadron)
   }
+  settleStrays(state)
   for (const side of ['allies', 'japan'] as const) {
     const { perDay, crews } = replacementRate(side, state.time)
     // What is not wanted today waits, up to a month's worth.
@@ -103,6 +128,7 @@ export function dayOfReplacements(state: SimState, world: World): void {
     const short = state.squadrons
       .filter(squadron => squadron.side === side && squadron.strength < (squadron.establishment ?? 0) && reachable(state, world, squadron, bases))
       .sort((a, b) => a.strength / (a.establishment as number) - b.strength / (b.establishment as number) || a.id - b.id)
+    for (const squadron of short) gatherIn(state, world, squadron, bases)
     for (const squadron of short) {
       const establishment = squadron.establishment as number
       const join = Math.min(Math.floor(state.airPool[side]), establishment - squadron.strength, chance(state, establishment * JOIN_A_DAY))

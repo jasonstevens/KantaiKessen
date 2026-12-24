@@ -1364,7 +1364,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         homeName: homeName(world, squadron.home),
         ...(taskForceId !== undefined && { taskForceId }),
         strength: squadron.strength,
-        establishment: squadron.establishment ?? squadron.strength,
+        establishment: squadron.establishment || squadron.strength,
         ready: available(state, squadron),
         held: state.flights.reduce((sum, flight) => (isHeld(flight) ? sum + flight.parts.reduce((all, part) => all + (part.squadronId === squadron.id ? part.count : 0), 0) : sum), 0),
         aloft: aloft(state, squadron),
