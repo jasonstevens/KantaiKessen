@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { timeFromGmt } from '../core/clock.ts'
 import type { Experience } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
+import { countInPort, nameInPort } from '../logistics/turning.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import { buildView } from '../view.ts'
@@ -255,6 +256,18 @@ describe('a raid on ships in harbour as it goes in', () => {
       sunk += named(state).filter(ship => ship.sunk).length
     }
     expect(sunk).toBeGreaterThan(0)
+  })
+
+  it('makes counts again of merchantmen a raid lasting past the hour has kept as ships, their time in port over', () => {
+    const { state } = raid('ships', {})
+    const base = state.bases[0]!
+    base.shipping = { 'liberty-ship': 3 }
+    nameInPort(state, world, base, 3)
+    expect(base.shipping['liberty-ship']).toBe(0)
+    for (const ship of state.ships) if (isUnnamed(ship.id)) delete ship.laidUp
+    countInPort(state)
+    expect(base.shipping['liberty-ship']).toBe(3)
+    expect(state.ships.some(ship => isUnnamed(ship.id))).toBe(false)
   })
 
   it('claims 0.06 false bomb hits and 0.03 false torpedo hits for each aircraft that went in, spread over its sections', () => {

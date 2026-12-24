@@ -86,7 +86,7 @@ export function countInPort(state: SimState): void {
   const back = new Set<string>()
   for (const ship of state.ships) {
     if (ship.base === undefined || ship.sunk || ship.damage || ship.taskForceId !== undefined || !isUnnamed(ship.id) || under.has(ship.base)) continue
-    const waits = (ship.laidUp?.until ?? 0) > state.time
+    const waits = (ship.laidUp?.until ?? -Infinity) > state.time
     if (waits && ship.laidUp?.why !== BETWEEN_VOYAGES) continue
     const base = state.bases.find(each => each.id === ship.base)
     if (!base || base.side !== ship.side) continue
