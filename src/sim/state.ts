@@ -47,10 +47,10 @@ import type { LandMask } from './world/landMask.ts'
  * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
  * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
  * shafts thrown by a torpedo; 58: what is wrong with a ship in a yard's hands, those being patched for passage, and the
- * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost, 53 to 56, 59 and 60 being
- * other branches'); a save from another format is refused, not converted.
+ * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
+ * records (`doc/simulation/air.md`), 53 to 56, 59, 60 and 62 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 61
+export const STATE_FORMAT = 63
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -610,6 +610,8 @@ export interface SimState {
   airUnitsIn?: string[]
   flights: Flight[]
   airOrders: AirOrder[]
+  /** Where the enemy's fighters have lately cut up a side's strikes and raids, and when (`air/effort.ts`). */
+  cutUp?: { side: Side; position: Position; time: SimTime }[]
   /** The local day on which each home last flew its morning search or its raid, by its key. */
   airDays: Record<string, number>
   log: LoggedCommand[]

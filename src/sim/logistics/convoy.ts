@@ -304,9 +304,8 @@ const ESCORT_MARGIN = 1.2
 const SHIPS_AN_ESCORT = 3
 const ESCORT_MORE_AT = 0.3
 const ESCORTS_MORE = 2
-/** With no escort to be had it waits so long, where the danger is this much all along, unless its port has less than this share of what it wants. */
+/** With no escort to be had it waits as long as its navy had it do, where the danger is this much all along, unless its port has less than this share of what it wants. */
 const WAIT_AT = 0.2
-const WAIT_SECONDS = 3 * 86_400
 const URGENT_SHARE = 0.2
 
 export type Kind = 'oil' | 'supplies'
@@ -327,6 +326,11 @@ export const keptBack = (state: SimState, world: World, base: BaseState, kind: K
 /** Whether the staff runs a side's convoys: the other side's always, the player's unless they have taken them. */
 export function staffRunsConvoys(state: SimState, side: Side): boolean {
   return state.human !== side || state.staff.convoys
+}
+
+/** The escort carrier that goes with a large convoy, where its navy sent hers with them and one is there. */
+export function carrierWith(practice: ShippingPractice, ships: number, fit: ReturnType<typeof fitShips>): ShipState[] {
+  return practice.escortCarriers && ships >= practice.shipsPerSailing.least ? fit.filter(each => each.type === 'escortCarrier').slice(0, 1).map(each => each.ship) : []
 }
 
 /** Once a day each side's staff sends convoys from bases with oil or supplies to spare to those running short. */
@@ -409,7 +413,8 @@ export function dayOfConvoys(state: SimState, world: World): void {
           return each.type === type && shipClass !== undefined && rangeNmi(shipClass, each.ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
         })).slice(0, most).map(each => each.ship)
         // With none to be had and danger on the way it waits, but not for long, nor where the want is great.
-        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < WAIT_SECONDS) continue
+        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < best.practice.waitsForEscortDays * 86_400) continue
+        escorts.push(...carrierWith(best.practice, best.ships, fit))
         const amount = best.ships * best.each
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {
           merchants: { [best.classId]: best.ships },

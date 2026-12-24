@@ -149,7 +149,12 @@ a judgement (my call), not a figure from a source, and is a named constant in th
     (`isShutOff`, 23 December 2026).
   - A convoy wants an escort for each three ships, and two more where the danger on its way is 0.3 anywhere: escorts
     first, then destroyers over what is kept for a base being fought for or for carriers. With none to be had, and a
-    danger of 0.2 all along, it waits up to three days, unless the base has less than a fifth of what it wants.
+    danger of 0.2 all along, it waits as long as its navy had it do (`waitsForEscortDays`),
+    unless the base has less than a fifth of what it wants. Since 24 December 2026 (approved by the user that day; `air.md`, "Air operations") that is
+    no time for Japan until 15 November 1943, whose convoys were not organised before then, and seven days from then until February 1945: they
+    "would remain in port awaiting proper escorts" (Interrogation Nav 47, which gives no length). For everyone else, and Japan after that, three, as before (judgement).
+  - From March 1944 one of Japan's escort carriers goes with a convoy of ten ships or more from a port where one lies (`escortCarriers`): they sailed with the Hi
+    convoys to Singapore from January 1944.
   - The most escorts a convoy has, and whether its navy keeps off waters where ships were lost, is the navy's practice
     of the day (`src/data/shippingPractice/`): one, and no, for Japan until 15 November 1943. The user agreed to that on
     22 December 2026. Every other number here is judgement (Claude's calls).
