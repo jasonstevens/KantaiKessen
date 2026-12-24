@@ -145,7 +145,7 @@ input {
   font-family: 'Saira Extra Condensed';
   font-weight: 700;
   font-display: swap;
-  src: url('../../src/ui/fonts/saira-extra-condensed-700.woff2') format('woff2');
+  src: url('./fonts/saira-extra-condensed-700.woff2') format('woff2');
 }
 
 .logo {
@@ -746,6 +746,34 @@ dd {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+/* The words wrap in their own column, so the switch stays where it is whatever they say. */
+.ship-passage {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+  min-height: 2.6em;
+}
+
+/* The offer and the order one over the other, so the line keeps its room whichever it says. */
+.passage-note {
+  display: grid;
+}
+.passage-note > span {
+  grid-area: 1 / 1;
+}
+.passage-note > span[aria-hidden] {
+  visibility: hidden;
+}
+/* The switches in a ship's dim lines are as bright as any live button, and dimmed only where they can't be pressed. */
+.ship-laid-up button:not([aria-pressed='true']) {
+  color: var(--ink);
+}
+.ship-laid-up button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 /* A refit's put-off switch and a recall's keep switch: both labels one over the other, so each is the same size either way. */
