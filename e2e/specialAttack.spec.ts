@@ -56,7 +56,7 @@ test('the staff proposes kamikaze attacks, and the player refuses it, authorises
   await expect(card).toContainText('Of 412 aircraft sent against carrier forces in the last 180 days, 268 did not return.')
   await expect(card).toContainText('The enemy is ashore at Leyte Gulf')
   await expect(card).toContainText('The clock goes on when you have answered.')
-  await expect(card.locator('[lang="ja"]')).toHaveText(['神風', '特攻'])
+  await expect(card.locator('[lang="ja"]')).toHaveText(['神風', '特別攻撃'])
   const refuse = card.getByRole('button', { name: 'Refuse', exact: true })
   const authorise = card.getByRole('button', { name: 'Authorise', exact: true })
   // Neither answer is offered before the other, and there is no way round them.

@@ -2228,6 +2228,11 @@ button.front-go:disabled {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
+/* A Japanese word is kept whole at the end of a line. */
+.hint [lang='ja'] {
+  white-space: nowrap;
+}
+
 .alert-reason {
   display: block;
 }

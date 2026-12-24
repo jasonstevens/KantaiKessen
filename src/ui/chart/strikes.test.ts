@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttackView, MeetingView, SectionView } from '../../sim/air/strikeView.ts'
 import type { FlightView, RaidView } from '../../sim/view.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../../sim/world/geometry.ts'
-import { FATE_SECONDS, FIGHT_SECONDS, type StrikeFigure, strikeFigures } from './strikes.ts'
+import { clearLine, FATE_SECONDS, FIGHT_SECONDS, type StrikeFigure, strikeFigures } from './strikes.ts'
 
 const FORCE: Position = { lat: 30, lon: -178 }
 const HOME: Position = { lat: 31, lon: -175 }
@@ -208,5 +208,14 @@ describe('a raid on a base drawn as it goes in', () => {
     const raid: RaidView = { id: 9, position: destination(BASE, 0, 40), heading: 140, aircraft: 30, knots: 0, levels: [], attack: onField([section({ from: 320 })]) }
     const group = ofKind(figuresAt(900, [], [raid]), 'group')[0]!
     expect(distanceNmi(group.position, BASE)).toBeLessThan(0.01)
+  })
+})
+
+describe('the words beside the marks', () => {
+  it('are kept a line apart where the marks are together, and left where they are alone', () => {
+    const written = [{ x: 100, y: 114 }, { x: 100, y: 100 }]
+    expect(clearLine(written, 105, 106)).toBe(128)
+    expect(clearLine(written, 105, 80)).toBe(80)
+    expect(clearLine(written, 400, 106)).toBe(106)
   })
 })

@@ -100,7 +100,7 @@ function Proposal({ text }: { text: string }) {
   return (
     <>
       <p>{proposed}</p>
-      <p className="hint alert-japanese">Kamikaze (<span lang="ja">神風</span>): "divine wind". Officially <span lang="ja-Latn">tokkō</span> (<span lang="ja">特攻</span>).</p>
+      <p className="hint">Kamikaze (<span lang="ja">神風</span>): "divine wind". Japan's official term: <span lang="ja-Latn">tokubetsu kōgeki</span> (<span lang="ja">特別攻撃</span>).</p>
       <p>{reasons.map(reason => <span key={reason} className="alert-reason">{reason}</span>)}</p>
     </>
   )

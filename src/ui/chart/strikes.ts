@@ -347,8 +347,17 @@ const FATE_WORDS: Record<CrashFate, { ours: string; theirs: string }> = {
   struck: { ours: 'claimed to have struck', theirs: 'struck her' },
 }
 
-/** A mark for one aircraft flown into a ship: a ring where it fell close aboard, a cross where it was lost clear of her, both where it struck her. */
-function drawFate(context: CanvasRenderingContext2D, view: ChartView, figure: Extract<StrikeFigure, { kind: 'fate' }>): void {
+/** Words this near each other would be written over each other, in pixels: along the line, and from line to line. */
+const WORDS_APART = { x: 130, y: 14 }
+
+/** The first line at a height or below it that is clear of the words already written. */
+export function clearLine(written: readonly { x: number; y: number }[], x: number, y: number): number {
+  for (const each of [...written].sort((one, other) => one.y - other.y)) if (Math.abs(each.x - x) < WORDS_APART.x && Math.abs(each.y - y) < WORDS_APART.y) y = each.y + WORDS_APART.y
+  return y
+}
+
+/** A mark for one aircraft flown into a ship: a ring where it fell close aboard, a cross where it was lost clear of her, both where it struck her. Its words go below those already written there. */
+function drawFate(context: CanvasRenderingContext2D, view: ChartView, figure: Extract<StrikeFigure, { kind: 'fate' }>, written: { x: number; y: number }[]): void {
   const at = project(view, figure.position)
   const from = project(view, figure.from)
   if (!at) return
@@ -387,8 +396,10 @@ function drawFate(context: CanvasRenderingContext2D, view: ChartView, figure: Ex
   context.fillStyle = '#e9ecee'
   const words = FATE_WORDS[fate][figure.own ? 'ours' : 'theirs']
   const x = at.x + (right ? 12 : -12)
-  context.strokeText(words, x, at.y + 18)
-  context.fillText(words, x, at.y + 18)
+  const y = clearLine(written, x, at.y + 18)
+  written.push({ x, y })
+  context.strokeText(words, x, y)
+  context.fillText(words, x, y)
   context.textAlign = 'left'
 }
 
@@ -411,12 +422,13 @@ export function drawStrikeFigures(context: CanvasRenderingContext2D, view: Chart
     context.stroke()
     context.setLineDash([])
   }
+  const written: { x: number; y: number }[] = []
   for (const figure of figures) {
     switch (figure.kind) {
       case 'track':
         break
       case 'fate':
-        if (detail) drawFate(context, view, figure)
+        if (detail) drawFate(context, view, figure, written)
         break
       case 'burning': {
         const at = project(view, figure.position)
