@@ -1993,6 +1993,29 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### Troopships, raids and screens (24 December 2026)
+
+Whole wars to the end of 1944 with both staffs, before (main at `0d9b520e`) and after on the same merged code: June 1942, seeds 1 to 3, and December 1941, seed 1. The rules are in `doc/ai.md`; the ships in `doc/data/sources.md`.
+
+| | June 1 | June 2 | June 3 | December 1 | All |
+| --- | --- | --- | --- | --- | --- |
+| Allied bases due by then, 42: taken, before / after | 26 / 24 | 32 / 33 | 31 / 35 | 31 / 28 | 120 / 120 |
+| Still held at the end | 17 / 6 | 30 / 32 | 31 / 31 | 31 / 27 | 109 / 96 |
+| Median days late | 5 / 92 | 46 / 11 | 16 / 15 | 8 / 51 | |
+| Allied fleet and light carriers lost | 10 / 8 | 9 / 5 | 5 / 4 | 7 / 10 | 31 / 27 |
+| Japanese | 3 / 4 | 3 / 5 | 4 / 7 | 8 / 2 | 18 / 18 |
+| Allied carrier raids | 21 / 11 | 25 / 16 | 31 / 23 | 33 / 14 | 110 / 64 |
+
+- **One seed says nothing here.** The same war with the last raid's lesson fading from the first day, not after 60, and nothing else changed, took 27 and held 25 where it now took 24 and held 6.
+  In the first June war islands change hands again and again in 1944, before and after.
+- **The landings are no better for the troopships.** By the record there are fewer attack transports in 1943 and 1944 than the data had, and what was added carries men between ports only.
+- **Empty troopships** went with an escort in 1,083 of 2,550 forces, never before; 106 of their ships were sunk for 133. The rest left ports with no destroyer or escort to spare.
+- **The screens are thicker and the submarines sink as many.** Allied carriers that sailed with fewer than six destroyers: 561 of 1,757 before, 237 of 1,356 after. Those torpedoed by submarines alone, with
+  no bomb in them: 23 before (13 with fewer than six destroyers, 5 with six or more, 5 sunk at once), 21 after (4, 13 and 4). That is 1.3 for each hundred sailings, then 1.5. Many are within 50 miles of
+  the port they are coming home to, Nouméa above all. So the thin screen was not the cause; how often a boat gets through a screen is. Nothing in the submarine war has been changed.
+- **The 33rd Division and Rangoon.** At Bangkok on 7 January 1942 and due there on the 10th, its next place by the plan was Bangkok itself, so nothing kept it from the landing on Manila Bay the next day.
+  It was not the exception for a base being fought for. In the December war Rangoon falls on 13 March; before, on 23 May (8 March in history).
+
 ### When a garrison is cut off (24 December 2026)
 
 The rule the user changed on 23 December 2026 (`overland-design.md`, 4.7): only where ships can't get through or supplies are running out,
