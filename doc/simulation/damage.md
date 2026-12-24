@@ -127,7 +127,9 @@ attack among them. The rules and figures are Claude's calls.
     her list under 18°, her fires burnt low, a third of her reserve buoyancy left, and not burnt out. The party is a salvage party.
     No ship is taken in tow while she burns, manned or not (23 December 2026): Hornet's line was passed once her fires were out.
   - **Stand by her.** The ship with her passes over hoses, pumps and power: she has a working fire main and one more
-    pump. A party goes back aboard an abandoned ship as soon as one can. The question comes again after six hours.
+    pump. A party goes back aboard an abandoned ship as soon as one can. The question comes again only when something
+    has changed (24 December 2026; it came every six hours): a ship near enough can now tow her, his ships could be on her
+    within six hours or in half the time they were put at, she is hit again, or her men have left her.
   - **Leave her.** At once, or in half an hour where her men have to be taken off. The ships by her are free, and she is a force of her
     own, "{ship}, adrift", that takes no orders. It can be ordered in the middle of sinking her.
   - Each choice says what it takes and whether the enemy could be there first: his nearest warships reported in the last three hours, coming at 25 knots.

@@ -11,6 +11,7 @@ import { type Contact, radarFit } from '../detect/contacts.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { NIGHT_AVOID_ODDS, NIGHT_SEEK_SHARE, type Objective, STANDARD_DOCTRINE, doctrineOf, objectiveWeight } from '../unit/admiral.ts'
+import { tellArrived } from '../detect/messages.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
@@ -250,6 +251,8 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   if (!isAuto(state, taskForce)) {
     // A course ordered is steered clear of land; the route's way is clear water already.
     const along = orders?.heading === undefined ? routeCourse(world, taskForce, leader.position) : undefined
+    // There, with the enemy near: its side is told as it would be with nobody about.
+    if (moving && taskForce.route.length === 0) tellArrived(state, taskForce)
     const heading = along ?? clearOfLand(world, guide.battle.position, orders?.heading ?? guide.battle.heading)
     const speedKnots = taskForce.outOfFuel ? 0 : (orders?.speedKnots ?? (along !== undefined || orders?.heading !== undefined ? taskForce.speedKnots : 0))
     taskForce.battle = { heading, speedKnots: Math.min(speedKnots, topSpeed), mode: 'orders', gunsFree: true }
@@ -273,6 +276,7 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   if (seen.length === 0 && !contact) {
     // Nothing known of the enemy: carry on.
     const along = previous?.mode === 'retire' ? undefined : routeCourse(world, taskForce, leader.position)
+    if (moving && taskForce.route.length === 0) tellArrived(state, taskForce)
     const heading = along ?? clearOfLand(world, guide.battle.position, previous?.mode === 'retire' ? previous.heading : guide.battle.heading)
     taskForce.battle = { ...previous, heading, speedKnots: previous?.mode === 'retire' ? topSpeed : moving ? Math.min(taskForce.speedKnots, topSpeed) : 0, mode: previous?.mode === 'retire' ? 'retire' : 'close', gunsFree: previous?.gunsFree ?? !(night && nightDoctrineOf(state, world, guide)?.torpedoesFirst) }
     return

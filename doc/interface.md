@@ -472,10 +472,11 @@ The rest are Claude's calls:
 - **What stops the clock** as installed: a large enemy force (four ships or more that aren't all submarines, or any carrier,
   battleship or battlecruiser), when it is new, when a contact is first made out as one, and when it is found again after a day; the enemy landing at a base of the
   side's; a cruiser or larger lost or crippled, whoever runs her; a raid coming in on a force or a base's air the player runs;
-  out of fuel; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
+  out of fuel; aircraft in the air with no deck left; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
   "Fleet advised to leave"). For the staff's forces only the loss, crippling or hit of a large ship does.
 - **Shown:** small enemy forces, the side's own landings, raids already overhead, other ships hit, crippled and sunk, enemy
-  ships sunk, bases lost, coast guns. **Only logged:** a contact lost, identified, or found again within a day; aircraft sighted;
+  ships sunk, bases lost, coast guns, a landing of the player's own at its end, men taken off. **Only logged:** the day's word of a fight
+  ashore; a staff convoy's stores that had no room ashore; a contact lost, identified, or found again within a day; aircraft sighted;
   ships arrived; and what happens in the air at a base whose air the staff runs, which is the staff's (`staffRunsIt`,
   `src/sim/detect/messages.ts`). Nothing is installed as "Slow to 1×". The table is `AS_INSTALLED` in `src/worker/alerts.ts`.
 - **A kind divided:** where one kind of message covered what stops the clock and what doesn't, the message carries an
@@ -1014,6 +1015,8 @@ way to put the little aircraft icons in there?"
   arrester wires, which the view doesn't carry.
 - An empty deck is dimmed (the user's call: "fade it out when it's blank ... as if it's like night"): her picture
   darkens when nothing is spotted, on a lift, just down or taking off.
+- **An arrival is told** with an enemy near as with none (24 December 2026): the route's last point is reached in an
+  action too, and its side is told then, once.
 - **Arriving off a port** (the user's call, 11 December 2026: "When they reach a destination they have to be manually
   entered into port. That doesn't seem great ... even if it's just a check with a pop-up"): the alert that a task
   force has reached the end of its route carries "Enter port at {port}" when it lies off one it can enter, which
@@ -1305,6 +1308,7 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   ago: they could be here in 55 min."); then four buttons, always the same four in the same places, "Tow her", "Stand by her", "Sink her" and "Leave her",
   each with a line beside it: the ship that would tow her, the port and the hours; the torpedoes it would take of those there are, the minutes, and
   that she may not sink; and "The enemy could be here first" where he could. A choice that can't be made is greyed with why in place of its line.
+  Stood by, she is asked about again only when something changes: a tow can be had, the enemy is nearer, or she is hit (24 December 2026).
   While she is being sunk the card counts what has been fired, and she can still be left. The alert "Ship disabled" has a button for
   each choice that can be made, with its cost ("Sink her: 4 torpedoes, 45 min"). The rules are in `doc/simulation/damage.md`, "Ships disabled".
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
@@ -1566,7 +1570,7 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
     low, and each aircraft wrecked on the ground burns for ten minutes, flame at the foot of its smoke (further out, a
     glow). In a harbour its runs on the side's own ships go in on them where they lie at their berths, with hits and
     splashes as at sea; the raiders see only the harbour.
-  - What the side sees only: its own strike's claims, never its true hits; of a raid on it, its own ships' true
+  - What the side sees only: its own strike's claims, on what and how she was left, never its true hits; of a raid on it, its own ships' true
     hits and its own fighters' fight. A raid over its ships is drawn whether or not it was reported.
   - Further out than two pixels to the mile a strike is its formation, its track and a flash for a hit; closer in,
     the runs, flak and fights. The aircraft are the chart's own, a size on the screen at any zoom.

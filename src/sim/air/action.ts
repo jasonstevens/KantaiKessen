@@ -53,6 +53,8 @@ export function openAirAction(state: SimState, world: World, taskForce: TaskForc
   const ships = shipsById(state)
   const own = taskForce.shipIds.flatMap(id => ships.get(id) ?? [])
   const fresh = own.filter(ship => !ship.battle)
+  // Lying stopped, it gets under way: it comes back once they have gone.
+  if (!taskForce.battle && taskForce.route.length === 0 && !taskForce.outOfFuel && !taskForce.disabled) taskForce.layAt = { ...taskForce.position }
   enterBattle(world, taskForce, own)
   if (taskForce.intoWind) for (const ship of fresh) if (ship.battle) ship.battle.speedKnots = taskForce.intoWind.speedKnots
   taskForce.battle ??= { heading: taskForce.heading, speedKnots: topSpeed(state, world, taskForce), mode: 'orders', gunsFree: true }

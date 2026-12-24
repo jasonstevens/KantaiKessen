@@ -216,7 +216,7 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
       refresh(context, ship, model, damage)
       return result
     }
-  }
+  } else note(state, damage, `Bomb hit, frame ${Math.round(hit.along * 100)}.`)
   damage.bombsInside++
   // What is in her hangar feeds the fire there.
   const ordnance = loadHangar(damage, { ...(hit.readiness ?? { armed: 0, loose: 0, fuelling: false }), fireLoad: hit.aircraft })
@@ -265,6 +265,7 @@ export function applyNearMiss(context: Context, ship: ShipState, bombKg: number,
   if (!found || ship.sunk) return
   const { shipClass, model } = found
   const damage = struck(context, ship, shipClass, model, warned)
+  note(context.state, damage, `Bomb close alongside to ${from}, frame ${Math.round(along * 100)}.`)
   const section = Math.min(model.sections - 1, Math.floor(along * model.sections))
   const open = (at: number, m2: number): void => {
     const { index } = outboard(model, at, from)

@@ -33,6 +33,8 @@ const STRIKES_ABOVE_KEEL = 0.5
 const SQUARE_HIT_FAILS = 0.7
 const GLANCING_HIT_FAILS = 0.35
 const EARLY_FAILS = 0.1
+/** The share of a ship's torpedoes that miss and blow up as their run ends. Those at the Java Sea were heard to; how many is judgement, the share that went off early. */
+const SPENT_EXPLODES = 0.1
 /** Within this range a navy that fires by mounts fires one at a time, with this long before a ship fires the next. */
 const BY_MOUNT_YARDS = 6500
 const BY_MOUNT_SECONDS = 120
@@ -153,6 +155,7 @@ export function launchTorpedoes(state: SimState, world: World, ship: ShipState, 
     if (sides) (ship.firedSides ??= shipClass.torpedoes.map(() => null))[index] = beam
     launched += count
     own.torpedoesAt = state.time
+    ;(own.torpedoesDue ??= {})[target.id] = Math.round(state.time + (yards / YARDS_PER_NMI / setting.knots) * 3600)
     if (((ship.reloads as number[])[index] as number) > 0 && ship.reloadAt === undefined) ship.reloadAt = state.time + RELOAD_SECONDS
   })
   return launched
@@ -198,7 +201,9 @@ export function goesOff(torpedo: TorpedoData, time: number, square: number, drau
 }
 
 export interface TorpedoEvent {
-  kind: 'dud' | 'hit'
+  /** `spent`: it blew up at the end of its run, having hit nothing. */
+  kind: 'dud' | 'hit' | 'spent'
+  /** The ship it struck; none for one spent. */
   shipId: string
   position: Position
   side: 'allies' | 'japan'
@@ -251,6 +256,7 @@ export function stepTorpedoes(state: SimState, world: World, targets: ShipState[
     torpedo.position = destination(torpedo.position, torpedo.course, stepNmi)
     torpedo.runLeftNmi -= stepNmi
     if (torpedo.armsInNmi !== undefined && (torpedo.armsInNmi -= stepNmi) <= 0) delete torpedo.armsInNmi
+    if (torpedo.runLeftNmi <= 1e-6 && !torpedo.air && torpedo.spread === undefined && nextRandom(state.random, state.seed, 'torpedoSpent') < SPENT_EXPLODES) events.push({ kind: 'spent', shipId: '', position: { ...torpedo.position }, side: torpedo.side, firerId: torpedo.firerId })
     if (torpedo.runLeftNmi > 1e-6 && !isLand(world.mask, torpedo.position.lat, torpedo.position.lon)) kept.push(torpedo)
   }
   state.torpedoes = kept

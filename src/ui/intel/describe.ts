@@ -28,6 +28,9 @@ export function describeContact(contact: ContactView): string {
   return contact.ships ? contact.ships.map(ship => ship.name).join(', ') : describeEstimate(contact.estimate)
 }
 
+/** The carrier or base that flew a strike. */
+const flier = (message: MessageView): string => `${message.flownFromNavy ? SHIP_PREFIXES[message.flownFromNavy] : ''} ${message.flownFromName ?? 'A base'}`.trim()
+
 function shipName(message: MessageView): string {
   const prefix = message.shipNavy ? SHIP_PREFIXES[message.shipNavy] : ''
   return `${prefix} ${message.shipName ?? 'A ship'}`.trim()
@@ -73,58 +76,64 @@ function wordsOf(message: MessageView, groups: number): string {
   const home = message.shipName !== undefined ? shipName(message) : message.baseName ?? 'A base'
   const watcher = message.taskForceName ?? message.baseName ?? 'A lookout'
   const aircraft = message.aircraft === undefined ? 'aircraft' : `about ${message.aircraft} aircraft`
+  // For the middle of a sentence that has its own full stop.
+  const detail = message.detail?.replace(/\.$/, '')
   switch (message.kind) {
     case 'admiral': return message.detail ?? 'News of an admiral.'
     case 'airAttack': return `${message.taskForceName} attacked from the air by ${message.detail}`
     case 'airmenPickedUp': return `${message.taskForceName} has picked up ${message.aircraft === 1 ? 'the crew of an aircraft' : `the crews of ${message.aircraft} aircraft`} off ${message.baseName}.`
-    case 'airRaidDetected': return message.alertKind === 'airRaidOverhead' ? `${watcher}: air raid overhead, ${aircraft}${inGroups(groups)}.` : `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
+    case 'airRaidDetected': return message.alertKind === 'airRaidOverhead' ? `${watcher}: air raid overhead, ${aircraft}${inGroups(groups)}.` : `${watcher}: air raid coming in${means}, ${aircraft}, ${detail}.`
     case 'airUnitArrived': return `${home}: ${message.detail}`
-    case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${message.detail}.`
-    case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${message.detail && message.detail !== message.baseName ? `: ${message.detail}` : ''}.`
+    case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${detail}.`
+    case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${detail && detail !== message.baseName ? `: ${detail}` : ''}.`
     case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
-    case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${message.detail ? `: ${message.detail}` : ''}.`
-    case 'baseGrown': return `${message.baseName ?? 'A base'} ${message.detail ?? 'has grown'}.`
-    case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`
+    case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${detail ? `: ${detail}` : ''}.`
+    case 'baseGrown': return `${message.baseName ?? 'A base'} ${detail ?? 'has grown'}.`
+    case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${detail ? `: ${detail}` : ''}.`
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
     case 'bombardment': return `${message.taskForceName ? `${message.taskForceName} at ` : ''}${message.baseName ?? 'A base'}: ${message.detail}`
-    case 'bridgesBlown': return `${message.baseName ?? 'A base'}: our men have blown the bridges ${message.detail}.`
+    case 'bridgesBlown': return `${message.baseName ?? 'A base'}: our men have blown the bridges ${detail}.`
     case 'canalOpen': return 'The Panama Canal is open again.'
-    case 'canalShut': return `The Panama Canal's locks are damaged: the canal is shut until about ${message.detail ?? 'their repair'}.`
+    case 'canalShut': return `The Panama Canal's locks are damaged: the canal is shut until about ${detail ?? 'their repair'}.`
     case 'columnArrived': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'contactIdentified': return `Enemy force${near} identified: ${estimate}.`
     case 'contactLost': return `Enemy force lost${near}: ${estimate}.`
     case 'contactSighted': return `Enemy force${message.found === 'again' ? ' found again' : ''}${near}${message.found === 'madeOut' ? ', now made out' : ''}: ${estimate}.`
-    case 'convoyArrived': return `${message.taskForceName} has unloaded at ${message.baseName ?? 'its port'}${message.detail ? `: ${message.detail}` : ''}.`
+    case 'convoyArrived': return `${message.taskForceName} has unloaded at ${message.baseName ?? 'its port'}${detail ? `: ${detail}` : ''}.`
     case 'damageReport': return `${shipName(message)}: ${(message.detail ?? 'damaged').charAt(0).toLowerCase()}${(message.detail ?? 'damaged').slice(1)}.`
-    case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
+    case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${detail ? ` (${detail})` : ''}.`
     case 'enemyShipSunk': return message.claim === 'struck' ? `${message.detail}` : message.claim === 'made' ? `${message.detail ?? 'An enemy ship'} is claimed sunk.` : `${message.detail ?? 'An enemy ship'} has sunk.`
+    case 'fightAshore': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'flightLost': return `${home}: ${message.detail}`
-    case 'flightOperations': return message.detail === 'resumed' ? `${message.taskForceName} has taken up its route again after flight operations.` : message.detail === 'done' ? `${message.taskForceName} has finished flight operations.` : `${message.taskForceName} has turned into the wind for flight operations: ${message.detail}.`
+    case 'flightOperations': return detail === 'resumed' ? `${message.taskForceName} has taken up its route again after flight operations.` : detail === 'done' ? `${message.taskForceName} has finished flight operations.` : `${message.taskForceName} has turned into the wind for flight operations: ${detail}.`
     case 'flotillaAttacked': return `${message.detail}`
     case 'garrisonFellBack': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'garrisonSurrendered': return `${message.detail}`
     case 'landingBegun': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'landingOver': return `${message.taskForceName ?? 'A task force'} at ${message.baseName ?? 'a base'}: ${message.detail}`
     case 'leavingAdvised': return message.detail ?? 'The staff proposes to move the fleet.'
     case 'look': return message.detail ?? 'A harbour has been looked into.'
     case 'lookedAt': return message.detail ?? 'An enemy aircraft has been over a base.'
+    case 'menTakenOff': return `${message.taskForceName ?? 'A task force'} at ${message.baseName ?? 'a base'}: ${message.detail}`
+    case 'noDeckLeft': return `${home}: ${message.detail}`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
-    case 'reinforcementArrived': return `${message.detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
+    case 'reinforcementArrived': return `${detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
     case 'rendezvous': return `${message.detail ?? `${message.taskForceName}: rendezvous for oil.`}`
     case 'rotationDue': return message.detail ?? 'A fleet commander is due to be relieved.'
-    case 'shipArrived': return message.detail ? `${shipName(message)} has come out ${message.detail}.` : `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
-    case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
+    case 'shipArrived': return detail ? `${shipName(message)} has come out ${detail}.` : `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
+    case 'shipCrippled': return `${shipName(message)} is crippled${detail ? `: ${detail.charAt(0).toLowerCase()}${detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
-    case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
+    case 'shipHit': return `${shipName(message)} has been hit${detail ? ` ${detail}` : ''}.`
     case 'shipPatched': return `${shipName(message)} is patched for passage${message.baseName ? ` at ${message.baseName}` : ''}. ${message.detail ?? ''}`.trimEnd()
-    case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${message.detail ? ` as ${message.detail}` : ''}.`
+    case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${detail ? ` as ${detail}` : ''}.`
     case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
-    case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${message.detail ? ` as ${message.detail}` : ''}.`
+    case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${detail ? ` as ${detail}` : ''}.`
     case 'shipDisabled': return `${message.detail ?? 'A ship is disabled.'} Take her in tow, stand by her, sink her or leave her.`
     case 'shipRunningDry': return `${message.taskForceName}: ${message.detail ?? 'a ship is running dry.'} Leave her with an escort to wait for oil, take her in tow, or slow so she can be fuelled.`
-    case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
-    case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}${message.detail ? ` ${message.detail}` : ''}.`
+    case 'shipSunk': return `${shipName(message)} has sunk${detail ? `: ${detail}` : ''}.`
+    case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}${detail ? ` ${detail}` : ''}.`
     case 'shortOfFuel': return `${message.taskForceName}: ${message.detail ?? 'not enough fuel to get there.'}`
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'
     case 'shoreFire': return `${message.taskForceName ? `${message.taskForceName} at ` : ''}${message.baseName ?? 'A base'}: ${message.detail}`
@@ -132,12 +141,12 @@ function wordsOf(message: MessageView, groups: number): string {
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
     case 'stormDamage': return `Storm damage: ${message.detail ?? 'a ship has been damaged by the weather.'}`
     case 'storesLow': return `${message.baseName ?? 'A base'} is out of supplies: its garrison is going hungry.`
-    case 'strikeAttacked': return `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
+    case 'strikeAttacked': return message.flownFrom ? `${flier(message)}'s strike has attacked ${message.baseName ?? 'a base'}. ${message.detail}` : `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
     case 'strikeMissed': return `${home}'s strike found nothing where it was sent and is coming back.${message.detail ? ` ${message.detail}` : ''}`
     case 'strikeReturned': return `${home}'s strike has landed: ${message.detail}`
     case 'submarineAttack': return `${shipName(message)} ${message.detail}`
     case 'submarineAttacked': return `${message.taskForceName} attacked by a submarine: ${message.detail}`
-    case 'submarineLost': return `${shipName(message)} is overdue and must be presumed lost${message.detail ? ` (${message.detail})` : ''}.`
+    case 'submarineLost': return `${shipName(message)} is overdue and must be presumed lost${detail ? ` (${detail})` : ''}.`
     case 'submarineOnStation': return `${shipName(message)} is on station.`
     case 'taskForceArrived': return `${message.taskForceName} has reached the end of its route.`
     case 'typhoon': return message.detail ?? 'A typhoon is near.'
@@ -178,6 +187,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   damageReport: 'damage',
   decisionNeeded: 'damage',
   enemyShipSunk: 'damage',
+  fightAshore: 'bases',
   flightLost: 'air',
   flightOperations: 'air',
   flotillaAttacked: 'damage',
@@ -185,9 +195,12 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   garrisonSurrendered: 'bases',
   landingBegun: 'bases',
   landingFought: 'bases',
+  landingOver: 'bases',
   leavingAdvised: 'bases',
   look: 'contacts',
   lookedAt: 'contacts',
+  menTakenOff: 'bases',
+  noDeckLeft: 'air',
   outOfFuel: 'movement',
   reinforcementArrived: 'ships',
   rendezvous: 'movement',
@@ -264,6 +277,7 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   decisionNeeded: "Captain's decision needed",
   enemyLanding: 'Enemy landing',
   enemyShipSunk: 'Enemy ship sunk',
+  fightAshore: 'The day ashore',
   flightLost: 'Aircraft lost',
   flightOperations: 'Into the wind for flight operations',
   flotillaAttacked: 'Small craft in action',
@@ -271,12 +285,15 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   garrisonSurrendered: 'Garrison surrendered',
   landingBegun: 'Landing begun',
   landingFought: 'Fight ashore',
+  landingOver: 'Landing over',
   largeForceSighted: 'Large enemy force sighted',
   largeShipCrippled: 'Cruiser or larger crippled',
   largeShipSunk: 'Cruiser or larger sunk',
   leavingAdvised: 'Fleet advised to leave',
   look: 'Look into a harbour',
   lookedAt: 'Enemy look at a base',
+  menTakenOff: 'Men taken off',
+  noDeckLeft: 'No deck left',
   outOfFuel: 'Task force out of fuel',
   reinforcementArrived: 'Troops arrived',
   rendezvous: 'Rendezvous for oil',
@@ -342,6 +359,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   damageReport: 'urgent',
   decisionNeeded: 'urgent',
   enemyShipSunk: 'notable',
+  fightAshore: 'routine',
   flightLost: 'notable',
   flightOperations: 'routine',
   flotillaAttacked: 'urgent',
@@ -349,9 +367,12 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   garrisonSurrendered: 'urgent',
   landingBegun: 'notable',
   landingFought: 'notable',
+  landingOver: 'notable',
   leavingAdvised: 'urgent',
   look: 'notable',
   lookedAt: 'notable',
+  menTakenOff: 'notable',
+  noDeckLeft: 'urgent',
   outOfFuel: 'urgent',
   reinforcementArrived: 'routine',
   rendezvous: 'routine',

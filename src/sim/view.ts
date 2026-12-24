@@ -20,6 +20,8 @@ import { navyAt, timeOfDate } from './data/check.ts'
 import { nextPort, recordNow, repairsAs } from './data/ports.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
+import { DIARY_SHOWN, type DiaryView, diaryView } from './diaryView.ts'
+import { type LandingPartyView, landingPartyView } from './landingView.ts'
 import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
 import { patrolAreasOf } from './combat/submarinePractice.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
@@ -353,6 +355,7 @@ export interface DamageSummary {
   abandoned: boolean
   /** Only a salvage party is aboard. */
   salvageParty: boolean
+  bombHits: number
   shellHits: number
   torpedoHits: number
 }
@@ -399,6 +402,7 @@ export interface ShipDetail {
   reserveTons: number
   crew: number
   crewLost: number
+  bombHits: number
   shellHits: number
   torpedoHits: number
   parties: (RepairParty & { section: number; level: 'deck' | 'hold' })[]
@@ -535,6 +539,9 @@ export interface MessageView extends Message {
   shipName?: string
   shipNavy?: Navy
   baseName?: string
+  /** What flew a strike, where the message says: a ship's name and navy, or a base's name. */
+  flownFromName?: string
+  flownFromNavy?: Navy
   /** Of an enemy force sighted, lost or made out: where that was, by the nearest base. */
   near?: string
 }
@@ -569,7 +576,8 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   alongside: number[]
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
-  /** The bombardment it is carrying out. */
+  /** A force with troops aboard, or lying off men of its side's who are fighting ashore: what its card says of the landing (`landingView.ts`). */
+  landingParty?: LandingPartyView
   /** Lying off a port while its cargo goes ashore, and about how long it has to go with the port to itself. */
   unloading?: { base: string; over: UnloadingOver; hours: number }
   bombarding?: { base: string; what: ShoreTarget; minutes: number; rounds: number }
@@ -807,6 +815,8 @@ export interface SideView {
   plans: StaffPlanView[]
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
+  /** The side's war diary: how many entries it has, and the latest of them, the oldest first (`diaryView.ts`). */
+  diary: { total: number; latest: DiaryView[] }
   battle: BattleView
   squadrons: SquadronView[]
   flights: FlightView[]
@@ -913,6 +923,7 @@ function damageSummary(world: World, ship: ShipState): DamageSummary | undefined
     decisions: damage.decisions.length,
     abandoned: damage.abandoned !== undefined,
     salvageParty: damage.salvageParty !== undefined,
+    bombHits: damage.bombHits,
     shellHits: damage.shellHits,
     torpedoHits: damage.torpedoHits,
   }
@@ -953,6 +964,7 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
     reserveTons: model.reserveTons,
     crew: shipClass.crew,
     crewLost: damage?.crewLost ?? 0,
+    bombHits: damage?.bombHits ?? 0,
     shellHits: damage?.shellHits ?? 0,
     torpedoHits: damage?.torpedoHits ?? 0,
     parties: (damage?.parties ?? Array.from({ length: model.parties }, () => ({ compartment: -1, strength: 1, task: 'idle' as const }))).map(party => ({ ...party, section: model.compartments[party.compartment]?.section ?? -1, level: model.compartments[party.compartment]?.level ?? 'deck' })),
@@ -1193,7 +1205,9 @@ export function messageView(world: World, message: Message): MessageView {
   const near = nearPlace(world, message)
   const ship = message.shipId === undefined ? undefined : shipRecord(world.data, message.shipId)
   const base = message.baseId === undefined ? undefined : world.data.bases[message.baseId]
-  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }), ...(near !== undefined && { near }) }
+  const from = message.flownFrom
+  const flier = from && ('shipId' in from ? shipRecord(world.data, from.shipId) : world.data.bases[from.baseId])
+  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }), ...(flier && { flownFromName: flier.name, ...('navy' in flier && { flownFromNavy: flier.navy as Navy }) }), ...(near !== undefined && { near }) }
 }
 
 /** Star shell and smoke are shown this far from the side's own ships in action, in nautical miles. */
@@ -1327,6 +1341,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
+        ...landingPartyView(state, world, taskForce),
         ...(unloading && at && { unloading: { base: unloading.base, over: at.unloading.over, hours: hoursToUnload(state, world, taskForce, at) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
         ...(taskForce.sheltering && { sheltering: { ...taskForce.sheltering } }),
@@ -1393,6 +1408,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     roads: roadViews(state, world),
     plans: plansView(state, world, side),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
+    diary: { total: state.diary.reduce((sum, entry) => sum + (entry.side === side ? 1 : 0), 0), latest: diaryView(state, world, side, DIARY_SHOWN) },
     battle: {
       marks,
       torpedoes: state.torpedoes.filter(torpedo => torpedo.side === side || torpedo.sighted).map(torpedo => ({ id: torpedo.id, position: { ...torpedo.position }, course: torpedo.course, knots: torpedo.knots, own: torpedo.side === side })),

@@ -124,9 +124,12 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   it, right or wrong; no code of the staff's reads the enemy's side of the war.
   - *How many he has.* The enemy's list as the war opens and each new ship from 60 days after she joined (`listed`,
     from the data alone), less the claims standing. A claim is made at the moment of the action from what the men
-    there saw: a ship seen to sink, taken for what her contact was thought to hold; one hit by enough claimed bombs
-    and torpedoes (`SINKS`), true or false; or one last seen burning or stopped by the ship that hit her, so in a night
-    action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
+    there saw: a ship seen to sink; one hit by enough claimed bombs and torpedoes (`SINKS`), true or false; one last
+    seen burning or stopped by the ship that hit her; or one that vanished in the dark under fire, with hits enough
+    believed on her (`src/sim/detect/battleClaims.ts`: near misses, other ships' hits and explosions as torpedoes fall due
+    are taken for hits, the more the worse the target is seen; `theatre-staff-design.md`, 3.1). She is claimed once in an action, however many attacked her, and
+    for the type she is, or the class heavier an aircraft reported her; met again later and not known for the same
+    ship, she can be claimed again (24 December 2026, `playability-fixes.md`, group 3). A claim goes when she is identified again, when more of her type are seen than
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
     last seen before that, if it was within 150 miles, else the sea where it was seen passing, until it is forgotten after three days; where a look of the last seven days counted them (below); where signals intelligence puts
@@ -235,7 +238,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     operation, and pulled out as a covering force is.
   - Met by the enemy within 30 miles two runs in turn, the next brings drums: stores thrown over the side at 12 knots, a
     fifth of which are found.
-  - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer that can't go by
+  - Men given up ashore are brought away the same way, unless the player has a force of their own taking them off. A first landing of 1,800 men or fewer that can't go by
     day goes in by runs, 800 at the least in the first.
 - **Bombardments** (`src/sim/ai/bombardment.ts`, mission `bombard`; design 3.8; the firing is in
   `simulation/gunnery.md`). At local noon, for a base being fought for with an enemy field of 20 aircraft or more at it or
