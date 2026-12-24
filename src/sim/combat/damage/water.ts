@@ -125,7 +125,7 @@ export function needsShoring(model: ShipModel, damage: ShipDamage, c: Compartmen
   const { index } = c
   const breach = damage.breach[index] as number
   const riddled = damage.riddled[index] as number
-  if (breach > 0 && breach < 1.5) return true
+  if (breach > 0 && breach < 1.5 && !damage.tunnel.includes(index)) return true
   if (riddled > 0 && riddled < 1.5 && immersionAt(model, damage, c).edgeM > 0) return true
   if ((damage.leak[index] as number) > 0 && (damage.flood[index] as number) > 0) return true
   if (c.level !== 'hold' || damage.deliberate.includes(index) || fraction(model, damage, index) <= 0.5) return false
@@ -140,7 +140,8 @@ const SHORE_M2 = 0.00002
 export function shore(model: ShipModel, damage: ShipDamage, index: number, work: number): void {
   const c = model.compartments[index] as Compartment
   const breach = damage.breach[index] as number
-  if (breach > 0 && breach < 1.5) {
+  // What comes in by a shaft's tunnel is behind her engines, and out of a party's reach.
+  if (breach > 0 && breach < 1.5 && !damage.tunnel.includes(index)) {
     damage.breach[index] = Math.max(0, breach - PATCH_M2 * work)
     return
   }

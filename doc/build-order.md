@@ -461,7 +461,7 @@ this list when it is fixed.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     and the conn of a submarine.
-  - **The submarine war (24 December 2026).** Steps 1 to 7 of `doc/submarine-design.md`: `doc/simulation/submarines.md`. `STATE_FORMAT` 55.
+  - **The submarine war (24 December 2026).** Steps 1 to 7 of `doc/submarine-design.md`: `doc/simulation/submarines.md`. `STATE_FORMAT` 62.
   - **The home islands' trade (23 December 2026).** The user's call: "yes to home trade". Home ports use oil and supplies, resource ports
     make them, and the ships left to the country carry them, alone or in convoy as Japan did at the date (`doc/simulation/logistics.md`,
     "The home islands' trade"; `STATE_FORMAT` 46).
@@ -616,6 +616,8 @@ this list when it is fixed.
   `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
   (`crews/`), and a repair bill in the months the yards took. Japan's entries are approved, and a ledger of
   both navies tries the model (23 December 2026). Sinking a hulk may fail, and she may be left (23 December 2026).
+  Torpedoes strike the ends of a ship too, and one right aft may throw a shaft (24 December 2026; `doc/torpedo-damage-design.md`, stage A). True freeboard and flooding
+  that goes on, stage B, are not built.
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
   ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force

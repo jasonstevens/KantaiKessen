@@ -22,6 +22,17 @@
     }
   ],
   "port": "anchorage",
+  "ports": [
+    {
+      "from": "1944-10-20",
+      "navy": "japan",
+      "port": "harbour",
+      "begun": "1944-10-20",
+      "repairs": "anchorage",
+      "fix": "estimated",
+      "why": "The Second Fleet fuelled there before and after Leyte Gulf."
+    }
+  ],
   "ground": {
     "kind": "broken",
     "fix": "generated"
@@ -38,6 +49,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Labuan Airport\" (https://en.wikipedia.org/wiki/Labuan_Airport): 5.302, 115.248, 4 nautical miles away.",
     "Wikipedia, \"Japanese occupation of British Borneo\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_British_Borneo) and \"Battle of Labuan\": the landing on Labuan on 3 January 1942, the Australian one on 10 June 1945.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
-  ]
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ports: Combined Fleet, Yamato's record of movement (http://www.combinedfleet.com/yamato.htm), opened 23 December 2026: left Lingga on 18 October 1944 to refuel at Brunei, and fuelled there from oilers again on 28 October."
+  ],
+  "notes": "Ports: That it kept a harbour's stocks as Japan's is a judgement: the sources name the ships and not the stores. Nothing was built there, so it repairs as an anchorage does, and it is counted from the day the fleet came."
 }

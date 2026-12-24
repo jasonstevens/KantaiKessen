@@ -47,7 +47,7 @@ The design is `doc/damage-design.md`: the record it rests on, each rule's ground
 departs from it. The code is `src/sim/combat/shipModel.ts` (the ship), `damage.ts` (the step, and what the rest of the
 simulation uses) and `damage/`: `hits.ts`, `water.ts`, `girder.ts`, `fire.ts`, `petrol.ts`, `officer.ts`, `repair.ts` and
 `state.ts`. Every constant has its ground beside it, or says that it is judgement. How the model does against 98 ships
-that were hit is in `doc/verification.md`.
+that were hit, and 17 large ones torpedoed, is in `doc/verification.md`.
 
 - **Compartments** are generated per class from its length, beam and `layout`: sections along the hull, each with a hold
   below the waterline (port, centre and starboard in a wide ship, the centre in halves where her class has a centreline
@@ -64,9 +64,14 @@ that were hit is in `doc/verification.md`.
   capsizes at 35° or when no list would balance her, founders when the water reaches her reserve of buoyancy (0.48 of a warship's hull above the waterline), and
   plunges when an end goes under.
 - **Shells** at the waterline make small holes; one through the side above it leaves a hole that waits for the sea.
-- **Torpedoes and mines** open the side by the size of the charge, split bulkheads near them, may throw a shaft and tear a further one, open the deck above one
+- **Torpedoes and mines** open the side by the size of the charge, split bulkheads near them, may shake a shaft and tear a further one, open the deck above one
   time in two, shake systems out and may light her oil. A deep enough side protection holds one. A main magazine opened by one goes up 8% of
   the time, a carrier's bare bomb stowage half the time.
+- **A torpedo right aft** (24 December 2026; `doc/torpedo-damage-design.md`, section 10). In the last seventh of a ship with two shafts or
+  more, abaft her machinery, it throws the shaft on that side half the time: 14 of 25 ships told of. The shaft's engines are out: with four shafts
+  the outer ones are driven from the foremost engine room, as in Prince of Wales, with fewer from the aftermost. Three times in ten (two of seven) the thrown shaft
+  opens its tunnel to the sea as far as that engine room. No party can plug that, for it is no hole in her side, so the room stays full, and the machinery space next abaft fills from it. Mines and ships of
+  one shaft are left out.
 - **The girder.** An explosion cuts into the hull's strength. Near an end it takes the end off and she goes on without
   it. Amidships, with two thirds or more gone, she may break at once, or in the hours after, sooner in a sea or driven.
 - **Fire** grows with what there is to burn, spreads up and along, heats magazines over hours, drives the watch out of
@@ -108,7 +113,7 @@ attack among them. The rules and figures are Claude's calls.
 - **Who.** A ship that is abandoned and afloat, or that can't make 5 knots (or 40% of her best, if that is less). She is
   dealt with once no gun has fired in the action for ten minutes.
 - **She is left behind.** Her force sails on. She lies where she is as a force of her own, "{ship}, disabled", with a
-  destroyer or escort to stand by her where the force has one, and any admiral aboard her shifts his flag. Until
+  destroyer or escort to stand by her where the force has one (two by a large ship, where it has four), and any admiral aboard her shifts his flag. Until
   something is done with her that force can't be given a route.
 - **Her admiral is asked** (the alert "Ship disabled", which stops the clock as installed), with an hour to answer:
   - **Sink her.** Half an hour to take off her men and stand clear. Then what is by her is used, the first there is: torpedoes, up to four, one
@@ -143,6 +148,13 @@ attack among them. The rules and figures are Claude's calls.
   a day first, three hours with the enemy near; but one whose fires are down and whose every boiler or every engine is
   destroyed, not merely flooded or smoked out, can't be got under way by her own people, and if no tow could bring her in
   she is given up like an abandoned one.
+- **Under his aircraft** (24 December 2026): where he is believed to have fields or carriers in reach by day, or has bombed her within the day, and no carrier of
+  her own side covers her, she isn't stood by for a day. Crippled by day she is given up two hours after dark; by night, three hours before it is light. A small ship (under 4,000 tons)
+  hit again as she lies is given up two hours after she was crippled. An abandoned one is sunk after half an hour. The record is of both navies doing so: Whipple and Edsall
+  fired on the Langley half an hour after the last of her men had left her; destroyers stayed by the Hiei from dawn to half past three, through seventy
+  sorties, while the rest of her force was sent off at a quarter past eight; Arashio and Asashio lay by the Mikuma and were bombed there; a destroyer and cruisers stayed seven hours by the Princeton;
+  Asashio towed the Umikaze, wrecked by bombers, in to Rabaul (sources in `doc/verification.md`, "Patched for passage"). The hours are judgement from those. A small ship was first given up after two hours
+  in any case; in the test wars that sank ships that would have got under way (42 small ones scuttled in four wars, for 16).
 - **Giving her up** is the same for both sides. The staff sinks her, going on while there is a torpedo by her and then firing its guns once; and it leaves her
   where nothing can sink her, where all that has failed, or where the enemy's warships could be on the ships by her before they had done.
   It breaks off sinking her when they could be there in half an hour.

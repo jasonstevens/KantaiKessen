@@ -1,8 +1,9 @@
+import { patchedKnots, towsFromPort } from './passage.ts'
 import { fitShips, sparing } from '../ai/theatre.ts'
 import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
 import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
-import { holderNavy } from '../data/ports.ts'
+import { holderNavy, portNow, recordNow } from '../data/ports.ts'
 import type { Base, ShipClass, ShipType, ShippingPractice } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
@@ -65,6 +66,7 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
   for (const ship of ships) {
     // A refit put off is put off until she sails from port (`refit.ts`).
     if (ship.base !== undefined) delete ship.refitDeferred
+    delete ship.staysInYard
     delete ship.base
     delete ship.berth
     delete ship.settled
@@ -113,6 +115,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (ships.some(ship => ship.base !== baseId || ship.side !== side)) return 'Those ships are not all at that base.'
   if (ships.some(ship => ship.laidUp)) return 'A ship that is laid up cannot sail.'
   if (ships.some(ship => !classOf(world.data, ship.id))) return 'Those ships are not all known.'
+  const tows = towsFromPort(world, ships)
+  if (typeof tows === 'string') return tows
   const merchants = Object.entries(loading.merchants ?? {}).filter(([, count]) => count > 0)
   for (const [classId, count] of merchants) {
     if (!Number.isInteger(count) || count > (base.shipping[classId] ?? 0)) return 'There are not that many merchant ships of that class there.'
@@ -142,6 +146,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (all.length > ships.length) state.ships = [...state.ships, ...all.slice(ships.length)]
   for (const [classId, count] of merchants) base.shipping[classId] = (base.shipping[classId] ?? 0) - count
   const taskForce = newTaskForce(state, world, side, name.trim(), record.position, 0, all)
+  if (tows.length > 0) taskForce.tows = tows
+  taskForce.speedKnots = Math.min(taskForce.speedKnots, patchedKnots(state, world, taskForce), ...tows.map(tow => tow.speedKnots))
   if (taskForce.submerged === undefined) shipCalled(state, base, side)
   const oilTons = Math.min(want.oilTons, capacity.oilTons, base.oilTons)
   const suppliesTons = Math.min(want.suppliesTons, capacity.suppliesTons, base.suppliesTons)
@@ -197,7 +203,7 @@ export function hourOfUnloading(state: SimState, world: World): void {
       continue
     }
     if (inBattle(state, taskForce.id)) continue
-    const hour = left.get(base.id) ?? hourAt(record)
+    const hour = left.get(base.id) ?? hourAt(recordNow(record, base, state.time))
     left.set(base.id, hour)
     shipCalled(state, base, taskForce.side)
     if (!unloadHour(state, world, taskForce, base, hour)) continue
@@ -308,7 +314,8 @@ const URGENT_SHARE = 0.2
 export type Kind = 'oil' | 'supplies'
 
 function wanted(state: SimState, world: World, base: BaseState, kind: Kind): number {
-  const record = world.data.bases[base.id]
+  const written = world.data.bases[base.id]
+  const record = written && recordNow(written, base, state.time)
   const port = record?.port ?? 'anchorage'
   if (kind === 'oil') return record?.oil?.perDay !== undefined && record.oil.depotTons === undefined ? OIL_WANTED.anchorage : Math.max(OIL_WANTED[port], (record?.oil?.depotTons ?? 0) * 0.6)
   return SUPPLIES_WANTED[port] + keptFor(state, base)
@@ -340,7 +347,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
       const short = supplied
         .map(base => ({ base, want: wanted(state, world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
         // What a country wants of its own is the trade's to bring (`trade.ts`).
-        .filter(each => each.have < each.want * ASK_BELOW && !(kind === 'supplies' && world.data.bases[each.base.id]?.home) && (world.data.bases[each.base.id]?.port !== 'anchorage' || keptFor(state, each.base) > 0))
+        .filter(each => each.have < each.want * ASK_BELOW && !(kind === 'supplies' && world.data.bases[each.base.id]?.home) && (portNow(world.data, each.base, state.time) !== 'anchorage' || keptFor(state, each.base) > 0))
         .sort((a, b) => a.have / a.want - b.have / b.want)
       let sent = 0
       for (const { base: to, want, have } of short) {

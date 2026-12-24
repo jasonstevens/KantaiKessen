@@ -99,8 +99,10 @@ a judgement (my call), not a figure from a source, and is a named constant in th
       hours, the staff leaves her. The enemy and the player's staff choose at once: fuel, else tow if the tower
       can reach oil, else leave. No ship is scuttled for want of fuel.
 - **Repair.** A damaged ship entering port is laid up: 3 days a shell or bomb hit and 12 a torpedo hit, at least a
-  week, times 1 at a fleet base, 2 at a harbour and 4 at an anchorage. She comes out with her damage made good.
-  There is no yard queue and no list of what a forward base can't mend.
+  week, times 1 at a fleet base, 2 at a harbour and 4 at an anchorage, and half as long again if she is too big for its docks where
+  they are on record. A base that has grown repairs by its own grade ("Bases that grow"), and no slower than it did before. She comes out with her damage made good.
+  There is no yard queue and no list of what a forward base can't mend. (Since then the days come from what is wrong with her,
+  `damage.md`, "The repair bill", and she needn't stay for all of them: "Patched for passage", below.)
 - **Reinforcement and withdrawal.** A ship that commissioned or came out after the war's opening arrives on her
   day at her base (`joins` in `ships/`), or at a rear base of her navy's if the enemy holds it. A carrier brings an
   air group made up for her (the newest carrier types her navy has by then; fighters two fifths of what she
@@ -241,7 +243,7 @@ panel), when she takes it the next time she is in port. `src/sim/logistics/refit
   how many days it takes, sourced in her notes. Each fit is a class record of its own, as for rebuilds, and the
   ship's own `class` is her first fit in the theatre. The class she becomes must be her navy's, of her type and
   her length (the same hull), and not one she already was. Radar is not a refit: it stays her own dated `sensors`.
-- A yard is a fleet base (`port: "fleetBase"`), the kind `repairDays` in `supply.ts` calls a yard; it must be her
+- A yard is a fleet base (`port: "fleetBase"`, and not one that repairs as something less), the kind `repairDays` in `supply.ts` calls a yard; it must be her
   side's and not under attack from troops ashore. There is no list of yards per refit.
 - From its day, a ship lying at such a base with a refit due is taken in hand on the hour, without an order, for
   either side. She can't sail while in hand, and comes out as the new class with its guns, tubes and aircraft; her
@@ -278,6 +280,31 @@ panel), when she takes it the next time she is in port. `src/sim/logistics/refit
   the months the source gives); Australia, from `australia-1941` (her quadruple pom-pom of 1939, four single
   2-pounders, two quadruple 0.5-inch) to `australia` in October 1942 (14 days, judged: no source found gives its
   days). Each new class has a drawing record, her 1942 record with that refit's pom-poms taken off.
+
+## Patched for passage (24 December 2026)
+
+`src/sim/logistics/passage.ts`; when the staff does it is in `doc/ai.md`, "Damaged ships sent on". The user approved it on
+24 December 2026 ("start all four"), told that ships lay in port until whole and were scuttled if it fell. The rules and figures below are
+Claude's calls, set against the record in `doc/verification.md`, "Patched for passage". They are the same for both sides.
+
+- **What a patch is.** A damaged ship laid up in port can be made fit for passage: her holes stopped, the water out, her
+  steering, pumps and fire main working. What was destroyed, burnt out or lost stays so, and machinery that has stood in the water doesn't run. A shaft thrown by a torpedo stays stopped, its engines dead, till a yard mends her; the tunnel it opened is shut. She goes on what
+  shafts she has, and one with none is towed.
+- **How long.** The largest piece of work and half the rest, in days: 4 for a hold laid open and 2 for each more, 6 for a lost end, 10 for a cut girder, 3 for
+  wrecked steering, 1 for a section of machinery to pump out, 1 for a bomb inside her, a quarter for a space burnt out, a fifth for a shell (4 at most). A quarter as long again at an
+  anchorage with no repair ship.
+- **What she can do.** She makes what her boilers and engines give, no more than 12 knots with a patch below the waterline and 10 with an end gone; her
+  force goes no faster. Under 5 knots she must be towed: a ship of a fifth of her weight or more, whole, and no carrier or battleship, sails with her.
+- **The patch comes first** in any repair. Until it is done nothing of hers has been opened. After it the yard opens her up, and to go to sea she must be
+  closed again, which takes as long as she has been open and at most a week, as Mauritius and Sumatra were hurried away. A ship in for a refit, or laid up as the war opens, is a
+  week closing up; with 90 days or more still to do she can only be towed, as Vendetta was, and with 300 she stays.
+- **What can't be moved:** a ship being rebuilt, or sunk or aground at her berth, or one that would be mended as soon as patched.
+- **The work is still owed.** A patch mends nothing for good. Work done on her before is to her credit at the next yard; damage since is added.
+- **When a port falls** (`capture`) a ship still in the first of it, that can steam, goes as she is with her holes open. One opened up, or that can't steam, or has no oil, is scuttled as before.
+- **Hit in port.** A ship damaged as she lay in port is now taken in hand six hours after, once her fires are out, and one already in hand has it added.
+  Before, one that was whole when she was hit was never mended until she next came in from sea.
+- **The player** orders it with the switch in the base's ship list (`doc/interface.md`), and can give her back to the yard with it. A staff that runs the player's operations leaves a ship given back where she is, unless the port is threatened.
+- **Not in:** a patch failing in heavy weather, a yard's limit to the ships in hand, and which ship has the dry dock.
 
 ## Recalls (12 December 2026)
 
@@ -316,8 +343,39 @@ The user's call: unloading takes hours, at a rate that is each base's own. Code 
   boats that carried the men in. On a quiet beach of its own side's the port's rate is used.
 - **Men in small craft.** `MoveFlotilla` takes men as well as supplies, off the garrison's largest formations first. Sent to
   an enemy base within half its endurance, a flotilla lands them in one wave and goes back. The staff doesn't use this.
-- **What it gets wrong.** A port's rate never changes: what the Seabees or the Japanese built is not modelled, so Naha stays
+- **What it gets wrong.** A port's rate changes only at the bases that grow (below), so Naha stays
   at a generated rate though 22,200 tons a day went ashore on Okinawa in 1945 once ports had been built.
+
+## Bases that grow (23 December 2026)
+
+The user's call: "we absolutely have to let forward bases grow". Code in `src/sim/data/ports.ts`; the days and sources are
+in `data/sources.md`, "Ports by date". The calls below are Claude's.
+
+- **The record.** A base's `ports` lists what it became, for which navy and from which day: its kind of port, and where they
+  are known its docks, tanks, rate of unloading and the kind of port it repairs ships as. `recordNow` gives a base's record
+  as it stands today, and everything reads that: room, convoys, unloading, repairs, refits and the staffs. The end of the
+  war and the scripts' score keep the port the base opened the war with.
+- **When.** A base has what an entry gives from the entry's day, while that navy's side holds it. If its side took it later
+  than in history, it has it as long after it was taken as history took: Majuro was taken on 31 January 1944 and was a fleet
+  base on 13 February, so one taken on 1 May is a fleet base on 14 May. It is never sooner than in history, however early the
+  base was taken. Where the work began on another day than the capture (Espiritu Santo, never taken by anyone), the entry says so.
+- A base that changes hands is what it was when the war opened until its new holder's own entries fall due, counted from the day
+  it was taken. One taken back starts again.
+- **Its stock comes by sea.** The day it grows brings room and no oil. The staff's convoys keep it as they keep any port of its
+  kind: 150,000 tons of oil wanted at a fleet base, 30,000 at a harbour, or six tenths of its recorded tanks where that is more.
+- **Beside the home trade.** Japan's trade has a share of its tankers and cargo ships (`tradeShare`), and the staff's convoys to
+  its forces, these lagoons among them, have the rest. The Allies have no home trade on the chart, and so all of theirs.
+- A lagoon where the oil lay in storage tankers takes 20,000 tons a day, ship to ship: what Ulithi issued in February 1945.
+  The other rates of unloading are those of its kind of port, or given on its file.
+- **Repairs** go by the grade on the entry. Majuro, Eniwetok and Ulithi had repair ships and docks for a destroyer, so they repair
+  as a harbour does and refit nothing. Manus from 12 October 1944 and Espiritu Santo from 31 December 1943 had docks for a
+  battleship and are yards. Tawi-Tawi, Lingga and Brunei had nothing, and repair as an anchorage does.
+- **What the enemy knows.** A side takes an enemy's base for what it was when it was last looked into, or when the war opened.
+- **What the player sees.** The base's panel has its port and what it is to become and when ("Anchorage, fleet base from
+  13 February 1944"); under "Stocks", its unloading and repairs. The chart draws it as its new kind. A message comes on the day.
+- **What it gets wrong.** Nothing is ever taken away: Service Squadron Ten left Majuro for Eniwetok and Eniwetok for Ulithi, and
+  here each keeps what it had. Docks and repair ships are not ships that can be sunk or sent elsewhere. Bombing a base doesn't
+  put its day back.
 
 ## A field's stores (22 December 2026)
 

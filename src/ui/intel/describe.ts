@@ -47,6 +47,7 @@ export function describeMessage(message: MessageView): string {
     case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${message.detail && message.detail !== message.baseName ? `: ${message.detail}` : ''}.`
     case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${message.detail ? `: ${message.detail}` : ''}.`
+    case 'baseGrown': return `${message.baseName ?? 'A base'} ${message.detail ?? 'has grown'}.`
     case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
@@ -80,6 +81,7 @@ export function describeMessage(message: MessageView): string {
     case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
     case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
+    case 'shipPatched': return `${shipName(message)} is patched for passage${message.baseName ? ` at ${message.baseName}` : ''}. ${message.detail ?? ''}`.trimEnd()
     case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${message.detail ? ` as ${message.detail}` : ''}.`
     case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
     case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${message.detail ? ` as ${message.detail}` : ''}.`
@@ -124,6 +126,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   airmenPickedUp: 'air',
   baseBombed: 'air',
   baseCaptured: 'bases',
+  baseGrown: 'bases',
   baseLost: 'bases',
   battleBegins: 'engagement',
   battleEnds: 'engagement',
@@ -158,6 +161,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   shipDisabled: 'damage',
   shipFit: 'ships',
   shipHit: 'damage',
+  shipPatched: 'ships',
   shipRebuilt: 'ships',
   shipRecalled: 'ships',
   shipRefitted: 'ships',
@@ -194,6 +198,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   airmenPickedUp: 'Airmen picked up',
   baseBombed: 'Base bombed',
   baseCaptured: 'Base captured',
+  baseGrown: 'Base grown',
   baseLost: 'Base lost',
   battleBegins: 'Battle begins',
   battleEnds: 'Battle ends',
@@ -228,6 +233,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   shipDisabled: 'Ship disabled',
   shipFit: 'Repair finished',
   shipHit: 'Ship hit',
+  shipPatched: 'Patched for passage',
   shipRebuilt: 'Rebuild finished',
   shipRecalled: 'Ship recalled',
   shipRefitted: 'Refit finished',
@@ -267,6 +273,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   airmenPickedUp: 'routine',
   baseBombed: 'notable',
   baseCaptured: 'notable',
+  baseGrown: 'notable',
   baseLost: 'urgent',
   battleBegins: 'urgent',
   battleEnds: 'notable',
@@ -301,6 +308,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   shipDisabled: 'urgent',
   shipFit: 'routine',
   shipHit: 'urgent',
+  shipPatched: 'notable',
   shipRebuilt: 'routine',
   shipRecalled: 'notable',
   shipRefitted: 'routine',

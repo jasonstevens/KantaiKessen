@@ -1,3 +1,4 @@
+import { portNow, recordNow } from './data/ports.ts'
 import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.ts'
 import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
@@ -19,6 +20,7 @@ import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById, towingKnots } from './logistics/fuel.ts'
 import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
+import { orderPassage, patchedKnots } from './logistics/passage.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { settleCargo, splitCargo } from './logistics/supply.ts'
 import { UNLOADING_LABELS, hoursToUnload } from './logistics/unloading.ts'
@@ -71,6 +73,7 @@ export type Command =
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
+  | { type: 'PatchShip'; shipId: string; patch: boolean }
   | { type: 'PromoteAdmiral'; admiralId: string }
   | { type: 'Rebuild'; shipId: string; class: string }
   | { type: 'Rendezvous'; taskForceId: number; withId?: number; fromBase?: string; at?: Position; cancel?: boolean; staff?: boolean }
@@ -249,11 +252,11 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
       if (inBattle(state, taskForce.id)) return refuse('The task force is in battle: it can enter port once the firing has died away.')
       settleCargo(state, world.data, taskForce)
-      const hours = hoursToUnload(state, world, taskForce, record)
+      const hours = hoursToUnload(state, world, taskForce, recordNow(record, base, state.time))
       delete taskForce.landing
       const { name } = taskForce
       enterPort(state, world, taskForce, base)
-      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[record.unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
+      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[recordNow(record, base, state.time).unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
     }
     case 'FireTorpedoes': {
       const ship = findShip(state, side, command.shipId)
@@ -386,6 +389,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if ('shipId' in command.home && command.squadrons.reduce((sum, part) => sum + part.count, 0) > roomAboard(state, world, command.home.shipId)) return refuse('She has no room for them.')
       const flight = planFlight(state, world, side, { mission: 'transfer', parts: command.squadrons, transferTo: command.home })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
+    case 'PatchShip': {
+      const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
+      if (!ship) return refuse('No such ship.')
+      const why = orderPassage(state, world, ship, command.patch)
+      return why === undefined ? { ok: true } : refuse(why)
     }
     case 'PromoteAdmiral':
       return done(promoteAdmiral(state, side, command.admiralId))
@@ -523,7 +532,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         return { ok: true }
       }
       const home = state.bases
-        .filter(base => base.side === side && world.data.bases[base.id] !== undefined && world.data.bases[base.id]?.port !== 'anchorage')
+        .filter(base => base.side === side && world.data.bases[base.id] !== undefined && portNow(world.data, base, state.time) !== 'anchorage')
         .map(base => ({ id: base.id, nmi: distanceNmi(taskForce.position, (world.data.bases[base.id] as NonNullable<(typeof world.data.bases)[string]>).position) }))
         .sort((a, b) => a.nmi - b.nmi)[0]?.id
       if (mission.kind === 'retire') {
@@ -588,7 +597,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'SetSpeed': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
-      const fastest = maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS
+      const fastest = Math.min(maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS, patchedKnots(state, world, taskForce))
       if (!(command.knots >= 0 && command.knots <= fastest)) return refuse(`That speed is out of range: its slowest ship makes ${fastest} knots.`)
       if (taskForce.tows && command.knots > towingKnots(taskForce)) return refuse(`It has a ship in tow: no more than ${towingKnots(taskForce)} knots.`)
       taskForce.speedKnots = command.knots

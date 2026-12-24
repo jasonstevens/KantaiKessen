@@ -1,0 +1,14 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 5,
+  "base": "noumea",
+  "from": "1943-02-01",
+  "sources": [
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships",
+    "J. Bykofsky and H. Larson, The Transportation Corps: Operations Overseas (1957; archive.org/details/CMHPub10-21-nsia, read 24 December 2026), p. 506: the three evacuation transports' shuttle",
+    "R. W. Coakley and R. M. Leighton, Global Logistics and Strategy 1943-1945 (1968; archive.org/details/GlobalLogisticsAndStrategy1943-1945, read 24 December 2026), p. 16: 16 attack transports in the Pacific on 1 April 1943"
+  ],
+  "notes": "Counted by name: George Clymer, John Penn and William P. Biddle, at Noumea between 18 and 27 January 1943, and the evacuation transports Pinkney (sailed 27 January) and Rixey. INFERRED: Rixey's month."
+}

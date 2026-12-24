@@ -126,8 +126,8 @@ export function claimOnHits(state: SimState, world: World, side: Side, ship: Shi
   if (taken && enough(taken.type, hits.torpedoes, hits.bombs)) claim(state, world, side, ship, { by, grounds: 'claimed', position }, contact)
 }
 
-/** An air strike's claims: the hits each ship's attackers believed they had made on her, true and false. */
-export function claimFromAir(state: SimState, world: World, side: Side, sections: readonly AttackSection[], contact: Contact | undefined): void {
+/** The hits each ship's attackers in an air strike believed they had made on her, true and false. */
+function hitsClaimed(sections: readonly AttackSection[]): Map<string, { torpedoes: number; bombs: number; position: Position }> {
   const hits = new Map<string, { torpedoes: number; bombs: number; position: Position }>()
   for (const { kind, run } of sections) {
     if (run?.shipId === undefined) continue
@@ -138,7 +138,22 @@ export function claimFromAir(state: SimState, world: World, side: Side, sections
     on.bombs += run.claimed - torpedoes
     hits.set(run.shipId, on)
   }
-  for (const [shipId, on] of hits) {
+  return hits
+}
+
+/** What an air strike claims of the ships it went for, in what each is worth: sunk, or a share of her by the hits. */
+export function claimedWorth(state: SimState, world: World, sections: readonly AttackSection[]): number {
+  let worth = 0
+  for (const [shipId, { torpedoes, bombs }] of hitsClaimed(sections)) {
+    const type = state.ships.some(each => each.id === shipId) ? classOf(world.data, shipId)?.type : undefined
+    if (type) worth += WARSHIP_VALUE[type] * Math.min(1, (torpedoes + BOMB_AS_TORPEDO * bombs) / (SINKS[type] ?? 1))
+  }
+  return worth
+}
+
+/** An air strike's claims of ships sunk. */
+export function claimFromAir(state: SimState, world: World, side: Side, sections: readonly AttackSection[], contact: Contact | undefined): void {
+  for (const [shipId, on] of hitsClaimed(sections)) {
     const ship = state.ships.find(candidate => candidate.id === shipId)
     if (ship) claimOnHits(state, world, side, ship, 'aircraft', on, on.position, contact)
   }

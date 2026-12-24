@@ -1,3 +1,4 @@
+import { portSeen } from './ai/estimate.ts'
 import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.ts'
 import { type SearchView, WEATHER_SECONDS, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
 import { radarFit } from './detect/contacts.ts'
@@ -11,10 +12,12 @@ import { type FleetView, fleetViews, forceFleetView } from './fleetView.ts'
 export type { FleetView } from './fleetView.ts'
 import { RANK_NAMES, commanderOf, travellingTo } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
+import { passageOffered, patchedKnots, steams } from './logistics/passage.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Comparison, comparison } from './war/comparison.ts'
 import { shipRecord } from './data/ships.ts'
 import { navyAt, timeOfDate } from './data/check.ts'
+import { nextPort, recordNow, repairsAs } from './data/ports.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
 import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
@@ -130,6 +133,11 @@ export interface ShipView {
    * it takes (once in hand, how many are left) and when she comes out; and whether her side has put it off until she next sails.
    */
   refit?: { class: string; as: string; days: number; until?: SimTime; deferred?: true }
+  /**
+   * Laid up, or patched and waiting to sail: when she would be patched for passage or closed up if it were ordered now, or why she can't be; `state` once it is.
+   * `knots`: what she could make then, 0 for one that must be towed.
+   */
+  passage?: { ready: SimTime; knots: number; state?: 'ordered' | 'patched' } | { refused: string }
   /** Her recall from the theatre, once her side has heard of it and while she is still here: its day, and whether her side keeps her. */
   recall?: { time: SimTime; kept?: true }
   lengthM: number
@@ -652,6 +660,10 @@ export interface BaseView {
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
+  /** The next bigger kind of port the side that holds it is to have it as, and when, where the record has one and it goes on holding it. */
+  grows?: { port: Base['port']; time: SimTime }
+  /** The kind of port it repairs ships as, and the largest ship its docks lift, in tons; for its own side only. */
+  repairs?: { as: Base['port']; dockTons?: number }
   /** How cargo goes ashore there, and how much in a day. */
   unloading: { over: UnloadingOver; tonsPerDay: number }
   /** What its ground is like to fight over, and, for the side that holds it, whether its men have works prepared there (`land/ground.ts`). */
@@ -1012,6 +1024,18 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
   return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
 }
 
+/** Her patching for passage as the interface shows it: for a ship in a yard's hands with damage, one being closed up, and one patched. */
+function passageOf(state: SimState, world: World, ship: ShipState): Pick<ShipView, 'passage'> {
+  if (ship.base === undefined || ship.sunk || ship.elsewhere || ship.refitting) return {}
+  if (!ship.laidUp) {
+    if (ship.damage?.patched === undefined) return {}
+    return { passage: { ready: ship.damage.patched, knots: steams(world, ship) ? patchedKnots(state, world, { shipIds: [ship.id] }) : 0, state: 'patched' } }
+  }
+  const offer = passageOffered(state, world, ship)
+  if ('refused' in offer) return ship.repair || ship.passage ? { passage: offer } : {}
+  return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }) } }
+}
+
 function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
   const record = shipRecord(world.data, ship.id)
   const shipClass = record && world.data.classes[record.class]
@@ -1071,6 +1095,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     ...(ship.settled && ship.settled.until > state.time && { settled: ship.settled.how }),
     ...(rebuilds.length > 0 && { rebuilds }),
     ...(refit && { refit }),
+    ...passageOf(state, world, ship),
     ...(recall && { recall }),
   }
 }
@@ -1217,6 +1242,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       const proposal = outlook.reaches === false || (outlook.nearestOil && !outlook.nearestOil.reaches) ? proposeOil(state, world, taskForce) : undefined
       const light = lightAt(state.time, taskForce.position)
       const { orders, unloading, ...rest } = taskForce
+      const portOff = unloading && state.bases.find(base => base.id === unloading.base)
+      const at = portOff && recordNow(world.data.bases[portOff.id]!, portOff, state.time)
       const { targetTaskForceId, ...standing } = orders ?? {}
       const targetContact = targetTaskForceId === undefined ? undefined : contactOf.get(targetTaskForceId)
       return {
@@ -1228,7 +1255,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         shipIds: [...taskForce.shipIds],
         route: taskForce.route.map(waypoint => ({ ...waypoint })),
         ships,
-        maxSpeedKnots: maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS,
+        maxSpeedKnots: Math.min(maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS, patchedKnots(state, world, taskForce)),
         rangeNmi: range,
         fuel: { ...outlook, ...(outlook.reaches === false && taskForce.speedKnots > 0 && { warning: describeShortfall(world.data, taskForce, outlook) }), ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
         oilerForce: isOilerForce(state, world.data, taskForce),
@@ -1251,7 +1278,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
-        ...(unloading && { unloading: { base: unloading.base, over: world.data.bases[unloading.base]!.unloading.over, hours: hoursToUnload(state, world, taskForce, world.data.bases[unloading.base]!) } }),
+        ...(unloading && at && { unloading: { base: unloading.base, over: at.unloading.over, hours: hoursToUnload(state, world, taskForce, at) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
         ...(taskForce.sheltering && { sheltering: { ...taskForce.sheltering } }),
         ...(taskForce.keepingClear && { keepingClear: { ...taskForce.keepingClear } }),
@@ -1262,8 +1289,10 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     admirals: admiralViews(state, world, side),
     fleets: fleetViews(state, world, side),
     bases: state.bases.flatMap(base => {
-      const record = world.data.bases[base.id]
-      if (!record) return []
+      const written = world.data.bases[base.id]
+      if (!written) return []
+      const record = base.side === side ? recordNow(written, base, state.time) : written
+      const next = base.side === side ? nextPort(written, base, state.time) : undefined
       const siege = siegeView(state, world, side, base)
       return [{
         id: base.id,
@@ -1271,7 +1300,9 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         position: { ...record.position },
         marker: { ...(record.marker ?? record.position) },
         side: base.side,
-        port: record.port,
+        port: portSeen(state, world, side, base),
+        ...(next && { grows: next }),
+        ...(base.side === side && { repairs: { as: repairsAs(record), ...(record.dockTons !== undefined && { dockTons: record.dockTons }) } }),
         unloading: { over: record.unloading.over, tonsPerDay: record.unloading.tonsPerDay },
         ground: { kind: record.ground.kind, works: base.side === side && hasWorks(record, side, state.time) },
         navy: navyAt(record, base.side, state.time),

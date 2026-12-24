@@ -4,6 +4,7 @@ import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
 import { carries } from '../data/lift.ts'
 import type { Contact } from '../detect/contacts.ts'
+import type { Look } from '../intel/looks.ts'
 import { BUILDERS } from '../land/fields.ts'
 import { classOf, rangeNmi } from '../logistics/fuel.ts'
 import { dangersOf } from '../logistics/routing.ts'
@@ -14,7 +15,7 @@ import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { type Position, bearingDegrees, destination, distanceNmi, samplePath } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { believedStrength, dayOfEstimates } from './estimate.ts'
+import { believedStrength, dayOfEstimates, raidIsOut, raidLearnt, raidStruck } from './estimate.ts'
 import { weigh } from './risk.ts'
 import { plannedFor } from './redeploy.ts'
 import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, hourOfWaitingLandings, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce, weighPassage } from './theatre.ts'
@@ -354,6 +355,20 @@ describe('the men building a field', () => {
     for (const field of base.fields!) field.open = true
     expect(spareMen(state, world, base)).toBe(2700)
   })
+  it('stay too at a lagoon that is to be a port, which is not left empty', () => {
+    const state = createWar(world, '1942-06-08', 1)
+    state.time = timeOfDate('1944-02-02')
+    const base = state.bases.find(each => each.id === 'majuro')!
+    const unitId = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!
+    Object.assign(base, { side: 'allies', taken: timeOfDate('1944-01-31'), garrison: [{ unitId, men: 2700 }] })
+    for (const field of base.fields!) field.open = true
+    const kept = 2700 - spareMen(state, world, base)
+    expect(kept).toBeGreaterThan(0)
+    // It is a port now, and keeps as many.
+    state.time = timeOfDate('1944-03-01')
+    expect(2700 - spareMen(state, world, base)).toBe(kept)
+  })
+
 })
 
 describe('the men who took a base', () => {
@@ -505,6 +520,29 @@ describe('troopships', () => {
     expect(state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Nouméa').map(each => each.mission)).toEqual([{ kind: 'retire', base: 'noumea' }])
   })
 
+  it('go with an escort where the port they leave has one', () => {
+    const state = building()
+    const lying = state.ships.filter(ship => ship.side === 'allies' && world.data.ships[ship.id] && classOf(world.data, ship.id)!.type === 'destroyer' && !ship.sunk && !ship.elsewhere).slice(0, 5)
+    for (const ship of lying) {
+      delete ship.taskForceId
+      delete ship.laidUp
+      delete ship.damage
+      ship.base = 'auckland'
+      ship.fuelTons = classOf(world.data, ship.id)!.fuel.tons
+    }
+    dayOfTheatre(state, world)
+    const [ferry] = state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Nouméa')
+    expect(ferry?.shipIds.filter(id => lying.some(ship => ship.id === id))).toHaveLength(3)
+  })
+
+  it('that are cargo ships carry men between the side\'s own ports, and to no enemy beach', () => {
+    const state = building()
+    const port = baseOf(state, 'noumea')
+    port.shipping = { 'liberty-ship': 6 }
+    expect(menOf(expedition(state, world, port, 'efate', 2000, 'reinforce')!.units)).toBeGreaterThanOrEqual(2000)
+    expect(expedition(state, world, port, 'tulagi', 2000, 'invade')).toBeUndefined()
+  })
+
   it('stay where they are while heavy enemy ships are believed off where they would go', () => {
     const state = building()
     state.estimates.allies.groups = [{ at: { ...world.data.bases.noumea!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
@@ -629,6 +667,10 @@ describe('troopships', () => {
     expect(sent('ija-55th-division', 13_000)).toBe(0)
     expect(sent('ija-kawaguchi-detachment-35th-brigade', 4852)).toBeGreaterThan(3000)
     expect(sent('ija-21st-division', 13_000)).toBeGreaterThan(12_000)
+    // Nor one that came here before its day, and is to go on by road: the 33rd, at Bangkok from 10 January for Rangoon.
+    state.time = timeOfDate('1942-01-08')
+    expect(sent('ija-33rd-division', 14_000)).toBe(0)
+    state.time = state.startTime
     // For where the plan has it, or a place on the way there by road, it goes whole.
     bangkok.garrison = [{ unitId: 'ija-55th-division', men: 13_000 }, { unitId: 'hong-kong-garrison', men: 700 }]
     expect(menOf(expedition(state, world, bangkok, 'moulmein', 6000, 'invade', true)!.units)).toBeGreaterThan(12_000)
@@ -643,6 +685,50 @@ describe('troopships', () => {
     expect(menOf(party!.cargo!.troops)).toBeGreaterThanOrEqual(500)
     expect(menOf(party!.cargo!.troops)).toBeLessThan(2000)
     expect(menOf(baseOf(state, 'noumea').garrison)).toBeGreaterThan(12_000)
+  })
+})
+
+describe('what the last carrier raid taught', () => {
+  const raided = (gained: number, daysAgo: number, cost = 0): SimState => {
+    const state = createWar(world, '1942-06-08', 4)
+    state.time += 200 * 86_400
+    for (const side of ['allies', 'japan'] as const) state.estimates[side].raids = { jaluit: { time: state.time - daysAgo * 86_400, expected: 4, gained, cost } }
+    return state
+  }
+
+  it('is the share it can expect to destroy, less sure the older it is, for both sides', () => {
+    for (const side of ['allies', 'japan'] as const) {
+      expect(raidLearnt(raided(4, 10), world, side, 'jaluit').share).toBe(1)
+      expect(raidLearnt(raided(1, 1), world, side, 'jaluit').share).toBeLessThan(0.3)
+      expect(raidLearnt(raided(1, 110), world, side, 'jaluit').share).toBeGreaterThan(0.8)
+      expect(raidLearnt(raided(0, 45), world, side, 'jaluit').share).toBe(0)
+      expect(raidLearnt(raided(1, 1, 9), world, side, 'truk')).toEqual({ share: 1, cost: 0 })
+    }
+  })
+
+  it('is what it cost, there and at bases near, and is not held against what a look has shown since where it found nothing', () => {
+    const state = raided(0, 20, 10)
+    const near = raidLearnt(state, world, 'allies', 'majuro')
+    expect(near.share).toBe(1)
+    expect(near.cost).toBeGreaterThan(8)
+    expect(raidLearnt(state, world, 'allies', 'jaluit').share).toBeLessThan(0.2)
+    state.estimates.allies.looks.jaluit = [{ time: state.time, types: {} } as unknown as Look]
+    expect(raidLearnt(state, world, 'allies', 'jaluit').share).toBeLessThan(0.2)
+    state.estimates.allies.looks.jaluit = [{ time: state.time, types: { heavyCruiser: 2 } } as unknown as Look]
+    expect(raidLearnt(state, world, 'allies', 'jaluit').share).toBe(1)
+  })
+
+  it('counts the ships it cost when they are in, and is out until then', () => {
+    const state = createWar(world, '1942-06-08', 4)
+    const enterprise = state.ships.find(ship => ship.id === 'enterprise')!
+    state.estimates.allies.raids = { jaluit: { time: state.time, ships: ['enterprise'], expected: 4, gained: 0, cost: 0 } }
+    raidStruck(state, 'allies', 'jaluit', 'enterprise', 2, 0.5)
+    raidStruck(state, 'allies', 'jaluit', 'hornet', 9, 9)
+    expect(raidIsOut(state, 'allies')).toBe(true)
+    enterprise.sunk = { time: state.time, how: 'torpedoed' } as unknown as NonNullable<typeof enterprise.sunk>
+    dayOfEstimates(state, world)
+    expect(raidIsOut(state, 'allies')).toBe(false)
+    expect(state.estimates.allies.raids.jaluit).toMatchObject({ gained: 2, cost: 10.5 })
   })
 })
 

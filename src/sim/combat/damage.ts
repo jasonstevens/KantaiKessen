@@ -15,7 +15,7 @@ import { flow, pourRisers, shore } from './damage/water.ts'
  * of the simulation needs of it is here; the parts of it are in `damage/`.
  */
 
-export { type BombHit, type HitResult, type ShellHit, type TorpedoHit, applyBombHit, applyNearMiss, applyShellHit, applyStormDamage, applyTorpedoHit, bombPenetrationMm } from './damage/hits.ts'
+export { type BombHit, type HitResult, type ShellHit, type TorpedoHit, applyBombHit, applyNearMiss, applyShellHit, applyStormDamage, applyTorpedoHit, bombPenetrationMm, torpedoAlong } from './damage/hits.ts'
 export { GIRDER_CUT, girderGone } from './damage/girder.ts'
 export { DECISION_LABELS, decide } from './damage/officer.ts'
 export { repairBill } from './damage/repair.ts'

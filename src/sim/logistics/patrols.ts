@@ -9,6 +9,7 @@ import { torpedoesLeft } from '../combat/submarineTubes.ts'
 import { YARDS_PER_NMI } from '../combat/kinematics.ts'
 import { nextRandom } from '../core/random.ts'
 import { cutOff, daysOfSupplies } from '../land/cutOff.ts'
+import { portNow } from '../data/ports.ts'
 import { hasStrip } from '../land/fields.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
@@ -126,7 +127,7 @@ function lineOf(state: SimState, world: World, side: Side, centre: Position, rad
     let nearest: { at: Position; nmi: number } | undefined
     for (const base of state.bases) {
       const record = world.data.bases[base.id]
-      if (base.side === side || !record || record.port === 'anchorage') continue
+      if (base.side === side || !record || portNow(world.data, base, state.time) === 'anchorage') continue
       const nmi = distanceNmi(centre, record.position)
       if (!nearest || nmi < nearest.nmi) nearest = { at: record.position, nmi }
     }
@@ -152,7 +153,7 @@ function lineOf(state: SimState, world: World, side: Side, centre: Position, rad
 
 /** Whether boats can be refitted at a base as at home: it is a fleet base, or has a tender lying there. */
 function tendsBoats(state: SimState, world: World, base: BaseState): boolean {
-  return world.data.bases[base.id]?.port === 'fleetBase' || state.ships.some(ship => ship.base === base.id && ship.side === base.side && !ship.sunk && !ship.laidUp && classOf(world.data, ship.id)?.type === 'tender')
+  return portNow(world.data, base, state.time) === 'fleetBase' || state.ships.some(ship => ship.base === base.id && ship.side === base.side && !ship.sunk && !ship.laidUp && classOf(world.data, ship.id)?.type === 'tender')
 }
 
 /** Whether a port will do for boats to lie in for weeks: they can be refitted there, or it is well clear of the enemy's airfields. */
@@ -196,7 +197,7 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
       if (base.side !== boats.side || !record) return []
       const nmi = distanceNmi(boats.position, record.position)
       if (base.id === patrol.home) return [{ id: base.id, at: record.position, nmi: nmi - NEARER_BY_NMI }]
-      return record.port !== 'anchorage' && !foughtFor(base) && (homeNmi === undefined || base.oilTons >= PORT_OIL_TONS) ? [{ id: base.id, at: record.position, nmi }] : []
+      return portNow(world.data, base, state.time) !== 'anchorage' && !foughtFor(base) && (homeNmi === undefined || base.oilTons >= PORT_OIL_TONS) ? [{ id: base.id, at: record.position, nmi }] : []
     })
     .sort((a, b) => a.nmi - b.nmi)
   boats.route = []
