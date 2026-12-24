@@ -2152,6 +2152,91 @@ American, British and Japanese carriers are fleet and light ones; "at grown base
   and one battleship. One day of a strike on a force with carriers. Taken: Majuro 30 January, Kwajalein 8 February, Eniwetok 17 February, Manus 10 September, Hollandia 15 September,
   Guam 22 September, Saipan 23 September, Leyte 12 October, Ulithi 3 December. Oil at the end of June: Majuro 112,000 tons, Eniwetok 87,000. In twelve monthly states no ship was in two forces, or in port and at sea.
 
+### Islands that change hands (24 December 2026)
+
+Japan's staff took islands back all through 1943 and 1944. In history it did so not once after early 1943. The rules made for it are in `doc/ai.md`
+("24 December 2026: garrisons, and what a landing costs") and `doc/simulation/air.md`. **Before**: the four wars on main at `473ada5e`. **After**: this
+branch, the June wars to the end of 1944 and the December ones to 8 June 1942.
+
+| June 1942, whole wars | History | Before, seeds 1; 2 | After, seeds 1; 2 |
+| --- | --- | --- | --- |
+| Times a base changed hands | | 64; 80 | 57; 52 |
+| Bases Japan took back, July to December 1942 | | 1; 0 | 1; 0 |
+| January to June 1943 | 0 | 1; 3 | 1; 1 |
+| July to December 1943 | 0 | 6; 4 | 1; 0 |
+| January to June 1944 | 0 | 3; 14 | 3; 3 |
+| July to December 1944 | 0 | 0; 0 | 1; 0 |
+| Allied bases due by then, 37: taken, and held at the end | 37, 37 | 34, 29; 30, 25 | 30, 28; 30, 29 |
+| Median days late | | 51.5; 33.5 | 16.5; 70 |
+| Japan's landing forces, and ships in them: July 1943 to June 1944 | | 32, 156; 46, 162 | 29, 137 in both together |
+
+| Day taken by the Allies | History | Before, seeds 1; 2 | After, seeds 1; 2 |
+| --- | --- | --- | --- |
+| Guadalcanal | 7 August 1942 | 19 August; 27 August | 5 August; 27 August |
+| Buna | 2 January 1943 | 26 December 1942; 18 February | 13 January; – |
+| Attu | 30 May 1943 | 8 January 1944; 13 February 1944 | 1 June 1943; – |
+| Munda | 5 August 1943 | 2 August; 27 July | 21 August; 6 August |
+| Lae | 16 September 1943 | 16 September; 19 October | 14 December 1944; 25 September |
+| Torokina | 1 November 1943 | 22 October; 27 October | 18 November; 25 November |
+| Tarawa | 23 November 1943 | 1 May 1944; 29 November | 4 December; 13 June 1944 |
+| Kwajalein | 4 February 1944 | 13 August; 6 February | 29 January; 13 April |
+| Eniwetok | 22 February 1944 | 25 May; 29 February | 9 March; 2 May |
+| Manus | 29 February 1944 | 16 May; 17 March | 5 June; 22 May |
+| Hollandia | 22 April 1944 | 8 July; 20 June | 25 October; 29 September |
+| Biak | 27 May 1944 | 24 June; 9 August | 24 May; 28 November |
+| Saipan | 9 July 1944 | 11 October; 9 December | 12 September; 17 July |
+| Guam | 10 August 1944 | 27 October; 26 December | –; – |
+| Ulithi | 23 September 1944 | 12 October; 30 September | 2 December; 2 December |
+| Leyte | 20 October 1944 | 11 October; – | –; 17 October |
+
+- **Islands stay taken.** Japan took back 32 in the two wars, and now 11. In the year from July 1943 its landing forces were 39 a war, and now 15.
+- **The Allies are not earlier.** Seed 1 is five weeks better and seed 2 five weeks worse: two seeds say nothing of which. In both Hollandia, Manus and
+  Guam are worse. What holds the landings of late 1944, in seed 2, is Japan's fleet, still whole and believed to be at Truk or Manila, and the lack of Allied heavy ships
+  and fighters where the landing would sail from.
+
+**The causes, the largest first**, from some dozen recaptures followed back through the saved states:
+
+1. **Nobody was left there.** About half of them had 1,000 men or fewer: Tarawa on 11 April 1944 none, with 110 aircraft; Lae, Finschhafen and Buna none, taken in turn
+   by the same 12,000 men. The staff kept nobody at an anchorage, dropped a new base's garrison after 120 days, took planned divisions away whole and sent
+   nobody as a garrison, with over 500,000 men in the rear. In the Gilberts and Marshalls garrison forces and defence battalions were there before the assault troops
+   left (Crowl and Love, *Seizure of the Gilberts and Marshalls*).
+2. **The bombers there were resting.** A field's bombers have so many sorties a month, and had flown them on raids. On 10 and 11 September 1942 (seed 3) 24 dive bombers and
+   29 B-17s at Guadalcanal sent one strike of six at a convoy that lay 50 to 75 miles off all day and landed 14,200 men. The same convoy under the new rule had four of its nine ships sunk
+   or crippled in ten hours.
+3. **Japan's staff counted no cost.** From February to September 1943 its 126 forces lost 22 of 488 ships, and 59 had no warship; it went on
+   sending them. In March 1943 Japan lost eight of eight troopships on the way to Lae and "decided to send no more convoys to Lae" (Miller, *Cartwheel*, ch. 4).
+   A counter-landing at Vella Lavella wanted two brigades, and there weren't the transports (ch. 10); Kiska was given up because its men were of more use elsewhere (Morton, *Strategy and Command*, ch. 21).
+4. **Convoys weren't seen.** Of 143 that came within reach of 12 bombers or more, 28 were seen 100 miles out. The Catalinas of June 1942 never left Midway, Pearl Harbor and
+   Dutch Harbor. At Tarawa three ships spent a day coming in from 260 to 92 miles and nobody saw them.
+5. **A beaten garrison inland is reinforced by the next landing**: Munda, Biak, Buna. Not changed.
+6. **Allied warships are seldom in the way**: sent to meet 20 of the 126. Not changed.
+
+**The 1942 fighting**, four June wars (seeds 1 to 4) to 5 February 1943: Guadalcanal, once taken, was lost again in two before and in none after. Convoys of Japan's within reach of 12
+bombers or more seen 100 miles out, seeds 3 and 4: 6 of 38 before, 8 of 20 after; seeds 1 and 2 after, 22 of 34. Ships sunk in them on the way or off the beach: 16 of 250 and 1 of 173; seeds 1 and
+2 after, 24 of 233. So a convoy that is found is still often not stopped. February to June 1943, seeds 1 and 2: 14 of 84 before, 14 of 63 after, and of 98,000 and 96,000 men, 98,000 and 84,000 got ashore.
+From July 1943 to the end of 1944, after: 36 of 187, and 122,000 of 209,000.
+**The opening**, two December wars: bases Japan had by 8 June 1942, 86 and 85 before, 86 and 84 after, a day later and a day earlier on average.
+
+| | History | Before, seeds 1; 2 | After, seeds 1; 2 |
+| --- | --- | --- | --- |
+| Manila | 2 January | 12 January; 13 January | 12 January; 12 January |
+| Singapore | 15 February | 28 February; 23 February | 2 March; 15 March |
+| Batavia | 5 March | 6 March; 7 March | 8 March; 5 March |
+| Rangoon | 8 March | 21 March; 28 May | 24 April; 22 May |
+| Bataan | 9 April | 7 April; – | 25 April; – |
+| Corregidor | 6 May | 25 April; 6 June | 1 May; 7 May |
+
+Processor time for the whole wars: 5,497 and 5,650 seconds before, 4,763 and 5,420 after, on a busy machine.
+
+- **Still wrong.** Attu and Makin (seed 1) and Torokina, Abemama and Aitape (seed 2) were taken back in 1944, by convoys of 5,000 to 11,000 men, most seen late or not at all. Tulagi is fought
+  for again and again in 1942 and 1943. In its operation to bring the American carriers out (`drawOut`) Japan now takes Midway for some weeks in three June wars
+  of four, where it went only for Johnston before: Midway has the 843 men of the 6th Defense Battalion, though parts of the 3rd and two raider companies had joined them by 26 May 1942 (Heinl, *Marines at Midway*).
+- **Tried and left out.** Bombers searching far from every field: Coral Sea went wrong, for they were not there to strike. So only where no flying boats are near. An escort for every landing: Batavia was not
+  taken by 22 April. So only under twelve aircraft or more. Garrisons free to go to any fight: 28,000 men left the Solomons for Guadalcanal at once, and later the
+  last 2,053 left it for Tulagi.
+- **Judgement**: a fighter for two of his aircraft, 300 miles and 120 days for ships lost, 100 miles for the next island, half a garrison for a fight, 200 miles for troopships coming ashore,
+  four to eight bombers on search, twelve boats at a front station.
+
 ### When a garrison is cut off (24 December 2026)
 
 The rule the user changed on 23 December 2026 (`overland-design.md`, 4.7): only where ships can't get through or supplies are running out,

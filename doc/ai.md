@@ -311,7 +311,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     odds a landing wins with few lost; at less it loses a third or more of its men), or, from its day in history on, as many as
     can be had between that and one and a half times, or one and a half times
     once the base is 30 days overdue, never fewer than 800 men, and before its day enough to hold the place too
-    (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most); the fewest formations that will do, and
+    (`menToHold`: two men for three the enemy could bring back in a week, 3,334 at most, or more where he has brought more, below); the fewest formations that will do, and
     no division (10,000 men or more) the plan has for somewhere else within 120 days, unless the base is 30 days overdue or
     a road leads on from it to where the division is wanted (23 December 2026: until then the 55th and 33rd Divisions, due
     at Rangoon, went to Kota Bharu and Amoy); one that came to where it is before its day is wanted at the place after that (24 December 2026:
