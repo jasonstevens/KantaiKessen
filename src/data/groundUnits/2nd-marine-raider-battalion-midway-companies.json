@@ -1,0 +1,28 @@
+{
+  "name": "2nd Marine Raider Battalion, Companies C and D",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 266,
+  "stations": [
+    {
+      "from": "1942-05-20",
+      "base": "pearl-harbor"
+    },
+    {
+      "from": "1942-05-25",
+      "base": "midway"
+    },
+    {
+      "from": "1942-06-25",
+      "base": "pearl-harbor"
+    }
+  ],
+  "formedFrom": [
+    "2nd-marine-raider-battalion"
+  ],
+  "sources": [
+    "R. D. Heinl, Marines at Midway (USMC, 1948), chapter 3: landed from the St. Louis on 25 May 1942, one company to each island (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/USMC-M-Midway-3.html)",
+    "J. T. Hoffman, From Makin to Bougainville: Marine Raiders in the Pacific War: the two companies went back to the battalion in Hawaii \"not long after the battle\"; companies of the battalion were 133 officers and men in November 1942 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Raiders/index.html)"
+  ],
+  "notes": "Two companies of 133. The day they left Midway was not found: late June is an estimate."
+}

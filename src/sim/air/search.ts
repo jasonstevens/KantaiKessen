@@ -32,9 +32,20 @@ const BASE_SEARCH = 22
 const FORCE_SEARCH = 12
 /** The most of its bombers a base gives to a search: Rabaul's three and four at Coral Sea; judgement for other bases. */
 const BASE_BOMBERS_ON_SEARCH = 4
-/** How far flying boats search, where their radius lets them: Midway's went to 700 miles. Others go no further than 300. */
+/**
+ * One that no flying boats search for gives its long-ranged bombers to the work: Espiritu Santo's B-17s flew eight searches a day in October 1942,
+ * of eleven hours each, nine at the most, until a quarter of the effort was asked for as the limit (Craven and Cate, vol. IV, ch. 3).
+ */
+const BOMBERS_FOR_BOATS = 8
+const BOMBERS_FOR_BOATS_SHARE = 0.25
+/**
+ * How far flying boats search, where their radius lets them: Midway's went to 700 miles. So do long-ranged bombers in their place: the B-17s 800 miles from
+ * Espiritu Santo, and the Navy's Liberators 700 from Wakde (Smith, "The Approach to the Philippines", ch. 15). Others go no further than 300.
+ */
 const FLYING_BOAT_SEARCH_NMI = 700
 const OTHER_SEARCH_NMI = 300
+/** A bomber of this radius or more is long-ranged: Japan's land attack planes, and the heavy bombers (judgement). */
+const LONG_RADIUS_NMI = 500
 /** An aircraft of less radius than this is no use on a search all round. */
 const LEAST_RADIUS_NMI = 150
 
@@ -105,12 +116,24 @@ export function planSearch(state: SimState, world: World, group: SearchGroup, co
   if (flown) for (const key of group.keys) state.airDays[key] = day
 }
 
+/** Whether a side has flying boats at a base, or at another as near to it as they search. */
+function boatsNear(state: SimState, world: World, { position, side }: HomeInfo): boolean {
+  return state.squadrons.some(({ aircraft, home, side: whose, strength }) => {
+    const at = whose === side && strength > 0 && 'baseId' in home && world.data.aircraft[aircraft]?.role === 'flyingBoat' ? world.data.bases[home.baseId]?.position : undefined
+    return at !== undefined && distanceNmi(at, position) <= FLYING_BOAT_SEARCH_NMI
+  })
+}
+
 /** A base's search or a surface force's: its scouts fan out all round, each squadron's over its own part of the circle. True if any went. */
 function allRound(state: SimState, world: World, homes: readonly SearchHome[]): boolean {
   const base = homes.some(each => each.info.kind === 'base')
   const scouts: { ready: Ready; count: number }[] = []
   let total = 0
   let bombers = 0
+  const alone = base && homes[0] !== undefined && !boatsNear(state, world, homes[0].info)
+  const long = (ready: Ready): boolean => alone && ready.aircraft.role === 'levelBomber' && ready.aircraft.radiusNmi >= LONG_RADIUS_NMI
+  const longs = alone ? homes.reduce((sum, { info, squadrons }) => sum + readyAt(state, world, info, squadrons).reduce((all, ready) => all + (long(ready) ? ready.count : 0), 0), 0) : 0
+  const most = Math.max(BASE_BOMBERS_ON_SEARCH, Math.min(BOMBERS_FOR_BOATS, Math.floor(longs * BOMBERS_FOR_BOATS_SHARE)))
   for (const role of ['seaplane', 'bomber'] as const) {
     if (role === 'bomber' && !base) break
     for (const { info, squadrons } of homes) {
@@ -118,7 +141,7 @@ function allRound(state: SimState, world: World, homes: readonly SearchHome[]): 
         const kind = ready.aircraft.role
         const fits = role === 'seaplane' ? kind === 'flyingBoat' || kind === 'floatplane' : kind === 'levelBomber' || kind === 'diveBomber' || kind === 'torpedoBomber'
         if (!fits || ready.aircraft.radiusNmi < LEAST_RADIUS_NMI) continue
-        const count = Math.min((base ? BASE_SEARCH : FORCE_SEARCH) - total, ready.count, role === 'bomber' ? BASE_BOMBERS_ON_SEARCH - bombers : Infinity, base ? Infinity : 4)
+        const count = Math.min((base ? BASE_SEARCH : FORCE_SEARCH) - total, ready.count, role === 'bomber' ? (long(ready) ? most : BASE_BOMBERS_ON_SEARCH) - bombers : Infinity, base ? Infinity : 4)
         if (count <= 0) continue
         scouts.push({ ready, count })
         total += count
@@ -130,7 +153,7 @@ function allRound(state: SimState, world: World, homes: readonly SearchHome[]): 
   let from = 0
   for (const { ready, count } of scouts) {
     const width = (360 * count) / total
-    planFlight(state, world, ready.squadron.side, { mission: 'search', parts: [{ squadronId: ready.squadron.id, count }], search: { fromBearing: from, toBearing: (from + width) % 360, rangeNmi: Math.min(ready.aircraft.radiusNmi, ready.aircraft.role === 'flyingBoat' ? FLYING_BOAT_SEARCH_NMI : OTHER_SEARCH_NMI) }, staff: true })
+    planFlight(state, world, ready.squadron.side, { mission: 'search', parts: [{ squadronId: ready.squadron.id, count }], search: { fromBearing: from, toBearing: (from + width) % 360, rangeNmi: Math.min(ready.aircraft.radiusNmi, ready.aircraft.role === 'flyingBoat' || long(ready) ? FLYING_BOAT_SEARCH_NMI : OTHER_SEARCH_NMI) }, staff: true })
     from += width
   }
   return true

@@ -1,0 +1,17 @@
+{
+  "name": "22nd and 23rd Provisional Marine Companies",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 191,
+  "stations": [
+    {
+      "from": "1942-05-20",
+      "base": "midway"
+    }
+  ],
+  "sources": [
+    "R. D. Heinl, Marines at Midway (USMC, 1948), chapter 3, note 21: the infantry already at Midway in May 1942, each with a weapons platoon of mortars, machine guns and old 37 mm guns (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/USMC-M-Midway-3.html)",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (1996): the reinforced 6th Defense Battalion \"now 1,700-strong\" at the battle of June 1942 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)"
+  ],
+  "notes": "Their men are not given: 191 is an estimate, what is left of the 1,700 of June 1942. When they came was not found: they are entered from the first day the record has them there."
+}

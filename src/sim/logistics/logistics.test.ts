@@ -92,6 +92,15 @@ describe('a formation made from others', () => {
     expect(menIn(state, '1st-provisional-marine-brigade')).toBe(brigade.men)
     expect(menIn(state, '6th-marine-division')).toBe(division.men - brigade.men)
   })
+
+  it('has a battalion\'s batteries where they had been sent, and the rest of it where it was: Midway on 8 June 1942', () => {
+    const state = war('1942-06-08', 'allies')
+    const midway = baseOf(state, 'midway').garrison
+    expect(midway.reduce((sum, each) => sum + each.men, 0)).toBe(1700)
+    const [battalion, batteries] = ['3rd-defense-battalion', '3rd-defense-battalion-midway-detachment'].map(id => world.data.groundUnits[id]!.men) as [number, number]
+    expect(midway.find(each => each.unitId === '3rd-defense-battalion-midway-detachment')?.men).toBe(batteries)
+    expect(baseOf(state, 'pearl-harbor').garrison.find(each => each.unitId === '3rd-defense-battalion')?.men).toBe(battalion - batteries)
+  })
 })
 
 describe('convoys and cargo', () => {

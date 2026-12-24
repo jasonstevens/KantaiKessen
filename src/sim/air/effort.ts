@@ -158,6 +158,28 @@ export function sortieFlown(state: SimState, world: World, flight: Flight): void
   }
 }
 
+/** Troopships this near one of a side's bases may land there within the day: the convoy of 14 November 1942 was found "about 150 miles from Guadalcanal" at half past eight, and was there that night. */
+const COMES_ASHORE_NMI = 200
+
+/**
+ * Whether a report is of troopships coming for one of its side's bases: they are near one, and no base of their own is nearer. Nobody's bombers rest then:
+ * on 14 November 1942 Guadalcanal's "took off and struck the transports continuously throughout the day", and sank seven of eleven
+ * (Miller, "Guadalcanal: The First Offensive", ch. 7). They are owed the rest afterwards (`rested`).
+ */
+export function comesToLand(state: SimState, world: World, contact: Contact): boolean {
+  if (!contact.estimate.types?.transport) return false
+  let ours = COMES_ASHORE_NMI
+  let theirs = Infinity
+  for (const base of state.bases) {
+    const at = world.data.bases[base.id]?.position
+    if (!at || Math.abs(at.lat - contact.position.lat) * 60 > COMES_ASHORE_NMI) continue
+    const nmi = distanceNmi(at, contact.position)
+    if (base.side === contact.side) ours = Math.min(ours, nmi)
+    else theirs = Math.min(theirs, nmi)
+  }
+  return ours < COMES_ASHORE_NMI && ours < theirs
+}
+
 /** Those of a field's aircraft its staff may send on a strike or a raid: its bombers as far as they have sorties in hand. A carrier's fly as her deck allows: they are seldom in reach of the enemy for long. */
 export function rested(state: SimState, world: World, ready: readonly Ready[]): Ready[] {
   return ready.map(each => {

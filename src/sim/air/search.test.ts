@@ -277,3 +277,21 @@ describe('a navy\'s practice', () => {
     expect(shipRecord(world.data, 'enterprise')?.navy).toBe('unitedStates')
   })
 })
+
+describe('a base\'s search', () => {
+  /** Rabaul's bombers on the morning of the Coral Sea bench, with the flying boats at Tulagi or without them. */
+  const rabaul = (boats: boolean): Flight[] => {
+    const coral = bench('coralSea')
+    const { state, searches } = planned({ ...coral, searches: [], groups: coral.groups.filter(group => boats || !('baseId' in group.home) || group.home.baseId !== 'tulagi') }, 'japan', [], false)
+    return searches.filter(flight => 'baseId' in flight.home && flight.home.baseId === 'rabaul' && roleOf(state, flight) === 'levelBomber')
+  }
+
+  it('is a few bombers over 300 miles where flying boats search too, and more of them as far as they go where none do', () => {
+    const beside = rabaul(true)
+    expect(countOf(beside)).toBe(4)
+    for (const flight of beside) expect(flight.search?.rangeNmi).toBeLessThanOrEqual(300)
+    const alone = rabaul(false)
+    expect(countOf(alone)).toBe(8)
+    expect(Math.max(...alone.map(flight => flight.search?.rangeNmi ?? 0))).toBeGreaterThan(500)
+  })
+})

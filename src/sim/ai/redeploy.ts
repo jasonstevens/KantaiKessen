@@ -91,7 +91,7 @@ function gather(state: SimState, world: World, side: Side): number {
     const base = state.bases.find(each => each.id === contest.base)
     const staging = state.bases.find(each => each.id === contest.staging)
     if (contest.side !== side || !contest.runs || !base || !staging || (base.ashore?.side === side && base.ashore.takeOff) || beingTakenOff(state, side, base.id)) continue
-    const short = wantsAt(state, world, side, base, contest.first).men - spareMen(state, world, staging) - boundTo(state, side, staging.id)
+    const short = wantsAt(state, world, side, base, contest.first).men - spareMen(state, world, staging, contest.base) - boundTo(state, side, staging.id)
     const at = world.data.bases[staging.id]?.position
     if (short < FEWEST_GATHERED || !at) continue
     // What the nearest base with any to spare can give, a convoy a day: more follow from there or beyond.

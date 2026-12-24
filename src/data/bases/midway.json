@@ -70,6 +70,7 @@
       "role": "antiAircraft",
       "emplacement": "field",
       "from": "1942-05-26",
+      "until": "1942-07-15",
       "fix": "recorded"
     },
     {
@@ -91,7 +92,8 @@
       "barrels": 1,
       "role": "antiAircraft",
       "emplacement": "field",
-      "from": "1942-05-26",
+      "from": "1942-05-25",
+      "until": "1942-07-15",
       "fix": "recorded"
     },
     {
@@ -103,6 +105,7 @@
       "role": "antiAircraft",
       "emplacement": "field",
       "from": "1942-05-26",
+      "until": "1942-07-15",
       "fix": "recorded"
     },
     {
@@ -135,6 +138,17 @@
       "role": "antiAircraft",
       "emplacement": "field",
       "fix": "recorded"
+    },
+    {
+      "battery": "Anti-aircraft machine guns from the 4th Defense Battalion",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1941-12-26",
+      "fix": "estimated"
     }
   ],
   "sources": [
@@ -146,5 +160,5 @@
     "Ground: Wikipedia, \"Midway Atoll\" (https://en.wikipedia.org/wiki/Midway_Atoll), opened 22 December 2026: an atoll of 2.4 square miles.",
     "Wikipedia, \"Martin B-26 Marauder\" (https://en.wikipedia.org/wiki/Martin_B-26_Marauder): four with torpedoes from Midway on 4 June 1942, and two torpedo squadrons in the Aleutians."
   ],
-  "notes": "The radar's range is the longest contact on record there in June 1942 (100 statute miles). The days its guns came in late December 1941 and late May 1942 are to the week. The 3d Defense Battalion's guns stayed only for the battle; when they left was not found. Its torpedoes are those of the six Avengers and four Marauders of 4 June 1942."
+  "notes": "The radar's range is the longest contact on record there in June 1942 (100 statute miles). The days its guns came in late December 1941 and late May 1942 are to the week. The 3d Defense Battalion's guns stayed only for the battle; the day they left was not found, and they are gone with its men by the middle of July, before the battalion sailed for Guadalcanal. The twelve anti-aircraft machine guns of the 4th Defense Battalion are taken to be .50-calibre and to have stayed. Its torpedoes are those of the six Avengers and four Marauders of 4 June 1942."
 }

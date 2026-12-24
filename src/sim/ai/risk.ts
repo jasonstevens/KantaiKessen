@@ -91,8 +91,13 @@ export const NEED: Record<Risk, number> = { high: 0.67, low: 1.5, medium: 1 }
 export const HOURS_UNDER_AIR: Record<Risk, number> = { high: 8, low: 2, medium: 5 }
 /** A field with this many fighters that reach a place holds the air there as far as the staff is concerned. */
 export const OWN_COVER_FIGHTERS = 12
-/** But not against many times their number: there must be this many for each aircraft he is believed to have in reach. */
-const COVER_FOR_EACH = 0.25
+/**
+ * But not against many times their number: there must be this many for each aircraft he is believed to have in reach, those far off
+ * counting for as much as they can send so far (`strikesAt`). Judgement; until 24 December 2026 it was a quarter of them, however far.
+ * For the convoy to Lae of March 1943 Japan had "almost two hundred planes", perhaps half of them fighters, against 336 in Papua, and all
+ * eight troopships were sunk (Miller, "Cartwheel", ch. 4).
+ */
+const COVER_FOR_EACH = 0.5
 /** And fields with fewer aircraft than this between them, by what he has been seen to have, don't hold the day over a place. */
 export const HOLDS_THE_DAY = 12
 /**
@@ -258,6 +263,8 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
   // have cover only where they lie under a field's own patrol.
   const coverFrom = lift ? Infinity : CAP_COVER_NMI
   const most = new Map<string, number>()
+  /** The same, each by how much of a day's strikes comes so far: what the cover is measured against. */
+  const comes = new Map<string, number>()
   const stay = (proposal.carrierFighters ?? 0) * FIGHTERS_STAY
   const withCarriers = (Object.keys(proposal.ships) as ShipType[]).some(type => CARRIERS.has(type) && (proposal.ships[type] as number) > 0)
   // For a force with carriers: the most that its fighters would not stop in a day, and the hours it would be open to them.
@@ -269,6 +276,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
     const searched = off.some(({ nmi }) => nmi <= SEARCH_NMI)
     let share = 0
     let there = 0
+    let coming = 0
     let killers = 0
     for (const { field, nmi } of off) {
       const sends = strikesAt(nmi, field.strikers?.reachNmi ?? 0)
@@ -276,9 +284,11 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
       const count = sends >= 1 ? field.aircraft : (field.strikers?.aircraft ?? 0)
       share = Math.max(share, sends)
       there += count
+      coming += count * sends
       // Of a field none of whose kinds has been seen, any may be one that sinks ships.
       killers += (field.strikers?.aircraft ?? field.aircraft) * sends
       most.set(field.base.id, Math.max(most.get(field.base.id) ?? 0, count))
+      comes.set(field.base.id, Math.max(comes.get(field.base.id) ?? 0, count * sends))
     }
     if ((!searched && share === 0) || lightAt(time, position).daylight < 0.5) continue
     if (searched) firstSeen = Math.min(firstSeen, time)
@@ -286,7 +296,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
     if (share === 0 || there < HOLDS_THE_DAY) continue
     // Its own fighters are cover where they leave too few to hold the day, on the way there as much as at the place.
     const itsOwn = stay > 0 && killers - stay < HOLDS_THE_DAY
-    if (coveredByFighters(state, world, side, position, coverFrom, there)) {
+    if (coveredByFighters(state, world, side, position, coverFrom, coming)) {
       if (lift && !itsOwn && time < arrive && distanceNmi(position, at) > COVER_BEACH_NMI) onWay += share * Math.min(1, there / CARRIER_AIRCRAFT)
       continue
     }
@@ -340,7 +350,7 @@ export function weigh(state: SimState, world: World, proposal: Proposal, groups?
   const theirs = worst.worth + ashore
   const aircraft = [...most.values()].reduce((sum, count) => sum + count, 0)
   const enough = ours >= theirs * NEED[risk]
-  const covered = aircraft < HOLDS_THE_DAY || coveredByFighters(state, world, side, at, coverFrom, aircraft)
+  const covered = aircraft < HOLDS_THE_DAY || coveredByFighters(state, world, side, at, coverFrom, [...comes.values()].reduce((sum, count) => sum + count, 0))
   // Cover over the place is cover close by; what lies further off along the way must have its own.
   if (covered) bare.close = 0
   const bareHours = bare.close + bare.far + onWay

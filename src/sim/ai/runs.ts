@@ -70,7 +70,7 @@ export function runTonight(state: SimState, world: World, contest: Contest): voi
   const off = base.ashore?.side === side && base.ashore.takeOff === true
   const wants = wantsAt(state, world, side, base, contest.first)
   const drums = (contest.met ?? 0) >= MET_RUNS
-  const spare = off || drums ? 0 : Math.min(spareMen(state, world, staging), wants.men)
+  const spare = off || drums ? 0 : Math.min(spareMen(state, world, staging, contest.base), wants.men)
   if (!off && spare < 100 && wants.stores <= 0) return
   // The runners lying there, the fastest.
   const fit = fitShips(state, data, staging.id, side, contest.base).filter(each => RUNNERS.has(each.type))
