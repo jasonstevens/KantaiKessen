@@ -6,7 +6,7 @@ import { type SimState, createState } from '../state.ts'
 import { buildView } from '../view.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { ASK_AGAIN_DAYS, LEAST_SENT, dayOfSpecialAttack, specialCase, specialPractice, strikeCameTo, strikeEnded, strikeSent } from './special.ts'
+import { ASK_AGAIN_DAYS, LEAST_SENT, dayOfSpecialAttack, specialCase, specialPractice, strikeMakesFor, strikeEnded, strikeSent } from './special.ts'
 import type { Flight } from './types.ts'
 
 const world = loadWorld()
@@ -48,7 +48,7 @@ describe('special attack: the strikes that count', () => {
     const ids = { carriers: 1, cruisers: 2 }
     const flight = { id: 5, side: 'japan', mission: 'strike', parts: [{ squadronId: 1, count: 10 }], target: { taskForceId: ids[sentAt], position: { lat: 14, lon: 143 } } } as unknown as Flight
     strikeSent(state, world, flight)
-    if (attacked) strikeCameTo(state, world, flight, ids[attacked])
+    if (attacked) strikeMakesFor(state, world, flight, ids[attacked])
     flight.parts[0]!.count = 6
     strikeEnded(state, flight, true)
     return state.strikeDays.map(({ sent, lost }) => ({ sent, lost }))

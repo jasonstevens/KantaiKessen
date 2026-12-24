@@ -352,7 +352,7 @@ export interface SpecialAttack {
 
 `SimState` gains `special?: SpecialAttack` and `strikeDays`, an array of `{ day, side, sent, lost }` (three numbers
 and a `Side`): one entry a side a day on which a strike on a force with a carrier ended, kept for `REMEMBERED_DAYS` and
-`LOOK_BACK_DAYS` together. It goes by the force the strike attacked, or the one it was sent at if it attacked none, as that
+`LOOK_BACK_DAYS` together. It goes by the force the strike attacked, or if it attacked none the last it made for, which is most often the one it was sent at, as that
 force truly was; ships in harbour are not counted. `sent` is its aircraft when it left, `lost` those that did not land.
 
 Which side can come to it is data, not code: the side whose navy has entries in `src/data/specialAttack/` (section 5).

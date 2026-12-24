@@ -317,8 +317,8 @@ export function strikeSent(state: SimState, world: World, flight: Flight): void 
   if (flight.sent.special > 0) specialOf(state).ledger.sorties += flight.sent.special
 }
 
-/** A strike has come to a force and attacks it: it counts by that one, whatever it was sent at. */
-export function strikeCameTo(state: SimState, world: World, flight: Flight, taskForceId: number): void {
+/** A strike in the air makes for a force it has seen, or attacks it: it counts by the last such, whatever it was sent at. */
+export function strikeMakesFor(state: SimState, world: World, flight: Flight, taskForceId: number): void {
   if (!flight.sent) return
   if (carrierForce(state, world, taskForceId)) flight.sent.carriers = true
   else delete flight.sent.carriers
