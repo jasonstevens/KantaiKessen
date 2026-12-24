@@ -18,7 +18,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength, dayOfEstimates, raidIsOut, raidLearnt, raidStruck } from './estimate.ts'
 import { weigh } from './risk.ts'
 import { plannedFor } from './redeploy.ts'
-import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, hourOfWaitingLandings, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce, weighPassage } from './theatre.ts'
+import { LANDING_KNOTS, LANDING_STAY_SECONDS, aims, comesBySea, comingInTo, dayOfTheatre, expedition, fitShips, guardOf, hourOfMissions, hourOfWaitingLandings, menToHold, outfit, sail, spareMen, staffRunsOperations, strikingForce, weighPassage, troopshipsLostNear } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -339,6 +339,140 @@ describe('the men to hold what is taken', () => {
     state.contests = []
     dayOfTheatre(state, world)
     expect(state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Wellington')).toHaveLength(1)
+  })
+})
+
+describe('the garrison of a place won from the enemy', () => {
+  /** Guadalcanal the Allies' for half a year, with a division there, and so many men believed at Rabaul. */
+  const won = (rabaul = 4000): { state: SimState; base: SimState['bases'][number] } => {
+    const state = createWar(world, '1942-06-08', 1)
+    state.squadrons = []
+    for (const base of state.bases) if (base.side === 'japan') state.estimates.allies.garrisons[base.id] = { men: base.id === 'rabaul' ? rabaul : 0, quality: 1, asOf: state.time, from: 'fought' }
+    const base = baseOf(state, 'guadalcanal')
+    const taken = state.time - 180 * SECONDS_PER_DAY
+    Object.assign(base, { side: 'allies', taken, lostAt: { japan: taken }, garrison: [{ unitId: '1st-marine-division', men: 15_000 }] })
+    for (const each of state.bases) if (each !== base) for (const side of ['allies', 'japan'] as const) if (each.lostAt?.[side] !== undefined) delete each.lostAt[side]
+    for (const field of base.fields ?? []) field.open = true
+    return { state, base }
+  }
+  const landed = (state: SimState, id: string, side: 'allies' | 'japan'): void => {
+    baseOf(state, id).lostAt = { [side]: state.time - 200 * SECONDS_PER_DAY }
+  }
+
+  it('stays for as long as he could come back, once he has shown that he comes', () => {
+    const { state, base } = won()
+    const before = spareMen(state, world, base)
+    expect(comesBySea(state, world, 'allies', world.data.bases.guadalcanal!.position)).toBe(false)
+    expect(guardOf(state, world, base)).toBe(0)
+    landed(state, 'tulagi', 'allies')
+    state.time += 3600
+    expect(comesBySea(state, world, 'allies', world.data.bases.guadalcanal!.position)).toBe(true)
+    expect(guardOf(state, world, base)).toBe(2000)
+    expect(spareMen(state, world, base)).toBeLessThanOrEqual(13_000)
+    expect(spareMen(state, world, base)).toBeLessThanOrEqual(before)
+    // A fight in hand has them, unless the place was only just taken.
+    expect(guardOf(state, world, base, true)).toBe(0)
+    base.taken = state.time - 30 * SECONDS_PER_DAY
+    expect(guardOf(state, world, base, true)).toBe(2000)
+    // One never his needs none.
+    delete base.lostAt
+    expect(guardOf(state, world, base)).toBe(0)
+  })
+
+  it('is left behind by a formation the plan has for elsewhere', () => {
+    const { state, base } = won()
+    landed(state, 'tulagi', 'allies')
+    base.shipping = { 'attack-transport': 20 }
+    base.suppliesTons = 50_000
+    const going = expedition(state, world, base, 'munda', 10_000, 'invade', false, new Set(['1st-marine-division']))
+    expect(menOf(going?.units ?? [])).toBe(13_000)
+    expect(menOf(going?.stay ?? [])).toBe(2000)
+  })
+
+  it('is sent to one left bare', () => {
+    const { state, base } = won()
+    landed(state, 'tulagi', 'allies')
+    base.garrison = []
+    Object.assign(state.estimates.allies, { fields: {}, groups: [] })
+    state.contests = []
+    const from = baseOf(state, 'espiritu-santo')
+    Object.assign(from, { side: 'allies', suppliesTons: 50_000, shipping: { 'attack-transport': 4 }, garrison: [{ unitId: 'efate-garrison-24th-infantry-regiment', men: 5000 }] })
+    dayOfTheatre(state, world)
+    const sent = state.taskForces.filter(each => each.side === 'allies' && each.mission?.kind === 'reinforce' && each.mission.base === 'guadalcanal')
+    expect(sent.reduce((sum, each) => sum + menOf(each.cargo?.troops ?? []), 0)).toBeGreaterThanOrEqual(500)
+  })
+})
+
+describe('a landing on a place the enemy holds', () => {
+  const regulars = Object.entries(world.data.groundUnits).filter(([, unit]) => unit.navy === 'japan' && unit.quality === undefined && (unit.men ?? 0) < 10_000).map(([id]) => id)
+  /** Lae the enemy's since so many days ago, with so many men believed there, and Japan's at Rabaul with ships for them. */
+  const against = (daysAgo: number, men: readonly number[] = [5000], destroyers = 2): SimState => {
+    const state = createWar(world, '1942-06-08', 1)
+    state.time = timeOfDate('1943-06-01')
+    state.squadrons = []
+    state.taskForces = []
+    state.contests = []
+    Object.assign(state.estimates.japan, { fields: {}, groups: [] })
+    for (const base of state.bases) {
+      delete base.lostAt
+      state.estimates.japan.garrisons[base.id] = { men: base.id === 'lae' ? 400 : base.id === 'port-moresby' ? 4000 : 0, quality: 1, asOf: state.time, from: 'fought' }
+      if (base.side === 'japan') Object.assign(base, { garrison: [], shipping: {} })
+    }
+    const kept = state.ships.filter(ship => ship.side === 'japan' && !ship.sunk && classOf(world.data, ship.id)?.type === 'destroyer').slice(0, destroyers)
+    state.ships = state.ships.filter(ship => ship.side !== 'japan' || kept.includes(ship))
+    kept.forEach(ship => {
+      for (const each of ['damage', 'elsewhere', 'laidUp', 'taskForceId', 'withdraw'] as const) delete ship[each]
+      Object.assign(ship, { base: 'rabaul', fuelTons: 400 })
+    })
+    const lost = state.time - daysAgo * SECONDS_PER_DAY
+    Object.assign(baseOf(state, 'lae'), { side: 'allies', taken: lost, lostAt: { japan: lost }, garrison: [] })
+    Object.assign(baseOf(state, 'rabaul'), { suppliesTons: 50_000, oilTons: 50_000, shipping: { 'japanese-transport': 10 }, garrison: men.map((each, index) => ({ unitId: regulars[index]!, men: each })) })
+    return state
+  }
+  const landing = (state: SimState): number => {
+    dayOfTheatre(state, world)
+    return missionsOf(state, 'japan').filter(each => each.mission!.kind === 'invade' && (each.mission as { base: string }).base === 'lae').reduce((sum, each) => sum + menOf(each.cargo?.troops ?? []), 0)
+  }
+
+  it('goes with an escort or not at all', () => {
+    expect(landing(against(10))).toBeGreaterThan(0)
+    const bare = against(10, [5000], 0)
+    expect(landing(bare)).toBe(0)
+    expect(bare.plans.find(plan => plan.kind === 'landing' && plan.base === 'lae')?.why).toContain('without an escort')
+  })
+
+  it('that it took long ago is in strength to keep the place', () => {
+    const few = [850, 850, 1000]
+    expect(landing(against(10, few))).toBeGreaterThan(0)
+    expect(landing(against(200, few))).toBe(0)
+    expect(landing(against(200))).toBeGreaterThanOrEqual(2000)
+  })
+
+  it('does not go where as many troopships were lost lately as it would sail in', () => {
+    const state = against(10)
+    for (let index = 0; index < 8; index++) state.ships.push({ id: `japanese-transport~${900_000 + index}`, side: 'japan', fuelTons: 0, sunk: { time: state.time - SECONDS_PER_DAY, position: { ...world.data.bases.lae!.position }, how: 'bombs' } })
+    expect(landing(state)).toBe(0)
+    expect(state.plans.find(plan => plan.kind === 'landing' && plan.base === 'lae')?.why).toContain('troopships were lost')
+  })
+})
+
+describe('what a landing costs', () => {
+  const sunkOff = (state: SimState, count: number, daysAgo: number): void => {
+    for (let index = 0; index < count; index++) state.ships.push({ id: `japanese-transport~${900_000 + index + daysAgo * 100}`, side: 'japan', fuelTons: 0, sunk: { time: state.time - daysAgo * SECONDS_PER_DAY, position: { ...world.data.bases.lae!.position }, how: 'bombs' } })
+  }
+
+  it('is learnt from the troopships lost there, for less the longer ago', () => {
+    const state = createWar(world, '1942-06-08', 1)
+    const lost = () => troopshipsLostNear(state, world, 'japan', world.data.bases.lae!.position)
+    expect(lost()).toBe(0)
+    sunkOff(state, 4, 0)
+    expect(lost()).toBe(4)
+    expect(troopshipsLostNear(state, world, 'allies', world.data.bases.lae!.position)).toBe(0)
+    expect(troopshipsLostNear(state, world, 'japan', world.data.bases.kwajalein!.position)).toBe(0)
+    state.time += 60 * SECONDS_PER_DAY
+    expect(lost()).toBeCloseTo(2, 1)
+    state.time += 60 * SECONDS_PER_DAY
+    expect(lost()).toBe(0)
   })
 })
 

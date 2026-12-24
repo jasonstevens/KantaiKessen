@@ -50,7 +50,7 @@ export function fieldToShell(state: SimState, world: World, contest: Contest): B
 function hasCause(state: SimState, world: World, contest: Contest, field: BaseState): boolean {
   const base = state.bases.find(each => each.id === contest.base)
   const staging = state.bases.find(each => each.id === contest.staging)
-  if (contest.runs && base && staging && wantsAt(state, world, contest.side, base, contest.first).men >= FEWEST_MEN && spareMen(state, world, staging) >= FEWEST_MEN) return true
+  if (contest.runs && base && staging && wantsAt(state, world, contest.side, base, contest.first).men >= FEWEST_MEN && spareMen(state, world, staging, true) >= FEWEST_MEN) return true
   const at = world.data.bases[field.id]?.position
   return at !== undefined && state.ships.some(ship => ship.side === contest.side && ship.sunk !== undefined && state.time - ship.sunk.time < STUNG_SECONDS && (ship.damage?.bombHits ?? 0) > 0 && distanceNmi(ship.sunk.position, at) <= DAY_DANGER_NMI)
 }
