@@ -51,6 +51,7 @@ import { type BaseRoadView, type MarchView, type RoadView, type SiegeView, baseR
 import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
+import { placeInWords } from './world/places.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
 import { type BaseTarget, type ShoreTarget, foughtFor } from './land/targets.ts'
@@ -533,6 +534,8 @@ export interface MessageView extends Message {
   shipName?: string
   shipNavy?: Navy
   baseName?: string
+  /** Of an enemy force sighted, lost or made out: where that was, by the nearest base. */
+  near?: string
 }
 
 /** The view carries this many of the side's latest messages. */
@@ -1157,10 +1160,24 @@ function contactView(world: World, contact: Contact): ContactView {
   return { ...known, position: { ...contact.position }, estimate: { ...contact.estimate }, ...(ships && { ships }) }
 }
 
+const NEAR_KINDS: ReadonlySet<Message['kind']> = new Set(['contactIdentified', 'contactLost', 'contactSighted'])
+/** Where each such message was, in words: a message never moves, and the view is built ten times a second. */
+const nearOf = new WeakMap<Message, string>()
+
+function nearPlace(world: World, message: Message): string | undefined {
+  if (!message.position || !NEAR_KINDS.has(message.kind)) return undefined
+  const known = nearOf.get(message)
+  if (known !== undefined) return known
+  const near = placeInWords(world.data.bases, message.position)
+  nearOf.set(message, near)
+  return near
+}
+
 export function messageView(world: World, message: Message): MessageView {
+  const near = nearPlace(world, message)
   const ship = message.shipId === undefined ? undefined : shipRecord(world.data, message.shipId)
   const base = message.baseId === undefined ? undefined : world.data.bases[message.baseId]
-  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }
+  return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }), ...(near !== undefined && { near }) }
 }
 
 /** Star shell and smoke are shown this far from the side's own ships in action, in nautical miles. */

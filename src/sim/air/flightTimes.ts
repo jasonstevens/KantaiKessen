@@ -33,6 +33,8 @@ export interface DeckTimes {
   clearAt?: SimTime
   /** When fighters ordered up now would take off, after what goes before them. */
   fightersUp?: SimTime
+  /** What goes before them, if anything being readied does: the last of it. */
+  after?: Flight['mission']
   /** They wait for daylight: a deck launches by day. */
   waitsForLight?: true
   /** When a damaged deck should work again. */
@@ -87,9 +89,10 @@ function carrierTimes(state: SimState, info: Extract<HomeInfo, { kind: 'carrier'
   const clearAt = state.time + busy + landing
 
   // Those being armed take it in turn: fighters before the rest, then whichever is listed first of those armed by then.
-  const run = (waiting: readonly Waiting[], asked?: Waiting): { ready: SimTime; off: SimTime } | undefined => {
+  const run = (waiting: readonly Waiting[], asked?: Waiting): { ready: SimTime; off: SimTime; after?: Flight['mission'] } | undefined => {
     const left = asked ? [...waiting, asked] : [...waiting]
     let free = clearAt
+    let before: Waiting | undefined
     while (left.length > 0) {
       const from = Math.max(free, Math.min(...left.map(lot => lot.armed)))
       const lot = left.find(one => one.mission === 'cap' && one.armed <= from + 300) ?? left.find(one => one.armed <= from) as Waiting
@@ -103,7 +106,8 @@ function carrierTimes(state: SimState, info: Extract<HomeInfo, { kind: 'carrier'
       const start = whenLight(info.position, Math.max(from, lot.armed))
       const ready = start + (count * LIFT_SECONDS) / rates.lifts + warm(lot.mission)
       free = ready + count * each
-      if (lot === asked) return { ready, off: free }
+      if (lot === asked) return { ready, off: free, ...(before && { after: before.mission }) }
+      before = lot
       for (const one of lots) {
         left.splice(left.indexOf(one), 1)
         if (!asked && one.id !== undefined) off.set(one.id, { ready, off: free })
@@ -115,7 +119,7 @@ function carrierTimes(state: SimState, info: Extract<HomeInfo, { kind: 'carrier'
   run(waiting)
   const fighters = run(waiting, { id: undefined, mission: 'cap', armed: state.time + armSeconds('fighter', 'cap'), count: SECTION })
   const dark = lightAt(state.time, info.position).level === 'night'
-  return { off, deck: { clear, ...(!clear && { clearAt }), ...(fighters && { fightersUp: fighters.ready }), ...(dark && { waitsForLight: true as const }) } }
+  return { off, deck: { clear, ...(!clear && { clearAt }), ...(fighters && { fightersUp: fighters.ready, ...(fighters.after && { after: fighters.after }) }), ...(dark && { waitsForLight: true as const }) } }
 }
 
 /** How far a flight has still to go by its plan, to its home again: undefined where no one could say. */

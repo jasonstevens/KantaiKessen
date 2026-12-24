@@ -1,6 +1,7 @@
 import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
+import { alertKindOf } from '../worker/alerts.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import type { ChartPlace } from '../worker/saves.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
@@ -48,7 +49,7 @@ import { KeysCard } from './help/KeysTable.tsx'
 import { useStaffNotes } from './help/staffNotes.ts'
 import { SettingsDialog } from './shell/SettingsDialog.tsx'
 import { StrikeWatch } from './shell/StrikeWatch.tsx'
-import { type WatchStage, type Watched, type Watching, atStage, stageOf, watchedStrike } from './shell/strikeWatch.ts'
+import { type WatchStage, type Watched, atStage, stageOf, watchedStrike } from './shell/strikeWatch.ts'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
 const NO_MESSAGES: readonly MessageView[] = []
@@ -61,7 +62,8 @@ const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module =
 
 export function App() {
   const sim = useSim()
-  const { view, paused, compression, setPaused, setCompression } = sim
+  const { view, clock, setPaused, setCompression, setLimit } = sim
+  const { paused } = clock
   /** Counts the wars opened, each with where its chart was left, if it is a save that kept it. */
   const [opened, setOpened] = useState<{ key: number; place?: ChartPlace | undefined }>({ key: 0 })
   const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES, opened.key)
@@ -117,7 +119,9 @@ export function App() {
   /** Folded by "Hide forces": it stays a rail, pinned or not and whatever is selected, until "Show forces". */
   const [forcesHidden, setForcesHidden] = useState(false)
   /** The strike being watched (`doc/interface.md`, "Watching a strike"). */
-  const [watching, setWatching] = useState<Watching>()
+  const [watching, setWatching] = useState<Watched>()
+  /** How many times "N more" over the alerts has asked for the message log. */
+  const [logAsked, setLogAsked] = useState(0)
   /** How far the watched strike had got at the last view, to set the clock again only as it reaches the next stage. */
   const watchStage = useRef<WatchStage>(undefined)
 
@@ -134,22 +138,24 @@ export function App() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (typing(event) || dialog || !view) return
-      const index = COMPRESSIONS.indexOf(compression)
+      // From the speed it goes at, or would. Where an alert has slowed it, faster is back to the speed chosen.
+      const slowed = clock.slowed && !paused
+      const index = COMPRESSIONS.indexOf(slowed ? clock.speed : clock.resumesAt)
       if (isKey('pause', event)) {
         event.preventDefault()
         setPaused(!paused)
       } else if (isKey('faster', event) && index < COMPRESSIONS.length - 1) {
-        setCompression(COMPRESSIONS[index + 1]!)
+        setCompression(slowed ? clock.chosen : COMPRESSIONS[index + 1]!)
       } else if (isKey('slower', event) && index > 0) {
         setCompression(COMPRESSIONS[index - 1]!)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paused, compression, dialog, view, setPaused, setCompression])
+  }, [paused, clock, dialog, view, setPaused, setCompression])
 
-  // A watched strike is followed view by view, and the clock set again as it reaches each stage; once it has landed or
-  // gone from the plot the clock goes back to what the player had.
+  // A watched strike is followed view by view, and the clock held to its rate as it reaches each stage; once it has landed or
+  // gone from the plot the clock is let go, at the speed the player chose.
   const viewTime = view?.time
   useEffect(() => {
     if (!view || !watching) return
@@ -164,8 +170,8 @@ export function App() {
       return
     }
     watchStage.current = stage
-    const next = atStage(stage, watching.was, compression)
-    if (next.compression !== compression) setCompression(next.compression)
+    const next = atStage(stage)
+    setLimit(next.limit)
     goTo(strike.position, next.scale, true)
     // Only as the war moves on, not as the player changes the clock.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
@@ -356,18 +362,17 @@ export function App() {
     const strike = watchedStrike(view, watched)
     if (!strike) return
     const stage = stageOf(strike)
-    const was = watching?.was ?? compression
-    const next = atStage(stage, was, compression)
-    if (next.compression !== compression) setCompression(next.compression)
+    const next = atStage(stage)
+    setLimit(next.limit)
     goTo(strike.position, next.scale)
     watchStage.current = stage
-    setWatching({ ...watched, was })
+    setWatching(watched)
   }
 
   /** "Stop watching", or the strike home or gone: the chart stays where it is, and the clock goes back to what it was. */
   function stopWatching(): void {
     if (!watching) return
-    if (watching.was !== compression) setCompression(watching.was)
+    setLimit(undefined)
     setWatching(undefined)
   }
 
@@ -378,7 +383,7 @@ export function App() {
     setDismissed(sim.refusal?.count ?? 0)
     setDismissedWarning(sim.warning?.count ?? 0)
     setDismissedAutosave(sim.autosaveFailure?.count ?? 0)
-    setWatching(undefined)
+    stopWatching()
     setBattleViewId(undefined)
     setMeasuring(false)
     setSheet(undefined)
@@ -458,7 +463,8 @@ export function App() {
         time={view.time}
         paused={paused}
         stopped={sim.stopped}
-        compression={compression}
+        compression={clock.chosen}
+        speed={clock.speed}
         onPaused={setPaused}
         onCompression={setCompression}
         contactsHeld={view.contacts.filter(contact => contact.held).length}
@@ -558,7 +564,7 @@ export function App() {
               else if (contactId !== undefined) select(undefined, undefined, contactId)
             }}
             time={view.time}
-            clock={{ at: sim.viewAt, rate: paused ? 0 : compression }}
+            clock={{ at: sim.viewAt, rate: paused ? 0 : clock.speed }}
             mask={sim.mask}
             side={view.side}
             selectedId={selectedId}
@@ -776,14 +782,13 @@ export function App() {
             watchable={message => message.kind === 'airRaidDetected' && message.flightId !== undefined && view.raids.some(raid => raid.id === message.flightId)}
             watching={watching?.kind === 'raid' ? watching.id : undefined}
             onWatch={message => message.flightId !== undefined && watch({ kind: 'raid', id: message.flightId })}
-            onResume={messageId => {
-              sim.dismissAlerts([messageId])
-              setPaused(false)
-            }}
+            resumesAt={clock.resumesAt}
+            onResume={() => setPaused(false)}
+            onMore={() => setLogAsked(logAsked + 1)}
             settings={sim.alertSettings}
             onSet={(message, action) => {
               const forces = message.staff ? 'staff' : 'own'
-              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: action } })
+              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [alertKindOf(message)]: action } })
             }}
             portFor={message => {
               const baseId = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.atBase
@@ -792,7 +797,6 @@ export function App() {
             }}
             onEnterPort={(message, baseId) => {
               if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
-              sim.dismissAlerts([message.id])
               if (selected?.id === message.taskForceId && !selected?.cargo) select(undefined, baseId)
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
@@ -802,13 +806,10 @@ export function App() {
             newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}
             choicesFor={message => {
               const due = message.kind === 'rotationDue' ? view.fleets.find(fleet => fleet.id === message.fleetId) : undefined
-              if (due) return [{ label: `Open ${due.name}`, onChoose: () => openFleet(due.id) }]
+              if (due) return [{ label: `Open ${due.name}`, opens: true, onChoose: () => openFleet(due.id) }]
               const leaving = message.kind === 'leavingAdvised' ? view.plans.find(plan => plan.id === message.planId) : undefined
               if (leaving) {
-                const rule = (ruling: 'go' | 'hold') => () => {
-                  sim.send({ type: 'RulePlan', planId: leaving.id, ruling })
-                  sim.dismissAlerts([message.id])
-                }
+                const rule = (ruling: 'go' | 'hold') => () => sim.send({ type: 'RulePlan', planId: leaving.id, ruling })
                 return leaving.standing === 'intended' ? [{ label: 'Go', onChoose: rule('go') }, { label: 'Hold', onChoose: rule('hold') }] : []
               }
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
@@ -833,6 +834,8 @@ export function App() {
         <MessageLog
           messages={view.messages}
           side={view.side}
+          notStarted={!clock.hasRun && !sim.stopped && !view.ended}
+          asked={logAsked}
           onMessage={goToMessage}
           notes={staffNotes.notes}
           onDismissNote={staffNotes.dismiss}

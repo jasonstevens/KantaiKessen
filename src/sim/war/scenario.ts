@@ -226,7 +226,7 @@ function openOrders(state: SimState, world: World, forces: GameData['scenarios']
     base.landedOn = state.time
     landingSeen(state, base, 'ashore')
     tell(state, { side: force.side, kind: 'landingBegun', baseId: base.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...position }, detail: `${menOf(troops).toLocaleString('en-GB')} men have gone ashore from ${taskForce.name}.` })
-    tell(state, { side: base.side, kind: 'landingBegun', baseId: base.id, position: { ...position }, detail: 'the enemy has landed.' })
+    tell(state, { side: base.side, kind: 'landingBegun', alertKind: 'enemyLanding', baseId: base.id, position: { ...position }, detail: 'the enemy has landed.' })
   }
 }
 

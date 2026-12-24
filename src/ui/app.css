@@ -2190,10 +2190,16 @@ button.front-go:disabled {
   font-size: 12.5px;
 }
 /* The cards pass under it where they scroll. */
-.alert-all span {
+.alert-all .alert-more {
+  margin-right: auto;
   padding: 2px 8px;
   background: rgba(52, 58, 63, 0.96);
   border-radius: 6px;
+}
+/* Several things that came at once, each a line that goes to its own place. */
+.alert .alert-line {
+  color: inherit;
+  line-height: inherit;
 }
 /* Answers to a question (a ship running dry): one to a line, as long as their words. */
 .alert-choices {
@@ -2249,14 +2255,6 @@ button.front-go:disabled {
 .fuel-meet > button {
   flex: none;
 }
-.alert-clock {
-  margin-right: auto;
-  padding: 1px 8px;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  color: var(--pressed-ink);
-  font-size: 12px;
-}
 .alert-for {
   margin-right: auto;
   color: var(--ink-dim);
@@ -2311,6 +2309,20 @@ button.front-go:disabled {
 
 .alert-setting select {
   width: 100%;
+}
+
+.alert-setting-all {
+  margin-bottom: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.alert-reset-ask {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .alert-setting-heads {
@@ -4164,10 +4176,10 @@ button:focus-visible {
   color: var(--pressed-ink);
 }
 
-/* When the deck is next free: two lines kept, from ship to ship. */
+/* When the deck is next free: three lines kept, from ship to ship. */
 .air-deck-line {
   margin: 2px 0 0;
-  min-height: 2.6em;
+  min-height: 3.9em;
   font-size: 12px;
 }
 

@@ -17,8 +17,9 @@ import { nearbyOf } from '../world/nearby.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
 import { sightedAgain } from './claims.ts'
-import { type Estimate, tell } from './messages.ts'
+import { type Estimate, type Message, tell } from './messages.ts'
 import { BASE_LOOKOUT_M, type ContactLevel, LEVEL_RANK, lookoutHeightM, radarRangeNmi, sightingRanges } from './sighting.ts'
+import { isLargeForce } from './weight.ts'
 
 /**
  * What one side knows of an enemy task force: where it was last reported, when, how well it was made out and by
@@ -60,6 +61,8 @@ export interface Contact {
   /** Its course and speed made good between that fix and the last report, once they are far enough apart. */
   madeGood?: { heading: number; speedKnots: number }
   estimate: Estimate
+  /** Its side has been told of it as a large force. */
+  toldLarge?: true
 }
 
 /** Sightings are worked out this often. */
@@ -67,6 +70,8 @@ export const DETECT_EVERY_SECONDS = 300
 /** A contact not seen for this long is no longer held, and one not seen for this long is forgotten. */
 export const LOST_AFTER_SECONDS = 900
 export const FORGOTTEN_AFTER_SECONDS = 72 * 3600
+/** One found again this long after it was last seen is news again. */
+const NEWS_AGAIN_SECONDS = 24 * 3600
 /** Nothing is sighted or found by radar further off than this, in degrees of latitude, so pairs further apart are skipped. */
 export const FURTHEST_DEGREES = 0.6
 /** The same in degrees of longitude for any place within that of a latitude, with a tenth over: a cheap test before the distance is worked out. */
@@ -251,6 +256,17 @@ export function reportBoats(state: SimState, side: Side, boats: TaskForce): void
   tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: { ...contact.position }, estimate, by: 'aircraft' })
 }
 
+/**
+ * What a side is told of a contact by: large, where it is new as such or found again after a day; or found again within
+ * the day, which the chart shows and is no news. `goneSeconds` is how long it had been out of sight.
+ */
+function sightingNews(contact: Contact, found: Message['found'], goneSeconds: number): Pick<Message, 'alertKind' | 'found'> {
+  const longGone = found === 'again' && goneSeconds >= NEWS_AGAIN_SECONDS
+  const large = isLargeForce(contact.estimate) && (!contact.toldLarge || longGone)
+  if (large) contact.toldLarge = true
+  return { ...(found && { found }), ...(large ? { alertKind: 'largeForceSighted' } : found === 'again' && !longGone && { alertKind: 'contactRegained' }) }
+}
+
 /** Works out what each side sights of the other, and keeps its contacts. */
 export function detect(state: SimState, world: World): void {
   const ships = shipsById(state)
@@ -293,10 +309,11 @@ export function detect(state: SimState, world: World): void {
         contact.estimate = estimateOf(state, world, target, sighting.level, sighting.by === 'aircraft' ? contact.id : undefined)
         state.contacts.push(contact)
         if (contact.level === 'identified') sightedAgain(state, world, contact)
-        tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
+        tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by, ...sightingNews(contact, undefined, 0) })
       } else {
         const better = LEVEL_RANK[sighting.level] > LEVEL_RANK[contact.level]
         const regained = !contact.held
+        const goneSeconds = state.time - contact.lastSeen
         if (better) {
           contact.level = sighting.level
           contact.by = sighting.by
@@ -310,8 +327,12 @@ export function detect(state: SimState, world: World): void {
         contact.held = true
         contact.lastSeen = state.time
         contact.position = reported
-        if (better && contact.level === 'identified') tell(state, { side, kind: 'contactIdentified', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
-        else if (regained) tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
+        const sighted = { side, contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by }
+        if (better && contact.level === 'identified') {
+          const { alertKind } = sightingNews(contact, regained ? 'again' : 'madeOut', goneSeconds)
+          tell(state, { ...sighted, kind: 'contactIdentified', ...(alertKind === 'largeForceSighted' && { alertKind }) })
+        } else if (regained) tell(state, { ...sighted, kind: 'contactSighted', ...sightingNews(contact, 'again', goneSeconds) })
+        else if (!contact.toldLarge && isLargeForce(contact.estimate)) tell(state, { ...sighted, kind: 'contactSighted', ...sightingNews(contact, 'madeOut', goneSeconds) })
       }
       if (sighting.level !== 'detected') {
         // Her ships made out, her course and speed told: the scouts that hold her stand off again (`air/flights.ts`).

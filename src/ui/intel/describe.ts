@@ -1,7 +1,8 @@
 import { formatTime } from '../../sim/core/clock.ts'
-import type { Estimate } from '../../sim/detect/messages.ts'
+import { type AlertKind, type Estimate, SPLIT_KINDS, type SplitKind } from '../../sim/detect/messages.ts'
 import type { ContactLevel } from '../../sim/detect/sighting.ts'
 import type { ContactView, MessageView } from '../../sim/view.ts'
+import { alertKindOf } from '../../worker/alerts.ts'
 import { formatBearing, formatNmi } from '../format.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 
@@ -32,19 +33,39 @@ function shipName(message: MessageView): string {
   return `${prefix} ${message.shipName ?? 'A ship'}`.trim()
 }
 
+/** Several groups of one raid as one report: how many aircraft in how many groups, and the nearest of them. */
+function raidTogether(groups: readonly [MessageView, ...MessageView[]]): MessageView {
+  const nearest = groups.reduce((near, each) => ((each.raid?.nmi ?? 0) < (near.raid?.nmi ?? 0) ? each : near))
+  return { ...nearest, aircraft: groups.reduce((sum, each) => sum + (each.aircraft ?? 1), 0) }
+}
+
+/**
+ * What a card says of its messages, a line each with the message it goes to: but the groups of a raid that have only been
+ * found are one line, the last, as what others have done since is told.
+ */
+export function linesOf(messages: readonly MessageView[]): { message: MessageView; text: string }[] {
+  const [first, ...rest] = messages.filter(message => message.kind === 'airRaidDetected')
+  if (!first || rest.length === 0) return messages.map(message => ({ message, text: describeMessage(message) }))
+  const raid = raidTogether([first, ...rest])
+  return [...messages.filter(message => message.kind !== 'airRaidDetected').map(message => ({ message, text: describeMessage(message) })), { message: raid, text: describeMessage(raid, rest.length + 1) }]
+}
+
 /** A raid as the watch reports it: how many, where, who found it, when it would be overhead and what is up to meet it. */
-function raidWords(message: MessageView, raid: NonNullable<MessageView['raid']>): string {
+function raidWords(message: MessageView, raid: NonNullable<MessageView['raid']>, groups: number): string {
   const watcher = message.taskForceName ?? message.baseName ?? 'a lookout'
   const seen = message.by === 'radar' ? `found by radar from ${watcher}` : `seen from ${watcher}`
   const overhead = raid.overheadAt === undefined ? '' : ` Overhead about ${formatTime(raid.overheadAt).split(', ')[1] ?? ''}.`
   const aloft = raid.fighters === 0 ? 'No fighters aloft to meet them.' : `${raid.fighters.toLocaleString('en-GB')} ${raid.fighters === 1 ? 'fighter' : 'fighters'} aloft to meet them.`
-  return `Air raid coming in: about ${message.aircraft ?? 1} aircraft, ${formatNmi(raid.nmi)} off, bearing ${formatBearing(raid.bearing)}, ${seen}.${overhead} ${aloft}`
+  return `Air raid coming in: about ${message.aircraft ?? 1} aircraft${inGroups(groups)}, ${formatNmi(raid.nmi)} off, bearing ${formatBearing(raid.bearing)}, ${seen}.${overhead} ${aloft}`
 }
 
 /** A message as the log shows it. Many of its details are sentences already, so a stop is not put after a stop. */
-export const describeMessage = (message: MessageView): string => (message.kind === 'airRaidDetected' && message.raid ? raidWords(message, message.raid) : wordsOf(message)).replace(/(?<!\.)\.\.(?!\.)/g, '.')
+export const describeMessage = (message: MessageView, groups = 1): string => (message.kind === 'airRaidDetected' && message.raid ? raidWords(message, message.raid, groups) : wordsOf(message, groups)).replace(/(?<!\.)\.\.(?!\.)/g, '.')
 
-function wordsOf(message: MessageView): string {
+const inGroups = (groups: number): string => (groups > 1 ? ` in ${groups} groups` : '')
+
+function wordsOf(message: MessageView, groups: number): string {
+  const near = message.near === undefined ? '' : ` ${message.near}`
   const estimate = message.estimate ? describeEstimate(message.estimate) : 'ships'
   const means = message.by === 'radar' ? ' by radar' : message.by === 'aircraft' ? ' by aircraft' : message.by === 'sound' ? ' by hydrophone' : ''
   const home = message.shipName !== undefined ? shipName(message) : message.baseName ?? 'A base'
@@ -54,7 +75,7 @@ function wordsOf(message: MessageView): string {
     case 'admiral': return message.detail ?? 'News of an admiral.'
     case 'airAttack': return `${message.taskForceName} attacked from the air by ${message.detail}`
     case 'airmenPickedUp': return `${message.taskForceName} has picked up ${message.aircraft === 1 ? 'the crew of an aircraft' : `the crews of ${message.aircraft} aircraft`} off ${message.baseName}.`
-    case 'airRaidDetected': return `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
+    case 'airRaidDetected': return message.alertKind === 'airRaidOverhead' ? `${watcher}: air raid overhead, ${aircraft}${inGroups(groups)}.` : `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
     case 'airUnitArrived': return `${home}: ${message.detail}`
     case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${message.detail}.`
     case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft${message.detail && message.detail !== message.baseName ? `: ${message.detail}` : ''}.`
@@ -69,9 +90,9 @@ function wordsOf(message: MessageView): string {
     case 'canalOpen': return 'The Panama Canal is open again.'
     case 'canalShut': return `The Panama Canal's locks are damaged: the canal is shut until about ${message.detail ?? 'their repair'}.`
     case 'columnArrived': return `${message.baseName ?? 'A base'}: ${message.detail}`
-    case 'contactIdentified': return `Contact ${message.contactId} identified: ${estimate}.`
-    case 'contactLost': return `Contact ${message.contactId} lost (${estimate}).`
-    case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
+    case 'contactIdentified': return `Enemy force${near} identified: ${estimate}.`
+    case 'contactLost': return `Enemy force lost${near}: ${estimate}.`
+    case 'contactSighted': return `Enemy force${message.found === 'again' ? ' found again' : ''}${near}${message.found === 'madeOut' ? ', now made out' : ''}: ${estimate}.`
     case 'convoyArrived': return `${message.taskForceName} has unloaded at ${message.baseName ?? 'its port'}${message.detail ? `: ${message.detail}` : ''}.`
     case 'damageReport': return `${shipName(message)}: ${(message.detail ?? 'damaged').charAt(0).toLowerCase()}${(message.detail ?? 'damaged').slice(1)}.`
     case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
@@ -200,11 +221,22 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   waterCut: 'bases',
 }
 
+/** The group a kind of alert is set under. */
+export const alertGroupOf = (kind: AlertKind): MessageGroup => GROUP_OF[kind in SPLIT_KINDS ? SPLIT_KINDS[kind as SplitKind] : (kind as MessageView['kind'])]
+
+/** What a card about a message is headed. */
+export function headingOf(message: MessageView): string {
+  const kind = alertKindOf(message)
+  if (kind === 'largeForceSighted' && message.found) return message.found === 'again' ? 'Large enemy force found again' : 'Large enemy force made out'
+  return KIND_LABELS[kind]
+}
+
 /** What each kind is called in "Alert settings". One per line, in name order. */
-export const KIND_LABELS: Record<MessageView['kind'], string> = {
+export const KIND_LABELS: Record<AlertKind, string> = {
   admiral: 'News of an admiral',
   airAttack: 'Ships attacked from the air',
   airRaidDetected: 'Air raid detected',
+  airRaidOverhead: 'Air raid overhead',
   airUnitArrived: 'Air unit arrived',
   aircraftSighted: 'Enemy aircraft sighted',
   airfieldBuilt: 'Airfield built',
@@ -219,13 +251,16 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   bridgesBlown: 'Bridges blown',
   canalOpen: 'Canal open',
   canalShut: 'Canal shut',
+  capitalShipHit: 'Carrier or battleship hit',
   columnArrived: 'Army arrived by road',
   contactIdentified: 'Contact identified',
   contactLost: 'Contact lost',
-  contactSighted: 'Enemy force sighted',
+  contactRegained: 'Enemy force found again',
+  contactSighted: 'Small enemy force sighted',
   convoyArrived: 'Convoy arrived',
   damageReport: 'Ship badly damaged',
   decisionNeeded: "Captain's decision needed",
+  enemyLanding: 'Enemy landing',
   enemyShipSunk: 'Enemy ship sunk',
   flightLost: 'Aircraft lost',
   flightOperations: 'Into the wind for flight operations',
@@ -234,6 +269,9 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   garrisonSurrendered: 'Garrison surrendered',
   landingBegun: 'Landing begun',
   landingFought: 'Fight ashore',
+  largeForceSighted: 'Large enemy force sighted',
+  largeShipCrippled: 'Cruiser or larger crippled',
+  largeShipSunk: 'Cruiser or larger sunk',
   leavingAdvised: 'Fleet advised to leave',
   look: 'Look into a harbour',
   lookedAt: 'Enemy look at a base',

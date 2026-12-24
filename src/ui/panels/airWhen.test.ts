@@ -20,7 +20,9 @@ describe("a flight's times and its deck's, in words", () => {
   })
 
   it('say when the deck is free, and when a holed one should work', () => {
-    expect(deckLine({ clear: true, fightersUp: at(0, 45) }, now)).toBe('Flight deck clear. Fighters ordered up now would go about 00:45.')
+    expect(deckLine({ clear: true, fightersUp: at(0, 45) }, now)).toBe('Flight deck clear. Fighters ordered up now would go about 00:45, once armed, spotted and warmed up.')
+    expect(deckLine({ clear: true, fightersUp: at(0, 45), after: 'search' }, now)).toBe('Flight deck clear. Fighters ordered up now would go about 00:45, after the search being readied.')
+    expect(deckLine({ clear: true, fightersUp: at(5, 10), waitsForLight: true }, now)).toBe('Flight deck clear. Fighters ordered up now would go at first light, about 05:10.')
     expect(deckLine({ clear: false, clearAt: at(0, 30), fightersUp: at(0, 40) }, now)).toBe('Flight deck in use until about 00:30. Fighters ordered up now would go about 00:40.')
     expect(deckLine({ clear: false, worksAt: at(14, 20) }, now)).toBe('Her flight deck should work again about 14:20.')
   })

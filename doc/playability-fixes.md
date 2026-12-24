@@ -85,6 +85,8 @@ force under way and should stand.
 
 ## 1. The clock and alerts (A1, A2, J9, Al1 to Al6, C6, C14, L10, W2)
 
+Built 24 December 2026 on the branch `play-alerts`, with the user's three settings; as built: `doc/interface.md`, "The clock and alerts".
+
 **Causes.**
 - A contact found again is told as a new one: `src/sim/detect/contacts.ts:272`. Seven in ten stopping sightings.
 - A message carries no weight, no newness and no mark of who runs the thing: one kind covers a carrier force and a
@@ -453,6 +455,8 @@ Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but
 ## 12. Long lists (W9, Al9, A12)
 
 Save's name and Escape built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+
+The first item, "Reset" and a whole group at once, built 24 December 2026 on the branch `play-alerts`.
 
 - "Reset" in Alert settings asks first. A way to set a whole group at once.
 - Folding the staff's submarines into one row is the user's taste: ask.
