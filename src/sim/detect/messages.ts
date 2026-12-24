@@ -1,3 +1,4 @@
+import { staffRuns } from '../air/homes.ts'
 import type { Home } from '../air/types.ts'
 import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
@@ -84,6 +85,35 @@ export const MESSAGE_KINDS = [
 
 export type MessageKind = (typeof MESSAGE_KINDS)[number]
 
+/**
+ * Where one kind covers things that matter very differently, those that take an alert setting of their own
+ * (`worker/alerts.ts`): each with the kind it is part of, whose setting is for the rest of it. A message carries it as
+ * `alertKind`; its `kind` is as it was, which is what the simulation reads. One per line, in name order.
+ */
+export const SPLIT_KINDS = {
+  /** A raid already over what it was found from. */
+  airRaidOverhead: 'airRaidDetected',
+  /** The first hit in twelve hours on a carrier, battleship or battlecruiser. */
+  capitalShipHit: 'shipHit',
+  /** A contact back in sight within a day of its loss. */
+  contactRegained: 'contactSighted',
+  /** The enemy's men going ashore at a base of the side's. */
+  enemyLanding: 'landingBegun',
+  /** A large enemy force: new, first made out as one, or found again after a day or more. */
+  largeForceSighted: 'contactSighted',
+  /** A cruiser or larger. */
+  largeShipCrippled: 'shipCrippled',
+  largeShipSunk: 'shipSunk',
+} as const satisfies Record<string, MessageKind>
+
+export type SplitKind = keyof typeof SPLIT_KINDS
+
+/** What a message is as the alert settings have it. */
+export type AlertKind = MessageKind | SplitKind
+
+/** Every kind an alert can be set for, in name order. */
+export const ALERT_KINDS: readonly AlertKind[] = [...MESSAGE_KINDS, ...(Object.keys(SPLIT_KINDS) as SplitKind[])].toSorted()
+
 /** What is known of a contact's ships: how many, and with a closer look their types, and then which ships. */
 export interface Estimate {
   count: number
@@ -97,6 +127,10 @@ export interface Message {
   time: SimTime
   side: Side
   kind: MessageKind
+  /** The alert setting it takes, where that isn't its kind's own. */
+  alertKind?: SplitKind
+  /** Of an enemy force sighted, where it isn't new: seen before and lost, or in sight and now made out as a large one. */
+  found?: 'again' | 'madeOut'
   /** Where it happened, for the chart to go to. */
   position?: Position
   /** The fleet it is about, whose commander's turn is up (`unit/fleet.ts`). */
@@ -115,7 +149,7 @@ export interface Message {
   by?: 'aircraft' | 'radar' | 'sound' | 'visual'
   /** How many aircraft, as near as could be told. */
   aircraft?: number
-  /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them. */
+  /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them, and for what they did to be told with their coming. */
   flightId?: number
   /** Of an enemy ship sunk: claimed on the hits made and not seen, or a claim that has been struck out. */
   claim?: 'made' | 'struck'
@@ -135,9 +169,37 @@ const LOG_LENGTH = 400
 /** And this many of the daily word of the fights ashore, kept apart so that they push nothing else out: the staffs read the log. */
 const FIGHTS_LENGTH = 60
 
+/** The kinds about a home's air, which are the staff's while it runs that home's air (`air/squadrons.ts`, `staffRuns`). One per line, in name order. */
+const AIR_KINDS: ReadonlySet<MessageKind> = new Set([
+  'airRaidDetected',
+  'airUnitArrived',
+  'aircraftSighted',
+  'baseBombed',
+  'flightLost',
+  'lookedAt',
+  'squadronReequipped',
+])
+
+/**
+ * Whether the staff runs what a message is about: its task force; the air of the base or carrier, for what happens in the
+ * air; or the force its ship is in. A landing, a base lost and an enemy force sighted are the player's, whoever runs what.
+ */
+function staffRunsIt(state: SimState, message: Omit<Message, 'id' | 'time'>): boolean {
+  const { baseId, shipId, side, taskForceId } = message
+  if (taskForceId !== undefined) return state.taskForces.some(taskForce => taskForce.id === taskForceId && taskForce.side === side && taskForce.staff === true)
+  if (AIR_KINDS.has(message.kind)) {
+    if (state.human !== side) return false
+    const home = shipId !== undefined ? { shipId } : baseId !== undefined ? { baseId } : undefined
+    return home !== undefined && staffRuns(state, home, side)
+  }
+  if (shipId === undefined) return false
+  const force = state.ships.find(ship => ship.id === shipId && ship.side === side)?.taskForceId
+  return force !== undefined && state.taskForces.some(taskForce => taskForce.id === force && taskForce.staff === true)
+}
+
 export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
-  const staff = message.staff ?? (message.taskForceId !== undefined && state.taskForces.some(taskForce => taskForce.id === message.taskForceId && taskForce.side === message.side && taskForce.staff === true))
-  const told: Message = { id: state.nextId++, time: state.time, ...message, ...(staff && { staff: true }) }
+  const { staff = staffRunsIt(state, message), ...rest } = message
+  const told: Message = { id: state.nextId++, time: state.time, ...rest, ...(staff && { staff: true }) }
   state.messages.push(told)
   keepInDiary(state, told)
   const daily = message.kind === 'fightAshore'
@@ -150,8 +212,9 @@ export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): vo
 
 /**
  * A force's route has run out, sailing or in an action. The staff's own convoys and patrols report when they unload or
- * reach their station, not at each leg's end.
+ * reach their station, not at each leg's end; nor does a force on a mission, whose route is laid afresh each hour
+ * (`ai/contest.ts`, `hourOffBase`): its legs' ends are no arrival.
  */
 export function tellArrived(state: SimState, taskForce: TaskForce): void {
-  if (newlyThere(taskForce) && !taskForce.staff) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+  if (newlyThere(taskForce) && !taskForce.staff && !taskForce.mission) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
 }

@@ -121,8 +121,10 @@ test('a staff officer\'s note comes the first time a kind of thing happens, and 
   await note.getByRole('button', { name: 'Read more' }).click()
   await expect(page.getByRole('dialog', { name: 'Field Manual' })).toBeVisible()
   await page.getByRole('dialog', { name: 'Field Manual' }).getByRole('button', { name: 'Close the Field Manual' }).first().click()
+  // Dismissed, it goes, and the next shows if another kind has come in: the clock no longer stops at the first of them.
+  const said = await note.locator('span').filter({ hasText: /\w/ }).first().innerText()
   await note.getByRole('button', { name: 'Dismiss note' }).click()
-  await expect(page.locator('.log-strip').getByRole('note')).toHaveCount(0)
+  await expect(page.locator('.log-strip').getByText(said)).toHaveCount(0)
 })
 
 test('the Field Manual\'s credits name every outside source and its licence, and the chart names none', async ({ page }) => {

@@ -50,10 +50,10 @@ import type { LandMask } from './world/landMask.ts'
  * shafts thrown by a torpedo; 58: what is wrong with a ship in a yard's hands, those being patched for passage, and the
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
- * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: the ship each
- * claim was truly made on, where a force lay, the men taken off a beach and the war diary); a save from another format is refused, not converted.
+ * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
+ * 68: the ship each claim was truly made on, where a force lay, the men taken off a beach and the war diary); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 67
+export const STATE_FORMAT = 68
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -274,6 +274,8 @@ export interface ShipDamage {
   /** When her side was last told she had been hit, and whether it has been told she is crippled. */
   toldHit?: SimTime
   toldCrippled?: boolean
+  /** Of a carrier, battleship or battlecruiser: when her side was last told so as news of its own, and the enemy's hits on her by then. */
+  toldStruck?: { time: SimTime; bombs: number; shells: number; torpedoes: number }
   log: { time: SimTime; text: string }[]
 }
 

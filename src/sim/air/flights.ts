@@ -779,7 +779,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       }
       if (!next || short) {
         if (lastLook(state, flight, home, fuelLeft)) return
-        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined) })
+        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined), staff: flight.staff === true })
         flight.report = 'Found nothing and brought its bombs home.'
         turnHome(flight)
         return
@@ -896,7 +896,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const crashed = info.kind === 'carrier' && lightAt(state.time, info.position).level === 'night' ? landInTheDark(state, flight) : 0
       const wrecked = lostInOperations(state, world, flight, info.position)
       const down = `${wrecked > 0 ? ` ${wrecked} ${wrecked === 1 ? 'was' : 'were'} lost in accidents.` : ''}${crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''}`
-      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
+      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home), staff: flight.staff === true })
       lookHome(state, flight)
       if (flight.armed) drawTorpedoes(state, world, flight, true)
       stand(state, flight, SERVICE_SECONDS)

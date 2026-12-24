@@ -309,7 +309,7 @@ function arrive(state: SimState, world: World, march: March): boolean {
     putAshore(state, world, base, march.side, march.troops, march.suppliesTons)
     if (base.ashore?.side === march.side) base.ashore.byRoad ??= march.from
     tell(state, { side: march.side, kind: 'landingBegun', baseId: base.id, ...position, detail: `${figure(menOf(march.troops))} men have gone over the water from ${nameOf(world, march.from)}.` })
-    if (base.side !== march.side) tell(state, { side: base.side, kind: 'landingBegun', baseId: base.id, ...position, detail: 'the enemy has crossed the water.' })
+    if (base.side !== march.side) tell(state, { side: base.side, kind: 'landingBegun', alertKind: 'enemyLanding', baseId: base.id, ...position, detail: 'the enemy has crossed the water.' })
     return true
   }
   if (menOf(base.garrison) <= 0) {

@@ -112,7 +112,7 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   taskForce.route = []
   const men = menOf(taskForce.cargo.troops)
   tell(state, { side: taskForce.side, kind: 'landingBegun', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...record.position }, detail: `${men > 0 ? `${men.toLocaleString('en-GB')} men` : 'Stores'} are going ashore from ${taskForce.name}.` })
-  if (!own && men > 0) tell(state, { side: base.side, kind: 'landingBegun', baseId, position: { ...record.position }, detail: 'the enemy is landing.' })
+  if (!own && men > 0) tell(state, { side: base.side, kind: 'landingBegun', alertKind: 'enemyLanding', baseId, position: { ...record.position }, detail: 'the enemy is landing.' })
   return undefined
 }
 
