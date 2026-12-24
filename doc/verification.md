@@ -2406,7 +2406,7 @@ aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was 
 - **Sixes of bombers without fighters.** With strikes cut to size Japan lost about half of what it sent at ships in the first half of 1943 in seed 1, most of it off Port Moresby. In 60 days from 1 January 1943
   the rule cut the bombers that went there without fighters from 363 to 130 and all lost on strikes from 295 to 195.
 - **Merchantmen sunk by Allied aircraft** come near the record to the end of 1943, but for the second half of 1942, about half. In 1944 they are a third of it, then a quarter. Before, they were about
-  right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 was not traced.
+  right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 is in the next part.
 - **Japan's crews.** Green among those of its bombers and fighters: 42 and 50 in a hundred in June 1944 (35 and 44 before), 50 and 51 in December (41 and 44 before). None are green in June 1943.
 - **The condition for special attack** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
   more than about 3 in 10 are lost after, and at most 57 in a hundred crews are green.
@@ -2418,6 +2418,71 @@ aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was 
 *Ryujo* was looked into. Over 210 seeds she sinks in 75 before and 64 after. The first step changes nothing in that bench, not one hit; the second does. In 60 watched seeds as many strikes go,
 and as many aircraft drop at her (56 dive bombers and 20 torpedo planes; 52 and 20 before): only the hits differ, and nothing in how they are scored was changed. The old code with one more random number drawn at the start gives 70. So
 it looks like chance, though 210 seeds don't rule out a few in the hundred.
+
+### Merchantmen sunk from the air in 1944 (24 December 2026)
+
+**The record** (Joint Army-Navy Assessment Committee, Japanese merchantmen of 500 tons and over; ships, thousand tons). "In harbour" is within 15 miles of a port: judgement.
+
+| | January to June 1944 | July to December 1944 |
+| --- | --- | --- |
+| Carriers, in harbour | 61, 315 | 102, 387 |
+| Carriers, at sea | 23, 90 | 40, 139 |
+| Aircraft from land, in harbour | 12, 29 | 9, 31 |
+| Aircraft from land, at sea | 54, 127 | 53, 157 |
+
+Carriers in harbour are 163 of the 355: Truk 26 in February, Palau 22 in March, Manila and Cavite 41, Takao 10, Cebu 9, Coron 6. Of those from land the Army's are 45 and 39, the Navy and Marines' 13
+and 14, those from China 2 in the first half.
+
+**What was wrong, and mended**, each a commit, both sides alike:
+
+1. Merchantmen in port were only counts, which no raid could touch; and one hit there was taken in hand as whole after six hours. By itself this moves nothing, for no raid went for them.
+2. No staff reckoned merchantmen in a harbour worth a raid, or struck them once there.
+3. A carrier's aircraft that came down elsewhere took her squadron's strength with them for good. Her dive bombers fly searches, and one home after she had entered port landed ashore. By July 1944 America's carriers
+   had 27 and 38 dive bombers between them and over 700 Avengers, which bomb ships in harbour from height and hit with one in about 20. They now have 149 and 216.
+
+**Sunk from the air**, June wars, seeds 1; 2. "Before" is main at `31995a0b`, but for the join of the homeward rule. "1 and 2" was played only from January 1944, seed 1, beside main from the same save.
+
+| | Before | All three | Recorded |
+| --- | --- | --- | --- |
+| July to December 1942 | 18; 16 | 21; 22 | 34 |
+| January to June 1943 | 20; 23 | 27; 21 | 34 |
+| July to December 1943 | 54; 54 | 67; 37 | 59 |
+| January to June 1944 | 49; 53 | 82; 52 | 151 |
+| July to December 1944 | 44; 59 | 42; 80 | 204 |
+
+From that save, 1 and 2 give 68 and 55 in the halves of 1944 where main gives 50 and 48. Two seeds swing by a third or more, so the size of the gain is not settled.
+
+**What is still missing.** In the whole of 1944, all three mended:
+
+| | Game | Recorded |
+| --- | --- | --- |
+| Carriers, at sea | 57; 68 | 63 |
+| Carriers, in harbour | 4; 3 | 163 |
+| Aircraft from land | 63; 61 | 128 |
+
+- **Nothing lies in the forward harbours**, about seven tenths of the gap. In June 1944 Truk has 2 and 3 merchantmen, Palau 1 and 1, Manila 3 and 7, while Osaka and Kobe hold 743 and 738 of about 1,150 in port. One raid on Truk sank 26. Not mended, for it is
+  larger than a fault: `logistics/trade.ts` and `convoy.ts` send ships out and home again, and those not wanted gather at the largest home ports. What it wants is ships in number lying at the
+  forward and Philippine ports, waiting for escort, cargo or orders, as they did.
+- **Aircraft from land**, about three tenths. In January and February 1944 (seed 1) 469 forces with merchantmen were at sea, 85 came within reach of a bomber's field, 41 were found there and 22 attacked. In July to September
+  1942, 97 of 1,100 came within reach, 52 were found there and 22 attacked. So most are never in reach, half of the rest aren't found, and half of those found aren't struck.
+- **Carriers raid once in 14 days**, at one place, and with torpedo planes that only bomb. A torpedo sank Aikoku Maru in Truk lagoon (Wikipedia, "Operation Hailstone", revision 1382433105). With nothing in
+  the harbours neither can be measured yet.
+
+**The condition for special attack**, all three mended. Over 180 days no more than 29 and 32 in a hundred of the aircraft sent at ships are lost (50 needed), and at most 52 and 48 in a hundred crews are green (60 needed).
+
+| | Lost on all missions, both services | Lost by the Navy alone, recorded: in combat, in operations |
+| --- | --- | --- |
+| July to December 1942 | 1,426; 1,505 | 1,130, 842 |
+| January to June 1943 | 2,343; 2,110 | 661, 1,169 |
+| July to December 1943 | 2,649; 2,289 | 1,246, 2,186 |
+| January to June 1944 | 2,853; 2,568 | 1,552, 3,025 |
+| July to December 1944 | 2,213; 2,777 | 1,802, 3,503 |
+
+The record is Interrogation Nav 50, Annex B, and has trainers in its operational losses. No record of the share of green crews was found. What stands in the way is that the rule counts every aircraft sent at any ship. Before these mends, from July 1943
+to the end of 1944, strikes on carriers lost 32 to 50 in a hundred, those on everything else mostly 5 to 30, and only one aircraft in five went at carriers.
+
+**The carrier benches.** Sizing strikes changed nothing in the first 30 seeds of 8 May or of Santa Cruz, not one figure, and 16 of the 30 at Midway. Over 120 seeds, before the air war's changes and after: Lexington sinks in 27 and 24 in a
+hundred, Yorktown at Midway 21 and 28, Enterprise at Santa Cruz 56 and 44. The last is not sizing, and 120 seeds don't settle whether it is chance.
 
 ### Small warships lost early (23 December 2026)
 
