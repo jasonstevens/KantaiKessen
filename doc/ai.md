@@ -470,6 +470,7 @@ Claude's calls but where a source is named:
   his aircraft's reach (an anchorage if there is no port). They go only in ships that carry men between ports and can't land them, the Liberty ship and the KPM steamer, so the
   troopships are left for the beach; such ships are sent for where the men have none. Japan's cargo ships carry none in the data, so for her this does nothing.
   - In history a division of Liberty ships was made up to bring the 106th Infantry to Saipan, for want of Navy transports; the 77th Division waited in Hawaii for Guam (Crowl, ch. III, XV).
+- **Every way goes round his coast guns** (`clearOfGuns`; `doc/simulation/logistics.md`, "Routed by danger").
 - **Empty troopships leave a port his aircraft reach by day**, though the way out is as long under them (`ferryGoes`): staying is no safer. Heavy ships believed near still hold them.
 - **Heavy ships for a landing held for want of them** (`gatherHeavies`). Where no port near has 30,000 tons of oil, one with 10,000 gets the ships its oil would fill twice. A port in
   reach of his aircraft will do where the side's own hold the air there (`heldFromTheAir`), as it does for carriers. The oil they need is reckoned for the way there, not there and back.

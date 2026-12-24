@@ -632,6 +632,15 @@ function cutShort(from: Position, route: readonly Position[], base: Position): {
   return { points, off: last }
 }
 
+/** Sets a force on the shortest way to a place, round the enemy's coast guns. Returns whether there is one. */
+export function sailShort(state: SimState, world: World, taskForce: TaskForce, to: Position): boolean {
+  const route = findRoute(world.mask, taskForce.position, to)
+  if (!route) return false
+  taskForce.route = clearOfGuns(state, world, taskForce.side, taskForce.position, route)
+  if (taskForce.route[0]) taskForce.heading = bearingDegrees(taskForce.position, taskForce.route[0])
+  return true
+}
+
 /** Sets a force on the safest way to a place, whatever the danger of it. Returns it, or undefined where there is none. */
 export function sailSafely(state: SimState, world: World, taskForce: TaskForce, to: Position, byLosses = true): Way | undefined {
   const way = safestWay(state, world, taskForce.side, taskForce.position, to, byLosses)
