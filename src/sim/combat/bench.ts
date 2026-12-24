@@ -1,4 +1,5 @@
 import type { SimTime } from '../core/clock.ts'
+import { shipRecord } from '../data/ships.ts'
 import { type SimState, type World, createState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import { detect } from '../detect/contacts.ts'
@@ -89,7 +90,7 @@ export function benchState(world: World, seed: number, time: SimTime, forces: Be
     taskForce.readyAt = force.surprised ? time + 1e9 : time
     state.taskForces.push(taskForce)
     for (const id of force.ships) {
-      if (!world.data.ships[id]) throw new Error(`The bench names a ship the data doesn't have: "${id}".`)
+      if (!shipRecord(world.data, id)) throw new Error(`The bench names a ship the data doesn't have: "${id}".`)
     }
     for (const id of force.ships) state.ships.push({ id, side: force.side, fuelTons: 1000, taskForceId: taskForce.id })
   }
