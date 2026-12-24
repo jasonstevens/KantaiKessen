@@ -5,7 +5,7 @@ import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidV
 import type { PlacedShips } from '../../sim/staffView.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherMarks, weatherOnSphere } from './layerDraw.ts'
+import { LAYER_COLOURS, contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherMarks, weatherOnSphere } from './layerDraw.ts'
 import type { Ring, RulerReading } from './layers.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
@@ -651,7 +651,8 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   context.lineTo(x, y + radius)
   context.lineTo(x - radius, y)
   context.closePath()
-  context.fillStyle = COLOURS.ownFill
+  // One of the player's lying with nothing ordered is filled amber (`doc/interface.md`, "Awaiting orders").
+  context.fillStyle = taskForce.awaitingOrders ? LAYER_COLOURS.amber : COLOURS.ownFill
   context.fill()
   context.stroke()
   if (selected) {

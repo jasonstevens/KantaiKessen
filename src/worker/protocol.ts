@@ -60,7 +60,8 @@ export type ToWorker =
   | { type: 'load'; requestId: number; name: string }
   /** Adds the war in a file to the saves, if it passes its checks; answered with the name it was given. */
   | { type: 'loadFile'; requestId: number; file: Blob }
-  | { type: 'new'; seed: number; side: Side; scenario: string; whatIfs: string[] }
+  /** `staffFleet`: the player's staff runs the fleet from the start ("Fleet operations"). */
+  | { type: 'new'; seed: number; side: Side; scenario: string; whatIfs: string[]; staffFleet?: boolean }
   | { type: 'save'; requestId: number; name: string }
   /** Makes a file of a save, or of the war as it is now under a name; answered with the file. */
   | { type: 'saveFile'; requestId: number; save: string }

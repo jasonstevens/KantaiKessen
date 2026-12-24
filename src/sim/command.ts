@@ -6,7 +6,7 @@ import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, str
 import { PATROL_FT } from './air/height.ts'
 import { holdStrike, planStrike } from './air/planStrike.ts'
 import { isHeld } from './air/readiness.ts'
-import { homeInfo, homeKey } from './air/squadrons.ts'
+import { flownByStaff, homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { armsFor } from './air/torpedoStock.ts'
 import { resume } from './air/wind.ts'
@@ -22,12 +22,14 @@ import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { orderPassage, patchedKnots } from './logistics/passage.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
-import { settleCargo, splitCargo } from './logistics/supply.ts'
 import { orderTakeOff } from './land/takeOff.ts'
+import { ordersAt, routeToBase } from './logistics/standOff.ts'
+import { OFF_BASE_NMI, settleCargo, splitCargo } from './logistics/supply.ts'
 import { UNLOADING_LABELS, hoursToUnload } from './logistics/unloading.ts'
 import { endBombardment, orderBombardment } from './combat/bombard.ts'
 import { setLandOrders } from './ai/ashore.ts'
 import { rulePlan } from './ai/plans.ts'
+import { sailHome } from './ai/theatre.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { decideDisabled, heldByDisabled } from './combat/disabled.ts'
@@ -93,7 +95,8 @@ export type Command =
   | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
   | { type: 'SetNextInTurn'; fleetId: number; next: { admiralId: string; name: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
-  | { type: 'SetRoute'; taskForceId: number; destination: Position }
+  /** `base`: sent to a base, and not to a point at sea; off an enemy's it stops short (`logistics/standOff.ts`), but for `rightIn`. */
+  | { type: 'SetRoute'; taskForceId: number; destination: Position; base?: string; rightIn?: true }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
   | { type: 'SetStaff'; what: keyof SimState['staff']; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
@@ -138,9 +141,12 @@ function findTaskForce(state: SimState, side: Side, id: number): TaskForce | und
  */
 export function applyCommand(state: SimState, world: World, side: Side, command: Command, by?: 'staff'): CommandResult {
   syncRebuilds(state, world)
+  const players = by !== 'staff' && side === state.human
+  const before = players ? whoRuns(state, side) : undefined
   const result = apply(state, world, side, command)
   if (result.ok) {
     if (by !== 'staff') state.log.push({ time: state.time, command })
+    if (before) airFollows(state, side, before)
     // A fleet whose commander this order took is held by the next man at once.
     settleFleets(state, world)
     // A force the player has given an order to is no longer one the war opened with and left alone (`doc/ai.md`).
@@ -150,6 +156,17 @@ export function applyCommand(state: SimState, world: World, side: Side, command:
     }
   }
   return result
+}
+
+/** Which of the side's ships at sea are in forces the staff runs. */
+function whoRuns(state: SimState, side: Side): Map<string, boolean> {
+  return new Map(state.taskForces.flatMap(taskForce => (taskForce.side === side ? taskForce.shipIds.map(id => [id, taskForce.staff === true] as const) : [])))
+}
+
+/** A force's aircraft go with it: ships the player's order gave to the staff fly under it, and those it took back are the player's to fly. */
+function airFollows(state: SimState, side: Side, before: ReadonlyMap<string, boolean>): void {
+  const changed = [...whoRuns(state, side)].filter(([id, staff]) => before.has(id) && before.get(id) !== staff)
+  for (const staff of [true, false]) flownByStaff(state, changed.flatMap(([id, now]) => (now === staff ? [id] : [])), staff)
 }
 
 /** An order that set a force's course or speed is warned of where it leaves the force without the fuel to get there. */
@@ -527,6 +544,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!taskForce) return refuse('No such task force.')
       const mission = command.mission
       if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
+      if (mission?.kind === 'retire') {
+        if (!state.bases.some(base => base.id === mission.base && base.side === side)) return refuse('That is not one of your bases.')
+        if (!findRoute(world.mask, taskForce.position, (world.data.bases[mission.base] as NonNullable<(typeof world.data.bases)[string]>).position)) return refuse('There is no way there by sea.')
+      }
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       delete taskForce.unloading
       delete taskForce.takingOff
@@ -541,7 +562,6 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         .map(base => ({ id: base.id, nmi: distanceNmi(taskForce.position, (world.data.bases[base.id] as NonNullable<(typeof world.data.bases)[string]>).position) }))
         .sort((a, b) => a.nmi - b.nmi)[0]?.id
       if (mission.kind === 'retire') {
-        if (!state.bases.some(base => base.id === mission.base && base.side === side)) return refuse('That is not one of your bases.')
         taskForce.mission = { kind: 'retire', base: mission.base }
       } else {
         if (!state.contacts.some(contact => contact.id === mission.contactId && contact.side === side)) return refuse('No such contact.')
@@ -555,6 +575,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete taskForce.unloading
       endBombardment(state, world, taskForce)
       delete taskForce.patrol
+      // It sails as it is told to, and doesn't lie where it is until the hour is up.
+      if (mission.kind === 'retire') sailHome(state, world, taskForce, mission.base)
       return { ok: true }
     }
     case 'SetNextInTurn':
@@ -583,7 +605,13 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       if (heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
-      const route = findRoute(world.mask, taskForce.position, command.destination)
+      if (command.base !== undefined && !world.data.bases[command.base]) return refuse('No such base.')
+      // Sent where it is to land or to bombard already, it goes on with that.
+      if (command.base !== undefined && ordersAt(taskForce, command.base)) {
+        if (taskForce.route.length === 0 && distanceNmi(taskForce.position, world.data.bases[command.base]!.position) > OFF_BASE_NMI) taskForce.route = routeToBase(state, world, taskForce, command.base, true) ?? []
+        return { ok: true }
+      }
+      const route = command.base === undefined ? findRoute(world.mask, taskForce.position, command.destination) : routeToBase(state, world, taskForce, command.base, command.rightIn === true)
       if (!route) return refuse('There is no way there by sea.')
       // A route from the admiral takes the force out of the staff's hands, and off whatever it was about.
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)

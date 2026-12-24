@@ -7,7 +7,7 @@ import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
 import { advance, tickSeconds } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import { type SideView, buildView, messageView } from '../sim/view.ts'
-import { createWar } from '../sim/war/scenario.ts'
+import { openWar } from './openWar.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
 import { type AlertSettings, alertAction, defaultAlertSettings } from './alerts.ts'
@@ -318,7 +318,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       if (!world) return
       let created: SimState
       try {
-        created = createWar(world, message.scenario, message.seed, message.whatIfs)
+        created = openWar(world, message)
       } catch (error) {
         console.error('The new war could not be opened:', error)
         post({ type: 'newWarFailed' })
@@ -329,7 +329,6 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       guard.clear()
       state = created
       side = message.side
-      state.human = side
       warName = undefined
       opened(undefined)
       settled()

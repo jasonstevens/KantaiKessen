@@ -48,6 +48,7 @@ import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
+import { standOffNmi } from './logistics/standOff.ts'
 import { OFF_BASE_NMI, dailyUse, homeUse, menOf, outputOf, roomOf, suppliesRoom, tradingSides } from './logistics/supply.ts'
 import { type BaseRoadView, type MarchView, type RoadView, type SiegeView, baseRoadsView, marchViews, roadViews, siegeView } from './marchView.ts'
 import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
@@ -567,6 +568,10 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   rangeNmi: number | undefined
   /** The side's own base it is close enough to enter, if any. */
   atBase: string | undefined
+  /** Lying with nothing to do and the player's to give it something: worked out here, and kept nowhere (`awaitsOrders`). */
+  awaitingOrders: boolean
+  /** How far off an enemy base it stops when it is sent to one, unless told to go right in; 0 where it goes right in of itself. */
+  standOffNmi: number
   /** The side's other task forces close enough to join. */
   alongside: number[]
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
@@ -592,6 +597,17 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   incoming?: { id: string; title: string; arrives: number }
   /** Its carriers and the wind, where it has a carrier afloat (`air/wind.ts`). */
   flightOps?: FlightOpsView
+}
+
+/**
+ * Whether a force of the player's lies stopped with nothing ordered. One the staff has, or takes by the next hour, is the
+ * staff's to mind; a ship adrift with nobody aboard can be given no orders; and one lying by a disabled ship is doing what
+ * was chosen for her, but for a tow, which is over once the route to her port is.
+ */
+export function awaitsOrders(state: SimState, taskForce: TaskForce): boolean {
+  if (taskForce.side !== state.human || taskForce.staff || (taskForce.opening && state.staff.operations && taskForce.submerged === undefined)) return false
+  if (taskForce.disabled && (taskForce.disabled.left !== undefined || (taskForce.disabled.choice !== undefined && taskForce.disabled.choice !== 'tow'))) return false
+  return taskForce.route.length === 0 && !taskForce.mission && !taskForce.patrol && !taskForce.landing && !taskForce.convoy && !taskForce.unloading && !taskForce.bombarding && !taskForce.rendezvous && !taskForce.sheltering && !taskForce.awaitingOil
 }
 
 /** How the wind serves a force's carriers: the wind over the deck now, what launching and landing want, and why a deck is held up. */
@@ -1303,6 +1319,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         maxSpeedKnots: Math.min(maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS, patchedKnots(state, world, taskForce)),
         rangeNmi: range,
         fuel: { ...outlook, ...(outlook.reaches === false && taskForce.speedKnots > 0 && { warning: describeShortfall(world.data, taskForce, outlook) }), ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
+        awaitingOrders: awaitsOrders(state, taskForce),
+        standOffNmi: standOffNmi(world, taskForce),
         oilerForce: isOilerForce(state, world.data, taskForce),
         atBase: state.bases.find(base => {
           const record = world.data.bases[base.id]

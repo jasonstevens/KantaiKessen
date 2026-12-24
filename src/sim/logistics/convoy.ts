@@ -2,6 +2,7 @@ import { patchedKnots, towsFromPort } from './passage.ts'
 import { fitShips, sparing } from '../ai/theatre.ts'
 import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
+import { staffTakes } from '../air/squadrons.ts'
 import { FAST_STORES_TONS, hasHold, liftOf } from '../data/lift.ts'
 import { holderNavy, portNow, recordNow } from '../data/ports.ts'
 import type { Base, ShipClass, ShipType, ShippingPractice } from '../data/schema.ts'
@@ -275,7 +276,7 @@ export function sailTo(world: World, taskForce: TaskForce, destination: Position
 }
 
 /** Ends a force's route where it first comes within so far of a place, rather than at the place itself. */
-export function stopShort(taskForce: TaskForce, of: Position, nmi: number): void {
+export function stopShort(taskForce: Pick<TaskForce, 'position' | 'route'>, of: Position, nmi: number): void {
   let from = taskForce.position
   for (const [index, to] of taskForce.route.entries()) {
     if (distanceNmi(from, of) > nmi) {
@@ -435,7 +436,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         })
         if (typeof taskForce === 'string') continue
         taskForce.convoy = { from: best.from.id, to: to.id }
-        taskForce.staff = true
+        staffTakes(state, taskForce)
         taskForce.route = best.way.route.map(point => ({ ...point }))
         delete to.convoyWaits
         sent += Math.max(lift.ships, best.practice.shipsPerSailing.most)

@@ -369,6 +369,13 @@ function whyNot(state: SimState, world: World, force: TaskForce, hull: ShipState
   return choice === 'scuttle' && meansFor(state, world, force, hull) === undefined ? NO_MEANS : undefined
 }
 
+/** The ships that lay by a disabled ship under her name take one of their own; a force that lay by one of its own keeps its name. */
+function ownName(world: World, force: TaskForce, hullId: string): void {
+  const [first] = force.shipIds
+  if (first === undefined || force.name !== `${nameOf(world, hullId)}, disabled`) return
+  force.name = force.shipIds.length === 1 ? nameOf(world, first) : `${nameOf(world, first)} and ${force.shipIds.length - 1} more`
+}
+
 /** The nobody-aboard hulk is left: the ships by her go, and she is a force of her own that nobody can give orders to. */
 function castAdrift(state: SimState, world: World, force: TaskForce, hull: ShipState, asked: DisabledShip): void {
   const damage = hull.damage as ShipDamage
@@ -385,14 +392,12 @@ function castAdrift(state: SimState, world: World, force: TaskForce, hull: ShipS
   const others = force.shipIds.filter(id => id !== hull.id)
   const adrift = `${nameOf(world, hull.id)}, adrift`
   if (others.length > 0) {
-    // The ships that lay by her under her name take one of their own; a force that lay by one of its own keeps its name.
-    const named = force.name === `${nameOf(world, hull.id)}, disabled`
     force.shipIds = others
     const alone = newTaskForce(state, world, force.side, adrift, shipPosition(state, hull) ?? force.position, force.heading, [hull])
     splitCargo(state, world.data, force, alone)
     divideWork(state, world, force, alone)
     if (force.staff) alone.staff = true
-    if (named) force.name = others.length === 1 ? nameOf(world, others[0]!) : `${nameOf(world, others[0]!)} and ${others.length - 1} more`
+    ownName(world, force, hull.id)
     alone.speedKnots = 0
     alone.outOfFuel = false
     if (force.staff) bringHome(state, world, force)
@@ -512,6 +517,8 @@ function leaveBehind(state: SimState, world: World, taskForce: TaskForce, hull: 
     }
     force = newTaskForce(state, world, taskForce.side, `${name}, disabled`, position, taskForce.heading, leaving)
     if (taskForce.staff) force.staff = true
+    // Parted by the game and not by an order of the player's: the staff may take them, where it runs the fleet.
+    else if (force.side === state.human) force.opening = true
     splitCargo(state, world.data, taskForce, force)
     divideWork(state, world, taskForce, force)
   } else {
@@ -585,6 +592,7 @@ function settle(state: SimState, world: World, force: TaskForce): void {
   delete force.disabled
   force.tows = force.tows?.filter(tow => tow.shipId !== towed)
   if (force.tows?.length === 0) delete force.tows
+  if (towed !== undefined) ownName(world, force, towed)
   if (force.shipIds.length > 0 && force.staff) bringHome(state, world, force)
 }
 
