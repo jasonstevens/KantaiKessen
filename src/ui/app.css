@@ -4158,6 +4158,19 @@ button:focus-visible {
   /* Five figures and the browser's own arrows beside them. */
   width: 6em;
 }
+/* When a flight is ready, away and back, on a line of its own under its words. */
+.air-when {
+  display: block;
+  color: var(--pressed-ink);
+}
+
+/* When the deck is next free: two lines kept, from ship to ship. */
+.air-deck-line {
+  margin: 2px 0 0;
+  min-height: 2.6em;
+  font-size: 12px;
+}
+
 .air-flights-none {
   font-size: 12px;
 }

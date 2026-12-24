@@ -1,6 +1,8 @@
+import { formatTime } from '../../sim/core/clock.ts'
 import type { Estimate } from '../../sim/detect/messages.ts'
 import type { ContactLevel } from '../../sim/detect/sighting.ts'
 import type { ContactView, MessageView } from '../../sim/view.ts'
+import { formatBearing, formatNmi } from '../format.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 
 /** One per line, in name order. */
@@ -30,8 +32,17 @@ function shipName(message: MessageView): string {
   return `${prefix} ${message.shipName ?? 'A ship'}`.trim()
 }
 
+/** A raid as the watch reports it: how many, where, who found it, when it would be overhead and what is up to meet it. */
+function raidWords(message: MessageView, raid: NonNullable<MessageView['raid']>): string {
+  const watcher = message.taskForceName ?? message.baseName ?? 'a lookout'
+  const seen = message.by === 'radar' ? `found by radar from ${watcher}` : `seen from ${watcher}`
+  const overhead = raid.overheadAt === undefined ? '' : ` Overhead about ${formatTime(raid.overheadAt).split(', ')[1] ?? ''}.`
+  const aloft = raid.fighters === 0 ? 'No fighters aloft to meet them.' : `${raid.fighters.toLocaleString('en-GB')} ${raid.fighters === 1 ? 'fighter' : 'fighters'} aloft to meet them.`
+  return `Air raid coming in: about ${message.aircraft ?? 1} aircraft, ${formatNmi(raid.nmi)} off, bearing ${formatBearing(raid.bearing)}, ${seen}.${overhead} ${aloft}`
+}
+
 /** A message as the log shows it. Many of its details are sentences already, so a stop is not put after a stop. */
-export const describeMessage = (message: MessageView): string => wordsOf(message).replace(/(?<!\.)\.\.(?!\.)/g, '.')
+export const describeMessage = (message: MessageView): string => (message.kind === 'airRaidDetected' && message.raid ? raidWords(message, message.raid) : wordsOf(message)).replace(/(?<!\.)\.\.(?!\.)/g, '.')
 
 function wordsOf(message: MessageView): string {
   const estimate = message.estimate ? describeEstimate(message.estimate) : 'ships'

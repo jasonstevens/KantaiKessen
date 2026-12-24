@@ -384,6 +384,8 @@ finds one row; the keys never move as they are pressed; 179 rows scroll without 
 
 ## 7. Carrier battle timings (C8, C9, C10, C13, C21)
 
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the flights of an abandoned carrier, which go with the simulation's faults.
+
 **Causes.** `deckOutUntil`, `phaseEnds` and `deckSeconds` are in the simulation and not in the view. A raid's card
 names `foundBy` (`src/sim/air/direction.ts:112`), the nearest watcher, as though the target. `strikeBelow`
 (`src/sim/air/flights.ts:308`) is called only when a surface action opens (`convoy.ts:228`), never on abandoning.

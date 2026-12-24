@@ -3,6 +3,7 @@ import { DECK_STATES, type DeckLoad, type DeckState, type DeckView, type ShipVie
 import { ShipPicture, pictureHeight, pictureUnit } from '../symbols/ShipPicture.tsx'
 import { ROLE_SHAPES, RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { DECK_STATE_LABELS, PHASE_LABELS, ROLE_COLOURS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+import { clockAbout, deckLine } from './airWhen.ts'
 import { formatDuration } from '../format.ts'
 import { tip, tipIf } from '../help/tip.ts'
 
@@ -60,7 +61,7 @@ export function loadLines(loads: readonly DeckLoad[], time: number): { key: numb
     const what = load.load === 'land' ? 'a target on land' : 'ships'
     const changing = load.changedAt === undefined ? undefined : `changing its load for ${what}, ${formatDuration(load.changedAt - time)} left`
     if (load.held) return { key: load.flightId, text: `Held: ${count}, ${changing ?? `armed for ${what}`}` }
-    return { key: load.flightId, text: `${ORDINALS[nth++] ?? `${nth}th`} deckload: ${count}, ${changing ?? PHASE_LABELS[load.phase]}` }
+    return { key: load.flightId, text: `${ORDINALS[nth++] ?? `${nth}th`} deckload: ${count}, ${changing ?? PHASE_LABELS[load.phase]}${load.away === undefined ? '' : `, away by ${clockAbout(load.away, time)}`}` }
   })
 }
 
@@ -105,6 +106,7 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
     <section className="flight-deck" aria-label="Flight deck">
       <h3>Flight deck</h3>
       {deck.cannot && <p className="warning">{deck.cannot}</p>}
+      {deck.next && <p className="hint air-deck-line">{deckLine(deck.next, time)}</p>}
       <div className="deck-drawing" style={{ width: WIDTH, height: below + HANGAR }}>
         <div className={clear ? 'deck-ship clear' : 'deck-ship'} style={{ top: SKY }} {...tipIf(clear ? 'Her deck is clear' : undefined)}><ShipPicture ship={ship} time={time} width={WIDTH} bare /></div>
         <svg viewBox={`0 0 ${WIDTH} ${below + HANGAR}`} width={WIDTH} height={below + HANGAR} role="img" aria-label="The flight deck and hangar from above, bow to the right">

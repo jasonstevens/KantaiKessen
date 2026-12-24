@@ -3,12 +3,14 @@ import { TargetMark, TargetPlot } from './TargetPlot.tsx'
 import { type BasePart, PART_LABELS, escortLine, fillSend, judgeTarget, seenText, sendPace, shortfall, strikeReach, strikeSquadrons, strikeTargets, typeCode } from './strikeTargets.ts'
 import { AirTransfer, canTransfer } from './AirTransfer.tsx'
 import type { Command } from '../../sim/command.ts'
+import type { FlightTimes } from '../../sim/air/flightTimes.ts'
 import { PATROL_FT } from '../../sim/air/height.ts'
 import type { Home } from '../../sim/air/types.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView, TaskForceView } from '../../sim/view.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatBearing, formatNmi } from '../format.ts'
+import { deckLine, whenLine } from './airWhen.ts'
 import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
 import { RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
@@ -76,22 +78,23 @@ const DRAWN = 120
 const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`)
 
 /** Flights that read the same in the list: one line for a search's aircraft, not one each. */
-function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined; watchable: boolean }[] {
-  const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
+function flightLines(flights: readonly FlightView[], time: number): { key: string; text: string; when: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined; watchable: boolean }[] {
+  const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView; times: FlightTimes[] }>()
   for (const flight of flights) {
     const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'airfield' || !flight.target.what ? '' : flight.target.what === 'ships' ? ' harbour' : `'s ${flight.target.what}`}`}` : flight.held ? '' : flight.mission === 'strike' ? ' on a reported position' : ''
     // A carrier's strike goes a deckload at a time, each a flight of its own.
     const load = flight.deckload !== undefined && flights.some(other => other !== flight && other.deckload !== undefined && other.deckload !== flight.deckload && other.mission === flight.mission && keyOf(other.home) === keyOf(flight.home)) ? `, deckload ${flight.deckload + 1}` : ''
     const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${flight.held}|${flight.changing}|${target}${load}`
     const verb = flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' ? 'Cancel' as const : flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation' ? 'Recall' as const : undefined
-    const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
+    const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight, times: [] }
+    if (flight.times) line.times.push(flight.times)
     line.ids.push(flight.id)
     line.aircraft += flight.aircraft
     const state = flight.held ? `held armed for ${flight.load === 'land' ? 'a target on land' : 'ships'}` : flight.changing ? `changing its load for ${flight.load === 'land' ? 'bombs' : 'ships'}` : waits(flight, flights) ? 'waiting for the rest' : PHASE_LABELS[flight.phase]
     line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}${load}, ${line.aircraft} aircraft, ${state}${flight.staff ? ' (staff)' : ''}`
     lines.set(key, line)
   }
-  return [...lines.values()].map(({ key, text, ids, verb, flight }) => ({ key, text, ids, verb, watchable: watchable(flight) }))
+  return [...lines.values()].map(({ key, text, ids, verb, flight, times }) => ({ key, text, when: whenLine(times, time), ids, verb, watchable: watchable(flight) }))
 }
 
 /** Formed up, and circling until the rest of its wave has. */
@@ -298,11 +301,12 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             })()}
           </div>
         )}
+        {order?.next && <p className="hint air-deck-line">{deckLine(order.next, time)}</p>}
         {ours.length === 0 && <p className="hint air-flights-none">Nothing is flying or being readied.</p>}
         <ul className="air-flights">
-          {flightLines(ours).map(line => (
+          {flightLines(ours, time).map(line => (
             <li key={line.key}>
-              <span>{line.text}</span>
+              <span>{line.text}{line.when && <span className="air-when">{line.when}</span>}</span>
               {line.watchable && onWatch && <button type="button" aria-pressed={line.ids.includes(watching ?? -1)} onClick={() => onWatch(line.ids[0]!)}>Watch</button>}
               {line.verb && <button type="button" onClick={() => line.ids.forEach(flightId => onCommand({ type: 'CancelFlight', flightId }))}>{line.verb}</button>}
             </li>

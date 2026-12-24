@@ -1652,3 +1652,12 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 - **"Save game" offers the name last used**, the one the war was saved or loaded under (an autosave's, the save it came
   from), selected so that typing replaces it; it still asks before it replaces a save. Escape closes it and "Load game",
   and nothing open under them.
+- **A flight's times** (`src/sim/air/flightTimes.ts`): under its words in "Air operations", "ready about 05:40 · away by
+  05:50 · back about 09:10", those still to come, to the nearest five minutes. They are what its own air officers would
+  reckon, from the deck's pace, what is waiting for the deck and the plan given; nothing in the war is decided by them. A
+  strike hunting an empty sea, a scout holding a contact and what is held armed have no time to come back.
+- **The deck's line**, there and under "Flight deck": clear or in use and until about when, and when fighters ordered up
+  now would go, at first light if it is dark; of a holed deck, when it should work again.
+- **A raid's card** says who found it, not as though it were going there, then "Overhead about 00:32" and the fighters
+  aloft there. The time is of its distance and the speed it is plotted at, to ten knots, and is left out where its course
+  is more than 30 degrees off who found it (Claude's figure). Where it was sent is never told.
