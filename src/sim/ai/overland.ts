@@ -119,9 +119,12 @@ function orderMarch(state: SimState, world: World, side: Side, from: BaseState, 
   return true
 }
 
-/** Where a formation's next move by its side's plan takes it, if that is due within a time from now. Where it was to be before now is behind it. */
-function nextStation(state: SimState, world: World, unitId: string, within: number): string | undefined {
-  return world.data.groundUnits[unitId]?.stations.find(station => timeOfDate(station.from) > state.time && timeOfDate(station.from) <= state.time + within)?.base
+/**
+ * Where a formation's next move by its side's plan takes it from the base it is at, if that is due within a time from now. Where it was
+ * to be before now is behind it, and so is the base it is at, where it came there before its day.
+ */
+function nextStation(state: SimState, world: World, unitId: string, within: number, from?: string): string | undefined {
+  return world.data.groundUnits[unitId]?.stations.find(station => station.base !== from && timeOfDate(station.from) > state.time && timeOfDate(station.from) <= state.time + within)?.base
 }
 
 /**
@@ -130,8 +133,8 @@ function nextStation(state: SimState, world: World, unitId: string, within: numb
  * hold what it took.
  */
 export function wantedElsewhere(state: SimState, world: World, from: BaseState, unitId: string, target: string): boolean {
-  const next = nextStation(state, world, unitId, PLANNED_SECONDS)
-  return next !== undefined && next !== from.id && !beyond(state, world, from.side, target).has(next)
+  const next = nextStation(state, world, unitId, PLANNED_SECONDS, from.id)
+  return next !== undefined && !beyond(state, world, from.side, target).has(next)
 }
 
 /** The enemy's bases that roads lead on to from an aim, that one among them. */
@@ -158,8 +161,8 @@ function guardFor(state: SimState, world: World, side: Side, from: BaseState, ot
 function pick(state: SimState, world: World, base: BaseState, chain: ReadonlySet<string>, wanted: number, guard = 0, due: (each: Troops) => boolean = () => false): { unitIds: string[]; strength: number; rear: number } | undefined {
   const keep = Math.max(Math.ceil(keptAt(state, world, base)), GUARD_MEN)
   const planned = (each: Troops): boolean | undefined => {
-    const next = nextStation(state, world, each.unitId, PLANNED_SECONDS)
-    return next === undefined || next === base.id ? undefined : chain.has(next)
+    const next = nextStation(state, world, each.unitId, PLANNED_SECONDS, base.id)
+    return next === undefined ? undefined : chain.has(next)
   }
   const able = base.garrison.filter(each => planned(each) !== false).sort((a, b) => Number(planned(b) === true) - Number(planned(a) === true) || b.men - a.men || a.unitId.localeCompare(b.unitId))
   const going: Troops[] = []

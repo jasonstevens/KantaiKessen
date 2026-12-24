@@ -119,7 +119,8 @@ export function hourOfRefits(state: SimState, world: World): void {
     if (ship.sunk) continue
     if (ship.refitting && ship.elsewhere) delete ship.refitting
     if (ship.refitting && ship.refitting.until <= state.time) finishRefit(state, world, ship)
-    if (ship.refitDeferred || !atYard(state, data, ship)) continue
+    // Nor is one being patched to go on elsewhere, or waiting to (`passage.ts`).
+    if (ship.refitDeferred || ship.passage || ship.damage?.patched !== undefined || !atYard(state, data, ship)) continue
     const due = refitDue(state, data, ship)
     if (due) startRefit(state, data, ship, due)
   }

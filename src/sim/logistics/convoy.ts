@@ -1,3 +1,4 @@
+import { patchedKnots, towsFromPort } from './passage.ts'
 import { fitShips, sparing } from '../ai/theatre.ts'
 import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
@@ -64,6 +65,7 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
   for (const ship of ships) {
     // A refit put off is put off until she sails from port (`refit.ts`).
     if (ship.base !== undefined) delete ship.refitDeferred
+    delete ship.staysInYard
     delete ship.base
     delete ship.berth
     delete ship.settled
@@ -112,6 +114,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (ships.some(ship => ship.base !== baseId || ship.side !== side)) return 'Those ships are not all at that base.'
   if (ships.some(ship => ship.laidUp)) return 'A ship that is laid up cannot sail.'
   if (ships.some(ship => !classOf(world.data, ship.id))) return 'Those ships are not all known.'
+  const tows = towsFromPort(world, ships)
+  if (typeof tows === 'string') return tows
   const merchants = Object.entries(loading.merchants ?? {}).filter(([, count]) => count > 0)
   for (const [classId, count] of merchants) {
     if (!Number.isInteger(count) || count > (base.shipping[classId] ?? 0)) return 'There are not that many merchant ships of that class there.'
@@ -141,6 +145,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (all.length > ships.length) state.ships = [...state.ships, ...all.slice(ships.length)]
   for (const [classId, count] of merchants) base.shipping[classId] = (base.shipping[classId] ?? 0) - count
   const taskForce = newTaskForce(state, world, side, name.trim(), record.position, 0, all)
+  if (tows.length > 0) taskForce.tows = tows
+  taskForce.speedKnots = Math.min(taskForce.speedKnots, patchedKnots(state, world, taskForce), ...tows.map(tow => tow.speedKnots))
   if (taskForce.submerged === undefined) shipCalled(state, base, side)
   const oilTons = Math.min(want.oilTons, capacity.oilTons, base.oilTons)
   const suppliesTons = Math.min(want.suppliesTons, capacity.suppliesTons, base.suppliesTons)

@@ -61,10 +61,12 @@
   },
   "crew": 80,
   "carries": {
-    "cargoTons": 10800
+    "cargoTons": 10800,
+    "troops": 900
   },
   "sources": [
-    "Wikipedia, \"Liberty ship\" (read 22 December 2026): 441 ft 6 in by 56 ft 10.75 in, 27 ft 9.25 in; 14,245 tons; 10,865 tons deadweight; two boilers, 2,500 hp; 11 to 11.5 knots; 20,000 nmi; 38 to 62 merchant seamen and 21 to 40 naval gunners."
+    "Wikipedia, \"Liberty ship\" (read 22 December 2026): 441 ft 6 in by 56 ft 10.75 in, 27 ft 9.25 in; 14,245 tons; 10,865 tons deadweight; two boilers, 2,500 hp; 11 to 11.5 knots; 20,000 nmi; 38 to 62 merchant seamen and 21 to 40 naval gunners.",
+    "J. Bykofsky and H. Larson, The Transportation Corps: Operations Overseas (1957; archive.org/details/CMHPub10-21-nsia, read 24 December 2026), p. 450: from the fall of 1942 Liberty ships in the Southwest Pacific were made into troopships overnight, and \"normally, each ship carried 900 troops\"."
   ],
   "notes": "The EC2-S-C1 emergency cargo ship, built to one design. UNSURE, not found: the oil, the speed the endurance is given for and the guns, which varied. UNSURE, not found: the boiler and engine rooms."
 }

@@ -8,6 +8,7 @@ import type { Craft, CraftKind, ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { newTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
+import { leavesAsSheIs, steams } from '../logistics/passage.ts'
 import { OFF_BASE_NMI, STARVING, addTroops, menOf, stockRoom, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, FlotillaState, SimState, Troops, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -106,7 +107,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   const away = []
   for (const ship of state.ships) {
     if (ship.base !== base.id || ship.side !== from || ship.sunk || ship.elsewhere) continue
-    if (ship.laidUp || ship.fuelTons <= 0) sinkShip({ state, world }, ship, `Scuttled at ${name}`)
+    if (ship.fuelTons <= 0 || (ship.laidUp && !leavesAsSheIs(state, world, ship)) || (ship.damage && !steams(world, ship))) sinkShip({ state, world }, ship, `Scuttled at ${name}`)
     else away.push(ship)
   }
   if (away.length > 0) {

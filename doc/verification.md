@@ -2038,6 +2038,29 @@ What still departs from the record:
   35 fields wait for builders. The cause is not traced.
 - **The recorded fights** that come out wrong are Okinawa (never ends), Biak and Betio (too long), and Noemfoor and Tarakan
   (too short): `bases-design.md`, 4.11.
+### Troopships, raids and screens (24 December 2026)
+
+Whole wars to the end of 1944 with both staffs, before (main at `0d9b520e`) and after on the same merged code: June 1942, seeds 1 to 3, and December 1941, seed 1. The rules are in `doc/ai.md`; the ships in `doc/data/sources.md`.
+
+| | June 1 | June 2 | June 3 | December 1 | All |
+| --- | --- | --- | --- | --- | --- |
+| Allied bases due by then, 42: taken, before / after | 26 / 24 | 32 / 33 | 31 / 35 | 31 / 28 | 120 / 120 |
+| Still held at the end | 17 / 6 | 30 / 32 | 31 / 31 | 31 / 27 | 109 / 96 |
+| Median days late | 5 / 92 | 46 / 11 | 16 / 15 | 8 / 51 | |
+| Allied fleet and light carriers lost | 10 / 8 | 9 / 5 | 5 / 4 | 7 / 10 | 31 / 27 |
+| Japanese | 3 / 4 | 3 / 5 | 4 / 7 | 8 / 2 | 18 / 18 |
+| Allied carrier raids | 21 / 11 | 25 / 16 | 31 / 23 | 33 / 14 | 110 / 64 |
+
+- **One seed says nothing here.** The same war with the last raid's lesson fading from the first day, not after 60, and nothing else changed, took 27 and held 25 where it now took 24 and held 6.
+  In the first June war islands change hands again and again in 1944, before and after.
+- **The landings are no better for the troopships.** By the record there are fewer attack transports in 1943 and 1944 than the data had, and what was added carries men between ports only.
+- **Empty troopships** went with an escort in 1,083 of 2,550 forces, never before; 106 of their ships were sunk for 133. The rest left ports with no destroyer or escort to spare.
+- **The screens are thicker and the submarines sink as many.** Allied carriers that sailed with fewer than six destroyers: 561 of 1,757 before, 237 of 1,356 after. Those torpedoed by submarines alone, with
+  no bomb in them: 23 before (13 with fewer than six destroyers, 5 with six or more, 5 sunk at once), 21 after (4, 13 and 4). That is 1.3 for each hundred sailings, then 1.5. Many are within 50 miles of
+  the port they are coming home to, Nouméa above all. So the thin screen was not the cause; how often a boat gets through a screen is. Nothing in the submarine war has been changed.
+- **The 33rd Division and Rangoon.** At Bangkok on 7 January 1942 and due there on the 10th, its next place by the plan was Bangkok itself, so nothing kept it from the landing on Manila Bay the next day.
+  It was not the exception for a base being fought for. In the December war Rangoon falls on 13 March; before, on 23 May (8 March in history).
+
 ### Bases that grow (23 and 24 December 2026)
 
 June 1942, seeds 1 to 3, to 31 December 1944. **Before**: main at `88d97776`. **A**: the same with the bases that grow, before two merges of main
@@ -2512,9 +2535,79 @@ Allied and Japanese warships lost, before (main with Japan's home trade, f7e72af
   seen south of Oahu. They find what is nearest the aim: Thresher and Litchfield, coming in. Nagumo flew no such strike, but had turned for home (from memory).
 - *Standing by.* The consorts of a manned ship that can't be towed wait up to 24 hours (3 with enemy ships near) and are not told of aircraft: `staffChoice` (`combat/disabled.ts`) looks for ships alone.
 
-**Recommended, not built:** a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
+**Recommended, and the first three built since** ("Patched for passage", below): a ship that can steam patched up and sent on from a threatened port, as Marblehead was, her worst leaks stopped at Tjilatjap and at sea again nine days after she was hit (Wikipedia, "USS Marblehead (CL-12)"), and not scuttled when it falls; ships ordered out before it does;
 where a crippled ship's force has been attacked from the air by day, one destroyer left by her and an hour's wait, not 24; Kido Butai on its way home after the first day, striking carriers only;
 convoys weighed again at sea; opening forces and escorts weighed as others are; Prince of Wales in the damage model, who is left afloat by four to six torpedoes as often as not (four or so sank her; "Torpedoes on large ships" above).
+
+### Patched for passage (24 December 2026)
+
+The first three recommendations above, built: a damaged ship patched and sent on, how long a cripple is stood by under his aircraft, and Kido Butai on its way home. The user approved
+them on 24 December 2026. The rules: `simulation/logistics.md`, "Patched for passage"; `simulation/damage.md`, "Ships disabled"; `ai.md`, "Damaged ships sent on". The hours and days in them are
+Claude's judgement, set beside the record here. Each case is from Wikipedia's article on the ship (W) or combinedfleet.com's record of her movements (CF), opened 24 December 2026.
+
+**What was done with damaged ships**
+
+| Ship | Where, and how badly | Patch | Then |
+| --- | --- | --- | --- |
+| Marblehead (W) | Tjilatjap, hit 4 February 1942 | Sailed the 13th, worst leaks stopped, steering by her engines | Trincomalee in 8 days, Simonstown 24 March, New York 4 May |
+| Seadragon (W) | Cavite, bombed 10 December 1941 | Temporary repairs by a tender and a salvage ship; sailed the night of the 15th, a destroyer with her | Soerabaja, more repairs, out on patrol on the 30th |
+| Peary (W) | Cavite, bombed 10 December 1941 | At sea by the 26th | South, lying up by day; at Darwin by the New Year |
+| New Orleans (W) | Tulagi, bow gone, 1 December 1942 | 11 days: a bow of logs | Sydney in 12 days, Puget Sound from 7 March |
+| Portland (W) | Tulagi, 14 November 1942 | None to speak of | Towed to Sydney by the 30th, two ships with her |
+| San Francisco (W) | Espiritu Santo, shell holes, 14 November 1942 | 4 days | San Francisco on 11 December |
+| Pensacola (W) | Tulagi, then Espiritu Santo from 6 December 1942 | About 5 days, then a month alongside | Left 7 January, Pearl Harbor the 27th |
+| Shokaku (CF) | Truk, bombed at Santa Cruz | 5 days, by the repair ship Akashi | |
+| Chikuma, Ikazuchi, Taiyo (CF) | Truk, by bombs, gunfire and a torpedo | 3, 5 and 5 days, by Akashi | |
+| Amatsukaze, Asagumo (CF) | Truk, by gunfire | 27 and 38 days, by Akashi | |
+| Harusame, Hatsukaze, Aoba (CF) | Truk, two torpedoed, Aoba bombed and burnt | 86, 65 and 91 days, by Akashi; a false bow for Harusame | |
+| Agano (CF, W) | Rabaul, 11 November 1943 | A day, by her own men | Torpedoed on the way; three months at Truk; sunk going home |
+| Kumano (CF, W) | Manila, bow torn and boilers flooded, 28 October 1944 | 7 days: 15 knots on trial | Sailed in convoy 4 November, torpedoed the 6th, towed in to Santa Cruz (Luzon), sunk there by aircraft the 25th |
+| Michishio (W) | Shortland, November 1942 | Couldn't be mended there | Towed to Rabaul and Truk, home by 17 March |
+
+- *Left behind.* Sealion was sunk at her wharf at Cavite and blown up; Bittern was too badly hurt to move. Stewart had fallen off the blocks in dock at Soerabaja and was demolished there with the dock;
+  Banckert and Witte de With, bombed, were scuttled there in March 1942 (all W).
+- *Standing by.* The Hiei's destroyers stayed with her from dawn on 13 November 1942 through some seventy sorties, till she was given up at 15:30 (CF). The Langley was hit at 11:40, left at 13:58 and fired on by her
+  destroyers from 14:29. Two destroyers lay by the Mikuma, and one was hit there. The Princeton, hit about 10:00, had a destroyer and cruisers by her till she was torpedoed by her own side from 17:06. The Mutsuki was sunk by bombers beside a crippled
+  transport, and the Natsugumo by dive bombers when she went to help the Murakumo. The Umikaze, wrecked by B-17s, was towed in to Rabaul by the Asashio (all W).
+- *Nagumo* turned for home over his losses in the second wave, what the Americans might have left to strike him with, and the hours it would take to go again (W, "Attack on Pearl Harbor").
+
+**The patch in the model**, days at an anchorage and with a fleet base's or a repair ship's help: New Orleans 12 and 9 (11 in the record), Pensacola 8 and 6 (about 5), Portland 14 and 11 (went sooner, in tow),
+Shokaku 5 and 4 (5). San Francisco misses: 10 to 12, and 8 to 10, for the 4 she had, since the damage model wrecks more of her. Truk's long stays are not reproduced: Akashi did there much of what a yard would.
+
+**The wars before and after.** Fought on the code with bases that grow and shafts thrown (24 December 2026), without these rules and with them. December, seeds 1 to 6, 90 days each; June 1942, seeds 1 to 8, 150 days each. Warships, submarines among them.
+
+| | December before | after | June before | after |
+| --- | --- | --- | --- | --- |
+| Allied warships lost | 204 | 179 | 66 | 53 |
+| Japanese | 99 | 105 | 95 | 76 |
+| Scuttled as a port fell, Allied and Japanese | 89 and 0 | 42 and 0 | 0 and 1 | 0 and 0 |
+| Patched, Allied and Japanese | | 254 and 132 | | 102 and 50 |
+| Sailed | | 218 and 128 | | 98 and 47 |
+| Came in to a port, not always the one meant | | 190 and 120 | | 91 and 46 |
+| Lost on the way | | 22 and 3 | | 5 and 1 |
+| Hours cripples were stood by | 3,513 | 3,354 | 4,893 | 4,139 |
+| Lost standing by | 1 | 3 | 7 | 2 |
+
+Both sides together, war by war:
+
+| Seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | All |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| December before | 54 | 43 | 56 | 50 | 55 | 45 | | | 303 |
+| after | 37 | 40 | 56 | 46 | 54 | 51 | | | 284 |
+| June before | 13 | 19 | 26 | 13 | 19 | 17 | 27 | 27 | 161 |
+| after | 12 | 26 | 16 | 12 | 19 | 14 | 12 | 18 | 129 |
+
+- *June is no worse.* Three wars on the earlier code had shown 64 lost for 47. Over eight that isn't so. One war differs from the next by up to 14, so three can't tell, and the fall from 161 to 129 isn't firm either. The staff never counts a patched ship
+  fit for an operation (`fitShips`). As June was no worse, the rules were not switched off one by one.
+- *Still scuttled in port: 42.* Many are at ports the enemy came to by sea: the staff takes a port for falling only once he is ashore or has a road to it, and the patch takes longer than the port does. How many were scuttled so in the war was not counted.
+- *Tried and taken out: the next port.* A port within 200 miles of one he had taken was taken for the next, and its damaged ships sent off by any way there was. Scuttled in port fell from 42 to 17, but 35 Allied ships were lost on the way for 22, mostly bombed making for Surabaya,
+  and the Allies lost 199 warships in all for 179. The sign was judgement: no record was found of what told a staff which port was next.
+- *Shorter waits don't save consorts, and couldn't.* On the earlier code 9 were lost standing by before and 12 after. The 12 traced one by one: seven by guns within four miles of Bataan, Corregidor or Midway, one by gunfire 23 miles off Singapore, three by bombs
+  (Kortenaer, Stewart, Piet Hein) and Aylwin, who foundered with no hit in that wait. They went in the first hours beside the cripple, before a rule about how long to stay could send them off. The 9 before were
+  much the same: seven by guns close under a shore, two by torpedoes. The rule cuts the hours and is kept for the record it rests on, not for ships saved. What would save them is not lying by a cripple under his coast guns: not built.
+- *First tries that were wrong.* Small cripples given up after two hours in any case were scuttled when they would have got under way (42 in four wars, for 16; now 17). Weighed as any passage is, no ship
+  ever left a port under his aircraft, and with none but such ports in reach none left one that was falling.
+- The damage cases are the same to the shell. The air benches, 10 seeds, lose the same carriers; who finishes a cripple differs, with two destroyers by her. Processor time: December 3,248 s before, 3,043 after; June 4,212 and 4,347.
 
 ### Earlier findings
 

@@ -6,6 +6,7 @@ import { lookFound } from '../intel/looks.ts'
 import { foughtFor } from '../land/targets.ts'
 import { dangerAt } from '../logistics/routing.ts'
 import type { SimState, World } from '../state.ts'
+import { OFF_BASE_NMI } from '../logistics/supply.ts'
 import { objectivesOfShip, reportedObjectiveWeight } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
@@ -280,11 +281,30 @@ function strikeScore(state: SimState, info: HomeInfo, objectives: ReturnType<typ
   return (worth(contact) * ((contact.speedKnots ?? Infinity) <= LYING_KNOTS ? LYING_SHARE : 1)) / ((100 + nmi) * nearer)
 }
 
+/**
+ * A carrier force bound home has done what it came for, and its commander isn't looking for more: he strikes at carriers,
+ * which could follow him, and at ships near enough to come up with him (judgement). Nagumo, his strikes on Pearl Harbor
+ * landed on, turned for home for fear of what might be left to strike him, and flew nothing at the ships still at sea.
+ */
+const COMES_UP_NMI = 150
+
+function boundHome(state: SimState, world: World, taskForce: TaskForce | undefined): boolean {
+  if (!taskForce) return false
+  // Turned aside to meet its oilers, it is still on its way to where it was going.
+  const { mission, destination } = taskForce.rendezvous?.previous ?? { mission: taskForce.mission, destination: taskForce.route.at(-1) }
+  if (mission) return mission.kind === 'retire'
+  // One at sea as the war opens, still on the way it was found on.
+  const end = taskForce.opening ? destination : undefined
+  return end !== undefined && state.bases.some(base => base.side === taskForce.side && distanceNmi(world.data.bases[base.id]?.position ?? { lat: 90, lon: 0 }, end) <= OFF_BASE_NMI)
+}
+
 /** The report a home's next strike goes on, and what it is held to: the best worth it, if any is, of those that what is already on its way won't deal with. */
 function bestTarget(state: SimState, world: World, home: Home, info: HomeInfo, contacts: readonly Contact[], enemyFields: readonly Position[], free: Ready[]): { contact: Contact; limits: StrikeLimits } | undefined {
   const objectives = 'shipId' in home ? objectivesOfShip(state, world, home.shipId) : []
+  const homeward = info.kind === 'carrier' && boundHome(state, world, info.taskForce)
   let best: { contact: Contact; limits: StrikeLimits; score: number } | undefined
   for (const contact of contacts) {
+    if (homeward && !hasCarriers(contact.estimate) && distanceNmi(contact.position, info.position) > COMES_UP_NMI) continue
     const score = strikeScore(state, info, objectives, contact)
     if (score <= (best?.score ?? 0)) continue
     const limits = limitsFor(state, world, info.side, contact, SHIP_WORTH, enemyFields, info.kind !== 'base')

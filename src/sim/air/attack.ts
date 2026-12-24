@@ -4,8 +4,9 @@ import { rangeYards } from '../combat/kinematics.ts'
 import { reliability, tntKg } from '../combat/torpedo.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
-import { fieldUsed, raidedFrom } from '../ai/estimate.ts'
-import { claimFromAir } from '../detect/claims.ts'
+import { fieldUsed, raidStruck, raidedFrom } from '../ai/estimate.ts'
+import { worthAshore } from '../ai/risk.ts'
+import { claimFromAir, claimedWorth } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
 import { crowding, runwaysOf } from '../land/fields.ts'
 import { fireOn, flakAt, shellGuns } from '../land/guns.ts'
@@ -739,6 +740,7 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
   const lost = before - flightCount(raid)
   const runs = sections.flatMap(section => section.run ?? [])
   const sum = (of: (run: SectionRun) => number): number => runs.reduce((total, run) => total + of(run), 0)
+  if ('shipId' in raid.home) raidStruck(state, raid.side, baseId, raid.home.shipId, what === 'ships' ? claimedWorth(state, world, sections) : what === 'airfield' ? worthAshore(sum(run => run.claimed)) : 0, worthAshore(lost))
   let detail: string
   if (what === 'ships') {
     const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }

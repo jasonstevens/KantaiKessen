@@ -1,0 +1,11 @@
+{
+  "navy": "australia",
+  "class": "attack-transport",
+  "count": 3,
+  "base": "sydney",
+  "from": "1943-08-01",
+  "sources": [
+    "Wikipedia, \"HMAS Kanimbla (C78)\", \"HMAS Manoora (F48)\" and \"HMAS Westralia (F95)\", read 24 December 2026"
+  ],
+  "notes": "Counted by name: the infantry landing ships Kanimbla, Manoora and Westralia, armed merchant cruisers until 1943. INFERRED: the month, by which the last of them was ready. They stand as the American attack transport: near their size, and 1,070 men where the three landing ships took 1,004, 1,230 and 1,380. The data has no Australian class, and nothing is drawn for them."
+}

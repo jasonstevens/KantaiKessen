@@ -58,6 +58,8 @@ export function dayOfRecalls(state: SimState, world: World): void {
     delete ship.berth
     delete ship.settled
     delete ship.laidUp
+    delete ship.repair
+    delete ship.passage
     ship.elsewhere = { where: 'withdrawn from the theatre' }
   }
 }
