@@ -1,10 +1,12 @@
 {
   "navy": "unitedStates",
   "class": "attack-transport",
-  "count": 6,
+  "count": 10,
   "base": "san-francisco",
   "scenario": "1941-12-08",
   "sources": [
-    "Entered from memory, with no source open: UNSURE."
-  ]
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships"
+  ],
+  "notes": "Counted by name: the Navy's Arthur Middleton (still African Comet), U. S. Grant and Wharton; the Army's Henry T. Allen, Hugh L. Scott, J. Franklin Bell and Tasker H. Bliss; and President Coolidge, President Monroe and President Polk, sailing for either. INFERRED: the port for those whose articles give only the west coast. The liners that only crossed the ocean are left out: formations new to the theatre arrive in the data where they really did."
 }

@@ -47,10 +47,11 @@
   "crew": 60,
   "carries": {
     "cargoTons": 2500,
-    "troops": 300
+    "troops": 860
   },
   "sources": [
-    "No source found: a judged type, read against no single ship."
+    "Australian War Memorial, \"Dutch merchant shipping in the south-west Pacific\" (awm.gov.au/visit/exhibitions/alliesinadversity/seafaring/shipping, read 24 December 2026): the 2,608-ton Both, and the 14th Brigade to Port Moresby in Bantam, Bontekoe, Van Heemskerk and Van Heutsz in May 1942",
+    "Wikipedia, \"MS Van Heutsz (1926)\" and \"SS Van Heemskerk\", read 24 December 2026: 4,735 men in those four, and room for 996 passengers, 941 of them in the steerage, in Van Heemskerk's 2,996 tons"
   ],
-  "notes": "The inter-island ships of the Koninklijke Paketvaart Maatschappij, judged as a ship typical of them. UNSURE throughout: every figure is judged, no source having been found."
+  "notes": "The inter-island ships of the Koninklijke Paketvaart Maatschappij, judged as a ship typical of them. INFERRED: the troops, at Van Heemskerk's passengers to the gross ton on the tonnage of Both; the convoy to Port Moresby had 1,184 men to a ship, in larger ones. UNSURE: every other figure is judged, no source having been found."
 }

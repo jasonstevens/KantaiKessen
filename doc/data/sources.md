@@ -488,6 +488,16 @@ memory; all have since been worked through against sources (the two sections abo
   British torpedo and a Dutch 8.8 cm gun standing for weapons the data has not. The American fast transports
   converted from destroyers are left out: a destroyer already lifts 150 men, which is what one did, and the staff
   mounts its landings from stocks of shipping, so named transports would give it nothing it uses.
+- **The Allies' troopships** (24 December 2026) were worked through from opened sources; each file in `merchants/` names its own.
+  - *America's attack transports* are counted by ship, by the day each joined or came out, from the Navy's ship histories as HyperWar has them, against the Army's
+    totals for the Pacific (16 on 1 April 1943, 30 on 1 November, 45 on 1 May 1944: Coakley and Leighton). There are fewer than the counts from memory had: some 63 by January 1944 for 84, 83 by July for 124.
+  - *Liberty ships* take 900 men between ports, as those fitted in the Southwest Pacific did (Bykofsky and Larson, p. 450).
+  - *The Dutch KPM steamers* take 860 men, not 300, by what four of them took to Port Moresby in May 1942.
+  - *Australia's* Katoomba, Zealandia, Duntroon and Taroona, and from August 1943 the landing ships Kanimbla, Manoora and Westralia, stand as the American attack transport
+    (1,070 men against their 1,000 to 1,380). They have no class of their own.
+  - *Left out:* the liners that brought divisions from America and Britain. A formation enters the game at its first base on its day, so its ship would be counted twice.
+  - *Still judged:* the number of British troopships (Behrens gives the men moved, not the ships), the later Dutch stocks, and every count of landing ships and craft.
+    A landing ship in the game lands men and carries none between bases.
 - **Still out:** Warrington and Sampson, in the Pacific in 1943 and 1944 and then sent back.
 - **Ground units** (`groundUnits/`, 222): formations, their strength and where they were. See "Ground units" below.
 
@@ -983,6 +993,16 @@ or protected tanks, as TAIC found.
   Pearl Harbor, Manila, Midway, Darwin and Colombo; `airRangeNmi` on four ship sets) were from memory; the bases' own
   now have sources where any was found ("Bases" at the
   end), the ship sets not.
+
+### Air operations (24 December 2026)
+
+`airOperations/`, by navy and the day it holds from. The American entries are counted from the *Army Air Forces Statistical Digest,
+World War II* (Office of Statistical Control, December 1945; archive.org's scan): the Far East Air Forces' bombers' combat sorties
+(table 122) over the bombers they had on hand at each month's end (table 93). Japan's is judgement, for no count of its
+sorties beside its aircraft was found. Losses in operations are from the same Digest (tables 67, 69, 100 to 104 and 162), checked for Japan against
+Commander Fukamizu's table of the Navy's losses, combat and operational, month by month (Interrogation Nav 50, Annex B); crews that come back also from
+Santa Cruz. "Naval Aviation Combat Statistics" (OPNAV-P-23V A129), which has the Navy's figures, could not
+be opened: the Navy's site refused every request, and the other two that hold it don't admit Claude. `doc/simulation/air.md`, "Air operations", has the rules.
 
 ## Guns and range tables
 

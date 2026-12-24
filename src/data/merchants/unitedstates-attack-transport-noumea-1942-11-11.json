@@ -1,0 +1,13 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 3,
+  "base": "noumea",
+  "from": "1942-11-11",
+  "sources": [
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships",
+    "J. Bykofsky and H. Larson, The Transportation Corps: Operations Overseas (1957; archive.org/details/CMHPub10-21-nsia, read 24 December 2026), p. 506: the three evacuation transports' shuttle"
+  ],
+  "notes": "Counted by name: Kenmore, Rochambeau and the evacuation transport Tryon, which took fresh troops north and brought the wounded back. Tryon reached Noumea on 7 November, Kenmore on 11 November; the month for Rochambeau."
+}

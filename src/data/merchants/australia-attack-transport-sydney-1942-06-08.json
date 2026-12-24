@@ -1,0 +1,11 @@
+{
+  "navy": "australia",
+  "class": "attack-transport",
+  "count": 3,
+  "base": "sydney",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Wikipedia, \"MV Duntroon\", \"SS Katoomba\" and \"SS Taroona\", read 24 December 2026"
+  ],
+  "notes": "Counted by name: Duntroon, Katoomba and Taroona, taken up as troopships by early 1942. INFERRED: the port. Zealandia was sunk at Darwin on 19 February 1942. They stand as the American attack transport: near their size, and 1,070 men where the three landing ships took 1,004, 1,230 and 1,380. The data has no Australian class, and nothing is drawn for them."
+}

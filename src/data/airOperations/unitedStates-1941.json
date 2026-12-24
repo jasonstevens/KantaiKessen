@@ -1,0 +1,26 @@
+{
+  "navy": "unitedStates",
+  "from": "1941-12-07",
+  "bomberSortiesAMonth": 2.1,
+  "fightersOver": {
+    "convoy": 0,
+    "operation": 8
+  },
+  "lostASortie": {
+    "bomber": 0.0025,
+    "fighter": 0.0007
+  },
+  "lostAMonth": 0.04,
+  "crewsBack": {
+    "bomber": 0.55,
+    "carrier": 0.8,
+    "fighter": 0.68,
+    "operations": 0.6
+  },
+  "sources": [
+    "Office of Statistical Control, \"Army Air Forces Statistical Digest, World War II\" (December 1945), tables 67 and 69 (crews lost), 93 (airplanes on hand), 100 to 104 (first-line losses), 122 (combat sorties, Far East Air Forces) and 162 (losses on combat missions by cause): https://archive.org/details/ArmyAirForcesStatisticalDigestWorldWarII",
+    "Wikipedia, \"Battle of the Santa Cruz Islands\": https://en.wikipedia.org/wiki/Battle_of_the_Santa_Cruz_Islands",
+    "W. F. Craven and J. L. Cate (editors), \"The Army Air Forces in World War II\", volume IV: https://www.ibiblio.org/hyperwar/AAF/IV/"
+  ],
+  "notes": "Sorties: bombers of the Far East Air Forces, June to December 1942: 3,965 sorties by heavy, medium and light bombers over 1,903 aircraft-months on hand; the figure is carried back to the war's opening, for which there is no count of aircraft worth using. The months' figures were read off the scan. It stands for the Navy and Marines ashore too, whose own count was not opened. Lost a sortie: the Digest's losses on combat missions to \"other causes\" than enemy aircraft and fire, over airborne sorties, 1943; in 1942 it puts nearly every loss down to enemy aircraft, so 1943's is carried back. Lost a month: first-line losses from all causes less those on combat missions, over aircraft on hand: 4.0 per cent in 1943, 3.8 in 1944, 4.1 in 1945 (1942's 8 per cent has the aircraft lost on the ground in the Philippines and Java in it). Crews back: from crews lost for each aircraft lost, 0.31 for fighters and 0.37 to 0.47 for heavy bombers in 1944 and 1945. A carrier's is Santa Cruz: 26 men lost with 81 aircraft of some 148 seats, aircraft lost aboard ship included. That of aircraft lost to other causes is judgement, between the two. Fighters over ships: judgement. One P-40 came when the Houston asked for cover for her convoy off Darwin in February 1942, and there was none to give the boats off Buna in November."
+}

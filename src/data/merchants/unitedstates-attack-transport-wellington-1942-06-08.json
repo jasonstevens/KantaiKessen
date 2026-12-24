@@ -1,0 +1,12 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 7,
+  "base": "wellington",
+  "scenario": "1942-06-08",
+  "sources": [
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships named, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships"
+  ],
+  "notes": "Counted by name: American Legion, Barnett, Fuller, Heywood, Hunter Liggett, McCawley and Neville, sent from the east coast on 9 and 10 April 1942 and at Wellington by the end of May. Barnett and Neville left for the Atlantic early in 1943, which the data can't show."
+}
