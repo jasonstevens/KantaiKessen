@@ -369,6 +369,8 @@ refusal; the card's block the same size before, during and after a landing.
 
 ## 6. Seeing the bases together (W5, L3, L13, J11)
 
+Built 24 December 2026: `interface.md`, "The bases together".
+
 **Cause.** The list shows forces, air groups and ships in port; a base with neither is in no section, and the
 search (`ForcesTree.tsx:84-99`) reads only what the list holds.
 

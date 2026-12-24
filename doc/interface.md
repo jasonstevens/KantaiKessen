@@ -1121,6 +1121,19 @@ bombardments go right in. Not built, as recommended to them: "Stay here", and "G
 - The name's line keeps two lines' room and what is under the buttons four; in "Orders" the destination's figures stand as
   dashes until there is one, and "Clear route" is dimmed: nothing moves.
 
+## The bases together (24 December 2026)
+
+Group 6 of `playability-fixes.md`, approved by the user with the rest on 24 December 2026. How it is laid out is Claude's call.
+
+- **"Bases"**, a section of the forces list under "Ships in port", closed until it is opened, has every base of the side's by
+  name (`shell/BasesSection.tsx`): its oil as a share of its tanks, how long its supplies last at what is used of them now, its men,
+  how many men the merchant ships lying there lift, and its aircraft, each only where there is any
+  (`shell/ownBases.ts`). Oil under a quarter and supplies under 30 days are in the warning colour. A row opens the base's panel.
+- Four keys over it, each with its count: "All", "Running short" (the shortest first), "Troops", "Transports". The rows
+  keep a screen's height under the keys, so the keys stay where they are when one leaves few rows.
+- **The list's search finds any base by name.** The enemy's are in a section of their own, "Enemy bases", there only while
+  searching.
+
 ## Flags (11 December 2026)
 
 The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese

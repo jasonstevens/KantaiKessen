@@ -7,6 +7,7 @@ import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { AwaitingMark } from '../symbols/AwaitingMark.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { forceTitle, shipTitle } from '../panels/ShipList.tsx'
+import { BasesSection } from './BasesSection.tsx'
 import { FleetKeys, FleetKeysRail } from './FleetKeys.tsx'
 import { FORCE_GROUP_LABELS, FORCE_GROUP_ORDER, forceGroup } from './forceGroups.ts'
 import { isKey } from '../help/keys.ts'
@@ -109,6 +110,10 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
     .map(base => ({ base, squadrons: view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === base.id && squadron.strength > 0) }))
     .filter(({ base, squadrons }) => squadrons.length > 0 && (query === '' || has(base.name) || squadrons.some(squadron => has(squadron.aircraftName) || has(ROLE_LABELS_MANY[squadron.role]))))
     .sort((a, b) => a.base.name.localeCompare(b.base.name))
+  /** Every base of the side's, and, only while one is searched for, the enemy's by name. */
+  const byName = view.bases.filter(base => query === '' || has(base.name)).sort((a, b) => a.name.localeCompare(b.name))
+  const ownBases = byName.filter(base => base.side === view.side)
+  const enemyBases = query === '' ? [] : byName.filter(base => base.side !== view.side)
   const baseNames = new Map(view.bases.map(base => [base.id, base.name]))
   if (folded) {
     return (
@@ -128,7 +133,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         type="search"
         className="forces-search"
         aria-label="Search forces"
-        placeholder="Search forces and ships"
+        placeholder="Search ships, bases"
         value={typed}
         onChange={event => setTyped(event.target.value)}
         onKeyDown={event => {
@@ -153,7 +158,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         <span className="count">{awaiting}</span>
       </button>
       {awaitingOnly && awaiting === 0 && <p className="hint">Every force of yours has its orders.</p>}
-      {query !== '' && all.length === 0 && airGroups.length === 0 && bases.length === 0 && expected.length === 0 && <p className="hint">Nothing matches.</p>}
+      {query !== '' && all.length === 0 && airGroups.length === 0 && bases.length === 0 && expected.length === 0 && byName.length === 0 && <p className="hint">Nothing matches.</p>}
       {groups.map(({ group, forces }) => (
         <details key={group} open={group !== 'trade' || query !== ''} aria-label={FORCE_GROUP_LABELS[group]}>
           <summary>{FORCE_GROUP_LABELS[group]} <span className="count">{forces.length}</span></summary>
@@ -205,6 +210,22 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           })}
         </ul>
       </details>}
+      {!awaitingOnly && ownBases.length > 0 && <BasesSection bases={ownBases} squadrons={view.squadrons} searching={query !== ''} selectedBaseId={selectedId === undefined ? selectedBaseId : undefined} onBase={onBase} />}
+      {!awaitingOnly && enemyBases.length > 0 && (
+        <details open aria-label="Enemy bases">
+          <summary>Enemy bases <span className="count">{enemyBases.length}</span></summary>
+          <ul>
+            {enemyBases.map(base => (
+              <li key={base.id}>
+                <button type="button" aria-pressed={base.id === selectedBaseId && selectedId === undefined} onClick={() => onBase(base.id)}>
+                  <span className="forces-name">{base.name}</span>
+                  <span className="forces-note">Held by the enemy</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {!awaitingOnly && expected.length > 0 && (
         <details open={query !== '' ? true : undefined} aria-label="Outside the theatre">
           <summary>Outside the theatre <span className="count">{expected.length}</span></summary>
