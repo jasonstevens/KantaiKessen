@@ -15,9 +15,11 @@ import type { ShipType } from '../src/sim/data/schema.ts'
 import { isUnnamed, shipRecord, unnamedClass } from '../src/sim/data/ships.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
 import { tick } from '../src/sim/step.ts'
+import type { ShipState } from '../src/sim/state.ts'
 import type { Side, TaskForce } from '../src/sim/unit/taskForce.ts'
 import { LOST } from '../src/sim/war/comparison.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
+import { distanceNmi } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const flag = (name: string): string | undefined => process.argv.find(argument => argument.startsWith(`--${name}=`))?.slice(name.length + 3)
@@ -81,12 +83,35 @@ const gaveUp = new Map<string, number>()
 const hunts = new Map<string, number>()
 const approaches: Record<Side, number> = { allies: 0, japan: 0 }
 const how: Record<Side, { surfaced: boolean; night: boolean; yards: number; solution: number }[]> = { allies: [], japan: [] }
+/** Carriers that sailed from port, by whether six destroyers and escorts or more were with her, and those submarines torpedoed at sea: with how many screening, and how far from a port of her side's. */
+const sailed: Record<Side, { thin: number; thick: number }> = { allies: { thin: 0, thick: 0 }, japan: { thin: 0, thick: 0 } }
+const torpedoed: Record<Side, { screen: number; nmi: number; port: string }[]> = { allies: [], japan: [] }
+const lying = new Set<string>()
+const lastStruck = new Map<string, number>()
+const screenOf = (id: string): number => state.taskForces.find(force => force.shipIds.includes(id))?.shipIds.filter(each => ['destroyer', 'escort'].includes(typeOf(each))).length ?? 0
+function carrierStruck(ship: ShipState): void {
+  if (!CARRIERS.has(typeOf(ship.id)) || state.time - (lastStruck.get(ship.id) ?? -Infinity) < 6 * 3600) return
+  lastStruck.set(ship.id, state.time)
+  const at = state.taskForces.find(force => force.shipIds.includes(ship.id))?.position
+  if (!at) return
+  const near = state.bases.filter(base => base.side === ship.side && data.bases[base.id]?.port !== 'anchorage').map(base => ({ port: base.id, nmi: distanceNmi(at, data.bases[base.id]!.position) })).sort((a, b) => a.nmi - b.nmi)[0]
+  torpedoed[ship.side].push({ screen: screenOf(ship.id), nmi: near?.nmi ?? Infinity, port: near?.port ?? '' })
+}
+function carriersSail(): void {
+  for (const ship of state.ships) {
+    if (!CARRIERS.has(typeOf(ship.id))) continue
+    if (ship.base !== undefined) lying.add(ship.id)
+    else if (lying.delete(ship.id) && !ship.sunk && !ship.elsewhere) sailed[ship.side][screenOf(ship.id) < 6 ? 'thin' : 'thick']++
+  }
+}
+
 submarineLog.on = (event: SubmarineEvent) => {
   if (event.kind === 'approach' && hasCarrier(event.target)) {
     const key = `${event.boats.id}:${event.target.id}`
     if (state.time - (together.get(key) ?? -Infinity) > 8 * 3600) half(event.boats.side).carrierFound++
     together.set(key, state.time)
   }
+  if (event.kind === 'hit') carrierStruck(event.ship)
   if (event.kind === 'hit') struck.set(event.ship.id, (struck.get(event.ship.id) ?? 0) + 1)
   if (event.kind === 'gaveUp') gaveUp.set(`${event.boats.side}: ${event.why}`, (gaveUp.get(`${event.boats.side}: ${event.why}`) ?? 0) + 1)
   if (event.kind === 'approach') approaches[event.boats.side]++
@@ -140,6 +165,7 @@ function losses(): void {
 }
 
 function hour(): void {
+  carriersSail()
   for (const side of SIDES) half(side).hours++
   for (const force of state.taskForces) {
     if (force.submerged !== undefined) {
@@ -187,4 +213,10 @@ for (const side of SIDES) {
   const all = how[side]
   const middle = [...all].sort((a, b) => a.yards - b.yards)[Math.floor(all.length / 2)]?.yards ?? 0
   console.log(`${side} attacks: by night ${share(all.filter(each => each.night).length, all.length)}, on the surface ${share(all.filter(each => each.surfaced).length, all.length)}, from ${middle} yards in the middle, solution ${(all.reduce((sum, each) => sum + each.solution, 0) / Math.max(1, all.length)).toFixed(2)}`)
+}
+for (const side of SIDES) {
+  const { thin, thick } = sailed[side]
+  const hits = torpedoed[side]
+  const near = hits.filter(each => each.nmi <= 50)
+  console.log(`${side} carriers: ${thin + thick} sailings, ${thin} with fewer than six screening; torpedoed by submarines ${hits.length}, ${((100 * hits.length) / Math.max(1, thin + thick)).toFixed(1)} a hundred sailings, ${hits.filter(each => each.screen < 6).length} with fewer than six screening; ${near.length} within 50 miles of a port (${near.map(each => each.port).join(', ')})`)
 }
