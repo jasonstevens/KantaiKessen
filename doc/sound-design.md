@@ -208,7 +208,7 @@ plan):
   `damageReport` (damage-build); `mineStruck` (mines design).
 - `loss`: `baseLost`, `shipSunk`, `submarineLost`.
 - `report`: `airUnitArrived`, `airfieldBuilt`, `battleEnds`, `canalOpen`, `contactLost`, `convoyArrived`, `fightAshore`,
-  `flightOperations`, `landingOver`, `reinforcementArrived`, `shipArrived`, `shipFit`, `shipRebuilt`, `shipRefitted`,
+  `flightOperations`, `landingOver`, `menTakenOff`, `reinforcementArrived`, `shipArrived`, `shipFit`, `shipRebuilt`, `shipRefitted`,
   `shipWithdrawn`, `squadronReequipped`, `strikeReturned`, `submarineOnStation`, `taskForceArrived`.
 - `sighting`: `aircraftSighted`, `contactIdentified`, `contactSighted`.
 - `signal`: `admiral`, `baseCaptured`, `enemyShipSunk`, `landingFought`, `shipRecalled`, `signalsIntelligence`,

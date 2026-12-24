@@ -1200,6 +1200,7 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   ago: they could be here in 55 min."); then four buttons, always the same four in the same places, "Tow her", "Stand by her", "Sink her" and "Leave her",
   each with a line beside it: the ship that would tow her, the port and the hours; the torpedoes it would take of those there are, the minutes, and
   that she may not sink; and "The enemy could be here first" where he could. A choice that can't be made is greyed with why in place of its line.
+  Stood by, she is asked about again only when something changes: a tow can be had, the enemy is nearer, or she is hit (24 December 2026).
   While she is being sunk the card counts what has been fired, and she can still be left. The alert "Ship disabled" has a button for
   each choice that can be made, with its cost ("Sink her: 4 torpedoes, 45 min"). The rules are in `doc/simulation/damage.md`, "Ships disabled".
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
