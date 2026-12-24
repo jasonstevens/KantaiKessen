@@ -764,7 +764,7 @@ dd {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
-  gap: 8px;
+  gap: 0 8px;
   min-height: 2.6em;
 }
 
@@ -777,6 +777,10 @@ dd {
 }
 .passage-note > span[aria-hidden] {
   visibility: hidden;
+}
+/* The days each way, across the whole line under the offer and its switch. */
+.passage-ways {
+  grid-column: 1 / -1;
 }
 /* The switches in a ship's dim lines are as bright as any live button, and dimmed only where they can't be pressed. */
 .ship-laid-up button:not([aria-pressed='true']) {

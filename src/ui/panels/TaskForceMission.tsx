@@ -6,6 +6,9 @@ import { formatNmi } from '../format.ts'
 import { describeEstimate } from '../intel/describe.ts'
 import { whyTip } from '../help/tip.ts'
 
+/** "23 days' repairs": what a force's ships would want at a port, for its button and its place in a list. */
+export const repairsInWords = (days = 0): string => `${days.toLocaleString('en-GB')} ${days === 1 ? "day's" : "days'"} repairs`
+
 export type MissionOrder = { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null
 
 interface TaskForceMissionProps {
@@ -71,7 +74,7 @@ export function TaskForceMission({ taskForce, bases, contacts: known, taskForces
           <label className="field">
             <span>Port</span>
             <select value={port} onChange={event => setPort(event.target.value)}>
-              {ports.map(({ base, nmi }) => <option key={base.id} value={base.id}>{base.name} ({formatNmi(nmi)})</option>)}
+              {ports.map(({ base, nmi }) => <option key={base.id} value={base.id}>{base.name} ({formatNmi(nmi)}{taskForce.repairs?.[base.id] === undefined ? '' : `, ${repairsInWords(taskForce.repairs[base.id])}`})</option>)}
             </select>
           </label>
           <div className="panel-buttons">

@@ -22,6 +22,7 @@ import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
 import { DIARY_SHOWN, type DiaryView, diaryView } from './diaryView.ts'
 import { type LandingPartyView, landingPartyView } from './landingView.ts'
+import { type MendingWays, mendingWays, repairsByPort } from './repairsView.ts'
 import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
 import { patrolAreasOf } from './combat/submarinePractice.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
@@ -142,9 +143,9 @@ export interface ShipView {
   refit?: { class: string; as: string; days: number; until?: SimTime; deferred?: true }
   /**
    * Laid up, or patched and waiting to sail: when she would be patched for passage or closed up if it were ordered now, or why she can't be; `state` once it is.
-   * `knots`: what she could make then, 0 for one that must be towed.
+   * `knots`: what she could make then, 0 for one that must be towed. With how long she would be in mending here, and by going on.
    */
-  passage?: { ready: SimTime; knots: number; state?: 'ordered' | 'patched' } | { refused: string }
+  passage?: ({ ready: SimTime; knots: number; state?: 'ordered' | 'patched' } & MendingWays) | { refused: string }
   /** Her recall from the theatre, once her side has heard of it and while she is still here: its day, and whether her side keeps her. */
   recall?: { time: SimTime; kept?: true }
   lengthM: number
@@ -572,6 +573,8 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
   awaitingOrders: boolean
   /** How far off an enemy base it stops when it is sent to one, unless told to go right in; 0 where it goes right in of itself. */
   standOffNmi: number
+  /** Where a ship of it wants a yard: how many days the longest of its repairs would take at each of the side's bases. */
+  repairs?: Record<string, number>
   /** The side's other task forces close enough to join. */
   alongside: number[]
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
@@ -1072,11 +1075,12 @@ function passageOf(state: SimState, world: World, ship: ShipState): Pick<ShipVie
   if (ship.base === undefined || ship.sunk || ship.elsewhere || ship.refitting) return {}
   if (!ship.laidUp) {
     if (ship.damage?.patched === undefined) return {}
-    return { passage: { ready: ship.damage.patched, knots: steams(world, ship) ? patchedKnots(state, world, { shipIds: [ship.id] }) : 0, state: 'patched' } }
+    const knots = steams(world, ship) ? patchedKnots(state, world, { shipIds: [ship.id] }) : 0
+    return { passage: { ready: ship.damage.patched, knots, state: 'patched', ...mendingWays(state, world, ship, { ready: state.time, knots }) } }
   }
   const offer = passageOffered(state, world, ship)
   if ('refused' in offer) return ship.repair || ship.passage ? { passage: offer } : {}
-  return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }) } }
+  return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }), ...mendingWays(state, world, ship, offer) } }
 }
 
 function shipView(state: SimState, world: World, ship: ShipState, air: AirTimes): ShipView | undefined {
@@ -1300,6 +1304,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       })
       const range = forceRangeNmi(state, world.data, taskForce, taskForce.speedKnots)
       const outlook = fuelOutlook(state, world, taskForce)
+      const repairs = repairsByPort(state, world, taskForce)
       const proposal = outlook.reaches === false || (outlook.nearestOil && !outlook.nearestOil.reaches) ? proposeOil(state, world, taskForce) : undefined
       const light = lightAt(state.time, taskForce.position)
       const { orders, unloading, ...rest } = taskForce
@@ -1326,6 +1331,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           const record = world.data.bases[base.id]
           return base.side === side && record !== undefined && distanceNmi(taskForce.position, record.position) <= ALONGSIDE_NMI
         })?.id,
+        ...(repairs && { repairs }),
         alongside: ownForces.filter(other => other !== taskForce && distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI).map(other => other.id),
         offBase: state.bases.find(base => {
           const record = world.data.bases[base.id]

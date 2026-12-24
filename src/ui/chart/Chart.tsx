@@ -76,9 +76,10 @@ interface ChartProps {
   selectedBaseId: string | undefined
   /**
    * The place the chart is to show, each time its key changes: put in the middle of what the panels leave clear, and
-   * only where it could not be seen as the chart is. `follow` keeps it in the middle, for what is being watched.
+   * only where it could not be seen as the chart is. `follow` keeps it in the middle, for what is being watched; `asIs`
+   * keeps the zoom, for what was on the chart already and has a panel over it now.
    */
-  focus: { position: Position; key: number; scale?: number; follow?: boolean } | undefined
+  focus: { position: Position; key: number; scale?: number; follow?: boolean; asIs?: boolean } | undefined
   /** Another war was opened, each time its key changes: the chart goes where that one was left, or to its opening. */
   opened: { key: number; place?: ChartPlace | undefined }
   /** Where the chart has come to rest, for a save to keep. */
@@ -404,12 +405,12 @@ export function Chart(props: ChartProps) {
     const from = latestCamera.current ?? camera ?? initialCamera(size, globe, covered)
     // The panel of what was chosen is on the page by now, so what it covers is known.
     const covers = coversOver(canvas)
-    const seen = settled && from.scale >= FOCUS_SCALE && inSight(project({ camera: clampCamera(from, size, globe), size, blend: globe ? 1 : 0 }, focus.position), size, covers)
+    const seen = settled && (focus.asIs || from.scale >= FOCUS_SCALE) && inSight(project({ camera: clampCamera(from, size, globe), size, blend: globe ? 1 : 0 }, focus.position), size, covers)
     if (seen && focus.scale === undefined && !focus.follow) return
     const { x, y } = middleOf(clearPart(size, covers))
     if (!focus.follow) setBefore(was => [...was.slice(1 - BACK_KEPT), from])
     // Close enough to see what was asked for, if the chart was further out than that.
-    moveCamera(cameraPlacing({ ...from, scale: Math.max(from.scale, focus.scale ?? FOCUS_SCALE) }, size, globe, focus.position, x, y))
+    moveCamera(cameraPlacing({ ...from, scale: focus.asIs ? from.scale : Math.max(from.scale, focus.scale ?? FOCUS_SCALE) }, size, globe, focus.position, x, y))
     // Only when another place is asked for, not as the thing there moves.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey])

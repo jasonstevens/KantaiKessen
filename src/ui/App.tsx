@@ -1,6 +1,7 @@
 import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { formatTime } from '../sim/core/clock.ts'
 import type { DiaryView } from '../sim/diaryView.ts'
-import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
+import type { BaseView, FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { alertKindOf } from '../worker/alerts.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
@@ -110,7 +111,7 @@ export function App() {
   /** The task force just ordered formed or detached, so it can be selected when it appears. */
   const [awaited, setAwaited] = useState<AwaitedForce>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
-  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean }>()
+  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean; asIs?: boolean }>()
   /** The task force the chart stays with in its battle, by "Battle view". */
   const [battleViewId, setBattleViewId] = useState<number>()
   /** The refusal the player has dismissed, by its count. */
@@ -470,10 +471,17 @@ export function App() {
     const at = entry.position ?? current.bases.find(base => base.id === entry.baseId)?.marker
     if (at) goTo(at)
   }
+  const portOfShip = (shipId: string): BaseView | undefined => current.bases.find(base => base.ships.some(ship => ship.id === shipId))
   /** Opens the panel of one of the side's ships, at sea or by the base she lies at; false where she is gone. */
   function goToShip(shipId: string | undefined): boolean {
-    const owner = shipId === undefined ? undefined : current.taskForces.find(taskForce => taskForce.shipIds.includes(shipId))
-    if (!owner || shipId === undefined) return false
+    if (shipId === undefined) return false
+    const owner = current.taskForces.find(taskForce => taskForce.shipIds.includes(shipId))
+    const port = owner ? undefined : portOfShip(shipId)
+    if (port) {
+      select(undefined, port.id)
+      goTo(port.marker)
+    }
+    if (!owner) return port !== undefined
     select(owner.id, undefined)
     selectShip(shipId)
     goTo(owner.position)
@@ -629,7 +637,12 @@ export function App() {
             roads={view.roads}
             selectedMarchId={selectedMarch?.id}
             onMarch={id => select(undefined, undefined, undefined, id)}
-            onSelect={(taskForceId, baseId, contactId) => select(taskForceId, baseId, contactId)}
+            onSelect={(taskForceId, baseId, contactId) => {
+              select(taskForceId, baseId, contactId)
+              // The panel it opens may lie over it: the chart gives way then, and only then.
+              const force = view.taskForces.find(each => each.id === taskForceId)
+              if (force) setFocus({ position: force.position, key: (focus?.key ?? 0) + 1, asIs: true })
+            }}
             onDestination={(position, baseId) => {
               // A click on a base sends the task force to the base itself, close enough to enter port, or off an enemy's.
               const base = view.bases.find(candidate => candidate.id === baseId)
@@ -854,7 +867,7 @@ export function App() {
                 setReading(undefined)
                 setLogAsked({ times: logAsked.times + 1, for: 'diary' })
               }}
-              canOpen={shipId => view.taskForces.some(taskForce => taskForce.shipIds.includes(shipId))}
+              canOpen={shipId => view.taskForces.some(taskForce => taskForce.shipIds.includes(shipId)) || portOfShip(shipId) !== undefined}
               onShip={goToShip}
             />
           )}
@@ -877,9 +890,15 @@ export function App() {
               sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [alertKindOf(message)]: action } })
             }}
             portFor={message => {
-              const baseId = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.atBase
-              const base = view.bases.find(candidate => candidate.id === baseId)
-              return base && { id: base.id, name: base.name }
+              const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
+              const base = view.bases.find(candidate => candidate.id === taskForce?.atBase)
+              const repairs = base && taskForce?.repairs?.[base.id]
+              return base && { id: base.id, name: base.name, ...(repairs !== undefined && { repairs }) }
+            }}
+            unansweredFor={message => {
+              const disabled = message.kind === 'shipDisabled' ? view.taskForces.find(each => each.id === message.taskForceId)?.disabled : undefined
+              if (!disabled?.told || disabled.shipId !== message.shipId || disabled.choice !== undefined || disabled.left !== undefined) return undefined
+              return `The staff decides at ${formatTime(disabled.deadline).split(', ')[1]} GMT if you don't.`
             }}
             onEnterPort={(message, baseId) => {
               if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
@@ -907,7 +926,7 @@ export function App() {
               }
               const disabled = taskForce.disabled
               if (message.kind === 'shipDisabled' && disabled && disabled.shipId === message.shipId) {
-                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: `${label}: ${cost}`, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
+                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: cost === '' ? label : `${label}: ${cost}`, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {

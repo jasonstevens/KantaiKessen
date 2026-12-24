@@ -102,6 +102,17 @@ export function passageNote(passage: NonNullable<ShipView['passage']>): string {
   return passage.state === 'patched' ? `Patched for passage, ${knots}; not mended` : `Patched for passage by ${by}, ${knots}`
 }
 
+const days = (count: number): string => `${count.toLocaleString('en-GB')} ${count === 1 ? 'day' : 'days'}`
+
+/** How long she would be mending where she lies and by going on, in days from now, and what the staff does of itself. */
+export function mendingNote(passage: NonNullable<ShipView['passage']>): string {
+  if ('refused' in passage) return ''
+  const { here, onward, staff, state } = passage
+  const ways = onward ? `Mended here in ${days(here)}; at ${onward.name} in ${days(onward.days)}, with the way there.` : `Mended here in ${days(here)}; no better port is in her reach.`
+  const itself = staff === undefined ? '' : state !== undefined ? ' The staff sends her on when she is ready.' : staff === 'keeps' ? ' The staff leaves her here unless the port is threatened.' : ' The staff sends her on by itself if that is much sooner.'
+  return `${ways}${itself}`
+}
+
 /**
  * The switch that has a damaged ship patched to go on elsewhere, or mended where she lies after all. It keeps its place
  * and size whichever way it is set, and is dimmed where she can't be patched, with why beside it.
@@ -113,7 +124,7 @@ export function PassageLine({ passage, onPatch }: { passage: NonNullable<ShipVie
     <span className="ship-laid-up ship-passage">
       <span className="passage-note">
         <span>{passageNote(passage)}</span>
-        {!refused && passage.state !== 'patched' && <span aria-hidden="true">{passageNote({ ready: passage.ready, knots: passage.knots, ...(!set && { state: 'ordered' }) })}</span>}
+        {!refused && passage.state !== 'patched' && <span aria-hidden="true">{passageNote({ ready: passage.ready, knots: passage.knots, here: passage.here, ...(!set && { state: 'ordered' }) })}</span>}
       </span>
       {onPatch && (
         <button
@@ -128,6 +139,7 @@ export function PassageLine({ passage, onPatch }: { passage: NonNullable<ShipVie
           <span aria-hidden="true">{set ? 'Patch her' : 'Mend her here'}</span>
         </button>
       )}
+      {!refused && <span className="passage-note passage-ways"><span>{mendingNote(passage)}</span>{passage.state !== 'patched' && <span aria-hidden="true">{mendingNote({ ...passage, state: set ? undefined : 'ordered' })}</span>}</span>}
     </span>
   )
 }
