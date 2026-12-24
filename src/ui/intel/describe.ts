@@ -1,10 +1,12 @@
 import { formatTime } from '../../sim/core/clock.ts'
 import { type AlertKind, type Estimate, SPLIT_KINDS, type SplitKind } from '../../sim/detect/messages.ts'
 import type { ContactLevel } from '../../sim/detect/sighting.ts'
+import type { DiaryView } from '../../sim/diaryView.ts'
 import type { ContactView, MessageView } from '../../sim/view.ts'
 import { alertKindOf } from '../../worker/alerts.ts'
 import { formatBearing, formatNmi } from '../format.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
+import { reportSummary, reportTitle } from './report.ts'
 
 /** One per line, in name order. */
 export const LEVEL_LABELS: Record<ContactLevel, string> = {
@@ -42,11 +44,24 @@ function raidTogether(groups: readonly [MessageView, ...MessageView[]]): Message
   return { ...nearest, aircraft: groups.reduce((sum, each) => sum + (each.aircraft ?? 1), 0) }
 }
 
+/** A line for each strike on a card, the claims it made put after its own words. */
+function strikeLines(messages: readonly MessageView[]): { message: MessageView; text: string }[] {
+  const lines: { message: MessageView; text: string; claims: string[] }[] = []
+  for (const message of messages) {
+    if (message.kind === 'strikeAttacked') lines.push({ message, text: describeMessage(message), claims: [] })
+    else lines.at(-1)?.claims.push((message.detail ?? 'an enemy ship').replace(/ of contact \d+$/, '').replace(/^An? /, article => article.toLowerCase()))
+  }
+  return lines.map(({ message, text, claims }) => ({ message, text: claims.length === 0 ? text : `${text} Claimed sunk: ${claims.join(', ')}.` }))
+}
+
 /**
  * What a card says of its messages, a line each with the message it goes to. The groups of a raid that have only been found
  * are one line: the report of the raid, or once others of it have attacked, how many more there were.
  */
-export function linesOf(messages: readonly MessageView[]): { message: MessageView; text: string }[] {
+export function linesOf(messages: readonly MessageView[], report?: DiaryView): { message: MessageView; text: string }[] {
+  // An action's end is one line, by its report; a strike's is its own words, with what it claims sunk.
+  if (report?.kind === 'action' && messages.some(message => message.kind === 'battleEnds')) return [{ message: messages.findLast(message => message.kind === 'battleEnds') as MessageView, text: `${reportTitle(report)}. ${reportSummary(report)}` }]
+  if (messages.some(message => message.kind === 'strikeAttacked')) return strikeLines(messages)
   const [first, ...rest] = messages.filter(message => message.kind === 'airRaidDetected')
   const told = messages.filter(message => message.kind !== 'airRaidDetected').map(message => ({ message, text: describeMessage(message) }))
   if (!first) return told
@@ -243,6 +258,7 @@ export const alertGroupOf = (kind: AlertKind): MessageGroup => GROUP_OF[kind in 
 export function headingOf(message: MessageView): string {
   const kind = alertKindOf(message)
   if (kind === 'largeForceSighted' && message.found) return message.found === 'again' ? 'Large enemy force found again' : 'Large enemy force made out'
+  if (kind === 'battleEnds') return 'Action over'
   return KIND_LABELS[kind]
 }
 

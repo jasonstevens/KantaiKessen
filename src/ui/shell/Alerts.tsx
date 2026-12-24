@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
+import type { DiaryView } from '../../sim/diaryView.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
 import { ALERT_ACTIONS, type AlertAction, type AlertSettings, alertAction } from '../../worker/alerts.ts'
@@ -54,6 +55,9 @@ interface AlertsProps {
   /** The raid being watched, by its id. */
   watching?: number | undefined
   onWatch?: ((message: MessageView) => void) | undefined
+  /** The report of the action, strike or raid a message tells of, where the diary has one. */
+  reportFor: (message: MessageView) => DiaryView | undefined
+  onReport: (entry: DiaryView) => void
 }
 
 /** A card says this many things one to a line; the rest are counted. */
@@ -73,9 +77,10 @@ function Icon({ children }: { children: ReactNode }) {
 function Lines({ lines, onGoTo }: { lines: ReturnType<typeof linesOf>; onGoTo: (message: MessageView) => void }) {
   if (lines.length === 1) return <p>{lines[0]?.text}</p>
   const more = lines.length - LINES
+  // The last told of are the ones to have.
   return (
     <>
-      {lines.slice(0, LINES).map(({ message, text }) => (
+      {lines.slice(-LINES).map(({ message, text }) => (
         <button key={message.id} type="button" className="link alert-line" {...tip('Go to')} onClick={() => onGoTo(message)}>{text}</button>
       ))}
       {more > 0 && <p>And {more} more.</p>}
@@ -89,7 +94,7 @@ function Lines({ lines, onGoTo }: { lines: ReturnType<typeof linesOf>; onGoTo: (
  * dismissed, and while it is holding the clock it is the lowest and always in view. The stack stands on whatever is open
  * across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, onMore, settings, onSet, refusal, warning, autosaveFailure, stopped, newWarFailed, choicesFor, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, onMore, settings, onSet, refusal, warning, autosaveFailure, stopped, newWarFailed, choicesFor, portFor, onEnterPort, watchable, watching, onWatch, reportFor, onReport }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open. */
   const [picking, setPicking] = useState<string>()
@@ -168,7 +173,8 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
     const choices = choicesFor(message)
     // Of a raid in groups, the one being watched, or the last told of that still can be.
     const watched = alert.messages.find(each => each.flightId !== undefined && each.flightId === watching) ?? alert.messages.findLast(each => watchable?.(each))
-    const lines = linesOf(alert.messages)
+    const report = reportFor(message)
+    const lines = linesOf(alert.messages, report)
     // Several things on one card each go to their own place from their own line.
     const place = message.position && lines.length === 1
     return (
@@ -207,10 +213,16 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
             ))}
           </div>
         )}
-        {(alert.holding || place || port || (watched && onWatch)) && (
+        {(alert.holding || place || port || report || (watched && onWatch)) && (
           <div className="alert-buttons">
             {place && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
             {watched && onWatch && <button type="button" aria-pressed={watched.flightId === watching} onClick={() => onWatch(watched)}>Watch</button>}
+            {report && (
+              <button type="button" className={alert.holding ? undefined : 'primary'} onClick={() => {
+                onReport(report)
+                if (!alert.holding) onDismiss([alert.key])
+              }}>Report</button>
+            )}
             {port && (
               <button type="button" className="primary" onClick={() => {
                 onEnterPort(message, port.id)

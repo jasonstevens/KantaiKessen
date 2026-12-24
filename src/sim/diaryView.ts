@@ -6,6 +6,9 @@ import type { DiaryEntry, DiaryReport, OwnHurt } from './diary.ts'
 import { classOf, shipsById } from './logistics/fuel.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import type { Side } from './unit/taskForce.ts'
+import type { Position } from './world/geometry.ts'
+import { placeInWords } from './world/places.ts'
+import { lightAt } from './world/sky.ts'
 
 /** A ship, or a base, by the name it is known by. */
 export interface DiaryName {
@@ -35,6 +38,10 @@ export interface OwnHurtView extends DiaryName {
 
 /** What the side can say of an action, a day's strikes or a day's raids. */
 export interface ReportView {
+  /** The engagement it reports, for the claims told as it ended to find it by. */
+  engagementId?: number
+  /** It was fought after dark. */
+  night: boolean
   forces: string[]
   began: SimTime
   ended: SimTime
@@ -50,16 +57,18 @@ export interface DiaryView extends Omit<DiaryEntry, 'report' | 'side'> {
   shipName?: string
   shipNavy?: Navy
   baseName?: string
+  /** Where that was, by the nearest base. */
+  near?: string
   report?: ReportView
 }
 
 /** So many of the latest entries go with every view; the rest are asked for with `diaryView`. */
 export const DIARY_SHOWN = 100
-/** A ship that went down this soon after an action, and was hurt in it, is told of with it. */
-const SANK_AFTER_SECONDS = 3 * 86_400
+/** A ship that was crippled or went down this soon after an action, and was hurt in it, is told of with it. */
+const AFTER_SECONDS = 3 * 86_400
 
 /** A report with its names, and without what the side was never told: which ships it truly fired on. */
-function reportView(world: World, ships: ReadonlyMap<string, ShipState>, report: DiaryReport): ReportView {
+function reportView(world: World, ships: ReadonlyMap<string, ShipState>, report: DiaryReport, position: Position | undefined, crippledSince: (shipId: string) => DiaryEntry | undefined): ReportView {
   const { data } = world
   const nameOf = (id: string): string => shipRecord(data, id)?.name ?? 'A ship'
   const attacked = (each: EnemyAttacked): AttackedView => {
@@ -72,6 +81,8 @@ function reportView(world: World, ships: ReadonlyMap<string, ShipState>, report:
     hurt.set(shipId, { ...known, bombs: known.bombs + bombs, torpedoes: known.torpedoes + torpedoes })
   }
   return {
+    ...(report.engagementId !== undefined && { engagementId: report.engagementId }),
+    night: position !== undefined && lightAt(report.began, position).level === 'night',
     forces: [...report.forces],
     began: report.began,
     ended: report.ended,
@@ -80,9 +91,12 @@ function reportView(world: World, ships: ReadonlyMap<string, ShipState>, report:
     own: [...hurt.values()].map(({ shipId, ...each }) => {
       const record = shipRecord(data, shipId)
       const sunk = ships.get(shipId)?.sunk?.time
+      // Told as crippled only once the raid had gone, by her fires or her flooding.
+      const since = each.how === 'hit' ? crippledSince(shipId) : undefined
       return {
         id: shipId, name: record?.name ?? 'A ship', ...(record && { navy: record.navy }), type: classOf(data, shipId)?.type ?? 'cargoShip', ...each,
-        ...(each.how !== 'lost' && sunk !== undefined && sunk >= report.began && sunk <= report.ended + SANK_AFTER_SECONDS && { sank: sunk }),
+        ...(since && { how: 'crippled' as const, ...(since.detail !== undefined && { detail: since.detail }) }),
+        ...(each.how !== 'lost' && sunk !== undefined && sunk >= report.began && sunk <= report.ended + AFTER_SECONDS && { sank: sunk }),
       }
     }),
     strikes: report.strikes.map(({ from, ...strike }) => {
@@ -93,14 +107,34 @@ function reportView(world: World, ships: ReadonlyMap<string, ShipState>, report:
   }
 }
 
+/** Where each entry was, in words: it never moves, and the view is built ten times a second. */
+const nearOf = new WeakMap<DiaryEntry, string>()
+
+function nearPlace(world: World, entry: DiaryEntry): string | undefined {
+  if (!entry.position || entry.baseId !== undefined) return undefined
+  const near = nearOf.get(entry) ?? placeInWords(world.data.bases, entry.position)
+  nearOf.set(entry, near)
+  return near
+}
+
 const placeName = (world: World, baseId: string): string => (world.data.bases[baseId]?.name ?? 'A base').replace(/ \(.*/, '')
 
 /** A side's war diary, the oldest first: all of it, or the last so many entries. */
 export function diaryView(state: SimState, world: World, side: Side, last = Infinity): DiaryView[] {
   const own = state.diary.filter(entry => entry.side === side)
   const ships = shipsById(state)
-  return own.slice(Math.max(0, own.length - last)).map(({ side: _side, detail, report, ...entry }) => {
+  return own.slice(Math.max(0, own.length - last)).map(each => {
+    const { side: _side, detail, report, ...entry } = each
+    const near = nearPlace(world, each)
     const ship = entry.shipId === undefined ? undefined : shipRecord(world.data, entry.shipId)
+    const crippledSince = (shipId: string): DiaryEntry | undefined => {
+      for (let at = own.indexOf(each); at < own.length; at++) {
+        const later = own[at] as DiaryEntry
+        if (later.time > (report?.ended ?? 0) + AFTER_SECONDS) return undefined
+        if (later.kind === 'shipCrippled' && later.shipId === shipId) return later
+      }
+      return undefined
+    }
     // A boat doesn't come back: her side never learns how she was lost.
     const boat = entry.kind === 'shipLost' && ship !== undefined && world.data.classes[ship.class]?.type === 'submarine'
     return {
@@ -109,7 +143,8 @@ export function diaryView(state: SimState, world: World, side: Side, last = Infi
       ...(detail !== undefined && !boat && { detail }),
       ...(ship && { shipName: ship.name, shipNavy: ship.navy }),
       ...(entry.baseId !== undefined && world.data.bases[entry.baseId] && { baseName: placeName(world, entry.baseId) }),
-      ...(report && { report: reportView(world, ships, report) }),
+      ...(near !== undefined && { near }),
+      ...(report && { report: reportView(world, ships, report, entry.position, crippledSince) }),
     }
   })
 }

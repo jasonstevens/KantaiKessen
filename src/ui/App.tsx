@@ -1,4 +1,5 @@
 import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
+import type { DiaryView } from '../sim/diaryView.ts'
 import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { alertKindOf } from '../worker/alerts.ts'
@@ -6,6 +7,7 @@ import { COMPRESSIONS } from '../worker/protocol.ts'
 import type { ChartPlace } from '../worker/saves.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
+import { ActionReport } from './panels/ActionReport.tsx'
 import { AirLine } from './panels/AirLine.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
@@ -124,8 +126,10 @@ export function App() {
   const [forcesHidden, setForcesHidden] = useState(false)
   /** The strike being watched (`doc/interface.md`, "Watching a strike"). */
   const [watching, setWatching] = useState<Watched>()
-  /** How many times "N more" over the alerts has asked for the message log. */
-  const [logAsked, setLogAsked] = useState(0)
+  /** How many times the message log has been asked for, by "N more" over the alerts or a report's "War diary", and which part of it. */
+  const [logAsked, setLogAsked] = useState<{ times: number; for: 'all' | 'diary' }>({ times: 0, for: 'all' })
+  /** The report open, as it was when it was opened. */
+  const [reading, setReading] = useState<DiaryView>()
   /** How far the watched strike had got at the last view, to set the clock again only as it reaches the next stage. */
   const watchStage = useRef<WatchStage>(undefined)
 
@@ -406,6 +410,7 @@ export function App() {
     setMeasuring(false)
     setAimingFor(undefined)
     setSheet(undefined)
+    setReading(undefined)
   }
 
   /** What the saved games can do, on the front page and in "Load game". */
@@ -453,6 +458,27 @@ export function App() {
     else if (message.baseId !== undefined) select(undefined, message.baseId)
     if (message.position) goTo(message.position)
   }
+  /** The report of what a message tells of: by its entry in the diary, or for the claims made as an action ended by the action. */
+  const reportFor = (message: MessageView): DiaryView | undefined => current.diary.latest.find(entry => entry.report && (message.report === undefined ? message.engagementId !== undefined && entry.report.engagementId === message.engagementId : entry.id === message.report))
+  /** An entry of the war diary opens its report, or its ship, base and place. */
+  function goToEntry(entry: DiaryView): void {
+    if (entry.report) {
+      setReading(entry)
+      return
+    }
+    if (!goToShip(entry.shipId) && entry.baseId !== undefined) select(undefined, entry.baseId)
+    const at = entry.position ?? current.bases.find(base => base.id === entry.baseId)?.marker
+    if (at) goTo(at)
+  }
+  /** Opens the panel of one of the side's ships, at sea or by the base she lies at; false where she is gone. */
+  function goToShip(shipId: string | undefined): boolean {
+    const owner = shipId === undefined ? undefined : current.taskForces.find(taskForce => taskForce.shipIds.includes(shipId))
+    if (!owner || shipId === undefined) return false
+    select(owner.id, undefined)
+    selectShip(shipId)
+    goTo(owner.position)
+    return true
+  }
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
@@ -474,6 +500,8 @@ export function App() {
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
   const awaitForce = (): void => setAwaited({ among: view.taskForces.map(taskForce => taskForce.id), refusals: sim.refusal?.count ?? 0 })
   const watched = watching && watchedStrike(view, watching)
+  // What has happened since it was opened is in it: another strike, a ship gone down.
+  const report = reading && (view.diary.latest.find(entry => entry.id === reading.id) ?? reading)
   const watchingFlight = watching?.kind === 'flight' ? watching.id : undefined
 
   return (
@@ -645,8 +673,11 @@ export function App() {
                 if (on) setMeasuring(false)
               }}
               onRightIn={(base, rightIn) => sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base.position, base: base.id, ...(rightIn && { rightIn }) })}
-              sheet={sheet}
-              onSheet={setSheet}
+              sheet={report ? undefined : sheet}
+              onSheet={next => {
+                setSheet(next)
+                setReading(undefined)
+              }}
               onClose={() => select(undefined, undefined)}
               underAirAttack={view.airActions.find(action => action.taskForceId === selected.id)?.began}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
@@ -814,8 +845,23 @@ export function App() {
             />
           )}
           {war && !selected && !selectedBase && !selectedContact && !selectedMarch && <WarPanel side={view.side} war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
+          {report && (
+            <ActionReport
+              entry={report}
+              onClose={() => setReading(undefined)}
+              onGoTo={() => report.position && goTo(report.position)}
+              onDiary={() => {
+                setReading(undefined)
+                setLogAsked({ times: logAsked.times + 1, for: 'diary' })
+              }}
+              canOpen={shipId => view.taskForces.some(taskForce => taskForce.shipIds.includes(shipId))}
+              onShip={goToShip}
+            />
+          )}
           <Alerts
             alerts={sim.alerts}
+            reportFor={reportFor}
+            onReport={setReading}
             side={view.side}
             onGoTo={goToMessage}
             onDismiss={sim.dismissAlerts}
@@ -824,7 +870,7 @@ export function App() {
             onWatch={message => message.flightId !== undefined && watch({ kind: 'raid', id: message.flightId })}
             resumesAt={clock.resumesAt}
             onResume={() => setPaused(false)}
-            onMore={() => setLogAsked(logAsked + 1)}
+            onMore={() => setLogAsked({ times: logAsked.times + 1, for: 'all' })}
             settings={sim.alertSettings}
             onSet={(message, action) => {
               const forces = message.staff ? 'staff' : 'own'
@@ -876,7 +922,15 @@ export function App() {
           side={view.side}
           notStarted={!clock.hasRun && !sim.stopped && !view.ended}
           asked={logAsked}
-          onMessage={goToMessage}
+          onMessage={message => {
+            const entry = message.kind === 'battleEnds' ? reportFor(message) : undefined
+            goToMessage(message)
+            if (entry) setReading(entry)
+          }}
+          diary={view.diary}
+          fetched={sim.diary}
+          onAskDiary={sim.askDiary}
+          onEntry={goToEntry}
           notes={staffNotes.notes}
           onDismissNote={staffNotes.dismiss}
         />

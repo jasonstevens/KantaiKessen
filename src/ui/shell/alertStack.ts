@@ -24,16 +24,23 @@ export const KEPT = 30
 /** A card of news leaves by itself after this long, in seconds, seen or under "N more": it stays in Messages (the user, 24 December 2026). */
 export const NEWS_SECONDS = 20
 
-/** The latest of what a card says: what its heading, its time and its buttons are about. */
-export const latestOf = (alert: Alert): MessageView => alert.messages.at(-1) as MessageView
+/** Whether a message is a claim of an enemy ship sunk that was made with a strike or as an action ended: it is told on that card. */
+const claimOf = (message: MessageView): boolean => message.kind === 'enemyShipSunk' && (message.engagementId !== undefined || message.report !== undefined)
 
-/** What a message is about: a raid and what it did, what happened to a ship, the forces sighted in one minute; else itself alone. */
+/** The latest of what a card says: what its heading, its time and its buttons are about. The claims of an action are not the action. */
+export const latestOf = (alert: Alert): MessageView => (alert.messages.findLast(message => !claimOf(message)) ?? alert.messages.at(-1)) as MessageView
+
+/** What a message is about: a raid and what it did, what happened to a ship, the forces sighted in one minute; an action as it ends with the claims made of it, the strikes of a day on one enemy; else itself alone. */
 export function cardKey(message: MessageView): string {
   switch (message.kind) {
     case 'airAttack':
     case 'airRaidDetected':
     case 'baseBombed':
       return message.flightId === undefined ? `message:${message.id}` : `raid:${message.flightId}`
+    case 'battleEnds':
+    case 'enemyShipSunk':
+    case 'strikeAttacked':
+      return message.engagementId !== undefined ? `action:${message.engagementId}` : message.report !== undefined ? `strikes:${message.report}` : `message:${message.id}`
     case 'contactIdentified':
     case 'contactLost':
     case 'contactSighted':
@@ -58,6 +65,18 @@ function ofRaid(alert: Alert, message: MessageView): boolean {
   return alert.messages.some(each => each.flightId === message.flightId) || sameRaid(alert.messages[0], message)
 }
 
+/** Strikes on one enemy within this long are lines on one card; one later than that takes the card's words. */
+const TOGETHER_SECONDS = 3600
+
+/** What a card goes on saying as it is told something more. */
+function keptOn(alert: Alert, message: MessageView): MessageView[] {
+  // A raid's card has each of its groups once, by the latest told of it.
+  if (alert.key.startsWith('raid:')) return alert.messages.filter(each => each.flightId !== message.flightId)
+  if (alert.key.startsWith('action:')) return alert.messages
+  if (alert.key.startsWith('strikes:')) return alert.messages.filter(each => message.time - each.time < TOGETHER_SECONDS)
+  return message.kind.startsWith('contact') ? alert.messages : []
+}
+
 /** The stack with what has just been told: later news of what a card is about takes its words and keeps its place. */
 export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
   let next = [...alerts]
@@ -73,9 +92,7 @@ export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
       next.push({ key, messages: [message], stopped: stops, holding: stops })
       continue
     }
-    // A raid's card has each of its groups once, by the latest told of it.
-    const kept = raid ? old.messages.filter(each => each.flightId !== message.flightId) : message.kind.startsWith('contact') ? old.messages : []
-    const [first, ...others] = [...kept, message]
+    const [first, ...others] = [...keptOn(old, message), message]
     next[at] = { key: old.key, messages: [first, ...others], stopped: old.stopped || stops, holding: old.holding || stops }
   }
   while (next.length > KEPT) {

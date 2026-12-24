@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Command } from '../../sim/command.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
+import type { DiaryView } from '../../sim/diaryView.ts'
 import type { SideView } from '../../sim/view.ts'
 import { createLandMask, type LandMask } from '../../sim/world/landMask.ts'
 import { type AlertSettings, keptAlertSettings, readAlertSettings } from '../../worker/alerts.ts'
@@ -58,6 +59,9 @@ export interface Sim {
   alerts: Alert[]
   /** Dismisses cards, by what each is about. */
   dismissAlerts: (keys: string[]) => void
+  /** The war diary as it was when last asked for, whole. */
+  diary: readonly DiaryView[]
+  askDiary: () => void
   alertSettings: AlertSettings
   setAlertSettings: (settings: AlertSettings) => void
   send: (command: Command) => void
@@ -102,6 +106,8 @@ export function useSim(): Sim {
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [alertSettings, setAlertSettingsState] = useState(storedAlertSettings)
 
+  const [diary, setDiary] = useState<readonly DiaryView[]>([])
+
   const post = useCallback((message: ToWorker, transfer: Transferable[] = []) => {
     workerRef.current?.postMessage(message, transfer)
   }, [])
@@ -119,6 +125,9 @@ export function useSim(): Sim {
           break
         case 'autosaveFailed':
           setAutosaveFailure(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
+          break
+        case 'diary':
+          setDiary(message.entries)
           break
         case 'done':
           pending.current.get(message.requestId)?.resolve(message.answer)
@@ -149,7 +158,10 @@ export function useSim(): Sim {
           setView(message.view)
           setViewAt(performance.now())
           setClock(message.clock)
-          if (ran && !message.clock.hasRun) setAlerts([])
+          if (ran && !message.clock.hasRun) {
+            setAlerts([])
+            setDiary([])
+          }
           // Started again whichever way, or at another speed: no card is holding the clock now.
           else if (!message.clock.paused && !message.clock.slowed) setAlerts(letGo)
           ran = message.clock.hasRun
@@ -228,9 +240,11 @@ export function useSim(): Sim {
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
   const setLimit = useCallback((value: number | undefined) => post({ type: 'time', limit: value ?? null }), [post])
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
+  const askDiary = useCallback(() => post({ type: 'diary' }), [post])
   const chartAt = useCallback((place: ChartPlace) => post({ type: 'chart', place }), [post])
   const newWar = useCallback((scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => {
     setAlerts([])
+    setDiary([])
     setNewWarFailed(false)
     post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs, staffFleet })
   }, [post])
@@ -243,6 +257,7 @@ export function useSim(): Sim {
   const load = useCallback(async (save: SaveSummary) => {
     await ask(requestId => ({ type: 'load', requestId, name: save.name }))
     setAlerts([])
+    setDiary([])
   }, [ask])
   const save = useCallback(async (name: string) => {
     await ask(requestId => ({ type: 'save', requestId, name }))
@@ -265,5 +280,5 @@ export function useSim(): Sim {
     }
   }, [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, clock, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, setLimit, watch, chartAt, newWar, save, load, saveFile, loadFile }
+  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, clock, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, diary, askDiary, alertSettings, setAlertSettings, send, setPaused, setCompression, setLimit, watch, chartAt, newWar, save, load, saveFile, loadFile }
 }
