@@ -1,0 +1,30 @@
+{
+  "name": "3rd Defense Battalion, Midway detachment",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 400,
+  "stations": [
+    {
+      "from": "1942-05-20",
+      "base": "pearl-harbor"
+    },
+    {
+      "from": "1942-05-25",
+      "base": "midway"
+    },
+    {
+      "from": "1942-07-15",
+      "base": "pearl-harbor"
+    }
+  ],
+  "formedFrom": [
+    "3rd-defense-battalion"
+  ],
+  "sources": [
+    "R. D. Heinl, Marines at Midway (USMC, 1948), chapter 3: the 37 mm battery (8 guns) in the St. Louis on 25 May 1942; the 3-inch group (three batteries, 12 guns) and a platoon of five light tanks in the Kittyhawk on 26 May; a 20 mm battery (18 guns) (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/USMC-M-Midway-3.html)",
+    "R. D. Heinl, Marines at Midway (USMC, 1948), appendix VII: its batteries D, E, F, K and L at the battle (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/USMC-M-Midway-VII.html)",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (1996): the reinforced 6th Defense Battalion \"now 1,700-strong\" at the battle of June 1942 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part VI, chapter 1: the battalion on its way from Pearl Harbor to Guadalcanal, to meet the force on 2 August 1942 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-VI-1.html)"
+  ],
+  "notes": "The tank platoon, whose battalion is not named, is counted with it. Its men are not given: 400 is an estimate, so that with the 6th Defense Battalion's 843, two raider companies and two provisional companies there are the 1,700 of June 1942, read as the whole reinforced battalion. The day it was told off is that of the order for it (Heinl, chapter 3, note 20). The day it left was not found: it was back at Pearl Harbor before its battalion sailed in the second half of July."
+}
