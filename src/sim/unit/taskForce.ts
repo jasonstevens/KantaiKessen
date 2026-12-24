@@ -322,11 +322,13 @@ export interface DisabledShip {
   shipId: string
   /** Since when she has been abandoned, or been lying there. */
   since: SimTime
-  /** The answer is wanted by then; after it the staff decides. */
+  /** Once its side has been asked, the answer is wanted by then; after it the staff decides. */
   deadline: SimTime
   /** Its side has been asked. */
   told?: true
   choice?: DisabledChoice
+  /** How things stood when she was ordered stood by: her side is asked again only when they have changed. */
+  stoodBy?: { tow: boolean; abandoned: boolean; since: SimTime; arrivesSeconds?: number }
   /** When the first shot is fired at her, or her sea valves are opened, once she is ordered sunk. Gone if she will not sink. */
   scuttleAt?: SimTime
   /** Men of hers were still aboard when she was ordered sunk, and can open her sea valves. */

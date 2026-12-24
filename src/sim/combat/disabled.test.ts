@@ -63,6 +63,41 @@ describe('a disabled ship', () => {
     expect(state.messages.filter(message => message.kind === 'shipDisabled')).toHaveLength(1)
   })
 
+  it('stood by, is asked about again only when something has changed', () => {
+    abandon('zuiho')
+    wait(5)
+    const left = behind()!
+    // No ship near could tow her.
+    state.taskForces = [left]
+    const answer = (): void => expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'standBy' })).toEqual({ ok: true })
+    const asked = (): number => state.messages.filter(message => message.kind === 'shipDisabled').length
+    answer()
+    const tow = left.disabled!.stoodBy!.tow
+    left.disabled!.stoodBy!.tow = true
+    for (let hour = 0; hour < 10; hour++) wait(60)
+    expect(left.disabled!.choice).toBe('standBy')
+    expect(asked()).toBe(1)
+    // An enemy who could be here in two hours is news, once.
+    const reported = (lat: number): void => {
+      state.contacts = [{ id: 98, side: 'japan', taskForceId: 9999, level: 'identified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: true, position: { lat: left.position.lat + lat, lon: left.position.lon }, estimate: { count: 1, types: { heavyCruiser: 1 } } } as SimState['contacts'][number]]
+    }
+    reported(1)
+    wait(5)
+    expect(asked()).toBe(2)
+    expect(state.messages.at(-1)!.detail).toContain('The enemy is nearer.')
+    expect(left.disabled!.deadline).toBeGreaterThan(state.time)
+    answer()
+    left.disabled!.stoodBy!.tow = true
+    wait(30)
+    expect(asked()).toBe(2)
+    // And so is a tow that couldn't be had before.
+    if (tow) {
+      left.disabled!.stoodBy!.tow = false
+      wait(5)
+      expect(state.messages.at(-1)!.detail).toContain('can now tow her')
+    }
+  })
+
   it('is sunk by the ship standing by her once her men are off, when that is ordered', () => {
     abandon('zuiho')
     wait(5)
