@@ -36,7 +36,7 @@ describe('one event, one card', () => {
       let alerts = tell([], 'pause', group(1, 241), group(2, 243), group(3, 243))
       alerts = tell(alerts, 'show', message({ kind: 'airAttack', flightId: 2, taskForceId: 3, taskForceName: 'Task Force 16', detail: '23 aircraft.' }))
       expect(alerts).toHaveLength(1)
-      expect(texts(alerts[0])).toEqual(['Task Force 16 attacked from the air by 23 aircraft.', expect.stringContaining('about 46 aircraft in 2 groups')])
+      expect(texts(alerts[0])).toEqual(['Task Force 16 attacked from the air by 23 aircraft.', 'About 46 more aircraft in 2 groups were found with them.'])
     })
   })
 

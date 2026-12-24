@@ -1700,4 +1700,4 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
   is more than 30 degrees off who found it (Claude's figure). Where it was sent is never told.
 - **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
   first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
-  then has a line of its own on the card. "Messages" still has a line for each group.
+  then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.

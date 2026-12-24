@@ -1,5 +1,7 @@
 import { type Page, expect, test } from '@playwright/test'
 import type { SimState } from '../src/sim/state.ts'
+import { AIR_BENCHES, airBenchState } from '../src/sim/air/airBench.ts'
+import { advanceSeconds } from '../src/sim/step.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { loadWar } from './support/loadWar.ts'
@@ -168,4 +170,45 @@ test('"Save game" offers the name last used, and Escape closes it and nothing un
   await expect(page.getByRole('dialog', { name: 'Load game' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'Load game' })).toHaveCount(0)
+})
+
+test('a raid in groups is one card and one stop, and "Dismiss all" clears a refusal with it', async ({ page }) => {
+  // Midway, five minutes before Task Force 16's radar finds the three groups of one raid.
+  const state = airBenchState(world, 1, AIR_BENCHES['midway']!)
+  state.human = 'allies'
+  const found = (from: SimState): number => from.messages.filter(message => message.side === 'allies' && message.kind === 'airRaidDetected' && message.taskForceName === 'Task Force 16').length
+  let before = structuredClone(state)
+  for (let minutes = 0; minutes < 700 && found(state) === 0; minutes += 5) {
+    before = structuredClone(state)
+    advanceSeconds(state, world, 300)
+  }
+  expect(found(state)).toBe(3)
+  await loadWar(page, before, 'allies', 'Midway')
+  const cards = page.getByRole('region', { name: 'Alerts' }).getByRole('alert')
+  const raid = cards.filter({ hasText: 'Air raid detected' })
+  const stop = page.getByRole('button', { name: 'Stop', exact: true })
+  const speed = page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '1 min a second', exact: true })
+  await force(page, /^Task Force 16/).click()
+  await speed.click()
+  await expect(raid).toContainText(/about \d+ aircraft in 3 groups, \d+ nmi off, bearing \d{3}°, found by radar from Task Force 16\. Overhead about \d\d:\d\d\./)
+  await expect(raid).toHaveCount(1)
+  await expect(stop).toHaveAttribute('aria-pressed', 'true')
+
+  // An order the form would not let through, so the simulation refuses it.
+  await page.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Air' }).click()
+  const search = page.getByRole('form', { name: 'Order search' })
+  const range = search.getByLabel(/^Range/)
+  await range.evaluate(input => input.removeAttribute('max'))
+  await range.fill('900')
+  await search.getByRole('button', { name: 'Order search' }).click()
+  await expect(cards.filter({ hasText: 'Order refused' })).toBeVisible()
+  await expect(cards.last()).toContainText('Air raid detected')
+  if (shots) await page.screenshot({ path: `${shots}/7-raid-and-refusal.png` })
+  await page.getByRole('button', { name: 'Dismiss all' }).click()
+  await expect(cards).toHaveCount(0)
+  await expect(stop).toHaveAttribute('aria-pressed', 'true')
+  await speed.click()
+  await page.waitForTimeout(3000)
+  await expect(speed).toHaveAttribute('aria-pressed', 'true')
+  await expect(raid).toHaveCount(0)
 })

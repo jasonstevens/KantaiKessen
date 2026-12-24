@@ -40,14 +40,16 @@ function raidTogether(groups: readonly [MessageView, ...MessageView[]]): Message
 }
 
 /**
- * What a card says of its messages, a line each with the message it goes to: but the groups of a raid that have only been
- * found are one line, the last, as what others have done since is told.
+ * What a card says of its messages, a line each with the message it goes to. The groups of a raid that have only been found
+ * are one line: the report of the raid, or once others of it have attacked, how many more there were.
  */
 export function linesOf(messages: readonly MessageView[]): { message: MessageView; text: string }[] {
   const [first, ...rest] = messages.filter(message => message.kind === 'airRaidDetected')
-  if (!first || rest.length === 0) return messages.map(message => ({ message, text: describeMessage(message) }))
+  const told = messages.filter(message => message.kind !== 'airRaidDetected').map(message => ({ message, text: describeMessage(message) }))
+  if (!first) return told
   const raid = raidTogether([first, ...rest])
-  return [...messages.filter(message => message.kind !== 'airRaidDetected').map(message => ({ message, text: describeMessage(message) })), { message: raid, text: describeMessage(raid, rest.length + 1) }]
+  const groups = rest.length + 1
+  return [...told, { message: raid, text: told.length === 0 ? describeMessage(raid, groups) : `About ${raid.aircraft ?? 1} more aircraft${inGroups(groups)} were found with them.` }]
 }
 
 /** A raid as the watch reports it: how many, where, who found it, when it would be overhead and what is up to meet it. */
