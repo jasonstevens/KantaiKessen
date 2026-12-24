@@ -104,6 +104,37 @@ describe('the December start', () => {
   })
 })
 
+describe('a force lying idle', () => {
+  it('is told of at a quarter of a ship\'s tanks, or when twice the way to oil is out of its reach, once', () => {
+    const state = december()
+    const striking = force(state, 'Carrier Striking Force')
+    // Beside its oilers, with full tanks, there is nothing to say.
+    striking.position = { ...force(state, '1st Supply Group').position }
+    striking.route = []
+    delete striking.shortOfFuel
+    const ships = state.ships.filter(ship => striking.shipIds.includes(ship.id))
+    const fill = (share: number): void => { for (const ship of ships) ship.fuelTons = classOf(world.data, ship.id)!.fuel.tons * share }
+    const told = () => state.messages.filter(message => message.kind === 'shortOfFuel' && message.taskForceId === striking.id)
+    fill(1)
+    hourOfFuelWatch(state, world)
+    expect(told()).toHaveLength(0)
+    fill(0.24)
+    hourOfFuelWatch(state, world)
+    hourOfFuelWatch(state, world)
+    expect(told()).toHaveLength(1)
+    expect(told()[0]!.detail).toMatch(/^Fuel is running low as it lies: .+ has 24% of hers\. The force could go about [\d,]+ nautical miles at \d+ knots\. Nearest place to fuel: 1st Supply Group/)
+    // Half its tanks, and oil further than half of what they would take it.
+    fill(1)
+    hourOfFuelWatch(state, world)
+    expect(striking.shortOfFuel).toBeUndefined()
+    state.taskForces = [striking]
+    striking.position = { lat: -30, lon: -120 }
+    fill(0.5)
+    hourOfFuelWatch(state, world)
+    expect(told()).toHaveLength(2)
+  })
+})
+
 describe('a rendezvous for oil', () => {
   it('sends both forces to a meeting point; together they sail on along the taker\'s way at fuelling speed until it is fuelled, then each goes back to what it was doing', () => {
     const state = december()

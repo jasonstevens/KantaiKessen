@@ -54,7 +54,7 @@ export function LookOrder({ base, places, lookers, why, time, onCommand }: LookO
           <span>Squadron</span>
           <select value={looker?.squadron.id ?? ''} disabled={!looker} {...whyTip('Squadron', why)} onChange={event => setChosen(Number(event.target.value))}>
             {!looker && <option value="">None can go</option>}
-            {lookers.map(({ squadron, nmi }) => <option key={squadron.id} value={squadron.id}>{squadron.name}, {squadron.homeName.replace(/ \(.*/, '')}, {Math.round(nmi)} miles</option>)}
+            {lookers.map(({ squadron, nmi }) => <option key={squadron.id} value={squadron.id}>{squadron.name}, {squadron.homeName.replace(/ \(.*/, '')}, {Math.round(nmi).toLocaleString('en-GB')} nautical miles</option>)}
           </select>
         </label>
         <label className="field look-count">

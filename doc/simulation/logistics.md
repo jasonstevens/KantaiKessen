@@ -76,9 +76,10 @@ a judgement (my call), not a figure from a source, and is a named constant in th
       Third Fleet's fuelling of 17 December 1944 began in 20 to 30 knots and was given up (the Cobra record);
       the Kido Butai's of 4 December 1941 was called off with ships rolling 45 degrees (combinedfleet.com).
       The task force's card says when the sea, the speed or an action has held fuelling up.
-    - **Short of fuel.** Each hour a force that can't make its destination at its present speed (or, with none,
-      the nearest oil) is reported "Task force short of fuel", once, and again only after it has had the fuel and
-      lost it. The count allows for oil it could take at sea on the way: an oiler's cargo at 14 knots, its big
+    - **Short of fuel.** Each hour a force that can't make its destination at its present speed is reported "Task force short of fuel", once, and again only after it has had the fuel and
+      lost it. One lying idle is reported once a ship of it is down to a quarter of her tanks, or once it couldn't go
+      twice the way to the nearest oil, whichever is first (24 December 2026; it was only when the oil was out of
+      reach, and then it is too late). The count allows for oil it could take at sea on the way: an oiler's cargo at 14 knots, its big
       ships' spare at 12. The report carries the staff's proposal: the nearest oiler force at sea, or a base with
       an oiler to send.
     - **Orders.** "SetRoute" and "SetSpeed" that leave a force short are taken, with a warning naming the ship

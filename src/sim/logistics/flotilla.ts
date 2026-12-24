@@ -73,7 +73,7 @@ export function moveFlotilla(state: SimState, world: World, flotilla: FlotillaSt
     nmi += distanceNmi(last, point)
     last = point
   }
-  if (nmi * (landing ? 2 : 1) > craft.enduranceNmi) return `That is ${Math.round(nmi)} nautical miles${landing ? ' and as far back' : ''}, and these craft make ${craft.enduranceNmi}.`
+  if (nmi * (landing ? 2 : 1) > craft.enduranceNmi) return `That is ${Math.round(nmi).toLocaleString('en-GB')} nautical miles${landing ? ' and as far back' : ''}, and these craft make ${craft.enduranceNmi.toLocaleString('en-GB')}.`
   const load = Math.max(0, Math.min(Number.isFinite(suppliesTons) ? suppliesTons : 0, (craft.carries?.cargoTons ?? 0) * flotilla.count, from.suppliesTons))
   from.suppliesTons -= load
   delete flotilla.base

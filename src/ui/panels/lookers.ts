@@ -36,7 +36,7 @@ export function lookers(view: Seen, base: BaseView): Looker[] {
   }).sort((a, b) => Number(a.squadron.role === 'fighter') - Number(b.squadron.role === 'fighter') || a.nmi - b.nmi || a.squadron.id - b.squadron.id)
 }
 
-const miles = (nmi: number): string => Math.round(nmi).toLocaleString('en')
+const miles = (nmi: number): string => Math.round(nmi).toLocaleString('en-GB')
 
 /** Why nothing can be sent to look into a base, or nothing if something can. */
 export function whyNoLook(view: Seen, base: BaseView | undefined): string | undefined {
@@ -51,7 +51,7 @@ export function whyNoLook(view: Seen, base: BaseView | undefined): string | unde
   }
   if (!nearest) return 'No aircraft could go.'
   const { squadron, nmi } = nearest
-  if (nmi > squadron.radiusNmi) return `Out of reach: ${squadron.name} at ${squadron.homeName.replace(/ \(.*/, '')} can go ${miles(squadron.radiusNmi)} miles and it is ${miles(nmi)}.`
+  if (nmi > squadron.radiusNmi) return `Out of reach: ${squadron.name} at ${squadron.homeName.replace(/ \(.*/, '')} can go ${miles(squadron.radiusNmi)} nautical miles and it is ${miles(nmi)}.`
   return squadron.cannot ?? `${squadron.name} reaches it, and has no aircraft free to go.`
 }
 
