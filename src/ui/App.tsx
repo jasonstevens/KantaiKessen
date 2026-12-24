@@ -1,5 +1,5 @@
-import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
-import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
+import { type ComponentProps, type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
+import type { BaseView, FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { alertKindOf } from '../worker/alerts.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
@@ -10,6 +10,9 @@ import { AirLine } from './panels/AirLine.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
+import { LandHere } from './panels/LandHere.tsx'
+import { LandingBlock } from './panels/LandingBlock.tsx'
+import { type LandingPlace, forceOff, placeOf } from './panels/landingWords.ts'
 import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { LookOrder } from './panels/LookOrder.tsx'
 import { forceAir } from './panels/forceAir.ts'
@@ -472,6 +475,23 @@ export function App() {
   // The next number not yet used by a "Task force N" of the side's, or by one of the war's own "Task Force N".
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/i.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
+  const landingBlock = (force: TaskForceView | undefined, place: LandingPlace | undefined, more: Pick<ComponentProps<typeof LandingBlock>, 'force' | 'onBase'>): ReactNode => (
+    <LandingBlock
+      party={force?.landingParty}
+      place={place}
+      time={current.time}
+      onLand={base => force && sim.send({ type: 'Land', taskForceId: force.id, base })}
+      onTakeOff={stop => force && sim.send({ type: 'TakeMenOff', taskForceId: force.id, ...(stop && { stop }) })}
+      onLandOrders={(base, attack) => sim.send({ type: 'SetLandOrders', base, attack })}
+      {...more}
+    />
+  )
+  /** The landing at a base, on its own panel: where the side's men are fighting there, or a force that has or could take men lies off. */
+  const landingAt = (base: BaseView): ReactNode => {
+    const force = forceOff(base.id, current.taskForces)
+    if (!force && !(base.ashore && (base.side === current.side || base.ashore.side === current.side))) return undefined
+    return landingBlock(force, placeOf(base, current.side), { force: force && { name: force.name, onOpen: () => select(force.id, undefined) } })
+  }
   const awaitForce = (): void => setAwaited({ among: view.taskForces.map(taskForce => taskForce.id), refusals: sim.refusal?.count ?? 0 })
   const watched = watching && watchedStrike(view, watching)
   const watchingFlight = watching?.kind === 'flight' ? watching.id : undefined
@@ -659,6 +679,7 @@ export function App() {
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
               fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}
               fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
+              landing={selected.landingParty && landingBlock(selected, selected.landingParty.at, { onBase: id => select(undefined, id) })}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
                 <TaskForceLogistics
@@ -668,7 +689,6 @@ export function App() {
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
                   onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
-                  onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
               }
@@ -680,7 +700,6 @@ export function App() {
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
                   onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
-                  onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
               }
@@ -729,7 +748,10 @@ export function App() {
               })}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
-              onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
+              landing={landingAt(selectedBase)}
+              {...(selectedBase.side !== view.side && {
+                landHere: <LandHere base={selectedBase} side={view.side} bases={view.bases} taskForces={view.taskForces} onBase={id => select(undefined, id)} onTaskForce={id => select(id, undefined)} onSend={id => sim.send({ type: 'SetRoute', taskForceId: id, destination: selectedBase.position, base: selectedBase.id })} />,
+              })}
               onMarch={(to, units) => sim.send({ type: 'March', base: selectedBase.id, to, ...(units.length > 0 && { units }) })}
               onMoveFlotilla={(flotillaId, baseId, suppliesTons, men) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons, men })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
@@ -835,6 +857,11 @@ export function App() {
               const base = view.bases.find(candidate => candidate.id === baseId)
               return base && { id: base.id, name: base.name }
             }}
+            landingFor={message => {
+              const at = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.landingParty
+              return at?.at?.off && at.aboard > 0 && !at.doing && at.at.landRefused === undefined ? { id: at.at.base, name: at.at.name } : undefined
+            }}
+            onLand={(message, base) => message.taskForceId !== undefined && sim.send({ type: 'Land', taskForceId: message.taskForceId, base })}
             onEnterPort={(message, baseId) => {
               if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
               if (selected?.id === message.taskForceId && !selected?.cargo) select(undefined, baseId)
@@ -861,7 +888,7 @@ export function App() {
               }
               const disabled = taskForce.disabled
               if (message.kind === 'shipDisabled' && disabled && disabled.shipId === message.shipId) {
-                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: `${label}: ${cost}`, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
+                return disabledShipChoices(taskForce).filter(({ refused }) => refused === undefined).map(({ choice, label, cost }) => ({ label: cost ? `${label}: ${cost}` : label, onChoose: () => sim.send({ type: 'DecideDisabledShip', taskForceId: taskForce.id, decisionId: disabled.id, choice }) }))
               }
               const proposal = message.proposal
               if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {

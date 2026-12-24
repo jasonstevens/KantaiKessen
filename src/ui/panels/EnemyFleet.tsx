@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ClaimView, EnemyFleetView, EnemyTypeView, PlacedShips } from '../../sim/staffView.ts'
-import { contactAge } from '../chart/draw.ts'
-import { formatPosition } from '../format.ts'
+import { contactAge, formatPosition } from '../format.ts'
 import { tip, whyTip } from '../help/tip.ts'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 

@@ -30,7 +30,7 @@ export function BaseLoading({ base, flotillas, loading, room, onChange }: BaseLo
       <legend>Merchant ships and cargo</legend>
       {base.shipping.map(shipping => (
         <label className="field" key={shipping.classId} {...tip(carrying(shipping))}>
-          <span>{shipping.name} (of {shipping.count})</span>
+          <span>{shipping.name} (of {shipping.count}){shipping.troops > 0 && <small>{shipping.troops.toLocaleString('en-GB')} men each</small>}</span>
           <input
             type="number"
             min={0}

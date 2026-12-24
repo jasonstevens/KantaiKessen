@@ -27,7 +27,10 @@ interface BasePanelProps {
   /** The order to form one has been given and not yet answered. */
   forming: boolean
   onForm: (shipIds: string[], name: string, loading: Loading) => void
-  onLandOrders: (attack: boolean | null) => void
+  /** The landing there, where the side has men ashore or a force with men lying off. */
+  landing?: ReactNode
+  /** What a landing on an enemy's base could be made with. */
+  landHere?: ReactNode
   onMarch: (to: string, units: string[]) => void
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number, men: number) => void
   onRebuild: (shipId: string, classId: string) => void
@@ -126,7 +129,8 @@ export function BasePanel(props: BasePanelProps) {
     >
       {!own && props.look}
       {own && base.believed.lookedAt !== undefined && <p className="base-looked-at">An enemy aircraft was overhead on {formatTime(base.believed.lookedAt).replace(', ', ' at ')}.</p>}
-      {!own && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} onMarch={props.onMarch} />}
+      {!own && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} landing={props.landing} onMarch={props.onMarch} />}
+      {!own && props.landHere}
       {own && tab === 'ships' && (
         <>
           {base.ships.length === 0 && <p className="hint">No ships in port.</p>}
@@ -159,8 +163,8 @@ export function BasePanel(props: BasePanelProps) {
       )}
       {own && tab === 'air' && base.fields && <BaseFields fields={base.fields} damage={damage} time={props.time} />}
       {own && tab === 'air' && air}
-      {own && tab === 'stocks' && <BaseStocks part="stocks" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} onMarch={props.onMarch} />}
-      {own && tab === 'garrison' && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} onLandOrders={props.onLandOrders} onMarch={props.onMarch} />}
+      {own && tab === 'stocks' && <BaseStocks part="stocks" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} landing={props.landing} onMarch={props.onMarch} />}
+      {own && tab === 'garrison' && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} time={props.time} onMoveFlotilla={props.onMoveFlotilla} landing={props.landing} onMarch={props.onMarch} />}
     </PanelFrame>
   )
 }

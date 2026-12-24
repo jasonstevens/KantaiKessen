@@ -175,8 +175,8 @@
     next (the user's call), and is shut for a force that hasn't that function.
   - Its ships, always on the card (the user's call): each with her type, fuel and a mark of her state, her name
     opening her own panel. A type with more than six ships folds into one line ("9 destroyers").
-  - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", landing troops and a
-    submarine's patrol; "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left, "In the hangar" in a column of its own with a line for each type, and the rest of the cycle in a third, the sheet one height whichever carrier it is; each aircraft is drawn in the shape of its role as well as its colour (`src/ui/symbols/RoleSymbol.tsx`); "Ships"
+  - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", a bombardment and a
+    submarine's patrol (a landing is on the card itself: "Landings"); "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left, "In the hangar" in a column of its own with a line for each type, and the rest of the cycle in a third, the sheet one height whichever carrier it is; each aircraft is drawn in the shape of its role as well as its colour (`src/ui/symbols/RoleSymbol.tsx`); "Ships"
     the full list, with ticking ships to detach; "Supply" cargo, troops, small craft in company, "Top speed",
     "Fuel" and "Range"; "Conditions" position, local time, light, weather ("Typhoon, 110 knots" inside a tropical storm), visibility and wind.
   - The icons are solid silhouettes (`src/ui/symbols/FunctionIcon.tsx`), of the period (the user's call):
@@ -1128,7 +1128,7 @@ What isn't put down to the user below is Claude's call.
 - **In the war** the same two keys stand at the foot of the forces list whatever it is scrolled to
   (`shell/FleetKeys.tsx`), with a line that says what the choice means and "Left to the staff: 2 of 6", which goes to
   the six switches. It is the one setting, "Fleet operations", in two places. The rail has the two keys small.
-- **Awaiting orders.** A force of the player's at sea with no route, mission, patrol, landing, bombardment or cargo
+- **Awaiting orders.** A force of the player's at sea with no route, mission, patrol, landing, men coming off, bombardment or cargo
   work, that isn't waiting on a question about a ship, awaits orders: worked out in the view (`awaitsOrders`,
   `src/sim/view.ts`) and kept nowhere. Its diamond on the chart is filled amber, its row in the list has the same
   mark at the right, and its card says "Awaiting orders". A key under the search counts them and shows only them; the
@@ -1178,6 +1178,31 @@ Group 6 of `playability-fixes.md`, approved by the user with the rest on 24 Dece
   keep a screen's height under the keys, so the keys stay where they are when one leaves few rows.
 - **The list's search finds any base by name.** The enemy's are in a section of their own, "Enemy bases", there only while
   searching.
+
+## Landings (24 December 2026)
+
+Group 5 of `playability-fixes.md`, approved by the user with the rest on 24 December 2026, as its mockup draws it. What
+goes beyond the mockup is Claude's call.
+
+- **The landing block** (`panels/LandingBlock.tsx`, its words in `panels/landingWords.ts`) is on the card of a force with
+  men aboard, of one lying off men of its side's who are fighting ashore, and of one taking men off (`taskForce.landingParty`).
+  It says how many men are aboard and the room for them; what is believed of the enemy there, how that is known and how
+  old it is; "Land troops at ..." and "Take the men off" (pressed again to leave off); the order to those ashore as three
+  keys, "Attack", "Hold" and "Leave to the staff"; and how it stands, with the days the men's stores will last. An
+  order that waits for the day's reckoning is said to: "They attack from 00:00 GMT, as ordered."
+- **Nothing in it moves.** Each line keeps three lines' room, and what can't be done yet is dimmed in its place with why.
+- **The base's own panel has the same block** where the side has men in a fight there or a force with men lies off, with that
+  force's name as the way to it; with no force there, the two buttons are dimmed and the keys still work. The base's
+  name in the force's block opens the base, which its force covers on the chart.
+- **The arrival's card** has "Land troops at ..." first when the force can land there now.
+- **"To land here",** closed until it is opened, is last on an enemy base's panel (`panels/LandHere.tsx`): the three
+  nearest of the side's bases with 500 men or more and the three nearest with transports, each with how far off it is, its men and
+  how many men its transports carry; and the three nearest of the player's forces with men aboard, each with "Send here", which sets the base as
+  its destination. A base opened from it leaves the chart where it is, so "Set destination" can be answered on the
+  target still in view.
+- The loading form says after each class of merchant ship how many men one carries ("860 men each"). A force lying off an enemy
+  base with nowhere to go says so under its name: "Lying off Guadalcanal (Lunga Point)."
+- A base taken while the men are still going in keeps its name and its men in the block until the landing is over.
 
 ## Flags (11 December 2026)
 

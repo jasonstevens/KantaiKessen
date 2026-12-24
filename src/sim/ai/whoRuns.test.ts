@@ -141,6 +141,7 @@ describe('awaiting orders', () => {
     expect(awaitsOrders(state, { ...force, side: 'japan' })).toBe(false)
     expect(awaitsOrders(state, { ...force, mission: { kind: 'retire', base: 'pearl-harbor' } })).toBe(false)
     expect(awaitsOrders(state, { ...force, awaitingOil: true })).toBe(false)
+    expect(awaitsOrders(state, { ...force, takingOff: { base: 'guadalcanal', men: 0 } })).toBe(false)
     // One the staff is about to take is the staff's, and with the fleet run by the player it waits.
     state.staff.operations = true
     expect(awaitsOrders(state, { ...force, opening: true })).toBe(false)

@@ -49,6 +49,9 @@ interface AlertsProps {
   /** The port a task force that has arrived lies off, if it can go in: its alert offers to. */
   portFor: (message: MessageView) => { id: string; name: string } | undefined
   onEnterPort: (message: MessageView, baseId: string) => void
+  /** The base a task force that has arrived can land its men at: its alert offers that. */
+  landingFor: (message: MessageView) => { id: string; name: string } | undefined
+  onLand: (message: MessageView, baseId: string) => void
   /** A raid's alert offers to watch it while it is on the plot (`doc/interface.md`, "Watching a strike"). */
   watchable?: ((message: MessageView) => boolean) | undefined
   /** The raid being watched, by its id. */
@@ -89,15 +92,16 @@ function Lines({ lines, onGoTo }: { lines: ReturnType<typeof linesOf>; onGoTo: (
  * dismissed, and while it is holding the clock it is the lowest and always in view. The stack stands on whatever is open
  * across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, onMore, settings, onSet, refusal, warning, autosaveFailure, stopped, newWarFailed, choicesFor, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, onMore, settings, onSet, refusal, warning, autosaveFailure, stopped, newWarFailed, choicesFor, portFor, onEnterPort, landingFor, onLand, watchable, watching, onWatch }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open. */
   const [picking, setPicking] = useState<string>()
 
   const portOf = (message: MessageView): { id: string; name: string } | undefined => (message.kind === 'taskForceArrived' ? portFor(message) : undefined)
+  const beachOf = (message: MessageView): { id: string; name: string } | undefined => (message.kind === 'taskForceArrived' && !portOf(message) ? landingFor(message) : undefined)
   const asks = (alert: Alert): boolean => {
     const message = latestOf(alert)
-    return choicesFor(message).length > 0 || portOf(message) !== undefined
+    return choicesFor(message).length > 0 || portOf(message) !== undefined || beachOf(message) !== undefined
   }
 
   // The cards of news are timed here, as only the stack knows what the pointer and the keyboard are on.
@@ -165,6 +169,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
     const message = latestOf(alert)
     const set = alertAction(settings, message)
     const port = portOf(message)
+    const beach = beachOf(message)
     const choices = choicesFor(message)
     // Of a raid in groups, the one being watched, or the last told of that still can be.
     const watched = alert.messages.find(each => each.flightId !== undefined && each.flightId === watching) ?? alert.messages.findLast(each => watchable?.(each))
@@ -207,7 +212,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
             ))}
           </div>
         )}
-        {(alert.holding || place || port || (watched && onWatch)) && (
+        {(alert.holding || place || port || beach || (watched && onWatch)) && (
           <div className="alert-buttons">
             {place && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
             {watched && onWatch && <button type="button" aria-pressed={watched.flightId === watching} onClick={() => onWatch(watched)}>Watch</button>}
@@ -217,8 +222,14 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
                 answered(alert)
               }}>Enter port at {port.name}</button>
             )}
+            {beach && (
+              <button type="button" className="primary" onClick={() => {
+                onLand(message, beach.id)
+                answered(alert)
+              }}>Land troops at {beach.name}</button>
+            )}
             {alert.holding && (
-              <button type="button" className={port ? undefined : 'primary'} aria-label="Dismiss and resume" onClick={() => {
+              <button type="button" className={port || beach ? undefined : 'primary'} aria-label="Dismiss and resume" onClick={() => {
                 onDismiss([alert.key])
                 onResume()
               }}>Resume at {speedName(resumesAt)} a second</button>

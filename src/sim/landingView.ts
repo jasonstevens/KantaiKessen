@@ -40,13 +40,20 @@ export interface LandingPartyView {
 function baseOf(state: SimState, world: World, taskForce: TaskForce): { base: BaseState; off: boolean } | undefined {
   const within = (at: TaskForce['position']): BaseState | undefined => state.bases.find(base => {
     const record = world.data.bases[base.id]
-    return record !== undefined && (base.side !== taskForce.side || foughtFor(base)) && distanceNmi(at, record.position) <= OFF_BASE_NMI
+    // One taken while the men are still going ashore is the landing's until the last are in.
+    return record !== undefined && (base.side !== taskForce.side || foughtFor(base) || base.id === taskForce.landing?.base) && distanceNmi(at, record.position) <= OFF_BASE_NMI
   })
   const here = within(taskForce.position)
   if (here) return { base: here, off: true }
   const end = taskForce.route.at(-1)
   const bound = end && within(end)
   return bound && { base: bound, off: false }
+}
+
+/** How many days the stores of a side's men fighting at a base will last them. */
+export function storesDaysAshore(base: BaseState, side: TaskForce['side']): number {
+  const tons = base.side === side ? base.suppliesTons : base.ashore?.suppliesTons ?? 0
+  return Math.floor(tons / Math.max(0.001, menOf(menAt(base, side)) * TONS_PER_MAN))
 }
 
 export function landingPartyView(state: SimState, world: World, taskForce: TaskForce): { landingParty?: LandingPartyView } {
@@ -73,7 +80,7 @@ export function landingPartyView(state: SimState, world: World, taskForce: TaskF
         base: base.id,
         name: (world.data.bases[base.id]?.name ?? base.id).replace(/ \(.*/, ''),
         off,
-        ...(men > 0 && { ours: { men, storesDays: Math.floor((holds ? base.suppliesTons : base.ashore?.suppliesTons ?? 0) / Math.max(0.001, men * TONS_PER_MAN)) } }),
+        ...(men > 0 && { ours: { men, storesDays: storesDaysAshore(base, side) } }),
         ...(enemy && { enemy: { men: enemy.men, asOf: enemy.asOf, from: enemy.from } }),
         ...(landRefused !== undefined && { landRefused }),
         ...(takeOffRefused !== undefined && { takeOffRefused }),

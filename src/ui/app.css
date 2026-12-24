@@ -376,6 +376,12 @@ dd {
   color: var(--ink-dim);
 }
 
+/* What each merchant ship of a class carries of men, after its name. */
+.field span small {
+  margin-left: 8px;
+  font-size: 11.5px;
+}
+
 .field input[type='number'] {
   width: 6em;
 }
@@ -5874,6 +5880,88 @@ button.what-if-toggle.chosen {
 .land-orders button:disabled,
 .by-land-road > button:disabled {
   opacity: 0.4;
+}
+
+/* A landing in one place (`src/ui/panels/LandingBlock.tsx`): its lines keep their room and its buttons their places, whatever is said or can be done. */
+.landing-block {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.landing-block p {
+  min-height: 3lh;
+  margin: 0 0 6px;
+}
+
+.landing-block .landing-stands {
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+.panel-lone .landing-block {
+  margin: 0;
+}
+
+.landing-buttons {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+
+.landing-buttons button {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landing-keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px;
+}
+
+.landing-keys > span {
+  margin-right: 4px;
+  color: var(--ink-dim);
+}
+
+.landing-keys button {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.landing-block button:disabled {
+  opacity: 0.4;
+}
+
+/* What a landing on an enemy's base could be made with, folded until it is wanted. */
+.land-here {
+  margin: 10px 0 0;
+}
+
+.land-here h4 {
+  margin: 10px 0 4px;
+}
+
+.land-here-force {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 12.5px;
+}
+
+.land-here-force > .link {
+  text-align: left;
 }
 
 /* A garrison's three siege lines and the roads out of its base (`src/ui/panels/ByLand.tsx`): each line keeps its room when it is blank. */
