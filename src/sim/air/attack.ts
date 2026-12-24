@@ -597,7 +597,7 @@ export function divedAway(state: SimState, world: World, raid: Flight, taskForce
   taskForce.submerged = true
   taskForce.keptDown = state.time + DOWN_SECONDS
   raid.report = 'The submarine dived before the attack.'
-  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...homeFields(raid.home) })
+  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...homeFields(raid.home), staff: raid.staff === true })
   return true
 }
 
@@ -614,9 +614,9 @@ export function reportAttack(state: SimState, world: World, raid: Flight, taskFo
   const lost = before - flightCount(raid)
   raid.report = claimText(claimed.bombs, claimed.torpedoes, lost)
   const contact = state.contacts.find(candidate => candidate.side === raid.side && candidate.taskForceId === taskForce.id)
-  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...(contact && { contactId: contact.id }), ...homeFields(raid.home) })
+  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...(contact && { contactId: contact.id }), ...homeFields(raid.home), staff: raid.staff === true })
   claimFromAir(state, world, raid.side, raid.attack?.sections ?? [], contact)
-  tell(state, { side: taskForce.side, kind: 'airAttack', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` })
+  tell(state, { side: taskForce.side, kind: 'airAttack', flightId: raid.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` })
 }
 
 /** The ships of the other side lying at a base, as a raid on its harbour finds them now: still, under the base's guns as well as their own. */
@@ -769,6 +769,6 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
     raid.report = `Claims ${sum(run => run.claimed)} aircraft destroyed on the ground; ${lost} aircraft lost over the target.`
     detail = `airfield bombed by ${before} aircraft: ${sum(run => run.wrecked ?? 0)} aircraft wrecked on the ground${(base.airfieldDamage ?? 0) >= 0.5 ? ', and the field is out of action' : ''}`
   }
-  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...record.position }, baseId, detail: raid.report })
-  tell(state, { side: under, kind: 'baseBombed', baseId, position: { ...record.position }, detail: `${detail}; ${lost} shot down${met ? fought(met) : ''}.` })
+  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...record.position }, baseId, detail: raid.report, staff: raid.staff === true })
+  tell(state, { side: under, kind: 'baseBombed', baseId, flightId: raid.id, position: { ...record.position }, detail: `${detail}; ${lost} shot down${met ? fought(met) : ''}.` })
 }

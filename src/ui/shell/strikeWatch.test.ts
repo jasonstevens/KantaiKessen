@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttackView } from '../../sim/air/strikeView.ts'
 import type { FlightView, RaidView, SideView } from '../../sim/view.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
-import { CLOSE_RATE, WATCH_RATE, atStage, stageOf, watchedStrike } from './strikeWatch.ts'
+import { CLOSE_RATE, WATCH_RATE, type WatchStage, atStage, stageOf, watchedStrike } from './strikeWatch.ts'
 
 const FORCE: Position = { lat: 30, lon: -178 }
 
@@ -43,9 +43,10 @@ describe('watching a strike', () => {
 
   it('only ever slows the clock while the strike goes in, and puts it back no faster than a minute a second', () => {
     for (const compression of [1, 10, 60, 600, 3600, 28800]) {
-      expect(atStage('out', compression, compression).compression).toBe(Math.min(compression, WATCH_RATE))
-      expect(atStage('close', compression, compression).compression).toBe(Math.min(compression, CLOSE_RATE))
-      expect(atStage('done', compression, CLOSE_RATE).compression).toBe(Math.min(compression, WATCH_RATE))
+      const speed = (stage: WatchStage): number => Math.min(compression, atStage(stage).limit)
+      expect(speed('out')).toBe(Math.min(compression, WATCH_RATE))
+      expect(speed('close')).toBe(Math.min(compression, CLOSE_RATE))
+      expect(speed('done')).toBe(Math.min(compression, WATCH_RATE))
     }
   })
 })

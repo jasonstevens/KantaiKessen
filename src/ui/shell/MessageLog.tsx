@@ -17,6 +17,10 @@ interface MessageLogProps {
   /** Staff officer's notes brought by messages, until dismissed. */
   notes?: readonly ShownNote[]
   onDismissNote?: (id: StaffNoteId) => void
+  /** The clock has not run since this war was begun or loaded: the strip says so, and how to start it. */
+  notStarted?: boolean
+  /** Counts what else has asked for the whole log: each time it goes up, the log is opened. */
+  asked?: number
 }
 
 /** A staff officer's note: its line, "Read more" for its page, and a way to put it away. */
@@ -62,7 +66,7 @@ function Line({ message, side, withDay, onMessage }: { message: MessageView; sid
  * What the side has been told. A strip under the chart has the latest message and how many are unread, by group;
  * "All messages" lifts the whole log over the chart, by day, the latest at the foot.
  */
-export function MessageLog({ messages, side, onMessage, notes = [], onDismissNote }: MessageLogProps) {
+export function MessageLog({ messages, side, onMessage, notes = [], onDismissNote, notStarted = false, asked = 0 }: MessageLogProps) {
   const [group, setGroup] = useState<MessageGroup | 'all'>('all')
   const [open, setOpen] = useState(false)
   const latest = messages.at(-1)
@@ -77,6 +81,12 @@ export function MessageLog({ messages, side, onMessage, notes = [], onDismissNot
   useEffect(() => {
     if (list.current) list.current.scrollTop = list.current.scrollHeight
   }, [lastShown, open, group])
+
+  const [answered, setAnswered] = useState(asked)
+  if (asked !== answered) {
+    setAnswered(asked)
+    show(true, 'all')
+  }
 
   function show(next: boolean, narrowed: MessageGroup | 'all'): void {
     setReadTo(latest?.id ?? 0)
@@ -127,7 +137,11 @@ export function MessageLog({ messages, side, onMessage, notes = [], onDismissNot
         </div>
       )}
       <div className="log-strip">
-        {notes.length > 0 ? (
+        {notStarted ? (
+          <div className="log-note" role="note" aria-label="The clock is stopped">
+            <span>The clock is stopped. Choose a speed in the top bar, or press Space, to start it.</span>
+          </div>
+        ) : notes.length > 0 ? (
           <NoteLine note={notes.at(-1)!} side={side} onDismiss={onDismissNote} />
         ) : latest ? (
           <Line message={latest} side={side} withDay onMessage={onMessage} />

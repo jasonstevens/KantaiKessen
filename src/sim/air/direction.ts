@@ -108,6 +108,26 @@ export function inPlainSight(state: SimState, world: World, watcher: Watcher, fl
   return state.flights.some(patrol => patrol.side === watcher.side && patrol.mission === 'cap' && patrol.phase === 'onStation' && distanceNmi(patrol.position, watcher.position) < 5 && levels.some(level => seesLevel(stationOf(state, world, patrol), level.altitudeFt)))
 }
 
+/** A raid heading within this many degrees of a force, no further off than this, may be coming for it; one this near may whatever its heading. */
+const COMING_FOR_DEGREES = 15
+const COMING_FOR_NMI = 150
+const NEAR_NMI = 30
+
+/**
+ * Whether a raid may be coming in on a force the player commands, as its track shows. Whoever finds it, the player is
+ * told of it as theirs: a base the staff runs may have the radar that sees it first.
+ */
+function comingForPlayer(state: SimState, side: Side, flight: Flight): boolean {
+  if (state.human !== side) return false
+  return state.taskForces.some(force => {
+    if (force.side !== side || force.staff || force.submerged || Math.abs(force.position.lat - flight.position.lat) * 60 > COMING_FOR_NMI) return false
+    const nmi = distanceNmi(flight.position, force.position)
+    if (nmi <= NEAR_NMI) return true
+    const off = Math.abs(((bearingDegrees(flight.position, force.position) - flight.heading + 540) % 360) - 180)
+    return nmi <= COMING_FOR_NMI && off <= COMING_FOR_DEGREES
+  })
+}
+
 /** A watcher finds a flight: its side is told the first time. */
 export function foundBy(state: SimState, watcher: Watcher, flight: Flight, onRadar: boolean): void {
   const first = flight.detected === undefined
@@ -117,5 +137,6 @@ export function foundBy(state: SimState, watcher: Watcher, flight: Flight, onRad
   const about = Math.max(1, Math.round(flightCount(flight) * (0.7 + 0.6 * roll(state))))
   const bearing = bearingDegrees(watcher.position, flight.position)
   const where = { position: { ...flight.position }, aircraft: about, by: onRadar && nmi > SIGHT_AIRCRAFT_NMI ? 'radar' as const : 'visual' as const, detail: nmi < 1 ? 'overhead' : `${Math.round(nmi)} miles off, bearing ${String(Math.round(bearing)).padStart(3, '0')}°`, ...(watcher.taskForceId !== undefined && { taskForceId: watcher.taskForceId, taskForceName: watcher.taskForceName as string }), ...(watcher.baseId !== undefined && { baseId: watcher.baseId }) }
-  tell(state, { side: watcher.side, kind: flight.armed && flight.phase !== 'returning' ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where })
+  const raid = flight.armed && flight.phase !== 'returning'
+  tell(state, { side: watcher.side, kind: raid ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where, ...(raid && nmi < 1 && { alertKind: 'airRaidOverhead' }), ...(raid && comingForPlayer(state, watcher.side, flight) && { staff: false }) })
 }

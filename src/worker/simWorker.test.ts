@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { type SimState, createState } from '../sim/state.ts'
+import { defaultAlertSettings } from './alerts.ts'
 import type { FromWorker, ToWorker } from './protocol.ts'
 import type { SavedWar } from './saves.ts'
 
@@ -18,7 +19,7 @@ vi.mock('../sim/world/landMask.ts', () => ({ createLandMask: (mask: Uint8Array) 
 vi.mock('../sim/world/pathfinding.ts', () => ({ isOpenSea: () => true }))
 vi.mock('../sim/command.ts', () => ({ applyCommand: sim.applyCommand }))
 vi.mock('../sim/step.ts', () => ({ advance: sim.advance, tickSeconds: () => 60 }))
-vi.mock('../sim/view.ts', () => ({ buildView: sim.buildView, messageView: vi.fn() }))
+vi.mock('../sim/view.ts', () => ({ buildView: sim.buildView, messageView: (_world: unknown, message: unknown) => message }))
 vi.mock('../sim/war/scenario.ts', () => ({ createWar: sim.createWar }))
 vi.mock('./saveFile.ts', () => ({ OTHER_VERSION: 'other version', SaveFileError: Error, checkWar: vi.fn(), readSaveFile: vi.fn(), saveFileName: vi.fn(), writeSaveFile: vi.fn() }))
 vi.mock('./saves.ts', () => ({
@@ -81,7 +82,7 @@ describe('an error in the simulation', () => {
     start()
     send({ type: 'time', paused: false, compression: 3600 })
     await vi.advanceTimersByTimeAsync(1000)
-    expect(of('view').at(-1)).toMatchObject({ paused: false, stopped: false })
+    expect(of('view').at(-1)).toMatchObject({ clock: { paused: false }, stopped: false })
     sim.advance.mockImplementation((state: SimState) => {
       state.time += 60
       throw new Error('Half way')
@@ -92,7 +93,7 @@ describe('an error in the simulation', () => {
   it('in a tick stops the war, says so once and logs it', async () => {
     await failInTick()
     expect(of('warStopped')).toHaveLength(1)
-    expect(of('view').at(-1)).toMatchObject({ paused: true, stopped: true })
+    expect(of('view').at(-1)).toMatchObject({ clock: { paused: true }, stopped: true })
     expect(console.error).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ message: 'Half way' }))
     const ticks = sim.advance.mock.calls.length
     send({ type: 'time', paused: false })
@@ -190,5 +191,113 @@ describe('the war in progress', () => {
     order()
     await load(createState(3, 0))
     expect(store.autosaves).toHaveLength(0)
+  })
+})
+
+describe('the clock', () => {
+  const clock = () => of('view').at(-1)!.clock
+  /** The next tick tells of these, and those after it of nothing. */
+  const happens = (...kinds: string[]): void => {
+    sim.advance.mockImplementationOnce((state: SimState) => {
+      state.time += 60
+      for (const kind of kinds) state.messages.push({ id: state.nextId++, time: state.time, side: 'allies', kind } as SimState['messages'][number])
+    })
+  }
+  const run = (): Promise<unknown> => vi.advanceTimersByTimeAsync(1000)
+  const HOUR = 3600
+  beforeEach(() => {
+    start()
+    send({ type: 'alertSettings', settings: { ...defaultAlertSettings(), own: { ...defaultAlertSettings().own, look: 'slow' } } })
+    send({ type: 'time', compression: HOUR })
+    send({ type: 'time', paused: false })
+  })
+
+  it('stopped by an alert goes on at the speed chosen', async () => {
+    happens('battleBegins')
+    await run()
+    expect(clock()).toMatchObject({ paused: true, chosen: HOUR, resumesAt: HOUR })
+    expect(sim.advance).toHaveBeenCalledTimes(1)
+    send({ type: 'time', paused: false })
+    expect(clock()).toMatchObject({ paused: false, speed: HOUR })
+  })
+
+  it('makes one stop of several on one tick', async () => {
+    happens('battleBegins', 'shipDisabled', 'shipRunningDry')
+    await run()
+    expect(of('alerts')).toHaveLength(1)
+    expect(of('alerts')[0]!.alerts).toHaveLength(3)
+    send({ type: 'time', paused: false })
+    await run()
+    expect(clock()).toMatchObject({ paused: false, speed: HOUR })
+  })
+
+  it('slowed by an alert runs at real time, still with the speed chosen, and goes back to it when it is started again', async () => {
+    happens('look')
+    await run()
+    expect(clock()).toMatchObject({ paused: false, slowed: true, speed: 1, chosen: HOUR, resumesAt: HOUR })
+    const ticks = sim.advance.mock.calls.length
+    await run()
+    expect(sim.advance).toHaveBeenCalledTimes(ticks)
+    // Space, and Space again.
+    send({ type: 'time', paused: true })
+    expect(clock()).toMatchObject({ paused: true, slowed: true, chosen: HOUR })
+    send({ type: 'time', paused: false })
+    expect(clock()).toMatchObject({ slowed: false, speed: HOUR })
+    await run()
+    expect(sim.advance.mock.calls.length).toBeGreaterThan(ticks)
+  })
+
+  it('stopped and slowed on one tick goes on at the speed chosen, stop after stop', async () => {
+    for (let stops = 0; stops < 3; stops++) {
+      happens('look', 'battleBegins', 'look')
+      await run()
+      expect(clock()).toMatchObject({ paused: true, slowed: true, chosen: HOUR, resumesAt: HOUR })
+      send({ type: 'time', paused: false })
+      expect(clock()).toMatchObject({ paused: false, slowed: false, speed: HOUR })
+    }
+  })
+
+  it('keeps the speed when an order is given while it is stopped, as an answer on a card is', async () => {
+    happens('shipDisabled', 'look')
+    await run()
+    order()
+    send({ type: 'time', paused: false })
+    expect(clock()).toMatchObject({ paused: false, speed: HOUR })
+  })
+
+  it('takes a speed chosen while it is slowed, and one chosen while it is stopped', async () => {
+    happens('look')
+    await run()
+    send({ type: 'time', compression: 600 })
+    expect(clock()).toMatchObject({ slowed: false, speed: 600, chosen: 600 })
+    happens('battleBegins')
+    await run()
+    send({ type: 'time', compression: 14400 })
+    expect(clock()).toMatchObject({ paused: true, resumesAt: 14400 })
+  })
+
+  it('is only held under the speed chosen while a strike is watched, through a stop and a slowing', async () => {
+    send({ type: 'time', limit: 60 })
+    expect(clock()).toMatchObject({ speed: 60, chosen: HOUR })
+    happens('battleBegins', 'look')
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(clock()).toMatchObject({ paused: true, resumesAt: 60, chosen: HOUR })
+    send({ type: 'time', paused: false })
+    expect(clock().speed).toBe(60)
+    send({ type: 'time', limit: null })
+    expect(clock().speed).toBe(HOUR)
+  })
+
+  it('of another war, begun or loaded, is stopped and has not run, with nothing of the last one\'s slowing left on it', async () => {
+    for (const open of [async () => start(2), () => load(createState(2, 0))]) {
+      send({ type: 'time', paused: false })
+      happens('look')
+      await run()
+      expect(clock()).toMatchObject({ slowed: true, hasRun: true })
+      await open()
+      expect(clock()).toMatchObject({ paused: true, slowed: false, hasRun: false, chosen: HOUR, resumesAt: HOUR })
+      send({ type: 'time', paused: false })
+      expect(clock()).toMatchObject({ hasRun: true, speed: HOUR })
+    }
   })
 })

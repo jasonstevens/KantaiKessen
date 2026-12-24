@@ -41,7 +41,14 @@ let world: World | undefined
 let state: SimState | undefined
 let side: Side = 'allies'
 let paused = true
-let compression = 60
+/** The speed the player chose. An alert never changes it: what it does to the clock is kept apart, in `paused` and `slowed`. */
+let chosen = 60
+/** An alert has slowed the clock to real time. */
+let slowed = false
+/** The most the clock runs at while a strike is watched. */
+let limit = Infinity
+/** The clock has run since this war was begun or loaded. */
+let hasRun = false
 /** Seconds of the war owed but not yet a whole tick. */
 let owedSeconds = 0
 let lastFrame = performance.now()
@@ -64,6 +71,27 @@ const guard = stopOnError(() => {
   post({ type: 'warStopped' })
 })
 
+/** The speed in force: the one chosen, unless it is held under it. */
+function speedNow(): number {
+  return slowed ? 1 : Math.min(chosen, limit)
+}
+
+/** Starts the clock, at the speed chosen: whatever slowed it is let go of. */
+function start(): void {
+  paused = false
+  slowed = false
+  hasRun = true
+}
+
+/** Another war is in place: stopped, not yet run, with nothing left over it from the last one's alerts. */
+function opened(): void {
+  paused = true
+  slowed = false
+  limit = Infinity
+  hasRun = false
+  owedSeconds = 0
+}
+
 /**
  * Advances the war, stopping on the tick something happens that the player's settings pause or slow the clock for,
  * and posts what happened as alerts.
@@ -84,7 +112,7 @@ function run(): void {
       if (action === 'log') continue
       alerts.push({ message: messageView(world, message), action })
       if (action === 'pause') paused = true
-      if (action === 'slow') compression = 1
+      if (action === 'slow') slowed = true
       if (action !== 'show') stopped = true
     }
   }
@@ -173,7 +201,7 @@ async function load(name: string): Promise<undefined> {
   state = save.state
   side = save.summary.side
   warName = save.summary.autosave ? save.summary.autosave.of : name
-  owedSeconds = 0
+  opened()
   settled()
   postView()
 }
@@ -207,7 +235,7 @@ function postView(): void {
   if (!state || !world) return
   const of = { state, world }
   const view = guard.attempt(() => buildView(of.state, of.world, side, watch)) ?? lastLook(of.state, of.world)
-  if (view) post({ type: 'view', view, paused, compression, stopped: guard.stopped })
+  if (view) post({ type: 'view', view, clock: { paused, chosen, speed: speedNow(), resumesAt: Math.min(chosen, limit), slowed, hasRun }, stopped: guard.stopped })
 }
 
 /** What can still be shown of a war that has stopped, if anything can. */
@@ -269,9 +297,9 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       return
     case 'new': {
       if (!world) return
-      let opened: SimState
+      let created: SimState
       try {
-        opened = createWar(world, message.scenario, message.seed, message.whatIfs)
+        created = createWar(world, message.scenario, message.seed, message.whatIfs)
       } catch (error) {
         console.error('The new war could not be opened:', error)
         post({ type: 'newWarFailed' })
@@ -280,12 +308,11 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       // The war in progress is handed over to be stored before another takes its place, and nothing changes it after.
       void autosave()
       guard.clear()
-      state = opened
+      state = created
       side = message.side
       state.human = side
       warName = undefined
-      paused = true
-      owedSeconds = 0
+      opened()
       settled()
       break
     }
@@ -300,8 +327,15 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       return
     case 'time':
       if (guard.stopped && message.paused === false) post({ type: 'refused', reason: WAR_STOPPED })
-      else if (message.paused !== undefined) paused = message.paused
-      if (message.compression !== undefined && COMPRESSIONS.includes(message.compression)) compression = message.compression
+      else if (message.paused === false) start()
+      else if (message.paused) paused = true
+      if (message.limit !== undefined) limit = message.limit ?? Infinity
+      if (message.compression !== undefined && COMPRESSIONS.includes(message.compression)) {
+        chosen = message.compression
+        slowed = false
+        // Chosen while a strike is watched, it is what the player wants now: the watch holds it again at its next stage.
+        limit = Infinity
+      }
       break
     case 'watch':
       watch = message.shipId
@@ -327,7 +361,7 @@ function frame(): void {
     postView()
     return
   }
-  owedSeconds += elapsed * compression
+  owedSeconds += elapsed * speedNow()
   if (owedSeconds < tickSeconds(state)) return
   changed = true
   guard.attempt(run)
