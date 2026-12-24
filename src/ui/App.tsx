@@ -90,6 +90,8 @@ export function App() {
   const [clearRadius, setClearRadius] = useState(CLEAR_SIZE_START)
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
+  /** The name the war in progress was last saved or loaded under. */
+  const [savedAs, setSavedAs] = useState<string>()
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
   /** The Field Manual, while it is open: the page it is at, and whether it is folded to a tab. */
   const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
@@ -370,7 +372,8 @@ export function App() {
   }
 
   /** Another war takes the last one's place: nothing said of that one, or set for it, is left over. */
-  function warOpened(place?: ChartPlace): void {
+  function warOpened(place?: ChartPlace, name?: string): void {
+    setSavedAs(name)
     setOpened({ key: opened.key + 1, place })
     setDismissed(sim.refusal?.count ?? 0)
     setDismissedWarning(sim.warning?.count ?? 0)
@@ -387,7 +390,7 @@ export function App() {
       select(undefined, undefined)
       setAwaited(undefined)
       await sim.load(save)
-      warOpened(save.asLeft?.chart)
+      warOpened(save.asLeft?.chart, save.autosave ? save.autosave.of : save.name)
       setEndSeen(undefined)
     },
     onToFile: async save => keepFile(await sim.saveFile({ save })),
@@ -839,8 +842,15 @@ export function App() {
       {dialog === 'save' && (
         <SaveDialog
           onClose={() => setDialog(undefined)}
-          onSave={sim.save}
-          onToFile={async name => keepFile(await sim.saveFile({ name }))}
+          offered={savedAs}
+          onSave={async name => {
+            await sim.save(name)
+            setSavedAs(name)
+          }}
+          onToFile={async name => {
+            keepFile(await sim.saveFile({ name }))
+            setSavedAs(name)
+          }}
         />
       )}
       {view.ended && endSeen !== view.ended.time && !dialog && (

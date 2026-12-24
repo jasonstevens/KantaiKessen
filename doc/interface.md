@@ -1649,3 +1649,6 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
   would carry them. "Form task force" is dimmed in its place while they don't fit. Destroyers and light cruisers count
   beside transports, as they do when the force is formed; the form's note said they did not.
 - **A refused order leaves the form as it was.** What leaves the base meanwhile drops out of what was chosen.
+- **"Save game" offers the name last used**, the one the war was saved or loaded under (an autosave's, the save it came
+  from), selected so that typing replaces it; it still asks before it replaces a save. Escape closes it and "Load game",
+  and nothing open under them.

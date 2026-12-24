@@ -450,6 +450,8 @@ Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but
 
 ## 12. Long lists (W9, Al9, A12)
 
+Save's name and Escape built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+
 - "Reset" in Alert settings asks first. A way to set a whole group at once.
 - Folding the staff's submarines into one row is the user's taste: ask.
 - Save keeps the last name offered; Escape closes it (`help/keys.ts`).
