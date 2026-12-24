@@ -124,9 +124,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   it, right or wrong; no code of the staff's reads the enemy's side of the war.
   - *How many he has.* The enemy's list as the war opens and each new ship from 60 days after she joined (`listed`,
     from the data alone), less the claims standing. A claim is made at the moment of the action from what the men
-    there saw: a ship seen to sink, taken for what her contact was thought to hold; one hit by enough claimed bombs
-    and torpedoes (`SINKS`), true or false; or one last seen burning or stopped by the ship that hit her, so in a night
-    action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
+    there saw: a ship seen to sink; one hit by enough claimed bombs and torpedoes (`SINKS`), true or false; or one last
+    seen burning or stopped by the ship that hit her. She is claimed once in an action, however many attacked her, and
+    for the type she is, or the class heavier an aircraft reported her; met again later and not known for the same
+    ship, she can be claimed again (24 December 2026, `playability-fixes.md`, group 3). A claim goes when she is identified again, when more of her type are seen than
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
     last seen before that, if it was within 150 miles, else the sea where it was seen passing, until it is forgotten after three days; where a look of the last seven days counted them (below); where signals intelligence puts

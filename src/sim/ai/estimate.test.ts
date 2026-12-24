@@ -24,7 +24,7 @@ function report(state: SimState, position: Position, types: Partial<Record<ShipT
 }
 
 const claimed = (state: SimState, type: ShipType, grounds: 'claimed' | 'seen' = 'claimed', shipId?: string): void => {
-  state.estimates.allies.claims.push({ id: state.nextId++, time: state.time, position: at('midway'), by: 'aircraft', type, grounds, ...(shipId && { shipId }) })
+  state.estimates.allies.claims.push({ id: state.nextId++, time: state.time, position: at('midway'), by: 'aircraft', of: shipId ?? '', type, grounds, ...(shipId && { shipId }) })
 }
 
 describe('the enemy\'s list', () => {

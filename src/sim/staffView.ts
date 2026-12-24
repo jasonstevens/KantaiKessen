@@ -23,7 +23,7 @@ export interface EnemyTypeView {
   afloat: number
 }
 
-export interface ClaimView extends Claim {
+export interface ClaimView extends Omit<Claim, 'of'> {
   /** Her name, where she was known. */
   name?: string
 }
@@ -51,7 +51,7 @@ export function enemyFleetView(state: SimState, world: World, side: Side): Enemy
       const baseName = group.baseId === undefined ? undefined : world.data.bases[group.baseId]?.name.replace(/ \(.*/, '')
       return { ...group, at: { ...group.at }, types: { ...group.types }, ...(baseName !== undefined && { baseName }) }
     }).sort((a, b) => worthOf(b.types) - worthOf(a.types)),
-    claims: estimate.claims.map(claim => {
+    claims: estimate.claims.map(({ of: _, ...claim }) => {
       const name = claim.shipId === undefined ? undefined : shipRecord(world.data, claim.shipId)?.name
       return { ...claim, position: { ...claim.position }, ...(name !== undefined && { name }) }
     }).reverse(),

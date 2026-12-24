@@ -25,7 +25,7 @@ import { BASE_LOOKOUT_M, type ContactLevel, LEVEL_RANK, lookoutHeightM, radarRan
  * what. The side's view is built from this, never from the task force itself.
  */
 /** An aircraft's report puts a ship up a class about one time in four: a destroyer a cruiser, a cruiser a battleship. */
-const HEAVIER: Partial<Record<ShipType, ShipType>> = { destroyer: 'lightCruiser', heavyCruiser: 'battleship', lightCruiser: 'heavyCruiser' }
+export const HEAVIER: Partial<Record<ShipType, ShipType>> = { destroyer: 'lightCruiser', heavyCruiser: 'battleship', lightCruiser: 'heavyCruiser' }
 
 /** A count of ships by type as an aircraft reports it. Which types it gets wrong is fixed for a contact or a look, so the report doesn't flicker. */
 export function garbled(types: Partial<Record<ShipType, number>>, reportId: number): Partial<Record<ShipType, number>> {

@@ -583,6 +583,27 @@ save. Raids on ships in harbour claim as those at sea do. A contact whose types 
 type, the men in action being near enough to tell. Merchant ships and auxiliaries, which no list counts, make no claim.
 A raid on an enemy field counts the fighters that met it. `dangers` waits for 3.11.
 
+**Changed 24 December 2026** (approved by the user with `playability-fixes.md`, group 3). A claim is one for each enemy
+ship in an action, not one for each ship that hit her, and its type is that of the ship attacked (or the class heavier,
+where an aircraft's report has put her up to it), not the one her force has most of: Kirishima alone had been claimed as
+five battleships, and four carriers sunk as destroyers. A claim keeps the ship it was truly made on (`of`), which the
+view leaves out. Claims still run ahead of sinkings, from hits believed and ships lost to sight burning or stopped, and a
+ship met again in a later action can be claimed again.
+
+| 8 seeds, claimed or seen to sink for truly sunk | Before | After |
+|---|---|---|
+| Cape Esperance, Allies and Japan | 33 for 15, 6 for 1 | 24 for 15, 4 for 1 |
+| Guadalcanal, first night | 37 for 26, 55 for 40 | 27 for 26, 48 for 40 |
+| Guadalcanal, second night | 36 for 10, 21 for 6 | 15 for 10, 10 for 6 |
+| Java Sea | 10 for 4, 21 for 9 | 9 for 4, 13 for 9 |
+| Savo Island | 12 for 4, 34 for 25 | 9 for 4, 28 for 25 |
+| Surigao Strait | 59 for 55, 9 for 10 | 55 for 55, 9 for 10 |
+| Tassafaronga | 13 for 6, 4 for 2 | 8 for 6, 4 for 2 |
+
+The record above has 2 to 4 times the truth, so the claims now fall short of it at night: the repeats had been making up
+for crews who believe too little beyond what they hit. Nothing was tuned to bring the figure back. What is missing is false hits:
+a ship in action believes only the hits she truly makes, where an air strike's crews believe false ones too.
+
 ### 3.2 Weighing an operation
 
 File: `src/sim/ai/risk.ts`, with tests.

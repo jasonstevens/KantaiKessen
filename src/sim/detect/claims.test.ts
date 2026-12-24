@@ -6,6 +6,7 @@ import type { ShipType } from '../data/schema.ts'
 import type { ShipState, SimState } from '../state.ts'
 import { afloat } from '../ai/estimate.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
+import { enemyFleetView } from '../staffView.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { claimAfterAction, claimFromAir, sightedAgain, struckInAction, watchStruck } from './claims.ts'
@@ -49,35 +50,70 @@ describe('claims', () => {
     expect(state.estimates.allies.claims).toEqual([])
   })
 
-  it('take a ship seen to sink for what her contact was thought to hold', () => {
-    const { state, ship, contact } = sighted('destroyer', 'classified')
-    contact.estimate = { count: 2, types: { battleship: 2 } }
-    sinkShip({ state, world }, ship, 'Gunfire')
-    expect(state.estimates.allies.claims).toMatchObject([{ type: 'battleship', grounds: 'seen' }])
+  it('are of the type of the ship attacked, not of the type her force has most of', () => {
+    const { state, ship, contact } = sighted('fleetCarrier', 'classified')
+    contact.estimate = { count: 8, types: { fleetCarrier: 1, destroyer: 7 } }
+    // Hits enough for a destroyer and too few for a carrier.
+    claimFromAir(state, world, 'allies', [section(ship.id, 'dive', 3, 0, 4)], contact)
+    expect(state.estimates.allies.claims).toEqual([])
+    claimFromAir(state, world, 'allies', [section(ship.id, 'torpedo', 0, 1, 3)], contact)
+    expect(state.estimates.allies.claims).toMatchObject([{ type: 'fleetCarrier', grounds: 'claimed' }])
     expect(state.estimates.allies.claims[0]!.shipId).toBeUndefined()
-    expect(state.estimates.japan.claims).toEqual([])
+    expect(state.messages.at(-1)!.detail).toBe(`A carrier of contact ${contact.id}`)
   })
 
-  it('are one for each ship that saw her target burn and vanish by night, and one in all where she was known', () => {
-    for (const [level, count, claims] of [['classified', 4, 3], ['classified', 2, 2], ['identified', 4, 1]] as const) {
-      const { state, ship, force, contact } = sighted('destroyer', level)
-      contact.estimate = { ...contact.estimate, count, types: { destroyer: count } }
+  it('take a ship seen to sink for what she is, or the class heavier an aircraft reported', () => {
+    for (const [types, claimed] of [[{ battleship: 2 }, 'destroyer'], [{ lightCruiser: 2 }, 'lightCruiser'], [undefined, 'destroyer']] as const) {
+      const { state, ship, contact } = sighted('destroyer', 'classified')
+      contact.estimate = { count: 2, ...(types && { types }) }
+      sinkShip({ state, world }, ship, 'Gunfire')
+      expect(state.estimates.allies.claims).toMatchObject([{ type: claimed, grounds: 'seen' }])
+      expect(state.estimates.allies.claims[0]!.shipId).toBeUndefined()
+      expect(state.estimates.japan.claims).toEqual([])
+    }
+  })
+
+  it('are one in an action however many ships saw her burn and vanish, and another in a later action', () => {
+    for (const level of ['classified', 'identified'] as const) {
+      const { state, ship, force } = sighted('destroyer', level)
       const own = state.taskForces.find(each => each.side === 'allies' && each.shipIds.length >= 3)!
       const shooters = own.shipIds.slice(0, 3).map(id => state.ships.find(each => each.id === id)!)
-      enterBattle(world, own, shooters)
-      enterBattle(world, force, [ship])
       const byId = new Map(state.ships.map(each => [each.id, each]))
-      ship.battle!.speedKnots = 0
-      ship.battle!.seen = true
-      for (const shooter of shooters) struckInAction(state, shooter, ship)
-      watchStruck(shooters, byId)
+      const fight = (): void => {
+        enterBattle(world, own, shooters)
+        enterBattle(world, force, [ship])
+        ship.battle!.speedKnots = 0
+        ship.battle!.seen = true
+        for (const shooter of shooters) struckInAction(state, shooter, ship)
+        watchStruck(shooters, byId)
+      }
+      fight()
       // Still in sight as the action ends: they can see she floats.
       const inSight = structuredClone(state)
       claimAfterAction(inSight, world, inSight.ships.filter(each => shooters.some(shooter => shooter.id === each.id)))
       expect(inSight.estimates.allies.claims).toEqual([])
       delete ship.battle!.seen
+      // One of them leaves the action before the others.
+      claimAfterAction(state, world, shooters.slice(0, 1))
+      state.time += 600
       claimAfterAction(state, world, shooters)
-      expect(state.estimates.allies.claims.length).toBe(claims)
+      expect(state.estimates.allies.claims).toMatchObject([{ type: 'destroyer', of: ship.id }])
+      expect(state.messages.filter(message => message.kind === 'enemyShipSunk').length).toBe(1)
+      // Met again the next night, not known for the same ship, she is claimed again.
+      state.time += 86400
+      fight()
+      delete ship.battle!.seen
+      claimAfterAction(state, world, shooters)
+      expect(state.estimates.allies.claims.length).toBe(level === 'identified' ? 1 : 2)
     }
+  })
+
+  it('never show the side which ship an unnamed claim was truly made on', () => {
+    const { state, ship, contact } = sighted('fleetCarrier', 'classified')
+    claimFromAir(state, world, 'allies', [section(ship.id, 'torpedo', 0, 3, 3)], contact)
+    expect(state.estimates.allies.claims[0]!.of).toBe(ship.id)
+    const [shown] = enemyFleetView(state, world, 'allies').claims
+    expect(shown).toMatchObject({ type: 'fleetCarrier' })
+    expect(JSON.stringify(shown)).not.toContain(ship.id)
   })
 })
