@@ -18,10 +18,10 @@ export function standOffNmi(world: World, taskForce: TaskForce): number {
   return taskForce.shipIds.some(id => CARRIERS.has(classOf(world.data, id)?.type)) ? CARRIERS_STAND_OFF_NMI : WARSHIPS_STAND_OFF_NMI
 }
 
-/** Whether a force already has orders to land at a base or shell it: sending it there again changes nothing. */
+/** Whether a force already has orders to land at a base, shell it or bring its men off: sending it there again changes nothing. */
 export function ordersAt(taskForce: TaskForce, baseId: string): boolean {
   const { mission } = taskForce
-  return taskForce.landing?.base === baseId || taskForce.bombarding?.base === baseId || (mission !== undefined && 'base' in mission && COMES_IN.has(mission.kind) && mission.base === baseId)
+  return taskForce.landing?.base === baseId || taskForce.bombarding?.base === baseId || taskForce.takingOff?.base === baseId || (mission !== undefined && 'base' in mission && COMES_IN.has(mission.kind) && mission.base === baseId)
 }
 
 /** The degrees either side of the bearing it lies on in which a force already too near looks for sea to open out to. */

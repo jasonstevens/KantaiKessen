@@ -15,12 +15,13 @@ import { advanceSeconds } from '../step.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { type Position, destination, distanceNmi, samplePath } from '../world/geometry.ts'
+import { segmentIsClear } from '../world/landMask.ts'
 import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { modelOf } from './damage.ts'
 import { boatsIn, runBattery, submarineLog } from './submarine.ts'
 import { submarineSeconds } from './submarineBench.ts'
-import { beginHunt, depthOf, escortsFind, loseBoat, reachAt } from './submarineHunt.ts'
+import { beginHunt, depthOf, escortsFind, evade, loseBoat, reachAt } from './submarineHunt.ts'
 import { antiSubmarineFor, crewOf, submarinePracticeFor } from './submarinePractice.ts'
 import { bearingEnd, launchSpread } from './submarineTubes.ts'
 import { stepTorpedoes } from './torpedo.ts'
@@ -167,6 +168,24 @@ describe('the hunt', () => {
     }
     expect(found(antiSubmarineFor(data, 'japan', state.time).sonar.maxKnots + 1)).toBe(0)
     expect(found(10)).toBeGreaterThan(5)
+  })
+
+  it('leaves a boat that crept off her route to go back to it by sea, not over the land between', () => {
+    const state = empty('1943-01-10')
+    const [boat] = ofClass(state, 'allies', 'gato')
+    // East of the Miura peninsula, bound for a place west of it.
+    const [bay, bound] = [{ lat: 35.27, lon: 139.75 }, { lat: 35.2, lon: 139.5 }]
+    const boats = force(state, [boat!], bay, { submerged: true, route: [bound] })
+    expect(segmentIsClear(world.mask, bay, bound)).toBe(false)
+    boats.hunted = { side: 'japan', shipIds: [], craft: 0, datum: { ...bay }, next: state.time, passes: 0, missed: 0 }
+    evade(state, world, boats, 1)
+    expect(boats.hunted).toBeUndefined()
+    let from = boats.position
+    for (const to of boats.route) {
+      expect(segmentIsClear(world.mask, from, to)).toBe(true)
+      from = to
+    }
+    expect(boats.route.at(-1)).toEqual(bound)
   })
 
   it('sinks a boat forced up by a flat battery in daylight', () => {
