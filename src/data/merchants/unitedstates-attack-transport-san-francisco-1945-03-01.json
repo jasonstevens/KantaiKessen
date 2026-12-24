@@ -1,0 +1,12 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 20,
+  "base": "san-francisco",
+  "from": "1945-03-01",
+  "sources": [
+    "HyperWar, \"Ships of the U.S. Navy, 1940-1945\", AP and APA (ibiblio.org/hyperwar/USN/ships/ships-ap.html and ships-apa.html, read 24 December 2026)",
+    "Wikipedia, the articles on the ships of the Bayfield, Gilliam and Haskell classes, for the days they were commissioned, read 24 December 2026, most of it after the Navy's own Dictionary of American Naval Fighting Ships"
+  ],
+  "notes": "Attack transports commissioned in December 1944 and early January 1945, and Elizabeth C. Stanton, Montour, Riverside, Samuel Chase and Westmoreland, by their own dates. INFERRED: the month, as 50 days from commissioning to leaving the west coast, which is what the first of the Gilliam class took."
+}
