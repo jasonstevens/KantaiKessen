@@ -495,7 +495,7 @@ freighter or a small warship, from each field that heard of her. Now (`src/sim/a
   until they have been in. If the ship is still there she is struck again.
 - **A field's bombers tire.** Each has 4 sorties in hand and gets back so many a month (`src/data/airOperations/`): 2.1 for each on hand
   in 1942, 2.4 and 4.3 in the halves of 1943, 4.0 in 1944 and 5.5 in 1945. With none in hand a squadron flies no strike or raid of the
-  staff's. Searches count against it and are never refused.
+  staff's. Searches don't count: the figures are of sorties against the enemy.
 - The player's own orders are never cut. Their sorties count.
 
 What was sent, from the sources opened:

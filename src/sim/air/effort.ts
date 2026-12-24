@@ -121,8 +121,12 @@ function flownLately(state: SimState, world: World, squadron: Squadron): number 
   return Math.max(0, squadron.flown.sorties - (bomberSortiesAMonth * squadron.strength * (state.time - squadron.flown.asOf)) / MONTH)
 }
 
-/** A flight has left the ground: its aircraft have a sortie the less in hand. */
+/**
+ * A flight has left the ground: its aircraft have a sortie the less in hand if it goes out armed. A search doesn't count:
+ * the figures are of sorties against the enemy, and a field's searches are flown by a few of its aircraft, day after day.
+ */
 export function sortieFlown(state: SimState, world: World, flight: Flight): void {
+  if (!flight.armed) return
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
     if (squadron) squadron.flown = { sorties: flownLately(state, world, squadron) + part.count, asOf: state.time }
