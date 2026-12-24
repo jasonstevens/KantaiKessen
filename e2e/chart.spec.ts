@@ -331,10 +331,11 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   const log = page.getByRole('region', { name: 'Messages' })
   const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
   const contact = page.getByRole('complementary', { name: 'Contact' })
-  // The war opens with the landing at Kota Bharu under way, and nothing else to tell.
-  await expect(log.getByText(/Kota Bharu/)).toBeVisible()
-  // The whole log is lifted over the chart, where the strip has only the latest message.
+  // Until the clock first runs, the strip says how to start it.
+  await expect(log).toContainText('The clock is stopped. Choose a speed in the top bar, or press Space, to start it.')
+  // The whole log is lifted over the chart. The war opens with the landing at Kota Bharu under way, and nothing else to tell.
   await log.getByRole('button', { name: 'All messages' }).click()
+  await expect(log.getByText(/Kota Bharu/)).toBeVisible()
 
   // Nothing of the enemy is known when the war opens.
   await page.getByRole('button', { name: 'Intelligence', exact: true }).click()
@@ -497,7 +498,7 @@ test('"Hide forces" folds the list to the rail until "Show forces", pinned or no
 })
 
 test('a task force that arrives off a port is offered the way in from its alert', async ({ page }) => {
-  // Only arrivals are shown: the rest would stop the clock under the voyage.
+  // Only arrivals stop the clock, those of other forces too: the rest would stop it under the voyage.
   await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS.filter(kind => kind !== 'taskForceArrived'))
   const basePanel = page.getByRole('complementary', { name: 'Base' })
   const panel = page.getByRole('complementary', { name: 'Task force' })
@@ -517,13 +518,22 @@ test('a task force that arrives off a port is offered the way in from its alert'
   await page.mouse.click(centre.x - 50, centre.y + 40, { button: 'right' })
   await speed.getByRole('button', { name: '4 hr a second', exact: true }).click()
   const arrived = page.getByRole('alert').filter({ hasText: 'Out and back has reached the end of its route' })
-  await expect(arrived).toBeVisible({ timeout: 30000 })
+  const resume = page.getByRole('alert').filter({ hasNotText: 'Out and back' }).getByRole('button', { name: 'Dismiss and resume' })
+  /** She arrives; any other card that stops the clock on the way is dismissed, and the clock set going, from the card. */
+  const arrives = (): Promise<void> => expect(async () => {
+    if ((await arrived.count()) === 0) await resume.first().click({ timeout: 500 })
+    await expect(arrived).toBeVisible({ timeout: 500 })
+  }).toPass({ timeout: 60_000 })
+  await arrives()
+  await expect(page.getByRole('button', { name: 'Stop', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(arrived.getByRole('button', { name: /^Enter port/ })).toHaveCount(0)
-  await arrived.getByRole('button', { name: 'Dismiss' }).click()
 
   // Back to Pearl Harbor: the alert that she has arrived takes her in.
   await page.mouse.click(centre.x, centre.y, { button: 'right' })
-  await arrived.getByRole('button', { name: 'Enter port at Pearl Harbor' }).click({ timeout: 30000 })
+  await arrived.getByRole('button', { name: 'Dismiss and resume' }).click()
+  await expect(arrived).toHaveCount(0)
+  await arrives()
+  await arrived.getByRole('button', { name: 'Enter port at Pearl Harbor' }).click()
   await expect(arrived).toHaveCount(0)
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
   await expect(basePanel.locator('.ship-name', { hasText: 'Tautog' })).toBeVisible()
