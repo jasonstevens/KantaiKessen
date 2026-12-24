@@ -1,0 +1,115 @@
+import type { MessageView } from '../../sim/view.ts'
+import { type AlertAction, alertKindOf } from '../../worker/alerts.ts'
+
+/** What the player is being told of: one event on one card, until it is dismissed or leaves (`doc/interface.md`, "The clock and alerts"). */
+export interface Alert {
+  /** What the card is about, by which later news of the same thing finds it. */
+  key: string
+  /** What it says, a line each: more than one only where several of a kind came on one minute. The last is the latest. */
+  messages: [MessageView, ...MessageView[]]
+  /** The card has stopped or slowed the clock: it stays until it is dismissed. */
+  stopped: boolean
+  /** It has the clock stopped or slowed now: it is in view whatever else has come, with the way to go on. */
+  holding: boolean
+}
+
+/** Alerts as the worker tells of them. */
+export type Told = readonly { message: MessageView; action: AlertAction }[]
+
+/** Cards on screen at once, but for those holding the clock, which all are. */
+export const SHOWN = 4
+/** No more cards than this wait; the oldest go, news before any that stopped the clock, and never one that is holding it. */
+export const KEPT = 30
+/** A card of news leaves by itself after this long on screen, in seconds (the user, 24 December 2026). */
+export const NEWS_SECONDS = 20
+
+/** The latest of what a card says: what its heading, its time and its buttons are about. */
+export const latestOf = (alert: Alert): MessageView => alert.messages.at(-1) as MessageView
+
+/** What a message is about: a raid and what it did, what happened to a ship, the forces sighted in one minute; else itself alone. */
+export function cardKey(message: MessageView): string {
+  switch (message.kind) {
+    case 'airAttack':
+    case 'airRaidDetected':
+    case 'baseBombed':
+      return message.flightId === undefined ? `message:${message.id}` : `raid:${message.flightId}`
+    case 'contactIdentified':
+    case 'contactLost':
+    case 'contactSighted':
+      return `${alertKindOf(message)}:${Math.floor(message.time / 60)}`
+    case 'damageReport':
+    case 'shipCrippled':
+    case 'shipHit':
+    case 'shipSunk':
+      return `ship:${message.shipId}`
+    // What asks something keeps a card of its own, so news of the ship can't take its question's place.
+    case 'decisionNeeded':
+    case 'shipDisabled':
+      return `question:${message.shipId}`
+    default:
+      return `message:${message.id}`
+  }
+}
+
+/** The stack with what has just been told: later news of what a card is about takes its words and keeps its place. */
+export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
+  let next = [...alerts]
+  for (const { message, action } of told) {
+    const stops = action === 'pause' || action === 'slow'
+    const key = cardKey(message)
+    // A ship that has sunk has no question left to answer.
+    if (message.kind === 'shipSunk') next = next.filter(alert => alert.key !== `question:${message.shipId}`)
+    const at = next.findIndex(alert => alert.key === key)
+    const old = next[at]
+    if (!old) {
+      next.push({ key, messages: [message], stopped: stops, holding: stops })
+      continue
+    }
+    const together = message.kind.startsWith('contact')
+    next[at] = { key, messages: together ? [...old.messages, message] : [message], stopped: old.stopped || stops, holding: old.holding || stops }
+  }
+  while (next.length > KEPT) {
+    const news = next.findIndex(alert => !alert.stopped)
+    const at = news >= 0 ? news : next.findIndex(alert => !alert.holding)
+    if (at < 0) break
+    next.splice(at, 1)
+  }
+  return next
+}
+
+/** The stack once the clock is going again at the speed chosen: nothing holds it, whichever way it was started. */
+export function letGo(alerts: Alert[]): Alert[] {
+  return alerts.some(alert => alert.holding) ? alerts.map(alert => (alert.holding ? { ...alert, holding: false } : alert)) : alerts
+}
+
+/**
+ * The cards on screen, the lowest last: every card holding the clock, lowest of all; above them the rest in the order they
+ * came, the latest of them, with those that stopped the clock or ask something before news, but always room for the latest news.
+ */
+export function shownOf(alerts: readonly Alert[], asks: (alert: Alert) => boolean): Alert[] {
+  const holding = alerts.filter(alert => alert.holding)
+  const rest = alerts.filter(alert => !alert.holding)
+  const staying = rest.filter(alert => alert.stopped || asks(alert))
+  const news = rest.filter(alert => !staying.includes(alert))
+  const room = Math.max(0, SHOWN - holding.length)
+  const kept = Math.min(staying.length, room - (news.length > 0 && room > 1 ? 1 : 0))
+  const shown = new Set([...staying.slice(staying.length - kept), ...news.slice(Math.max(0, news.length - (room - kept)))])
+  return [...rest.filter(alert => shown.has(alert)), ...holding]
+}
+
+/** How long each card of news has been on screen, by its latest message, so new words on a card begin its time again. */
+export type Ages = Map<number, number>
+
+/** Adds to the cards' ages, and names those whose time is up. A card that stopped the clock, or asks something, has no time. */
+export function aged(ages: Ages, alerts: readonly Alert[], asks: (alert: Alert) => boolean, seconds: number): { ages: Ages; gone: string[] } {
+  const next: Ages = new Map()
+  const gone: string[] = []
+  for (const alert of alerts) {
+    if (alert.stopped || asks(alert)) continue
+    const id = latestOf(alert).id
+    const age = (ages.get(id) ?? 0) + seconds
+    next.set(id, age)
+    if (age >= NEWS_SECONDS) gone.push(alert.key)
+  }
+  return { ages: next, gone }
+}

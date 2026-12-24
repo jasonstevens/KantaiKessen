@@ -13,7 +13,7 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type Weather, weatherAt } from '../world/weather.ts'
-import { condition, damageActive, damageStep, modelOf } from './damage.ts'
+import { condition, damageActive, damageStep, modelOf, struck, tellCrippled, tellStruck } from './damage.ts'
 import { fittedStations } from './formation.ts'
 import { type FireControl, OPEN_FIRE_SHARE, bears, landSalvo, reachYards, splashPosition, tableAt, trackTarget } from './gunnery.ts'
 import { YARDS_PER_NMI, bearingTo, moveShip, offsetNmi, rangeYards, relativePosition, turnTo } from './kinematics.ts'
@@ -499,15 +499,11 @@ function report(state: SimState, world: World, ship: ShipState, what: string): v
   const position = ship.battle?.position
   if (damage.toldHit === undefined || state.time - damage.toldHit >= 300) {
     damage.toldHit = state.time
-    tell(state, { side: ship.side, kind: 'shipHit', shipId: ship.id, detail: what, ...(position && { position: { ...position } }) })
+    const heavy = struck({ state, world }, ship) !== undefined
+    tell(state, { side: ship.side, kind: 'shipHit', ...(heavy && { alertKind: 'capitalShipHit' }), shipId: ship.id, detail: what, ...(position && { position: { ...position } }) })
   }
   const found = modelOf(world.data, ship.id)
-  if (!found || damage.toldCrippled) return
-  const now = condition(found.shipClass, found.model, damage)
-  if (now.maxSpeedKnots < found.shipClass.machinery.maxSpeedKnots * 0.5 || (now.turrets.length > 0 && !now.turrets.some(Boolean))) {
-    damage.toldCrippled = true
-    tell(state, { side: ship.side, kind: 'shipCrippled', shipId: ship.id, detail: now.maxSpeedKnots < 1 ? 'Dead in the water' : now.turrets.some(Boolean) ? `Best speed ${Math.round(now.maxSpeedKnots)} knots` : 'Main battery out of action', ...(position && { position: { ...position } }) })
-  }
+  if (found && !damage.toldCrippled) tellCrippled({ state, world }, ship, found.shipClass, condition(found.shipClass, found.model, damage))
 }
 
 /** An air torpedo's hit, into the run of the section that dropped it. */
@@ -736,5 +732,9 @@ export function battleStep(state: SimState, world: World, seconds: number): void
 
 /** Carries forward the flooding, fires and damage control of every ship that has any, in or out of battle. */
 export function damageTick(state: SimState, world: World, seconds: number): void {
-  for (const ship of state.ships) if (ship.damage && damageActive(ship)) damageStep({ state, world }, ship, seconds)
+  for (const ship of state.ships) {
+    if (!ship.damage) continue
+    tellStruck({ state, world }, ship)
+    if (damageActive(ship)) damageStep({ state, world }, ship, seconds)
+  }
 }
