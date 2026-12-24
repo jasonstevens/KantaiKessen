@@ -8,6 +8,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
+import { homeKey } from './homes.ts'
 import type { Flight, FlightPart, FlightPhase, Home, Squadron } from './types.ts'
 import { pressed } from '../land/targets.ts'
 import { sortieTons } from '../logistics/supply.ts'
@@ -196,6 +197,30 @@ export function cannotOperate(state: SimState, world: World, info: HomeInfo, air
   if (damage && (damage.deckOutUntil ?? -Infinity) > state.time) return 'Her flight deck is out of action.'
   if (damage && Math.abs(damage.list) > DECK_LIST_DEGREES) return 'She is listing too far to work aircraft.'
   return undefined
+}
+
+/**
+ * A force's aircraft go with it: when the player's staff takes the force it flies them, and when the player takes it back
+ * they are the player's to order (`doc/simulation/air.md`). The patrol the staff was keeping stays up until it is changed.
+ */
+export function flownByStaff(state: SimState, shipIds: readonly string[], staff: boolean): void {
+  for (const id of shipIds) {
+    if (!state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === id)) continue
+    const key = homeKey({ shipId: id })
+    const order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
+    if (order) {
+      order.staff = staff
+      // The low patrol of dive bombers is the staff's: it stands down with it.
+      if (!staff) delete order.inner
+    } else if (staff) state.airOrders.push({ home: { shipId: id }, cap: 0, staff: true })
+  }
+}
+
+/** The staff takes a force, and its aircraft with it. One it has already keeps them as they are: the player may be flying them. */
+export function staffTakes(state: SimState, taskForce: TaskForce): void {
+  if (taskForce.staff) return
+  taskForce.staff = true
+  if (taskForce.side === state.human) flownByStaff(state, taskForce.shipIds, true)
 }
 
 /** Whether a strike's torpedoes are still in the water: its report waits for them, though none of it be left. */

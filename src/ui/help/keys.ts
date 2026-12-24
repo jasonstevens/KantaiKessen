@@ -14,7 +14,7 @@ export interface GameKey {
 }
 
 export const GAME_KEYS = {
-  close: { keys: ['Escape'], shown: 'Esc', what: 'Close what is open: the layers, the ruler, the Field Manual, the ship gallery, the forces search, the what-ifs, "Save game" and "Load game"' },
+  close: { keys: ['Escape'], shown: 'Esc', what: 'Close what is open: the choice of a destination, the layers, the ruler, the Field Manual, the ship gallery, the forces search, the what-ifs, "Save game" and "Load game"' },
   faster: { keys: ['+', '='], shown: '+', what: 'Run the clock faster' },
   keysCard: { keys: ['?'], shown: 'Hold ?', what: 'Show these keys while held' },
   manual: { keys: ['?', 'F1'], shown: '? or F1', what: 'Open the Field Manual at the page of what is under the pointer, or of the panel open' },

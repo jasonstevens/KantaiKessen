@@ -70,7 +70,7 @@ export interface Sim {
   /** Tells where the player has the chart, to be kept with a save. */
   chartAt: (place: ChartPlace) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
-  newWar: (scenario: string, side: Side, whatIfs: string[]) => void
+  newWar: (scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => void
   /** Saves the war as it is now under a name, replacing any save of that name. */
   save: (name: string) => Promise<void>
   load: (save: SaveSummary) => Promise<void>
@@ -229,10 +229,10 @@ export function useSim(): Sim {
   const setLimit = useCallback((value: number | undefined) => post({ type: 'time', limit: value ?? null }), [post])
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
   const chartAt = useCallback((place: ChartPlace) => post({ type: 'chart', place }), [post])
-  const newWar = useCallback((scenario: string, side: Side, whatIfs: string[]) => {
+  const newWar = useCallback((scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => {
     setAlerts([])
     setNewWarFailed(false)
-    post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs })
+    post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs, staffFleet })
   }, [post])
   /** Asks something of the worker that it answers. */
   const ask = useCallback((message: (requestId: number) => ToWorker) => new Promise<Answer | undefined>((resolve, reject) => {

@@ -417,8 +417,8 @@ test('the forces list sorts task forces by kind, and lists the bases with aircra
   await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS)
   const forces = page.getByRole('navigation', { name: 'Forces' })
 
-  // The groups that have something in them, in their order, each open.
-  const order = ['Carrier forces', 'Surface forces', 'Convoys and escorts', 'Submarines', 'Air groups', 'Ships in port', 'Outside the theatre']
+  // The groups that have something in them, in their order.
+  const order = ['Carrier forces', 'Surface forces', 'Convoys and escorts', 'Submarines', 'Air groups', 'Ships in port', 'Bases', 'Outside the theatre']
   const shown = await forces.locator('details > summary').evaluateAll(summaries => summaries.map(summary => summary.firstChild?.textContent?.trim() ?? ''))
   expect(shown).toEqual(order.filter(group => shown.includes(group)))
   expect(shown).toContain('Carrier forces')

@@ -112,6 +112,8 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   }
   if (away.length > 0) {
     const fled = newTaskForce(state, world, from, `Ships from ${name}`, position, 0, away)
+    // Theirs is no order of the player's: the staff may take them, where it runs the fleet (`ai/theatre.ts`, `hourOfStaffFuel`).
+    if (from === state.human) fled.opening = true
     let nearest: { id: string; nmi: number; at: typeof position } | undefined
     for (const other of state.bases) {
       const there = world.data.bases[other.id]

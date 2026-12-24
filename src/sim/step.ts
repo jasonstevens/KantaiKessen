@@ -13,6 +13,7 @@ import { hourOfAntiSubmarine } from './air/antiSubmarine.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
 import { sailOffRoute, turnIntoWind } from './air/wind.ts'
 import { dayOfReplacements } from './air/replacements.ts'
+import { staffTakes } from './air/squadrons.ts'
 import { DISABLED_EVERY_SECONDS, disabledShips } from './combat/disabled.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
@@ -158,7 +159,7 @@ function theatre(state: SimState, world: World): void {
  */
 function openingDay(state: SimState, world: World): void {
   // A force at sea with its orders is its staff's; the player's carries its orders out too, until they give it others.
-  for (const taskForce of state.taskForces) if (taskForce.mission && staffRunsOperations(state, taskForce.side)) taskForce.staff = true
+  for (const taskForce of state.taskForces) if (taskForce.mission && staffRunsOperations(state, taskForce.side)) staffTakes(state, taskForce)
   dayOfEstimates(state, world, false)
   dayOfConvoys(state, world)
   dayOfTrade(state, world)

@@ -10,6 +10,14 @@ export const SIDES: readonly Side[] = ['allies', 'japan']
 
 export const MAX_SPEED_KNOTS = 40
 
+/**
+ * How far off an enemy base a force stops when it is sent there, unless it is told to go right in (the user's settings,
+ * 24 December 2026, `doc/playability-fixes.md`, group 4). With carriers, striking distance: the staff's own for a raid.
+ * Other warships, the staff's distance for a covering force, clear of the longest coast gun in the data (24.3 nmi).
+ */
+export const CARRIERS_STAND_OFF_NMI = 170
+export const WARSHIPS_STAND_OFF_NMI = 25
+
 /** How a task force's ships are disposed about its guide. One per line, in name order. */
 export const FORMATIONS = [
   'abreast',

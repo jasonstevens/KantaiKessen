@@ -396,6 +396,23 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   hands that one force to the staff ("Return to base", or "Intercept" a contact) whether or not the box is
   ticked, and "Take command" takes any staff force back. Giving a staff force a route or a patrol takes it back
   too.
+- **The player's fleet and its aircraft go together (24 December 2026; `staffTakes` and `flownByStaff` in
+  `src/sim/air/squadrons.ts`).** Whenever the staff takes a force of the player's, by "Fleet operations", by a mission or
+  for want of fuel, it flies the force's aircraft, as it always did in forces it formed itself; an order that takes the force back gives
+  its aircraft back, the patrol that is up left up. Aircraft the player leaves to the staff in a force of the player's own stay so.
+- **Ships the game parts from a force (24 December 2026)** are marked as the opening's forces are (`TaskForce.opening`):
+  those that get away from a port as it falls, those left by a disabled ship, those left waiting for oil. Where
+  "Fleet operations" is the staff's, it takes them on the hour (`hourOfStaffFuel`); a question that stands about a disabled
+  ship is the player's until its deadline. Where it isn't they are the player's, and the interface shows them awaiting
+  orders. Before, they were the player's with no orders even when the staff had the fleet.
+- **Turning for home (24 December 2026; `sailHome` in `src/sim/ai/theatre.ts`).** A force whose mission is over, and one the
+  player tells to return to base, is under way for port as it is told. Before, it stopped where it was until the
+  next hour's look at missions, a median of 60 minutes, off enemy bases among other places. One in an engagement in which
+  no shot has been fired goes on home; before, it lay where it was. Both sides alike.
+  Forces lying at sea, more than three miles from port and turned for home with no course, over 120 days with nobody
+  playing (seed 1, before and after): 369 and 89 from December 1941, 166 and 38 from June 1942. Those left are sent home by
+  another road (a run or a plan given up, a force lying idle, the day's moves between ports, a ship picked up disabled) and
+  still get their course at the next hour.
 
 Added 5 December 2026: a base the enemy has landed on keeps all its men for 120 days after, and no landing is
 mounted from it. Before, the staff lifted the garrison of Guadalcanal back off it days after the landing, with

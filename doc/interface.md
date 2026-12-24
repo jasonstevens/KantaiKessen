@@ -65,9 +65,9 @@
   and everything else is log only.
 - **Forces tree (left):** fleets, task forces and ships; bases; air groups; submarines; convoys; each marked as the
   player's or the staff's.
-  "Search forces and ships" at its head narrows every list as it is typed in: to the task forces and bases
-  whose name has the words, and to those holding a ship whose name, class or type has them, which are then named
-  under it. Escape clears it.
+  "Search ships, bases" at its head (it finds any base by name since 24 December 2026) narrows every list as it is
+  typed in: to the task forces and bases whose name has the words, and to those holding a ship whose
+  name, class or type has them, which are then named under it. Escape clears it.
 - **Chart (centre).** Layers, each switched in "Layers" ("Show on the chart"): bases, your forces and routes, small
   craft, contacts (a lost one with how far she could have got), flights and raids, search sectors, range rings
   (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view), the weather's
@@ -144,7 +144,8 @@
   - The task force panel shows "Top speed", "Fuel" (the lowest ship's) and "Range" at the present speed, warns when
     the force can't get where it is going (see "Fuel at sea" below), and has "Enter port at …" beside one of the side's bases, "Join …" beside
     another of its task forces, and ticks with "Detach" to divide it. Each ship shows her fuel as a percentage.
-  - A right-click on a base sends the selected task force to the base itself.
+  - A right-click on a base sends the selected task force to the base itself, or off an enemy's ("Giving a force its
+    destination").
 - **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom right (bottom left until 11 December 2026, when the alerts took that corner), the longest round length of arc
   that fits 160 pixels, named in degrees, minutes or seconds with its distance in nautical miles and in kilometres or metres ("5° ·
   300 nmi · 556 km"). Where the bar is a few kilometres long, as at full zoom, one kilometre is marked along it. It is true at the centre of the view, in both projections; in Mercator far from the centre's latitude
@@ -858,8 +859,9 @@ From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spe
   time the staff holds a plan it is told as an "Order from the staff" is.
 - "Left to the staff" has "Air units' moves" and "Troop moves" too (22 December 2026), off as a war opens: the staff
   then moves squadrons between the side's airfields, and formations between its bases (`doc/ai.md`).
-- "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens. Ticked, the
-  staff plans the side's landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
+- "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens unless the
+  fleet was left to the staff on the form ("Who runs the fleet"). Ticked, the staff plans the side's
+  landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
 - A task force's panel has "Mission" (`src/ui/panels/TaskForceMission.tsx`): what the staff has it doing and
   "Take command"; or, for a force the player commands, "Return to base" to a port chosen from the nearest and
   "Intercept" a contact.
@@ -1109,6 +1111,71 @@ apart (`src/ui/shell/ForcesTree.tsx`, the grouping in `src/ui/shell/forceGroups.
 - Within a group the rows are by name. Search, the rail, pinning, selection, the "Out of fuel" note and the ship
   type pictures are as they were; the rail's count of task forces at sea counts the staff's forces too.
 
+## Who runs the fleet (24 December 2026)
+
+Group 2 of `playability-fixes.md`, approved by the user on 24 December 2026 ("Yeah, let's follow your rec and just keep
+going until it's all done"). The aim is theirs: "Just want it all to be very natural and easy to figure out how to
+play" and "I don't want a lot of games to be too pushy". The setting they were shown and approved: a war opens with
+nobody flying a player's carriers' aircraft, and the card says so, with one button that leaves them to the staff.
+What isn't put down to the user below is Claude's call.
+
+- **As a war opens** the form asks "Fleet" after "Start date" and "Side" (`setup/WarChoice.tsx`): "You run it" (ships
+  wait in port), chosen to begin with, or "The staff runs it" (it sails the fleet and flies its aircraft). It opens
+  the same war with "Fleet operations" on (`src/worker/openWar.ts`). The front page's plate is 268 pixels high for it, on every tab.
+- **In the war** the same two keys stand at the foot of the forces list whatever it is scrolled to
+  (`shell/FleetKeys.tsx`), with a line that says what the choice means and "Left to the staff: 2 of 6", which goes to
+  the six switches. It is the one setting, "Fleet operations", in two places. The rail has the two keys small.
+- **Awaiting orders.** A force of the player's at sea with no route, mission, patrol, landing, bombardment or cargo
+  work, that isn't waiting on a question about a ship, awaits orders: worked out in the view (`awaitsOrders`,
+  `src/sim/view.ts`) and kept nowhere. Its diamond on the chart is filled amber, its row in the list has the same
+  mark at the right, and its card says "Awaiting orders". A key under the search counts them and shows only them; the
+  rail counts them too. Nothing alerts. The mark's room is kept on every row and card, so nothing moves.
+- **Who flies its aircraft.** The card of a force with aircraft says how many fighters are up (in the warning colour when
+  none is), and that nobody, the staff or the player flies its aircraft (`panels/forceAir.ts`): the staff only where it has every
+  ship of the force with aircraft, the player where a patrol is ordered or a flight of the player's own is out. "Leave
+  them to the staff" and "Fly them yourself" set every ship at once. A force with no fighters is told of its aircraft.
+  In "Air operations" the switch for them all is "The staff flies all of them", which was "All ships".
+- The Admirals panel names a force of one ship as the list and the chart do, by her title.
+
+## Giving a force its destination (24 December 2026)
+
+Group 4 of `playability-fixes.md`, approved by the user with the rest on 24 December 2026. The settings they were shown
+and approved: carriers sent to an enemy base stop 170 nmi off and other warships 25, with "Go right in"; landings and
+bombardments go right in. Not built, as recommended to them: "Stay here", and "Go into port on arrival". The rest is Claude's call.
+
+- **"Set destination"** is on every force's card, a lone ship's too. Pressed it stays lit, the pointer is a cross over the
+  chart, the line under the name says "Click the chart where it is to go, or a base on it. Esc cancels." (on a lone
+  ship's card the line under the button says it), and the next click is the destination. Esc, the button again, the
+  ruler, or choosing anything else gives it up. A drag still moves the chart and sets nothing. A right-click does what it always did.
+- **A base is named**: "To Hilo, 214 nmi, arrives ...", "To 170 nmi off Wake Island, ...". A point at sea stays a position. The
+  name is worked out from where the route ends (`src/ui/intel/bound.ts`); nothing of it is kept in the war.
+- **Off an enemy base** (`SetRoute`'s `base` and `rightIn`; `src/sim/logistics/standOff.ts`): a force with carriers stops
+  170 nmi short along its way, the distance the staff raids from; other warships 25, the distance it covers a landing from and past the
+  longest coast gun. One already nearer stands out to it. With troops or supplies aboard it goes right in. The card
+  says "Stops 170 nmi off Wake Island: striking distance, clear of its guns." with "Go right in", and then "Goes right
+  in to Wake Island." with "Stop 170 nmi off".
+- **A force already ordered to land at a base, or to bombard it, keeps that order** when it is sent to the same base.
+- **Where it stands**: "Set destination", what is said of the way, and who flies its aircraft come straight after the function
+  buttons, above its admiral and its notes, so nothing that comes and goes with the force's state moves them.
+- **The enemy's bombers**: under "Set destination", "Within reach of bombers from Palau and 2 others (690 nmi) for the first 1 day
+  14 hours at 13 knots.", for the part of the way inside the reach the chart draws (`enemyAir`), which is all it goes by.
+- **"Return to base" sails at once** and not on the next hour (`ai.md`).
+- The name's line keeps two lines' room and what is under "Set destination" four; in "Orders" the destination's figures stand as
+  dashes until there is one, and "Clear route" is dimmed: nothing moves.
+
+## The bases together (24 December 2026)
+
+Group 6 of `playability-fixes.md`, approved by the user with the rest on 24 December 2026. How it is laid out is Claude's call.
+
+- **"Bases"**, a section of the forces list under "Ships in port", closed until it is opened, has every base of the side's by
+  name (`shell/BasesSection.tsx`): its oil as a share of its tanks, how long its supplies last at what is used of them now, its men,
+  how many men the merchant ships lying there lift, and its aircraft, each only where there is any
+  (`shell/ownBases.ts`). Oil under a quarter and supplies under 30 days are in the warning colour. A row opens the base's panel.
+- Four keys over it, each with its count: "All", "Running short" (the shortest first), "Troops", "Transports". The rows
+  keep a screen's height under the keys, so the keys stay where they are when one leaves few rows.
+- **The list's search finds any base by name.** The enemy's are in a section of their own, "Enemy bases", there only while
+  searching.
+
 ## Flags (11 December 2026)
 
 The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese
@@ -1143,8 +1210,8 @@ option B of the mockup ("Implement B").
 
 - Selecting a task force of one ship opens her own panel in place of the force's card: her name, class and picture,
   the force's name after her class where it differs from hers, and no way back, as there is no card behind her.
-- Under her tiles: the force's warnings, "Enter port at {port}" and "Join {force}", and the three functions that
-  still open as sheets ("Air operations", "Supply", "Conditions"). "Orders" and "Flight deck" are her tabs, and
+- Under her tiles: the three functions that still open as sheets ("Air operations", "Supply", "Conditions"), then
+  "Set destination" and who flies her aircraft, then the force's warnings, "Enter port at {port}" and "Join {force}". "Orders" and "Flight deck" are her tabs, and
   there are no ships to list.
 - Her tabs: "Orders" first (mission, speed, destination, and a convoy's, landing's or patrol's orders), then "Conn",
   "Armament", "Damage control" and a carrier's "Flight deck". She opens on "Orders", or on "Conn" in action (my

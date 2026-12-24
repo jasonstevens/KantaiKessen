@@ -6,11 +6,13 @@ import { COMPRESSIONS } from '../worker/protocol.ts'
 import type { ChartPlace } from '../worker/saves.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
+import { AirLine } from './panels/AirLine.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
 import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { LookOrder } from './panels/LookOrder.tsx'
+import { forceAir } from './panels/forceAir.ts'
 import { lookForPlan, lookers, whyNoLook } from './panels/lookers.ts'
 import { MarchPanel } from './panels/MarchPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
@@ -92,6 +94,8 @@ export function App() {
   const [clearRadius, setClearRadius] = useState(CLEAR_SIZE_START)
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
+  /** "Set destination": the task force the next click on the chart is the destination of. */
+  const [aimingFor, setAimingFor] = useState<number>()
   /** The name the war in progress was last saved or loaded under. */
   const [savedAs, setSavedAs] = useState<string>()
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
@@ -133,6 +137,18 @@ export function App() {
     sim.watch(loneId)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [loneId])
+
+  // Esc gives up choosing a destination, before anything else it would close.
+  useEffect(() => {
+    if (aimingFor === undefined) return
+    const onKey = (event: KeyboardEvent) => {
+      if (!isKey('close', event) || typing(event)) return
+      event.stopImmediatePropagation()
+      setAimingFor(undefined)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [aimingFor])
 
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
@@ -248,6 +264,7 @@ export function App() {
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
     setBaseOnAir(undefined)
+    setAimingFor(undefined)
     selectShip(undefined)
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined || marchId !== undefined) {
       setAdmirals(false)
@@ -262,6 +279,7 @@ export function App() {
   /** Opens a ship's own panel, and has the simulation send everything about her. */
   function selectShip(shipId: string | undefined): void {
     if (shipId === selectedShipId) return
+    setAimingFor(undefined)
     setSelectedShipId(shipId)
     sim.watch(shipId)
   }
@@ -386,6 +404,7 @@ export function App() {
     stopWatching()
     setBattleViewId(undefined)
     setMeasuring(false)
+    setAimingFor(undefined)
     setSheet(undefined)
   }
 
@@ -406,7 +425,7 @@ export function App() {
     select(undefined, undefined)
     setAwaited(undefined)
     warOpened()
-    sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
+    sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs, chosen.fleet === 'staff')
   }
 
   if (sim.notReady) return <Trouble title="The game could not be loaded" text="Part of it did not arrive, or could not be read. Check the connection, then try again. Your saved games are untouched." action="Try again" onAction={sim.tryAgain} />
@@ -437,6 +456,8 @@ export function App() {
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
+  const aiming = selected !== undefined && aimingFor === selected.id
+  const air = selected && forceAir(ownSquadrons, view.flights, view.airOrders)
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
   const selectedMarch = view.marches.find(march => march.own && march.id === selectedMarchId)
@@ -448,8 +469,8 @@ export function App() {
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   const warning = sim.warning && sim.warning.count > dismissedWarning ? sim.warning : undefined
   const autosaveFailure = sim.autosaveFailure && sim.autosaveFailure.count > dismissedAutosave ? sim.autosaveFailure : undefined
-  // The next number not yet used by a "Task force N" of the side's.
-  const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
+  // The next number not yet used by a "Task force N" of the side's, or by one of the war's own "Task Force N".
+  const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/i.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
   const awaitForce = (): void => setAwaited({ among: view.taskForces.map(taskForce => taskForce.id), refusals: sim.refusal?.count ?? 0 })
   const watched = watching && watchedStrike(view, watching)
@@ -513,6 +534,7 @@ export function App() {
             if (pinned) localStorage.setItem(FORCES_KEY, 'pinned')
             else localStorage.removeItem(FORCES_KEY)
           }}
+          onStaffFleet={on => sim.send({ type: 'SetStaff', what: 'operations', on })}
           footer={<StaffSettings side={view.side} staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} plans={view.plans.length} plansOpen={plans} onPlans={openPlans} />}
           onTaskForce={id => {
             select(id, undefined)
@@ -552,6 +574,7 @@ export function App() {
             weather={view.weather}
             weatherNext={view.weatherNext}
             measuring={measuring}
+            aiming={aiming}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -580,9 +603,10 @@ export function App() {
             onMarch={id => select(undefined, undefined, undefined, id)}
             onSelect={(taskForceId, baseId, contactId) => select(taskForceId, baseId, contactId)}
             onDestination={(position, baseId) => {
-              // A right-click on a base sends the task force to the base itself, close enough to enter port.
+              // A click on a base sends the task force to the base itself, close enough to enter port, or off an enemy's.
               const base = view.bases.find(candidate => candidate.id === baseId)
-              if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position })
+              if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position, ...(base && { base: base.id }) })
+              setAimingFor(undefined)
             }}
           >
             <ChartLayers
@@ -594,7 +618,10 @@ export function App() {
                 setLayers(next)
               }}
               measuring={measuring}
-              onMeasuring={setMeasuring}
+              onMeasuring={on => {
+                setMeasuring(on)
+                if (on) setAimingFor(undefined)
+              }}
               clearRadius={clearRadius}
               onClearRadius={setClearRadius}
             />
@@ -611,11 +638,24 @@ export function App() {
               contacts={view.contacts}
               time={view.time}
               suggestedName={suggestedName}
+              enemyAir={view.enemyAir}
+              aiming={aiming}
+              onAim={on => {
+                setAimingFor(on ? selected.id : undefined)
+                if (on) setMeasuring(false)
+              }}
+              onRightIn={(base, rightIn) => sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base.position, base: base.id, ...(rightIn && { rightIn }) })}
               sheet={sheet}
               onSheet={setSheet}
               onClose={() => select(undefined, undefined)}
               underAirAttack={view.airActions.find(action => action.taskForceId === selected.id)?.began}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
+              aircraftAloft={ownSquadrons.reduce((sum, squadron) => sum + squadron.aloft, 0)}
+              {...(air && {
+                airLine: <AirLine air={air} side={view.side} lone={loneShip !== undefined} onStaff={on => {
+                  for (const home of air.homes) sim.send({ type: 'SetAirOrders', home, staff: on })
+                }} />,
+              })}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
               fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}
               fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
