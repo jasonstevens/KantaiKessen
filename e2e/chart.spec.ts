@@ -539,4 +539,6 @@ test('a task force that arrives off a port is offered the way in from its alert'
   await expect(arrived).toHaveCount(0)
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
   await expect(basePanel.locator('.ship-name', { hasText: 'Tautog' })).toBeVisible()
+  // The clock stays stopped: her next orders are given there.
+  await expect(page.getByRole('button', { name: 'Stop', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
