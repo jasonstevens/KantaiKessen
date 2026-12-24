@@ -266,6 +266,11 @@ warming up or launching is sent at another contact worth half as much again (`BE
 before sunset. A contact is worth the ships a strike would be told off for (those worth six tenths of the best there), so a
 screen adds nothing to two battleships. At Santa Cruz the strikes went once the carriers were reported.
 
+**No deck left** (24 December 2026). A flight still aboard a ship that is abandoned is struck: what is arming, spotted or
+waiting goes below, and of one taking off, what is off goes on by itself. Aircraft in the air whose home is gone or
+abandoned, or whose deck won't be mended before their fuel is out, and with no other deck or field in reach, are told of
+once (`noDeckLeft`), with the fuel they have, so that a carrier can be brought nearer to them.
+
 **The air action** (`action.ts`, `drop.ts`, `helm.ts`, `state.airActions`):
 
 - A force under air attack has its ships in places of their own, as in a surface action, stepped by the second while

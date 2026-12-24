@@ -90,7 +90,7 @@ function ago(seconds: number): string {
  */
 function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
   const miles = Math.round((flight.hunted ?? 0) / 10) * 10
-  const reasons = [huntDone ? `It hunted round where they should have been, ${miles} miles in all, and ${flight.target?.carriers ? 'found no carriers' : 'saw no one'}.` : `Its fuel turned it home before its hunt was done${miles > 0 ? `, ${miles} miles into it` : ''}.`]
+  const reasons = [huntDone ? `It hunted round where they should have been, ${miles} nautical miles in all, and ${flight.target?.carriers ? 'found no carriers' : 'saw no one'}.` : `Its fuel turned it home before its hunt was done${miles > 0 ? `, ${miles} nautical miles into it` : ''}.`]
   if (flight.passed) reasons.push('It passed a force with no carriers in it.')
   const report = flight.target?.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === flight.side && contact.taskForceId === flight.target?.taskForceId)
   if (report && !report.held) reasons.push(`The last sighting of them is ${ago(state.time - report.lastSeen)} old.`)
@@ -304,7 +304,7 @@ function formUp(state: SimState, world: World, flight: Flight): void {
   flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
 }
 
-/** A ship has entered port: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
+/** A ship has entered port or been abandoned: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
 export function strikeBelow(state: SimState, world: World, shipId: string): void {
   for (const flight of state.flights.filter(each => 'shipId' in each.home && each.home.shipId === shipId)) {
     if (flight.phase !== 'launching') {
@@ -469,6 +469,22 @@ export function rehome(state: SimState, flight: Flight, home: Home): void {
   if (gone.length > 0) state.squadrons = state.squadrons.filter(squadron => !gone.includes(squadron))
 }
 
+/** How often it is asked whether a flight in the air still has somewhere to come down, in seconds. */
+const NO_DECK_EVERY_SECONDS = 300
+
+/** A flight in the air whose own deck is gone, or can't take it before its fuel is out, and with no other in reach: its side is told, once. */
+function warnNoDeck(state: SimState, world: World, flight: Flight, info: HomeInfo | undefined): void {
+  if (flight.noDeck || flight.transferTo || state.time % NO_DECK_EVERY_SECONDS !== 0 || !isAirborne(flight)) return
+  const ends = flight.enduranceEnds ?? Infinity
+  const damage = info && info.kind !== 'base' ? info.ship.damage : undefined
+  const why = !info ? 'their home is gone' : damage?.abandoned !== undefined ? 'she has been abandoned' : info.kind === 'carrier' && (damage?.deckOutUntil ?? -Infinity) > ends ? 'her flight deck is out of action' : undefined
+  if (why === undefined || divert(state, world, flight)) return
+  flight.noDeck = true
+  const minutes = Math.max(0, Math.round((ends - state.time) / 60))
+  const count = flightCount(flight)
+  tell(state, { side: flight.side, kind: 'noDeckLeft', position: { ...flight.position }, detail: `${why}, and ${count} aircraft in the air have no other deck or field in reach. ${count === 1 ? 'It has' : 'They have'} fuel for about ${minutes} minutes.`, ...homeFields(flight.home) })
+}
+
 /** A flight's aircraft are lost: out of fuel, or with nowhere to come down. */
 function ditch(state: SimState, flight: Flight, why: string): void {
   const count = flightCount(flight)
@@ -627,6 +643,12 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     state.flights = state.flights.filter(candidate => candidate !== flight)
     return
   }
+  // An abandoned ship's aircraft go nowhere: those aboard are struck below, and what is off goes on by itself.
+  if (info && info.kind !== 'base' && info.ship.damage?.abandoned !== undefined && !isAirborne(flight) && flight.phase !== 'landing') {
+    strikeBelow(state, world, info.ship.id)
+    return
+  }
+  warnNoDeck(state, world, flight, info)
   // Whether its home can work its aircraft matters only while they are aboard, taking off or coming down.
   const landing = isAirborne(flight) || flight.phase === 'landing'
   const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp' && flight.phase !== 'attacking'

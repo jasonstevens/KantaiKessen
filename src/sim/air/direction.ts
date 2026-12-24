@@ -116,6 +116,6 @@ export function foundBy(state: SimState, watcher: Watcher, flight: Flight, onRad
   const nmi = distanceNmi(watcher.position, flight.position)
   const about = Math.max(1, Math.round(flightCount(flight) * (0.7 + 0.6 * roll(state))))
   const bearing = bearingDegrees(watcher.position, flight.position)
-  const where = { position: { ...flight.position }, aircraft: about, by: onRadar && nmi > SIGHT_AIRCRAFT_NMI ? 'radar' as const : 'visual' as const, detail: nmi < 1 ? 'overhead' : `${Math.round(nmi)} miles off, bearing ${String(Math.round(bearing)).padStart(3, '0')}°`, ...(watcher.taskForceId !== undefined && { taskForceId: watcher.taskForceId, taskForceName: watcher.taskForceName as string }), ...(watcher.baseId !== undefined && { baseId: watcher.baseId }) }
+  const where = { position: { ...flight.position }, aircraft: about, by: onRadar && nmi > SIGHT_AIRCRAFT_NMI ? 'radar' as const : 'visual' as const, detail: nmi < 1 ? 'overhead' : `${Math.round(nmi)} nautical miles off, bearing ${String(Math.round(bearing)).padStart(3, '0')}°`, ...(watcher.taskForceId !== undefined && { taskForceId: watcher.taskForceId, taskForceName: watcher.taskForceName as string }), ...(watcher.baseId !== undefined && { baseId: watcher.baseId }) }
   tell(state, { side: watcher.side, kind: flight.armed && flight.phase !== 'returning' ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where })
 }

@@ -146,6 +146,8 @@ export interface Flight {
   shadowDone?: true
   /** A transfer's new home, until it has formed up and taken it as its own. */
   transferTo?: Home
+  /** Its side has been told that it has no deck or field left to come down on. */
+  noDeck?: true
   /** When its fuel is gone. */
   enduranceEnds?: SimTime
   /** Still carrying its bombs or torpedoes. */

@@ -202,7 +202,7 @@ plan):
 
 - `actionAlarm`: `battleBegins`, `landingBegun`, `submarineAttacked`; `shoreFire` (bases-build).
 - `airAlarm`: `airAttack`, `airRaidDetected`.
-- `attention`: `decisionNeeded`, `outOfFuel`, `rendezvous`, `rotationDue`, `shipDisabled`, `shipRunningDry`,
+- `attention`: `decisionNeeded`, `noDeckLeft`, `outOfFuel`, `rendezvous`, `rotationDue`, `shipDisabled`, `shipRunningDry`,
   `shortOfFuel`, `storesLow`, `typhoon`; `specialAttackProposed` (kamikaze design).
 - `damage`: `baseBombed`, `canalShut`, `flightLost`, `flotillaAttacked`, `shipCrippled`, `shipHit`, `stormDamage`;
   `damageReport` (damage-build); `mineStruck` (mines design).

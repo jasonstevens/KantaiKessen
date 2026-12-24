@@ -44,6 +44,7 @@ export const MESSAGE_KINDS = [
   'leavingAdvised',
   'look',
   'lookedAt',
+  'noDeckLeft',
   'outOfFuel',
   'reinforcementArrived',
   'rendezvous',
