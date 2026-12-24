@@ -107,7 +107,7 @@ test('where the enemy is thought to be: those seen first, then the guesses toget
   const truk = panel.getByRole('button', { name: 'Look at Truk' })
   await expect(rabaul).toBeEnabled()
   await expect(truk).toBeDisabled()
-  await expect(truk).toHaveAttribute('data-tip-why', /^Out of reach: .+ can go [\d,]+ miles and it is [\d,]+\.$/)
+  await expect(truk).toHaveAttribute('data-tip-why', /^Out of reach: .+ can go [\d,]+ nmi and it is [\d,]+ nmi\.$/)
   await panel.getByRole('heading', { name: 'Where they are' }).evaluate(heading => heading.scrollIntoView())
   await shoot(page, 'where')
   const [able, not] = [await rabaul.boundingBox(), await truk.boundingBox()]

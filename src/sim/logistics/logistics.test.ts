@@ -148,7 +148,7 @@ describe('convoys and cargo', () => {
     const state = war()
     expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'tokuyama', shipIds: [], name: 'Too many', loading: { merchants: { 'japanese-tanker': 999 } } })).toEqual({ ok: false, reason: 'There are not that many merchant ships of that class there.' })
     const order = applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'palau', shipIds: [], name: 'No room', loading: { merchants: { 'japanese-transport': 1 }, units: ['ija-sakaguchi-detachment-56th-infantry-group'] } })
-    expect(order).toEqual({ ok: false, reason: `There is room for 2500 men, and those troops are ${world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men}.` })
+    expect(order).toEqual({ ok: false, reason: `There is room for 2,500 men, and those troops are ${world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men.toLocaleString('en-GB')}.` })
     expect(baseOf(state, 'palau').garrison.some(each => each.unitId === 'ija-sakaguchi-detachment-56th-infantry-group')).toBe(true)
   })
 

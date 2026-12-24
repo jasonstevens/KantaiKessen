@@ -95,7 +95,7 @@ export function moveFlotillas(state: SimState, world: World, seconds: number): v
       // Men go in as one wave; barges cross no reef, and their men wade.
       const reef = there.side !== flotilla.side && world.data.bases[there.id]?.reef === true
       if (there.side !== flotilla.side) tell(state, { side: flotilla.side, kind: 'landingBegun', baseId: there.id, position: { ...sea.position }, detail: `${menOf(sea.troops).toLocaleString('en-GB')} men are going ashore from ${flotilla.name}.` })
-      if (there.side !== flotilla.side) tell(state, { side: there.side, kind: 'landingBegun', baseId: there.id, position: { ...sea.position }, detail: 'the enemy is landing from small craft.' })
+      if (there.side !== flotilla.side) tell(state, { side: there.side, kind: 'landingBegun', alertKind: 'enemyLanding', baseId: there.id, position: { ...sea.position }, detail: 'the enemy is landing from small craft.' })
       const wasOurs = there.side === flotilla.side
       putAshore(state, world, there, flotilla.side, sea.troops, wasOurs ? 0 : sea.suppliesTons, { reef, craft: [flotilla] })
       delete sea.troops

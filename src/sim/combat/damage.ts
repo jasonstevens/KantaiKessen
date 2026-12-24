@@ -5,7 +5,7 @@ import { burn } from './damage/fire.ts'
 import { work } from './damage/girder.ts'
 import { officer } from './damage/officer.ts'
 import { petrolAndOrdnance } from './damage/petrol.ts'
-import { type Context, condition, modelOf, refresh } from './damage/state.ts'
+import { type Context, condition, modelOf, refresh, tellCrippled } from './damage/state.ts'
 import { drown } from './damage/repair.ts'
 import { flow, pourRisers, shore } from './damage/water.ts'
 
@@ -20,7 +20,7 @@ export { GIRDER_CUT, girderGone } from './damage/girder.ts'
 export { DECISION_LABELS, decide } from './damage/officer.ts'
 export { repairBill } from './damage/repair.ts'
 export { SEA_VALVES_SECONDS } from './damage/water.ts'
-export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability, working } from './damage/state.ts'
+export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability, struck, tellCrippled, tellStruck, working } from './damage/state.ts'
 
 /** Carries a ship's flooding, fires and damage control forward by a number of seconds. */
 export function damageStep(context: Context, ship: ShipState, seconds: number): void {
@@ -32,6 +32,8 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
   const control = damageControlOf(world.data, shipRecord(world.data, ship.id)?.navy ?? shipClass.navy, state.time)
   // Ships alongside pass over hoses (`fire.ts`), and a pump (`disabled.ts`).
   const own = condition(shipClass, model, damage)
+  // Whatever has hurt her: a bomb, a torpedo or a fire cripples as a shell does.
+  tellCrippled(context, ship, shipClass, own)
   const now = damage.alongside ? { ...own, pumps: own.pumps + 1 } : own
 
   const portable = damage.abandoned === undefined ? portablePumpsOf(control, shipClass.type, now.power > 0) : 0

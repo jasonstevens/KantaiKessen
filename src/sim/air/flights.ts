@@ -24,10 +24,10 @@ import { drawSortie, sortieTons } from '../logistics/supply.ts'
 import { LOOK_NMI, leaves, lookCalledOff, lookHome, overBase } from '../intel/looks.ts'
 
 /** A lift brings one aircraft up, or strikes one below, in this long. */
-const LIFT_SECONDS = 45
+export const LIFT_SECONDS = 45
 /** Engines are warmed on deck for this long before a launch; fighters held at readiness need less. */
 export const WARM_UP_SECONDS = 600
-const WARM_UP_CAP_SECONDS = 180
+export const WARM_UP_CAP_SECONDS = 180
 /** One aircraft leaves a carrier's deck in this long, and a runway in this long. */
 const DECK_LAUNCH_SECONDS: Record<Side, number> = { allies: 30, japan: 20 }
 const FIELD_LAUNCH_SECONDS = 20
@@ -35,16 +35,16 @@ const FIELD_LAUNCH_SECONDS = 20
 const CATAPULT_SECONDS = 180
 const HOIST_SECONDS = 300
 /** One aircraft lands on a deck in this long, and on a field in this long. */
-const DECK_LAND_SECONDS = 40
+export const DECK_LAND_SECONDS = 40
 const FIELD_LAND_SECONDS = 30
 /** A flight takes this long to join up once the last of it is off. */
 export const FORM_UP_SECONDS = 300
 /** An aircraft back from a flight is ready for another after this long. */
 export const SERVICE_SECONDS = 1800
 /** A flight turns for home with this much flying left beyond the way back. */
-const RESERVE_SECONDS = 1800
+export const RESERVE_SECONDS = 1800
 /** A fighter patrol comes down with this much fuel left. */
-const CAP_RELIEF_SECONDS = 3600
+export const CAP_RELIEF_SECONDS = 3600
 /**
  * The chance each aircraft landing on a deck after dark is lost, by its crew: judgement; that such landings cost
  * aircraft is recorded (Eastern Solomons, Japan's second wave).
@@ -121,7 +121,7 @@ export function deckOf(info: HomeInfo): DeckRates {
 }
 
 /** How long a home takes to launch each aircraft of a flight, with the wind it wants. */
-function launchEach(deck: DeckRates): number {
+export function launchEach(deck: DeckRates): number {
   if (deck.kind === 'carrier') return DECK_LAUNCH_SECONDS[deck.side]
   if (deck.kind === 'base') return FIELD_LAUNCH_SECONDS
   return deck.catapults > 0 ? CATAPULT_SECONDS / deck.catapults : HOIST_SECONDS
@@ -159,7 +159,7 @@ export function hasCarriers(estimate: Estimate): boolean {
 }
 
 /** How long a type stays up: its range at its cruising speed, and never less than its radius asks, flown out and back with a slower formation. */
-function enduranceSeconds(aircraft: Aircraft): number {
+export function enduranceSeconds(aircraft: Aircraft): number {
   return Math.max((aircraft.rangeNmi / aircraft.cruiseKnots) * 0.9, (2.3 * aircraft.radiusNmi) / aircraft.cruiseKnots + 0.75) * 3600
 }
 
@@ -757,7 +757,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       }
       if (!next || short) {
         if (lastLook(state, flight, home, fuelLeft)) return
-        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined) })
+        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined), staff: flight.staff === true })
         flight.report = 'Found nothing and brought its bombs home.'
         turnHome(flight)
         return
@@ -874,7 +874,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const crashed = info.kind === 'carrier' && lightAt(state.time, info.position).level === 'night' ? landInTheDark(state, flight) : 0
       const wrecked = lostInOperations(state, world, flight, info.position)
       const down = `${wrecked > 0 ? ` ${wrecked} ${wrecked === 1 ? 'was' : 'were'} lost in accidents.` : ''}${crashed > 0 ? ` ${crashed} ${crashed === 1 ? 'was' : 'were'} lost landing in the dark.` : ''}`
-      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home) })
+      if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home), staff: flight.staff === true })
       lookHome(state, flight)
       if (flight.armed) drawTorpedoes(state, world, flight, true)
       stand(state, flight, SERVICE_SECONDS)

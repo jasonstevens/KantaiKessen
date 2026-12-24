@@ -61,6 +61,10 @@ Ships and bases sight ships; aircraft, submarines and intelligence come with the
 - **The view** a side gets (`src/sim/view.ts`) holds its contacts and never the enemy's task forces, nor which
   task force a contact is.
 - **Messages** (`src/sim/detect/messages.ts`): each side's last 400, kept in the save.
+  A sighting carries whether the force is large (`src/sim/detect/weight.ts`: four ships or more that aren't all submarines, or any
+  carrier, battleship or battlecruiser), and whether it was found again: within a day of being lost it is the same news, after a day
+  it is news again (Claude's call, 24 December 2026). A force first made out as large while it is in sight is told of
+  once more. The simulation goes by none of this; the alerts do (`doc/interface.md`, "The clock and alerts").
 - The figures that are judgement, not record: the heights and night sizes per type, the Allied 45%, the moon's
   doubling, the shares for classifying and identifying, the position errors, the 15 minutes and three days, and the
   glow's 20 miles and five minutes.

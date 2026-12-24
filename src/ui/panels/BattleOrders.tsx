@@ -14,6 +14,8 @@ interface BattleOrdersProps {
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
+  /** Whether the chart is following the force in its battle. */
+  battleView?: boolean | undefined
 }
 
 /** One per line, in name order. */
@@ -39,7 +41,7 @@ function seconds(until: number, time: number): string {
 }
 
 /** A task force's orders in action: its course and speed, formation, target, and whether it fires. */
-export function BattleOrders({ taskForce, contacts, time, onOrders, onLaunchTorpedoes, onBattleView }: BattleOrdersProps) {
+export function BattleOrders({ taskForce, contacts, time, onOrders, onLaunchTorpedoes, onBattleView, battleView = false }: BattleOrdersProps) {
   const [course, setCourse] = useState<string>()
   const [speed, setSpeed] = useState<string>()
   const orders = taskForce.orders
@@ -65,7 +67,7 @@ export function BattleOrders({ taskForce, contacts, time, onOrders, onLaunchTorp
       <h3>In action</h3>
       {taskForce.readyAt !== undefined && taskForce.readyAt > time && <p className="warning">Closing up at action stations: guns ready in {seconds(taskForce.readyAt, time)}.</p>}
       <div className="panel-buttons">
-        <button type="button" onClick={onBattleView}>Battle view</button>
+        <button type="button" aria-pressed={battleView} {...tip('Battle view', { line: 'Close in on the force, and stay with it until the chart is dragged or this is pressed again.' })} onClick={onBattleView}>Battle view</button>
       </div>
       <label className="check">
         <input type="checkbox" checked={auto} onChange={event => onOrders({ auto: event.target.checked })} />

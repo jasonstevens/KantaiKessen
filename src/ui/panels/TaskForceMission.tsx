@@ -17,7 +17,7 @@ interface TaskForceMissionProps {
 }
 
 /** What a mission has the force doing, in a sentence. One case per line, in name order. */
-function describeMission(mission: Mission, baseName: (id: string) => string, taskForceName: (id: number) => string): string {
+export function describeMission(mission: Mission, baseName: (id: string) => string, taskForceName: (id: number) => string): string {
   switch (mission.kind) {
     case 'barrier': return `Lying off ${baseName(mission.base)} by night to meet what comes, then back to ${baseName(mission.home)}.`
     case 'bombard': return mission.fired
@@ -44,7 +44,9 @@ function describeMission(mission: Mission, baseName: (id: string) => string, tas
 }
 
 /** A task force's mission from the staff, and the orders that hand it one or take it back. */
-export function TaskForceMission({ taskForce, bases, contacts, taskForces, onMission }: TaskForceMissionProps) {
+export function TaskForceMission({ taskForce, bases, contacts: known, taskForces, onMission }: TaskForceMissionProps) {
+  // The nearest first, as the ports are.
+  const contacts = [...known].sort((a, b) => distanceNmi(taskForce.position, a.position) - distanceNmi(taskForce.position, b.position) || a.id - b.id)
   const ports = bases
     .filter(base => base.side === taskForce.side)
     .map(base => ({ base, nmi: distanceNmi(taskForce.position, base.position) }))

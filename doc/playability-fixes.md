@@ -85,6 +85,8 @@ force under way and should stand.
 
 ## 1. The clock and alerts (A1, A2, J9, Al1 to Al6, C6, C14, L10, W2)
 
+Built 24 December 2026 on the branch `play-alerts`, with the user's three settings; as built: `doc/interface.md`, "The clock and alerts".
+
 **Causes.**
 - A contact found again is told as a new one: `src/sim/detect/contacts.ts:272`. Seven in ten stopping sightings.
 - A message carries no weight, no newness and no mark of who runs the thing: one kind covers a carrier force and a
@@ -324,6 +326,8 @@ right-click with the button out; the card's box the same in every state; a drag 
 
 ## 5. Landings (L1, L2, L4, L7, L8, L9, L11, J6, A11)
 
+Item 1 built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+
 **Causes.**
 - The loading form's `onSubmit` clears itself whatever the answer (`BasePanel.tsx`); nothing says the room before.
 - An arrival within 50 nmi of an enemy force is never told: the engagement opens, `routeCourse`
@@ -388,6 +392,8 @@ finds one row; the keys never move as they are pressed; 179 rows scroll without 
 
 ## 7. Carrier battle timings (C8, C9, C10, C13, C21)
 
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the flights of an abandoned carrier, which go with the simulation's faults.
+
 **Causes.** `deckOutUntil`, `phaseEnds` and `deckSeconds` are in the simulation and not in the view. A raid's card
 names `foundBy` (`src/sim/air/direction.ts:112`), the nearest watcher, as though the target. `strikeBelow`
 (`src/sim/air/flights.ts:308`) is called only when a surface action opens (`convoy.ts:228`), never on abandoning.
@@ -431,6 +437,8 @@ window.
 
 ## 10. Panels that cover, rows that move (A8, A14, J8, J13, C11, C15, C16, W11, W15)
 
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a force clicked on the chart under its own panel is not moved.
+
 - "Go to" and a clicked message centre the place in the window's middle, under the panel. Mend: centre on the part
   of the chart left clear, and only when it would otherwise be hidden; never move the chart for a panel opened by
   hand unless the force is hidden.
@@ -442,6 +450,8 @@ window.
 
 ## 11. Starting a war and coming back (A9, J17, W8)
 
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the strip's sentence, which is group 1's.
+
 - The strip's sentence is in group 1, item 7.
 - `newWar` (`useSim.ts`) keeps the last war's alert, tip, chart place and speed: clear them.
 - A loaded war opens at 60 (the worker's start) on the whole ocean: keep the place and speed with the save's
@@ -450,6 +460,10 @@ window.
 
 ## 12. Long lists (W9, Al9, A12)
 
+Save's name and Escape built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+
+The first item, "Reset" and a whole group at once, built 24 December 2026 on the branch `play-alerts`.
+
 - "Reset" in Alert settings asks first. A way to set a whole group at once.
 - Folding the staff's submarines into one row is the user's taste: ask.
 - Save keeps the last name offered; Escape closes it (`help/keys.ts`).
@@ -457,6 +471,8 @@ window.
 ---
 
 ## Plain faults not already under a group
+
+Interface and words: built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the two in `Alerts.tsx`, which go with group 1.
 
 Each is S unless said. "sim" means wars may change: run the benches.
 

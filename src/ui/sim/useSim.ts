@@ -1,23 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Command } from '../../sim/command.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { MessageView, SideView } from '../../sim/view.ts'
+import type { SideView } from '../../sim/view.ts'
 import { createLandMask, type LandMask } from '../../sim/world/landMask.ts'
-import { type AlertAction, type AlertSettings, readAlertSettings } from '../../worker/alerts.ts'
-import type { Answer, FromWorker, ScenarioChoice, ToWorker, WhatIfChoice } from '../../worker/protocol.ts'
-import type { SaveSummary } from '../../worker/saves.ts'
+import { type AlertSettings, keptAlertSettings, readAlertSettings } from '../../worker/alerts.ts'
+import type { Answer, Clock, FromWorker, ScenarioChoice, ToWorker, WhatIfChoice } from '../../worker/protocol.ts'
+import type { ChartPlace, SaveSummary } from '../../worker/saves.ts'
 import { useAutosave } from '../save/autosaveSetting.ts'
+import { type Alert, letGo, withTold } from '../shell/alertStack.ts'
 
-/** Something the player is being told of, until they dismiss it. */
-export interface Alert {
-  message: MessageView
-  action: AlertAction
-}
+/** The clock before the worker has said anything of it. */
+const CLOCK_UNKNOWN: Clock = { paused: true, chosen: 60, speed: 60, resumesAt: 60, slowed: false, hasRun: false }
 
 /** Where the browser keeps the alert settings, which apply to every war. */
 const ALERTS_KEY = 'kantai-kessen.alerts'
-/** No more alerts than this wait to be dismissed; the oldest go. */
-const ALERTS_KEPT = 30
 /** How long leaving the page is held up for the war to be saved. */
 const LEAVING_MS = 60
 
@@ -49,8 +45,7 @@ export interface Sim {
   scenarios: ScenarioChoice[]
   /** The what-ifs a war can be started with. */
   whatIfs: WhatIfChoice[]
-  paused: boolean
-  compression: number
+  clock: Clock
   /** When the latest view arrived, by the page's clock: the chart glides what moves on from it between views. */
   viewAt: number
   /** The last refusal from the simulation, with a count so the same reason shows again. */
@@ -61,14 +56,19 @@ export interface Sim {
   autosaveFailure: { reason: string; count: number } | undefined
   /** Alerts not yet dismissed, the oldest first. */
   alerts: Alert[]
-  dismissAlerts: (messageIds: number[]) => void
+  /** Dismisses cards, by what each is about. */
+  dismissAlerts: (keys: string[]) => void
   alertSettings: AlertSettings
   setAlertSettings: (settings: AlertSettings) => void
   send: (command: Command) => void
   setPaused: (paused: boolean) => void
   setCompression: (compression: number) => void
+  /** Holds the clock under a speed while a strike is watched, without touching the one chosen; none lets it go. */
+  setLimit: (limit: number | undefined) => void
   /** Names the ship the player has open, which the view then carries in full. */
   watch: (shipId: string | undefined) => void
+  /** Tells where the player has the chart, to be kept with a save. */
+  chartAt: (place: ChartPlace) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
   newWar: (scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => void
   /** Saves the war as it is now under a name, replacing any save of that name. */
@@ -89,8 +89,7 @@ export function useSim(): Sim {
   const [mask, setMask] = useState<LandMask>()
   const [scenarios, setScenarios] = useState<ScenarioChoice[]>([])
   const [whatIfs, setWhatIfs] = useState<WhatIfChoice[]>([])
-  const [paused, setPausedState] = useState(true)
-  const [compression, setCompressionState] = useState(60)
+  const [clock, setClock] = useState(CLOCK_UNKNOWN)
   const [viewAt, setViewAt] = useState(0)
   const [notReady, setNotReady] = useState(false)
   /** How many times the game's data has been asked for: each time in a worker of its own. */
@@ -110,11 +109,13 @@ export function useSim(): Sim {
   useEffect(() => {
     const worker = new Worker(new URL('../../worker/simWorker.ts', import.meta.url), { type: 'module' })
     workerRef.current = worker
+    /** The war on screen has run: a view of one that hasn't is another war's, and the last one's alerts go. */
+    let ran = false
     worker.onmessage = (event: MessageEvent<FromWorker>) => {
       const message = event.data
       switch (message.type) {
         case 'alerts':
-          setAlerts(previous => [...previous, ...message.alerts].slice(-ALERTS_KEPT))
+          setAlerts(previous => withTold(previous, message.alerts))
           break
         case 'autosaveFailed':
           setAutosaveFailure(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
@@ -147,12 +148,15 @@ export function useSim(): Sim {
         case 'view':
           setView(message.view)
           setViewAt(performance.now())
-          setPausedState(message.paused)
-          setCompressionState(message.compression)
+          setClock(message.clock)
+          if (ran && !message.clock.hasRun) setAlerts([])
+          // Started again whichever way, or at another speed: no card is holding the clock now.
+          else if (!message.clock.paused && !message.clock.slowed) setAlerts(letGo)
+          ran = message.clock.hasRun
           setStopped(message.stopped)
           break
         case 'warStopped':
-          setPausedState(true)
+          setClock(previous => ({ ...previous, paused: true }))
           setStopped(true)
           break
       }
@@ -222,7 +226,9 @@ export function useSim(): Sim {
   const send = useCallback((command: Command) => post({ type: 'command', command }), [post])
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
+  const setLimit = useCallback((value: number | undefined) => post({ type: 'time', limit: value ?? null }), [post])
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
+  const chartAt = useCallback((place: ChartPlace) => post({ type: 'chart', place }), [post])
   const newWar = useCallback((scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => {
     setAlerts([])
     setNewWarFailed(false)
@@ -248,16 +254,16 @@ export function useSim(): Sim {
   }, [ask])
   const loadFile = useCallback(async (file: Blob) => (await ask(requestId => ({ type: 'loadFile', requestId, file })))?.name ?? '', [ask])
   const dismissNewWarFailed = useCallback(() => setNewWarFailed(false), [])
-  const dismissAlerts = useCallback((messageIds: number[]) => setAlerts(previous => previous.filter(alert => !messageIds.includes(alert.message.id))), [])
+  const dismissAlerts = useCallback((keys: string[]) => setAlerts(previous => previous.filter(alert => !keys.includes(alert.key))), [])
   const setAlertSettings = useCallback((settings: AlertSettings) => {
     setAlertSettingsState(settings)
     post({ type: 'alertSettings', settings })
     try {
-      localStorage.setItem(ALERTS_KEY, JSON.stringify(settings))
+      localStorage.setItem(ALERTS_KEY, JSON.stringify(keptAlertSettings(settings)))
     } catch {
       // Without storage the settings last until the page is closed.
     }
   }, [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, save, load, saveFile, loadFile }
+  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, clock, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, setLimit, watch, chartAt, newWar, save, load, saveFile, loadFile }
 }

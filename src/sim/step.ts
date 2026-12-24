@@ -85,8 +85,9 @@ function theatre(state: SimState, world: World): void {
     if (taskForce.route.length === 0) continue
     // A boat that is down makes only what her battery gives; a carrier force makes good its turns into the wind.
     moveTaskForce(taskForce, (THEATRE_TICK_SECONDS * (taskForce.submerged ? submergedKnots(world.data, taskForce) : speedMade(state, world.data, taskForce))) / Math.max(1, taskForce.speedKnots))
-    // The staff's own convoys and patrols report when they unload or reach their station, not at each leg's end.
-    if (taskForce.route.length === 0 && !taskForce.staff) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+    // The staff's own convoys and patrols report when they unload or reach their station, not at each leg's end; nor does a force
+    // on a mission, whose route is laid afresh each hour (`ai/contest.ts`, `hourOffBase`): its legs' ends are no arrival.
+    if (taskForce.route.length === 0 && !taskForce.staff && !taskForce.mission) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
   }
   moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)

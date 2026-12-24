@@ -39,17 +39,17 @@
   unit, order, contact and message, the clock and the random seed. Saving over an existing name asks first.
   "Autosave" and "Saves as files" below say the rest.
 - **Top bar:** date and time, pause and compression, alerts.
-- **Alerts.** Every event the player might want to know of has a kind, and "Alert settings" (from the top bar)
-  lists the kinds, each with what it does:
+- **Alerts** (as they are since 24 December 2026: "The clock and alerts" below). Every event the player might want to
+  know of has a kind, and "Alert settings" (from the top bar) lists the kinds, each with what it does:
   - "Pause": stops the clock and shows the alert.
-  - "Slow to 1×": drops compression to real time and shows the alert.
-  - "Show only": shows the alert; the clock runs on.
+  - "Slow to 1×": runs the clock at real time and shows the alert.
+  - "Show only": shows the alert for twenty seconds; the clock runs on.
   - "Log only": no alert; the event is just a line in the message log.
   Each kind is set twice: once for forces the player commands and once for forces left to the staff. An alert
   itself carries the four choices under "For these:", the one in force lit, and picking another changes that
-  kind's setting on the spot (the user's call, 6 December 2026: "use S3", of four ways studied). "Enemy force sighted", where it
-  has paused the clock, also carries "Dismiss and resume" (the user's call, 5 December 2026), which dismisses it
-  and sets the clock running again. The settings are kept in
+  kind's setting on the spot (the user's call, 6 December 2026: "use S3", of four ways studied). One that has stopped or slowed
+  the clock also carries "Resume at 1 hr a second", with the speed the player chose (named "Dismiss and resume": the user's
+  call, 5 December 2026, for a sighting), which dismisses it and sets the clock running again. The settings are kept in
   the browser and apply to every war, not stored in a save. The kinds:
   - Air raid: incoming raid detected; own strike sights its target; strike returned.
   - Base: under attack; airfield out of action; stores low; captured or lost.
@@ -128,9 +128,8 @@
   - "Flight deck" opens in a carrier's ship panel: the deck and hangar drawn from above with each aircraft
     coloured by role, and a count by state from "In the hangar" to "Recovered". It is read-only.
   - The chart draws the side's own flights and the raids it has detected.
-  - Alert kinds added: air raid detected (pauses, as installed), attacked from the air (slows to 1×), enemy
-    aircraft sighted and strike returned (log only), and base bombed, flight lost, strike attacked and strike
-    found nothing (show only).
+  - Alert kinds added: air raid detected, attacked from the air, enemy aircraft sighted, strike returned, base bombed,
+    flight lost, strike attacked and strike found nothing.
 - **As built (step 4):**
   - The game opens on the setup screen: "New war" with "Start date" and "Side", and "Saved games" with each
     save's "Load" and "Delete" (since 12 December 2026 laid out as the front page: "The front page" below).
@@ -211,8 +210,9 @@
 - **The clock's control** (the user's call, 5 December 2026): a strip in the top bar like an engine-order
   telegraph, "Stop" and then the seven speeds, each named by what a second covers ("1 min a second", for 60×;
   the multiple is in its tooltip). The one in force is lit in brass, and "Stop" in red while the clock is
-  stopped. Choosing a speed sets the clock going at it; the speed last in force stays outlined while stopped.
-  Space stops and resumes at that speed; plus and minus change it.
+  stopped. Choosing a speed sets the clock going at it; the speed chosen stays outlined while the clock is stopped or an
+  alert has slowed it. Space stops and resumes at that speed; plus and minus change it, and plus while it is slowed goes
+  back to it.
   - Task force: ships, mission, route, speed, formation, fuel and ammunition, orders.
   - Ship: state, speed and heading; the conn (course, engine telegraph, target, hold or open fire, torpedoes,
     smoke, searchlights); systems.
@@ -447,17 +447,56 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   or "Slow to 1×" (`src/worker/simWorker.ts`, `src/worker/alerts.ts`).
 - An alert is a card over the chart: what happened, "For these:" with "Pause", "Slow to 1×", "Show only" and "Log only" (the kind's
   setting lit, changed by picking another; `src/ui/shell/Alerts.tsx`), "Go to" and "Dismiss"; four show at once,
-  with "Dismiss all". The card's yellow edge follows the setting, and the sentence saying the clock was paused or
-  slowed stays, since it was.
+  with "Dismiss all".
 - "Alert settings" in the top bar lists every kind by group with two settings, "Your forces" and "Staff
   forces", and "Reset". Kept in the browser (`kantai-kessen.alerts`), not in a save.
-- As first installed: "Enemy force sighted", "Battle begins" and "Captain's decision needed" pause; "Ship hit",
-  "Ship crippled", "Ship sunk" and "Enemy ship sunk" slow to 1×; the rest show only.
 - An event about a task force the staff is running takes the "Staff forces" setting, and so does an order from
-  the staff. As first installed those never stop the clock: "Ship sunk", "Enemy ship sunk", "Submarine lost"
-  and "Base lost" show only, and the rest are log only. "For these:" changes the setting the alert
-  came under. Events about a base or an air raid have no task force and take "Your forces".
-- Settings kept before the second column was added are not read: they go back to as installed.
+  the staff. "For these:" changes the setting the alert came under.
+- What each kind does as first installed, and whose a base's events are, changed on 24 December 2026: the next section.
+
+## The clock and alerts (24 December 2026)
+
+The user, 24 December 2026, asked whether to build this with the settings below: "Yeah, let's follow your rec and just
+keep going until it's all done." Thirty days of the December war stopped the clock eleven hundred times. Three
+settings are the user's:
+
+- The arrival of a force the player commands stops the clock. A force on a mission makes its own arrivals, and is not told of
+  at each.
+- A hit on a carrier or battleship of the player's side stops it, whoever runs her and whatever hit her, once in twelve hours a
+  ship.
+- A card of ordinary news leaves by itself after twenty seconds of the player's own time, and stays in Messages. The time
+  stands still while the pointer or the keyboard is on the stack. A card that stopped the clock never leaves by itself.
+
+The rest are Claude's calls:
+
+- **What stops the clock** as installed: a large enemy force (four ships or more that aren't all submarines, or any carrier,
+  battleship or battlecruiser), when it is new, when a contact is first made out as one, and when it is found again after a day; the enemy landing at a base of the
+  side's; a cruiser or larger lost or crippled, whoever runs her; a raid coming in on a force or a base's air the player runs;
+  out of fuel; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
+  "Fleet advised to leave"). For the staff's forces only the loss, crippling or hit of a large ship does.
+- **Shown:** small enemy forces, the side's own landings, raids already overhead, other ships hit, crippled and sunk, enemy
+  ships sunk, bases lost, coast guns. **Only logged:** a contact lost, identified, or found again within a day; aircraft sighted;
+  ships arrived; and what happens in the air at a base whose air the staff runs, which is the staff's (`staffRunsIt`,
+  `src/sim/detect/messages.ts`). Nothing is installed as "Slow to 1×". The table is `AS_INSTALLED` in `src/worker/alerts.ts`.
+- **A kind divided:** where one kind of message covered what stops the clock and what doesn't, the message carries an
+  `alertKind` (`SPLIT_KINDS`), which has a row of its own in "Alert settings".
+- **The speed chosen is the player's.** The worker keeps it apart from what is in force (`Clock`, `src/worker/protocol.ts`): a stop,
+  a slowing and a watched strike hold the clock under it and never change it. Several stops on one tick are one stop.
+  "Resume at 1 hr a second" is on every card that is holding the clock, last in its row; Space does the same. An answer given
+  on such a card sets the clock going too, unless another card is still holding it. A button that only opens something doesn't.
+- **One event, one card** (`src/ui/shell/alertStack.ts`): a raid and what it did, a ship's hits, crippling and loss, and
+  the sightings of one minute (a line each, three at most, then "And 2 more.") share a card. Later news takes its words and
+  keeps its place.
+- **The stack:** the cards holding the clock are lowest and all in view, whatever else has come; above them up to four in all, those
+  that stopped it or ask something before news, with a place kept for the latest news where there is one. "5 more" opens Messages. "Dismiss all" clears
+  refusals and warnings too.
+- **A sighting says where:** "Enemy force 120 nmi north of Wake Island: 2 battleships, 4 destroyers" (`src/sim/world/places.ts`).
+- **A war just begun or loaded** says in the strip at the foot "The clock is stopped. Choose a speed in the top bar, or press
+  Space, to start it.", until the clock first runs.
+- **"Alert settings"** has "All of these" at the head of each group, which sets the whole group ("Mixed" where its kinds differ), and
+  "Reset" asks first, in room kept for it above the buttons.
+- **Kept settings:** the browser keeps only what the player has changed. Settings kept before are read against what was installed then,
+  so a player's own choices stand, for every part of a kind since divided, and the rest is as now installed.
 
 ## The chart's land and sea (5 December 2026)
 
@@ -748,7 +787,7 @@ From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spe
   day). Merchant ships in port between voyages are counted under the rest (23 December 2026).
 - **Garrison** has the table of guns and the ground; **Air operations** the fields in use and being built, and the
   room on them.
-- **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
+- **Coast guns** have an alert of their own, "Coast guns firing", which shows only (since 24 December 2026; it stopped the clock).
 
 ## By land (23 December 2026)
 
@@ -806,10 +845,8 @@ From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spe
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in
   the panel of the base it lies at.
-- **Alerts:** new kinds under two new groups, "Bases and landings" and "Submarines". As first installed (my
-  calls): a landing begun pauses; a base lost, a ship attacked by a submarine and a submarine lost slow to 1×; a
-  convoy arrived, troops arrived and a submarine on station are log only, being the staff's routine; the rest show
-  only.
+- **Alerts:** new kinds under two new groups, "Bases and landings" and "Submarines". A convoy arrived, troops arrived and
+  a submarine on station are log only, being the staff's routine (Claude's call); the rest are in "The clock and alerts".
 
 ## Step 9 as built
 
@@ -905,14 +942,13 @@ then, of the mockups, "some of them are a little tight" and the dividers between
 The user's call, 11 December 2026: "the notifications being top center is really bad", then "Okay, alerts bottom
 left."
 
-- **Where:** a stack 340 pixels wide at the chart's bottom left (`src/ui/shell/Alerts.tsx`), the latest lowest, four
-  at most with "N more" and "Dismiss all" above them. Where the chart has no room for them it scrolls, the latest in view and
+- **Where:** a stack 340 pixels wide at the chart's bottom left (`src/ui/shell/Alerts.tsx`), the latest lowest (but for
+  a card holding the clock, lowest of all), four at most with "N more" and "Dismiss all" above them. Where the chart has no room for them it scrolls, the latest in view and
   "Dismiss all" always in reach (23 December 2026). It stands on whatever is open across the foot of the chart, a
   task force's sheet or the open message log, never over it.
 - **A card:** the mark of its weight (as in the message log), its kind, the time, then what happened. A bell, "What
-  these do", opens "For these:" with the four choices; a cross is "Dismiss". Under them "Clock paused" or "Clock
-  slowed to 1×" where it did, "Go to", and "Resume" (named "Dismiss and resume") on a sighting that paused the
-  clock. One whose kind stops the clock is edged in brass.
+  these do", opens "For these:" with the four choices; a cross is "Dismiss". Under them "Go to" and, while it holds the clock,
+  "Resume at 1 hr a second" (named "Dismiss and resume"). One that stopped the clock is edged in brass.
 - **An order refused** ("Order refused" and the reason) is the last card of the same stack, in place of the banner
   at the top centre (my call: it was the other notice there).
 - **The war has stopped** (22 December 2026; Claude's calls). An error in the simulation stops the war it happened in,
@@ -1008,19 +1044,21 @@ way to put the little aircraft icons in there?"
     how ("each aircraft takes twice as long", "too little to launch on") and "Why?" with the reason, in amber.
   - The force's card says "Into the wind for flight operations, 090° at 22 knots: its route waits until its carriers
     are done." while it runs, and its speed tile gives that speed with "into the wind" and the course.
-  - "Staff runs all air operations" heads the ships' buttons where a force has more than one (the user's call, 11
+  - "Staff runs all air operations", which reads "The staff flies all of them" (24 December 2026: it was "All ships", and
+    looked like the first of the ships' tabs), heads the ships' buttons where a force has more than one (the user's call, 11
     December 2026: "a master toggle: it on or off for the entire fleet"): on when every ship's is, and switching it
     sets them all.
   - It is the same from ship to ship (the user's call): the ships' buttons are one width, the squadron table's
     columns are set widths, and the sheet is one height however many squadrons she has.
   - "Search", "Strike" and "Transfer", one at a time, with no heading over them (the user's call: "It's kind of
     obvious what they are"). All three are laid out one over another, so the box is the largest's size whichever
-    is shown. They are for the whole force's squadrons, whichever
+    is shown. One nothing here could carry out now keeps its tab, disabled, with the reason on hover. They are for the whole force's squadrons, whichever
     ship is chosen (my call: a strike is sent from several carriers at once).
 - **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
   header (my call, without a mockup round).
 - **Messages:** the strip shows a group's unread count only when it has some ("Air 2 unread"). "All messages" opens
-  a panel across the foot of the chart with its own header ("Messages", the groups, "Close messages"), each day a
+  a panel across the foot of the chart, short of the panels at its right and one height whatever it is narrowed to (24
+  December 2026), with its own header ("Messages", the groups, "Close messages"), each day a
   band, and the staff mark at the right of a message about the staff's forces.
 
 ## The forces list folds to a rail (11 December 2026)
@@ -1117,10 +1155,12 @@ bombardments go right in. Not built, as recommended to them: "Stay here", and "G
   says "Stops 170 nmi off Wake Island: striking distance, clear of its guns." with "Go right in", and then "Goes right
   in to Wake Island." with "Stop 170 nmi off".
 - **A force already ordered to land at a base, or to bombard it, keeps that order** when it is sent to the same base.
-- **The enemy's bombers**: under the buttons, "Within reach of bombers from Palau and 2 others (690 nmi) for the first 1 day
+- **Where it stands**: "Set destination", what is said of the way, and who flies its aircraft come straight after the function
+  buttons, above its admiral and its notes, so nothing that comes and goes with the force's state moves them.
+- **The enemy's bombers**: under "Set destination", "Within reach of bombers from Palau and 2 others (690 nmi) for the first 1 day
   14 hours at 13 knots.", for the part of the way inside the reach the chart draws (`enemyAir`), which is all it goes by.
 - **"Return to base" sails at once** and not on the next hour (`ai.md`).
-- The name's line keeps two lines' room and what is under the buttons four; in "Orders" the destination's figures stand as
+- The name's line keeps two lines' room and what is under "Set destination" four; in "Orders" the destination's figures stand as
   dashes until there is one, and "Clear route" is dimmed: nothing moves.
 
 ## The bases together (24 December 2026)
@@ -1170,8 +1210,8 @@ option B of the mockup ("Implement B").
 
 - Selecting a task force of one ship opens her own panel in place of the force's card: her name, class and picture,
   the force's name after her class where it differs from hers, and no way back, as there is no card behind her.
-- Under her tiles: the force's warnings, "Enter port at {port}" and "Join {force}", and the three functions that
-  still open as sheets ("Air operations", "Supply", "Conditions"). "Orders" and "Flight deck" are her tabs, and
+- Under her tiles: the three functions that still open as sheets ("Air operations", "Supply", "Conditions"), then
+  "Set destination" and who flies her aircraft, then the force's warnings, "Enter port at {port}" and "Join {force}". "Orders" and "Flight deck" are her tabs, and
   there are no ships to list.
 - Her tabs: "Orders" first (mission, speed, destination, and a convoy's, landing's or patrol's orders), then "Conn",
   "Armament", "Damage control" and a carrier's "Flight deck". She opens on "Orders", or on "Conn" in action (my
@@ -1238,7 +1278,9 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   have reached so far brighter; "{home} search · {range} nmi · {n} aircraft". A task force's moves with it. A search
   keeps its sector on each aircraft once it splits into them (`Flight.sector`); the state's shape changed, so
   `STATE_FORMAT` is 13 and saves from 12 are refused. An aircraft past the end of its leg out counts as having
-  reached the whole range.
+  reached the whole range. All the sectors are filled together, so where several lie over one another the sea is no
+  darker than under one (24 December 2026): filled one by one, a few searches of the whole circle from one force made a
+  solid disc with the ships lost under it.
 - **Fuel range** (its own switch, "Fuel range", on to start; 13 December 2026): how far the selected task force's
   shortest-legged ship can steam at its present speed, a pale green dotted ring, "Fuel range {n} nmi at {k}
   knots". None in port or while stopped.
@@ -1537,11 +1579,11 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
   follows it; the clock is slowed to a minute a second on its way, and to ten seconds a second as it comes within
   30 miles of the force or base it is going for (for a raid, of the nearest of the side's forces and bases), meets
   its fighters or goes in, closer in each time. Once its attack is over
-  the clock goes back to what it was, no faster than a minute a second while it is followed home. A bar across the
+  the clock goes back to the speed chosen, no faster than a minute a second while it is followed home. A bar across the
   top of the chart names it and says where it has got to ("2 of 9 sections in: 1 hit claimed, 1 lost to flak"; over a
   field, "3 aircraft claimed on the ground"; of a raid, "attacking the airfield at Midway, …"),
   with "Stop watching". "Stop watching", "Watch" pressed again, or the strike landing or going from the plot, ends
-  it: the chart stays where it is and the clock goes back to what the player had.
+  it: the chart stays where it is and the clock goes back to the speed the player chose.
 - **Skipping it:** a strike not watched plays out as it would, at whatever speed the clock is at; the watch is the
   only thing that slows the clock for it, and it only ever slows it.
 - "Watch" is pressed while its strike is watched and the same size either way, and the bar lies over the chart, so
@@ -1668,3 +1710,61 @@ the simulation, the worker's messages and the view's shape left as they were.
   while what moves goes half a pixel or more between them, by a timer less often (no longer than a second) when it
   moves slower on the screen; not at all once everything is a step on, or the clock is stopped and nothing is
   easing.
+
+## The panels after the playing (24 December 2026)
+
+What the players of 24 December 2026 met in the panels (`doc/playability-fixes.md`), mended. The user chose the
+groups to build from the mockups; what each does beyond its mockup is Claude's call.
+
+- **The words say what is so.**
+  - A base's "Airfield" is "Open" only where a field is in use; else "Building" or "None", with "seaplanes only" where
+    they can land. Of an enemy's it is "In use" where aircraft were seen to use it, else "Not known".
+  - A base with the enemy ashore says so under its name, and opens on "Garrison" unless it was opened for its aircraft.
+  - "Where they are", before the staff has placed his ships, says that it has not yet, not that none is afloat.
+  - A lone ship lying stopped has "Speed Stopped", as a force has. A contact found by aircraft says "Aircraft".
+  - "Class" is said once ("York class (Exeter), heavy cruiser"); a message ends with one full stop.
+  - A bombardment ordered says that the guns open within the hour, until they have. A force that has stopped is not told
+    to slow down to fuel.
+  - A force under orders with no route of its own yet has its mission under its name, not "No destination".
+- **The "Orders" sheet:** a list with a long name in it keeps to its column. "Contact" and "Meet for oil" are listed the
+  nearest first, as "Port" is, and "Meet for oil" has its list under its label, with how far off each is.
+- **Where the chart is sent** (`src/ui/chart/clearPart.ts`): "Go to", a message pressed and a choice from the forces list
+  move the chart only where the place could not be seen as it is: off the canvas, under the list, a panel, a sheet, the
+  messages or an alert, or with the chart further out than it can be made out at. It is then put in the middle of what
+  those leave clear, not of the window. A click on the chart itself never moves it, even where the panel it opens lies
+  over what was clicked, from the user's rule of 11 December that the map view should not change "when clicking on items".
+- **"Back to where the chart was",** the last of the chart's buttons, always there and dimmed until the chart has been sent
+  somewhere, goes back a place at a time. The forces list still folds on "Go to", as the user asked for on 11 December.
+- **"Battle view"** stays with the force, lit, until its action is over, the chart is dragged, something else is chosen or
+  it is pressed again. It went there once and the battle steamed off the screen.
+- **Nothing lies over what is needed:** the open messages stop short of the panels, so a base's "Form task force" can be
+  pressed; the alerts stop under the chart's buttons and scroll.
+- **Rows that stay:** a card's function buttons come straight after its tiles, above its admiral and its notes, whose
+  length differs from force to force.
+- **A war opens as it was left:** a save, an autosave too, keeps where the chart was, which projection it was in and the
+  speed the player had chosen, beside the war and not in it (`AsLeft`, `src/worker/saves.ts`), and opens there, stopped. A save from
+  before this, and one that came from a file, opens on the whole ocean at a minute a second.
+- **A new war has nothing of the last:** its alerts, a refusal or warning, the staff's note, the sheet open, a strike being
+  watched, the ruler, the chart's place and the speed all go.
+- **"War"** says that losses and prisoners are counted, in history's column too, from the day this war began.
+- **The loading form says the room as it is filled** (`src/ui/panels/loadingRoom.ts`): under the troops, in three lines
+  kept, the men the ships chosen carry, the men ticked, and by how many they are over, with the ships lying there that
+  would carry them. "Form task force" is dimmed in its place while they don't fit. Destroyers and light cruisers count
+  beside transports, as they do when the force is formed; the form's note said they did not.
+- **A refused order leaves the form as it was.** What leaves the base meanwhile drops out of what was chosen.
+- **"Save game" offers the name last used**, the one the war was saved or loaded under (an autosave's, the save it came
+  from), selected so that typing replaces it; it still asks before it replaces a save. Escape closes it and "Load game",
+  and nothing open under them.
+- **A flight's times** (`src/sim/air/flightTimes.ts`): under its words in "Air operations", "ready about 05:40 · away by
+  05:50 · back about 09:10", those still to come, to the nearest five minutes. They are what its own air officers would
+  reckon, from the deck's pace, what is waiting for the deck and the plan given; nothing in the war is decided by them. A
+  strike hunting an empty sea, a scout holding a contact and what is held armed have no time to come back.
+- **The deck's line**, there and under "Flight deck": clear or in use and until about when, and when fighters ordered up
+  now would go and why not sooner (first light, what is being readied before them, or their own arming and warming up); of
+  a holed deck, when it should work again.
+- **A raid's card** says who found it, not as though it were going there, then "Overhead about 00:32" and the fighters
+  aloft there. The time is of its distance and the speed it is plotted at, to ten knots, and is left out where its course
+  is more than 30 degrees off who found it (Claude's figure). Where it was sent is never told.
+- **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
+  first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
+  then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.

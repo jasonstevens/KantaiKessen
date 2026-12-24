@@ -2,6 +2,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
 import { COMPRESSIONS } from '../../worker/protocol.ts'
 import { Logo } from './Logo.tsx'
+import { SPEED_LABELS, speedName } from './speeds.ts'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
 import type { ManualPageId } from '../help/manual/pages.ts'
 import { GAME_KEYS } from '../help/keys.ts'
@@ -15,7 +16,9 @@ interface TopBarProps {
   paused: boolean
   /** The war stopped on an error: its clock can't run and it can't be saved. */
   stopped: boolean
+  /** The speed the player chose, and the one in force, which an alert or a watched strike may have slowed. */
   compression: number
+  speed: number
   onPaused: (paused: boolean) => void
   onCompression: (compression: number) => void
   /** How many contacts the side holds in sight now. */
@@ -62,20 +65,9 @@ function BarButton({ icon, name, badge, line, page, keys, why, guide, onClick }:
   )
 }
 
-/** Each speed by what a second of the player's time covers. One per line, slowest first. */
-const SPEED_LABELS: Record<number, { short: string; long: string }> = {
-  1: { short: '1 s', long: 'Real time: 1 second' },
-  10: { short: '10 s', long: '10 seconds' },
-  60: { short: '1 min', long: '1 minute' },
-  600: { short: '10 min', long: '10 minutes' },
-  3600: { short: '1 hr', long: '1 hour' },
-  14400: { short: '4 hr', long: '4 hours' },
-  28800: { short: '8 hr', long: '8 hours' },
-}
-
 /**
  * The top bar. The clock is run from a strip like an engine-order telegraph: "Stop" and the speeds, the one in force
- * lit. Choosing a speed sets the clock going at it; the speed last in force stays marked while the clock is stopped.
+ * lit. Choosing a speed sets the clock going at it; the speed chosen stays marked while the clock is stopped or slowed.
  */
 export function TopBar(props: TopBarProps) {
   return (
@@ -92,14 +84,14 @@ export function TopBar(props: TopBarProps) {
             key={value}
             type="button"
             disabled={props.stopped} {...tip(`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`, props.stopped ? { why: STOPPED } : { line: 'Alerts can stop or slow the clock when something happens: set which with the bell.', page: 'clock', keys: `${GAME_KEYS.faster.shown} ${GAME_KEYS.slower.shown}` })}
-            aria-pressed={!props.paused && value === props.compression}
+            aria-pressed={!props.paused && value === props.speed}
             aria-current={value === props.compression ? 'true' : undefined}
             onClick={() => {
               props.onCompression(value)
               if (props.paused) props.onPaused(false)
             }}
           >
-            {SPEED_LABELS[value]?.short ?? `${value.toLocaleString('en-GB')}×`}<small>a second</small>
+            {speedName(value)}<small>a second</small>
           </button>
         ))}
       </div>

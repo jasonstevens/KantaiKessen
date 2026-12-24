@@ -8,9 +8,12 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
+import { homeKey } from './homes.ts'
 import type { Flight, FlightPart, FlightPhase, Home, Squadron } from './types.ts'
 import { pressed } from '../land/targets.ts'
 import { sortieTons } from '../logistics/supply.ts'
+
+export { airOrderOf, homeKey, staffRuns } from './homes.ts'
 
 /** How much better or worse than a trained crew one of each experience flies, fights and bombs. */
 export const EXPERIENCE_FACTOR: Record<Experience, number> = { green: 0.7, trained: 1, veteran: 1.3 }
@@ -20,11 +23,6 @@ const AIRBORNE: readonly FlightPhase[] = ['formingUp', 'outbound', 'onStation', 
 
 export function isAirborne(flight: Flight): boolean {
   return AIRBORNE.includes(flight.phase)
-}
-
-/** A home as a string, to tell two apart and to key what is kept by home. */
-export function homeKey(home: Home): string {
-  return 'shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`
 }
 
 /** A home as the fields a message names it by. */
@@ -199,18 +197,6 @@ export function cannotOperate(state: SimState, world: World, info: HomeInfo, air
   if (damage && (damage.deckOutUntil ?? -Infinity) > state.time) return 'Her flight deck is out of action.'
   if (damage && Math.abs(damage.list) > DECK_LIST_DEGREES) return 'She is listing too far to work aircraft.'
   return undefined
-}
-
-/** A home's standing orders, made with none where it has none yet. */
-export function airOrderOf(state: SimState, home: Home): { cap: number; staff?: boolean } {
-  const key = homeKey(home)
-  return state.airOrders.find(order => homeKey(order.home) === key) ?? { cap: 0 }
-}
-
-/** Whether the staff runs a home's air operations: the other side's always, and a base's unless the player has taken them. */
-export function staffRuns(state: SimState, home: Home, side: Side): boolean {
-  if (state.human !== side) return true
-  return airOrderOf(state, home).staff ?? 'baseId' in home
 }
 
 /**

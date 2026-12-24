@@ -1,7 +1,11 @@
 import { type Page, expect, test } from '@playwright/test'
+import type { SimState } from '../src/sim/state.ts'
+import { createWar } from '../src/sim/war/scenario.ts'
+import { loadWorld } from '../src/sim/world/testWorld.ts'
+import { clearPart, middleOf } from '../src/ui/chart/clearPart.ts'
+import { cameraPlacing, project } from '../src/ui/chart/projection.ts'
+import { loadWar } from './support/loadWar.ts'
 
-/** The middle of the chart on a window of 1440 by 900, where a force chosen from the list is centred. */
-const MIDDLE = { x: 743, y: 452 }
 const HILO = { lat: 19.73, lon: -155.06 }
 const WOTJE = { lat: 9.45, lon: 170.23 }
 const AT_SEA = { x: 640, y: 640 }
@@ -16,21 +20,24 @@ async function whereIs(page: Page): Promise<{ lat: number; lon: number }> {
   return { lat: (Number(latDegrees) + Number(latMinutes) / 60) * (north === 'N' ? 1 : -1), lon: (Number(lonDegrees) + Number(lonMinutes) / 60) * (east === 'E' ? 1 : -1) }
 }
 
-/** Where a place is on the page, with the chart centred on another. */
-async function onChart(page: Page, projection: string, centre: { lat: number; lon: number }, place: { lat: number; lon: number }): Promise<{ x: number; y: number }> {
+/** The chart on the page, and where on it a force chosen from the list is put: the middle of what the list and its card leave clear. */
+async function chartOf(page: Page) {
+  const canvas = (await page.locator('.chart-canvas').boundingBox())!
+  const list = (await page.locator('.forces').boundingBox())!
+  const card = (await page.locator('.panel.framed').boundingBox())!
+  const size = { width: canvas.width, height: canvas.height }
+  const at = middleOf(clearPart(size, { list: list.x + list.width - canvas.x, panel: { left: card.x - canvas.x, top: 0, right: size.width, bottom: size.height }, foot: [] }))
+  return { size, at, x: canvas.x, y: canvas.y }
+}
+
+/** Where a place is on the page, with a force that lies at another where the chart put it. */
+async function onChart(page: Page, projection: string, force: { lat: number; lon: number }, place: { lat: number; lon: number }): Promise<{ x: number; y: number }> {
+  const { size, at, x, y } = await chartOf(page)
   const scale = Number((/Zoom ([\d.]+)/.exec(await page.locator('.chart-zoom').innerText()))![1])
-  const radians = Math.PI / 180
-  const across = ((place.lon - centre.lon + 540) % 360) - 180
-  if (projection === 'mercator') {
-    const down = (lat: number): number => Math.log(Math.tan(Math.PI / 4 + (lat * radians) / 2)) / radians
-    const grown = scale * Math.cos(centre.lat * radians)
-    return { x: MIDDLE.x + across * grown, y: MIDDLE.y - (down(place.lat) - down(centre.lat)) * grown }
-  }
-  const radius = scale / radians
-  return {
-    x: MIDDLE.x + radius * Math.cos(place.lat * radians) * Math.sin(across * radians),
-    y: MIDDLE.y - radius * (Math.cos(centre.lat * radians) * Math.sin(place.lat * radians) - Math.sin(centre.lat * radians) * Math.cos(place.lat * radians) * Math.cos(across * radians)),
-  }
+  const globe = projection === 'globe'
+  const camera = cameraPlacing({ ...force, scale }, size, globe, force, at.x, at.y)
+  const point = project({ camera, size, blend: globe ? 1 : 0 }, place)!
+  return { x: x + point.x, y: y + point.y }
 }
 
 /** Where the card's parts stand, to see that nothing moved. */
@@ -84,8 +91,11 @@ for (const projection of ['globe', 'mercator'] as const) {
     await expect(button).toHaveAttribute('aria-pressed', 'false')
     expect(await boxes(page)).toEqual(before)
 
-    // A click on a base names it.
-    await forces.getByRole('button', { name: /^Task Force 8/ }).first().click()
+    // A click on a base names it. The chart is dragged back first: it isn't moved for a force that is in sight.
+    await page.mouse.move(AT_SEA.x + 60, AT_SEA.y)
+    await page.mouse.down()
+    await page.mouse.move(AT_SEA.x, AT_SEA.y, { steps: 4 })
+    await page.mouse.up()
     await button.click()
     const hilo = await onChart(page, projection, centre, HILO)
     await page.mouse.click(hilo.x, hilo.y)
@@ -93,8 +103,9 @@ for (const projection of ['globe', 'mercator'] as const) {
     expect(await boxes(page)).toEqual(before)
 
     // Off an enemy's base it stops striking distance off, and goes right in when it is told to.
-    await page.mouse.move(MIDDLE.x, MIDDLE.y)
-    while (Number(/[\d.]+/.exec(await page.locator('.chart-zoom').innerText())![0]) > 16) {
+    const chart = await chartOf(page)
+    await page.mouse.move(chart.x + chart.at.x, chart.y + chart.at.y)
+    while (Number(/[\d.]+/.exec(await page.locator('.chart-zoom').innerText())![0]) > 12) {
       await page.mouse.wheel(0, 120)
       await page.waitForTimeout(150)
     }
@@ -135,3 +146,51 @@ for (const projection of ['globe', 'mercator'] as const) {
     await expect(canvas).not.toHaveClass(/aiming/)
   })
 }
+
+test('a force that arrives stops the clock and awaits orders, and another war gives up a destination being chosen', async ({ page }) => {
+  const world = loadWorld()
+  const state: SimState = createWar(world, '1942-06-08', 1)
+  state.human = 'allies'
+  const force = state.taskForces.find(each => each.name === 'Task Force 16')!
+  delete force.mission
+  delete force.staff
+  force.speedKnots = 15
+  force.route = [{ lat: force.position.lat + 0.02, lon: force.position.lon }]
+  await loadWar(page, state, 'allies', 'Arrival')
+  const forces = page.getByRole('navigation', { name: 'Forces' })
+  const row = forces.getByRole('button', { name: /^Task Force 16/ }).first()
+  const mark = forces.locator('li').filter({ hasText: 'Task Force 16' }).getByRole('img', { name: 'Awaiting orders' })
+  const panel = page.getByRole('complementary', { name: 'Task force' })
+  const canvas = page.locator('.chart-canvas')
+  const stop = page.getByRole('button', { name: 'Stop', exact: true })
+  await row.click()
+  await expect(panel.locator('.awaiting-label')).toBeHidden()
+  await expect(mark).toHaveCount(0)
+  const before = await boxes(page)
+
+  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '1 min a second', exact: true }).click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Task Force 16 has reached the end of its route' })).toBeVisible()
+  await expect(stop).toHaveAttribute('aria-pressed', 'true')
+  await expect(panel.locator('.awaiting-label')).toBeVisible()
+  await expect(mark).toHaveCount(1)
+  expect(await boxes(page)).toEqual(before)
+
+  // "Back" moves the chart and leaves the choice standing.
+  const button = panel.getByRole('button', { name: 'Set destination' })
+  await button.click()
+  await page.getByRole('button', { name: 'Back to where the chart was' }).click()
+  await expect(canvas).toHaveClass(/aiming/)
+
+  // A new war, the fleet left to the staff, has nothing of the last; the war loaded again has its own answer.
+  await page.getByRole('button', { name: 'New war' }).click()
+  const setup = page.getByRole('dialog', { name: 'New war' })
+  await setup.getByRole('radio', { name: /^The staff runs it/ }).check()
+  await setup.getByRole('button', { name: /^Start/ }).click()
+  const asked = forces.getByRole('radiogroup', { name: 'Who runs the fleet' })
+  await expect(asked.getByRole('radio', { name: 'The staff' })).toBeChecked()
+  await expect(canvas).not.toHaveClass(/aiming/)
+  await page.getByRole('button', { name: 'Load game' }).click()
+  await page.getByRole('dialog', { name: 'Load game' }).getByRole('row').filter({ hasText: 'Arrival' }).first().getByRole('button', { name: 'Load' }).click()
+  await expect(asked.getByRole('radio', { name: 'You' })).toBeChecked()
+  await expect(canvas).not.toHaveClass(/aiming/)
+})
