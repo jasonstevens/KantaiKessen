@@ -600,9 +600,40 @@ ship met again in a later action can be claimed again.
 | Surigao Strait | 59 for 55, 9 for 10 | 55 for 55, 9 for 10 |
 | Tassafaronga | 13 for 6, 4 for 2 | 8 for 6, 4 for 2 |
 
-The record above has 2 to 4 times the truth, so the claims now fall short of it at night: the repeats had been making up
-for crews who believe too little beyond what they hit. Nothing was tuned to bring the figure back. What is missing is false hits:
-a ship in action believes only the hits she truly makes, where an air strike's crews believe false ones too.
+That left the claims short of the record at night: the repeats had been making up for crews who believed only the hits
+they truly made. What was missing was false hits.
+
+**What ships in action believe (24 December 2026, `src/sim/detect/battleClaims.ts`).** Each ship keeps what she believes
+of every enemy she has fired on, by the one rule for both sides. It comes from the Office of Naval Intelligence's Combat
+Narratives (section 11):
+
+| What they tell of | The rule |
+|---|---|
+| "Blinding flashes, smoke, and splashes" (Tassafaronga); Washington's spotters blinded by her own 5-inch guns | A shell that falls where the target lies and doesn't hit her can be taken for a hit. The chance is none close to, and rises to one half (judgement) at the furthest she can be made out as she is lit; it is one half where only her gun flashes or a radar echo show her |
+| Radar plots that followed the fall of shot | With a plot worked as a drill the chance is never over one quarter (judgement) |
+| Helena, Boise and Salt Lake City on one target at Cape Esperance; "many duplications resulted" | All who have fired on her in the last 30 seconds (judgement) see the same hits, and each takes them for her own |
+| Buchanan "3 minutes later saw two explosions"; Fletcher's "six minutes later"; the Java Sea's ten minutes | An explosion at a target within 15 seconds (judgement) of when a ship's torpedoes should reach her is taken for theirs, whoever made it |
+| The Java Sea's torpedoes that "exploded … as they finished their runs" | One in ten (judgement) of a ship's torpedoes that miss blows up at the end of its run |
+| "The ship disappeared, but no one saw it sink" (Tassafaronga); "disappeared after one salvo" (Cape Esperance) | In the dark, one lost to sight within a minute (judgement) of hits believed on her is held sunk if those of that minute are enough for her type (`SINKS`), as one last seen burning or stopped is |
+| Ships that "turned away and disappeared in the smoke" by day (Java Sea), and were not claimed | By day, or on a radar plot, she is seen to go; only one last seen burning or stopped is held sunk. One that shows up again is known for the same ship, where in the dark she is taken for another |
+
+The figures marked judgement were set before anything was measured and have not been moved since. An action goes as it
+did: its ships' fortunes are the same in all 56 runs, and only what is believed of them changes.
+
+| 8 seeds, claimed or seen to sink for truly sunk | One claim a ship | With what they believe | The record |
+|---|---|---|---|
+| Cape Esperance, Allies and Japan | 24 for 15, 4 for 1 | 26 for 15 (1.7), 4 for 1 (4) | Allies 9 for 2 (4.5) |
+| Guadalcanal, first night | 27 for 26, 48 for 40 | 26 for 26 (1.0), 58 for 40 (1.4) | Allies 7 for 3 (2.3) |
+| Guadalcanal, second night | 15 for 10, 10 for 6 | 40 for 10 (4.0), 13 for 6 (2.2) | Allies 5 for 2 (2.5) |
+| Java Sea | 9 for 4, 13 for 9 | 12 for 4 (3.0), 19 for 9 (2.1) | Allies one or two for none |
+| Savo Island | 9 for 4, 28 for 25 | 10 for 4 (2.5), 49 for 25 (2.0) | Japan "grossly exaggerated" |
+| Surigao Strait | 55 for 55, 9 for 10 | 57 for 55 (1.0), 9 for 10 (0.9) | not opened |
+| Tassafaronga | 8 for 6, 4 for 2 | 20 for 6 (3.3), 6 for 2 (3.0) | 4 for 1 (4), 3 for 1 (3) |
+
+Two fall short of the record: Cape Esperance and the first night off Guadalcanal, for the Allies. Most
+of the ships sunk there (14 of 15 and 19 of 26) are seen to sink, which leaves little to be believed of them; whether
+too many are seen to was not looked into. The two American figures for ships lost at Guadalcanal are Nimitz's, made up from the ships' reports and lower
+than their sum, as is his for Cape Esperance: the ships' own there added up to about 15.
 
 ### 3.2 Weighing an operation
 
@@ -2150,6 +2181,11 @@ Wikipedia:
 
 United States Strategic Bombing Survey, *Interrogations of Japanese Officials*, Nav No. 11, Captain Atsushi Oi, on
 the escort of shipping: https://www.ibiblio.org/hyperwar/AAF/USSBS/IJO/IJO-11.html
+
+For what ships in action believe (3.1), opened on 24 December 2026: the Office of Naval Intelligence's Combat Narratives
+*The Java Sea Campaign*, *The Battle of Savo Island*, *The Battle of Cape Esperance*, *The Battle of Guadalcanal* and *The
+Battle of Tassafaronga*, under https://www.ibiblio.org/hyperwar/USN/, and the Naval War College's analysis of Savo Island:
+https://www.ibiblio.org/hyperwar/USN/rep/Savo/NWC/NWC-Savo-Fwd.html
 
 Opened and nothing taken: "Japanese invasion of Malaya" (the part read had nothing on the convoys).
 

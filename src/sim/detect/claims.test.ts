@@ -9,7 +9,8 @@ import type { TaskForce } from '../unit/taskForce.ts'
 import { enemyFleetView } from '../staffView.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { claimAfterAction, claimFromAir, hitsClaimedText, sightedAgain, struckInAction, watchStruck } from './claims.ts'
+import { claimAfterAction, fallOfShot, mistaken, watchStruck } from './battleClaims.ts'
+import { claimFromAir, hitsClaimedText, sightedAgain } from './claims.ts'
 import type { Contact } from './contacts.ts'
 
 const world = loadWorld()
@@ -83,16 +84,19 @@ describe('claims', () => {
         enterBattle(world, own, shooters)
         enterBattle(world, force, [ship])
         ship.battle!.speedKnots = 0
-        ship.battle!.seen = true
-        for (const shooter of shooters) struckInAction(state, shooter, ship)
-        watchStruck(shooters, byId)
+        for (const shooter of shooters) {
+          shooter.battle!.sees = { [ship.id]: 'eye' }
+          fallOfShot(state, shooter, ship, 1, 0, 0)
+        }
+        watchStruck(state, world, shooters, byId, () => true)
       }
       fight()
       // Still in sight as the action ends: they can see she floats.
       const inSight = structuredClone(state)
+      expect(shooters[0]!.battle!.struck?.[ship.id]?.sunk).toBeUndefined()
       claimAfterAction(inSight, world, inSight.ships.filter(each => shooters.some(shooter => shooter.id === each.id)))
       expect(inSight.estimates.allies.claims).toEqual([])
-      delete ship.battle!.seen
+      for (const shooter of shooters) delete shooter.battle!.sees
       // One of them leaves the action before the others.
       claimAfterAction(state, world, shooters.slice(0, 1))
       state.time += 600
@@ -102,10 +106,52 @@ describe('claims', () => {
       // Met again the next night, not known for the same ship, she is claimed again.
       state.time += 86400
       fight()
-      delete ship.battle!.seen
+      for (const shooter of shooters) delete shooter.battle!.sees
       claimAfterAction(state, world, shooters)
       expect(state.estimates.allies.claims.length).toBe(level === 'identified' ? 1 : 2)
     }
+  })
+
+  it('are made in the dark of a ship that vanishes under fire with hits enough believed on her, and not by day', () => {
+    const { state, ship, force } = sighted('heavyCruiser', 'classified')
+    const own = state.taskForces.find(each => each.side === 'allies' && each.shipIds.length >= 3)!
+    const shooter = state.ships.find(each => each.id === own.shipIds[0])!
+    const byId = new Map(state.ships.map(each => [each.id, each]))
+    const fight = (hits: number, waited: number, follows: boolean): number => {
+      const again = structuredClone(state)
+      const [firer, target] = [shooter.id, ship.id].map(id => again.ships.find(each => each.id === id)!) as [typeof shooter, typeof ship]
+      enterBattle(world, again.taskForces.find(each => each.id === own.id)!, [firer])
+      enterBattle(world, again.taskForces.find(each => each.id === force.id)!, [target])
+      target.battle!.speedKnots = 25
+      const ships = new Map([...byId, [target.id, target], [firer.id, firer]])
+      const look = (): void => watchStruck(again, world, [firer], ships, () => follows)
+      firer.battle!.sees = { [target.id]: 'eye' }
+      fallOfShot(again, firer, target, hits, 0, 0)
+      look()
+      again.time += waited
+      delete firer.battle!.sees
+      look()
+      // She shows up again: another ship in the dark, the same one by day.
+      firer.battle!.sees = { [target.id]: 'eye' }
+      look()
+      claimAfterAction(again, world, [firer])
+      return again.estimates.allies.claims.length
+    }
+    expect(fight(3, 20, false)).toBe(1)
+    expect(fight(2, 20, false)).toBe(0)
+    expect(fight(3, 120, false)).toBe(0)
+    expect(fight(3, 20, true)).toBe(0)
+  })
+
+  it('count a shell that falls close for a hit more often the worse the target is seen, and never surely', () => {
+    const near = mistaken({ by: 'eye', plotted: false, yards: 3000, reachYards: 20000 })
+    const far = mistaken({ by: 'eye', plotted: false, yards: 15000, reachYards: 20000 })
+    const flash = mistaken({ by: 'flash', plotted: false, yards: 3000, reachYards: 5000 })
+    const plot = mistaken({ by: 'radar', plotted: true, yards: 15000, reachYards: 5000 })
+    expect(near).toBeLessThan(far)
+    expect(far).toBeLessThan(flash)
+    expect(plot).toBeLessThan(flash)
+    expect(flash).toBeLessThan(1)
   })
 
   it('never show the side which ship an unnamed claim was truly made on', () => {

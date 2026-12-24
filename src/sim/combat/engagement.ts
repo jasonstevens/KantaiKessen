@@ -1,6 +1,6 @@
 import { type ForceShips, chooseTarget, forceAi, guideOf, isAuto, steer, torpedoTarget } from '../ai/battleAi.ts'
 import { radarFit } from '../detect/contacts.ts'
-import { claimAfterAction, struckInAction, watchStruck } from '../detect/claims.ts'
+import { claimAfterAction, fallOfShot, mistaken, watchStruck } from '../detect/battleClaims.ts'
 import { tell } from '../detect/messages.ts'
 import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sighting.ts'
 import type { ShipClass, ShipType } from '../data/schema.ts'
@@ -494,6 +494,42 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
   }
 }
 
+/** Whether a ship has her fight on a radar plot, by a set that works and her navy's drill. */
+function plots(state: SimState, world: World, ship: ShipState): boolean {
+  const found = modelOf(world.data, ship.id)
+  const radar = radarFit(world.data, ship.id, state.time)
+  return found !== undefined && radar.gunnery && radarGunnery(state, world, ship, radar.laying).radarDrill === true && condition(found.shipClass, found.model, ship.damage).radar
+}
+
+/** A ship that has fired on a target this lately watches the shells that fall on her. */
+const WATCHES_SECONDS = 30
+/** An explosion at the target within this of when a ship's torpedoes should reach her is taken for theirs. */
+const DUE_SECONDS = 15
+
+/**
+ * Shells or a torpedo reach a ship: what the ships fighting her make of it (`detect/battleClaims.ts`). They are the one that
+ * fired, all who are firing on the same target, whose hits can't be told from their own, and any whose torpedoes should be
+ * reaching her just then. How well each sees it goes by the range, the light on the target, and her radar.
+ */
+function watchFall(state: SimState, world: World, inBattle: readonly ShipState[], firer: ShipState | undefined, target: ShipState, hits: number, close: number): void {
+  if (!firer || !target.battle || hits + close === 0) return
+  const engagement = state.engagements.find(each => target.taskForceId !== undefined && each.taskForceIds.includes(target.taskForceId))
+  const type = classOf(world.data, target.id)?.type
+  if (!engagement || !type) return
+  const sky = skyOf(state, engagement)
+  for (const ship of inBattle) {
+    const battle = ship.battle
+    if (!battle || ship.side !== firer.side) continue
+    const by = battle.sees?.[target.id] ?? (ship === firer ? 'flash' : undefined)
+    const firing = (battle.targetId === target.id || battle.secondary?.targetId === target.id) && battle.firedAt !== undefined && state.time - battle.firedAt <= WATCHES_SECONDS
+    const due = battle.torpedoesDue?.[target.id]
+    if (!by || !(ship === firer || firing || (due !== undefined && Math.abs(state.time - due) <= DUE_SECONDS))) continue
+    const unlit = fireRange(sightingRanges(lookoutHeightM(classOf(world.data, ship.id)?.type ?? 'destroyer'), ship.side, type, sky.light, sky.weather))
+    const reach = target.battle.lit ? Math.max(unlit, Math.min(LIT_NMI, sky.weather.visibilityNmi)) : unlit
+    fallOfShot(state, ship, target, hits, close, mistaken({ by, plotted: plots(state, world, ship), yards: rangeYards(battle.position, target.battle.position), reachYards: reach * YARDS_PER_NMI }))
+  }
+}
+
 /** Tells a ship's side she has been hit, and when she is crippled, without a message for every shell. */
 function report(state: SimState, world: World, ship: ShipState, what: string): void {
   const damage = ship.damage
@@ -583,7 +619,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     if (seconds > 1 || state.time % 5 === 0) {
       for (const force of illuminate(state, world, forces, lighting)) fired(state, engagement, forces, force.taskForce)
       lookOut(state, world, engagement, forces, sky)
-      for (const force of forces) watchStruck(force.ships, ships)
+      for (const force of forces) watchStruck(state, world, force.ships, ships, ship => sky.light.daylight >= 0.5 || plots(state, world, ship))
     }
     for (const force of forces) closeUp(state, force, forces.filter(other => other.taskForce.side !== force.taskForce.side))
     laySmoke(state, world, forces, sky.weather, seconds)
@@ -678,8 +714,8 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       const result = landSalvo(state, world, salvo, firer, target, night)
       const calibreMm = world.data.guns[salvo.gun]?.calibreMm ?? 127
       const side = firer?.side ?? (target.side === 'japan' ? 'allies' : 'japan')
+      watchFall(state, world, inBattle, firer, target, result.hits, result.close)
       if (result.hits > 0) {
-        struckInAction(state, firer, target)
         // Hits shake a ship's own shooting: smoke, shock and men down at the directors and guns.
         // A searchlight is shot out, or put out under fire.
         if (target.battle) {
@@ -699,10 +735,19 @@ export function battleStep(state: SimState, world: World, seconds: number): void
   // Torpedoes run on; sighted ones are combed.
   if (state.torpedoes.length > 0) {
     for (const event of stepTorpedoes(state, world, inBattle, seconds)) {
+      if (event.kind === 'spent') {
+        // An explosion out there as a ship's own torpedoes are due at an enemy is taken for a hit as a shell's burst is.
+        const firer = event.firerId === undefined ? undefined : ships.get(event.firerId)
+        for (const [id, due] of Object.entries(firer?.battle?.torpedoesDue ?? {})) {
+          const target = ships.get(id)
+          if (target && !target.sunk && Math.abs(state.time - due) <= DUE_SECONDS) watchFall(state, world, inBattle, firer, target, 0, 1)
+        }
+        continue
+      }
       const struck = ships.get(event.shipId)
       if (event.kind === 'hit') {
         if (event.spread !== undefined) spreadStruck(state, event)
-        else if (struck && event.firerId !== undefined) struckInAction(state, ships.get(event.firerId), struck)
+        else if (struck && event.firerId !== undefined) watchFall(state, world, inBattle, ships.get(event.firerId), struck, 1, 0)
         if (event.air) countAirHit(state, event.air, event.position)
         state.effects.push({ time: state.time, kind: 'torpedoHit', position: event.position, side: event.side })
         if (struck && event.spread === undefined) report(state, world, struck, 'by a torpedo')

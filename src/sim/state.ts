@@ -8,6 +8,7 @@ import type { Contest } from './ai/contest.ts'
 import type { StaffPlan } from './ai/plans.ts'
 import type { LookOut } from './intel/looks.ts'
 import type { Passage, Repair } from './logistics/passage.ts'
+import type { Struck } from './detect/battleClaims.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { DiaryEntry } from './diary.ts'
 import type { Message } from './detect/messages.ts'
@@ -51,7 +52,7 @@ import type { LandMask } from './world/landMask.ts'
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
- * 68: the ship each claim was truly made on, where a force lay, the men taken off a beach and the war diary); a save from another format is refused, not converted.
+ * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 68
 
@@ -318,10 +319,12 @@ export interface ShipBattle {
   sees?: Record<string, SightKind>
   /** Her secondary guns' target, solution and when each battery can next fire (`combat/secondary.ts`). */
   secondary?: { targetId?: string; solution: number; nextFire: SimTime[] }
-  /** The last enemy ship she hit, where, and whether she was burning or stopped when last in sight (`detect/claims.ts`). */
-  struck?: { shipId: string; contactId?: number; position: Position; doneFor: boolean }
+  /** What she believes of the enemy ships she has fired on, by id (`detect/battleClaims.ts`). */
+  struck?: Record<string, Struck>
   /** When she last fired torpedoes in this action. */
   torpedoesAt?: SimTime
+  /** When those she last fired at each enemy ship should reach her, by the watch. */
+  torpedoesDue?: Record<string, SimTime>
   /** Hurt too badly to keep her place: she steers clear of the enemy by herself. */
   fallenOut?: true
 }

@@ -7,6 +7,7 @@ import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
+import { alight } from './battleClaims.ts'
 import { type Contact, HEAVIER } from './contacts.ts'
 import { tell } from './messages.ts'
 
@@ -38,8 +39,8 @@ export interface Claim {
 
 /** A bomb claimed hit counts for this much of a torpedo towards sinking a ship. */
 const BOMB_AS_TORPEDO = 0.35
-/** The torpedo hits, or their worth in bombs, the staff holds enough to sink a ship of a type; any other, one. */
-const SINKS: Partial<Record<ShipType, number>> = {
+/** The torpedo hits, or their worth in bombs, the staff holds enough to sink a ship of a type; any other, one. In a gun action, the hits believed on her in a minute (`battleClaims.ts`). */
+export const SINKS: Partial<Record<ShipType, number>> = {
   battlecruiser: 4,
   battleship: 5,
   destroyer: 1,
@@ -76,7 +77,7 @@ const CALLED: Record<ShipType, string> = {
 }
 
 /** The side's contact on a ship at sea, held now or not. */
-function contactOn(state: SimState, side: Side, ship: ShipState): Contact | undefined {
+export function contactOn(state: SimState, side: Side, ship: ShipState): Contact | undefined {
   return ship.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === side && contact.taskForceId === ship.taskForceId)
 }
 
@@ -200,42 +201,6 @@ export function claimFromAir(state: SimState, world: World, side: Side, sections
   for (const [shipId, on] of hitsClaimed(sections)) {
     const ship = state.ships.find(candidate => candidate.id === shipId)
     if (ship) claimOnHits(state, world, side, ship, 'aircraft', on, on.position, contact)
-  }
-}
-
-/** A ship well alight, as anyone in sight of her can tell. */
-const alight = (ship: ShipState): boolean => ship.damage?.fire.some(fire => fire > 0.5) ?? false
-/** Whether an enemy ship looks to be done for from the ship that hit her: well alight, or stopped. */
-const doneFor = (ship: ShipState): boolean => (ship.battle?.speedKnots ?? 0) < 2 || alight(ship)
-
-/** A ship in action has hit an enemy: she is the last she hit, and how she looks. */
-export function struckInAction(state: SimState, firer: ShipState | undefined, target: ShipState): void {
-  if (!firer?.battle || firer.sunk || firer.side === target.side) return
-  const contactId = contactOn(state, firer.side, target)?.id ?? (firer.battle.struck?.shipId === target.id ? firer.battle.struck.contactId : undefined)
-  firer.battle.struck = { shipId: target.id, position: { ...(target.battle?.position ?? firer.battle.position) }, doneFor: target.sunk !== undefined || doneFor(target), ...(contactId !== undefined && { contactId }) }
-}
-
-/** Each look round in an action: how the last ship each has hit looks while she is in sight. */
-export function watchStruck(ships: readonly ShipState[], byId: ReadonlyMap<string, ShipState>): void {
-  for (const ship of ships) {
-    const struck = ship.battle?.struck
-    const target = struck && byId.get(struck.shipId)
-    if (!struck || !target?.battle?.seen || target.sunk) continue
-    struck.doneFor = doneFor(target)
-    struck.position = { ...target.battle.position }
-  }
-}
-
-/** Ships leaving an action claim the last ship each hit, where she was burning or stopped when lost to sight: one claim of her, however many hit her. */
-export function claimAfterAction(state: SimState, world: World, ships: readonly ShipState[]): void {
-  for (const ship of ships) {
-    const struck = ship.battle?.struck
-    if (!ship.battle || !struck) continue
-    delete ship.battle.struck
-    const target = state.ships.find(candidate => candidate.id === struck.shipId)
-    if (ship.sunk || !target || !struck.doneFor || target.sunk?.seen || (!target.sunk && target.battle?.seen)) continue
-    const contact = state.contacts.find(each => each.id === struck.contactId)
-    claim(state, world, ship.side, target, { by: 'ships', grounds: 'claimed', position: struck.position }, contact)
   }
 }
 
