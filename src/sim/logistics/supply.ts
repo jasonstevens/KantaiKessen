@@ -191,14 +191,12 @@ export function addTroops(to: Troops[], troops: readonly Troops[]): void {
   }
 }
 
-/** A task force's cargo goes ashore at a base of its side's. Stores there is no room for lie in its ships in the port, and are counted with the base's. */
+/** A task force's cargo goes ashore at a base of its side's. Oil and stores there is no room for lie in its ships in the port, and are counted with the base's. */
 export function unload(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
   settleCargo(state, world.data, taskForce)
   const cargo = taskForce.cargo
   if (!cargo) return
-  const written = world.data.bases[base.id]
-  const record = written && recordNow(written, base, state.time)
-  base.oilTons = Math.min(roomOf(record).oilTons, base.oilTons + cargo.oilTons)
+  base.oilTons += cargo.oilTons
   base.suppliesTons += cargo.suppliesTons
   addTroops(base.garrison, cargo.troops)
   delete taskForce.cargo

@@ -2,7 +2,7 @@ import { patchedKnots, towsFromPort } from './passage.ts'
 import { fitShips, sparing } from '../ai/theatre.ts'
 import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
-import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
+import { FAST_STORES_TONS, hasHold, liftOf } from '../data/lift.ts'
 import { holderNavy, portNow, recordNow } from '../data/ports.ts'
 import type { Base, ShipClass, ShipType, ShippingPractice } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
@@ -16,9 +16,10 @@ import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } fro
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
 import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
 import { endPatrol } from './patrols.ts'
-import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
-import { canLand, landingOver, noRoom } from '../land/invasion.ts'
+import { type HourLeft, hasCargo, hourAt, hoursToUnload, takes, unloadHour } from './unloading.ts'
+import { landingOver } from '../land/invasion.ts'
 import { OFF_BASE_NMI, capacityOf, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { type Kind, type Lift, comingTo, roomAhead, shipsFor } from './roomAhead.ts'
 import { lieInPort } from './turning.ts'
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
@@ -190,6 +191,14 @@ export function enterPort(state: SimState, world: World, taskForce: TaskForce, b
   }
 }
 
+/** Why what is left of a force's cargo stays in its ships. */
+function leftAboard({ cargo }: TaskForce): string {
+  const tons = (count: number): string => Math.round(count).toLocaleString('en-GB')
+  const oil = cargo && cargo.oilTons >= 1 ? `the tanks are full, and ${tons(cargo.oilTons)} tons of oil stay aboard` : ''
+  const stores = cargo && cargo.suppliesTons >= 1 ? `there is no room ashore for more stores, and ${tons(cargo.suppliesTons)} tons stay aboard` : ''
+  return `${[oil, stores].filter(part => part !== '').join('; ')}.`
+}
+
 /** Once an hour: the forces lying off each port share what it can put ashore in the hour, in the order they were formed; one that is empty goes in, if it was to. */
 export function hourOfUnloading(state: SimState, world: World): void {
   const left = new Map<string, HourLeft>()
@@ -212,7 +221,7 @@ export function hourOfUnloading(state: SimState, world: World): void {
     if (!unloadHour(state, world, taskForce, base, hour)) continue
     delete taskForce.unloading
     if (unloading.enters) berth(state, world, taskForce, base)
-    else if (hasCargo(taskForce)) landingOver(state, world, taskForce, base.id, noRoom(taskForce))
+    else if (hasCargo(taskForce)) landingOver(state, world, taskForce, base.id, leftAboard(taskForce))
   }
 }
 
@@ -304,6 +313,8 @@ const SHIPS_A_DAY = 12
 const CONVOY_REACH_NMI = 6500
 /** A convoy sails at this speed, unless its slowest ship can't make it (`FORMING_SPEED_KNOTS`). */
 const CONVOY_KNOTS = FORMING_SPEED_KNOTS
+/** And makes about this, for how long it will be on the way: merchant ships were slower. */
+const CONVOY_KNOTS_MADE = 11
 /** An escort goes only with a fifth more range than the way wants. */
 const ESCORT_MARGIN = 1.2
 /** An escort for each so many merchant ships, and more where the way's danger is this at its worst. */
@@ -313,8 +324,6 @@ const ESCORTS_MORE = 2
 /** With no escort to be had it waits as long as its navy had it do, where the danger is this much all along, unless its port has less than this share of what it wants. */
 const WAIT_AT = 0.2
 const URGENT_SHARE = 0.2
-
-export type Kind = 'oil' | 'supplies'
 
 function wanted(state: SimState, world: World, base: BaseState, kind: Kind): number {
   const written = world.data.bases[base.id]
@@ -347,11 +356,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
     // One being fought for has nothing to spare and is still supplied, unless its beaches are under fire or the enemy's aircraft hold the day there and its stores go in by night.
     const supplied = state.bases.filter(base => base.side === side && !pressed(world.data, base) && !(foughtFor(base) && state.contests.some(contest => contest.side === side && contest.base === base.id && contest.runs)))
     for (const kind of ['oil', 'supplies'] as const) {
-      const coming = new Map<string, number>()
-      for (const taskForce of state.taskForces) {
-        if (taskForce.side !== side || !taskForce.convoy || taskForce.convoy.back || !taskForce.cargo) continue
-        coming.set(taskForce.convoy.to, (coming.get(taskForce.convoy.to) ?? 0) + (kind === 'oil' ? taskForce.cargo.oilTons : taskForce.cargo.suppliesTons))
-      }
+      const coming = comingTo(state, side, kind)
       const short = supplied
         .map(base => ({ base, want: wanted(state, world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
         // What a country wants of its own is the trade's to bring (`trade.ts`).
@@ -362,7 +367,15 @@ export function dayOfConvoys(state: SimState, world: World): void {
         if (sent >= SHIPS_A_DAY) break
         const toRecord = world.data.bases[to.id]
         if (!toRecord) continue
-        const sources: { from: BaseState; off: number; classId: string; ships: number; each: number }[] = []
+        /** What a port would load for it, by a way of so many miles: no more than there will be room for as it gets there. */
+        const liftFrom = (from: BaseState, spare: number, nmi: number, most: number): Lift | undefined => shipsFor(world.data, from.shipping, kind, {
+          need: want - have,
+          room: roomAhead(state, world, to, kind, coming.get(to.id) ?? 0, nmi / CONVOY_KNOTS_MADE / 24),
+          spare,
+          most,
+          needsNmi: nmi * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN),
+        })
+        const sources: { from: BaseState; off: number; spare: number }[] = []
         for (const from of bases) {
           const fromRecord = world.data.bases[from.id]
           // Ore and coal are no stores for a garrison: they go home, and its stores come from there.
@@ -370,18 +383,8 @@ export function dayOfConvoys(state: SimState, world: World): void {
           const spare = stockOf(from, kind) - keptBack(state, world, from, kind)
           const off = distanceNmi(fromRecord.position, toRecord.position)
           if (spare <= 0 || off > CONVOY_REACH_NMI) continue
-          // The biggest ships of the right kind lying there.
-          let pick: { classId: string; each: number; count: number } | undefined
-          for (const [classId, count] of Object.entries(from.shipping)) {
-            const shipClass = world.data.classes[classId]
-            if (!shipClass || count <= 0) continue
-            const each = kind === 'oil' ? carries(shipClass).oilTons : carries(shipClass).suppliesTons
-            if (each > 0 && (!pick || each > pick.each)) pick = { classId, each, count }
-          }
-          if (!pick || spare < pick.each * 0.5) continue
           const { most } = shippingPracticeFor(world, holderNavy(fromRecord, state.time) ?? (side === 'japan' ? 'japan' : 'unitedStates'), state.time).shipsPerSailing
-          const ships = Math.max(1, Math.min(pick.count, most, Math.ceil((want - have) / pick.each), Math.floor(spare / pick.each)))
-          sources.push({ from, off, classId: pick.classId, ships, each: pick.each })
+          if (liftFrom(from, spare, off, most)) sources.push({ from, off, spare })
         }
         // The source whose way is cheapest, its danger counted; none by a way under the enemy's airfields.
         let best: ((typeof sources)[number] & { way: Way; cost: number; practice: ShippingPractice }) | undefined
@@ -408,10 +411,12 @@ export function dayOfConvoys(state: SimState, world: World): void {
           if (shut > 0) shipStopped(state, to.id, side, 'held')
           continue
         }
+        const lift = liftFrom(best.from, best.spare, best.way.nmi, best.practice.shipsPerSailing.most)
+        if (!lift) continue
         // Escorts that can make the leg at the convoy's speed, and the way back too where its port has no oil to give them.
-        const knots = Math.min(CONVOY_KNOTS, world.data.classes[best.classId]?.machinery.maxSpeedKnots ?? CONVOY_KNOTS)
+        const knots = Math.min(CONVOY_KNOTS, world.data.classes[lift.classId]?.machinery.maxSpeedKnots ?? CONVOY_KNOTS)
         const leg = best.way.nmi * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)
-        const most = Math.min(best.practice.escortsMost, Math.ceil(best.ships / SHIPS_AN_ESCORT) + (best.way.peak >= ESCORT_MORE_AT ? ESCORTS_MORE : 0))
+        const most = Math.min(best.practice.escortsMost, Math.ceil(lift.ships / SHIPS_AN_ESCORT) + (best.way.peak >= ESCORT_MORE_AT ? ESCORTS_MORE : 0))
         // Ships built for it first, then destroyers over what is kept there for a base being fought for or for carriers.
         const fit = sparing(fitShips(state, world.data, best.from.id, side))
         const escorts = (['escort', 'destroyer'] as const).flatMap(type => fit.filter(each => {
@@ -423,18 +428,17 @@ export function dayOfConvoys(state: SimState, world: World): void {
           best.from.wantsEscorts = state.time
           continue
         }
-        escorts.push(...carrierWith(best.practice, best.ships, fit))
-        const amount = best.ships * best.each
+        escorts.push(...carrierWith(best.practice, lift.ships, fit))
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {
-          merchants: { [best.classId]: best.ships },
-          ...(kind === 'oil' ? { oilTons: amount } : { suppliesTons: amount }),
+          merchants: { [lift.classId]: lift.ships },
+          ...(kind === 'oil' ? { oilTons: lift.tons } : { suppliesTons: lift.tons }),
         })
         if (typeof taskForce === 'string') continue
         taskForce.convoy = { from: best.from.id, to: to.id }
         taskForce.staff = true
         taskForce.route = best.way.route.map(point => ({ ...point }))
         delete to.convoyWaits
-        sent += Math.max(best.ships, best.practice.shipsPerSailing.most)
+        sent += Math.max(lift.ships, best.practice.shipsPerSailing.most)
       }
     }
   }
@@ -545,8 +549,8 @@ export function hourOfConvoys(state: SimState, world: World): void {
       continue
     }
     settleCargo(state, world.data, taskForce)
-    // Stores there is no room for go back with it.
-    if (hasCargo(taskForce) && ((taskForce.cargo?.oilTons ?? 0) > 0 || canLand(state, world, taskForce, base))) {
+    // Oil and stores there is no room for go back with it.
+    if (takes(state, world, taskForce, base)) {
       const cargo = taskForce.cargo
       const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
       taskForce.unloading = { base: base.id }

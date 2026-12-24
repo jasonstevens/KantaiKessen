@@ -7,8 +7,9 @@ import { foughtFor } from '../land/targets.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
-import { type Kind, carrierWith, formTaskForce, keptBack, stockOf } from './convoy.ts'
+import { carrierWith, formTaskForce, keptBack, stockOf } from './convoy.ts'
 import { classOf, rangeNmi } from './fuel.ts'
+import { type Kind, LOAD_LEAST, roomAhead } from './roomAhead.ts'
 import { type Way, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 import { homeUse, outputOf, roomOf, suppliesRoom } from './supply.ts'
 import { loadOf, readyAgain } from './turning.ts'
@@ -23,8 +24,6 @@ import { loadOf, readyAgain } from './turning.ts'
 const NEAR_SEA_NMI = 1000
 /** Fewer ships than its navy sails together wait for a cargo to fill more, but not once this many days of a port's output lie there. */
 const WAITS_DAYS = 20
-/** A ship isn't sent for less than this share of what she carries. */
-const LOAD_LEAST = 0.75
 /** About what its ships make, for whether a storm is met: none sails into one. */
 const TRADE_KNOTS = 10
 /** No voyage is further than this. */
@@ -146,12 +145,14 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
       if (!to || free <= 0) break
       const near = to.off < NEAR_SEA_NMI
       const lying = pick(world, source.base, kind, near)
-      const loads = lying ? Math.floor(source.load / lying.load + 1 - LOAD_LEAST) : 0
+      // No more than there will be room for as they come in.
+      const load = Math.min(source.load, roomAhead(state, world, to.home.base, kind, to.home.have - stockOf(to.home.base, kind), to.off / TRADE_KNOTS / 24))
+      const loads = lying ? Math.floor(load / lying.load + 1 - LOAD_LEAST) : 0
       const ships = lying ? Math.min(lying.count, most, loads, Math.max(1, Math.floor(free / lying.load))) : 0
       if (lying && ships > 0 && (ships >= least || source.load >= source.output * WAITS_DAYS)) {
         const way = wayTo(source, to.home)
         if (!way) break
-        const tons = Math.min(source.load, ships * lying.load)
+        const tons = Math.min(load, ships * lying.load)
         const taskForce = sail(source, way, lying.classId, ships, `${short(source.record)} to ${short(to.home.record)}`, tons)
         if (!taskForce) break
         taskForce.convoy = { from: source.base.id, to: to.home.base.id, trade: 'cargo' }
