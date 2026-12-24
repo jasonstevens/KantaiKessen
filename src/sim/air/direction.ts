@@ -1,5 +1,5 @@
 import { timeOfDate } from '../data/check.ts'
-import { tell } from '../detect/messages.ts'
+import { type Message, tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
@@ -108,6 +108,20 @@ export function inPlainSight(state: SimState, world: World, watcher: Watcher, fl
   return state.flights.some(patrol => patrol.side === watcher.side && patrol.mission === 'cap' && patrol.phase === 'onStation' && distanceNmi(patrol.position, watcher.position) < 5 && levels.some(level => seesLevel(stationOf(state, world, patrol), level.altitudeFt)))
 }
 
+/** A raid whose course is within this many degrees of its watcher is taken to be coming there. */
+const COMING_HERE_DEGREES = 30
+
+/**
+ * What the watch can say of a raid as it finds it: where it is, when it would be overhead at the speed it is plotted at
+ * (to ten knots), if it is coming that way, and the fighters on station there. Nothing of where it was sent.
+ */
+function raidReport(state: SimState, watcher: Watcher, flight: Flight, nmi: number, bearing: number): NonNullable<Message['raid']> {
+  const off = Math.abs(((bearing + 180 - flight.heading + 540) % 360) - 180)
+  const knots = Math.max(10, Math.round(flight.knots / 10) * 10)
+  const fighters = state.flights.reduce((sum, patrol) => sum + (patrol.side === watcher.side && patrol.mission === 'cap' && patrol.phase === 'onStation' && distanceNmi(patrol.position, watcher.position) <= SHARED_PLOT_NMI ? flightCount(patrol) : 0), 0)
+  return { nmi: Math.round(nmi), bearing: Math.round(bearing) % 360, ...(off <= COMING_HERE_DEGREES && { overheadAt: state.time + Math.round(((nmi / knots) * 3600) / 60) * 60 }), fighters }
+}
+
 /** A raid heading within this many degrees of a force, no further off than this, may be coming for it; one this near may whatever its heading. */
 const COMING_FOR_DEGREES = 15
 const COMING_FOR_NMI = 150
@@ -138,5 +152,5 @@ export function foundBy(state: SimState, watcher: Watcher, flight: Flight, onRad
   const bearing = bearingDegrees(watcher.position, flight.position)
   const where = { position: { ...flight.position }, aircraft: about, by: onRadar && nmi > SIGHT_AIRCRAFT_NMI ? 'radar' as const : 'visual' as const, detail: nmi < 1 ? 'overhead' : `${Math.round(nmi)} nautical miles off, bearing ${String(Math.round(bearing)).padStart(3, '0')}°`, ...(watcher.taskForceId !== undefined && { taskForceId: watcher.taskForceId, taskForceName: watcher.taskForceName as string }), ...(watcher.baseId !== undefined && { baseId: watcher.baseId }) }
   const raid = flight.armed && flight.phase !== 'returning'
-  tell(state, { side: watcher.side, kind: raid ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where, ...(raid && nmi < 1 && { alertKind: 'airRaidOverhead' }), ...(raid && comingForPlayer(state, watcher.side, flight) && { staff: false }) })
+  tell(state, { side: watcher.side, kind: raid ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where, ...(raid && (nmi < 1 ? { alertKind: 'airRaidOverhead' as const } : { raid: raidReport(state, watcher, flight, nmi, bearing) })), ...(raid && comingForPlayer(state, watcher.side, flight) && { staff: false }) })
 }

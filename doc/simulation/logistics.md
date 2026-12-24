@@ -131,9 +131,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   (`menIn` in `supply.ts`). So a destroyer sunk in company with transports that had room for everyone drowns none of
   the troops, and a transport takes her whole share. Before 24 December 2026 every ship's possible room counted alike.
 - **Stores there is no room for** stay in the ships of a force landing them over a beach or lying off to unload, and its
-  side is told; a staff convoy goes home with them. A force that goes into the port has all of its stores worked at the
-  port's rate: what is over the room lies in the ships there and is counted with the base's. They used to vanish. Oil
-  beyond a base's tanks still does.
+  side is told; a staff convoy goes home with them. So does oil beyond a base's tanks (24 December 2026). A force that goes into the port has all of its stores worked at the
+  port's rate: what is over the room lies in the ships there and is counted with the base's. They used to vanish.
 - What a force is about goes with the ships it is about when it is divided (`divideWork` in `convoy.ts`): a tow with
   its two ships, a disabled ship's question or order with her. A tow whose ships are parted is cast off, and a
   question about a ship running dry is dropped and put afresh. Tows go over when a force joins another.
@@ -166,6 +165,15 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   - The most escorts a convoy has, and whether its navy keeps off waters where ships were lost, is the navy's practice
     of the day (`src/data/shippingPractice/`): one, and no, for Japan until 15 November 1943. The user agreed to that on
     22 December 2026. Every other number here is judgement (Claude's calls).
+- **Room at the far end (24 December 2026, `roomAhead.ts`).** A staff convoy, and a sailing of the home trade, is loaded
+  with no more than there will be room for as it gets there: the base's room, less what it holds and what is at sea for
+  it (convoys, and forces unloading, landing or sent there by the staff), and more by what it uses on the way. What
+  ships in port will draw nobody can tell, so none is reckoned on.
+  - Its ships are the biggest that the load fills, or, for a load that fills none, the smallest that carries it. Those
+    built to carry men are left for them, and one that can't steam the way isn't sent, while another lies there. A ship
+    more isn't sent for less than three quarters of what she carries. The way is reckoned at 11 knots (judgement, both).
+  - Before, the biggest ships lying there went full, whatever the base could take: 5,952 tons stayed aboard one
+    for Umnak.
 - **Convoys and fuel (13 December 2026).** A convoy's escorts are taken only if they can steam the way with a fifth over, or there and back where the destination has less than 2,000
   tons of oil. A convoy that has unloaded at a base with oil fuels there (300 tons an hour a ship) before it turns
   back. An oil convoy slows to 14 knots to fuel an escort below 70% from its cargo, and takes up its speed again

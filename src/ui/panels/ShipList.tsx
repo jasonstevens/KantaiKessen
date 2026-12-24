@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, TaskForceView } from '../../sim/view.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
-import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
+import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER, classOf } from '../labels.ts'
 import { tip, whyTip } from '../help/tip.ts'
 
 interface ShipListProps {
@@ -194,7 +194,7 @@ export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRe
                     ) : (
                       <span className="ship-name">{name}</span>
                     )}
-                    <span className="ship-class">{ship.className} class{ship.berth && ` · berth ${ship.berth.name}`}</span>
+                    <span className="ship-class">{classOf(ship.className)}{ship.berth && ` · berth ${ship.berth.name}`}</span>
                     <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'} {...tip(`${Math.round(ship.fuelTons).toLocaleString('en-GB')} of ${ship.fuelCapacityTons.toLocaleString('en-GB')} tons of fuel`)}>
                       {percent}%
                     </span>

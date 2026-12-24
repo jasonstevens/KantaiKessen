@@ -12,9 +12,10 @@ import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
 import { type AlertSettings, alertAction, defaultAlertSettings } from './alerts.ts'
 import { autosaveDue } from './autosave.ts'
+import { firstOfRaid } from './raids.ts'
 import { type Answer, COMPRESSIONS, type FromWorker, type ToWorker, type WhatIfChoice } from './protocol.ts'
 import { OTHER_VERSION, SaveFileError, checkWar, readSaveFile, saveFileName, writeSaveFile } from './saveFile.ts'
-import { type SavedWar, addSave, fileTitle, openDatabase, readSave, storageReason, writeAutosave, writeSave } from './saves.ts'
+import { type AsLeft, type ChartPlace, type SavedWar, addSave, fileTitle, openDatabase, readSave, storageReason, writeAutosave, writeSave } from './saves.ts'
 import { WAR_STOPPED, stopOnError } from './stopOnError.ts'
 
 /** The what-ifs a war can be started with, in name order, each with its ships in the order they arrive. */
@@ -36,19 +37,23 @@ export function whatIfChoices(data: GameData): WhatIfChoice[] {
 const FRAME_MS = 100
 /** No frame runs more ticks than this, so a stalled tab doesn't freeze catching up. */
 const MAX_TICKS_PER_FRAME = 2000
+/** The clock's speed as a war opens: a minute a second. */
+const OPENING_SPEED = 60
 
 let world: World | undefined
 let state: SimState | undefined
 let side: Side = 'allies'
 let paused = true
 /** The speed the player chose. An alert never changes it: what it does to the clock is kept apart, in `paused` and `slowed`. */
-let chosen = 60
+let chosen = OPENING_SPEED
 /** An alert has slowed the clock to real time. */
 let slowed = false
 /** The most the clock runs at while a strike is watched. */
 let limit = Infinity
 /** The clock has run since this war was begun or loaded. */
 let hasRun = false
+/** Where the player has the chart, as the page last told of it. */
+let chart: ChartPlace | undefined
 /** Seconds of the war owed but not yet a whole tick. */
 let owedSeconds = 0
 let lastFrame = performance.now()
@@ -83,8 +88,13 @@ function start(): void {
   hasRun = true
 }
 
-/** Another war is in place: stopped, not yet run, with nothing left over it from the last one's alerts. */
-function opened(): void {
+/**
+ * Another war is in place: stopped, not yet run, with nothing left over it from the last one's alerts. The speed chosen and
+ * the chart are as a save was left, or a new war's: a speed the last war was run at is not this one's.
+ */
+function opened(left: AsLeft | undefined): void {
+  chosen = left?.compression !== undefined && COMPRESSIONS.includes(left.compression) ? left.compression : OPENING_SPEED
+  chart = left?.chart
   paused = true
   slowed = false
   limit = Infinity
@@ -108,8 +118,11 @@ function run(): void {
     if ((state.messages.at(-1)?.id ?? 0) === known) continue
     for (const message of state.messages) {
       if (message.id <= known || message.side !== side) continue
-      const action = alertAction(alertSettings, message)
-      if (action === 'log') continue
+      const own = alertAction(alertSettings, message)
+      if (own === 'log') continue
+      // A raid's groups are one event: the first of them has stopped or slowed the clock, and the rest only join its card.
+      const first = firstOfRaid(message, state.messages)
+      const action = first && ['pause', 'slow'].includes(alertAction(alertSettings, first)) ? 'show' : own
       alerts.push({ message: messageView(world, message), action })
       if (action === 'pause') paused = true
       if (action === 'slow') slowed = true
@@ -130,10 +143,13 @@ function settled(): void {
   since = { warTime: state?.time ?? 0, at: performance.now() }
 }
 
+/** How the player has the chart and the clock, for a save. */
+const leftNow = (): AsLeft => ({ chart, compression: chosen })
+
 /** Saves the war on its own account, unless it stopped on an error: its autosaves are from before it. A failure is told once, stops nothing, and leaves the earlier saves as they were. */
 async function autosave(): Promise<void> {
   if (!state || !changed || !autosaveOn || guard.stopped) return
-  const war: SavedWar = { state, side, of: warName }
+  const war: SavedWar = { state, side, of: warName, asLeft: leftNow() }
   // Now, not once it is written, so what happens meanwhile still counts as a change.
   settled()
   try {
@@ -150,7 +166,7 @@ async function autosave(): Promise<void> {
 function warNow(): SavedWar {
   if (!state) throw new Error('There is no war in progress.')
   if (guard.stopped) throw new Error(WAR_STOPPED)
-  return { state, side }
+  return { state, side, asLeft: leftNow() }
 }
 
 /** Carries out a request and answers it. */
@@ -201,7 +217,7 @@ async function load(name: string): Promise<undefined> {
   state = save.state
   side = save.summary.side
   warName = save.summary.autosave ? save.summary.autosave.of : name
-  opened()
+  opened(save.summary.asLeft)
   settled()
   postView()
 }
@@ -261,6 +277,9 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       autosaveOn = message.on
       toldFailed = false
       return
+    case 'chart':
+      chart = message.place
+      return
     case 'command': {
       if (!state || !world) return
       const war = { state, world }
@@ -312,7 +331,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       side = message.side
       state.human = side
       warName = undefined
-      opened()
+      opened(undefined)
       settled()
       break
     }

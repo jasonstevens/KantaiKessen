@@ -1,5 +1,6 @@
 import type { MessageView } from '../../sim/view.ts'
 import { type AlertAction, alertKindOf } from '../../worker/alerts.ts'
+import { sameRaid } from '../../worker/raids.ts'
 
 /** What the player is being told of: one event on one card, until it is dismissed or leaves (`doc/interface.md`, "The clock and alerts"). */
 export interface Alert {
@@ -51,6 +52,12 @@ export function cardKey(message: MessageView): string {
   }
 }
 
+/** Whether a card is about a raid one of whose groups this message is, or tells what one of them did. */
+function ofRaid(alert: Alert, message: MessageView): boolean {
+  if (!alert.key.startsWith('raid:')) return false
+  return alert.messages.some(each => each.flightId === message.flightId) || sameRaid(alert.messages[0], message)
+}
+
 /** The stack with what has just been told: later news of what a card is about takes its words and keeps its place. */
 export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
   let next = [...alerts]
@@ -59,14 +66,17 @@ export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
     const key = cardKey(message)
     // A ship that has sunk has no question left to answer.
     if (message.kind === 'shipSunk') next = next.filter(alert => alert.key !== `question:${message.shipId}`)
-    const at = next.findIndex(alert => alert.key === key)
+    const raid = key.startsWith('raid:')
+    const at = next.findIndex(alert => (raid ? ofRaid(alert, message) : alert.key === key))
     const old = next[at]
     if (!old) {
       next.push({ key, messages: [message], stopped: stops, holding: stops })
       continue
     }
-    const together = message.kind.startsWith('contact')
-    next[at] = { key, messages: together ? [...old.messages, message] : [message], stopped: old.stopped || stops, holding: old.holding || stops }
+    // A raid's card has each of its groups once, by the latest told of it.
+    const kept = raid ? old.messages.filter(each => each.flightId !== message.flightId) : message.kind.startsWith('contact') ? old.messages : []
+    const [first, ...others] = [...kept, message]
+    next[at] = { key: old.key, messages: [first, ...others], stopped: old.stopped || stops, holding: old.holding || stops }
   }
   while (next.length > KEPT) {
     const news = next.findIndex(alert => !alert.stopped)

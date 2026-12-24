@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { MessageView } from '../../sim/view.ts'
+import { linesOf } from '../intel/describe.ts'
 import type { AlertAction } from '../../worker/alerts.ts'
 import { type Alert, KEPT, NEWS_SECONDS, SHOWN, aged, cardKey, latestOf, letGo, shownOf, withTold } from './alertStack.ts'
 
@@ -14,6 +15,29 @@ describe('one event, one card', () => {
     alerts = tell(alerts, 'show', message({ kind: 'airAttack', flightId: 7, taskForceId: 3 }))
     expect(alerts).toHaveLength(2)
     expect(alerts[0]!.messages.map(each => each.kind)).toEqual(['airAttack'])
+  })
+
+  describe('of a raid in groups', () => {
+    const group = (flightId: number, bearing: number, given: Partial<MessageView> = {}): MessageView => message({ kind: 'airRaidDetected', flightId, taskForceId: 3, taskForceName: 'Task Force 16', by: 'radar', aircraft: 23, raid: { nmi: 60 + flightId, bearing, fighters: 0 }, ...given })
+    const texts = (alert: Alert | undefined): string[] => linesOf(alert?.messages ?? []).map(line => line.text)
+
+    it('is one card for those found in one minute by one force on about one bearing, across north too', () => {
+      const alerts = tell([], 'pause', group(1, 241), group(2, 243), group(3, 243))
+      expect(alerts).toHaveLength(1)
+      expect(texts(alerts[0])).toEqual(['Air raid coming in: about 69 aircraft in 3 groups, 61 nmi off, bearing 241°, found by radar from Task Force 16. No fighters aloft to meet them.'])
+      expect(tell([], 'pause', group(1, 355), group(2, 5))).toHaveLength(1)
+    })
+
+    it('is another card from another quarter, another minute or another force', () => {
+      expect(tell([], 'pause', group(1, 241), group(2, 257), group(3, 241, { time: 1100 }), group(4, 241, { taskForceId: 4 }))).toHaveLength(4)
+    })
+
+    it('has a line for what each group has done, and one for those still coming', () => {
+      let alerts = tell([], 'pause', group(1, 241), group(2, 243), group(3, 243))
+      alerts = tell(alerts, 'show', message({ kind: 'airAttack', flightId: 2, taskForceId: 3, taskForceName: 'Task Force 16', detail: '23 aircraft.' }))
+      expect(alerts).toHaveLength(1)
+      expect(texts(alerts[0])).toEqual(['Task Force 16 attacked from the air by 23 aircraft.', 'About 46 more aircraft in 2 groups were found with them.'])
+    })
   })
 
   it('tells a ship\'s hits, crippling and loss on one, and two ships\' on two', () => {

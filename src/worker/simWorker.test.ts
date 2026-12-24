@@ -9,7 +9,7 @@ import type { SavedWar } from './saves.ts'
  * progress is kept before another replaces it. The simulation and the browser's storage are stood in for.
  */
 const sim = vi.hoisted(() => ({ advance: vi.fn(), applyCommand: vi.fn(), buildView: vi.fn(), createWar: vi.fn() }))
-const store = vi.hoisted(() => ({ order: [] as string[], autosaves: [] as unknown[], read: vi.fn() }))
+const store = vi.hoisted(() => ({ order: [] as string[], autosaves: [] as unknown[], left: [] as unknown[], read: vi.fn() }))
 
 vi.mock('../data/bundle.ts', () => ({ bundledData: () => ({ scenarios: {}, whatIfs: {}, ships: {} }) }))
 vi.mock('../sim/world/landMask.ts', () => ({ createLandMask: (mask: Uint8Array) => {
@@ -31,6 +31,7 @@ vi.mock('./saves.ts', () => ({
   writeAutosave: (war: SavedWar) => {
     store.order.push('autosave')
     store.autosaves.push(war.state)
+    store.left.push(war.asLeft)
     return Promise.resolve()
   },
   writeSave: () => Promise.resolve(),
@@ -60,6 +61,7 @@ beforeEach(async () => {
   posted.length = 0
   store.order.length = 0
   store.autosaves.length = 0
+  store.left.length = 0
   sim.advance.mockReset().mockImplementation((state: SimState) => {
     state.time += 60
   })
@@ -194,6 +196,49 @@ describe('the war in progress', () => {
   })
 })
 
+describe('how the player left the chart and the clock', () => {
+  const place = { lat: -9, lon: 160, scale: 120, globe: true }
+
+  it('is kept with a save, outside the war', () => {
+    start()
+    send({ type: 'chart', place })
+    send({ type: 'time', compression: 3600 })
+    order()
+    send({ type: 'autosave' })
+    expect(store.left).toEqual([{ chart: place, compression: 3600 }])
+  })
+
+  it('keeps the speed chosen, not the one a watched strike holds it to', () => {
+    start()
+    send({ type: 'time', compression: 3600 })
+    send({ type: 'time', limit: 10 })
+    order()
+    send({ type: 'autosave' })
+    expect(store.left.at(-1)).toMatchObject({ compression: 3600 })
+  })
+
+  it('is what a loaded war opens at, stopped, and is not carried to a new one', async () => {
+    start()
+    send({ type: 'time', compression: 14400 })
+    store.read.mockResolvedValue({ summary: { name: 'Off Sydney', side: 'japan', asLeft: { chart: place, compression: 600 } }, state: createState(2, 0) })
+    send({ type: 'load', requestId: 7, name: 'Off Sydney' })
+    await settle()
+    expect(of('view').at(-1)).toMatchObject({ clock: { paused: true, chosen: 600, speed: 600, resumesAt: 600 } })
+    start(3)
+    expect(of('view').at(-1)).toMatchObject({ clock: { paused: true, chosen: 60 } })
+    order()
+    send({ type: 'autosave' })
+    expect(store.left.at(-1)).toEqual({ chart: undefined, compression: 60 })
+  })
+
+  it('is a minute a second for a save that did not keep it', async () => {
+    start()
+    send({ type: 'time', compression: 14400 })
+    await load(createState(2, 0))
+    expect(of('view').at(-1)).toMatchObject({ clock: { paused: true, chosen: 60 } })
+  })
+})
+
 describe('the clock', () => {
   const clock = () => of('view').at(-1)!.clock
   /** The next tick tells of these, and those after it of nothing. */
@@ -229,6 +274,29 @@ describe('the clock', () => {
     send({ type: 'time', paused: false })
     await run()
     expect(clock()).toMatchObject({ paused: false, speed: HOUR })
+  })
+
+  it('is stopped once by a raid in groups found in one minute, on one tick or two, and again by another raid', async () => {
+    const raids = (...bearings: number[]): void => {
+      sim.advance.mockImplementationOnce((state: SimState) => {
+        state.time += 10
+        for (const bearing of bearings) state.messages.push({ id: state.nextId++, time: state.time, side: 'allies', kind: 'airRaidDetected', taskForceId: 3, raid: { nmi: 60, bearing, fighters: 0 } })
+      })
+    }
+    raids(241, 243)
+    await run()
+    expect(clock().paused).toBe(true)
+    expect(of('alerts')[0]!.alerts.map(alert => alert.action)).toEqual(['pause', 'show'])
+    send({ type: 'time', paused: false })
+    raids(245)
+    await run()
+    expect(clock().paused).toBe(false)
+    sim.advance.mockImplementationOnce((state: SimState) => {
+      state.time += 60
+    })
+    raids(245)
+    await run()
+    expect(clock().paused).toBe(true)
   })
 
   it('slowed by an alert runs at real time, still with the speed chosen, and goes back to it when it is started again', async () => {
@@ -295,9 +363,9 @@ describe('the clock', () => {
       await run()
       expect(clock()).toMatchObject({ slowed: true, hasRun: true })
       await open()
-      expect(clock()).toMatchObject({ paused: true, slowed: false, hasRun: false, chosen: HOUR, resumesAt: HOUR })
+      expect(clock()).toMatchObject({ paused: true, slowed: false, hasRun: false, chosen: 60, resumesAt: 60 })
       send({ type: 'time', paused: false })
-      expect(clock()).toMatchObject({ hasRun: true, speed: HOUR })
+      expect(clock()).toMatchObject({ hasRun: true, speed: 60 })
     }
   })
 })
