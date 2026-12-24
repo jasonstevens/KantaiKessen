@@ -12,7 +12,7 @@ import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse, vacated } from './estimate.ts'
 import { DAY_DANGER_NMI, riskOrderFor, typesOfShips } from './risk.ts'
 import { RUN_SHIPS } from './runs.ts'
-import { carrierPracticeFor, screenFor } from './massing.ts'
+import { carrierPracticeFor, flyingFrom, screenFor } from './massing.ts'
 import { COVER_FROM_NMI, SCREENED, SCREEN_MOST, SCREEN_WANTED, basesNear, fitShips, nameOf, order, outfit, sail, sparing, weighPassage } from './theatre.ts'
 
 /**
@@ -27,6 +27,11 @@ const STATION_ODDS = 1
 const HEAVY_OIL_TONS = 30_000
 const HEAVIES_TOGETHER = 2
 const GATHER_CRUISERS = 4
+/** Escort carriers wanted near a landing that waits for cover (a division of them), how far off is near, and how close is too near to it. Judgement. */
+const ESCORT_CARRIERS = 4
+const ESCORTS_FROM_NMI = 1500
+const CLEAR_OF_IT_NMI = 300
+const ESCORT_CARRIER_KNOTS = 15
 const LEAST_CRUISERS = 2
 const LEAST_DESTROYERS = 4
 const MOST_CRUISERS = 8
@@ -293,12 +298,53 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
       chosen.push(ship)
     }
     if (chosen.length === 0) continue
-    const { ships, loading } = outfit(world, from, fit, chosen, nmi)
+    // One way: `outfit` reckons on a passage out and back.
+    const { ships, loading } = outfit(world, from, fit, chosen, nmi / 2)
     if (!ships.some(ship => chosen.includes(ship)) || !mayMove(state, world, side, from, record.position, ships, 18)) continue
     const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.id)} heavy force`, loading)
     if (typeof force === 'string') continue
     order(state, world, force, { kind: 'retire', base: port.id }, `The staff has sent heavy ships from ${nameOf(world, from.id)} to ${nameOf(world, port.id)}, to cover a landing on ${nameOf(world, target.id)}.`)
     sail(state, world, force, record.position, from.id, 18)
+    return
+  }
+}
+
+/**
+ * A landing held for want of cover from the air: escort carriers are brought up from the rear to the port nearest its target that carriers
+ * would go to it from, out of his aircraft's reach, until so many lie by it. They have no other place at the front: `carriers.ts` moves the
+ * fleet's.
+ */
+export function gatherEscortCarriers(state: SimState, world: World, side: Side, target: BaseState): void {
+  const { data } = world
+  const at = data.bases[target.id]?.position
+  if (!at) return
+  const flies = flyingFrom(state, side)
+  const near = basesNear(state, world, side, at)
+  const lying = (base: BaseState): { ship: ShipState; type: ShipType }[] => fitShips(state, data, base.id, side).filter(each => each.type === 'escortCarrier' && flies.has(each.ship.id))
+  if (near.reduce((sum, { base, nmi }) => sum + (nmi <= ESCORTS_FROM_NMI ? lying(base).length : 0), 0) >= ESCORT_CARRIERS) return
+  const port = near.find(({ base, nmi }) => {
+    const record = data.bases[base.id]
+    return nmi <= ESCORTS_FROM_NMI && nmi >= CLEAR_OF_IT_NMI && record !== undefined && portNow(data, base, state.time) !== 'anchorage' && !foughtFor(base) && base.oilTons >= STATION_OIL_TONS && !vacated(state, side, base.id) && !underAir(state, world, side, record.position)
+  })?.base
+  const record = port && data.bases[port.id]
+  if (!port || !record) return
+  const bound = (ids: readonly string[]): boolean => ids.some(id => classOf(data, id)?.type === 'escortCarrier')
+  if (state.taskForces.some(each => each.side === side && each.mission?.kind === 'retire' && each.mission.base === port.id && bound(each.shipIds))) return
+  const navy = holderNavy(record, state.time)
+  for (const { base: from, nmi } of basesNear(state, world, side, record.position)) {
+    // Those already near enough stay where they are.
+    if (from === port || near.some(each => each.base === from && each.nmi <= ESCORTS_FROM_NMI)) continue
+    const chosen = lying(from).filter(({ ship }) => {
+      const own = data.ships[ship.id]?.navy
+      return own !== undefined && (navy === undefined || PORTS_OF[own].includes(navy))
+    }).slice(0, ESCORT_CARRIERS).map(each => each.ship)
+    if (chosen.length === 0) continue
+    const { ships, loading } = outfit(world, from, fitShips(state, data, from.id, side), chosen, nmi / 2)
+    if (!ships.some(ship => chosen.includes(ship)) || !mayMove(state, world, side, from, record.position, ships, ESCORT_CARRIER_KNOTS)) continue
+    const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.id)} escort carrier force`, loading)
+    if (typeof force === 'string') continue
+    order(state, world, force, { kind: 'retire', base: port.id }, `The staff has sent escort carriers from ${nameOf(world, from.id)} to ${nameOf(world, port.id)}, to cover a landing on ${nameOf(world, target.id)}.`)
+    sail(state, world, force, record.position, from.id, ESCORT_CARRIER_KNOTS)
     return
   }
 }

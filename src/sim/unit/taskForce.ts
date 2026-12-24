@@ -88,8 +88,8 @@ export type Mission =
   | { kind: 'bombard'; base: string; home: string; arrive: number; fired?: true; sailed?: number }
   /** Warships lying off a base by night to meet what comes, on the bearing it is expected from; `sailed` is what the force was worth at the start. */
   | { kind: 'barrier'; base: string; home: string; until: number; bearing?: number; sailed?: number }
-  /** `timed`: the staff is timing its approach to arrive by night or by day, as its admiral inclines (`doc/admirals.md`). */
-  | { kind: 'cover'; base: string; home: string; until: number; timed?: 'day' | 'night'; bearing?: number; sailed?: number }
+  /** `timed`: the staff is timing its approach to arrive by night or by day, as its admiral inclines (`doc/admirals.md`); `shelled`: when it last fired on the guns over the beach (`ai/gunfire.ts`). */
+  | { kind: 'cover'; base: string; home: string; until: number; shelled?: number; timed?: 'day' | 'night'; bearing?: number; sailed?: number }
   /** Warships on their way to join a landing force that sailed without any. */
   | { kind: 'escort'; taskForceId: number; home: string }
   /** An oiler sent to a force stopped for want of fuel, and when she sailed. */
@@ -97,8 +97,8 @@ export type Mission =
   /** Carriers after the enemy's: those of a contact, or whatever comes against a base of their side's. */
   | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }
   | { kind: 'intercept'; contactId: number; home: string }
-  /** `dawn`: timed to be there at first light after a bombardment, and turned back where the field isn't believed out. */
-  | { kind: 'invade'; base: string; home: string; dawn?: number }
+  /** `dawn`: timed to be there at first light after a bombardment, and turned back where the field isn't believed out; `gunfire`: it waits until then for a covering force to shell the guns over the beach (`ai/gunfire.ts`). */
+  | { kind: 'invade'; base: string; home: string; dawn?: number; gunfire?: number }
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
   /** `on`: with a landing, the hour it is wanted off the base; until then it waits further out. `looked`: the day it looked into the harbour before striking, and `expected` what the ships there were thought to be worth. */

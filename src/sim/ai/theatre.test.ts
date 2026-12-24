@@ -691,6 +691,22 @@ describe('troopships', () => {
     expect(ferry?.shipIds.filter(id => lying.some(ship => ship.id === id))).toHaveLength(3)
   })
 
+  it('leave a port his aircraft reach by day, though the way out of it is as long under them', () => {
+    const ferries = (fields: SimState['estimates']['allies']['fields']): number => {
+      const state = building()
+      baseOf(state, 'auckland').shipping = {}
+      baseOf(state, 'lae').side = 'allies'
+      baseOf(state, 'lae').shipping = { 'attack-transport': 4 }
+      baseOf(state, 'rabaul').side = 'japan'
+      state.estimates.allies.fields = Object.fromEntries(Object.entries(fields).map(([id, field]) => [id, { ...field, asOf: state.time }]))
+      state.squadrons = []
+      dayOfTheatre(state, world)
+      return state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Nouméa').length
+    }
+    const strikers = { aircraft: 40, asOf: 0, reachNmi: 690 }
+    expect(ferries({ gasmata: { aircraft: 40, asOf: 0, strikers } })).toBe(1)
+  })
+
   it('that are cargo ships carry men between the side\'s own ports, and to no enemy beach', () => {
     const state = building()
     const port = baseOf(state, 'noumea')
