@@ -473,7 +473,7 @@ The rest are Claude's calls:
   battleship or battlecruiser), when it is new, when a contact is first made out as one, and when it is found again after a day; the enemy landing at a base of the
   side's; a cruiser or larger lost or crippled, whoever runs her; a raid coming in on a force or a base's air the player runs;
   out of fuel; aircraft in the air with no deck left; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
-  "Fleet advised to leave"). For the staff's forces only the loss, crippling or hit of a large ship does.
+  "Fleet advised to leave", "Special attack proposed"). For the staff's forces only the loss, crippling or hit of a large ship does, and the first special attack.
 - **Shown:** small enemy forces, the side's own landings, raids already overhead, other ships hit, crippled and sunk, enemy
   ships sunk, bases lost, coast guns, a landing of the player's own at its end, men taken off. **Only logged:** the day's word of a fight
   ashore; a staff convoy's stores that had no room ashore; a contact lost, identified, or found again within a day; aircraft sighted;
@@ -1800,6 +1800,19 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 - **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
   first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
   then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.
+
+## Being told of special attack (25 December 2026)
+
+No new screens: those are mocked up in `mockups/special-attack/` and wait for the user. In the cards, the report and the
+diary there are already, by Claude's calls and in plain figures:
+
+- **The proposal** to a player who is Japan stops the clock, and has a card no other news can take. It has no answers on it until the screens are built.
+- **The first attack that strikes a ship of the player's or falls close to her** stops the clock, whoever runs her, on the raid's own card: "First suicide attack" (`firstSpecialAttack`, `src/worker/alerts.ts`). It happens once in a war. After it these are told as any raid is.
+- **The raid's card** gives how many of the aircraft were suicide aircraft and which ships were struck by how many; the report has the
+  same in "Aircraft" and "Hits", and beside each ship.
+- **The other side's strike** says how many went in, apart from the others lost, and what its escorts claim: "2 hits by special attack". Where none came back it
+  says so and claims nothing.
+- Each side has its own word for it: "special attack" was Japan's, and the ships attacked say "suicide aircraft".
 
 ## Being told what happened (24 December 2026)
 

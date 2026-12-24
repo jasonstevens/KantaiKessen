@@ -619,8 +619,9 @@ them in the code or in `doc/kamikaze-design.md`.
   Ryukyus, the home islands, the Bonins, the Kuriles). No date is read.
 - **Who decides.** The staff's Japan authorises it the same day. A player who is Japan is told of the proposal with its three figures and nothing
   is formed until they answer (`SetSpecialAttack`); refusing costs nothing, and the staff may ask again after 30 days and only for another
-  landing. It can be authorised or withdrawn later. Until the interface has its screens (mocked up in `mockups/special-attack/`) a player gets the
-  message and can't answer it, so nothing is formed for them and the war goes on.
+  landing. `scripts/specialWatch.ts` measures how near a war comes to it, by this rule and by the losses at carriers and at well-escorted forces
+  alone; it changes nothing. It can be authorised or withdrawn later. Until the interface has its screens (mocked up in `mockups/special-attack/`) a player gets the
+  message, which stops the clock, and can't answer it, so nothing is formed for them and the war goes on.
 - **Single flights** (`air/specialStaff.ts`). Its squadrons of new crews are kept for it. A field sends up to five, the oldest type that
   reaches first, with the best fighters it has as escort, a quarter of an hour apart, by day; and no more than two flights a day at a force with no
   carrier or transport known in it. None goes at a force that already has as many bombers on the way to it as it needs

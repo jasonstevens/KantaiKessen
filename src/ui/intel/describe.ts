@@ -305,7 +305,7 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   enemyLanding: 'Enemy landing',
   enemyShipSunk: 'Enemy ship sunk',
   fightAshore: 'The day ashore',
-  firstSpecialAttack: 'First suicide attack on your ships',
+  firstSpecialAttack: 'First suicide attack',
   flightLost: 'Aircraft lost',
   flightOperations: 'Into the wind for flight operations',
   flotillaAttacked: 'Small craft in action',

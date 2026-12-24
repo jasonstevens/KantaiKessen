@@ -757,7 +757,8 @@ what the user decided. Who may do it is data (`src/data/specialAttack/`, Japan's
 - **What each side is told.** The attacker counts what its escorts claim, which is more than struck; with no one left to come home it hears nothing
   (the escorts were there to "report on the results", Wikipedia, "Kamikaze"; off Okinawa 2 flights in 100 have none left).
   The attacked side is told its attackers were suicide aircraft, and the first time that they meant it, and never how
-  Japan stands to it.
+  Japan stands to it. Both sides' reports count them apart (`detect/afterAction.ts`): those who went in are not among the aircraft lost,
+  and an aircraft flown into a ship is not a bomb hit, though it is reckoned as one towards holding her sunk.
 - **The account** (`state.special.ledger`): sorties, expended, returned, struck, close aboard, shot down, claimed, and ships sunk within three
   days of being struck. The war's comparison carries it beside history's (2,550 sorties, 314 struck, 160 close aboard, 46 ships sunk, 3,912
   airmen); no screen shows it yet.
