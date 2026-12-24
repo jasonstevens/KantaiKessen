@@ -47,6 +47,11 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
   the air lets it (`airSightNmi`: a third further than the visibility at the sea's face, so 27 miles on a fair day and 35 on the
   clearest; cloud hides ships from a strike above it, not from a scout below it), reports types wrongly and positions tens of miles out,
   and shadows what it finds for up to 4 hours (`SHADOW_SECONDS`), or until her fuel sends her home.
+  - A base searches all round: its flying boats to 700 miles, and up to four of its bombers to 300. Where no flying boat of the side's is
+    within 700 miles, its long-ranged bombers (a radius of 500 or more) do their work: a quarter of them, four to eight, to 700 miles
+    (24 December 2026). Espiritu Santo's B-17s flew eight searches a day in October 1942, "each of eleven hours' duration", to 800 miles,
+    until no more than a quarter of the effort was asked for (Craven and Cate, vol. IV, ch. 3), and the Navy's Liberators flew
+    700 from Wakde in 1944 (Smith, "The Approach to the Philippines", ch. 15).
 - **Strikes** fly to where the contact should be when they arrive, and hunt round it while fuel allows ("Finding the
   target" below); finding nothing they say so and bring their bombs home. Fighters sent go as escort.
 - **Raid warning:** air search radar (`airRangeNmi` on the set), a base's `airWarning`, or lookouts at 12 miles

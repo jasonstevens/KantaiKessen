@@ -269,8 +269,12 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     squadrons there fly out to the nearest field.
   - The nearest open field within 500 miles of a landing held for want of cover from the air is sent fighters that reach
     the place from there, up to 40.
-  - A harbour behind the front keeps 12 fighters. Squadrons with aircraft out, seaplanes, those aboard ships and those at
+  - A harbour behind the front keeps 12 fighters. Squadrons with aircraft out, floatplanes, those aboard ships and those at
     a base whose aircraft the player has taken stay where they are.
+  - Flying boats follow the war forward (24 December 2026). A seaplane base within 600 miles of the enemy, with none of the side's boats
+    within 350, is sent up to twelve, in one flight, from the nearest base with six or more to spare: a station at the front keeps
+    twelve, and a harbour behind it six. One party starts a day a side. Until then the Catalinas of June 1942 were still at Midway, Pearl
+    Harbor and Dutch Harbor in 1944.
   - An American naval fighter can't ferry the 557 miles from Espiritu Santo to Guadalcanal by this rule, though 24
     of Saratoga's did on 4 September 1942. No aircraft are brought to a field by ship, so a lagoon far out, like Majuro, gets only
     fighters that can fly there.
@@ -408,6 +412,24 @@ in reach, and may land the rest elsewhere. Small runs of men into Lingayen had h
 
 22 December 2026: a base newly taken holds its men for the 120 days too, as `doc/theatre-staff-design.md` (R5) has it.
 What that did to the opening is in `doc/verification.md` ("The theatre staff, step by step").
+
+24 December 2026: garrisons, and what a landing costs (`doc/verification.md`, "Islands that change hands"). The same rules for both sides:
+
+- **A place won is held for as long as it could be lost** (`guardOf`). One the enemy held keeps the men `menToHold` reckons, with no
+  end to it, once he has shown that he comes by sea: he has landed on or taken one of the side's bases within 1,440 miles
+  (`comesBySea`). Japan had 43 men in the Gilberts until the raid on Makin in August 1942, and 1,500 within the month.
+  So Japan's opening is not held back by it, and her islands are garrisoned from the autumn of 1942.
+  - The men reckoned are 3,334 at most, or more where he has lately put more ashore on one of the side's bases near (`hasBrought`).
+  - A relief or a run for a base being fought for may take them, but not from a place itself won in the last 120 days. A landing may not.
+  - A formation the plan has for elsewhere leaves them behind, and goes on with the rest.
+- **It is sent them** (`thinnest`). Each day one garrison sails, for the barest of the places that lack 500 or more, as builders do,
+  and cargo ships with room for men are brought to where they wait (`ferryLift`). Before, nobody was ever sent as a garrison.
+- **A place lost longer ago than 120 days is taken back in strength to keep it, or not at all** (`landOn`). For Vella Lavella
+  Japan's staff wanted two brigades or nothing.
+- **What was lost there counts** (`troopshipsLostNear`). No landing or relief sails to a place where, within 300 miles and 120 days, as many of the
+  side's troopships were sunk as it would sail in, three at the least; each counts for less the older it is.
+- **Under his aircraft, troopships have an escort or stay in port.** Aircraft hold the day from twelve up, as in "Weighing".
+- **Cover is one fighter for each two of his aircraft in reach**, not each four (`COVER_FOR_EACH` in `risk.ts`).
 
 ### Overland
 

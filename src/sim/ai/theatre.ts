@@ -465,7 +465,7 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
   if (keepsItsMen(state, base, kind)) return undefined
   // An enemy with a road to it is not to find it stripped by the ships.
   const bound = state.bases.find(each => each.id === target)
-  const fight = bound !== undefined && (foughtFor(bound) || (bound.side !== base.side && lately(state, bound.lostAt?.[base.side])))
+  const fight = bound !== undefined && bound.side === base.side && foughtFor(bound)
   const keep = Math.max(keptAt(state, world, base, fight), Math.min(all, threatByRoad(state, world, base.side, base) / MEN_FOR_EACH_OVERDUE))
   const guard = Math.min(all, guardOf(state, world, base, fight))
   // The fewest formations that are enough: the smallest that covers what is still wanted, else the largest and on.
@@ -1225,7 +1225,7 @@ function wantsBuilders(state: SimState, world: World, base: BaseState): boolean 
   return (port || (work !== undefined && work <= soon)) && !foughtFor(base) && menOf(base.garrison) < BUILDERS
 }
 
-/** The men the staff leaves at a base: some at a port or a place that is to be one, none at any other anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. `fight`: for a base being fought for, or lately lost. */
+/** The men the staff leaves at a base: some at a port or a place that is to be one, none at any other anchorage, but always those building a field there or due to begin, and those hunting the enemy inland. `fight`: for one of the side's own being fought for. */
 export function keptAt(state: SimState, world: World, base: BaseState, fight = false): number {
   const record = world.data.bases[base.id]
   const men = menOf(base.garrison)
@@ -1262,7 +1262,8 @@ const guards = new WeakMap<SimState, { time: SimTime; men: Map<string, number> }
 
 /**
  * The men a place won from the enemy is held with against his coming back (`menToHold`), once he has shown that he comes. None are
- * kept from a fight in hand, but at a place itself taken lately.
+ * kept from a base of the side's being fought for, but at a place itself taken lately. A counter-landing has none of them: the garrisons
+ * sent to the Solomons had gone on from there to Guadalcanal, 28,000 men at once.
  */
 export function guardOf(state: SimState, world: World, base: BaseState, fight = false): number {
   if (base.lostAt?.[base.side === 'japan' ? 'allies' : 'japan'] === undefined || (fight && !lately(state, base.taken))) return 0
