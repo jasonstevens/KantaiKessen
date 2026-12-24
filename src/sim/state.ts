@@ -598,6 +598,8 @@ export interface SimState {
   airUnitsIn?: string[]
   flights: Flight[]
   airOrders: AirOrder[]
+  /** Where the enemy's fighters have lately cut up a side's strikes and raids, and when (`air/effort.ts`). */
+  cutUp?: { side: Side; position: Position; time: SimTime }[]
   /** The local day on which each home last flew its morning search or its raid, by its key. */
   airDays: Record<string, number>
   log: LoggedCommand[]

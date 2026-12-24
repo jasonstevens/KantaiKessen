@@ -71,6 +71,22 @@ describe('what the staff sends at ships', () => {
     airStaff(state, world)
     expect(sent(state, 'g4m1')).toBeGreaterThan(9)
   })
+
+  it('goes only with a fighter to each bomber where fighters have lately cut one up, and not at all without', () => {
+    const cutUp = (fighters: boolean, days = 1): number[] => {
+      const { state, contact } = setup({ destroyer: 1 }, ['tenedos'])
+      state.cutUp = [{ side: 'japan', position: { ...contact.position }, time: state.time - days * DAY }]
+      if (!fighters) state.squadrons = state.squadrons.filter(each => each.aircraft !== 'a6m2')
+      airStaff(state, world)
+      return [sent(state, 'g4m1'), sent(state, 'a6m2')]
+    }
+    const [bombers, fighters] = cutUp(true) as [number, number]
+    expect(bombers).toBe(9)
+    expect(fighters).toBeGreaterThanOrEqual(bombers)
+    expect(cutUp(false)).toEqual([0, 0])
+    // It is forgotten in time.
+    expect(cutUp(false, 30)[0]).toBe(9)
+  })
 })
 
 describe('a field\'s bombers', () => {

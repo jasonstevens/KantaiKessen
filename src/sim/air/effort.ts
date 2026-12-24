@@ -6,7 +6,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { COUNTS_SHARE } from './attack.ts'
 import { hasCarriers } from './flights.ts'
-import { type Ready, squadronOf } from './squadrons.ts'
+import { type Ready, flightCount, squadronOf } from './squadrons.ts'
 import type { Flight, Squadron } from './types.ts'
 
 /**
@@ -101,13 +101,38 @@ const FIELD_COVERS_NMI = 200
 
 /** What a strike on a reported force is held to: the bombers it still needs, and the fighters to go with each. */
 export interface StrikeLimits {
+  /** Whether it goes only with a fighter to each bomber: the enemy's fighters have cut one up there. */
+  escorted?: boolean
   strikers: number
   escortsEach: number
 }
 
 export function limitsFor(state: SimState, world: World, side: Side, contact: Contact, worthOf: Record<ShipType, number>, enemyFields: readonly Position[], byCarrier: boolean): StrikeLimits {
   const met = hasCarriers(contact.estimate) || enemyFields.some(field => distanceNmi(field, contact.position) < FIELD_COVERS_NMI)
-  return { strikers: Math.max(0, strikersFor(contact, worthOf, byCarrier) - strikersSent(state, world, side, contact.taskForceId)), escortsEach: met ? ESCORTS_EACH_MET : ESCORTS_EACH }
+  return {
+    strikers: Math.max(0, strikersFor(contact, worthOf, byCarrier) - strikersSent(state, world, side, contact.taskForceId)),
+    escortsEach: met ? ESCORTS_EACH_MET : ESCORTS_EACH,
+    // Carriers are worth going for with what there is, and a carrier's strike has no other day.
+    ...(!byCarrier && !hasCarriers(contact.estimate) && wasCutUp(state, side, contact.position) && { escorted: true }),
+  }
+}
+
+/** A strike that lost this share of its aircraft to fighters was cut up, and its staff sends no more bombers near there without fighters for so many days (judgement, all three). */
+const CUT_UP_SHARE = 1 / 3
+const CUT_UP_NMI = 100
+const CUT_UP_DAYS = 14
+
+/** A strike or a raid has been met over a place: if the fighters cut it up, its side knows of it. */
+export function noteCutUp(state: SimState, flight: Flight, over: Position): void {
+  const lost = flight.met?.raidLost ?? 0
+  if (lost === 0 || lost < (flightCount(flight) + lost) * CUT_UP_SHARE) return
+  const since = state.time - CUT_UP_DAYS * 86400
+  state.cutUp = [...(state.cutUp ?? []).filter(each => each.time >= since && !(each.side === flight.side && distanceNmi(each.position, over) < CUT_UP_NMI / 4)), { side: flight.side, position: { ...over }, time: state.time }]
+}
+
+/** Whether a side's strikes have lately been cut up by fighters near a place. */
+export function wasCutUp(state: SimState, side: Side, at: Position): boolean {
+  return (state.cutUp ?? []).some(each => each.side === side && state.time - each.time < CUT_UP_DAYS * 86400 && distanceNmi(each.position, at) < CUT_UP_NMI)
 }
 
 /** The sorties a rested bomber has in hand: Japan's went out on four days of eight in its great effort of April 1943 ("I-Go"). Judgement that a field could do no more before it had to rest. */

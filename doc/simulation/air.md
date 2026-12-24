@@ -493,6 +493,11 @@ freighter or a small warship, from each field that heard of her. Now (`src/sim/a
   more than the share of the home's fighters that went before.
 - **No second flight at what the first will deal with**: the bombers any home of the side has on their way are taken off the number,
   until they have been in. If the ship is still there she is struck again.
+- **Not without fighters where fighters have been met.** Where a strike or a raid lost a third of its aircraft to fighters in the last 14 days,
+  a field sends no more within 100 miles without a fighter to each bomber, and no more bombers than it has fighters for. It takes another
+  target, or none. A force with a carrier in it is worth going for all the same, and a carrier's own strikes aren't held to it. The
+  table has Japan's raids of 1943 on defended shipping going with 1.6 and 3.3 fighters to a bomber; the third, the 14 days and
+  the 100 miles are judgement. Without the rule sixes of bombers went day after day to be shot down off Port Moresby.
 - **A field's bombers tire.** Each has 4 sorties in hand and gets back so many a month (`src/data/airOperations/`): 2.1 for each on hand
   in 1942, 2.4 and 4.3 in the halves of 1943, 4.0 in 1944 and 5.5 in 1945. With none in hand a squadron flies no strike or raid of the
   staff's. Searches don't count: the figures are of sorties against the enemy.
