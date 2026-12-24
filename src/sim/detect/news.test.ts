@@ -67,6 +67,7 @@ describe('a large enemy force', () => {
       state.engagements = []
       state.salvos = []
       state.torpedoes = []
+      delete state.hot
       for (const each of [...state.taskForces, ...state.ships]) delete each.battle
       advance(state, world, 30)
       const contact = state.contacts.find(each => each.side === 'allies')!

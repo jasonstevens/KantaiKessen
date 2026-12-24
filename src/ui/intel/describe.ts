@@ -224,7 +224,7 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   contactIdentified: 'Contact identified',
   contactLost: 'Contact lost',
   contactRegained: 'Enemy force found again',
-  contactSighted: 'Enemy force sighted',
+  contactSighted: 'Small enemy force sighted',
   convoyArrived: 'Convoy arrived',
   damageReport: 'Ship badly damaged',
   decisionNeeded: "Captain's decision needed",

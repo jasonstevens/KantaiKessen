@@ -1,5 +1,5 @@
 import { type Page, expect, test } from '@playwright/test'
-import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
+import { ALERT_KINDS, MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import type { Position } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
@@ -323,8 +323,10 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   const state = createWar(world, '1941-12-08', 1)
   state.human = 'allies'
   state.bases.find(base => base.id === 'midway')!.batteries = world.data.bases['midway']!.guns!.map((gun, entry) => ({ entry, lost: gun.mounts, out: [] }))
-  // Only contacts' own alerts: a ship sunk or one come through the canal would stop or slow the clock too.
-  await quieten(page, MESSAGE_KINDS.filter(kind => kind !== 'contactSighted' && kind !== 'contactIdentified'))
+  // Only contacts' own alerts, and small forces stop the clock too: a large ship sunk or a landing would stop it as well.
+  await page.addInitScript(own => {
+    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ changed: { own, staff: { capitalShipHit: 'log', largeShipCrippled: 'log', largeShipSunk: 'log' } } }))
+  }, Object.fromEntries(ALERT_KINDS.map(kind => [kind, kind === 'contactSighted' || kind === 'largeForceSighted' ? 'pause' : 'log'])))
   await loadWar(page, state, 'allies', 'Off Midway')
   const log = page.getByRole('region', { name: 'Messages' })
   const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
@@ -344,16 +346,16 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // of 7 December, and then make them out.
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '4 hr a second', exact: true }).click()
 
-  // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
+  // The sighting stops the clock, says where, and has the way to go on at the speed chosen.
   const alerts = page.getByRole('region', { name: 'Alerts' })
-  const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted' })
-  await expect(sighted.first()).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\./, { timeout: 30_000 })
-  await expect(sighted.first()).toContainText('Clock paused')
+  const sighted = alerts.getByRole('alert').filter({ hasText: /(Large|Small) enemy force (sighted|made out)/ })
+  await expect(sighted.first()).toContainText(/Enemy force (off|\d+ nmi) [^:]+: [^.]+\./, { timeout: 30_000 })
   await expect(page.getByRole('button', { name: 'Stop', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await expect(sighted.first().getByRole('button', { name: 'Dismiss and resume' })).toBeVisible()
-  await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: [^.]+\.$/).first()).toBeVisible()
+  await expect(sighted.first().getByRole('button', { name: 'Dismiss and resume' })).toHaveText('Resume at 4 hr a second')
+  await expect(log.getByText(/^Enemy force (off|\d+ nmi) [^:]+: [^.]+\.$/).first()).toBeVisible()
 
   // The alert shows what its kind does, lit among the four, and picking another changes it there and in the settings, which keep it.
+  const which = (await sighted.first().locator('strong').innerText()).replace('made out', 'sighted')
   await sighted.first().getByRole('button', { name: 'What these do' }).click()
   const forThese = sighted.first().getByRole('group', { name: 'For these:' })
   await expect(forThese.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true')
@@ -361,7 +363,8 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(forThese.getByRole('button', { name: 'Show only' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Alert settings' }).click()
   const settings = page.getByRole('dialog', { name: 'Alert settings' })
-  await expect(settings.getByLabel('Enemy force sighted: your forces')).toHaveValue('show')
+  await expect(settings.getByLabel(`${which}: your forces`)).toHaveValue('show')
+  for (const size of ['Large', 'Small']) await settings.getByLabel(`${size} enemy force sighted: your forces`).selectOption('log')
   await settings.getByLabel('Contact identified: your forces').selectOption('pause')
   await settings.getByRole('button', { name: 'Close' }).click()
   await alerts.getByRole('button', { name: 'Dismiss all' }).or(sighted.getByRole('button', { name: 'Dismiss' })).first().click()
@@ -369,7 +372,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
 
   // Each contact made out stops the clock; it is run on until Midway's two destroyers are.
   const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified' })
-  const destroyers = log.getByRole('list').getByText(/^Contact \d+ identified: 2 destroyers\.$/)
+  const destroyers = log.getByRole('list').getByText(/^Enemy force .+ identified: 2 destroyers\.$/)
   for (let stops = 0; stops < 40; stops++) {
     await page.getByRole('group', { name: 'Time compression' }).locator('[aria-current="true"]').click()
     await expect(identified.first()).toBeVisible({ timeout: 30_000 })
@@ -395,7 +398,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await intelligence.getByRole('button', { name: /^Contact \d+/ }).first().click()
   await expect(contact).toBeVisible()
   await log.getByRole('group', { name: 'Show' }).getByRole('button', { name: /^Ships/ }).click()
-  await expect(log.getByRole('list').getByText(/^Contact \d+ sighted/)).toBeHidden()
+  await expect(log.getByRole('list').getByText(/^Enemy force/)).toBeHidden()
   await log.getByRole('button', { name: 'All messages' }).click()
   await expect(log.getByRole('list')).toBeHidden()
 

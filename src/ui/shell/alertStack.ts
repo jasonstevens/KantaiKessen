@@ -20,7 +20,7 @@ export type Told = readonly { message: MessageView; action: AlertAction }[]
 export const SHOWN = 4
 /** No more cards than this wait; the oldest go, news before any that stopped the clock, and never one that is holding it. */
 export const KEPT = 30
-/** A card of news leaves by itself after this long on screen, in seconds (the user, 24 December 2026). */
+/** A card of news leaves by itself after this long, in seconds, seen or under "N more": it stays in Messages (the user, 24 December 2026). */
 export const NEWS_SECONDS = 20
 
 /** The latest of what a card says: what its heading, its time and its buttons are about. */
@@ -97,7 +97,7 @@ export function shownOf(alerts: readonly Alert[], asks: (alert: Alert) => boolea
   return [...rest.filter(alert => shown.has(alert)), ...holding]
 }
 
-/** How long each card of news has been on screen, by its latest message, so new words on a card begin its time again. */
+/** How long each card of news has been up, by its latest message, so new words on a card begin its time again. */
 export type Ages = Map<number, number>
 
 /** Adds to the cards' ages, and names those whose time is up. A card that stopped the clock, or asks something, has no time. */
