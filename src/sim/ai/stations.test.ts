@@ -142,6 +142,26 @@ describe('a landing held for want of ships', () => {
     gatherHeavies(state, world, 'japan', target!, staging!)
     expect(going()).toHaveLength(1)
   })
+
+  it('and where no port near has oil for many, one with less gets those its oil would fill twice', () => {
+    const state = fighting()
+    for (const ship of state.ships) {
+      const type = typeOf(ship.id)
+      if (ship.side !== 'japan' || ship.sunk || ship.laidUp || ship.elsewhere || (type !== 'battleship' && type !== 'heavyCruiser' && type !== 'destroyer')) continue
+      for (const taskForce of state.taskForces) taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)
+      delete ship.taskForceId
+      ship.base = 'hashirajima'
+      ship.fuelTons = classOf(world.data, ship.id)!.fuel.tons
+    }
+    state.taskForces = state.taskForces.filter(taskForce => taskForce.shipIds.length > 0)
+    for (const base of state.bases) base.oilTons = base.id === 'hashirajima' ? 200_000 : base.id === 'rabaul' ? 12_000 : 0
+    const [target, staging] = ['port-moresby', 'rabaul'].map(id => state.bases.find(each => each.id === id)!)
+    gatherHeavies(state, world, 'japan', target!, staging!)
+    const [force] = state.taskForces.filter(taskForce => taskForce.side === 'japan' && taskForce.name.endsWith('heavy force'))
+    const heavies = force!.shipIds.filter(id => typeOf(id) === 'battleship' || typeOf(id) === 'heavyCruiser')
+    expect(heavies.length).toBeGreaterThan(0)
+    expect(heavies.reduce((sum, id) => sum + classOf(world.data, id)!.fuel.tons, 0)).toBeLessThanOrEqual(6000)
+  })
 })
 
 describe('heavy ships in port without a screen', () => {

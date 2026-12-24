@@ -802,6 +802,12 @@ interface Short {
   promised: { from: ReadonlySet<BaseState>; over: number }[]
 }
 
+/** Brings up from the rear what a landing is held for the want of: heavy ships, and escort carriers for its cover. */
+function gatherFor(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, weighing: Weighing, cover = true): void {
+  if (weighing.wantsShips) gatherHeavies(state, world, side, target, staging)
+  if (weighing.wantsAir && cover) gatherEscortCarriers(state, world, side, target)
+}
+
 /**
  * Sends men to a base: from the nearest base that has enough of them and the lift; or, for a landing no one base
  * can mount, from every base near the target that can spare some, if together they are enough.
@@ -857,6 +863,10 @@ export function launch(state: SimState, world: World, side: Side, target: BaseSt
       // It waits for men, and says so. Those there are stay promised to it while with them it could yet go.
       if (short) notePlan(state, world, { side, kind: 'landing', base: target.id, standing: 'held', why: `Waiting for men for the landing on ${to}. ${Math.round(need).toLocaleString('en-GB')} are wanted, and ${strength > 0 ? `${Math.round(strength).toLocaleString('en-GB')} could be brought together` : 'no base in reach has any to spare with the ships to carry them'}.` })
       if (short && strength >= short.enough) short.promised.push({ from: new Set(parts.map(each => each.staging)), over: strength - short.enough })
+      // The ships and the cover it would lack are brought up while the men are, not after them.
+      const rear = near.find(({ base, nmi }) => nmi <= STAGING_REACH_NMI && !foughtFor(base))
+      const lead = parts[0] ?? (rear && { staging: rear.base, nmi: rear.nmi })
+      if (short && lead) gatherFor(state, world, side, target, lead.staging, weighLanding(state, world, side, target, lead.staging, lead.nmi, need, carriersFor(state, world, side, target, { light: small, gather: carriersFollow ? CARRIERS_FROM_NMI : (lead.nmi * RAID_KNOTS) / LANDING_KNOTS }), carriersFollow).weighing)
       return false
     }
   }
@@ -887,8 +897,7 @@ export function launch(state: SimState, world: World, side: Side, target: BaseSt
   const weighed = (now.enough ? now.lead : now.refused) as ReturnType<typeof weighLanding>
   if (!allowed(state, side, plan.kind, target.id, now.enough)) {
     holdPlan(state, world, side, plan.kind, target.id, plan.what, weighed.weighing)
-    if (weighed.weighing.wantsShips && !builders) gatherHeavies(state, world, side, target, (parts[0] as (typeof parts)[number]).staging)
-    if (weighed.weighing.wantsAir && kind === 'invade') gatherEscortCarriers(state, world, side, target)
+    if (!builders) gatherFor(state, world, side, target, (parts[0] as (typeof parts)[number]).staging, weighed.weighing, kind === 'invade')
     const held = planFor(state, side, plan.kind, target.id)
     // Held by the hours of daylight alone, it may do by sailing later in the day: it waits in port until then, and its men with it.
     const wait = short && held && held.ruling === undefined && weighed.weighing.wantsAir && !weighed.weighing.wantsShips ? SAILS_LATER_SECONDS.find(later => goingAt(later).enough) : undefined

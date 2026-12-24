@@ -8,6 +8,7 @@ import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { BOMBARD_FROM_NMI, NIGHT_WORK_KNOTS, fieldToShell } from './bombardment.ts'
+import { heldFromTheAir } from './carriers.ts'
 import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse, vacated } from './estimate.ts'
 import { DAY_DANGER_NMI, riskOrderFor, typesOfShips } from './risk.ts'
@@ -49,6 +50,9 @@ const GUNS: readonly ShipType[] = ['battlecruiser', 'battleship', 'heavyCruiser'
 function underAir(state: SimState, world: World, side: Side, at: Position): boolean {
   return fieldsInUse(state, side).some(({ base }) => distanceNmi(world.data.bases[base.id]?.position ?? at, at) < DAY_DANGER_NMI)
 }
+
+/** Whether heavy ships may lie at a port: out of his aircraft's reach, or where the side's own hold the air, as its carriers lie (`carriers.ts`). */
+const mayLie = (state: SimState, world: World, side: Side, at: Position): boolean => !underAir(state, world, side, at) || heldFromTheAir(state, world, side, at)
 
 /** The side's nearest port for a contested base's gunships: near it, with oil, no enemy ashore and out of his aircraft's reach. */
 export function stationFor(state: SimState, world: World, side: Side, baseId: string): BaseState | undefined {
@@ -268,8 +272,9 @@ export function dayOfHeavies(state: SimState, world: World, side: Side): void {
 
 /**
  * A landing held for want of ships to cover it: battleships and heavy cruisers are brought up to the port nearest its
- * target that covering forces for it would come from, out of the enemy's aircraft's reach, one force at a time to each
- * port. No more go than leaves each navy its share at its fleet bases.
+ * target that covering forces for it would come from, out of the enemy's aircraft's reach or held from the air, one force
+ * at a time to each port. Where no such port has oil for many, one with less gets those its oil would fill twice. No more go
+ * than leaves each navy its share at its fleet bases.
  */
 export function gatherHeavies(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState): void {
   const data = world.data
@@ -277,15 +282,17 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
   const stagingAt = data.bases[staging.id]?.position
   if (!at || !stagingAt) return
   const inReach = (base: BaseState): boolean => distanceNmi(data.bases[base.id]?.position ?? at, stagingAt) <= COVER_FROM_NMI
-  const port = basesNear(state, world, side, at).find(({ base }) => {
+  const ports = basesNear(state, world, side, at).flatMap(({ base }) => {
     const record = data.bases[base.id]
-    return base !== target && inReach(base) && record !== undefined && portNow(data, base, state.time) !== 'anchorage' && !foughtFor(base) && base.oilTons >= HEAVY_OIL_TONS && !vacated(state, side, base.id) && !underAir(state, world, side, record.position)
-  })?.base
+    return base !== target && inReach(base) && record !== undefined && portNow(data, base, state.time) !== 'anchorage' && !foughtFor(base) && base.oilTons >= STATION_OIL_TONS && !vacated(state, side, base.id) && mayLie(state, world, side, record.position) ? [base] : []
+  })
+  const port = ports.find(base => base.oilTons >= HEAVY_OIL_TONS) ?? ports[0]
   const record = port && data.bases[port.id]
   if (!port || !record) return
   const isHeavy = (type: ShipType | undefined): boolean => type === 'battlecruiser' || type === 'battleship' || type === 'heavyCruiser'
   if (state.taskForces.some(each => each.side === side && each.mission?.kind === 'retire' && each.mission.base === port.id && each.shipIds.some(id => isHeavy(classOf(data, id)?.type)))) return
   const navy = holderNavy(record, state.time)
+  const room = port.oilTons >= HEAVY_OIL_TONS ? Infinity : port.oilTons / TANKS_TWICE - tanksOf(world, state.ships.filter(ship => ship.side === side && !ship.sunk && ship.base === port.id))
   for (const { base: from, nmi } of basesNear(state, world, side, record.position)) {
     if (from === port || inReach(from)) continue
     const fit = sparing(fitShips(state, data, from.id, side))
@@ -294,7 +301,7 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
       const own = data.ships[ship.id]?.navy
       const most = type === 'heavyCruiser' ? GATHER_CRUISERS : HEAVIES_TOGETHER
       if (!isHeavy(type) || own === undefined || (navy !== undefined && !PORTS_OF[own].includes(navy))) continue
-      if (chosen.filter(each => (classOf(data, each.id)?.type === 'heavyCruiser') === (type === 'heavyCruiser')).length >= most || !maySpare(state, world, side, ship, type, chosen)) continue
+      if (chosen.filter(each => (classOf(data, each.id)?.type === 'heavyCruiser') === (type === 'heavyCruiser')).length >= most || tanksOf(world, [...chosen, ship]) > room || !maySpare(state, world, side, ship, type, chosen)) continue
       chosen.push(ship)
     }
     if (chosen.length === 0) continue
@@ -311,7 +318,7 @@ export function gatherHeavies(state: SimState, world: World, side: Side, target:
 
 /**
  * A landing held for want of cover from the air: escort carriers are brought up from the rear to the port nearest its target that carriers
- * would go to it from, out of his aircraft's reach, until so many lie by it. They have no other place at the front: `carriers.ts` moves the
+ * would go to it from, out of his aircraft's reach or held from the air, until so many lie by it. They have no other place at the front: `carriers.ts` moves the
  * fleet's.
  */
 export function gatherEscortCarriers(state: SimState, world: World, side: Side, target: BaseState): void {
@@ -324,7 +331,7 @@ export function gatherEscortCarriers(state: SimState, world: World, side: Side, 
   if (near.reduce((sum, { base, nmi }) => sum + (nmi <= ESCORTS_FROM_NMI ? lying(base).length : 0), 0) >= ESCORT_CARRIERS) return
   const port = near.find(({ base, nmi }) => {
     const record = data.bases[base.id]
-    return nmi <= ESCORTS_FROM_NMI && nmi >= CLEAR_OF_IT_NMI && record !== undefined && portNow(data, base, state.time) !== 'anchorage' && !foughtFor(base) && base.oilTons >= STATION_OIL_TONS && !vacated(state, side, base.id) && !underAir(state, world, side, record.position)
+    return nmi <= ESCORTS_FROM_NMI && nmi >= CLEAR_OF_IT_NMI && record !== undefined && portNow(data, base, state.time) !== 'anchorage' && !foughtFor(base) && base.oilTons >= STATION_OIL_TONS && !vacated(state, side, base.id) && mayLie(state, world, side, record.position)
   })?.base
   const record = port && data.bases[port.id]
   if (!port || !record) return
