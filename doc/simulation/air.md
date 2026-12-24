@@ -79,6 +79,9 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderLook`, `OrderSearc
   it, stays over it as it moves and meets raids on it as a patrol over its own home does, and turns back when
   its fuel says so or the force is gone. Only the air staff orders one so far: there is no control for it in
   "Air operations".
+- **Whose aircraft (24 December 2026).** A base's fly under the staff until the player takes them. A ship's are the
+  player's as a war opens, and nobody flies them until a patrol or a flight is ordered or the staff is given them (the
+  user's approval, 24 December 2026). They go to the staff with their force and come back with it (`../ai.md`).
 - **The air staff** (`staff.ts`), every ten minutes by day: keeps the standing patrol up; keeps a third of a
   base's ready fighters over a landing of its side's (a force landing, or within 100 miles of the beach it is
   bound for) that lies within three quarters of their radius, sending the next patrol as one turns for home; sends fighters up when

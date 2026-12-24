@@ -65,9 +65,9 @@
   and everything else is log only.
 - **Forces tree (left):** fleets, task forces and ships; bases; air groups; submarines; convoys; each marked as the
   player's or the staff's.
-  "Search forces and ships" at its head narrows every list as it is typed in: to the task forces and bases
-  whose name has the words, and to those holding a ship whose name, class or type has them, which are then named
-  under it. Escape clears it.
+  "Search ships, bases" at its head (it finds any base by name since 24 December 2026) narrows every list as it is
+  typed in: to the task forces and bases whose name has the words, and to those holding a ship whose
+  name, class or type has them, which are then named under it. Escape clears it.
 - **Chart (centre).** Layers, each switched in "Layers" ("Show on the chart"): bases, your forces and routes, small
   craft, contacts (a lost one with how far she could have got), flights and raids, search sectors, range rings
   (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view), the weather's
@@ -145,7 +145,8 @@
   - The task force panel shows "Top speed", "Fuel" (the lowest ship's) and "Range" at the present speed, warns when
     the force can't get where it is going (see "Fuel at sea" below), and has "Enter port at …" beside one of the side's bases, "Join …" beside
     another of its task forces, and ticks with "Detach" to divide it. Each ship shows her fuel as a percentage.
-  - A right-click on a base sends the selected task force to the base itself.
+  - A right-click on a base sends the selected task force to the base itself, or off an enemy's ("Giving a force its
+    destination").
 - **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom right (bottom left until 11 December 2026, when the alerts took that corner), the longest round length of arc
   that fits 160 pixels, named in degrees, minutes or seconds with its distance in nautical miles and in kilometres or metres ("5° ·
   300 nmi · 556 km"). Where the bar is a few kilometres long, as at full zoom, one kilometre is marked along it. It is true at the centre of the view, in both projections; in Mercator far from the centre's latitude
@@ -821,8 +822,9 @@ From `doc/overland-design.md`, 4.12; how it looks is Claude's. `e2e/overland.spe
   time the staff holds a plan it is told as an "Order from the staff" is.
 - "Left to the staff" has "Air units' moves" and "Troop moves" too (22 December 2026), off as a war opens: the staff
   then moves squadrons between the side's airfields, and formations between its bases (`doc/ai.md`).
-- "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens. Ticked, the
-  staff plans the side's landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
+- "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens unless the
+  fleet was left to the staff on the form ("Who runs the fleet"). Ticked, the staff plans the side's
+  landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
 - A task force's panel has "Mission" (`src/ui/panels/TaskForceMission.tsx`): what the staff has it doing and
   "Take command"; or, for a force the player commands, "Return to base" to a port chosen from the nearest and
   "Intercept" a contact.
