@@ -21,7 +21,7 @@ import { nextPort, recordNow, repairsAs } from './data/ports.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { GIRDER_CUT, type Condition, condition, girderGone, modelOf, working } from './combat/damage.ts'
 import { DIARY_SHOWN, type DiaryView, diaryView } from './diaryView.ts'
-import { type LandingPartyView, landingPartyView } from './landingView.ts'
+import { type LandingPartyView, landingPartyView, storesDaysAshore } from './landingView.ts'
 import { type MendingWays, mendingWays, repairsByPort } from './repairsView.ts'
 import { type DisabledOutlook, disabledOutlook, towOffered } from './combat/disabled.ts'
 import { patrolAreasOf } from './combat/submarinePractice.ts'
@@ -610,7 +610,7 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' |
 export function awaitsOrders(state: SimState, taskForce: TaskForce): boolean {
   if (taskForce.side !== state.human || taskForce.staff || (taskForce.opening && state.staff.operations && taskForce.submerged === undefined)) return false
   if (taskForce.disabled && (taskForce.disabled.left !== undefined || (taskForce.disabled.choice !== undefined && taskForce.disabled.choice !== 'tow'))) return false
-  return taskForce.route.length === 0 && !taskForce.mission && !taskForce.patrol && !taskForce.landing && !taskForce.convoy && !taskForce.unloading && !taskForce.bombarding && !taskForce.rendezvous && !taskForce.sheltering && !taskForce.awaitingOil
+  return taskForce.route.length === 0 && !taskForce.mission && !taskForce.patrol && !taskForce.landing && !taskForce.takingOff && !taskForce.convoy && !taskForce.unloading && !taskForce.bombarding && !taskForce.rendezvous && !taskForce.sheltering && !taskForce.awaitingOil
 }
 
 /** How the wind serves a force's carriers: the wind over the deck now, what launching and landing want, and why a deck is held up. */
@@ -732,6 +732,8 @@ export interface BaseView {
   ashore?: {
     side: Side
     men?: number
+    /** How many days the stores of the side's own men in the fight will last. */
+    storesDays?: number
     /** Whether the men ashore are attacking, and whether the garrison is. */
     attacks: boolean
     sallies: boolean
@@ -1393,6 +1395,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           ashore: {
             side: base.ashore.side,
             ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }),
+            ...((base.side === side || base.ashore.side === side) && { storesDays: storesDaysAshore(base, side) }),
             attacks: base.ashore.attacks === true,
             sallies: base.defence?.attacks === true,
             heldOut: !foughtFor(base),

@@ -101,6 +101,8 @@ interface TaskForcePanelProps {
   logistics?: ReactNode
   /** What its cargo and boats can be ordered to do: land troops, patrol. */
   logisticsOrders?: ReactNode
+  /** The landing: for a force with men aboard, or lying off men of its side's who are fighting ashore. */
+  landing?: ReactNode
   mission?: ReactNode
   /** Its fuel on the card: a ship running dry, ships in tow, a rendezvous for oil, fuelling at sea. */
   fuel?: ReactNode
@@ -146,6 +148,10 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
   }
   const sheet = props.sheet !== undefined && has[props.sheet] && (!props.lone || LONE_FUNCTIONS.includes(props.sheet)) ? props.sheet : undefined
   const bound = boundOf(taskForce, props.bases)
+  /** The enemy's base it has reached, or one of its own being fought for. */
+  const off = props.bases.find(candidate => candidate.id === taskForce.offBase)
+  const { landingParty: party } = taskForce
+  const ashore = party?.at && party.doing && `${party.doing.what === 'takingOff' ? 'Taking men off' : 'Landing'} at ${party.at.name}.`
   const lone = taskForce.ships.length === 1
   const it = lone ? 'she' : 'it'
   const { position, route, speedKnots } = taskForce
@@ -257,13 +263,13 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
 
   return (
     <aside className="function-panel" aria-label="Task force">
-      {props.lone ? props.lone({ actions: <>{way}{actions}</>, functions: functions(LONE_FUNCTIONS), orders, mark: taskForce.staff && <StaffMark side={taskForce.side} /> }) : (
+      {props.lone ? props.lone({ actions: <>{way}{props.landing}{actions}</>, functions: functions(LONE_FUNCTIONS), orders, mark: taskForce.staff && <StaffMark side={taskForce.side} /> }) : (
       <PanelFrame
         help="taskForces"
         title={taskForce.name}
         sub={props.aiming ? choosing : bound
           ? <>To {bound.where}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-          : doing ?? 'No destination yet.'}
+          : doing ?? ashore ?? (off ? `Lying off ${off.name}.` : 'No destination yet.')}
         subClass="bound-line"
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[
@@ -292,6 +298,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             ? <>In <button type="button" className="link" onClick={() => props.onFleet(taskForce.fleet?.id)}>{taskForce.fleet.name}</button>{taskForce.fleet.ordersStand ? ', under its commander\'s orders' : ', which has no commander'}</>
             : <span className="hint">In no <button type="button" className="link" onClick={() => props.onFleet(undefined)}>fleet</button>.</span>}
         </p>
+        {props.landing}
         {actions}
         <div className="card-ships">
           {SHIP_TYPE_ORDER.map(type => {

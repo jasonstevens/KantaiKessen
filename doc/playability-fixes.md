@@ -350,7 +350,7 @@ right-click with the button out; the card's box the same in every state; a drag 
 
 *Built in the simulation, 24 December 2026: items 2 and 4 to 7, and what item 3's block needs (its shape is at the end of this group).*
 
-Item 1 built 24 December 2026 (`doc/interface.md`, "The panels after the playing").
+Item 1 built 24 December 2026 (`doc/interface.md`, "The panels after the playing"). Items 2 and 3 built 24 December 2026 (`doc/interface.md`, "Landings").
 
 **Causes.**
 - The loading form's `onSubmit` clears itself whatever the answer (`BasePanel.tsx`); nothing says the room before.
