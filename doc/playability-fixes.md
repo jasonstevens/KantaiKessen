@@ -438,6 +438,8 @@ Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a f
 
 ## 11. Starting a war and coming back (A9, J17, W8)
 
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"), but for the strip's sentence, which is group 1's.
+
 - The strip's sentence is in group 1, item 7.
 - `newWar` (`useSim.ts`) keeps the last war's alert, tip, chart place and speed: clear them.
 - A loaded war opens at 60 (the worker's start) on the whole ocean: keep the place and speed with the save's

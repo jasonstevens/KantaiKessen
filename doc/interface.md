@@ -1638,3 +1638,9 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
   pressed; the alerts stop under the chart's buttons and scroll.
 - **Rows that stay:** a card's function buttons come straight after its tiles, above its admiral and its notes, whose
   length differs from force to force.
+- **A war opens as it was left:** a save, an autosave too, keeps where the chart was, which projection it was in and the
+  clock's speed, beside the war and not in it (`AsLeft`, `src/worker/saves.ts`), and opens there, stopped. A save from
+  before this, and one that came from a file, opens on the whole ocean at a minute a second.
+- **A new war has nothing of the last:** its alerts, a refusal or warning, the staff's note, the sheet open, a strike being
+  watched, the ruler, the chart's place and the speed all go.
+- **"War"** says that losses and prisoners are counted, in history's column too, from the day this war began.

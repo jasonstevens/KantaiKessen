@@ -2,6 +2,7 @@ import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'rea
 import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
+import type { ChartPlace } from '../worker/saves.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
@@ -61,7 +62,9 @@ const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module =
 export function App() {
   const sim = useSim()
   const { view, paused, compression, setPaused, setCompression } = sim
-  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES)
+  /** Counts the wars opened, each with where its chart was left, if it is a save that kept it. */
+  const [opened, setOpened] = useState<{ key: number; place?: ChartPlace | undefined }>({ key: 0 })
+  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES, opened.key)
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
@@ -366,12 +369,25 @@ export function App() {
     setWatching(undefined)
   }
 
+  /** Another war takes the last one's place: nothing said of that one, or set for it, is left over. */
+  function warOpened(place?: ChartPlace): void {
+    setOpened({ key: opened.key + 1, place })
+    setDismissed(sim.refusal?.count ?? 0)
+    setDismissedWarning(sim.warning?.count ?? 0)
+    setDismissedAutosave(sim.autosaveFailure?.count ?? 0)
+    setWatching(undefined)
+    setBattleViewId(undefined)
+    setMeasuring(false)
+    setSheet(undefined)
+  }
+
   /** What the saved games can do, on the front page and in "Load game". */
   const saves: SavesActions = {
     onLoad: async save => {
       select(undefined, undefined)
       setAwaited(undefined)
       await sim.load(save)
+      warOpened(save.asLeft?.chart)
       setEndSeen(undefined)
     },
     onToFile: async save => keepFile(await sim.saveFile({ save })),
@@ -381,6 +397,7 @@ export function App() {
   function startWar(chosen: WarChosen): void {
     select(undefined, undefined)
     setAwaited(undefined)
+    warOpened()
     sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
   }
 
@@ -546,6 +563,8 @@ export function App() {
             selectedBaseId={selectedBase?.id}
             focus={focus}
             onMoved={() => setBattleViewId(undefined)}
+            opened={opened}
+            onRest={sim.chartAt}
             marches={view.marches}
             roads={view.roads}
             selectedMarchId={selectedMarch?.id}

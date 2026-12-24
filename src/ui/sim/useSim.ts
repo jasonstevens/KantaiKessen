@@ -5,7 +5,7 @@ import type { MessageView, SideView } from '../../sim/view.ts'
 import { createLandMask, type LandMask } from '../../sim/world/landMask.ts'
 import { type AlertAction, type AlertSettings, readAlertSettings } from '../../worker/alerts.ts'
 import type { Answer, FromWorker, ScenarioChoice, ToWorker, WhatIfChoice } from '../../worker/protocol.ts'
-import type { SaveSummary } from '../../worker/saves.ts'
+import type { ChartPlace, SaveSummary } from '../../worker/saves.ts'
 import { useAutosave } from '../save/autosaveSetting.ts'
 
 /** Something the player is being told of, until they dismiss it. */
@@ -69,6 +69,8 @@ export interface Sim {
   setCompression: (compression: number) => void
   /** Names the ship the player has open, which the view then carries in full. */
   watch: (shipId: string | undefined) => void
+  /** Tells where the player has the chart, to be kept with a save. */
+  chartAt: (place: ChartPlace) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
   newWar: (scenario: string, side: Side, whatIfs: string[]) => void
   /** Saves the war as it is now under a name, replacing any save of that name. */
@@ -223,6 +225,7 @@ export function useSim(): Sim {
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
+  const chartAt = useCallback((place: ChartPlace) => post({ type: 'chart', place }), [post])
   const newWar = useCallback((scenario: string, side: Side, whatIfs: string[]) => {
     setAlerts([])
     setNewWarFailed(false)
@@ -259,5 +262,5 @@ export function useSim(): Sim {
     }
   }, [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, save, load, saveFile, loadFile }
+  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, chartAt, newWar, save, load, saveFile, loadFile }
 }

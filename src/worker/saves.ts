@@ -2,6 +2,21 @@ import { type SimTime, formatTime } from '../sim/core/clock.ts'
 import type { SimState } from '../sim/state.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 
+/** Where the player had the chart: its centre, its scale there, and which projection. */
+export interface ChartPlace {
+  lat: number
+  lon: number
+  scale: number
+  globe: boolean
+}
+
+/** How the player left the chart and the clock, which the war itself knows nothing of, so a save opens as it was left. */
+export interface AsLeft {
+  chart?: ChartPlace | undefined
+  /** The clock's speed; it opens stopped all the same. */
+  compression?: number
+}
+
 /** What the list of saves shows of each, kept apart from the state so listing doesn't read every war. */
 export interface SaveSummary {
   /** The name the player gave it, or an autosave's own key (`autosaveKey`), which no given name can be. */
@@ -13,6 +28,8 @@ export interface SaveSummary {
   savedAt: number
   /** Set on an autosave: the war it is of (`warKey`), and the name that war was last saved or loaded under. */
   autosave?: { war: string; of?: string }
+  /** Missing from a save made before this was kept, and from one that came from a file. */
+  asLeft?: AsLeft
 }
 
 /** A war to be saved. */
@@ -21,6 +38,7 @@ export interface SavedWar {
   side: Side
   /** The name it was last saved or loaded under, for its autosaves' label. */
   of?: string | undefined
+  asLeft?: AsLeft
 }
 
 /** How many autosaves of one war are kept, the oldest going as a new one comes. */
@@ -139,8 +157,8 @@ async function change(work: (summaries: IDBObjectStore, states: IDBObjectStore) 
   return done
 }
 
-function summaryOf(name: string, { state, side }: SavedWar): SaveSummary {
-  return { name, side, startTime: state.startTime, warTime: state.time, savedAt: Date.now() }
+export function summaryOf(name: string, { state, side, asLeft }: SavedWar): SaveSummary {
+  return { name, side, startTime: state.startTime, warTime: state.time, savedAt: Date.now(), ...(asLeft && { asLeft }) }
 }
 
 /** Every save, newest first. */

@@ -4,6 +4,7 @@ import type { Navy } from '../sim/data/schema.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../sim/view.ts'
 import type { AlertAction, AlertSettings } from './alerts.ts'
+import type { ChartPlace } from './saves.ts'
 
 /** How many times faster than real time the war can run; the last is eight hours a second. */
 export const COMPRESSIONS: readonly number[] = [1, 10, 60, 600, 3600, 14400, 28800]
@@ -36,6 +37,8 @@ export type ToWorker =
   /** Save the war now if it has changed, as the page is hidden or closing. */
   | { type: 'autosave' }
   | { type: 'autosaveSetting'; on: boolean }
+  /** Where the player has the chart now, to be kept with a save. */
+  | { type: 'chart'; place: ChartPlace }
   | { type: 'command'; command: Command }
   | { type: 'init'; mask: ArrayBuffer; fineMask: ArrayBuffer }
   /** Puts the war back as the save of this name has it. */

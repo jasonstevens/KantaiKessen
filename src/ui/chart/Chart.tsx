@@ -24,6 +24,7 @@ import { clearPart, coversOver, inSight, middleOf } from './clearPart.ts'
 import { type Camera, type ChartView, type Size, cameraPlacing, clampCamera, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 import { type WheelGesture, wheelKind, zoomFactor } from './wheel.ts'
 import { tip } from '../help/tip.ts'
+import type { ChartPlace } from '../../worker/saves.ts'
 
 interface ChartProps {
   taskForces: readonly TaskForceView[]
@@ -76,6 +77,10 @@ interface ChartProps {
    * only where it could not be seen as the chart is. `follow` keeps it in the middle, for what is being watched.
    */
   focus: { position: Position; key: number; scale?: number; follow?: boolean } | undefined
+  /** Another war was opened, each time its key changes: the chart goes where that one was left, or to its opening. */
+  opened: { key: number; place?: ChartPlace | undefined }
+  /** Where the chart has come to rest, for a save to keep. */
+  onRest: (place: ChartPlace) => void
   /** The player has moved the chart by hand: what was being followed is let go. */
   onMoved?: (() => void) | undefined
   /** A click on one of the side's ships in action. */
@@ -96,6 +101,8 @@ const DRAG_THRESHOLD = 4
 const SCALE_BAR_PIXELS = 160
 /** The chart comes in at least this close, in pixels to a degree, when asked to centre on something. */
 const FOCUS_SCALE = 30
+/** The chart has come to rest once it has been still this long. */
+const REST_MS = 200
 /** How many places "Back" can go back to. */
 const BACK_KEPT = 20
 /** The chart is darkened at night from this many pixels to a degree. */
@@ -358,6 +365,35 @@ export function Chart(props: ChartProps) {
   /** Where the chart was before each time it was sent somewhere: "Back" goes to the last of them. */
   const [before, setBefore] = useState<readonly Camera[]>([])
 
+  function openAt(place: ChartPlace | undefined): void {
+    const round = place?.globe ?? globe
+    latestCamera.current = place && { lat: place.lat, lon: place.lon, scale: place.scale }
+    setCamera(latestCamera.current)
+    setBefore([])
+    setRuler(undefined)
+    // At once: a morph is for a change of projection the player asked for.
+    blendNow.current = round ? 1 : 0
+    setBlend(blendNow.current)
+    setGlobe(round)
+  }
+  const openedKey = props.opened.key
+  useEffect(() => {
+    if (openedKey > 0) openAt(props.opened.place)
+    // Only as another war is opened.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [openedKey])
+
+  // Told once it is still, and not at each step of a drag.
+  const { onRest } = props
+  const restLat = settled ? view?.camera.lat : undefined
+  const restLon = view?.camera.lon
+  const restScale = view?.camera.scale
+  useEffect(() => {
+    if (restLat === undefined || restLon === undefined || restScale === undefined) return
+    const timer = window.setTimeout(() => onRest({ lat: restLat, lon: restLon, scale: restScale, globe }), REST_MS)
+    return () => window.clearTimeout(timer)
+  }, [restLat, restLon, restScale, globe, onRest])
+
   // Shows what was asked for, at the zoom the chart is at.
   const focusKey = focus?.key
   useEffect(() => {
@@ -562,8 +598,7 @@ export function Chart(props: ChartProps) {
         <button
           type="button"
           aria-label="Back to where the chart was"
-          disabled={before.length === 0}
-          {...tip('Back to where the chart was', { line: '"Go to" and the forces list send the chart to a place: this brings it back.', why: before.length === 0 ? 'The chart has not been sent anywhere.' : undefined })}
+          disabled={before.length === 0} {...tip('Back to where the chart was', { line: '"Go to" and the forces list send the chart to a place: this brings it back.', why: before.length === 0 ? 'The chart has not been sent anywhere.' : undefined })}
           onClick={() => {
             const last = before.at(-1)
             if (last) moveCamera(last)

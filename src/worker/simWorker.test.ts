@@ -8,7 +8,7 @@ import type { SavedWar } from './saves.ts'
  * progress is kept before another replaces it. The simulation and the browser's storage are stood in for.
  */
 const sim = vi.hoisted(() => ({ advance: vi.fn(), applyCommand: vi.fn(), buildView: vi.fn(), createWar: vi.fn() }))
-const store = vi.hoisted(() => ({ order: [] as string[], autosaves: [] as unknown[], read: vi.fn() }))
+const store = vi.hoisted(() => ({ order: [] as string[], autosaves: [] as unknown[], left: [] as unknown[], read: vi.fn() }))
 
 vi.mock('../data/bundle.ts', () => ({ bundledData: () => ({ scenarios: {}, whatIfs: {}, ships: {} }) }))
 vi.mock('../sim/world/landMask.ts', () => ({ createLandMask: (mask: Uint8Array) => {
@@ -30,6 +30,7 @@ vi.mock('./saves.ts', () => ({
   writeAutosave: (war: SavedWar) => {
     store.order.push('autosave')
     store.autosaves.push(war.state)
+    store.left.push(war.asLeft)
     return Promise.resolve()
   },
   writeSave: () => Promise.resolve(),
@@ -59,6 +60,7 @@ beforeEach(async () => {
   posted.length = 0
   store.order.length = 0
   store.autosaves.length = 0
+  store.left.length = 0
   sim.advance.mockReset().mockImplementation((state: SimState) => {
     state.time += 60
   })
@@ -190,5 +192,39 @@ describe('the war in progress', () => {
     order()
     await load(createState(3, 0))
     expect(store.autosaves).toHaveLength(0)
+  })
+})
+
+describe('how the player left the chart and the clock', () => {
+  const place = { lat: -9, lon: 160, scale: 120, globe: true }
+
+  it('is kept with a save, outside the war', () => {
+    start()
+    send({ type: 'chart', place })
+    send({ type: 'time', compression: 3600 })
+    order()
+    send({ type: 'autosave' })
+    expect(store.left).toEqual([{ chart: place, compression: 3600 }])
+  })
+
+  it('is what a loaded war opens at, stopped, and is not carried to a new one', async () => {
+    start()
+    send({ type: 'time', compression: 14400 })
+    store.read.mockResolvedValue({ summary: { name: 'Off Sydney', side: 'japan', asLeft: { chart: place, compression: 600 } }, state: createState(2, 0) })
+    send({ type: 'load', requestId: 7, name: 'Off Sydney' })
+    await settle()
+    expect(of('view').at(-1)).toMatchObject({ paused: true, compression: 600 })
+    start(3)
+    expect(of('view').at(-1)).toMatchObject({ paused: true, compression: 60 })
+    order()
+    send({ type: 'autosave' })
+    expect(store.left.at(-1)).toEqual({ chart: undefined, compression: 60 })
+  })
+
+  it('is a minute a second for a save that did not keep it', async () => {
+    start()
+    send({ type: 'time', compression: 14400 })
+    await load(createState(2, 0))
+    expect(of('view').at(-1)).toMatchObject({ paused: true, compression: 60 })
   })
 })

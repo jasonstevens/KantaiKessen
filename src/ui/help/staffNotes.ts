@@ -76,11 +76,19 @@ export function resetStaffNotes(): void {
  * The notes brought by the messages that have come in since the log was first shown: a note not seen before, for a
  * kind of message that has just arrived, while hints are on. Messages already there when a war is loaded bring none.
  */
-export function useStaffNotes(messages: readonly MessageView[]): { notes: readonly ShownNote[]; dismiss: (id: StaffNoteId) => void } {
+export function useStaffNotes(messages: readonly MessageView[], war: number): { notes: readonly ShownNote[]; dismiss: (id: StaffNoteId) => void } {
   const hints = useHints()
   const latest = messages.at(-1)?.id ?? 0
   const [readTo, setReadTo] = useState(latest)
   const [notes, setNotes] = useState<readonly ShownNote[]>([])
+  // Another war has its own messages: the last one's notes go, and what this one has been told already is not news.
+  const [known, setKnown] = useState(war)
+  if (war !== known) {
+    setKnown(war)
+    setReadTo(latest)
+    setNotes([])
+    return { notes: [], dismiss: () => undefined }
+  }
 
   // Worked out as the messages change, during render: a war loaded or begun again starts the count afresh.
   if (latest !== readTo) {

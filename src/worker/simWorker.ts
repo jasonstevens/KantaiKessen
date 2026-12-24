@@ -14,7 +14,7 @@ import { type AlertSettings, alertAction, defaultAlertSettings } from './alerts.
 import { autosaveDue } from './autosave.ts'
 import { type Answer, COMPRESSIONS, type FromWorker, type ToWorker, type WhatIfChoice } from './protocol.ts'
 import { OTHER_VERSION, SaveFileError, checkWar, readSaveFile, saveFileName, writeSaveFile } from './saveFile.ts'
-import { type SavedWar, addSave, fileTitle, openDatabase, readSave, storageReason, writeAutosave, writeSave } from './saves.ts'
+import { type AsLeft, type ChartPlace, type SavedWar, addSave, fileTitle, openDatabase, readSave, storageReason, writeAutosave, writeSave } from './saves.ts'
 import { WAR_STOPPED, stopOnError } from './stopOnError.ts'
 
 /** The what-ifs a war can be started with, in name order, each with its ships in the order they arrive. */
@@ -36,12 +36,16 @@ export function whatIfChoices(data: GameData): WhatIfChoice[] {
 const FRAME_MS = 100
 /** No frame runs more ticks than this, so a stalled tab doesn't freeze catching up. */
 const MAX_TICKS_PER_FRAME = 2000
+/** The clock's speed as a war opens: a minute a second. */
+const OPENING_SPEED = 60
 
 let world: World | undefined
 let state: SimState | undefined
 let side: Side = 'allies'
 let paused = true
-let compression = 60
+let compression = OPENING_SPEED
+/** Where the player has the chart, as the page last told of it. */
+let chart: ChartPlace | undefined
 /** Seconds of the war owed but not yet a whole tick. */
 let owedSeconds = 0
 let lastFrame = performance.now()
@@ -102,10 +106,19 @@ function settled(): void {
   since = { warTime: state?.time ?? 0, at: performance.now() }
 }
 
+/** How the player has the chart and the clock, for a save. */
+const leftNow = (): AsLeft => ({ chart, compression })
+
+/** The clock as a save was left, or as a new war's is: a speed the last war was run at is not this one's. */
+function openAs(left: AsLeft | undefined): void {
+  compression = left?.compression !== undefined && COMPRESSIONS.includes(left.compression) ? left.compression : OPENING_SPEED
+  chart = left?.chart
+}
+
 /** Saves the war on its own account, unless it stopped on an error: its autosaves are from before it. A failure is told once, stops nothing, and leaves the earlier saves as they were. */
 async function autosave(): Promise<void> {
   if (!state || !changed || !autosaveOn || guard.stopped) return
-  const war: SavedWar = { state, side, of: warName }
+  const war: SavedWar = { state, side, of: warName, asLeft: leftNow() }
   // Now, not once it is written, so what happens meanwhile still counts as a change.
   settled()
   try {
@@ -122,7 +135,7 @@ async function autosave(): Promise<void> {
 function warNow(): SavedWar {
   if (!state) throw new Error('There is no war in progress.')
   if (guard.stopped) throw new Error(WAR_STOPPED)
-  return { state, side }
+  return { state, side, asLeft: leftNow() }
 }
 
 /** Carries out a request and answers it. */
@@ -173,6 +186,7 @@ async function load(name: string): Promise<undefined> {
   state = save.state
   side = save.summary.side
   warName = save.summary.autosave ? save.summary.autosave.of : name
+  openAs(save.summary.asLeft)
   owedSeconds = 0
   settled()
   postView()
@@ -233,6 +247,9 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       autosaveOn = message.on
       toldFailed = false
       return
+    case 'chart':
+      chart = message.place
+      return
     case 'command': {
       if (!state || !world) return
       const war = { state, world }
@@ -284,6 +301,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       side = message.side
       state.human = side
       warName = undefined
+      openAs(undefined)
       paused = true
       owedSeconds = 0
       settled()
