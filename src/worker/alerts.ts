@@ -38,6 +38,7 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   shipCrippled: 'slow',
   shipDisabled: 'pause',
   shipHit: 'slow',
+  shipPatched: 'show',
   shipRebuilt: 'show',
   shipRecalled: 'show',
   shipRefitted: 'show',

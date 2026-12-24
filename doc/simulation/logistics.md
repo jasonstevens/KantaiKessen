@@ -101,7 +101,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
 - **Repair.** A damaged ship entering port is laid up: 3 days a shell or bomb hit and 12 a torpedo hit, at least a
   week, times 1 at a fleet base, 2 at a harbour and 4 at an anchorage, and half as long again if she is too big for its docks where
   they are on record. A base that has grown repairs by its own grade ("Bases that grow"), and no slower than it did before. She comes out with her damage made good.
-  There is no yard queue and no list of what a forward base can't mend.
+  There is no yard queue and no list of what a forward base can't mend. (Since then the days come from what is wrong with her,
+  `damage.md`, "The repair bill", and she needn't stay for all of them: "Patched for passage", below.)
 - **Reinforcement and withdrawal.** A ship that commissioned or came out after the war's opening arrives on her
   day at her base (`joins` in `ships/`), or at a rear base of her navy's if the enemy holds it. A carrier brings an
   air group made up for her (the newest carrier types her navy has by then; fighters two fifths of what she
@@ -277,6 +278,31 @@ panel), when she takes it the next time she is in port. `src/sim/logistics/refit
   the months the source gives); Australia, from `australia-1941` (her quadruple pom-pom of 1939, four single
   2-pounders, two quadruple 0.5-inch) to `australia` in October 1942 (14 days, judged: no source found gives its
   days). Each new class has a drawing record, her 1942 record with that refit's pom-poms taken off.
+
+## Patched for passage (24 December 2026)
+
+`src/sim/logistics/passage.ts`; when the staff does it is in `doc/ai.md`, "Damaged ships sent on". The user approved it on
+24 December 2026 ("start all four"), told that ships lay in port until whole and were scuttled if it fell. The rules and figures below are
+Claude's calls, set against the record in `doc/verification.md`, "Patched for passage". They are the same for both sides.
+
+- **What a patch is.** A damaged ship laid up in port can be made fit for passage: her holes stopped, the water out, her
+  steering, pumps and fire main working. What was destroyed, burnt out or lost stays so, and machinery that has stood in the water doesn't run. A shaft thrown by a torpedo stays stopped, its engines dead, till a yard mends her; the tunnel it opened is shut. She goes on what
+  shafts she has, and one with none is towed.
+- **How long.** The largest piece of work and half the rest, in days: 4 for a hold laid open and 2 for each more, 6 for a lost end, 10 for a cut girder, 3 for
+  wrecked steering, 1 for a section of machinery to pump out, 1 for a bomb inside her, a quarter for a space burnt out, a fifth for a shell (4 at most). A quarter as long again at an
+  anchorage with no repair ship.
+- **What she can do.** She makes what her boilers and engines give, no more than 12 knots with a patch below the waterline and 10 with an end gone; her
+  force goes no faster. Under 5 knots she must be towed: a ship of a fifth of her weight or more, whole, and no carrier or battleship, sails with her.
+- **The patch comes first** in any repair. Until it is done nothing of hers has been opened. After it the yard opens her up, and to go to sea she must be
+  closed again, which takes as long as she has been open and at most a week, as Mauritius and Sumatra were hurried away. A ship in for a refit, or laid up as the war opens, is a
+  week closing up; with 90 days or more still to do she can only be towed, as Vendetta was, and with 300 she stays.
+- **What can't be moved:** a ship being rebuilt, or sunk or aground at her berth, or one that would be mended as soon as patched.
+- **The work is still owed.** A patch mends nothing for good. Work done on her before is to her credit at the next yard; damage since is added.
+- **When a port falls** (`capture`) a ship still in the first of it, that can steam, goes as she is with her holes open. One opened up, or that can't steam, or has no oil, is scuttled as before.
+- **Hit in port.** A ship damaged as she lay in port is now taken in hand six hours after, once her fires are out, and one already in hand has it added.
+  Before, one that was whole when she was hit was never mended until she next came in from sea.
+- **The player** orders it with the switch in the base's ship list (`doc/interface.md`), and can give her back to the yard with it. A staff that runs the player's operations leaves a ship given back where she is, unless the port is threatened.
+- **Not in:** a patch failing in heavy weather, a yard's limit to the ships in hand, and which ship has the dry dock.
 
 ## Recalls (12 December 2026)
 

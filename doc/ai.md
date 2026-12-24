@@ -438,6 +438,24 @@ at sea at once.
 
 Forces the player commands are the player's to keep clear: the messages warn of each storm.
 
+### Damaged ships sent on
+
+`src/sim/ai/sendOn.ts`, every three hours, for each side whose operations the staff runs (24 December 2026). The same rule for both; the figures are Claude's calls.
+
+- **How it sees a port of its own.** *Likely to fall*: the enemy it believes ashore there, or next to it by road, is worth its garrison or more. *Under his aircraft*: a
+  dozen or more are believed in reach (`underHisAir`) with too few fighters of its own over it. Otherwise under no threat.
+- **Who is patched** (`doc/simulation/logistics.md`, "Patched for passage"). From a port under no threat, a ship that would be fit at least 14 days sooner, and a third sooner, by
+  going on, passage and all. From one under his aircraft, any whose patch would spare her five days there. From one likely to fall, all that can be moved, those in refit among them.
+- **Where to.** The port that would have her fit soonest, of those within her oil that are no anchorage and under neither threat; from a port likely to fall, failing those, one under his aircraft. The way there is weighed as any passage is
+  (`weighPassage`), at the fleet's risk order. From under his aircraft it is a step bolder, and hours in their reach on the way count against going only where they are more than she would
+  lie in it, mending: weighed as any passage is, nothing ever left such a port. From a port likely to fall she goes whatever it says, if there is a way.
+- **With whom.** A destroyer or escort, two for a heavy ship, of those the port has over two; from a port likely to fall, whatever there is. One that can't steam goes only
+  with a ship to tow her, and no further than 1,800 miles. From a threatened port they sail as it gets dark.
+- **Sound ships leave** a port likely to fall, all but submarines, for the nearest that isn't.
+- One that has waited five days with no way it would risk goes back to the yard.
+- **A carrier force on its way home** strikes only at carriers, and at ships within 150 miles, which could come up with it (`boundHome` in `src/sim/air/staff.ts`). Nagumo had
+  done what he came for off Pearl Harbor, and turned away for fear of what might be left to strike him.
+
 ### Carriers keep clear
 
 Added 23 December 2026 (`src/sim/ai/keepClear.ts`). Until then a carrier force was steered only by the carriers it

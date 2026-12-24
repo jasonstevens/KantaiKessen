@@ -7,6 +7,7 @@ import { type StaffEstimate, newEstimate } from './ai/estimate.ts'
 import type { Contest } from './ai/contest.ts'
 import type { StaffPlan } from './ai/plans.ts'
 import type { LookOut } from './intel/looks.ts'
+import type { Passage, Repair } from './logistics/passage.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import type { AdmiralState } from './unit/admiral.ts'
@@ -45,9 +46,10 @@ import type { LandMask } from './world/landMask.ts'
  * at a home port, and convoys in port for a typhoon, 44 to 46 being other branches'; 49: when ships bound for a base were last
  * stopped; 50: what a field's aircraft are armed with for ships, and the torpedoes flown off it; 51: where each side's heavy
  * ships were lately torpedoed by submarines; 52: word of a base that has grown; 57: a ship's
- * shafts thrown by a torpedo, 53 to 56 being other branches'); a save from another format is refused, not converted.
+ * shafts thrown by a torpedo; 58: what is wrong with a ship in a yard's hands, those being patched for passage, and the
+ * work a patched ship still wants, 53 to 56 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 57
+export const STATE_FORMAT = 58
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -74,6 +76,11 @@ export interface ShipState {
   settled?: { how: 'beached' | 'sunk'; until: SimTime }
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
+  /** What the yard has in hand of her while she is laid up with damage, and her being got ready to go on before it is mended (`logistics/passage.ts`). */
+  repair?: Repair
+  passage?: Passage
+  /** She is to be mended where she lies: the player has said so, or the staff found no way to send her on. */
+  staysInYard?: true
   /**
    * Outside the theatre: where, and when and where it joins, if it does. One coming out from the Atlantic reaches
    * the chart `through` the Panama Canal or round Cape Horn at that time, and steams on to the base (`logistics/canal.ts`).
@@ -218,6 +225,10 @@ export interface ShipDamage {
   deckOutUntil?: SimTime
   /** Days of yard work heavy weather has made of her hull: sprung plates, buckled frames, a folded flight deck. */
   stormDays?: number
+  /** When she was patched for passage: her holes are stopped, and nothing more is mended (`logistics/passage.ts`). */
+  patched?: SimTime
+  /** The yard's work still owed on her where some of it is done or more was found, in days at a fleet base, and what her damage as it stood then came to by itself. */
+  owed?: { days: number; bill: number }
   /** When her side was last told of what the weather did to her. */
   toldStorm?: SimTime
   /** Degrees, positive to starboard. */
