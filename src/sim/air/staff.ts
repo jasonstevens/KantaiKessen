@@ -1,6 +1,7 @@
 import { type TorpedoesFor, armsFor } from './torpedoStock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
+import { fieldsInUse } from '../ai/estimate.ts'
 import { lookFound } from '../intel/looks.ts'
 import { foughtFor } from '../land/targets.ts'
 import { dangerAt } from '../logistics/routing.ts'
@@ -373,6 +374,16 @@ function coverWanted(state: SimState, world: World, side: Side): ToCover[] {
   })
 }
 
+/** How far off enough of a home's bombers for a raid can go. */
+function reachOf(ready: readonly Ready[]): number {
+  let bombers = 0
+  for (const { aircraft, count } of ready.filter(each => each.aircraft.role !== 'fighter' && each.aircraft.role !== 'floatplane' && each.aircraft.role !== 'flyingBoat').toSorted((a, b) => b.aircraft.radiusNmi - a.aircraft.radiusNmi)) {
+    bombers += Math.ceil(count * RAID_SHARE)
+    if (bombers >= LEAST_STRIKERS) return aircraft.radiusNmi
+  }
+  return 0
+}
+
 /** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
 function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[], toCover: readonly ToCover[]): boolean {
   const key = homeKey(home)
@@ -447,14 +458,18 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
         return threatened
       }
     }
-    // With no ships to strike, a base's bombers go for the nearest enemy airfield once a day.
+    // With no ships to strike, a base's bombers go once a day for the nearest enemy airfield believed in use, and with none such, for the nearest: not for one
+    // they have already put out of action while another beyond it flies.
     if (info.kind === 'base' && !raiding && state.airDays[`raid:${key}`] !== day) {
-      let nearest: { id: string; position: Position; nmi: number; land: boolean } | undefined
+      const bombersReach = reachOf(ready)
+      const inUse = new Set(fieldsInUse(state, info.side).map(field => field.base.id))
+      let nearest: { id: string; position: Position; nmi: number; land: boolean; used: boolean } | undefined
       for (const base of state.bases) {
         const record = world.data.bases[base.id]
         if (base.side === info.side || !record?.airfield) continue
         const nmi = distanceNmi(info.position, record.position)
-        if (!nearest || nmi < nearest.nmi) nearest = { id: base.id, position: record.position, nmi, land: record.airfield.land }
+        const used = inUse.has(base.id) && nmi <= bombersReach
+        if (!nearest || (used && !nearest.used) || (used === nearest.used && nmi < nearest.nmi)) nearest = { id: base.id, position: record.position, nmi, land: record.airfield.land, used }
       }
       if (nearest) {
         // Half of each squadron goes: the rest are kept armed for ships that are reported.

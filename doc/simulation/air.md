@@ -574,6 +574,30 @@ patrol over it by day, a third of its ready fighters and no more than its air fo
 - **Escort carriers.** Japan's went with its large convoys from 1944 (`logistics.md`). The Allies' were used off landings, and the staff
   sends them there already; none is recorded with a merchant convoy in the Pacific in the sources opened.
 
+### Fields cut off
+
+Traced in two June 1942 wars at April and October 1944, where Maloelap, Wotje, Rabaul and Truk, long passed by, had every squadron at full strength. What was found:
+
+- **New aircraft came by magic.** Any base with stores was made up to strength each day, wherever it lay. Mended (`src/sim/air/ferry.ts`): new aircraft
+  and crews start from a country's own ports and fly from field to field, 800 miles at most (Truk to Rabaul, which Japan flew, is 700), or go by sea where the
+  danger from the enemy's fields is under 0.3 (some 420 miles from one). None is flown into a field where the enemy's aircraft within 300 miles are three times
+  its own squadrons at full strength. A carrier is made up only in a port they reach. It holds for both sides. The numbers are judgement.
+- **Squadrons broke into ones and twos.** Each scout or bomber that came down on another field became a squadron of its own, and each got an aircraft a day: 581 of the
+  1,102 squadrons in one war had an establishment of two or fewer. Mended: aircraft join their own squadron's detachment where there is one, a small detachment is made
+  up as slowly as its share of a squadron would be, and one with nothing left is dropped.
+- **Nobody raided them.** A field's daily raid went for the nearest enemy airfield, out of action or not, so none went to those beyond: Maloelap was never bombed.
+  Mended: it goes for the nearest its side believes in use, if enough of its bombers reach one.
+- **Fuel is no fault here.** Truk still had 43,000 tons of stores and Rabaul 14,000 in October 1944, and a sortie takes half a ton to seven. A small atoll does run out
+  (Wotje and Jaluit had none left).
+
+Not mended, for each is larger than a fault:
+
+- Every aircraft on hand is fit to fly, at a depot or on an atoll: there are no spares and no repair, only the wear above.
+- No staff takes its airmen out of a field that is cut off, as Japan took its naval aircraft out of Rabaul in February 1944, nor moves squadrons up behind an advance: in October 1944
+  the Allies still had 256 aircraft at Guadalcanal and 157 at Espiritu Santo.
+- Japan stopped sending aircraft to Rabaul after the carrier raid on Truk of 16 and 17 February 1944 (Interrogation Nav 40), with the way still open. Here it goes on
+  until the way is lost.
+
 ## Seaplanes, tenders and transfers (with step 3b)
 
 - A seaplane carrier is a ship with her own floatplane squadron, flown off her catapults or hoisted out. A seaplane
@@ -599,7 +623,7 @@ made up from its side's output:
   rising to 110 in 1945; Japan 6 rising to 22 in 1944 and falling to 16 in 1945. What is not wanted waits, up to
   30 days of it.
 - Each day the emptiest squadrons are filled first, each by no more than a tenth of its establishment, and only
-  where they can be reached: on a base of their own side that has supplies and no enemy ashore, or in a carrier
+  where they can be reached ("Fields cut off" above): on a base of their own side that has supplies and no enemy ashore, or in a carrier
   lying in port. A carrier at sea is not made up.
 - New crews come at their side's standard for the date (Japan's falls to green from July 1943; the Allies' are
   trained throughout). A squadron that is more than half new crews drops to their experience, so a group that is

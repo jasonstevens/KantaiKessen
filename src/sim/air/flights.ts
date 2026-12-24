@@ -15,11 +15,11 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, comeBack, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
+import { type HomeInfo, available, cannotOperate, chance, comeBack, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, isReequipping, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
 import { drawTorpedoes } from './torpedoStock.ts'
 import { lostInOperations } from './wear.ts'
-import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
+import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load, Squadron } from './types.ts'
 import { drawSortie, sortieTons } from '../logistics/supply.ts'
 import { LOOK_NMI, leaves, lookCalledOff, lookHome, overBase } from '../intel/looks.ts'
 
@@ -431,20 +431,36 @@ function divert(state: SimState, world: World, flight: Flight): Home | undefined
   return best?.home
 }
 
-/** Gives a flight a new home: its aircraft leave their squadrons for new ones there. */
+/** Gives a flight a new home: its aircraft leave their squadrons for those of the same squadron already there, or for new ones. */
 function rehome(state: SimState, flight: Flight, home: Home): void {
+  const left = new Set<Squadron>()
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
     if (!squadron || part.count <= 0) continue
+    const share = part.count / Math.max(1, squadron.strength)
+    const flown = squadron.flown && { sorties: squadron.flown.sorties * share, asOf: squadron.flown.asOf }
     squadron.strength = Math.max(0, squadron.strength - part.count)
-    const share = part.count / Math.max(1, squadron.strength + part.count)
+    if (squadron.flown && flown) squadron.flown = { ...squadron.flown, sorties: squadron.flown.sorties - flown.sorties }
     // What a squadron is brought back up to goes with its aircraft.
     if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - part.count)
-    const moved = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [], ...(squadron.flown && { flown: { sorties: squadron.flown.sorties * share, asOf: squadron.flown.asOf } }) }
+    left.add(squadron)
+    // Left in ones and twos, each would be made up to strength on its own, and sooner than a whole squadron is.
+    const there = state.squadrons.find(each => each !== squadron && each.side === squadron.side && each.name === squadron.name && each.aircraft === squadron.aircraft && each.experience === squadron.experience && !isReequipping(state, each) && homeKey(each.home) === homeKey(home))
+    if (there) {
+      there.establishment = (there.establishment ?? there.strength) + part.count
+      there.strength += part.count
+      if (flown) there.flown = { sorties: flown.sorties + (there.flown?.sorties ?? 0), asOf: Math.max(flown.asOf, there.flown?.asOf ?? flown.asOf) }
+      part.squadronId = there.id
+      continue
+    }
+    const moved: Squadron = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [], ...(flown && { flown }) }
     state.squadrons.push(moved)
     part.squadronId = moved.id
   }
   flight.home = { ...home }
+  // One with nothing left, and nothing to be made up to, is no more.
+  const gone = [...left].filter(squadron => squadron.strength <= 0 && squadron.establishment === 0 && !squadron.downed && !state.flights.some(other => other.parts.some(part => part.squadronId === squadron.id)))
+  if (gone.length > 0) state.squadrons = state.squadrons.filter(squadron => !gone.includes(squadron))
 }
 
 /** A flight's aircraft are lost: out of fuel, or with nowhere to come down. */

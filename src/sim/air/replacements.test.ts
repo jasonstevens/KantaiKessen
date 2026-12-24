@@ -58,8 +58,8 @@ describe('replacements', () => {
 
   it('keep what is not wanted, up to a month of it', () => {
     const state = war()
-    // With no squadron flying a type that has been taken over from, nothing draws on it.
-    for (const squadron of state.squadrons) squadron.aircraft = squadron.side === 'allies' ? 'pby-5' : squadron.aircraft
+    // With no squadron there, nothing draws on it: any there is loses an aircraft now and then (`wear.ts`).
+    state.squadrons = []
     for (let day = 0; day < 90; day++) dayOfReplacements(state, world)
     expect(state.airPool.allies).toBe(replacementRate('allies', state.time).perDay * 30)
   })
