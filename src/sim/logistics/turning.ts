@@ -2,7 +2,7 @@ import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import { carries } from '../data/lift.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
-import type { ShipClass } from '../data/schema.ts'
+import type { ShipClass, ShipType } from '../data/schema.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 
 /** Merchant ships in port between voyages of the home trade (`trade.ts`), which sends them out. */
@@ -65,6 +65,19 @@ export function nameInPort(state: SimState, world: World, base: BaseState, most:
     base.turning = base.turning.filter(each => each.count > 0)
     if (base.turning.length === 0) delete base.turning
   }
+}
+
+/** The merchant ships lying in a port that are counts, or were for a raid, by type. */
+export function merchantsLying(state: SimState, world: World, base: BaseState): Partial<Record<ShipType, number>> {
+  const types: Partial<Record<ShipType, number>> = {}
+  const add = (classId: string, count: number): void => {
+    const type = world.data.classes[classId]?.type
+    if (type && count > 0) types[type] = (types[type] ?? 0) + count
+  }
+  for (const [classId, count] of Object.entries(base.shipping)) add(classId, count)
+  for (const { classId, count } of base.turning ?? []) add(classId, count)
+  for (const ship of state.ships) if (ship.base === base.id && !ship.sunk && isUnnamed(ship.id)) add(unnamedClass(ship.id), 1)
+  return types
 }
 
 /** Merchant ships made out of a port's counts for a raid are counts again: those not hurt when no raid is over them, those mended when the yard has done with them. */

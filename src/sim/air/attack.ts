@@ -4,7 +4,7 @@ import { rangeYards } from '../combat/kinematics.ts'
 import { reliability, tntKg } from '../combat/torpedo.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
-import { fieldUsed, raidStruck, raidedFrom } from '../ai/estimate.ts'
+import { fieldUsed, merchantsSeen, raidStruck, raidedFrom } from '../ai/estimate.ts'
 import { worthAshore } from '../ai/risk.ts'
 import { claimFromAir, claimedWorth } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
@@ -12,11 +12,13 @@ import { crowding, runwaysOf } from '../land/fields.ts'
 import { fireOn, flakAt, shellGuns } from '../land/guns.ts'
 import { hitLocks } from '../logistics/canal.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { merchantsLying } from '../logistics/turning.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { objectiveWeight, objectivesOfShip } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
-import type { Weather } from '../world/weather.ts'
+import { lightAt } from '../world/sky.ts'
+import { type Weather, weatherAt } from '../world/weather.ts'
 import { speedMade } from './advance.ts'
 import { dropBombs, dropTorpedoes } from './drop.ts'
 import { type Flak, HEAVY_CALIBRE_MM, gunFlak, heavyFlak, servedBy } from './flak.ts'
@@ -729,6 +731,9 @@ const BOMBED = {
   troops: { what: 'the troops', done: 'men lost' },
 } as const
 
+/** Cloud that hides a harbour from those over it, as it does from an aircraft sent to look (`intel/looks.ts`). */
+const HIDES_HARBOUR = 0.7
+
 /** Both sides' reports of a raid on a base, once its last section has gone in; and a canal's locks hit, shut. */
 export function reportBaseAttack(state: SimState, world: World, raid: Flight, baseId: string, what: BaseTarget, sections: AttackSection[], before: number, met: StrikeMeeting | undefined): void {
   const base = state.bases.find(candidate => candidate.id === baseId)
@@ -736,6 +741,8 @@ export function reportBaseAttack(state: SimState, world: World, raid: Flight, ba
   if (!base || !record) return
   const under = enemyOf(raid.side)
   raidedFrom(state, world, under, raid, before, record.position)
+  // Airmen over a base see what merchantmen lie in its harbour, unless cloud hides it.
+  if (base.side === under && weatherAt(state.seed, state.time, record.position).cloud < HIDES_HARBOUR && lightAt(state.time, record.position).level !== 'night') merchantsSeen(state, raid.side, baseId, merchantsLying(state, world, base))
   if (base.side === under) fieldUsed(state, raid.side, baseId, met?.engaged ?? 0)
   const lost = before - flightCount(raid)
   const runs = sections.flatMap(section => section.run ?? [])
