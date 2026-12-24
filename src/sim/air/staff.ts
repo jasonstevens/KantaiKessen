@@ -348,6 +348,8 @@ function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: r
   for (const flight of ours) {
     if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.target.taskForceId === best.taskForceId) continue
     const sent = state.contacts.find(contact => contact.side === info.side && contact.taskForceId === flight.target?.taskForceId)
+    // Nothing is better than troopships coming for a base of the side's.
+    if (sent && info.kind === 'base' && comesToLand(state, world, sent)) continue
     if (sent && score < strikeScore(state, info, objectives, sent) * (hasCarriers(best.estimate) && !hasCarriers(sent.estimate) ? CARRIERS_FOUND : BETTER_TARGET)) continue
     const at = strikeAim(best, state.time, info.position, flight.knots, 0)
     const nmi = distanceNmi(info.position, at)

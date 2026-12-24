@@ -109,6 +109,14 @@ describe('a field\'s bombers', () => {
     const [first, second] = waves({ transport: 2 }) as [number, number]
     expect(first).toBeGreaterThanOrEqual(18)
     expect(second).toBeGreaterThan(0)
+    // And no better target turns that strike aside, nor is another armed in its place.
+    const { state, contact } = setup({ transport: 2 }, ['tenedos'])
+    airStaff(state, world)
+    const sentAt = strikes(state).map(flight => [flight.id, flight.target?.taskForceId])
+    expect(sentAt).toHaveLength(1)
+    state.contacts.push({ ...structuredClone(contact), id: state.nextId++, taskForceId: contact.taskForceId + 1000, estimate: { count: 2, types: { fleetCarrier: 2 } } })
+    airStaff(state, world)
+    expect(strikes(state).filter(flight => flight.target?.taskForceId === contact.taskForceId).map(flight => [flight.id, flight.target?.taskForceId])).toEqual(sentAt)
     // Those lying at a base of their own are not coming for one of ours.
     expect(waves({ transport: 2 }, 'green-islands')).toEqual([0, 0])
   })
