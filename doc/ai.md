@@ -236,7 +236,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     operation, and pulled out as a covering force is.
   - Met by the enemy within 30 miles two runs in turn, the next brings drums: stores thrown over the side at 12 knots, a
     fifth of which are found.
-  - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer that can't go by
+  - Men given up ashore are brought away the same way, unless the player has a force of their own taking them off. A first landing of 1,800 men or fewer that can't go by
     day goes in by runs, 800 at the least in the first.
 - **Bombardments** (`src/sim/ai/bombardment.ts`, mission `bombard`; design 3.8; the firing is in
   `simulation/gunnery.md`). At local noon, for a base being fought for with an enemy field of 20 aircraft or more at it or

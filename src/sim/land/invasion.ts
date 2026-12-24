@@ -77,18 +77,28 @@ export function canLand(state: SimState, world: World, taskForce: TaskForce, bas
   return menOf(cargo.troops) > 0 || (cargo.suppliesTons > 0 && (base.side !== taskForce.side || spaceFor(state, world, base) >= 1))
 }
 
-/** Orders a task force's troops and stores ashore at the base it lies off: an enemy's, or one of its own being fought for or with no port to enter. Returns why not, if it can't. */
-export function orderLanding(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
+/** Why a force can't put its troops and stores ashore at a base now, if it can't. */
+export function whyNotLand(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
   const record = world.data.bases[baseId]
   const base = state.bases.find(candidate => candidate.id === baseId)
   if (!record || !base) return 'No such base.'
   const own = base.side === taskForce.side
   if (own && !foughtFor(base) && portNow(world.data, base, state.time) !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
-  settleCargo(state, world.data, taskForce)
-  const stores = (own || base.ashore?.side === taskForce.side) && (taskForce.cargo?.suppliesTons ?? 0) > 0
-  if (!taskForce.cargo || (menOf(taskForce.cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
+  const { cargo } = taskForce
+  const stores = (own || base.ashore?.side === taskForce.side) && (cargo?.suppliesTons ?? 0) > 0
+  if (!cargo || (menOf(cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
   if (own && !canLand(state, world, taskForce, base)) return 'There is no room ashore for the stores it carries.'
-  if (distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) return `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.`
+  return distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI ? `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.` : undefined
+}
+
+/** Orders a task force's troops and stores ashore at the base it lies off: an enemy's, or one of its own being fought for or with no port to enter. Returns why not, if it can't. */
+export function orderLanding(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
+  const record = world.data.bases[baseId]
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  settleCargo(state, world.data, taskForce)
+  const why = whyNotLand(state, world, taskForce, baseId)
+  if (why !== undefined || !record || !base || !taskForce.cargo) return why ?? 'No such base.'
+  const own = base.side === taskForce.side
   if (taskForce.landing?.base === baseId) return undefined
   if (own && !foughtFor(base)) {
     // On a quiet beach of its own it is the port's work and no assault (`logistics/unloading.ts`).
@@ -98,6 +108,7 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   }
   delete taskForce.unloading
   taskForce.landing = { base: baseId }
+  delete taskForce.takingOff
   taskForce.route = []
   const men = menOf(taskForce.cargo.troops)
   tell(state, { side: taskForce.side, kind: 'landingBegun', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...record.position }, detail: `${men > 0 ? `${men.toLocaleString('en-GB')} men` : 'Stores'} are going ashore from ${taskForce.name}.` })

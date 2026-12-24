@@ -23,6 +23,7 @@ import { fuelWarning } from './logistics/reach.ts'
 import { orderPassage, patchedKnots } from './logistics/passage.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { settleCargo, splitCargo } from './logistics/supply.ts'
+import { orderTakeOff } from './land/takeOff.ts'
 import { UNLOADING_LABELS, hoursToUnload } from './logistics/unloading.ts'
 import { endBombardment, orderBombardment } from './combat/bombard.ts'
 import { setLandOrders } from './ai/ashore.ts'
@@ -98,6 +99,7 @@ export type Command =
   | { type: 'SetTarget'; shipId: string; mark: number | null }
   | { type: 'SetTaskForceFleet'; taskForceId: number; fleetId: number | null }
   | { type: 'TakeConn'; shipId: string }
+  | { type: 'TakeMenOff'; taskForceId: number; stop?: true }
   | { type: 'TurnMarch'; marchId: number; order: 'back' | 'halt' | 'on' }
 
 /** A change to a task force's battle orders: each field given is set, and `null` clears it. */
@@ -254,6 +256,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       settleCargo(state, world.data, taskForce)
       const hours = hoursToUnload(state, world, taskForce, recordNow(record, base, state.time))
       delete taskForce.landing
+      delete taskForce.takingOff
       const { name } = taskForce
       enterPort(state, world, taskForce, base)
       return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[recordNow(record, base, state.time).unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
@@ -526,6 +529,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       delete taskForce.unloading
+      delete taskForce.takingOff
       delete taskForce.layAt
       if (mission === null) {
         delete taskForce.mission
@@ -585,6 +589,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       taskForce.route = route
       delete taskForce.convoy
+      delete taskForce.takingOff
       delete taskForce.layAt
       delete taskForce.landing
       delete taskForce.unloading
@@ -639,6 +644,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       ship.conned = true
       ship.helm = { heading: ship.battle.heading, speedKnots: ship.battle.orderedSpeed }
       return { ok: true }
+    }
+    case 'TakeMenOff': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      if (!command.stop && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
+      return done(orderTakeOff(state, world, taskForce, command.stop === true))
     }
     case 'TurnMarch':
       return done(turnMarch(state, world, side, command.marchId, command.order))

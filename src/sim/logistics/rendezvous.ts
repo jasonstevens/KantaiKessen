@@ -117,6 +117,7 @@ function setOut(state: SimState, world: World, taskForce: TaskForce, rendezvous:
   delete taskForce.mission
   delete taskForce.convoy
   delete taskForce.landing
+  delete taskForce.takingOff
   if (distanceNmi(taskForce.position, rendezvous.at) > 1) sailTo(world, taskForce, rendezvous.at)
   else taskForce.route = []
 }

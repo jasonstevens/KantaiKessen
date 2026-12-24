@@ -2,6 +2,7 @@ import type { Home } from '../air/types.ts'
 import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { SimState } from '../state.ts'
+import { keepInDiary } from '../diary.ts'
 import { type Side, type TaskForce, newlyThere } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 
@@ -44,6 +45,7 @@ export const MESSAGE_KINDS = [
   'leavingAdvised',
   'look',
   'lookedAt',
+  'menTakenOff',
   'noDeckLeft',
   'outOfFuel',
   'reinforcementArrived',
@@ -135,7 +137,9 @@ const FIGHTS_LENGTH = 60
 
 export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
   const staff = message.staff ?? (message.taskForceId !== undefined && state.taskForces.some(taskForce => taskForce.id === message.taskForceId && taskForce.side === message.side && taskForce.staff === true))
-  state.messages.push({ id: state.nextId++, time: state.time, ...message, ...(staff && { staff: true }) })
+  const told: Message = { id: state.nextId++, time: state.time, ...message, ...(staff && { staff: true }) }
+  state.messages.push(told)
+  keepInDiary(state, told)
   const daily = message.kind === 'fightAshore'
   const own = state.messages.filter(candidate => candidate.side === message.side && (candidate.kind === 'fightAshore') === daily)
   if (own.length > (daily ? FIGHTS_LENGTH : LOG_LENGTH)) {

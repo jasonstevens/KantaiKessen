@@ -9,6 +9,7 @@ import type { StaffPlan } from './ai/plans.ts'
 import type { LookOut } from './intel/looks.ts'
 import type { Passage, Repair } from './logistics/passage.ts'
 import type { Contact } from './detect/contacts.ts'
+import type { DiaryEntry } from './diary.ts'
 import type { Message } from './detect/messages.ts'
 import type { AdmiralState } from './unit/admiral.ts'
 import type { FleetState } from './unit/fleet.ts'
@@ -50,7 +51,7 @@ import type { LandMask } from './world/landMask.ts'
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: the ship each
- * claim was truly made on); a save from another format is refused, not converted.
+ * claim was truly made on, where a force lay, the men taken off a beach and the war diary); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 67
 
@@ -636,6 +637,8 @@ export interface SimState {
   plans: StaffPlan[]
   /** What each side has been told, the oldest first. */
   messages: Message[]
+  /** What of it is kept for the whole war (`diary.ts`): written as it is told, and read by nothing but the view. */
+  diary: DiaryEntry[]
   /** Set when the war is over, with the side beaten outright if one was. The clock stops there. */
   ended?: { time: SimTime; beaten?: Side }
   engagements: Engagement[]
@@ -694,5 +697,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], submarineActions: [], spreads: [], patrolLog: { allies: {}, japan: {} }, effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], diary: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], submarineActions: [], spreads: [], patrolLog: { allies: {}, japan: {} }, effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

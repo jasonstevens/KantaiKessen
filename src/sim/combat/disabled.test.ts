@@ -67,14 +67,17 @@ describe('a disabled ship', () => {
     abandon('zuiho')
     wait(5)
     const left = behind()!
-    // No ship near could tow her.
+    // No ship is by her to tow her, or to put men back aboard.
+    left.shipIds = ['zuiho']
     state.taskForces = [left]
     const answer = (): void => expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'standBy' })).toEqual({ ok: true })
     const asked = (): number => state.messages.filter(message => message.kind === 'shipDisabled').length
     answer()
     const tow = left.disabled!.stoodBy!.tow
     left.disabled!.stoodBy!.tow = true
-    for (let hour = 0; hour < 10; hour++) wait(60)
+    // Not for the time that passes: it was once asked every six hours.
+    state.time += 8 * 3600
+    wait(10)
     expect(left.disabled!.choice).toBe('standBy')
     expect(asked()).toBe(1)
     // An enemy who could be here in two hours is news, once.

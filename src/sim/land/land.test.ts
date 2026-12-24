@@ -61,7 +61,7 @@ describe('the day ashore', () => {
       dayOfLand(state, world)
       state.time += 86_400
     }
-    const told = (side: 'allies' | 'japan') => state.messages.filter(message => message.kind === 'fightAshore' && message.side === side)
+    const told = (side: 'allies' | 'japan') => state.messages.filter(message => message.kind === 'fightAshore' && message.side === side && message.baseId === 'truk')
     expect(told('allies')).toHaveLength(3)
     expect(told('japan')).toHaveLength(3)
     expect(told('allies')[0]!.detail).toMatch(/^Our men attacked\. We lost [\d,]+ men in the day and have 4,\d{3}, with stores for 19 days\./)

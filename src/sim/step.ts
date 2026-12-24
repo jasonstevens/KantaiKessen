@@ -24,6 +24,7 @@ import { tellArrived } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
 import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
 import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
+import { hourOfTakingOff } from './land/takeOff.ts'
 import { dayOfMarches } from './land/march.ts'
 import { dayOfSurrender } from './land/surrender.ts'
 import { hourOfCanal } from './logistics/canal.ts'
@@ -110,6 +111,7 @@ function theatre(state: SimState, world: World): void {
     hourOfPatrols(state, world)
     hourOfEstimates(state, world)
     hourOfLandings(state, world)
+    hourOfTakingOff(state, world)
     hourOfBombardments(state, world)
     hourOfSupport(state, world)
     hourOfFlotillas(state, world)

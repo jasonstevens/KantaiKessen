@@ -273,6 +273,22 @@ decide it, which is group 4's line about the bombers' reach.
 side has not identified; the report's rows come only from the side's view (build it from a view with the truth
 withheld and compare). The diary is never imported under `src/sim/ai`, `air`, `combat`.
 
+**The view, as built** (24 December 2026, `src/sim/diaryView.ts`; the screen is a second round's):
+
+- `view.diary` is `{ total, latest }`: how many entries the side has, and its last 100, the oldest first. The whole of
+  it is `diaryView(state, world, side)`: a long war's runs to thousands, too many to copy with every view, so the
+  worker needs a message that asks for it when "War diary" is pressed.
+- An entry (`DiaryView`) has `id`, `time`, `kind` and, where they apply, `position`, `baseId` and `baseName`, `shipId`,
+  `shipName` and `shipNavy`, `taskForceName`, and `detail`, in the words the side was told in. The kinds: `action`, `airAttack`,
+  `baseLost`, `baseTaken`, `landing` (with `enemys` where it is his on the side's base), `merchantsLost` (a day's nameless
+  ships together, `count`), `shipCrippled` (once a ship a day), `shipLost` (a submarine's never says how) and `strike` (on ships; raids on bases
+  are left to the log).
+- An `action` entry carries `action`: `began`, `lost`, `crippled` and `hit` (the side's own ships, `{ id, name, navy }`) and
+  `claims` (the enemy's, in words). It is only what the side was told.
+- It is written by `tell`, in `detect/messages.ts`, and a test finds any other file of the simulation that names it.
+- What a strike attacked is in the words of its message (`hitsClaimedText` in `claims.ts`), not worked out in `describe.ts`: only the
+  simulation has the claims section by section.
+
 ## 4. Giving a force its destination (J3, J10, J11, A15, C4, L13, Q3)
 
 **Causes.**
@@ -322,6 +338,8 @@ right-click with the button out; the card's box the same in every state; a drag 
 
 ## 5. Landings (L1, L2, L4, L7, L8, L9, L11, J6, A11)
 
+*Built in the simulation, 24 December 2026: items 2 and 4 to 7, and what item 3's block needs (its shape is at the end of this group).*
+
 **Causes.**
 - The loading form's `onSubmit` clears itself whatever the answer (`BasePanel.tsx`); nothing says the room before.
 - An arrival within 50 nmi of an enemy force is never told: the engagement opens, `routeCourse`
@@ -365,6 +383,19 @@ raised. 1 and 3 are the interface.
 hour and ends with none ashore. Browser: the form's line at 3 attack transports and one division; the form after a
 refusal; the card's block the same size before, during and after a landing.
 
+**The view, as built** (24 December 2026, `src/sim/landingView.ts`; the block is a second round's):
+
+- `taskForce.landingParty` is there for a force with troops aboard, one lying off men of its side's who are fighting
+  ashore, and one taking men off. `aboard` and `room` are men; `doing` is `{ what: 'landing' }` or
+  `{ what: 'takingOff', men }`, the men it has so far.
+- `at` is the base it lies off (`off: true`) or that its route ends at (`off: false`), and is missing at sea with neither: `base`,
+  `name`, `ours` (`men`, `storesDays`), `enemy` (`men`, `asOf`, `from`: `record`, `landingSeen`, `patrols` or `fought`),
+  `landRefused` and `takeOffRefused` (why not now, in words; missing when it can), `takeOffHours`, `attacking` (`ours`,
+  `theirs`; only with a fight ashore) and `ordered` (true to attack, false to hold, null for the staff).
+- The keys send `Land` (`taskForceId`, `base`), `TakeMenOff` (`taskForceId`, and `stop: true` to leave off) and `SetLandOrders`
+  (`base`, `attack`: true, false or null).
+- New messages: `fightAshore`, each day of a fight; `landingOver`, the end of a landing order and why; `menTakenOff`.
+
 ## 6. Seeing the bases together (W5, L3, L13, J11)
 
 **Cause.** The list shows forces, air groups and ships in port; a base with neither is in no section, and the
@@ -383,6 +414,8 @@ shown only while searching. A row opens the base's panel.
 finds one row; the keys never move as they are pressed; 179 rows scroll without the pinned block moving.
 
 ## 7. Carrier battle timings (C8, C9, C10, C13, C21)
+
+*Built in the simulation, 24 December 2026: flights on an abandoned carrier are struck, and aircraft in the air with no deck left are warned of once (`noDeckLeft`).*
 
 **Causes.** `deckOutUntil`, `phaseEnds` and `deckSeconds` are in the simulation and not in the view. A raid's card
 names `foundBy` (`src/sim/air/direction.ts:112`), the nearest watcher, as though the target. `strikeBelow`
@@ -415,6 +448,8 @@ window; `document.documentElement.scrollWidth` equals the window's width; "Start
 window.
 
 ## 9. Crippled ships, tows and repairs (J1, C7, W7)
+
+*Built in the simulation, 24 December 2026: "Ship disabled" is asked again only when something has changed. The time the staff decides by is `taskForce.disabled.deadline`, in the view already, once `told` is set.*
 
 - "Ship disabled" is asked again each `STAND_BY_SECONDS` (six hours) and answered by the staff after
   `ANSWER_SECONDS` (3600) if the clock runs (`disabled.ts`). Mend: the alert's card says "The staff decides at
@@ -453,6 +488,8 @@ window.
 ---
 
 ## Plain faults not already under a group
+
+*Built, 24 December 2026: the idle force's fuel, nautical miles in looks, the doubled full stop and the commas. "0 rounds fired in 0 minutes" is the interface's.*
 
 Each is S unless said. "sim" means wars may change: run the benches.
 

@@ -80,6 +80,7 @@ export function describeMessage(message: MessageView): string {
     case 'leavingAdvised': return message.detail ?? 'The staff proposes to move the fleet.'
     case 'look': return message.detail ?? 'A harbour has been looked into.'
     case 'lookedAt': return message.detail ?? 'An enemy aircraft has been over a base.'
+    case 'menTakenOff': return `${message.taskForceName ?? 'A task force'} at ${message.baseName ?? 'a base'}: ${message.detail}`
     case 'noDeckLeft': return `${home}: ${message.detail}`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'reinforcementArrived': return `${detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
@@ -162,6 +163,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   leavingAdvised: 'bases',
   look: 'contacts',
   lookedAt: 'contacts',
+  menTakenOff: 'bases',
   noDeckLeft: 'air',
   outOfFuel: 'movement',
   reinforcementArrived: 'ships',
@@ -237,6 +239,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   leavingAdvised: 'Fleet advised to leave',
   look: 'Look into a harbour',
   lookedAt: 'Enemy look at a base',
+  menTakenOff: 'Men taken off',
   noDeckLeft: 'No deck left',
   outOfFuel: 'Task force out of fuel',
   reinforcementArrived: 'Troops arrived',
@@ -315,6 +318,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   leavingAdvised: 'urgent',
   look: 'notable',
   lookedAt: 'notable',
+  menTakenOff: 'notable',
   noDeckLeft: 'urgent',
   outOfFuel: 'urgent',
   reinforcementArrived: 'routine',

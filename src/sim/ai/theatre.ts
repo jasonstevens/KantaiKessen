@@ -26,6 +26,7 @@ import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { lookFirst, raidTarget } from '../intel/staffLooks.ts'
 import { canLand, orderLanding } from '../land/invasion.ts'
+import { beingTakenOff } from '../land/takeOff.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
@@ -1371,7 +1372,7 @@ function landOn(state: SimState, world: World, side: Side, base: BaseState, due:
   // Men already ashore there count, and are not reinforced when they are enough or are to be brought away.
   const there = base.ashore?.side === side ? strengthOf(world.data, base.ashore.troops) : 0
   const wanted = Math.ceil(believedStrength(state, world, side, base.id) * odds) - there
-  if (there > 0 && (wanted <= 0 || base.ashore?.takeOff || contestFor(state, side, base.id)?.runs)) return false
+  if (there > 0 && (wanted <= 0 || base.ashore?.takeOff || beingTakenOff(state, side, base.id) || contestFor(state, side, base.id)?.runs)) return false
   const need = Math.max(FEWEST_MEN, wanted)
   // One going in by night counts among those on at once from its first run: until then it takes no ships from the rest,
   // and goes by day if it can.

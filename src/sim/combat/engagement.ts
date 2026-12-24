@@ -233,7 +233,7 @@ export function updateEngagements(state: SimState, world: World): void {
     for (const id of ids) {
       engaged.add(id)
       const taskForce = forces.find(candidate => candidate.id === id) as TaskForce
-      if (!taskForce.battle && taskForce.route.length === 0 && (taskForce.landing || taskForce.unloading)) taskForce.layAt = { ...taskForce.position }
+      if (!taskForce.battle && taskForce.route.length === 0 && (taskForce.landing || taskForce.takingOff || taskForce.unloading)) taskForce.layAt = { ...taskForce.position }
       enterBattle(world, taskForce, shipsIn(taskForce))
     }
   }

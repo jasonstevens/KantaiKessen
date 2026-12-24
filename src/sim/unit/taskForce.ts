@@ -158,6 +158,8 @@ export interface TaskForce {
   hunted?: Hunt
   /** Troops it has been ordered to land at an enemy base. */
   landing?: { base: string }
+  /** Ordered to take its side's men off the base it lies off, and how many it has so far (`land/takeOff.ts`). */
+  takingOff?: { base: string; men: number }
   /** When it last put men or stores ashore on a beach the enemy's guns there don't cover (`combat/shore.ts`). */
   offBeach?: number
   /** Lying off one of its own side's ports while its cargo goes ashore (`logistics/unloading.ts`), and whether it goes in once it is empty. */
