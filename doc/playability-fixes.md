@@ -3,7 +3,21 @@
 Written 24 December 2026 by Claude Fable in the `playability` branch, for an Opus builder who knows only the
 repository and this note. Line numbers are of the branch at `897fbdff`.
 
-**Nothing here is approved for building.** The user asked for a deep dive into what gets in the way of playing,
+**Approved by the user, 24 December 2026**, asked whether to build groups 1, 2, 4 and 8 and the plain faults with the
+settings below: "Yeah, let's follow your rec and just keep going until it's all done. Except 8, I don't give a fuck
+about small windows." So everything here is to be built but group 8: groups 1, 2, 4 and the plain faults first, then
+3, 5, 6, 7 and 9 to 12. The settings they were shown and approved:
+
+- The arrival of a force the player commands stops the clock.
+- A hit on a carrier or battleship of the player's side stops the clock.
+- A card of ordinary news leaves by itself after 20 seconds; a card that stopped the clock stays.
+- A war opens with nobody flying a player's carriers' aircraft, as now; the card says so, with one button that leaves them to the staff.
+- A destination on an enemy base: carriers stop 170 nmi off, other warships 25, with "Go right in"; landings and bombardments go right in.
+
+Not built, as recommended on the page: "Stay here"; "Go into port on arrival" (it stays "Enter port at ..." on the
+card). Small windows: nothing is to be done for them, and new work is looked at on a window of 1440 by 900 or larger.
+
+The user asked for a deep dive into what gets in the way of playing,
 and said of the aim: "Just want it all to be very natural and easy to figure out how to play" and "I don't want a
 lot of games to be too pushy". Six players went through the game and two checkers tried to prove each finding
 wrong. What stood is joined into twelve groups on the page the user chooses from,
