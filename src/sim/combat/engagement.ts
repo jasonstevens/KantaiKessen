@@ -8,7 +8,7 @@ import { shipRecord } from '../data/ships.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipBattle, ShipState, SightKind, SimState, World } from '../state.ts'
 import { actionEnds, actionGoesOn, doctrineOf } from '../unit/admiral.ts'
-import { type TaskForce, rejoinRoute } from '../unit/taskForce.ts'
+import { type TaskForce, goBack, rejoinRoute } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
@@ -168,6 +168,7 @@ function leaveBattle(world: World, taskForce: TaskForce, ships: ShipState[]): vo
   delete taskForce.caughtAt
   // The fight has taken it off its route: it finds its way on from where its guide is, or stops where it can't.
   if (!rejoinRoute(world.mask, taskForce)) taskForce.route = []
+  goBack(world.mask, taskForce)
 }
 
 /** Opens, joins and closes engagements as task forces come within range of an enemy that one of them knows of. */
@@ -232,6 +233,7 @@ export function updateEngagements(state: SimState, world: World): void {
     for (const id of ids) {
       engaged.add(id)
       const taskForce = forces.find(candidate => candidate.id === id) as TaskForce
+      if (!taskForce.battle && taskForce.route.length === 0 && (taskForce.landing || taskForce.unloading)) taskForce.layAt = { ...taskForce.position }
       enterBattle(world, taskForce, shipsIn(taskForce))
     }
   }

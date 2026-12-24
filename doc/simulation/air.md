@@ -270,6 +270,7 @@ screen adds nothing to two battleships. At Santa Cruz the strikes went once the 
 
 - A force under air attack has its ships in places of their own, as in a surface action, stepped by the second while
   an attack is going in. The player can take the conn. There are no battle orders for it: there is no ship to fight.
+  One that lay stopped goes back to its place when the raid is over (`land.md`, "A force put off its beach").
 - A dive bomber's bomb falls where its pilot judged she would be eight seconds on, and hits if her hull is there. A
   torpedo goes into the water at its drop, 300 to 2,000 yards off, further the heavier the fire, and runs as any other
   does. Four recorded attacks set the pilot's errors in speed (0.4) and heading (30 degrees): `action.test.ts`.

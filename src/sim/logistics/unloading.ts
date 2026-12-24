@@ -43,16 +43,24 @@ function craftOf(state: SimState, world: World, taskForce: TaskForce, record: Ba
 
 export const hasCargo = (taskForce: TaskForce): boolean => taskForce.cargo !== undefined && (taskForce.cargo.oilTons > 0 || taskForce.cargo.suppliesTons > 0 || menOf(taskForce.cargo.troops) > 0)
 
+/**
+ * The tons of stores a base can still take from a force: any that are over stay in the ships. Those of a force on its way
+ * into the port are worked all the same, and what is over lies in the ships there, counted with the base's.
+ */
+const spaceFor = (state: SimState, record: Base, base: BaseState, taskForce: TaskForce): number => (taskForce.unloading && !taskForce.unloading.enters ? Math.max(0, suppliesRoom(state, record, base) - base.suppliesTons) : Infinity)
+
 /** How many hours a force's cargo takes to go ashore at a base with the port to itself. */
 export function hoursToUnload(state: SimState, world: World, taskForce: TaskForce, record: Base): number {
   const cargo = taskForce.cargo
   if (!cargo) return 0
   const hour = hourAt(record)
   const craft = craftOf(state, world, taskForce, record)
-  return Math.ceil(Math.max(menOf(cargo.troops) / (hour.men + craft.men), cargo.oilTons / hour.oilTons, cargo.suppliesTons / (hour.suppliesTons + craft.suppliesTons)))
+  const base = state.bases.find(each => each.id === taskForce.unloading?.base)
+  const supplies = base ? Math.min(cargo.suppliesTons, spaceFor(state, record, base, taskForce)) : cargo.suppliesTons
+  return Math.ceil(Math.max(menOf(cargo.troops) / (hour.men + craft.men), cargo.oilTons / hour.oilTons, supplies / (hour.suppliesTons + craft.suppliesTons)))
 }
 
-/** An hour's unloading of one force, out of what the port has left of the hour. Returns whether it is empty. */
+/** An hour's unloading of one force, out of what the port has left of the hour. Returns whether it is done: empty, or with only stores left that there is no room for. */
 export function unloadHour(state: SimState, world: World, taskForce: TaskForce, base: BaseState, left: HourLeft): boolean {
   settleCargo(state, world.data, taskForce)
   const cargo = taskForce.cargo
@@ -61,7 +69,8 @@ export function unloadHour(state: SimState, world: World, taskForce: TaskForce, 
   const record = recordNow(written, base, state.time)
   const craft = craftOf(state, world, taskForce, record)
   const oil = Math.min(cargo.oilTons, left.oilTons)
-  const supplies = Math.min(cargo.suppliesTons, left.suppliesTons + craft.suppliesTons)
+  const space = spaceFor(state, record, base, taskForce)
+  const supplies = Math.min(cargo.suppliesTons, left.suppliesTons + craft.suppliesTons, space)
   let men = Math.floor(left.men + craft.men)
   left.oilTons -= oil
   left.suppliesTons -= Math.max(0, supplies - craft.suppliesTons)
@@ -69,7 +78,7 @@ export function unloadHour(state: SimState, world: World, taskForce: TaskForce, 
   cargo.suppliesTons -= supplies
   const room = roomOf(record)
   base.oilTons = Math.max(base.oilTons, Math.min(room.oilTons, base.oilTons + oil))
-  base.suppliesTons = Math.max(base.suppliesTons, Math.min(suppliesRoom(state, record, base), base.suppliesTons + supplies))
+  base.suppliesTons += supplies
   for (const each of cargo.troops) {
     const going = Math.min(each.men, men)
     if (going <= 0) continue
@@ -80,7 +89,8 @@ export function unloadHour(state: SimState, world: World, taskForce: TaskForce, 
   }
   cargo.troops = cargo.troops.filter(each => each.men > 0)
   // The last few hundredweight are not another hour's work.
-  if (cargo.oilTons > 0.01 || cargo.suppliesTons > 0.01 || cargo.troops.length > 0) return false
+  if (cargo.oilTons > 0.01 || cargo.troops.length > 0) return false
+  if (cargo.suppliesTons > 0.01) return space - supplies <= 0.01
   delete taskForce.cargo
   return true
 }

@@ -526,6 +526,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       delete taskForce.unloading
+      delete taskForce.layAt
       if (mission === null) {
         delete taskForce.mission
         delete taskForce.staff
@@ -584,6 +585,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       taskForce.route = route
       delete taskForce.convoy
+      delete taskForce.layAt
       delete taskForce.landing
       delete taskForce.unloading
       endBombardment(state, world, taskForce)

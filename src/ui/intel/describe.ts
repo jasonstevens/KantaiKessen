@@ -73,6 +73,7 @@ export function describeMessage(message: MessageView): string {
     case 'garrisonSurrendered': return `${message.detail}`
     case 'landingBegun': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'landingOver': return `${message.taskForceName ?? 'A task force'} at ${message.baseName ?? 'a base'}: ${message.detail}`
     case 'leavingAdvised': return message.detail ?? 'The staff proposes to move the fleet.'
     case 'look': return message.detail ?? 'A harbour has been looked into.'
     case 'lookedAt': return message.detail ?? 'An enemy aircraft has been over a base.'
@@ -152,6 +153,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   garrisonSurrendered: 'bases',
   landingBegun: 'bases',
   landingFought: 'bases',
+  landingOver: 'bases',
   leavingAdvised: 'bases',
   look: 'contacts',
   lookedAt: 'contacts',
@@ -224,6 +226,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   garrisonSurrendered: 'Garrison surrendered',
   landingBegun: 'Landing begun',
   landingFought: 'Fight ashore',
+  landingOver: 'Landing over',
   leavingAdvised: 'Fleet advised to leave',
   look: 'Look into a harbour',
   lookedAt: 'Enemy look at a base',
@@ -299,6 +302,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   garrisonSurrendered: 'urgent',
   landingBegun: 'notable',
   landingFought: 'notable',
+  landingOver: 'notable',
   leavingAdvised: 'urgent',
   look: 'notable',
   lookedAt: 'notable',

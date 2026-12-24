@@ -2,7 +2,7 @@ import type { Home } from '../air/types.ts'
 import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { SimState } from '../state.ts'
-import type { Side } from '../unit/taskForce.ts'
+import { type Side, type TaskForce, newlyThere } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 
 /** The kinds of thing a side is told of. One per line, in name order; each feature adds its own. */
@@ -39,6 +39,7 @@ export const MESSAGE_KINDS = [
   'garrisonSurrendered',
   'landingBegun',
   'landingFought',
+  'landingOver',
   'leavingAdvised',
   'look',
   'lookedAt',
@@ -136,4 +137,12 @@ export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): vo
     const drop = own[0] as Message
     state.messages.splice(state.messages.indexOf(drop), 1)
   }
+}
+
+/**
+ * A force's route has run out, sailing or in an action. The staff's own convoys and patrols report when they unload or
+ * reach their station, not at each leg's end.
+ */
+export function tellArrived(state: SimState, taskForce: TaskForce): void {
+  if (newlyThere(taskForce) && !taskForce.staff) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
 }

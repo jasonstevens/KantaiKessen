@@ -234,6 +234,8 @@ decide it, which is group 4's line about the bombers' reach.
 
 ## 3. Being told what happened (C1, C2, C18, C19, A4, A5, J4, J16, Al7, L6, L8, W3)
 
+*Built in the simulation, 24 December 2026: items 1 to 3, the bombs of item 6, and item 5's record (its shape is at the end of this group).*
+
 **Causes.**
 - `claimAfterAction` (`src/sim/detect/claims.ts:184-193`) lets every ship claim the same unnamed enemy.
 - `takenFor` (`claims.ts:89-103`) gives a claim the type the contact holds most of, not the type attacked; `SINKS`

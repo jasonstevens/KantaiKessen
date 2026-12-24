@@ -126,6 +126,13 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   put their cargoes together (`splitCargo` and `joinCargo` in `src/sim/logistics/supply.ts`). Before, a detached
   ship left her cargo behind and a joining one lost hers. What went down with a ship is written off first, and a ship
   called from another force to take one in tow brings what she carries.
+- **Men are in the ships built to carry them**, spread over all of those, and in warships only when they are full
+  (`menIn` in `supply.ts`). So a destroyer sunk in company with transports that had room for everyone drowns none of
+  the troops, and a transport takes her whole share. Before 24 December 2026 every ship's possible room counted alike.
+- **Stores there is no room for** stay in the ships of a force landing them over a beach or lying off to unload, and its
+  side is told; a staff convoy goes home with them. A force that goes into the port has all of its stores worked at the
+  port's rate: what is over the room lies in the ships there and is counted with the base's. They used to vanish. Oil
+  beyond a base's tanks still does.
 - What a force is about goes with the ships it is about when it is divided (`divideWork` in `convoy.ts`): a tow with
   its two ships, a disabled ship's question or order with her. A tow whose ships are parted is cast off, and a
   question about a ship running dry is dropped and put afresh. Tows go over when a force joins another.

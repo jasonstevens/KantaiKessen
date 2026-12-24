@@ -120,6 +120,8 @@ export interface TaskForce {
   outOfFuel: boolean
   /** Waypoints still to reach, the destination last. Empty when the task force has none. */
   route: Position[]
+  /** Where it lay stopped when aircraft, or an enemy off a beach it was landing on, put it under way: it goes back there when they are gone. */
+  layAt?: Position
   /** Its formation in battle; unset, its ships take the one that suits them. */
   formation?: Formation
   orders?: BattleOrders
@@ -401,13 +403,21 @@ export interface FuellingNote {
   seaState?: number
 }
 
+/** What ships can carry between them. Of the men, those that would be in warships lent to it, which take only what the ships built for it haven't room for. */
+export interface Lift {
+  oilTons: number
+  suppliesTons: number
+  troops: number
+  warshipTroops?: number
+}
+
 /** What a task force's ships carry between them. */
 export interface Cargo {
   oilTons: number
   suppliesTons: number
   troops: { unitId: string; men: number }[]
   /** What its ships could carry when it loaded. */
-  capacity: { oilTons: number; suppliesTons: number; troops: number }
+  capacity: Lift
 }
 
 /** Sails a task force along its route for a number of seconds, by great circle from waypoint to waypoint. */
@@ -427,6 +437,30 @@ export function moveTaskForce(taskForce: Pick<TaskForce, 'heading' | 'position' 
       remaining = 0
     }
   }
+}
+
+/** A force this near the place it lay has come back to it, in nautical miles. */
+const BACK_NMI = 0.6
+
+/** Whether a force put off the place where it lay is on its way back to it: a route given it since is not that. */
+export function goingBack(taskForce: Pick<TaskForce, 'layAt' | 'route'>): boolean {
+  const end = taskForce.route.at(-1)
+  return taskForce.layAt !== undefined && end !== undefined && distanceNmi(end, taskForce.layAt) < BACK_NMI
+}
+
+/** An action over, a force that lay stopped before it sets off back to where it lay, if it was put off it. */
+export function goBack(mask: LandMask, taskForce: Pick<TaskForce, 'layAt' | 'position' | 'route'>): void {
+  if (taskForce.layAt === undefined || goingBack(taskForce)) return
+  const route = taskForce.route.length === 0 && distanceNmi(taskForce.position, taskForce.layAt) >= BACK_NMI ? findRoute(mask, taskForce.position, taskForce.layAt) : undefined
+  if (route) taskForce.route = route
+  else delete taskForce.layAt
+}
+
+/** A force's route has run out: whether that is news, and not only its coming back to where it lay. */
+export function newlyThere(taskForce: Pick<TaskForce, 'layAt' | 'position'>): boolean {
+  const back = taskForce.layAt !== undefined && distanceNmi(taskForce.position, taskForce.layAt) < BACK_NMI
+  delete taskForce.layAt
+  return !back
 }
 
 /**

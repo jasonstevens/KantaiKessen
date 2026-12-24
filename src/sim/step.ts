@@ -20,7 +20,7 @@ import { markSubmarines } from './combat/submarine.ts'
 import { submarineActionStep } from './combat/submarineAction.ts'
 import { moveSubmarines, offHerRoute } from './combat/submarineAi.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
-import { tell } from './detect/messages.ts'
+import { tellArrived } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
 import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
 import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
@@ -84,8 +84,7 @@ function theatre(state: SimState, world: World): void {
     if (taskForce.route.length === 0) continue
     // A boat that is down makes only what her battery gives; a carrier force makes good its turns into the wind.
     moveTaskForce(taskForce, (THEATRE_TICK_SECONDS * (taskForce.submerged ? submergedKnots(world.data, taskForce) : speedMade(state, world.data, taskForce))) / Math.max(1, taskForce.speedKnots))
-    // The staff's own convoys and patrols report when they unload or reach their station, not at each leg's end.
-    if (taskForce.route.length === 0 && !taskForce.staff) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+    if (taskForce.route.length === 0) tellArrived(state, taskForce)
   }
   moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)

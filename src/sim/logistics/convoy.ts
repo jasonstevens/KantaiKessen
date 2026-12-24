@@ -9,7 +9,7 @@ import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import { fleetInPort, formedInFleet } from '../unit/fleet.ts'
-import type { Side, TaskForce } from '../unit/taskForce.ts'
+import { type Side, type TaskForce, goingBack } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi, interpolate } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
@@ -17,6 +17,7 @@ import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, s
 import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
 import { endPatrol } from './patrols.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
+import { canLand, landingOver, noRoom } from '../land/invasion.ts'
 import { OFF_BASE_NMI, capacityOf, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { lieInPort } from './turning.ts'
 import { shipRecord } from '../data/ships.ts'
@@ -197,6 +198,8 @@ export function hourOfUnloading(state: SimState, world: World): void {
     if (!unloading) continue
     const base = state.bases.find(each => each.id === unloading.base)
     const record = world.data.bases[unloading.base]
+    // Put off by a raid, it is on its way back.
+    if (base?.side === taskForce.side && (goingBack(taskForce) || (taskForce.battle && taskForce.layAt))) continue
     // The port has fallen, or the force has gone or been sent from it.
     if (!base || !record || base.side !== taskForce.side || taskForce.route.length > 0 || distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) {
       delete taskForce.unloading
@@ -209,6 +212,7 @@ export function hourOfUnloading(state: SimState, world: World): void {
     if (!unloadHour(state, world, taskForce, base, hour)) continue
     delete taskForce.unloading
     if (unloading.enters) berth(state, world, taskForce, base)
+    else if (hasCargo(taskForce)) landingOver(state, world, taskForce, base.id, noRoom(taskForce))
   }
 }
 
@@ -541,7 +545,8 @@ export function hourOfConvoys(state: SimState, world: World): void {
       continue
     }
     settleCargo(state, world.data, taskForce)
-    if (hasCargo(taskForce)) {
+    // Stores there is no room for go back with it.
+    if (hasCargo(taskForce) && ((taskForce.cargo?.oilTons ?? 0) > 0 || canLand(state, world, taskForce, base))) {
       const cargo = taskForce.cargo
       const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
       taskForce.unloading = { base: base.id }

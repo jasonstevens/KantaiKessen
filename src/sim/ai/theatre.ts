@@ -25,7 +25,7 @@ import { isUnnamed, unnamedClass } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { lookFirst, raidTarget } from '../intel/staffLooks.ts'
-import { orderLanding } from '../land/invasion.ts'
+import { canLand, orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
@@ -1805,8 +1805,7 @@ export function hourOfMissions(state: SimState, world: World): void {
       else if (foughtFor(target)) {
         // At a base being fought for it lies off, puts its men ashore and comes away with its escort.
         settleCargo(state, data, taskForce)
-        const aboard = menOf(taskForce.cargo?.troops ?? []) > 0 || (taskForce.cargo?.suppliesTons ?? 0) > 0
-        if (!aboard) goHome(mission.home)
+        if (!canLand(state, world, taskForce, target)) goHome(mission.home)
         else if (make(record.position, OFF_BASE_NMI - 2)) {
           taskForce.route = []
           if (!taskForce.landing) orderLanding(state, world, taskForce, target.id)
@@ -1880,7 +1879,7 @@ export function hourOfMissions(state: SimState, world: World): void {
     if (target.side === side) {
       // Taken: what is still aboard goes ashore, and the force lies there, its transports ready for the next landing.
       if (taskForce.landing) continue
-      if (taskForce.cargo && (men > 0 || taskForce.cargo.suppliesTons > 0) && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI) taskForce.landing = { base: target.id }
+      if (canLand(state, world, taskForce, target) && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI) taskForce.landing = { base: target.id }
       else goHome(target.id)
       continue
     }

@@ -976,6 +976,8 @@ way to put the little aircraft icons in there?"
   arrester wires, which the view doesn't carry.
 - An empty deck is dimmed (the user's call: "fade it out when it's blank ... as if it's like night"): her picture
   darkens when nothing is spotted, on a lift, just down or taking off.
+- **An arrival is told** with an enemy near as with none (24 December 2026): the route's last point is reached in an
+  action too, and its side is told then, once.
 - **Arriving off a port** (the user's call, 11 December 2026: "When they reach a destination they have to be manually
   entered into port. That doesn't seem great ... even if it's just a check with a pop-up"): the alert that a task
   force has reached the end of its route carries "Enter port at {port}" when it lies off one it can enter, which

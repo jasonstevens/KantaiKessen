@@ -19,6 +19,10 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
   to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave. Reefs, and what the craft
   themselves lose, are under "Reefs and the beach" below.
+- **A force put off its beach** by a raid or a fight goes back to where it lay when that is over (`layAt`, `goBack` in
+  `unit/taskForce.ts`), and its landing waits for it. A landing order is never dropped without a word: its side is told
+  `landingOver`, that nothing is left aboard, that there is no room ashore for more stores, or that the force is no
+  longer off the beach and how many men are still in it.
 - **The fight ashore** is settled once a day. Each side attacks or holds (22 December 2026, the user's yes to the
   staff design's call 1): the staff decides for each (`src/sim/ai/ashore.ts`), or the player for their own men
   (`SetLandOrders`). Each side's strength is its men; the one that holds while the other attacks counts half as much
