@@ -187,7 +187,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
           <StaffToggle
             side={side}
             label="Staff runs all air operations"
-            text="All ships"
+            text="The staff flies all of them"
             on={homes.every(each => orders.find(other => keyOf(other.home) === keyOf(each.home))?.staff)}
             onChange={on => {
               for (const each of homes) onCommand({ type: 'SetAirOrders', home: each.home, staff: on })

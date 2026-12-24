@@ -70,7 +70,7 @@ export interface Sim {
   /** Names the ship the player has open, which the view then carries in full. */
   watch: (shipId: string | undefined) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
-  newWar: (scenario: string, side: Side, whatIfs: string[]) => void
+  newWar: (scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => void
   /** Saves the war as it is now under a name, replacing any save of that name. */
   save: (name: string) => Promise<void>
   load: (save: SaveSummary) => Promise<void>
@@ -223,10 +223,10 @@ export function useSim(): Sim {
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
-  const newWar = useCallback((scenario: string, side: Side, whatIfs: string[]) => {
+  const newWar = useCallback((scenario: string, side: Side, whatIfs: string[], staffFleet: boolean) => {
     setAlerts([])
     setNewWarFailed(false)
-    post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs })
+    post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs, staffFleet })
   }, [post])
   /** Asks something of the worker that it answers. */
   const ask = useCallback((message: (requestId: number) => ToWorker) => new Promise<Answer | undefined>((resolve, reject) => {

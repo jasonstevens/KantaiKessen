@@ -155,6 +155,8 @@ orders given; installed, proposed, proposed with arrivals): Allies December 1941
 
 ## 2. Who runs what (J2, A3, A7, C3, C12, W1, W6, W10)
 
+Built 24 December 2026: `interface.md`, "Who runs the fleet"; `ai.md`, "The player's fleet and its aircraft go together".
+
 **Causes.**
 - "Fleet operations" is the third of six switches at the foot of `nav.forces` (`StaffSettings.tsx`), off as a war
   opens, with nothing at the war's beginning that asks.

@@ -213,6 +213,30 @@ export function staffRuns(state: SimState, home: Home, side: Side): boolean {
   return airOrderOf(state, home).staff ?? 'baseId' in home
 }
 
+/**
+ * A force's aircraft go with it: when the player's staff takes the force it flies them, and when the player takes it back
+ * they are the player's to order (`doc/simulation/air.md`). The patrol the staff was keeping stays up until it is changed.
+ */
+export function flownByStaff(state: SimState, shipIds: readonly string[], staff: boolean): void {
+  for (const id of shipIds) {
+    if (!state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === id)) continue
+    const key = homeKey({ shipId: id })
+    const order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
+    if (order) {
+      order.staff = staff
+      // The low patrol of dive bombers is the staff's: it stands down with it.
+      if (!staff) delete order.inner
+    } else if (staff) state.airOrders.push({ home: { shipId: id }, cap: 0, staff: true })
+  }
+}
+
+/** The staff takes a force, and its aircraft with it. One it has already keeps them as they are: the player may be flying them. */
+export function staffTakes(state: SimState, taskForce: TaskForce): void {
+  if (taskForce.staff) return
+  taskForce.staff = true
+  if (taskForce.side === state.human) flownByStaff(state, taskForce.shipIds, true)
+}
+
 /** Whether a strike's torpedoes are still in the water: its report waits for them, though none of it be left. */
 export function torpedoesRunning(state: SimState, flight: Flight): boolean {
   return flight.attack !== undefined && flight.attack.ended === undefined && state.torpedoes.some(torpedo => torpedo.air?.flightId === flight.id)

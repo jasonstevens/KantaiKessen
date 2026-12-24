@@ -10,6 +10,7 @@ import { BREAK_OFF_LABELS, DAMAGE_LABELS, NIGHT_LABELS, RANK_LABELS, TRAIT_WORDS
 import { FleetDetail, FleetList } from './FleetsPanel.tsx'
 import { OrdersFields } from './OrdersFields.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
+import { forceTitle } from './ShipList.tsx'
 
 export type AdmiralsList = 'fleets' | 'officers'
 
@@ -139,7 +140,7 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
               <span>Task force</span>
               <select value={forceId ?? ''} disabled={killed || choices.length === 0} {...whyTip('Task force', killedWhy, choices.length === 0 && 'You have no task force at sea for him.')} onChange={event => setForceId(event.target.value === '' ? undefined : Number(event.target.value))}>
                 <option value="">Choose a task force</option>
-                {choices.map(taskForce => <option key={taskForce.id} value={taskForce.id}>{taskForce.name}{taskForce.commander ? ` (${taskForce.commander.title})` : ''}</option>)}
+                {choices.map(taskForce => <option key={taskForce.id} value={taskForce.id}>{forceTitle(taskForce)}{taskForce.commander ? ` (${taskForce.commander.title})` : ''}</option>)}
               </select>
             </label>
             <div className="panel-buttons">

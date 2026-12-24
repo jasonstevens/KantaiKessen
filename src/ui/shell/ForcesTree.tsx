@@ -1,11 +1,13 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, SideView, SquadronView, TaskForceView } from '../../sim/view.ts'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { ROLE_LABELS_MANY, ROLE_ORDER } from '../panels/airLabels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
+import { AwaitingMark } from '../symbols/AwaitingMark.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { forceTitle, shipTitle } from '../panels/ShipList.tsx'
+import { FleetKeys, FleetKeysRail } from './FleetKeys.tsx'
 import { FORCE_GROUP_LABELS, FORCE_GROUP_ORDER, forceGroup } from './forceGroups.ts'
 import { isKey } from '../help/keys.ts'
 import { tip } from '../help/tip.ts'
@@ -26,6 +28,8 @@ interface ForcesTreeProps {
   pinned: boolean
   onFold: (folded: boolean) => void
   onPin: (pinned: boolean) => void
+  /** Leaves the fleet to the staff, or takes it back. */
+  onStaffFleet: (on: boolean) => void
 }
 
 function Glyph({ d }: { d: string }) {
@@ -50,13 +54,16 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
   )
 }
 
-/** A force's name in the list: hers for a force of one ship, and the staff's mark after it while the staff runs it. */
+/** A force's name in the list: hers for a force of one ship, the staff's mark after it while the staff runs it, and at the row's end, where every row has room for it, the mark of one awaiting orders. */
 function ForceName({ taskForce, side }: { taskForce: TaskForceView; side: SideView['side'] }) {
   return (
-    <span className="forces-name">
-      {forceTitle(taskForce)}
-      {taskForce.staff && <StaffMark side={side} size={15} />}
-    </span>
+    <>
+      <span className="forces-name">
+        {forceTitle(taskForce)}
+        {taskForce.staff && <StaffMark side={side} size={15} />}
+      </span>
+      {taskForce.awaitingOrders && <AwaitingMark label="Awaiting orders" />}
+    </>
   )
 }
 
@@ -73,8 +80,11 @@ function AirCounts({ squadrons }: { squadrons: readonly SquadronView[] }) {
 }
 
 /** The side's forces: its task forces at sea, the bases its ships lie in, and the ships still to reach the theatre. */
-export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, onAirGroup, footer, folded, pinned, onFold, onPin }: ForcesTreeProps) {
+export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, onAirGroup, footer, folded, pinned, onFold, onPin, onStaffFleet }: ForcesTreeProps) {
   const [typed, setTyped] = useState('')
+  /** "Awaiting orders": only the forces of the player's that lie with nothing ordered. */
+  const [awaitingOnly, setAwaitingOnly] = useState(false)
+  const listRef = useRef<HTMLElement>(null)
   const query = typed.trim().toLowerCase()
   const has = (text: string): boolean => text.toLowerCase().includes(query)
   /** The ships a search finds by their own name, class or type; none where the force or base is itself what was found. */
@@ -87,7 +97,8 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
   const foundNote = (ships: readonly ShipView[]) => ships.length > 0 && <span className="forces-note found">{ships.slice(0, 4).map(shipTitle).join(', ')}{ships.length > 4 ? ` and ${ships.length - 4} more` : ''}</span>
   /** What a search matches a force by: its title in the list, its own name where that is not it, and its fleet's. */
   const forceText = (taskForce: TaskForceView): string => `${forceTitle(taskForce)} ${taskForce.name} ${taskForce.fleet?.name ?? ''}`
-  const all = [...view.taskForces].filter(taskForce => found(forceText(taskForce), taskForce.ships) !== undefined).sort((a, b) => forceTitle(a).localeCompare(forceTitle(b), 'en', { numeric: true }))
+  const awaiting = view.taskForces.filter(taskForce => taskForce.awaitingOrders).length
+  const all = view.taskForces.filter(taskForce => (!awaitingOnly || taskForce.awaitingOrders) && found(forceText(taskForce), taskForce.ships) !== undefined).sort((a, b) => forceTitle(a).localeCompare(forceTitle(b), 'en', { numeric: true }))
   // The player's forces and the staff's share the groups, the staff's marked.
   const groups = FORCE_GROUP_ORDER.map(group => ({ group, forces: all.filter(taskForce => forceGroup(taskForce) === group) })).filter(({ forces }) => forces.length > 0)
   const bases = view.bases.filter(base => base.side === view.side && base.ships.length > 0 && found(base.name, base.ships) !== undefined).sort((a, b) => a.name.localeCompare(b.name))
@@ -103,13 +114,15 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
     return (
       <nav className="forces rail" aria-label="Forces">
         <button type="button" className="forces-fold" aria-label="Show forces" {...tip("Show forces")} aria-expanded={false} onClick={() => onFold(false)}><Glyph d="M9 5L16 12L9 19" /></button>
-        <span className="rail-count" {...tip(`${all.length} task forces at sea`)}><b>{all.length}</b>at sea</span>
+        <span className="rail-count" {...tip(`${view.taskForces.length} task forces at sea`)}><b>{view.taskForces.length}</b>at sea</span>
         <span className="rail-count" {...tip(`${bases.length} bases with ships in port`)}><b>{bases.length}</b>ports</span>
+        <span className={awaiting > 0 ? 'rail-count awaiting' : 'rail-count awaiting none'} {...tip('Awaiting orders', { line: awaiting === 1 ? '1 task force of yours has no orders.' : `${awaiting} task forces of yours have no orders.` })}><AwaitingMark /><b>{awaiting}</b>waiting</span>
+        <FleetKeysRail staffHas={view.staff.operations} onStaff={onStaffFleet} />
       </nav>
     )
   }
   return (
-    <nav className="forces" aria-label="Forces">
+    <nav className="forces" aria-label="Forces" ref={listRef}>
       <div className="forces-bar">
       <input
         type="search"
@@ -125,6 +138,21 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         <button type="button" className="forces-fold" aria-label="Keep the list open" {...tip(pinned ? 'Kept open: click to let it fold away while something is selected' : 'Keep the list open while something is selected')} aria-pressed={pinned} onClick={() => onPin(!pinned)}><Glyph d="M9 4h6l-1 6l3 3H7l3-3ZM12 13v7" /></button>
         <button type="button" className="forces-fold" aria-label="Hide forces" {...tip("Hide forces")} aria-expanded onClick={() => onFold(true)}><Glyph d="M15 5L8 12L15 19" /></button>
       </div>
+      <button
+        type="button"
+        className={awaiting > 0 ? 'awaiting-key' : 'awaiting-key none'}
+        aria-pressed={awaitingOnly}
+        {...tip('Awaiting orders', { line: 'Your task forces at sea with no destination, mission or patrol. Press to show only these.' })}
+        onClick={() => {
+          setAwaitingOnly(!awaitingOnly)
+          if (listRef.current) listRef.current.scrollTop = 0
+        }}
+      >
+        <AwaitingMark />
+        <span>Awaiting orders</span>
+        <span className="count">{awaiting}</span>
+      </button>
+      {awaitingOnly && awaiting === 0 && <p className="hint">Every force of yours has its orders.</p>}
       {query !== '' && all.length === 0 && airGroups.length === 0 && bases.length === 0 && expected.length === 0 && <p className="hint">Nothing matches.</p>}
       {groups.map(({ group, forces }) => (
         <details key={group} open={group !== 'trade' || query !== ''} aria-label={FORCE_GROUP_LABELS[group]}>
@@ -143,7 +171,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           </ul>
         </details>
       ))}
-      {airGroups.length > 0 && (
+      {!awaitingOnly && airGroups.length > 0 && (
         <details open aria-label="Air groups">
           <summary>Air groups <span className="count">{airGroups.length}</span></summary>
           <ul>
@@ -158,7 +186,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           </ul>
         </details>
       )}
-      <details open aria-label="Ships in port">
+      {!awaitingOnly && <details open aria-label="Ships in port">
         <summary>Ships in port <span className="count">{bases.reduce((sum, base) => sum + base.ships.length, 0)}</span></summary>
         {bases.length === 0 && query === '' && <p className="hint">None in port.</p>}
         <ul>
@@ -176,8 +204,8 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
             )
           })}
         </ul>
-      </details>
-      {expected.length > 0 && (
+      </details>}
+      {!awaitingOnly && expected.length > 0 && (
         <details open={query !== '' ? true : undefined} aria-label="Outside the theatre">
           <summary>Outside the theatre <span className="count">{expected.length}</span></summary>
           <ul>
@@ -195,6 +223,13 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         </details>
       )}
       {footer}
+      <FleetKeys
+        side={view.side}
+        staffHas={view.staff.operations}
+        onStaff={onStaffFleet}
+        left={Object.values(view.staff).filter(Boolean).length}
+        onMore={() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight })}
+      />
     </nav>
   )
 }

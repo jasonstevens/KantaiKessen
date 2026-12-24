@@ -41,7 +41,7 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onToFile, onF
   const [saves, setSaves] = useState<SaveSummary[]>()
   const [held, setHeld] = useState(false)
   const [continueError, setContinueError] = useState<string>()
-  const value = chosen ?? { scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies', whatIfs: [] }
+  const value = chosen ?? { scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies', fleet: 'player', whatIfs: [] }
   const latest = saves?.[0]
 
   return (

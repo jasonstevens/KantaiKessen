@@ -12,6 +12,7 @@ import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
 import type { LoneParts } from './ShipPanel.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
+import { AwaitingMark } from '../symbols/AwaitingMark.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { HelpButton } from '../help/HelpButton.tsx'
 import type { ManualPageId } from '../help/manual/pages.ts'
@@ -77,6 +78,10 @@ interface TaskForcePanelProps {
   onClose: () => void
   /** Its aircraft free to be given a mission; undefined where it has no squadrons. */
   aircraftReady: number | undefined
+  /** How many of them are up. */
+  aircraftAloft?: number
+  /** Who is flying its aircraft, where it has any, and the way to leave them to the staff or take them back. */
+  airLine?: ReactNode
   /** Since when it has been under attack from the air, while it is. */
   underAirAttack?: number | undefined
   /** Its air operations, where it has aircraft. */
@@ -98,7 +103,7 @@ interface TaskForcePanelProps {
 const LONE_FUNCTIONS: readonly TaskForceFunction[] = ['airOperations', 'supply', 'conditions']
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
-  const { taskForce, time } = props
+  const { taskForce, time, aircraftAloft: aloft = 0 } = props
   // The speed being typed, until it is entered; undefined shows the task force's own.
   const [typed, setTyped] = useState<string>()
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set())
@@ -139,6 +144,9 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         {!taskForce.intoWind && taskForce.keepingClear && <p className="hint">Keeping its carriers clear of enemy warships, {formatBearing(taskForce.keepingClear.heading)} at {taskForce.keepingClear.speedKnots} knots: its route waits until they are far enough off.</p>}
         {props.underAirAttack !== undefined && <p className="warning">Under attack from the air since {formatTime(props.underAirAttack)} GMT: her ships dodge for themselves, and any of them can be conned.</p>}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
+        <div className="panel-buttons force-actions">
+          <span className={taskForce.awaitingOrders ? 'awaiting-label' : 'awaiting-label none'} aria-hidden={!taskForce.awaitingOrders}><AwaitingMark />Awaiting orders</span>
+        </div>
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
             {base && <button type="button" className="primary" disabled={taskForce.unloading?.base === base.id} {...whyTip(`Enter port at ${base.name}`, taskForce.unloading?.base === base.id && 'Its cargo is going ashore: it goes in when it is empty.')} onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
@@ -147,6 +155,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             ))}
           </div>
         )}
+        {props.airLine}
     </>
   )
   const functions = (names: readonly TaskForceFunction[]) => (
@@ -219,7 +228,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             ? { label: 'Speed', value: `${taskForce.keepingClear.speedKnots} knots`, note: `clear of the enemy, ${formatBearing(taskForce.keepingClear.heading)}` }
             : { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
           ...(lowest !== undefined ? [{ label: 'Fuel', value: `${lowest}%`, note: 'lowest ship' }] : []),
-          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
+          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: aloft > 0 ? `ready, ${aloft} aloft` : 'ready, none aloft' }] : []),
         ]}
         onClose={props.onClose}
       >

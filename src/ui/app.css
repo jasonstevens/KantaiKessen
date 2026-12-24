@@ -1127,7 +1127,7 @@ button.front-item:focus-visible {
   --brass: #c99a45;
   position: relative;
   isolation: isolate;
-  height: 214px;
+  height: 268px;
   margin-top: 12px;
   padding: 22px 26px 16px;
   overflow: hidden;
@@ -3944,6 +3944,145 @@ button:focus-visible {
 .rail-count b {
   color: var(--ink);
   font-size: 14px;
+}
+/* A force awaiting orders wears the chart's own diamond, filled amber (`doc/interface.md`, "Awaiting orders"). Its room is
+   kept on every row of the list and on every card, so nothing moves as it comes and goes. */
+.awaiting-mark {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #e3b64a;
+  border: 1.5px solid #fff;
+}
+.forces li {
+  position: relative;
+}
+.forces li button > .awaiting-mark {
+  position: absolute;
+  top: 9px;
+  right: 14px;
+}
+.forces button.awaiting-key {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: calc(100% - 16px);
+  height: 28px;
+  margin: 0 8px 8px;
+  padding: 0 10px 0 11px;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.awaiting-key .count {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.forces button.awaiting-key[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.awaiting-key.none:not([aria-pressed='true']) {
+  color: var(--ink-dim);
+}
+.awaiting-key.none .awaiting-mark,
+.rail-count.none .awaiting-mark {
+  opacity: 0.35;
+}
+.rail-count .awaiting-mark {
+  margin-bottom: 4px;
+}
+.awaiting-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.awaiting-label.none {
+  visibility: hidden;
+}
+/* Who runs the fleet, at the foot of the forces list whatever it is scrolled to, and small at the foot of the rail. */
+.forces:not(.rail) {
+  display: flex;
+  flex-direction: column;
+}
+.forces:not(.rail) > * {
+  flex: none;
+}
+.fleet-keys {
+  position: sticky;
+  bottom: -8px;
+  z-index: 1;
+  margin: auto 0 -8px;
+  padding: 9px 10px 10px;
+  background: var(--surface);
+  background-image: var(--grain);
+  border-top: 1px solid var(--edge-dark);
+  box-shadow: inset 0 1px 0 var(--edge-light), 0 -6px 10px rgba(0, 0, 0, 0.25);
+}
+.fleet-keys-legend {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.fleet-keys .war-key {
+  justify-content: center;
+  min-height: 32px;
+  font-size: 13px;
+}
+.fleet-keys-line {
+  min-height: 3lh;
+  margin: 7px 0 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-dim);
+}
+.fleet-keys .fleet-keys-more {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.forces.rail .fleet-keys-rail {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-top: auto;
+  padding: 0 4px 2px;
+  font-size: 10.5px;
+  text-align: center;
+  color: var(--ink-dim);
+}
+.fleet-keys-rail .war-key {
+  justify-content: center;
+  min-height: 26px;
+  padding: 0;
+  font-size: 11px;
+  color: var(--ink);
+}
+.fleet-keys-rail .war-key:has(input:checked) {
+  color: var(--accent);
+}
+/* Who flies a force's aircraft, on its card: two lines' room, whichever it says. */
+.air-line {
+  min-height: 2lh;
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.panel-lone .air-line {
+  margin: 0;
+}
+.air-line-aloft.bare {
+  color: var(--warn);
+}
+.air-line .staff-mark {
+  display: inline-flex;
+  vertical-align: -2px;
 }
 .air-orders .field select {
   flex: 1;

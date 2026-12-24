@@ -1,7 +1,7 @@
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { runOn } from '../air/aim.ts'
 import { isHeld } from '../air/readiness.ts'
-import { available } from '../air/squadrons.ts'
+import { available, staffTakes } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, landingOn, pullsOut, tellPullingOut } from './contest.ts'
@@ -302,13 +302,11 @@ export function aims(state: SimState, world: World, side: Side, lead = LEAD_SECO
 
 export function order(state: SimState, world: World, taskForce: TaskForce, mission: Mission, detail: string): void {
   taskForce.mission = mission
-  taskForce.staff = true
+  // Carriers under the staff fly under the staff.
+  staffTakes(state, taskForce)
   // A force sent out on an operation goes under a flag officer, where the staff runs the side's operations.
   staffAppoints(state, world, taskForce)
   if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail, staff: true })
-  // Carriers under the staff fly under the staff.
-  if (taskForce.side !== state.human) return
-  for (const id of taskForce.shipIds) if (CARRIERS.has(classOf(world.data, id)?.type as ShipType)) applyCommand(state, world, taskForce.side, { type: 'SetAirOrders', home: { shipId: id }, staff: true }, 'staff')
 }
 
 /**
@@ -1333,7 +1331,7 @@ function ferryLift(state: SimState, world: World, side: Side): void {
       const force = formTaskForce(state, world, side, from.id, escorts.ships, `Transports for ${nameOf(world, base.id)}`, { ...escorts.loading, merchants: { ...escorts.loading.merchants, [best.classId]: ships } })
       if (typeof force === 'string') continue
       force.mission = { kind: 'retire', base: base.id }
-      force.staff = true
+      staffTakes(state, force)
       if (!sail(state, world, force, record.position, from.id, FERRY_KNOTS)) continue
       sent++
       given.add(from)
@@ -1427,7 +1425,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
       const port = comingInTo(state, world, side, taskForce.position)
       if (port === undefined) continue
       taskForce.mission = { kind: 'retire', base: port }
-      taskForce.staff = true
+      staffTakes(state, taskForce)
       taskForce.route = []
     }
 
@@ -1563,8 +1561,8 @@ export function hourOfStaffFuel(state: SimState, world: World): void {
   const data = world.data
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of [...state.taskForces]) {
-    if (taskForce.side === state.human && state.staff.operations && taskForce.opening && taskForce.submerged === undefined) {
-      taskForce.staff = true
+    if (taskForce.side === state.human && state.staff.operations && taskForce.opening && taskForce.submerged === undefined && !(taskForce.disabled && taskForce.disabled.choice === undefined && state.time < taskForce.disabled.deadline)) {
+      staffTakes(state, taskForce)
       delete taskForce.opening
     }
     if (taskForce.side === state.human && !taskForce.staff) continue
@@ -1607,7 +1605,7 @@ export function hourOfStaffFuel(state: SimState, world: World): void {
       continue
     }
     taskForce.mission = { kind: 'retire', base: port.baseId }
-    taskForce.staff = true
+    staffTakes(state, taskForce)
     taskForce.route = []
     if (sailTo(world, taskForce, world.data.bases[port.baseId]?.position ?? taskForce.position)) taskForce.speedKnots = knots
   }

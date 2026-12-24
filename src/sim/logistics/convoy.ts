@@ -2,6 +2,7 @@ import { patchedKnots, towsFromPort } from './passage.ts'
 import { fitShips, sparing } from '../ai/theatre.ts'
 import { AFRESH_HOURS, stormOnWay } from '../ai/weatherAvoid.ts'
 import { strikeBelow } from '../air/flights.ts'
+import { staffTakes } from '../air/squadrons.ts'
 import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
 import { holderNavy, portNow, recordNow } from '../data/ports.ts'
 import type { Base, ShipClass, ShipType, ShippingPractice } from '../data/schema.ts'
@@ -427,7 +428,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         })
         if (typeof taskForce === 'string') continue
         taskForce.convoy = { from: best.from.id, to: to.id }
-        taskForce.staff = true
+        staffTakes(state, taskForce)
         taskForce.route = best.way.route.map(point => ({ ...point }))
         delete to.convoyWaits
         sent += Math.max(best.ships, best.practice.shipsPerSailing.most)

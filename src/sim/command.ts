@@ -6,7 +6,7 @@ import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, str
 import { PATROL_FT } from './air/height.ts'
 import { holdStrike, planStrike } from './air/planStrike.ts'
 import { isHeld } from './air/readiness.ts'
-import { homeInfo, homeKey } from './air/squadrons.ts'
+import { flownByStaff, homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { armsFor } from './air/torpedoStock.ts'
 import { resume } from './air/wind.ts'
@@ -136,9 +136,12 @@ function findTaskForce(state: SimState, side: Side, id: number): TaskForce | und
  */
 export function applyCommand(state: SimState, world: World, side: Side, command: Command, by?: 'staff'): CommandResult {
   syncRebuilds(state, world)
+  const players = by !== 'staff' && side === state.human
+  const before = players ? whoRuns(state, side) : undefined
   const result = apply(state, world, side, command)
   if (result.ok) {
     if (by !== 'staff') state.log.push({ time: state.time, command })
+    if (before) airFollows(state, side, before)
     // A fleet whose commander this order took is held by the next man at once.
     settleFleets(state, world)
     // A force the player has given an order to is no longer one the war opened with and left alone (`doc/ai.md`).
@@ -148,6 +151,17 @@ export function applyCommand(state: SimState, world: World, side: Side, command:
     }
   }
   return result
+}
+
+/** Which of the side's ships at sea are in forces the staff runs. */
+function whoRuns(state: SimState, side: Side): Map<string, boolean> {
+  return new Map(state.taskForces.flatMap(taskForce => (taskForce.side === side ? taskForce.shipIds.map(id => [id, taskForce.staff === true] as const) : [])))
+}
+
+/** A force's aircraft go with it: ships the player's order gave to the staff fly under it, and those it took back are the player's to fly. */
+function airFollows(state: SimState, side: Side, before: ReadonlyMap<string, boolean>): void {
+  const changed = [...whoRuns(state, side)].filter(([id, staff]) => before.has(id) && before.get(id) !== staff)
+  for (const staff of [true, false]) flownByStaff(state, changed.flatMap(([id, now]) => (now === staff ? [id] : [])), staff)
 }
 
 /** An order that set a force's course or speed is warned of where it leaves the force without the fuel to get there. */
@@ -524,6 +538,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!taskForce) return refuse('No such task force.')
       const mission = command.mission
       if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
+      if (mission?.kind === 'retire') {
+        if (!state.bases.some(base => base.id === mission.base && base.side === side)) return refuse('That is not one of your bases.')
+        if (!findRoute(world.mask, taskForce.position, (world.data.bases[mission.base] as NonNullable<(typeof world.data.bases)[string]>).position)) return refuse('There is no way there by sea.')
+      }
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       delete taskForce.unloading
       if (mission === null) {

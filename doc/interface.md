@@ -1071,6 +1071,32 @@ apart (`src/ui/shell/ForcesTree.tsx`, the grouping in `src/ui/shell/forceGroups.
 - Within a group the rows are by name. Search, the rail, pinning, selection, the "Out of fuel" note and the ship
   type pictures are as they were; the rail's count of task forces at sea counts the staff's forces too.
 
+## Who runs the fleet (24 December 2026)
+
+Group 2 of `playability-fixes.md`, approved by the user on 24 December 2026 ("Yeah, let's follow your rec and just keep
+going until it's all done"). The aim is theirs: "Just want it all to be very natural and easy to figure out how to
+play" and "I don't want a lot of games to be too pushy". The setting they were shown and approved: a war opens with
+nobody flying a player's carriers' aircraft, and the card says so, with one button that leaves them to the staff.
+What isn't put down to the user below is Claude's call.
+
+- **As a war opens** the form asks "Fleet" after "Start date" and "Side" (`setup/WarChoice.tsx`): "You run it" (ships
+  wait in port), chosen to begin with, or "The staff runs it" (it sails the fleet and flies its aircraft). It opens
+  the same war with "Fleet operations" on (`src/worker/openWar.ts`). The front page's plate is 268 pixels high for it, on every tab.
+- **In the war** the same two keys stand at the foot of the forces list whatever it is scrolled to
+  (`shell/FleetKeys.tsx`), with a line that says what the choice means and "Left to the staff: 2 of 6", which goes to
+  the six switches. It is the one setting, "Fleet operations", in two places. The rail has the two keys small.
+- **Awaiting orders.** A force of the player's at sea with no route, mission, patrol, landing, bombardment or cargo
+  work, that isn't waiting on a question about a ship, awaits orders: worked out in the view (`awaitsOrders`,
+  `src/sim/view.ts`) and kept nowhere. Its diamond on the chart is filled amber, its row in the list has the same
+  mark at the right, and its card says "Awaiting orders". A key under the search counts them and shows only them; the
+  rail counts them too. Nothing alerts. The mark's room is kept on every row and card, so nothing moves.
+- **Who flies its aircraft.** The card of a force with aircraft says how many fighters are up (in the warning colour when
+  none is), and that nobody, the staff or the player flies its aircraft (`panels/forceAir.ts`): the staff only where it has every
+  ship of the force with aircraft, the player where a patrol is ordered or a flight of the player's own is out. "Leave
+  them to the staff" and "Fly them yourself" set every ship at once. A force with no fighters is told of its aircraft.
+  In "Air operations" the switch for them all is "The staff flies all of them", which was "All ships".
+- The Admirals panel names a force of one ship as the list and the chart do, by her title.
+
 ## Flags (11 December 2026)
 
 The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese

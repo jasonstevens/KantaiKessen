@@ -1,5 +1,6 @@
 import { fitShips } from '../ai/theatre.ts'
 import { stormOnWay } from '../ai/weatherAvoid.ts'
+import { staffTakes } from '../air/squadrons.ts'
 import { holderNavy } from '../data/ports.ts'
 import type { Base, ShipClass } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
@@ -130,7 +131,7 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
     escorts.push(...carrierWith(practice, ships, fit))
     const taskForce = formTaskForce(state, world, side, from.base.id, escorts, name, { merchants: { [classId]: ships }, ...(kind === 'oil' ? { oilTons: tons } : { suppliesTons: tons }) })
     if (typeof taskForce === 'string') return undefined
-    taskForce.staff = true
+    staffTakes(state, taskForce)
     taskForce.route = way.route.map(point => ({ ...point }))
     free -= ships * loadOf(shipClass, kind)
     return taskForce
