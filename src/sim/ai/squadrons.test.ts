@@ -173,3 +173,31 @@ describe('squadrons sent forward', () => {
     expect(transfers(state).some(each => each.from === 'espiritu-santo')).toBe(true)
   })
 })
+
+describe('flying boats', () => {
+  /** Japan at Rabaul and nowhere nearer, Tulagi the Allies' with supplies and men, and boats at Espiritu Santo. */
+  function patrols(count: number, tulagi = true): SimState {
+    const state = war()
+    for (const id of ['espiritu-santo', 'guadalcanal', ...(tulagi ? ['tulagi'] : [])]) Object.assign(baseOf(state, id), { side: 'allies', suppliesTons: 5000, garrison: [{ unitId: 'us-1st-marine-division', men: 2000 }] })
+    put(state, 'espiritu-santo', count, 'Patrol squadron', 'pby-5')
+    return state
+  }
+
+  it('go forward to a base near the enemy that none search from, a squadron at a time, and leave a few in the harbour behind', () => {
+    const state = patrols(24)
+    dayOfSquadrons(state, world, 'allies')
+    expect(transfers(state)).toEqual([{ from: 'espiritu-santo', to: 'tulagi' }])
+    expect(state.flights[0]!.parts[0]!.count).toBe(12)
+    expect(state.plans.find(plan => plan.kind === 'airMove' && plan.base === 'tulagi')?.why).toContain('flying boats')
+    // It has them now: no more go there.
+    arrive(state)
+    dayOfSquadrons(state, world, 'allies')
+    expect(transfers(state).filter(each => each.to === 'tulagi')).toEqual([])
+  })
+
+  it('stay where so few are left that none could be spared', () => {
+    const state = patrols(8)
+    dayOfSquadrons(state, world, 'allies')
+    expect(transfers(state)).toEqual([])
+  })
+})
