@@ -32,6 +32,7 @@ export const MESSAGE_KINDS = [
   'damageReport',
   'decisionNeeded',
   'enemyShipSunk',
+  'fightAshore',
   'flightLost',
   'flightOperations',
   'flotillaAttacked',
@@ -128,12 +129,15 @@ export interface Message {
 
 /** A side's log keeps this many messages; older ones go. */
 const LOG_LENGTH = 400
+/** And this many of the daily word of the fights ashore, kept apart so that they push nothing else out: the staffs read the log. */
+const FIGHTS_LENGTH = 60
 
 export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
   const staff = message.staff ?? (message.taskForceId !== undefined && state.taskForces.some(taskForce => taskForce.id === message.taskForceId && taskForce.side === message.side && taskForce.staff === true))
   state.messages.push({ id: state.nextId++, time: state.time, ...message, ...(staff && { staff: true }) })
-  const own = state.messages.filter(candidate => candidate.side === message.side)
-  if (own.length > LOG_LENGTH) {
+  const daily = message.kind === 'fightAshore'
+  const own = state.messages.filter(candidate => candidate.side === message.side && (candidate.kind === 'fightAshore') === daily)
+  if (own.length > (daily ? FIGHTS_LENGTH : LOG_LENGTH)) {
     const drop = own[0] as Message
     state.messages.splice(state.messages.indexOf(drop), 1)
   }

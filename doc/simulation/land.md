@@ -19,6 +19,10 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
   to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave. Reefs, and what the craft
   themselves lose, are under "Reefs and the beach" below.
+- **The day ashore** is told to each side while a fight lasts (`fightAshore`, 24 December 2026): who attacked, its own
+  men, losses and stores as they are, the enemy's men as its staff believes them, and what weighed on the fight. Each day
+  that either side attacks, once a week while neither does, and never of a beaten garrison in the hills. The log keeps 60
+  of them a side, apart from its other 400 messages, because the staffs read the log and these would push theirs out.
 - **A force put off its beach** by a raid or a fight goes back to where it lay when that is over (`layAt`, `goBack` in
   `unit/taskForce.ts`), and its landing waits for it. A landing order is never dropped without a word: its side is told
   `landingOver`, that nothing is left aboard, that there is no room ashore for more stores, or that the force is no

@@ -66,6 +66,7 @@ export function describeMessage(message: MessageView): string {
     case 'damageReport': return `${shipName(message)}: ${(message.detail ?? 'damaged').charAt(0).toLowerCase()}${(message.detail ?? 'damaged').slice(1)}.`
     case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
     case 'enemyShipSunk': return message.claim === 'struck' ? `${message.detail}` : message.claim === 'made' ? `${message.detail ?? 'An enemy ship'} is claimed sunk.` : `${message.detail ?? 'An enemy ship'} has sunk.`
+    case 'fightAshore': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'flightLost': return `${home}: ${message.detail}`
     case 'flightOperations': return message.detail === 'resumed' ? `${message.taskForceName} has taken up its route again after flight operations.` : message.detail === 'done' ? `${message.taskForceName} has finished flight operations.` : `${message.taskForceName} has turned into the wind for flight operations: ${message.detail}.`
     case 'flotillaAttacked': return `${message.detail}`
@@ -146,6 +147,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   damageReport: 'damage',
   decisionNeeded: 'damage',
   enemyShipSunk: 'damage',
+  fightAshore: 'bases',
   flightLost: 'air',
   flightOperations: 'air',
   flotillaAttacked: 'damage',
@@ -219,6 +221,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   damageReport: 'Ship badly damaged',
   decisionNeeded: "Captain's decision needed",
   enemyShipSunk: 'Enemy ship sunk',
+  fightAshore: 'The day ashore',
   flightLost: 'Aircraft lost',
   flightOperations: 'Into the wind for flight operations',
   flotillaAttacked: 'Small craft in action',
@@ -295,6 +298,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   damageReport: 'urgent',
   decisionNeeded: 'urgent',
   enemyShipSunk: 'notable',
+  fightAshore: 'routine',
   flightLost: 'notable',
   flightOperations: 'routine',
   flotillaAttacked: 'urgent',

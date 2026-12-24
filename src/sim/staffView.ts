@@ -51,7 +51,8 @@ export function enemyFleetView(state: SimState, world: World, side: Side): Enemy
       const baseName = group.baseId === undefined ? undefined : world.data.bases[group.baseId]?.name.replace(/ \(.*/, '')
       return { ...group, at: { ...group.at }, types: { ...group.types }, ...(baseName !== undefined && { baseName }) }
     }).sort((a, b) => worthOf(b.types) - worthOf(a.types)),
-    claims: estimate.claims.map(({ of: _, ...claim }) => {
+    claims: estimate.claims.map(made => {
+      const { of: _of, ...claim } = made
       const name = claim.shipId === undefined ? undefined : shipRecord(world.data, claim.shipId)?.name
       return { ...claim, position: { ...claim.position }, ...(name !== undefined && { name }) }
     }).reverse(),

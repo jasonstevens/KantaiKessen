@@ -1,6 +1,6 @@
 import { sinkShip } from '../combat/damage.ts'
 import { PATROL_RADIUS_NMI, staffRunsSubmarines } from '../combat/submarine.ts'
-import { baseFell, landingSeen, thrownBack } from '../ai/estimate.ts'
+import { baseFell, believedGarrison, landingSeen, thrownBack } from '../ai/estimate.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import { portNow } from '../data/ports.ts'
@@ -12,7 +12,7 @@ import { leavesAsSheIs, steams } from '../logistics/passage.ts'
 import { OFF_BASE_NMI, STARVING, addTroops, menOf, stockRoom, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, FlotillaState, SimState, Troops, World } from '../state.ts'
 import { type Side, type TaskForce, goingBack } from '../unit/taskForce.ts'
-import { distanceNmi } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
 import { effectOf, working } from '../combat/bombard.ts'
 import { reachYards } from '../combat/gunnery.ts'
 import { yardsOff } from '../combat/shore.ts'
@@ -383,6 +383,29 @@ function factorsOf(base: BaseState, fights: readonly Fight[], to: Side): string 
   ].join(' ')
 }
 
+/** A fight ashore in which nobody attacks is told of once in this many days. */
+const QUIET_DAYS = 7
+
+/** The word each side has of a day's fight ashore that goes on: its own men, losses and stores as they are, and the enemy's men as its staff believes them. */
+function tellFight(state: SimState, world: World, base: BaseState, fights: Record<Side, Fight>, lost: Record<Side, number>, position: Position): void {
+  const { ashore, defence } = base
+  if (!ashore || !foughtFor(base)) return
+  const attacks: Record<Side, boolean> = { allies: false, japan: false, [ashore.side]: ashore.attacks === true, [base.side]: defence?.attacks === true }
+  if (!attacks.allies && !attacks.japan && Math.floor((state.time - ashore.since) / SECONDS_PER_DAY) % QUIET_DAYS !== 0) return
+  const figure = (count: number): string => Math.round(count).toLocaleString('en-GB')
+  for (const side of ['allies', 'japan'] as const) {
+    const enemy = side === 'allies' ? 'japan' : 'allies'
+    const holds = base.side === side
+    const men = menOf(holds ? base.garrison : ashore.troops)
+    const stores = holds ? base.suppliesTons : ashore.suppliesTons
+    const days = Math.floor(stores / Math.max(0.001, men * TONS_PER_MAN))
+    const believed = holds ? state.estimates[side].ashore[base.id] : believedGarrison(state, world, side, base.id)
+    const how = attacks[side] ? (attacks[enemy] ? 'Both sides attacked' : 'Our men attacked') : attacks[enemy] ? 'The enemy attacked' : 'Neither side is attacking'
+    const factors = factorsOf(base, [fights[side], fights[enemy]], side)
+    tell(state, { side, kind: 'fightAshore', baseId: base.id, position, detail: `${how}. We lost ${figure(lost[side])} men in the day and have ${figure(men)}, with ${days < 1 ? 'no stores left' : `stores for ${figure(days)} ${days === 1 ? 'day' : 'days'}`}.${believed && believed.men > 0 ? ` The enemy is put at ${figure(believed.men)}.` : ''}${factors === '' ? '' : ` ${factors}`}` })
+  }
+}
+
 /** Once a day: the fight ashore at each base with the enemy on it. */
 export function dayOfLand(state: SimState, world: World): void {
   for (const base of state.bases) {
@@ -436,7 +459,16 @@ export function dayOfLand(state: SimState, world: World): void {
     // Beaten by men still attacking it, a garrison falls back by a road that is open; or gives up, if its army does and it
     // is cut off; or, with country behind it, leaves the base and fights on from there.
     const beaten = strengthOf(world.data, base.garrison) * (garrison.fed ? 1 : UNSUPPLIED) < FALLS * strengthOf(world.data, ashore.troops) * (fed ? 1 : UNSUPPLIED)
-    if (!ashore.attacks || !beaten || fallBack(state, world, base) || givesUpBeaten(state, world, base)) continue
-    if (hasCountry(record)) capture(state, world, base, ashore.side, ashore.troops, base.garrison)
+    if (ashore.attacks && beaten) {
+      if (fallBack(state, world, base) || givesUpBeaten(state, world, base)) continue
+      if (hasCountry(record)) {
+        capture(state, world, base, ashore.side, ashore.troops, base.garrison)
+        continue
+      }
+    }
+    const byTheirs = attackers - menOf(ashore.troops)
+    const byOurs = menOf(garrisonWas) - menOf(base.garrison)
+    const ashoreIsAllied = ashore.side === 'allies'
+    tellFight(state, world, base, ashoreIsAllied ? { allies: landed, japan: garrison } : { allies: garrison, japan: landed }, ashoreIsAllied ? { allies: byTheirs, japan: byOurs } : { allies: byOurs, japan: byTheirs }, position)
   }
 }
