@@ -4,7 +4,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
 import { ALERT_ACTIONS, type AlertAction, type AlertSettings, alertAction } from '../../worker/alerts.ts'
 import { tip } from '../help/tip.ts'
-import { WEIGHT_OF, describeMessage, headingOf } from '../intel/describe.ts'
+import { WEIGHT_OF, headingOf, linesOf } from '../intel/describe.ts'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { ACTION_LABELS, ACTION_ORDER } from './alertActions.ts'
 import { type Ages, type Alert, aged, latestOf, shownOf } from './alertStack.ts'
@@ -62,19 +62,21 @@ const LINES = 3
 const LOOK_MS = 250
 /** The gap kept between the stack and whatever it stands on, in pixels. */
 const GAP = 12
+/** The chart's own buttons and the gap under them. */
+const TOOLBAR = 56
 
 function Icon({ children }: { children: ReactNode }) {
   return <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden>{children}</svg>
 }
 
 /** What happened: a line, or where several came at once a line each, which goes to its own place. */
-function Lines({ messages, onGoTo }: { messages: readonly MessageView[]; onGoTo: (message: MessageView) => void }) {
-  if (messages.length === 1) return <p>{describeMessage(messages[0] as MessageView)}</p>
-  const more = messages.length - LINES
+function Lines({ lines, onGoTo }: { lines: ReturnType<typeof linesOf>; onGoTo: (message: MessageView) => void }) {
+  if (lines.length === 1) return <p>{lines[0]?.text}</p>
+  const more = lines.length - LINES
   return (
     <>
-      {messages.slice(0, LINES).map(message => (
-        <button key={message.id} type="button" className="link alert-line" {...tip('Go to')} onClick={() => onGoTo(message)}>{describeMessage(message)}</button>
+      {lines.slice(0, LINES).map(({ message, text }) => (
+        <button key={message.id} type="button" className="link alert-line" {...tip('Go to')} onClick={() => onGoTo(message)}>{text}</button>
       ))}
       {more > 0 && <p>And {more} more.</p>}
     </>
@@ -135,8 +137,8 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
       const drawer = centre.querySelector<HTMLElement>('.log-drawer')
       const under = Math.max(sheet ? sheet.offsetHeight + GAP : 0, drawer ? drawer.offsetHeight : 0)
       element.style.bottom = `${under + GAP}px`
-      // Never past the top of the chart: a stack too tall for what is left scrolls, its latest in view.
-      element.style.maxHeight = `calc(100% - ${under + 2 * GAP}px)`
+      // Never over the chart's own buttons, across its top: a stack too tall for what is left scrolls, its latest in view.
+      element.style.maxHeight = `calc(100% - ${under + GAP + TOOLBAR}px)`
     }
     stand()
     const watcher = new MutationObserver(stand)
@@ -164,9 +166,11 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
     const set = alertAction(settings, message)
     const port = portOf(message)
     const choices = choicesFor(message)
-    const watch = onWatch && watchable?.(message) === true
+    // Of a raid in groups, the one being watched, or the last told of that still can be.
+    const watched = alert.messages.find(each => each.flightId !== undefined && each.flightId === watching) ?? alert.messages.findLast(each => watchable?.(each))
+    const lines = linesOf(alert.messages)
     // Several things on one card each go to their own place from their own line.
-    const place = message.position && alert.messages.length === 1
+    const place = message.position && lines.length === 1
     return (
       <div key={alert.key} className={alert.stopped ? 'alert stopping' : 'alert'} role="alert">
         <div className="alert-head">
@@ -181,7 +185,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
             <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
           </button>
         </div>
-        <Lines messages={alert.messages} onGoTo={onGoTo} />
+        <Lines lines={lines} onGoTo={onGoTo} />
         {picking === alert.key && (
           <div className="alert-buttons">
             <span className="alert-for" id={`alert-for-${message.id}`}>For these:</span>
@@ -203,10 +207,10 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
             ))}
           </div>
         )}
-        {(alert.holding || place || port || watch) && (
+        {(alert.holding || place || port || (watched && onWatch)) && (
           <div className="alert-buttons">
             {place && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
-            {watch && <button type="button" aria-pressed={message.flightId !== undefined && message.flightId === watching} onClick={() => onWatch(message)}>Watch</button>}
+            {watched && onWatch && <button type="button" aria-pressed={watched.flightId === watching} onClick={() => onWatch(watched)}>Watch</button>}
             {port && (
               <button type="button" className="primary" onClick={() => {
                 onEnterPort(message, port.id)

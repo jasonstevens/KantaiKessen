@@ -502,11 +502,13 @@ test('a task force that arrives off a port is offered the way in from its alert'
   await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS.filter(kind => kind !== 'taskForceArrived'))
   const basePanel = page.getByRole('complementary', { name: 'Base' })
   const panel = page.getByRole('complementary', { name: 'Task force' })
-  // The list brings the chart in on Pearl Harbor, which is then at its centre.
+  // The list brings the chart in on Pearl Harbor, which is then in the middle of what the list and the panel leave clear.
   await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
   const box = (await page.locator('canvas').boundingBox())!
-  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
+  const list = (await page.getByRole('navigation', { name: 'Forces' }).boundingBox())!
+  const right = (await page.locator('.panel.framed').boundingBox())!.x
+  const centre = { x: (list.x + list.width + right) / 2, y: box.y + (56 + box.height) / 2 }
   await basePanel.locator('.ship-name', { hasText: 'Tautog' }).getByRole('checkbox').check()
   await basePanel.getByLabel('Name').fill('Out and back')
   await basePanel.getByRole('button', { name: 'Form task force' }).click()

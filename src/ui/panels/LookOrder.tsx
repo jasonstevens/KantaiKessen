@@ -5,6 +5,7 @@ import { LOOK_AIRCRAFT } from '../../sim/intel/lookTimes.ts'
 import type { PlacedShips } from '../../sim/staffView.ts'
 import type { BaseView } from '../../sim/view.ts'
 import { contactAge } from '../chart/draw.ts'
+import { formatNmi } from '../format.ts'
 import { describeEstimate } from '../intel/describe.ts'
 import { whyTip } from '../help/tip.ts'
 import { placedBy, placedText } from './EnemyFleet.tsx'
@@ -54,7 +55,7 @@ export function LookOrder({ base, places, lookers, why, time, onCommand }: LookO
           <span>Squadron</span>
           <select value={looker?.squadron.id ?? ''} disabled={!looker} {...whyTip('Squadron', why)} onChange={event => setChosen(Number(event.target.value))}>
             {!looker && <option value="">None can go</option>}
-            {lookers.map(({ squadron, nmi }) => <option key={squadron.id} value={squadron.id}>{squadron.name}, {squadron.homeName.replace(/ \(.*/, '')}, {Math.round(nmi)} miles</option>)}
+            {lookers.map(({ squadron, nmi }) => <option key={squadron.id} value={squadron.id}>{squadron.name}, {squadron.homeName.replace(/ \(.*/, '')}, {formatNmi(nmi)}</option>)}
           </select>
         </label>
         <label className="field look-count">

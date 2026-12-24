@@ -3,6 +3,7 @@ import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/
 import type { Position } from '../sim/world/geometry.ts'
 import { alertKindOf } from '../worker/alerts.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
+import type { ChartPlace } from '../worker/saves.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
@@ -63,7 +64,9 @@ export function App() {
   const sim = useSim()
   const { view, clock, setPaused, setCompression, setLimit } = sim
   const { paused } = clock
-  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES)
+  /** Counts the wars opened, each with where its chart was left, if it is a save that kept it. */
+  const [opened, setOpened] = useState<{ key: number; place?: ChartPlace | undefined }>({ key: 0 })
+  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES, opened.key)
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
@@ -89,6 +92,8 @@ export function App() {
   const [clearRadius, setClearRadius] = useState(CLEAR_SIZE_START)
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
+  /** The name the war in progress was last saved or loaded under. */
+  const [savedAs, setSavedAs] = useState<string>()
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
   /** The Field Manual, while it is open: the page it is at, and whether it is folded to a tab. */
   const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
@@ -99,7 +104,9 @@ export function App() {
   /** The task force just ordered formed or detached, so it can be selected when it appears. */
   const [awaited, setAwaited] = useState<AwaitedForce>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
-  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
+  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean }>()
+  /** The task force the chart stays with in its battle, by "Battle view". */
+  const [battleViewId, setBattleViewId] = useState<number>()
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
   /** The warning on an order the player has dismissed, by its count. */
@@ -159,14 +166,22 @@ export function App() {
     }
     const stage = stageOf(strike)
     if (stage === watchStage.current) {
-      goTo(strike.position)
+      goTo(strike.position, undefined, true)
       return
     }
     watchStage.current = stage
     const next = atStage(stage)
     setLimit(next.limit)
-    goTo(strike.position, next.scale)
+    goTo(strike.position, next.scale, true)
     // Only as the war moves on, not as the player changes the clock.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewTime])
+
+  // And a force in its battle view, until its action is over or it is no longer the one selected.
+  const inBattleView = battleViewId === selectedId && selectedForce?.engaged ? selectedForce : undefined
+  if (battleViewId !== undefined && !inBattleView) setBattleViewId(undefined)
+  useEffect(() => {
+    if (inBattleView && !watching) goTo(inBattleView.position, undefined, true)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [viewTime])
 
@@ -322,8 +337,19 @@ export function App() {
     setManual({ place, folded: false })
   }
 
-  function goTo(position: Position, scale?: number): void {
-    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }) })
+  /** Shows a place on the chart, moving it only where that could not be seen; `follow` keeps it in the middle. */
+  function goTo(position: Position, scale?: number, follow?: boolean): void {
+    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }), ...(follow && { follow }) })
+  }
+
+  /** "Battle view": the chart closes in on a force in action and stays with it. Pressed again, it is let go. */
+  function battleView(taskForce: TaskForceView): void {
+    if (battleViewId === taskForce.id) {
+      setBattleViewId(undefined)
+      return
+    }
+    setBattleViewId(taskForce.id)
+    goTo(taskForce.position, BATTLE_SCALE * 4)
   }
 
   /** "Watch": the chart goes to the strike and follows it, and the clock is slowed to see it. Pressed again, it stops. */
@@ -350,12 +376,26 @@ export function App() {
     setWatching(undefined)
   }
 
+  /** Another war takes the last one's place: nothing said of that one, or set for it, is left over. */
+  function warOpened(place?: ChartPlace, name?: string): void {
+    setSavedAs(name)
+    setOpened({ key: opened.key + 1, place })
+    setDismissed(sim.refusal?.count ?? 0)
+    setDismissedWarning(sim.warning?.count ?? 0)
+    setDismissedAutosave(sim.autosaveFailure?.count ?? 0)
+    stopWatching()
+    setBattleViewId(undefined)
+    setMeasuring(false)
+    setSheet(undefined)
+  }
+
   /** What the saved games can do, on the front page and in "Load game". */
   const saves: SavesActions = {
     onLoad: async save => {
       select(undefined, undefined)
       setAwaited(undefined)
       await sim.load(save)
+      warOpened(save.asLeft?.chart, save.autosave ? save.autosave.of : save.name)
       setEndSeen(undefined)
     },
     onToFile: async save => keepFile(await sim.saveFile({ save })),
@@ -365,6 +405,7 @@ export function App() {
   function startWar(chosen: WarChosen): void {
     select(undefined, undefined)
     setAwaited(undefined)
+    warOpened()
     sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
   }
 
@@ -530,6 +571,9 @@ export function App() {
             selectedContactId={selectedContact?.id}
             selectedBaseId={selectedBase?.id}
             focus={focus}
+            onMoved={() => setBattleViewId(undefined)}
+            opened={opened}
+            onRest={sim.chartAt}
             marches={view.marches}
             roads={view.roads}
             selectedMarchId={selectedMarch?.id}
@@ -610,7 +654,8 @@ export function App() {
               onFleet={openFleet}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
-              onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
+              onBattleView={() => battleView(selected)}
+              battleView={battleViewId === selected.id}
               onSpeed={knots => sim.send({ type: 'SetSpeed', taskForceId: selected.id, knots })}
               onClearRoute={() => sim.send({ type: 'ClearRoute', taskForceId: selected.id })}
               onDetach={(shipIds, name) => {
@@ -651,6 +696,7 @@ export function App() {
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
               onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
               onPatchShip={(shipId, patch) => sim.send({ type: 'PatchShip', shipId, patch })}
+              forming={awaited !== undefined}
               onForm={(shipIds, name, loading) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
                 awaitForce()
@@ -799,8 +845,15 @@ export function App() {
       {dialog === 'save' && (
         <SaveDialog
           onClose={() => setDialog(undefined)}
-          onSave={sim.save}
-          onToFile={async name => keepFile(await sim.saveFile({ name }))}
+          offered={savedAs}
+          onSave={async name => {
+            await sim.save(name)
+            setSavedAs(name)
+          }}
+          onToFile={async name => {
+            keepFile(await sim.saveFile({ name }))
+            setSavedAs(name)
+          }}
         />
       )}
       {view.ended && endSeen !== view.ended.time && !dialog && (

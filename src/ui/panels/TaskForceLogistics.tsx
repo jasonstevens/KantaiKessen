@@ -65,7 +65,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
                 )
               })}
             </div>
-            <p>{taskForce.bombarding ? `${taskForce.bombarding.rounds.toLocaleString('en-GB')} rounds fired in ${Math.round(taskForce.bombarding.minutes)} minutes.` : 'Not firing.'}</p>
+            <p>{!taskForce.bombarding ? 'Not firing.' : taskForce.bombarding.rounds === 0 ? 'Ordered to fire: the guns open within the hour.' : `${taskForce.bombarding.rounds.toLocaleString('en-GB')} rounds fired in ${formatDuration(taskForce.bombarding.minutes * 60)}.`}</p>
           </>
         )}
         {landable && !off && <p className="hint">To land troops, bring the task force within 10 nautical miles of an enemy base, or of one of yours with the enemy ashore. At any other of your own, enter port.</p>}

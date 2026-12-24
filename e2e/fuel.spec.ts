@@ -96,7 +96,9 @@ test('a rendezvous for oil is ordered from the orders and called off from the ca
   await panel.getByRole('button', { name: 'Orders' }).click()
   const fuel = page.getByRole('region', { name: 'Orders' }).getByRole('region', { name: 'Fuel' })
   await expect(fuel.getByLabel('Meet for oil')).toContainText('1st Supply Group (Kido Butai)')
-  await fuel.getByLabel('Meet for oil').selectOption({ label: '1st Supply Group (Kido Butai)' })
+  // Each says how far off it is.
+  const group = fuel.getByLabel('Meet for oil').locator('option', { hasText: /^1st Supply Group \(Kido Butai\) \([\d,]+ nmi\)$/ })
+  await fuel.getByLabel('Meet for oil').selectOption((await group.getAttribute('value'))!)
   await fuel.getByRole('button', { name: 'Meet', exact: true }).click()
   await expect(panel).toContainText(/To meet 1st Supply Group \(Kido Butai\) for oil at /)
   if (shots) await page.screenshot({ path: `${shots}/rendezvous.png` })

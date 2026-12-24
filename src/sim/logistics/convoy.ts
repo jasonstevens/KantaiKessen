@@ -138,7 +138,7 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   const classOfEach = (ship: ShipState): ShipClass => classOf(world.data, ship.id) ?? (world.data.classes[unnamedClass(ship.id)] as ShipClass)
   const capacity = liftOf(all.map(classOfEach))
   const men = menOf(units.map(unit => unit as NonNullable<typeof unit>))
-  if (men > capacity.troops) return `There is room for ${capacity.troops} men, and those troops are ${men}.`
+  if (men > capacity.troops) return `There is room for ${capacity.troops.toLocaleString('en-GB')} men, and those troops are ${men.toLocaleString('en-GB')}.`
   const want = { oilTons: Math.max(0, loading.oilTons ?? 0), suppliesTons: Math.max(0, loading.suppliesTons ?? 0) }
   if (!Number.isFinite(want.oilTons) || !Number.isFinite(want.suppliesTons)) return 'A cargo is so many tons.'
 

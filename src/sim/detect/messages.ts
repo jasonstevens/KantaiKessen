@@ -141,6 +141,8 @@ export interface Message {
   by?: 'aircraft' | 'radar' | 'sound' | 'visual'
   /** How many aircraft, as near as could be told. */
   aircraft?: number
+  /** Of a raid coming in: how far off it was from who found it and on what bearing, when it would be overhead if it held its course and speed, and how many fighters were aloft there to meet it. */
+  raid?: { nmi: number; bearing: number; overheadAt?: SimTime; fighters: number }
   /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them, and for what they did to be told with their coming. */
   flightId?: number
   /** Of an enemy ship sunk: claimed on the hits made and not seen, or a claim that has been struck out. */

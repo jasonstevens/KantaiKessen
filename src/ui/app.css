@@ -531,7 +531,14 @@ dd {
   gap: 6px;
 }
 
+/* After the last of the layers' buttons. */
+.chart-back {
+  position: absolute;
+  top: 12px;
+}
+
 .chart-projection button,
+.chart-back button,
 .chart-layers button {
   display: grid;
   place-items: center;
@@ -1602,10 +1609,12 @@ button.front-go:disabled {
 .log-drawer {
   position: absolute;
   left: var(--forces-width, 250px);
-  right: 0;
+  right: 404px;
   bottom: 100%;
   z-index: 2;
-  max-height: 45vh;
+  /* One height whatever it is narrowed to, so its buttons stay where they are; and short of the panels at the right,
+     whose foot it would lie over, as a sheet is. */
+  height: 45vh;
   padding: 8px 12px;
   overflow-y: auto;
   background: rgba(52, 58, 63, 0.96);
@@ -2230,10 +2239,21 @@ button.front-go:disabled {
   font-size: 12px;
   line-height: 1.4;
 }
+/* The list under its label: an oiler force's name and how far off it is take the width. */
 .fuel-meet {
   display: flex;
   align-items: flex-end;
   gap: 8px;
+}
+.fuel-meet .field {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+.fuel-meet > button {
+  flex: none;
 }
 .alert-for {
   margin-right: auto;
@@ -2936,6 +2956,14 @@ button.link {
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 4px;
+}
+
+/* The room for the men ticked: three lines kept, so what is below stays as it is filled. */
+.loading-room {
+  min-height: 3lh;
+  margin: 6px 0 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 
 .loading legend,
@@ -3855,6 +3883,9 @@ button:focus-visible {
   box-shadow: 0 0 0 1px var(--accent);
   color: var(--pressed-ink);
 }
+.air-order-tabs button:disabled {
+  opacity: 0.45;
+}
 .air-orders .panel-buttons {
   justify-content: flex-end;
 }
@@ -3911,6 +3942,9 @@ button:focus-visible {
 .chart-layers {
   left: calc(98px + var(--forces-over));
 }
+.chart-back {
+  left: calc(336px + var(--forces-over));
+}
 .alerts,
 .sheet {
   left: calc(12px + var(--forces-over));
@@ -3965,6 +3999,14 @@ button:focus-visible {
   max-height: min(440px, calc(100% - 70px));
 }
 
+/* A list with a long name in it gives way to the column's width; it does not run over the next. */
+.sheet-body .field select {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.sheet-body .primary + h4 {
+  margin-top: 12px;
+}
 /* The open message log: a panel across the foot of the chart, with its own header, the days as bands. */
 .log-drawer {
   display: flex;
@@ -4125,8 +4167,22 @@ button:focus-visible {
 }
 .air-cap input[type='number'] {
   flex: none;
-  width: 5em;
+  /* Five figures and the browser's own arrows beside them. */
+  width: 6em;
 }
+/* When a flight is ready, away and back, on a line of its own under its words. */
+.air-when {
+  display: block;
+  color: var(--pressed-ink);
+}
+
+/* When the deck is next free: three lines kept, from ship to ship. */
+.air-deck-line {
+  margin: 2px 0 0;
+  min-height: 3.9em;
+  font-size: 12px;
+}
+
 .air-flights-none {
   font-size: 12px;
 }
@@ -4182,6 +4238,15 @@ button:focus-visible {
 .air-order {
   grid-area: 1 / 1;
   min-width: 0;
+}
+/* Clear of the airfields above: its first heading is drawn out to the panel's edges, over what comes before it. */
+.panel-body > section + .air-operations {
+  margin-top: 14px;
+}
+/* The order shown while nothing here could carry it out. */
+.air-order.cannot[inert] {
+  opacity: 0.45;
+  visibility: visible;
 }
 .air-order[inert] {
   visibility: hidden;

@@ -1042,19 +1042,21 @@ way to put the little aircraft icons in there?"
     how ("each aircraft takes twice as long", "too little to launch on") and "Why?" with the reason, in amber.
   - The force's card says "Into the wind for flight operations, 090° at 22 knots: its route waits until its carriers
     are done." while it runs, and its speed tile gives that speed with "into the wind" and the course.
-  - "Staff runs all air operations" heads the ships' buttons where a force has more than one (the user's call, 11
+  - "Staff runs all air operations", which reads "The staff flies all of them" (24 December 2026: it was "All ships", and
+    looked like the first of the ships' tabs), heads the ships' buttons where a force has more than one (the user's call, 11
     December 2026: "a master toggle: it on or off for the entire fleet"): on when every ship's is, and switching it
     sets them all.
   - It is the same from ship to ship (the user's call): the ships' buttons are one width, the squadron table's
     columns are set widths, and the sheet is one height however many squadrons she has.
   - "Search", "Strike" and "Transfer", one at a time, with no heading over them (the user's call: "It's kind of
     obvious what they are"). All three are laid out one over another, so the box is the largest's size whichever
-    is shown. They are for the whole force's squadrons, whichever
+    is shown. One nothing here could carry out now keeps its tab, disabled, with the reason on hover. They are for the whole force's squadrons, whichever
     ship is chosen (my call: a strike is sent from several carriers at once).
 - **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
   header (my call, without a mockup round).
 - **Messages:** the strip shows a group's unread count only when it has some ("Air 2 unread"). "All messages" opens
-  a panel across the foot of the chart with its own header ("Messages", the groups, "Close messages"), each day a
+  a panel across the foot of the chart, short of the panels at its right and one height whatever it is narrowed to (24
+  December 2026), with its own header ("Messages", the groups, "Close messages"), each day a
   band, and the staff mark at the right of a message about the staff's forces.
 
 ## The forces list folds to a rail (11 December 2026)
@@ -1209,7 +1211,9 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   have reached so far brighter; "{home} search · {range} nmi · {n} aircraft". A task force's moves with it. A search
   keeps its sector on each aircraft once it splits into them (`Flight.sector`); the state's shape changed, so
   `STATE_FORMAT` is 13 and saves from 12 are refused. An aircraft past the end of its leg out counts as having
-  reached the whole range.
+  reached the whole range. All the sectors are filled together, so where several lie over one another the sea is no
+  darker than under one (24 December 2026): filled one by one, a few searches of the whole circle from one force made a
+  solid disc with the ships lost under it.
 - **Fuel range** (its own switch, "Fuel range", on to start; 13 December 2026): how far the selected task force's
   shortest-legged ship can steam at its present speed, a pale green dotted ring, "Fuel range {n} nmi at {k}
   knots". None in port or while stopped.
@@ -1639,3 +1643,61 @@ the simulation, the worker's messages and the view's shape left as they were.
   while what moves goes half a pixel or more between them, by a timer less often (no longer than a second) when it
   moves slower on the screen; not at all once everything is a step on, or the clock is stopped and nothing is
   easing.
+
+## The panels after the playing (24 December 2026)
+
+What the players of 24 December 2026 met in the panels (`doc/playability-fixes.md`), mended. The user chose the
+groups to build from the mockups; what each does beyond its mockup is Claude's call.
+
+- **The words say what is so.**
+  - A base's "Airfield" is "Open" only where a field is in use; else "Building" or "None", with "seaplanes only" where
+    they can land. Of an enemy's it is "In use" where aircraft were seen to use it, else "Not known".
+  - A base with the enemy ashore says so under its name, and opens on "Garrison" unless it was opened for its aircraft.
+  - "Where they are", before the staff has placed his ships, says that it has not yet, not that none is afloat.
+  - A lone ship lying stopped has "Speed Stopped", as a force has. A contact found by aircraft says "Aircraft".
+  - "Class" is said once ("York class (Exeter), heavy cruiser"); a message ends with one full stop.
+  - A bombardment ordered says that the guns open within the hour, until they have. A force that has stopped is not told
+    to slow down to fuel.
+  - A force under orders with no route of its own yet has its mission under its name, not "No destination".
+- **The "Orders" sheet:** a list with a long name in it keeps to its column. "Contact" and "Meet for oil" are listed the
+  nearest first, as "Port" is, and "Meet for oil" has its list under its label, with how far off each is.
+- **Where the chart is sent** (`src/ui/chart/clearPart.ts`): "Go to", a message pressed and a choice from the forces list
+  move the chart only where the place could not be seen as it is: off the canvas, under the list, a panel, a sheet, the
+  messages or an alert, or with the chart further out than it can be made out at. It is then put in the middle of what
+  those leave clear, not of the window. A click on the chart itself never moves it, even where the panel it opens lies
+  over what was clicked, from the user's rule of 11 December that the map view should not change "when clicking on items".
+- **"Back to where the chart was",** the last of the chart's buttons, always there and dimmed until the chart has been sent
+  somewhere, goes back a place at a time. The forces list still folds on "Go to", as the user asked for on 11 December.
+- **"Battle view"** stays with the force, lit, until its action is over, the chart is dragged, something else is chosen or
+  it is pressed again. It went there once and the battle steamed off the screen.
+- **Nothing lies over what is needed:** the open messages stop short of the panels, so a base's "Form task force" can be
+  pressed; the alerts stop under the chart's buttons and scroll.
+- **Rows that stay:** a card's function buttons come straight after its tiles, above its admiral and its notes, whose
+  length differs from force to force.
+- **A war opens as it was left:** a save, an autosave too, keeps where the chart was, which projection it was in and the
+  speed the player had chosen, beside the war and not in it (`AsLeft`, `src/worker/saves.ts`), and opens there, stopped. A save from
+  before this, and one that came from a file, opens on the whole ocean at a minute a second.
+- **A new war has nothing of the last:** its alerts, a refusal or warning, the staff's note, the sheet open, a strike being
+  watched, the ruler, the chart's place and the speed all go.
+- **"War"** says that losses and prisoners are counted, in history's column too, from the day this war began.
+- **The loading form says the room as it is filled** (`src/ui/panels/loadingRoom.ts`): under the troops, in three lines
+  kept, the men the ships chosen carry, the men ticked, and by how many they are over, with the ships lying there that
+  would carry them. "Form task force" is dimmed in its place while they don't fit. Destroyers and light cruisers count
+  beside transports, as they do when the force is formed; the form's note said they did not.
+- **A refused order leaves the form as it was.** What leaves the base meanwhile drops out of what was chosen.
+- **"Save game" offers the name last used**, the one the war was saved or loaded under (an autosave's, the save it came
+  from), selected so that typing replaces it; it still asks before it replaces a save. Escape closes it and "Load game",
+  and nothing open under them.
+- **A flight's times** (`src/sim/air/flightTimes.ts`): under its words in "Air operations", "ready about 05:40 · away by
+  05:50 · back about 09:10", those still to come, to the nearest five minutes. They are what its own air officers would
+  reckon, from the deck's pace, what is waiting for the deck and the plan given; nothing in the war is decided by them. A
+  strike hunting an empty sea, a scout holding a contact and what is held armed have no time to come back.
+- **The deck's line**, there and under "Flight deck": clear or in use and until about when, and when fighters ordered up
+  now would go and why not sooner (first light, what is being readied before them, or their own arming and warming up); of
+  a holed deck, when it should work again.
+- **A raid's card** says who found it, not as though it were going there, then "Overhead about 00:32" and the fighters
+  aloft there. The time is of its distance and the speed it is plotted at, to ten knots, and is left out where its course
+  is more than 30 degrees off who found it (Claude's figure). Where it was sent is never told.
+- **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
+  first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
+  then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.

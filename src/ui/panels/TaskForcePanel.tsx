@@ -11,6 +11,7 @@ import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
 import type { LoneParts } from './ShipPanel.tsx'
+import { describeMission } from './TaskForceMission.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { HelpButton } from '../help/HelpButton.tsx'
@@ -71,6 +72,8 @@ interface TaskForcePanelProps {
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
+  /** Whether the chart is following the force in its battle. */
+  battleView?: boolean | undefined
   /** The sheet that is open, kept by the caller so it stays open from one task force to the next. */
   sheet: TaskForceFunction | undefined
   onSheet: (sheet: TaskForceFunction | undefined) => void
@@ -138,7 +141,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         {taskForce.intoWind && <p className="hint">Into the wind for flight operations, {formatBearing(taskForce.intoWind.heading)} at {taskForce.intoWind.speedKnots} knots: its route waits until its carriers are done.</p>}
         {!taskForce.intoWind && taskForce.keepingClear && <p className="hint">Keeping its carriers clear of enemy warships, {formatBearing(taskForce.keepingClear.heading)} at {taskForce.keepingClear.speedKnots} knots: its route waits until they are far enough off.</p>}
         {props.underAirAttack !== undefined && <p className="warning">Under attack from the air since {formatTime(props.underAirAttack)} GMT: her ships dodge for themselves, and any of them can be conned.</p>}
-        {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
+        {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} battleView={props.battleView} />}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
             {base && <button type="button" className="primary" disabled={taskForce.unloading?.base === base.id} {...whyTip(`Enter port at ${base.name}`, taskForce.unloading?.base === base.id && 'Its cargo is going ashore: it goes in when it is empty.')} onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
@@ -210,7 +213,9 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         title={taskForce.name}
         sub={destination
           ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-          : 'No destination: right-click the chart, or a base on it, to set one.'}
+          : taskForce.mission
+            ? describeMission(taskForce.mission, id => props.bases.find(each => each.id === id)?.name ?? id, id => props.taskForces.find(each => each.id === id)?.name ?? 'a task force')
+            : 'No destination: right-click the chart, or a base on it, to set one.'}
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[
           taskForce.intoWind
@@ -223,6 +228,8 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         ]}
         onClose={props.onClose}
       >
+        {/* First, so nothing said below moves them. */}
+        {functions(TASK_FORCE_FUNCTIONS)}
         <p className="flag-line">
           {taskForce.commander
             ? <>Commanded by <button type="button" className="link" onClick={() => taskForce.commander && props.onAdmiral(taskForce.commander.id)}>{taskForce.commander.title}</button></>
@@ -236,7 +243,6 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             : <span className="hint">In no <button type="button" className="link" onClick={() => props.onFleet(undefined)}>fleet</button>.</span>}
         </p>
         {actions}
-        {functions(TASK_FORCE_FUNCTIONS)}
         <div className="card-ships">
           {SHIP_TYPE_ORDER.map(type => {
             const ofType = taskForce.ships.filter(ship => ship.type === type).sort((a, b) => a.name.localeCompare(b.name))

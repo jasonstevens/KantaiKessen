@@ -34,6 +34,7 @@ import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
+import { type AirTimes, type DeckTimes, type FlightTimes, airTimes } from './air/flightTimes.ts'
 import { carries } from './data/lift.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, GroundKind, GunRole, Navy, ShipClass, ShipType, UnloadingOver } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
@@ -127,6 +128,8 @@ export interface ShipView {
   fuelTons: number
   fuelCapacityTons: number
   maxSpeedKnots: number
+  /** The men she can take aboard besides her own; unset where there is no room for any. */
+  carriesMen?: number
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
   /**
@@ -193,6 +196,8 @@ export interface DeckLoad {
   load?: Load
   /** While its load is being changed, when that is done. */
   changedAt?: SimTime
+  /** When it should be off and formed up. */
+  away?: SimTime
 }
 
 export interface DeckView {
@@ -201,6 +206,8 @@ export interface DeckView {
   states: Record<DeckState, { aircraft: string; name: string; role: AircraftRole; count: number }[]>
   /** Why she can't work aircraft just now. */
   cannot?: string
+  /** When her deck is next free, and when fighters could next go up (`air/flightTimes.ts`). */
+  next?: DeckTimes
   /** What is being got ready on her for a strike, in the order it goes. */
   loads: DeckLoad[]
   /** What she has aboard that would burn if she were hit now, 0 to 1; her aircraft with their weapons on; and those of them with weapons loose about them, their load being changed. */
@@ -272,6 +279,8 @@ export interface FlightView {
   launched?: number
   /** When the step it is at ends, for those that run by the clock: arming, warming up, forming up. */
   phaseEnds?: SimTime
+  /** When its own air officers reckon it ready, away and back (`air/flightTimes.ts`). */
+  times?: FlightTimes
   /** Where and when it set out from over its home. */
   departed?: { position: Position; time: SimTime }
   /** A strike's fight with the enemy's fighters on the way in, and its attack (`air/strikeView.ts`). */
@@ -306,6 +315,8 @@ export interface AirOrderView {
   staff: boolean
   /** What it launches with, which a strike's time to get away is reckoned from. */
   deck: DeckRates
+  /** A carrier's deck: when it is next free, and when fighters could next go up (`air/flightTimes.ts`). */
+  next?: DeckTimes
 }
 
 export interface ShipBattleView {
@@ -968,7 +979,7 @@ function homeName(world: World, home: Home): string {
 const GETTING_AWAY: readonly FlightPhase[] = ['arming', 'spotting', 'ready', 'launching']
 
 /** Every aircraft a carrier has, by where it is in the cycle of her deck. */
-function deckView(state: SimState, world: World, ship: ShipState, lifts: number): DeckView {
+function deckView(state: SimState, world: World, ship: ShipState, lifts: number, air: AirTimes): DeckView {
   const key = homeKey({ shipId: ship.id })
   const states = Object.fromEntries(DECK_STATES.map(each => [each, []])) as unknown as DeckView['states']
   let cannot: string | undefined
@@ -1023,8 +1034,9 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
   }
   const loads = state.flights.filter(flight => (flight.mission === 'strike' || flight.mission === 'baseAttack') && 'shipId' in flight.home && flight.home.shipId === ship.id && GETTING_AWAY.includes(flight.phase))
     .toSorted((a, b) => Number(isHeld(a)) - Number(isHeld(b)) || (a.deckload ?? 0) - (b.deckload ?? 0) || a.id - b.id)
-    .map((flight): DeckLoad => ({ flightId: flight.id, aircraft: flightCount(flight), phase: flight.phase, held: isHeld(flight), ...(flight.load && { load: flight.load }), ...(flight.changing !== undefined && flight.phase === 'arming' && flight.phaseEnds !== undefined && flight.phaseEnds > state.time && { changedAt: flight.phaseEnds }) }))
-  return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
+    .map((flight): DeckLoad => ({ flightId: flight.id, aircraft: flightCount(flight), phase: flight.phase, held: isHeld(flight), ...(flight.load && { load: flight.load }), ...(flight.changing !== undefined && flight.phase === 'arming' && flight.phaseEnds !== undefined && flight.phaseEnds > state.time && { changedAt: flight.phaseEnds }), ...(air.flights.get(flight.id)?.away !== undefined && { away: air.flights.get(flight.id)?.away as SimTime }) }))
+  const next = air.decks.get(key)
+  return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }), ...(next && { next }) }
 }
 
 /** Her patching for passage as the interface shows it: for a ship in a yard's hands with damage, one being closed up, and one patched. */
@@ -1039,7 +1051,7 @@ function passageOf(state: SimState, world: World, ship: ShipState): Pick<ShipVie
   return { passage: { ...offer, ...(ship.passage && { state: 'ordered' as const }) } }
 }
 
-function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
+function shipView(state: SimState, world: World, ship: ShipState, air: AirTimes): ShipView | undefined {
   const record = shipRecord(world.data, ship.id)
   const shipClass = record && world.data.classes[record.class]
   if (!record || !shipClass) return undefined
@@ -1082,8 +1094,9 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
       },
     }),
     ...(ship.conned && { conned: true }),
+    ...(carries(shipClass).troops > 0 && { carriesMen: carries(shipClass).troops }),
     ...(damage && { damage }),
-    ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts) }),
+    ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts, air) }),
     id: ship.id,
     name: record.name,
     classId: record.class,
@@ -1199,6 +1212,7 @@ function battleLight(state: SimState, world: World, side: Side, own: readonly Sh
 export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
   syncRebuilds(state, world)
   const own = state.ships.filter(ship => ship.side === side)
+  const air = airTimes(state, world, side)
   const trading = tradingSides(state, world.data)
   const contactOf = new Map(state.contacts.filter(contact => contact.side === side).map(contact => [contact.taskForceId, contact]))
   const marks: EnemyMark[] = []
@@ -1233,7 +1247,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
   const detail = watched && shipDetail(world, watched)
   const views = new Map<string, ShipView>()
   for (const ship of own) {
-    const view = shipView(state, world, ship)
+    const view = shipView(state, world, ship, air)
     if (view) views.set(ship.id, view)
   }
   const ownForces = state.taskForces.filter(taskForce => taskForce.side === side)
@@ -1419,6 +1433,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         heading: flight.heading,
         knots: flight.knots,
         aloft: isAirborne(flight),
+        ...(air.flights.has(flight.id) && { times: air.flights.get(flight.id) as FlightTimes }),
         ...(heightFt !== undefined && { altitudeFt: heightFt }),
         ...(flight.low && { low: true as const }),
         ...(drawn.length > 0 && { drawn }),
@@ -1454,7 +1469,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].flatMap((home): AirOrderView[] => {
       const info = homeInfo(state, world, home)
       const order = state.airOrders.find(candidate => homeKey(candidate.home) === homeKey(home))
-      return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
+      return [{ home: { ...home }, cap: order?.cap ?? 0, capFt: order?.capFt ?? practiceFor(state, world, home).patrol.capFt, capFtOrdered: order?.capFt !== undefined, lowCap: Math.min(order?.cap ?? 0, order?.lowCap ?? 0), staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 }, ...(air.decks.has(homeKey(home)) && { next: air.decks.get(homeKey(home)) as DeckTimes }) }]
     }),
     war: comparison(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),
