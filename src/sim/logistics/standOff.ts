@@ -24,8 +24,8 @@ export function ordersAt(taskForce: TaskForce, baseId: string): boolean {
   return taskForce.landing?.base === baseId || taskForce.bombarding?.base === baseId || taskForce.takingOff?.base === baseId || (mission !== undefined && 'base' in mission && COMES_IN.has(mission.kind) && mission.base === baseId)
 }
 
-/** The degrees either side of the bearing it lies on in which a force already too near looks for sea to open out to. */
-const LOOK_ROUND = [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 120, -120, 150, -150, 180]
+/** The degrees either side of a bearing off a base in which a force looks for sea to lie in. */
+export const LOOK_ROUND = [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 120, -120, 150, -150, 180]
 
 /**
  * The way to so far off a base: along the way there and stopped short, or, for a force nearer than that already, out to it.

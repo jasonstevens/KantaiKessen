@@ -81,12 +81,14 @@ export interface Choice {
   oneNavy?: boolean
   /** To go against the enemy: with too few destroyers for all, the first groups have whole screens and not each its share. */
   whole?: boolean
+  /** Ships already spoken for. */
+  taken?: ReadonlySet<ShipState>
 }
 
 /** The groups the carriers lying fit at a base with aircraft to fly could sail in, to go so far and back: the largest carriers dealt between them, and the port's cruisers and destroyers. */
-export function carrierGroups(state: SimState, world: World, side: Side, base: BaseState, flies: ReadonlySet<string>, nmi: number, { types = CARRIERS, most = Infinity, alone = false, oneNavy = false, whole = false }: Choice = {}): CarrierGroup[] {
+export function carrierGroups(state: SimState, world: World, side: Side, base: BaseState, flies: ReadonlySet<string>, nmi: number, { types = CARRIERS, most = Infinity, alone = false, oneNavy = false, whole = false, taken }: Choice = {}): CarrierGroup[] {
   const { data } = world
-  let fit = fitShips(state, data, base.id, side)
+  let fit = fitShips(state, data, base.id, side).filter(each => !taken?.has(each.ship))
   const all = fit.filter(each => types.has(each.type) && flies.has(each.ship.id))
   const navy = all[0] && data.ships[all[0].ship.id]?.navy
   if (navy === undefined) return []

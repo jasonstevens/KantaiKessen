@@ -595,6 +595,27 @@ describe('a landing\'s covering forces', () => {
     expect(covers(0)).toBe(1)
     expect(covers(4)).toBe(2)
   })
+  it('go with the carriers they were weighed with, or not at all', () => {
+    for (const destroyers of [6, 10, 14, 18]) {
+      const state = war('allies')
+      state.estimates.japan.groups = [{ at: { ...world.data.bases.singapore!.position }, baseId: 'singapore', types: { battleship: 4 }, asOf: state.time, from: 'list' }]
+      const lying = (type: string, count: number) => state.ships.filter(ship => ship.side === 'japan' && !ship.elsewhere && !ship.sunk && classOf(world.data, ship.id)?.type === type).slice(0, count)
+      const ships = [...lying('fleetCarrier', 2), ...lying('heavyCruiser', 6), ...lying('destroyer', destroyers)]
+      state.taskForces = state.taskForces.filter(taskForce => taskForce.side !== 'japan')
+      for (const ship of state.ships) if (ship.side === 'japan') {
+        delete ship.taskForceId
+        delete ship.base
+      }
+      for (const ship of ships) Object.assign(ship, { base: 'cam-ranh-bay', fuelTons: classOf(world.data, ship.id)!.fuel.tons })
+      state.squadrons = createWar(world, '1941-12-08', 4).squadrons.filter(squadron => 'shipId' in squadron.home && ships.some(ship => ship.id === (squadron.home as { shipId: string }).shipId))
+      dayOfTheatre(state, world)
+      const plan = state.plans.find(each => each.side === 'japan' && each.base === 'kota-bharu' && each.kind === 'landing')
+      const carriers = missionsOf(state, 'japan').filter(each => each.mission!.kind === 'raid' && (each.mission as { base: string }).base === 'kota-bharu')
+      // What it was weighed with is what sails: no landing goes on the strength of carriers that stay in port.
+      if (plan?.standing === 'ordered') expect(carriers.length > 0, `${destroyers} destroyers`).toBe(plan.why.includes('two carriers'))
+      if (destroyers === 18) expect([plan?.standing, carriers.length]).toEqual(['ordered', 1])
+    }
+  })
 })
 
 describe('the way a force goes', () => {
