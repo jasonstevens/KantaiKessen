@@ -108,9 +108,10 @@ export function ShipPanel(props: ShipPanelProps) {
       ]}
       pinned={
         <>
+          {/* First, so nothing said below moves them. */}
+          {lone && <div className="panel-lone">{lone.functions}{lone.actions}</div>}
           {ship.refit && <div className="panel-pinned"><RefitLine refit={ship.refit} onDefer={props.onDeferRefit} /></div>}
           {ship.recall && <div className="panel-pinned"><RecallLine recall={ship.recall} onKeep={props.onKeepShip} /></div>}
-          {lone && <div className="panel-lone">{lone.actions}{lone.functions}</div>}
           {ship.rebuilds && ship.rebuilds.length > 0 && <div className="panel-pinned">{ship.rebuilds.map(rebuild => <p key={rebuild.class} className="hint">{rebuildNote(rebuild)}</p>)}</div>}
           {detail && detail.decisions.length > 0 && !large && <div className="panel-pinned"><Decisions detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} /></div>}
         </>

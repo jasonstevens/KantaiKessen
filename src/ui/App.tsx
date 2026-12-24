@@ -97,7 +97,9 @@ export function App() {
   /** The task force just ordered formed or detached, so it can be selected when it appears. */
   const [awaited, setAwaited] = useState<AwaitedForce>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
-  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
+  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number; follow?: boolean }>()
+  /** The task force the chart stays with in its battle, by "Battle view". */
+  const [battleViewId, setBattleViewId] = useState<number>()
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
   /** The warning on an order the player has dismissed, by its count. */
@@ -153,14 +155,22 @@ export function App() {
     }
     const stage = stageOf(strike)
     if (stage === watchStage.current) {
-      goTo(strike.position)
+      goTo(strike.position, undefined, true)
       return
     }
     watchStage.current = stage
     const next = atStage(stage, watching.was, compression)
     if (next.compression !== compression) setCompression(next.compression)
-    goTo(strike.position, next.scale)
+    goTo(strike.position, next.scale, true)
     // Only as the war moves on, not as the player changes the clock.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewTime])
+
+  // And a force in its battle view, until its action is over or it is no longer the one selected.
+  const inBattleView = battleViewId === selectedId && selectedForce?.engaged ? selectedForce : undefined
+  if (battleViewId !== undefined && !inBattleView) setBattleViewId(undefined)
+  useEffect(() => {
+    if (inBattleView && !watching) goTo(inBattleView.position, undefined, true)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [viewTime])
 
@@ -316,8 +326,19 @@ export function App() {
     setManual({ place, folded: false })
   }
 
-  function goTo(position: Position, scale?: number): void {
-    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }) })
+  /** Shows a place on the chart, moving it only where that could not be seen; `follow` keeps it in the middle. */
+  function goTo(position: Position, scale?: number, follow?: boolean): void {
+    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }), ...(follow && { follow }) })
+  }
+
+  /** "Battle view": the chart closes in on a force in action and stays with it. Pressed again, it is let go. */
+  function battleView(taskForce: TaskForceView): void {
+    if (battleViewId === taskForce.id) {
+      setBattleViewId(undefined)
+      return
+    }
+    setBattleViewId(taskForce.id)
+    goTo(taskForce.position, BATTLE_SCALE * 4)
   }
 
   /** "Watch": the chart goes to the strike and follows it, and the clock is slowed to see it. Pressed again, it stops. */
@@ -524,6 +545,7 @@ export function App() {
             selectedContactId={selectedContact?.id}
             selectedBaseId={selectedBase?.id}
             focus={focus}
+            onMoved={() => setBattleViewId(undefined)}
             marches={view.marches}
             roads={view.roads}
             selectedMarchId={selectedMarch?.id}
@@ -604,7 +626,8 @@ export function App() {
               onFleet={openFleet}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
-              onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
+              onBattleView={() => battleView(selected)}
+              battleView={battleViewId === selected.id}
               onSpeed={knots => sim.send({ type: 'SetSpeed', taskForceId: selected.id, knots })}
               onClearRoute={() => sim.send({ type: 'ClearRoute', taskForceId: selected.id })}
               onDetach={(shipIds, name) => {

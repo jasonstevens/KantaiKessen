@@ -1019,7 +1019,8 @@ way to put the little aircraft icons in there?"
 - **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
   header (my call, without a mockup round).
 - **Messages:** the strip shows a group's unread count only when it has some ("Air 2 unread"). "All messages" opens
-  a panel across the foot of the chart with its own header ("Messages", the groups, "Close messages"), each day a
+  a panel across the foot of the chart, short of the panels at its right and one height whatever it is narrowed to (24
+  December 2026), with its own header ("Messages", the groups, "Close messages"), each day a
   band, and the staff mark at the right of a message about the staff's forces.
 
 ## The forces list folds to a rail (11 December 2026)
@@ -1624,3 +1625,16 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
   - A force under orders with no route of its own yet has its mission under its name, not "No destination".
 - **The "Orders" sheet:** a list with a long name in it keeps to its column. "Contact" and "Meet for oil" are listed the
   nearest first, as "Port" is, and "Meet for oil" has its list under its label, with how far off each is.
+- **Where the chart is sent** (`src/ui/chart/clearPart.ts`): "Go to", a message pressed and a choice from the forces list
+  move the chart only where the place could not be seen as it is: off the canvas, under the list, a panel, a sheet, the
+  messages or an alert, or with the chart further out than it can be made out at. It is then put in the middle of what
+  those leave clear, not of the window. A click on the chart itself never moves it, even where the panel it opens lies
+  over what was clicked, from the user's rule of 11 December that the map view should not change "when clicking on items".
+- **"Back to where the chart was",** the last of the chart's buttons, always there and dimmed until the chart has been sent
+  somewhere, goes back a place at a time. The forces list still folds on "Go to", as the user asked for on 11 December.
+- **"Battle view"** stays with the force, lit, until its action is over, the chart is dragged, something else is chosen or
+  it is pressed again. It went there once and the battle steamed off the screen.
+- **Nothing lies over what is needed:** the open messages stop short of the panels, so a base's "Form task force" can be
+  pressed; the alerts stop under the chart's buttons and scroll.
+- **Rows that stay:** a card's function buttons come straight after its tiles, above its admiral and its notes, whose
+  length differs from force to force.

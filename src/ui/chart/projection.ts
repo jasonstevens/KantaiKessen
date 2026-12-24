@@ -335,6 +335,19 @@ export function panBy(camera: Camera, size: Size, globe: boolean, dx: number, dy
   }, size, false)
 }
 
+/** A camera at the same zoom with a position at a point on the canvas, as near as the chart's limits let it be. */
+export function cameraPlacing(camera: Camera, size: Size, globe: boolean, position: Position, x: number, y: number): Camera {
+  const kept = (at: Camera): Camera => clampCamera({ ...at, scale: camera.scale }, size, globe)
+  let placed = kept({ ...camera, lat: position.lat, lon: position.lon })
+  // A few passes: on the globe a drag is not exact, and in Mercator it changes the scale, which is put back.
+  for (let pass = 0; pass < 5; pass++) {
+    const now = project({ camera: placed, size, blend: globe ? 1 : 0 }, position)
+    if (!now) break
+    placed = kept(panBy(placed, size, globe, x - now.x, y - now.y))
+  }
+  return placed
+}
+
 /** A camera zoomed by a factor about a point on the canvas, which stays under the pointer where it can. */
 export function zoomAbout(camera: Camera, size: Size, globe: boolean, x: number, y: number, factor: number): Camera {
   const blend = globe ? 1 : 0

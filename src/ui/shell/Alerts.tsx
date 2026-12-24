@@ -47,6 +47,8 @@ interface AlertsProps {
 const SHOWN = 4
 /** The gap kept between the stack and whatever it stands on, in pixels. */
 const GAP = 12
+/** The chart's own buttons and the gap under them. */
+const TOOLBAR = 56
 
 function Icon({ children }: { children: ReactNode }) {
   return <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden>{children}</svg>
@@ -73,8 +75,8 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
       const drawer = centre.querySelector<HTMLElement>('.log-drawer')
       const under = Math.max(sheet ? sheet.offsetHeight + GAP : 0, drawer ? drawer.offsetHeight : 0)
       element.style.bottom = `${under + GAP}px`
-      // Never past the top of the chart: a stack too tall for what is left scrolls, its latest in view.
-      element.style.maxHeight = `calc(100% - ${under + 2 * GAP}px)`
+      // Never over the chart's own buttons, across its top: a stack too tall for what is left scrolls, its latest in view.
+      element.style.maxHeight = `calc(100% - ${under + GAP + TOOLBAR}px)`
     }
     stand()
     const watcher = new MutationObserver(stand)

@@ -531,7 +531,14 @@ dd {
   gap: 6px;
 }
 
+/* After the last of the layers' buttons. */
+.chart-back {
+  position: absolute;
+  top: 12px;
+}
+
 .chart-projection button,
+.chart-back button,
 .chart-layers button {
   display: grid;
   place-items: center;
@@ -1602,10 +1609,12 @@ button.front-go:disabled {
 .log-drawer {
   position: absolute;
   left: var(--forces-width, 250px);
-  right: 0;
+  right: 404px;
   bottom: 100%;
   z-index: 2;
-  max-height: 45vh;
+  /* One height whatever it is narrowed to, so its buttons stay where they are; and short of the panels at the right,
+     whose foot it would lie over, as a sheet is. */
+  height: 45vh;
   padding: 8px 12px;
   overflow-y: auto;
   background: rgba(52, 58, 63, 0.96);
@@ -3912,6 +3921,9 @@ button:focus-visible {
 }
 .chart-layers {
   left: calc(98px + var(--forces-over));
+}
+.chart-back {
+  left: calc(336px + var(--forces-over));
 }
 .alerts,
 .sheet {

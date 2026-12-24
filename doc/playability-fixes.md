@@ -425,6 +425,8 @@ window.
 
 ## 10. Panels that cover, rows that move (A8, A14, J8, J13, C11, C15, C16, W11, W15)
 
+Built 24 December 2026 (`doc/interface.md`, "The panels after the playing"); a force clicked on the chart under its own panel is not moved.
+
 - "Go to" and a clicked message centre the place in the window's middle, under the panel. Mend: centre on the part
   of the chart left clear, and only when it would otherwise be hidden; never move the chart for a panel opened by
   hand unless the force is hidden.
