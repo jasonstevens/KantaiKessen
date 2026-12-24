@@ -429,7 +429,8 @@ What that did to the opening is in `doc/verification.md` ("The theatre staff, st
 - **What was lost there counts** (`troopshipsLostNear`). No landing or relief sails to a place where, within 300 miles and 120 days, as many of the
   side's troopships were sunk as it would sail in, three at the least; each counts for less the older it is.
 - **Under his aircraft, troopships have an escort or stay in port.** Aircraft hold the day from twelve up, as in "Weighing".
-- **Cover is one fighter for each two of his aircraft in reach**, not each four (`COVER_FOR_EACH` in `risk.ts`).
+- **Cover is one fighter for each two of his aircraft in reach**, those far off counting for what they can send so far; it was one for
+  each four, however far (`COVER_FOR_EACH` in `risk.ts`).
 
 ### Overland
 

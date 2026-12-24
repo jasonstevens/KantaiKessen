@@ -104,20 +104,20 @@ describe('weighing an operation', () => {
     const fighter = structuredClone(state.squadrons.find(squadron => squadron.side === 'allies' && world.data.aircraft[squadron.aircraft]?.role === 'fighter')!)
     state.squadrons = []
     state.estimates.allies.groups = []
-    state.estimates.allies.fields = { guadalcanal: { ...Object.values(state.estimates.allies.fields)[0], aircraft: 30, asOf: state.time } }
+    state.estimates.allies.fields = { guadalcanal: { ...Object.values(state.estimates.allies.fields)[0], aircraft: 20, asOf: state.time } }
     const landing = proposal(24, { ships: { transport: 4, destroyer: 6 } })
     const held = weigh(state, world, landing)
     expect(held.daylightHours).toBeGreaterThan(0)
-    expect(held).toMatchObject({ go: false, wantsAir: true, aircraft: 30 })
+    expect(held).toMatchObject({ go: false, wantsAir: true, aircraft: 20 })
     state.squadrons = [{ ...fighter, home: { baseId: 'tulagi' }, strength: 12 }]
     expect(weigh(state, world, landing).go).toBe(true)
     state.squadrons[0]!.strength = 11
     expect(weigh(state, world, landing).go).toBe(false)
-    // Nor is a dozen cover against more than four times as many.
+    // Nor is a dozen cover against more than twice as many: a hundred were not, for the convoy to Lae, against 336.
     state.squadrons[0]!.strength = 12
-    state.estimates.allies.fields.guadalcanal!.aircraft = 48
+    state.estimates.allies.fields.guadalcanal!.aircraft = 24
     expect(weigh(state, world, landing).go).toBe(true)
-    state.estimates.allies.fields.guadalcanal!.aircraft = 49
+    state.estimates.allies.fields.guadalcanal!.aircraft = 25
     expect(weigh(state, world, landing).go).toBe(false)
     // Fewer than a dozen aircraft do not hold the day, and stop nobody.
     state.squadrons = []
