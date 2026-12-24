@@ -6,7 +6,7 @@ import { tell } from '../detect/messages.ts'
 import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sighting.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
-import type { Side, TaskForce } from '../unit/taskForce.ts'
+import { type Side, type TaskForce, rejoinRoute } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
@@ -212,6 +212,12 @@ function pass(state: SimState, world: World, boats: TaskForce, hunt: NonNullable
   hunt.missed = held ? 0 : hunt.missed + 1
 }
 
+/** The hunt is over: she has crept off her route, and finds her way back to it by sea. */
+function getsAway(world: World, boats: TaskForce): void {
+  delete boats.hunted
+  if (!rejoinRoute(world.mask, boats)) boats.route = []
+}
+
 /** A hunted force of boats creeps away deep, and the hunt goes on over it till they lose her, give it up, or have her. */
 export function evade(state: SimState, world: World, boats: TaskForce, seconds: number): void {
   const hunt = boats.hunted as NonNullable<TaskForce['hunted']>
@@ -220,7 +226,7 @@ export function evade(state: SimState, world: World, boats: TaskForce, seconds: 
   if (mustCharge(state, boats)) {
     // Her battery is flat and she has to come up among them. In the dark she may get off unseen.
     dive(boats, false)
-    delete boats.hunted
+    getsAway(world, boats)
     const force = state.taskForces.find(each => each.id === hunt.forceId)
     const index = shipsById(state)
     const guns = hunt.shipIds.flatMap(id => index.get(id) ?? []).filter(ship => !ship.sunk)
@@ -236,7 +242,7 @@ export function evade(state: SimState, world: World, boats: TaskForce, seconds: 
   pass(state, world, boats, hunt)
   if (boatsIn(state, boats).length === 0 || !state.taskForces.includes(boats)) return
   if (hunt.missed >= LOST_PASSES || (hunt.limit !== undefined && hunt.passes >= hunt.limit) || (hunt.shipIds.length === 0 && hunt.craft === 0)) {
-    delete boats.hunted
+    getsAway(world, boats)
     boats.keptDown = state.time + 1800
   }
 }
