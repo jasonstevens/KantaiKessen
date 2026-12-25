@@ -130,4 +130,18 @@ describe('the carriers of a landing', () => {
     expect(after(1)).toBe('raid')
     expect(after(1, true)).toBe('retire')
   })
+
+  it('do not leave by the clock while the landing is still on its way', () => {
+    const after = (coming: boolean): string | undefined => {
+      const men = { side: 'allies' as const, name: 'Landing', position: { lat: 23.5, lon: 128.5 }, heading: 340, speedKnots: 10, ships: ['abbot'] }
+      const state = scene([{ ...CARRIER_FORCE, position: { lat: 25.6, lon: 129.2 } }, men], [{ home: { shipId: 'essex' }, side: 'allies', squadrons: [['Bombers', 'sb2c-1c', 36, 'trained']] }])
+      const [force, landing] = state.taskForces
+      Object.assign(force!, { mission: { kind: 'raid', base: 'naha', home: 'leyte', on: state.time + 3600, stay: 3 * 86400, until: state.time - 60 }, staff: true })
+      if (coming) Object.assign(landing!, { mission: { kind: 'invade', base: 'naha', home: 'leyte' }, staff: true })
+      hourOfMissions(state, world)
+      return force!.mission?.kind
+    }
+    expect(after(false)).toBe('retire')
+    expect(after(true)).toBe('raid')
+  })
 })

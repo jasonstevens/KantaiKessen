@@ -968,6 +968,12 @@ export function keepWay(state: SimState, world: World, taskForce: TaskForce, sta
   taskForce.route = []
 }
 
+/** Whether a side's landing or relief at a base is still on its way, with none of it there. */
+function yetToCome(state: SimState, side: Side, baseId: string, at: Position): boolean {
+  const coming = outAt(state, side, baseId).filter(each => each.mission?.kind === 'invade' || each.mission?.kind === 'reinforce')
+  return coming.length > 0 && coming.every(each => each.landing === undefined && distanceNmi(each.position, at) > OFF_BASE_NMI)
+}
+
 /**
  * Whether a side's carriers stay by a landing until fighters ashore take it over (`specialDefence/`, `carriersStay`): its ships have met kamikazes, his fields
  * reach it, and it has not the fighters ashore near it to hold the day. Without that they leave when the men are ashore.
@@ -2065,6 +2071,8 @@ export function hourOfMissions(state: SimState, world: World): void {
     if (mission.kind === 'raid') {
       // Come to cover a landing, they stay for the ships that lie there and bring up its stores until fighters ashore take it over.
       const stays = mission.on !== undefined && state.time > mission.on && (target.side === side || target.ashore?.side === side) && staysOver(state, world, side, target)
+      // Their days off it are counted from when the first of the men are there: a landing late in coming, or still coming, isn't left to go in without them.
+      if (mission.on !== undefined && mission.until !== undefined && yetToCome(state, side, target.id, record.position)) mission.until = Math.max(mission.until, state.time + SECONDS_PER_DAY)
       if (low || (!stays && (target.side === side || (mission.until !== undefined && state.time >= mission.until)))) {
         goHome(mission.home)
         continue
