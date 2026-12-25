@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { AIR_BENCHES, airBenchState } from '../src/sim/air/airBench.ts'
+import { specialOf } from '../src/sim/air/special.ts'
 import { timeFromGmt } from '../src/sim/core/clock.ts'
 import type { SimState } from '../src/sim/state.ts'
 import { advanceSeconds } from '../src/sim/step.ts'
@@ -97,4 +98,20 @@ test('the staff proposes kamikaze attacks, and the player refuses it, authorises
   await line.getByRole('button', { name: 'Withdraw' }).click()
   await expect(line).toContainText('Refused 25 October 1944')
   await expect(special).toBeDisabled()
+})
+
+test('the staff asks again, for another landing, once thirty days have gone since the player refused', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const state = beforeProposal()
+  state.bases.push({ ...structuredClone(state.bases.find(base => base.id === 'leyte')!), id: 'mindoro', taken: state.time - 86400 })
+  Object.assign(specialOf(state), { proposed: state.time - 30 * 86400, proposedFor: 'leyte', asked: ['leyte'], askAgain: state.time + 60 })
+  await loadWar(page, state, 'japan', 'Refused once')
+  await page.getByRole('button', { name: '1 min a second', exact: true }).click()
+  const card = page.locator('.alert').filter({ hasText: 'Kamikaze attacks proposed' })
+  await expect(card).toContainText('The enemy is ashore at Mindoro')
+  await card.getByRole('button', { name: 'Refuse', exact: true }).click()
+  await expect(card).toHaveCount(0)
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Manila/ }).first().click()
+  await page.getByRole('tab', { name: 'Air operations' }).click()
+  await expect(page.getByRole('group', { name: 'Kamikaze attacks', exact: true })).toContainText('Refused 25 October 1944')
 })
