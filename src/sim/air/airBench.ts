@@ -29,9 +29,8 @@ export interface AirBench {
   time: number
   hours: number
   forces: BenchForce[]
-  /** Bases in it and who holds them. */
-  /** `landed`: so many of the enemy's men are ashore at it. */
-  bases: { id: string; side: Side; landed?: number }[]
+  /** Bases in it and who holds them. `landed`: so many of the enemy's men are ashore at it; `taken`: its side took it from the other. */
+  bases: { id: string; side: Side; landed?: number; taken?: true }[]
   groups: { home: Home; side: Side; squadrons: [name: string, aircraft: string, count: number, experience: Experience][] }[]
   /**
    * What each side knew at dawn: a force of the other side's, by name, reported so many hours before the bench opens
@@ -350,7 +349,7 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { side: 'allies', name: 'Patrol', position: { lat: 10.85, lon: 124.35 }, heading: 180, speedKnots: 12, bound: [{ lat: 10.6, lon: 124.3 }, { lat: 10.9, lon: 124.35 }, { lat: 10.5, lon: 124.3 }, { lat: 10.1, lon: 124.6 }], ships: ['mahan', 'lamson'] },
     ],
     sky: [{ weather: { ...DAY, cloud: 0.5, kind: 'cumulus', visibilityNmi: 12, windFrom: 45, windKnots: 8 } }],
-    bases: [{ id: 'leyte', side: 'allies' }, { id: 'manila', side: 'japan' }],
+    bases: [{ id: 'leyte', side: 'allies', taken: true }, { id: 'manila', side: 'japan' }],
     // The army's P-38s; the nine twin-engined bombers and four fighters that came at Mahan, and others to make up the day's count: by type, judgement.
     groups: [
       { home: { baseId: 'leyte' }, side: 'allies', squadrons: [['V Fighter Command', 'p-38j', 60, T]] },
@@ -424,7 +423,7 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     forces: [{ side: 'allies', name: 'Taffy 3', position: { lat: 11.4, lon: 126.3 }, heading: 180, speedKnots: 16, ships: ['fanshaw-bay', 'st-lo', 'white-plains', 'kalinin-bay', 'kitkun-bay', 'heermann', 'dennis', 'john-c-butler', 'raymond'] }],
     // The sky is judgement.
     sky: [{ weather: { ...DAY, cloud: 0.4, kind: 'cumulus', visibilityNmi: 15, windFrom: 45, windKnots: 10 } }],
-    bases: [{ id: 'leyte', side: 'allies' }, { id: 'manila', side: 'japan' }],
+    bases: [{ id: 'leyte', side: 'allies', taken: true }, { id: 'manila', side: 'japan' }],
     // Aboard each, what went down with St. Lo: six FM-2s, for which the F4F-4 stands, and five TBMs (Wikipedia, "Battle of Leyte Gulf").
     // Few fighters were up. The five led by Lieutenant Seki, and their escort led by Nishizawa (Wikipedia, "Kamikaze"): its number, and how well the five flew, are judgement.
     groups: [
@@ -444,8 +443,9 @@ export function airBenchState(world: World, seed: number, bench: AirBench): SimS
     if (fit !== undefined && fit !== writtenRecord(world.data, id)?.class) state.rebuilt = { ...state.rebuilt, [id]: fit }
   }
   syncRebuilds(state, world)
-  for (const { id, side, landed } of bench.bases) {
+  for (const { id, side, landed, taken } of bench.bases) {
     const base = newBase(world.data, id, side, bench.time)
+    if (taken) base.taken = bench.time
     if (landed) base.ashore = { side: side === 'japan' ? 'allies' : 'japan', troops: [{ unitId: '6th-marine-division', men: landed }], since: bench.time, suppliesTons: 1e5 }
     state.bases.push(base)
   }

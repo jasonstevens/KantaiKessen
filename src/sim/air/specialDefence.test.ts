@@ -114,3 +114,20 @@ describe('pickets', () => {
     expect(ofLanding(160)).toBeGreaterThan(0)
   })
 })
+
+describe('the carriers of a landing', () => {
+  it('stay by it once kamikazes have been met until there are fighters ashore to take it over, and else leave when the men are ashore', () => {
+    const after = (days: number | undefined, ashore = false): string | undefined => {
+      const groups: AirBench['groups'] = ashore ? [{ home: { baseId: 'naha' }, side: 'allies', squadrons: [['Ashore', 'p-47d', 60, 'trained']] }] : []
+      const state = scene([{ ...CARRIER_FORCE, position: { lat: 25.6, lon: 129.2 } }], [{ home: { shipId: 'essex' }, side: 'allies', squadrons: [['Bombers', 'sb2c-1c', 36, 'trained']] }, ...groups], days)
+      state.estimates.allies.dangers = [{ at: world.data.bases.kagoshima!.position, kind: 'field', size: 1, reachNmi: 600 }]
+      const [force] = state.taskForces
+      Object.assign(force!, { mission: { kind: 'raid', base: 'naha', home: 'leyte', on: state.time - 3600, stay: 3 * 86400, until: state.time - 60 }, staff: true })
+      hourOfMissions(state, world)
+      return force!.mission?.kind
+    }
+    expect(after(undefined)).toBe('retire')
+    expect(after(1)).toBe('raid')
+    expect(after(1, true)).toBe('retire')
+  })
+})

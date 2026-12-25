@@ -792,6 +792,8 @@ export const specialDefenceSchema = z.strictObject({
     force: z.strictObject({ ships: z.number().int().min(1), nmi: z.number().positive() }).optional(),
     landing: z.strictObject({ stations: z.number().int().min(1), ships: z.number().int().min(1), nmi: z.number().positive() }).optional(),
   }).optional(),
+  /** Its carriers go with every landing his aircraft reach, and stay by it until there are fighters ashore to take it over. */
+  carriersStay: z.boolean().optional(),
   /** Fighters kept over the enemy's airfields by day: the share of those not on patrol. */
   blanket: z.strictObject({ share: z.number().min(0).max(1) }).optional(),
   /** What its ships' guns have come to, in rounds to stop one aircraft by calibre (`crash.ts`); the heavy ones' with proximity fuzes, and the share fired so. */

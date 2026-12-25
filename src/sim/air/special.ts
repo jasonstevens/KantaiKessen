@@ -166,6 +166,16 @@ function lossesOf(state: SimState, side: Side): Pick<SpecialCase, 'lost' | 'sent
   return now ?? { sent: 0, lost: 0 }
 }
 
+/** The bases inside its line the enemy is ashore at or has taken, the longest there first. */
+export function landingsInside(state: SimState, world: World, side: Side, practice: SpecialAttackPractice): string[] {
+  return state.bases.flatMap(base => {
+    const record = world.data.bases[base.id]
+    if (!record || !insideLine(practice.line, record.position)) return []
+    if (base.side === side ? base.ashore === undefined || base.ashore.side === side : base.taken === undefined) return []
+    return [{ id: base.id, since: base.side === side ? state.time : base.taken ?? state.time }]
+  }).sort((a, b) => a.since - b.since || a.id.localeCompare(b.id)).map(each => each.id)
+}
+
 /** How things stand for a side today, on its own records. */
 export function specialCase(state: SimState, world: World, side: Side, practice: SpecialAttackPractice): SpecialCase {
   const losses = lossesOf(state, side)
@@ -177,13 +187,7 @@ export function specialCase(state: SimState, world: World, side: Side, practice:
     aircraft += squadron.strength
     if (squadron.experience === 'green') green += squadron.strength
   }
-  // A base it holds with the enemy ashore, or one it has held that the enemy has taken.
-  const landings = state.bases.flatMap(base => {
-    const record = world.data.bases[base.id]
-    if (!record || !insideLine(practice.line, record.position)) return []
-    if (base.side === side ? base.ashore === undefined || base.ashore.side === side : base.taken === undefined) return []
-    return [{ id: base.id, since: base.side === side ? state.time : base.taken ?? state.time }]
-  }).sort((a, b) => a.since - b.since || a.id.localeCompare(b.id)).map(each => each.id)
+  const landings = landingsInside(state, world, side, practice)
   const share = aircraft > 0 ? green / aircraft : 0
   return { ...losses, green: share, landings, failing: costly(losses.sent, losses.lost), newCrews: share >= GREEN_SHARE, broken: landings.length > 0 }
 }

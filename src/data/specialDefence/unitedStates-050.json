@@ -1,6 +1,7 @@
 {
   "navy": "unitedStates",
   "afterDays": 50,
+  "carriersStay": true,
   "patrol": {
     "share": 0.5,
     "capFt": 20000,

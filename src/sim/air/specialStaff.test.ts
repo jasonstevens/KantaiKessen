@@ -8,6 +8,7 @@ import { fixWeather } from '../world/weather.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
 import { planStrike } from './planStrike.ts'
 import { MASS_LEAST, MASS_WAIT_DAYS, dayOfSpecialAttack, specialOf } from './special.ts'
+import { keptAt } from './specialStaff.ts'
 import type { Flight } from './types.ts'
 
 /** What the staff does with special attack once it has it (`doc/ai.md`, "Kamikaze attacks"). */
@@ -27,7 +28,7 @@ function scene(squadrons: Squadrons, { ships = ['kitkun-bay', 'abbot', 'ammen'],
     time: DAY,
     hours: 0,
     forces: [{ side: 'allies', name: 'Ours', position: at, heading: 0, speedKnots: 10, ships }],
-    bases: [{ id: 'cebu', side: 'japan' }, { id: 'leyte', side: 'allies' }],
+    bases: [{ id: 'cebu', side: 'japan' }, { id: 'leyte', side: 'allies', taken: true }],
     groups: [{ home: { baseId: 'cebu' }, side: 'japan', squadrons }],
     opening: [],
   })
@@ -91,6 +92,24 @@ describe('the staff\'s single flights', () => {
       flights = seen.size
     }
     expect(flights).toBe(2)
+  })
+
+  it('go at a carrier wherever one is in reach, at other ships only about a landing inside the line, and are kept only where one is in reach', () => {
+    const squadrons: Squadrons = [['New Zeros', 'a6m5', 30, 'green'], ['Aces', 'a6m5', 9, 'veteran']]
+    // Some 300 miles from Cebu and from Leyte.
+    const farOff: Position = { lat: 14.5, lon: 128.5 }
+    const sent = (ships: string[], at: Position): number => {
+      const state = scene(squadrons, { ships, at })
+      advanceSeconds(state, world, 660)
+      return special(state).length
+    }
+    expect(sent(['abbot', 'ammen'], OFF_LEYTE)).toBe(1)
+    expect(sent(['abbot', 'ammen'], farOff)).toBe(0)
+    expect(sent(['kitkun-bay', 'abbot'], farOff)).toBe(1)
+    const zero = world.data.aircraft.a6m5!
+    const state = scene(squadrons)
+    expect(keptAt(state, world, 'japan', world.data.bases.cebu!.position)(zero)).toBe(true)
+    expect(keptAt(state, world, 'japan', world.data.bases.rangoon!.position)(zero)).toBe(false)
   })
 
   it('go at transports only until as many are on their way as they need', () => {

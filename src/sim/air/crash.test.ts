@@ -13,7 +13,7 @@ import { buildView } from '../view.ts'
 import { fixWeather } from '../world/weather.ts'
 import { AIR_BENCHES, type AirBench, airBenchState, runAirBench } from './airBench.ts'
 import { type Coming, type Firing, comesDown, gunfire, isEndOn, ratesOf, spreadOf, stoppedAt } from './crash.ts'
-import { chooseShip, neighbourShare, shipTargets } from './attack.ts'
+import { chooseShip, neighbourShare, shipTargets, tellOff } from './attack.ts'
 import { sightOn } from './drop.ts'
 import { proximityFuzed } from './flak.ts'
 import { planFlight } from './flights.ts'
@@ -96,6 +96,17 @@ describe('where one comes down', () => {
 })
 
 describe('the ship chosen', () => {
+  it('is one of the screen in a convoy, and a carrier where there is one', () => {
+    const told = (ships: string[]): Set<string | undefined> => {
+      const { state, raid } = scene(ships, { attackers: 6, escorts: 0 })
+      const sections = raid.attack!.sections
+      tellOff(state, world, raid, sections, shipTargets(state, world, state.taskForces[0]!), state.taskForces[0]!.id)
+      return new Set(sections.map(each => each.aim))
+    }
+    expect(told(['neosho', 'cimarron', 'abbot', 'ammen'])).toEqual(new Set(['abbot', 'ammen']))
+    expect(told(['neosho', 'essex', 'abbot'])).toEqual(new Set(['essex']))
+  })
+
   it('is the nearest for as many as their crews turn aside, though a carrier is there', () => {
     for (const experience of ['green', 'veteran'] as const) {
       const { state, raid } = scene(['essex', 'fletcher', 'abbot'], { attackers: 1, escorts: 0 })

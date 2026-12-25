@@ -4,6 +4,7 @@ import type { Contact } from '../detect/contacts.ts'
 import { fieldsInUse } from '../ai/estimate.ts'
 import { lookFound } from '../intel/looks.ts'
 import { foughtFor } from '../land/targets.ts'
+import { classOf } from '../logistics/fuel.ts'
 import { dangerAt } from '../logistics/routing.ts'
 import type { SimState, World } from '../state.ts'
 import { OFF_BASE_NMI } from '../logistics/supply.ts'
@@ -13,7 +14,7 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { nearbyOf } from '../world/nearby.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
-import { COUNTS_SHARE } from './attack.ts'
+import { CAP_COVER_NMI, COUNTS_SHARE } from './attack.ts'
 import { LEAST_STRIKERS, type StrikeLimits, comesToLand, limitsFor, operationsFor, rested, wasCutUp } from './effort.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
@@ -22,7 +23,7 @@ import { holdStrike, planStrike, yetToGo } from './planStrike.ts'
 import { practiceFor } from './practice.ts'
 import { isAttacker, mayFlySpecial } from './special.ts'
 import { blanket, defenceFor } from './specialDefence.ts'
-import { flySpecial } from './specialStaff.ts'
+import { flySpecial, keptAt } from './specialStaff.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
 import { SEARCH_GROUP_NMI, type SearchGroup, gatherSearches, localDays, planDarkPhase, planSearch, searchDue } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
@@ -42,6 +43,9 @@ const COVER_RADIUS_SHARE = 0.75
 const COVER_SHARE = 1 / 3
 /** A landing force is covered from when it is this near its beach. */
 export const COVER_BEACH_NMI = 100
+
+/** Ships off a base it has taken are covered as a landing's for this long: the carriers' fighters were still over Leyte's a month after the landing (judgement). */
+const LANDING_COVERED_SECONDS = 30 * 86400
 
 const SHIP_WORTH: Record<ShipType, number> = {
   armedMerchantCruiser: 1,
@@ -140,7 +144,9 @@ function keepUp(state: SimState, world: World, info: HomeInfo, home: Home, byHom
 
 /** Which of a field's aircraft are kept for special attack, once it is authorised: none before. */
 function keptForSpecial(state: SimState, world: World, info: HomeInfo): (each: Ready) => boolean {
-  return info.kind === 'base' && mayFlySpecial(state, world, info.side) ? each => isAttacker(each.squadron, each.aircraft) : () => false
+  if (info.kind !== 'base' || !mayFlySpecial(state, world, info.side)) return () => false
+  const kept = keptAt(state, world, info.side, info.position)
+  return each => isAttacker(each.squadron, each.aircraft) && kept(each.aircraft)
 }
 
 /** Whether a field has fighters of its own besides those kept for special attack, up or down: its patrol is theirs. */
@@ -398,7 +404,7 @@ interface ToCover {
 }
 
 /** Ships are covered where the danger from the enemy's fields is this much: some 420 miles from one in use (`logistics/routing.ts`). */
-const COVER_DANGER = 0.3
+export const COVER_DANGER = 0.3
 
 /**
  * The forces a side's fields put fighters over: a landing, always; and where the enemy's aircraft can reach them, those with
@@ -406,12 +412,16 @@ const COVER_DANGER = 0.3
  */
 function coverWanted(state: SimState, world: World, side: Side): ToCover[] {
   const { fightersOver } = operationsFor(state, world, side)
+  const landings = state.bases.flatMap(base => (foughtFor(base) || (base.side === side && base.taken !== undefined && state.time - base.taken < LANDING_COVERED_SECONDS) ? world.data.bases[base.id]?.position ?? [] : []))
+  const withDeck = (taskForce: TaskForce): boolean => taskForce.shipIds.some(id => classOf(world.data, id)?.aircraft.flightDeck !== undefined)
   return state.taskForces.flatMap((taskForce): ToCover[] => {
     if (taskForce.side !== side || taskForce.submerged !== undefined) return []
     const { convoy, mission } = taskForce
     const beach = taskForce.landing?.base ?? (mission?.kind === 'invade' || mission?.kind === 'reinforce' ? mission.base : undefined)
     const at = beach === undefined ? undefined : world.data.bases[beach]?.position
     if (at && (taskForce.landing || distanceNmi(taskForce.position, at) <= COVER_BEACH_NMI)) return [{ taskForce, rank: 0, most: Infinity }]
+    // Those that lie off a landing with it, or come away from it, have its fighters too: the ships that cover it, shell the shore or stand picket.
+    if (landings.some(each => distanceNmi(taskForce.position, each) <= COVER_BEACH_NMI) && !withDeck(taskForce) && dangerAt(state, side, taskForce.position).fields >= COVER_DANGER) return [{ taskForce, rank: 0, most: Infinity }]
     if (!at && !convoy) return []
     const to = state.bases.find(base => base.id === convoy?.to)
     const operation = at !== undefined || (to !== undefined && foughtFor(to))
@@ -446,6 +456,9 @@ function strikeLanding(state: SimState, world: World, home: Home, info: HomeInfo
   return typeof flights !== 'string'
 }
 
+/** Whether a patrol is over what it was sent to cover, or on its way there. */
+const isOut = (flight: Flight): boolean => flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing'
+
 /** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
 function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[], toCover: readonly ToCover[]): boolean {
   const key = homeKey(home)
@@ -479,17 +492,22 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   }
   if (light.level !== 'day') return false
 
-  // Fighters over a landing, or else a convoy, in their reach, relieved as each patrol turns for home.
-  if (info.kind === 'base' && !ours.some(flight => flight.mission === 'cap' && flight.target?.taskForceId !== undefined && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) {
+  // Fighters over a landing, or else a convoy, in their reach, relieved as each patrol turns for home. A carrier's go over a landing only: the escort
+  // carriers' off Leyte were over the transports there as well as over themselves.
+  if ((info.kind === 'base' || toCover.some(each => each.rank === 0)) && !ours.some(flight => flight.mission === 'cap' && flight.target?.taskForceId !== undefined && isOut(flight))) {
     const reach = Math.max(0, ...ready.map(each => (each.aircraft.role === 'fighter' && each.count > 0 ? each.aircraft.radiusNmi * COVER_RADIUS_SHARE : 0)))
-    let over: { cover: ToCover; nmi: number } | undefined
+    let over: { cover: ToCover; nmi: number; there: number } | undefined
     for (const cover of toCover) {
+      if (info.kind === 'carrier' && cover.rank > 0) continue
       if (Math.abs(cover.taskForce.position.lat - info.position.lat) * 60 > reach) continue
       const nmi = distanceNmi(info.position, cover.taskForce.position)
-      if (nmi > reach || (over && (cover.rank > over.cover.rank || (cover.rank === over.cover.rank && nmi >= over.nmi)))) continue
+      if (nmi > reach || (over && cover.rank > over.cover.rank)) continue
+      // Of a landing's forces, first the one with the fewest patrols over it: one lying by it is under the same.
+      const there = cover.rank > 0 ? 0 : state.flights.filter(flight => flight.mission === 'cap' && flight.side === info.side && flight.target?.taskForceId !== undefined && isOut(flight) && distanceNmi(state.taskForces.find(each => each.id === flight.target?.taskForceId)?.position ?? flight.position, cover.taskForce.position) <= CAP_COVER_NMI).length
+      if (over && cover.rank === over.cover.rank && (there > over.there || (there === over.there && nmi >= over.nmi))) continue
       // One field's fighters are enough over a convoy; a landing has all that reach it.
-      if (cover.rank > 0 && state.flights.some(flight => flight.mission === 'cap' && flight.target?.taskForceId === cover.taskForce.id && flight.side === info.side && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) continue
-      over = { cover, nmi }
+      if (cover.rank > 0 && state.flights.some(flight => flight.mission === 'cap' && flight.target?.taskForceId === cover.taskForce.id && flight.side === info.side && isOut(flight))) continue
+      over = { cover, nmi, there }
     }
     if (over) {
       const { cover, nmi } = over

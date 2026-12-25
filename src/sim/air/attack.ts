@@ -421,6 +421,13 @@ function worthTo(state: SimState, world: World, raid: Flight): (target: Target) 
 }
 
 /**
+ * "In attacking convoys suicide planes concentrate on the destroyer screen, but do not hesitate to crash into amphibious ships on occasion" (COMINCH
+ * P-009, chapter III): with no carrier there, crews are told off among the screen, and those that turn aside or lose their ship take what they come to.
+ */
+const SCREEN: ReadonlySet<ShipType> = new Set<ShipType>(['destroyer', 'escort'])
+const MERCHANTS: ReadonlySet<ShipType> = new Set<ShipType>(['cargoShip', 'oiler', 'transport'])
+
+/**
  * Tells each squadron of a strike off for a ship, and each aircraft to be flown into one for its own (the first five, on 25 October 1944,
  * went for four carriers between them): the largest first, each to the ship with the fewest aircraft already
  * told off for her for her worth, those of other strikes on the same force counted, and the nearest where two are alike.
@@ -431,9 +438,11 @@ export function tellOff(state: SimState, world: World, raid: Flight, sections: A
   const most = Math.max(0, ...live.map(each => each.worth))
   const count = live.filter(each => each.worth >= most * COUNTS_SHARE)
   if (count.length === 0) return
+  // In a convoy those to be flown into ships go for its screen.
+  const screen = live.some(each => MERCHANTS.has(each.target.shipClass.type)) && !live.some(each => each.target.shipClass.aircraft.flightDeck !== undefined) ? live.filter(each => SCREEN.has(each.target.shipClass.type)) : []
   for (const flight of state.flights) {
     if (flight === raid || flight.phase !== 'attacking' || flight.attack?.taskForceId !== taskForceId) continue
-    for (const section of flight.attack.sections) for (const each of count) if (each.target.ship.id === section.aim) each.aircraft += section.count
+    for (const section of flight.attack.sections) for (const each of live) if (each.target.ship.id === section.aim) each.aircraft += section.count
   }
   const squadrons = new Map<AttackSection | number, AttackSection[]>()
   for (const section of sections) {
@@ -442,7 +451,7 @@ export function tellOff(state: SimState, world: World, raid: Flight, sections: A
   }
   const sizeOf = (list: AttackSection[]): number => list.reduce((sum, section) => sum + section.count, 0)
   for (const list of [...squadrons.values()].toSorted((a, b) => sizeOf(b) - sizeOf(a))) {
-    const ship = count.reduce((best, each) => {
+    const ship = (list[0]?.kind === 'crash' && screen.length > 0 ? screen : count).reduce((best, each) => {
       const less = each.aircraft / each.worth - best.aircraft / best.worth
       return less < 0 || (less === 0 && each.nmi < best.nmi) ? each : best
     })

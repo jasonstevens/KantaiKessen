@@ -4,6 +4,8 @@ import { isHeld } from '../air/readiness.ts'
 import { available, staffTakes } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { facing } from './ashore.ts'
+import { COVER_DANGER } from '../air/staff.ts'
+import { defenceFor } from '../air/specialDefence.ts'
 import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, landingOn, pullsOut, tellPullingOut, underHisAir } from './contest.ts'
 import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { awaitsGunfire, couldSilence, gunfireBy, gunsOverBeach } from './gunfire.ts'
@@ -33,7 +35,7 @@ import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, inBattle, joinTaskForces, sailTo, staffRunsConvoys, stopShort } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
-import { safestWay, sailSafely, sailShort } from '../logistics/routing.ts'
+import { dangerAt, safestWay, sailSafely, sailShort } from '../logistics/routing.ts'
 import { patchedKnots } from '../logistics/passage.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
@@ -721,7 +723,7 @@ function weighLanding(state: SimState, world: World, side: Side, target: BaseSta
   const held = coveredByFighters(state, world, side, data.bases[target.id]?.position ?? from, Infinity, believed)
   // One group of them (or as many as make a whole one), or all where that is not enough or the enemy may meet it with nearly as much (`groupsWanted`).
   const whole = leastOf(state, world, carriers) ?? 1
-  let go = given ? carriers.length : !held && need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE ? Math.min(whole, carriers.length) : 0
+  let go = given ? carriers.length : !held && (need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE || staysOver(state, world, side, target)) ? Math.min(whole, carriers.length) : 0
   // Guns that cover every beach are shelled before men go in to it, and by heavier ones.
   const guns = need > 0 ? gunsOverBeach(state, world, side, target) : undefined
   const judge = (groups: number): Weighing => {
@@ -964,6 +966,16 @@ export function keepWay(state: SimState, world: World, taskForce: TaskForce, sta
     return
   }
   taskForce.route = []
+}
+
+/**
+ * Whether a side's carriers stay by a landing until fighters ashore take it over (`specialDefence/`, `carriersStay`): its ships have met kamikazes, his fields
+ * reach it, and it has not the fighters ashore near it to hold the day. Without that they leave when the men are ashore.
+ */
+function staysOver(state: SimState, world: World, side: Side, target: BaseState): boolean {
+  const at = world.data.bases[target.id]?.position
+  return at !== undefined && defenceFor(state, world, side)?.carriersStay === true && !coveredByFighters(state, world, side, at, DAY_DANGER_NMI)
+    && dangerAt(state, side, at).fields >= COVER_DANGER
 }
 
 /** When the first of a side's landings or reliefs under way to a base will be there, or now. */
@@ -2051,7 +2063,9 @@ export function hourOfMissions(state: SimState, world: World): void {
       continue
     }
     if (mission.kind === 'raid') {
-      if (low || target.side === side || (mission.until !== undefined && state.time >= mission.until)) {
+      // Come to cover a landing, they stay for the ships that lie there and bring up its stores until fighters ashore take it over.
+      const stays = mission.on !== undefined && state.time > mission.on && (target.side === side || target.ashore?.side === side) && staysOver(state, world, side, target)
+      if (low || (!stays && (target.side === side || (mission.until !== undefined && state.time >= mission.until)))) {
         goHome(mission.home)
         continue
       }
@@ -2064,7 +2078,7 @@ export function hourOfMissions(state: SimState, world: World): void {
       if (mission.on !== undefined && state.time > mission.on) {
         // The landing it came to cover is ashore or has turned back; one that came for more than that stays while there are men ashore to bring the enemy out.
         const waits = (mission.stay ?? 0) > LANDING_RAID_SECONDS && target.ashore?.side === side
-        if (!waits && !landingOn(state, side, target.id)) {
+        if (!waits && !stays && !landingOn(state, side, target.id)) {
           goHome(mission.home)
           continue
         }
@@ -2080,7 +2094,8 @@ export function hourOfMissions(state: SimState, world: World): void {
       if (distanceNmi(taskForce.position, stand) > 15 && taskForce.route.length > 0 && distanceNmi(taskForce.route.at(-1) as Position, stand) > 15) taskForce.route = []
       if (!make(stand, 15)) continue
       keepWay(state, world, taskForce, stand, record.position, mission.home)
-      if (early) continue
+      // With the base its side's there is nothing there to strike.
+      if (early || target.side === side) continue
       mission.until ??= state.time + (mission.stay ?? RAID_SECONDS)
       const day = Math.floor(state.time / SECONDS_PER_DAY)
       if (mission.struck !== day && lightAt(state.time, taskForce.position).daylight >= 0.9) {

@@ -6,7 +6,7 @@ import { sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { deckOf, hasCarriers, rolesOf, strikePace } from './flights.ts'
 import { planStrike } from './planStrike.ts'
-import { type SpecialAttack, isAttacker, specialPractice, specialReach } from './special.ts'
+import { type SpecialAttack, isAttacker, landingsInside, specialPractice, specialReach } from './special.ts'
 import { type HomeInfo, type Ready, homeKey, roll } from './squadrons.ts'
 import type { FlightPart, FlightTarget, Home } from './types.ts'
 
@@ -25,6 +25,12 @@ const SMALL_PREY_FLIGHTS = 2
 const CARRIERS_NEAR_NMI = 150
 /** The ships off a landing lie within this of it: the anchorage and its pickets (judgement). */
 const OFF_LANDING_NMI = 60
+/**
+ * Ships within this of a landing inside the line are for it: "transports next to carriers" were what crews were ordered at, and those on record went at
+ * the ships of the Leyte, Mindoro, Lingayen, Iwo Jima and Okinawa landings, off them and on their way, or at carriers; none was sent across the theatre after
+ * a merchantman. As far as troopships come in a day (`effort.ts`).
+ */
+const FOR_LANDING_NMI = 200
 /** A massed raid is on a report no older than any strike's. */
 const REPORT_SECONDS = 3 * 3600
 
@@ -71,6 +77,18 @@ function send(state: SimState, world: World, side: Side, info: HomeInfo, ready: 
   return true
 }
 
+/** The landings inside the line, where they are. */
+function landingPlaces(state: SimState, world: World, side: Side): Position[] {
+  const practice = specialPractice(world.data, state.time)
+  return practice ? landingsInside(state, world, side, practice).flatMap(id => world.data.bases[id]?.position ?? []) : []
+}
+
+/** Whether new crews at a place are kept for such attacks: those whose aircraft reach a landing inside the line. Elsewhere they fly as any others do, but for a carrier in reach. */
+export function keptAt(state: SimState, world: World, side: Side, from: Position): (aircraft: Ready['aircraft']) => boolean {
+  const nearest = Math.min(Infinity, ...landingPlaces(state, world, side).map(at => distanceNmi(from, at)))
+  return aircraft => specialReach(aircraft) >= nearest
+}
+
 /** Whether a force is known to have what they were kept for: a carrier or transports. */
 function worthMany(contact: Contact): boolean {
   return hasCarriers(contact.estimate) || (contact.estimate.types?.transport ?? 0) > 0
@@ -79,7 +97,8 @@ function worthMany(contact: Contact): boolean {
 /**
  * One field's special flights for now. `score`: what a report is worth to a strike from there, nothing for one too old or too vague, or with as many
  * already on their way to it as it needs (`effort.ts`).
- * What they take is gone from `ready`, and so are the other new crews: they are kept for this.
+ * They go at carriers, wherever one is in reach, and at the ships of a landing inside the line. What they take is gone from `ready`, and so are the
+ * other new crews that reach such a landing: they are kept for this.
  */
 export function flySpecial(state: SimState, world: World, home: Home, info: HomeInfo, ready: Ready[], contacts: readonly Contact[], score: (contact: Contact) => number): void {
   const practice = specialPractice(world.data, state.time)
@@ -94,7 +113,9 @@ export function flySpecial(state: SimState, world: World, home: Home, info: Home
     const raid = landing !== undefined && special.massed?.until !== undefined && state.time < special.massed.until
     if (raid) massed(state, world, info, ready, contacts, special, landing, attackers, escortsPerAttacker)
     else if (state.time - (special.flights[key] ?? -Infinity) >= FLIGHTS_APART_SECONDS) {
+      const places = landingPlaces(state, world, info.side)
       const open = contacts.filter(contact => distanceNmi(contact.position, info.position) <= reach
+        && (hasCarriers(contact.estimate) || places.some(at => distanceNmi(contact.position, at) <= FOR_LANDING_NMI))
         && (landing === undefined || (hasCarriers(contact.estimate) && distanceNmi(contact.position, info.position) <= CARRIERS_NEAR_NMI))
         && (worthMany(contact) || smallPrey(special, contact, day) < SMALL_PREY_FLIGHTS))
       let best: { contact: Contact; score: number } | undefined
@@ -109,7 +130,8 @@ export function flySpecial(state: SimState, world: World, home: Home, info: Home
       }
     }
   }
-  for (const each of ready) if (isAttacker(each.squadron, each.aircraft)) each.count = 0
+  const kept = keptAt(state, world, info.side, info.position)
+  for (const each of ready) if (isAttacker(each.squadron, each.aircraft) && kept(each.aircraft)) each.count = 0
 }
 
 const smallPrey = (special: SpecialAttack, contact: Contact, day: number): number => {
