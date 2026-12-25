@@ -15,7 +15,7 @@ import { type Position, bearingDegrees, distanceNmi, interpolate } from '../worl
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
-import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
+import { NO_GO, type Way, dangerAt, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
 import { endPatrol } from './patrols.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, takes, unloadHour } from './unloading.ts'
 import { landingOver } from '../land/invasion.ts'
@@ -499,7 +499,7 @@ function escortsFor(state: SimState, world: World, from: BaseState, to: BaseStat
   return { escorts, fit, most }
 }
 
-const PORTS_TRIED = 1
+const PORTS_TRIED = 2
 
 /** Forward harbours short of the ships to be based there (`harbours.ts`) are sent them from the nearest port with some to spare, with what stores that port has for them and they have room for. */
 function basedShips(state: SimState, world: World, side: Side, bases: readonly BaseState[], wayFrom: (from: BaseState, to: BaseState, byLosses: boolean) => Way | undefined): void {
@@ -514,7 +514,7 @@ function basedShips(state: SimState, world: World, side: Side, bases: readonly B
     const near = bases
       .flatMap(from => {
         const at = world.data.bases[from.id]?.position
-        return at && from !== to && shipsToSpare(world, from) > 0 ? [{ from, at, off: distanceNmi(at, toRecord.position) }] : []
+        return at && from !== to && shipsToSpare(world, from) > 0 && dangerAt(state, side, at, false).fields < NO_GO ? [{ from, at, off: distanceNmi(at, toRecord.position) }] : []
       })
       .sort((a, b) => a.off - b.off || a.from.id.localeCompare(b.from.id))
     let tried = 0

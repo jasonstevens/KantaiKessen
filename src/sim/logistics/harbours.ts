@@ -6,7 +6,7 @@ import { tell } from '../detect/messages.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { distanceNmi } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
 import { CONVOY_KNOTS_MADE, berth, formTaskForce, sailHome, staffRunsConvoys } from './convoy.ts'
 import { NO_GO, dangerAt, shippingPracticeFor } from './routing.ts'
 import { fitShips } from '../ai/theatre.ts'
@@ -146,7 +146,10 @@ function intoPort(base: BaseState, lot: Visiting, count: number): void {
 
 /** The merchant ships lying at a harbour are to go: all that carry cargo or oil, those in port after a run among them. */
 function callBack(state: SimState, world: World, base: BaseState, why: 'fields' | 'losses'): void {
-  const home = base.rear
+  const at = world.data.bases[base.id]?.position
+  const country = state.bases.filter(each => each.side === base.side && at && world.data.bases[each.id]?.home).map(each => ({ id: each.id, off: distanceNmi(at as Position, (world.data.bases[each.id] as Base).position) })).sort((a, b) => a.off - b.off || a.id.localeCompare(b.id))
+  // Where no convoy has come from yet, the nearest port of its country, for a side with one on the chart.
+  const home = base.rear ?? country[0]?.id
   if (home === undefined || home === base.id) return
   let count = 0
   const go = (classId: string, ships: number): void => {

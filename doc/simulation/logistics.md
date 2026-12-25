@@ -388,7 +388,7 @@ there was nothing in Truk or Palau for a raid to find.
 - **Then they wait for company**: as many as their navy sailed together, but no longer than it had ships wait for an escort (`shippingPractice/`).
 - **A raid** goes for them as for any merchantmen in port. One sunk takes what is still aboard with her.
 - **Called back.** On what it knows, a staff keeps ships from waiting in a harbour where the enemy's airfields alone make the danger 0.6 (the limit for sending a
-  convoy at all), or where five ships have been lost in 60 days. All that lie there empty sail for where the last convoy came from, not waiting for company. Stores for
+  convoy at all), or where five ships have been lost in 60 days. All that lie there empty sail for where the last convoy came from (or the nearest home port), not waiting for company. Stores for
   the port's own men still come; those ships lie off and leave. It is used again a month after it was last too dangerous. That an enemy aircraft has looked at a harbour
   does not send them away: at Truk in February 1944 it sent the fleet away and not the merchantmen.
 - **What the player sees.** Under "Stocks", a base's merchant ships, those unloading or waiting among the ones "more in port"; the message of a convoy's arrival with how
