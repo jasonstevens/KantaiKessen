@@ -13,6 +13,7 @@ import { classOf, rangeNmi } from './fuel.ts'
 import { type Kind, LOAD_LEAST, roomAhead } from './roomAhead.ts'
 import { type Way, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 import { homeUse, outputOf, roomOf, suppliesRoom } from './supply.ts'
+import { shipsToSpare } from './harbours.ts'
 import { loadOf, readyAgain } from './turning.ts'
 
 /**
@@ -75,13 +76,13 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
     for (const [classId, count] of shipping) sum += loadOf(data.classes[classId], kind) * count
     return sum
   }
-  const turningIn = (base: BaseState): number => loadIn((base.turning ?? []).map(each => [each.classId, each.count] as const))
+  const turningIn = (base: BaseState): number => loadIn((base.turning ?? []).filter(each => !each.forces).map(each => [each.classId, each.count] as const))
 
   // The trade's share of the side's shipping, less what is on a voyage or in port after one.
   let all = 0
   let busy = 0
   for (const { base } of ports) {
-    all += loadIn(Object.entries(base.shipping)) + turningIn(base)
+    all += loadIn(Object.entries(base.shipping)) + loadIn([...(base.turning ?? []), ...(base.visiting ?? [])].map(each => [each.classId, each.count] as const))
     busy += turningIn(base)
   }
   const forces = state.taskForces.filter(taskForce => taskForce.side === side && taskForce.submerged === undefined)
@@ -128,8 +129,11 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
       return type === 'escort' && escort !== undefined && rangeNmi(escort, ship.fuelTons, Math.min(shipClass.machinery.maxSpeedKnots, escort.machinery.maxSpeedKnots)) >= way.nmi * ESCORT_RANGE
     }).slice(0, wanted).map(each => each.ship)
     escorts.push(...carrierWith(practice, ships, fit))
+    const { stores } = from.base
     const taskForce = formTaskForce(state, world, side, from.base.id, escorts, name, { merchants: { [classId]: ships }, ...(kind === 'oil' ? { oilTons: tons } : { suppliesTons: tons }) })
     if (typeof taskForce === 'string') return undefined
+    // It takes the ore, not the stores the forces had brought there.
+    if (stores !== undefined) from.base.stores = Math.min(stores, from.base.suppliesTons)
     staffTakes(state, taskForce)
     taskForce.route = way.route.map(point => ({ ...point }))
     free -= ships * loadOf(shipClass, kind)
@@ -188,9 +192,12 @@ const short = (record: Base): string => record.name.replace(/ \(.*/, '')
 /** The merchant ships of one class to take from a port: the smallest for the near seas, the biggest otherwise. */
 function pick(world: World, base: BaseState, kind: Kind, near: boolean): { classId: string; count: number; load: number } | undefined {
   let best: { classId: string; count: number; load: number } | undefined
+  // Ships based at a forward harbour are the forces'.
+  const spare = kind === 'supplies' ? shipsToSpare(world, base) : Infinity
+  if (spare <= 0) return undefined
   for (const [classId, count] of Object.entries(base.shipping)) {
     const load = loadOf(world.data.classes[classId], kind)
-    if (load > 0 && count > 0 && (!best || (near ? load < best.load : load > best.load))) best = { classId, count, load }
+    if (load > 0 && count > 0 && (!best || (near ? load < best.load : load > best.load))) best = { classId, count: Math.min(count, spare), load }
   }
   return best
 }

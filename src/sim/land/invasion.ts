@@ -166,6 +166,11 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   const pressed = base.ashore?.ordered
   base.shipping = {}
   delete base.turning
+  delete base.visiting
+  delete base.based
+  delete base.rear
+  delete base.shunned
+  delete base.stores
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.
   base.oilTons = Math.round(base.oilTons / 2)
   // And a garrison that has a field in use blows it up before it goes; one with nobody at it falls as it is.

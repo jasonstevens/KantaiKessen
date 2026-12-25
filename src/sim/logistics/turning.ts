@@ -9,7 +9,7 @@ import type { BaseState, SimState, World } from '../state.ts'
 type Kind = 'oil' | 'supplies'
 
 /** How long a ship lies in port after each voyage there and back, for all her loading, discharging, coaling and mending. */
-const PORT_SECONDS: Record<Kind, number> = { oil: 8 * SECONDS_PER_DAY, supplies: 18 * SECONDS_PER_DAY }
+export const PORT_SECONDS: Record<Kind, number> = { oil: 8 * SECONDS_PER_DAY, supplies: 18 * SECONDS_PER_DAY }
 
 /** What a merchant ship of a class carries home: only those that are one of a count, cargo ships for ore and food and tankers for oil. */
 export function loadOf(shipClass: ShipClass | undefined, kind: Kind): number {
@@ -19,13 +19,13 @@ export function loadOf(shipClass: ShipClass | undefined, kind: Kind): number {
 }
 
 /** Ships home from a voyage lie alongside for their time in port, and are not among those that can sail. */
-export function lieInPort(state: SimState, world: World, base: BaseState, classId: string): void {
+export function lieInPort(state: SimState, world: World, base: BaseState, classId: string, forces = false): void {
   const kind = loadOf(world.data.classes[classId], 'oil') > 0 ? 'oil' : 'supplies'
   const until = state.time + PORT_SECONDS[kind]
   const turning = (base.turning ??= [])
-  const same = turning.find(each => each.classId === classId && each.until === until)
+  const same = turning.find(each => each.classId === classId && each.until === until && (each.forces ?? false) === forces)
   if (same) same.count++
-  else turning.push({ classId, count: 1, until })
+  else turning.push({ classId, count: 1, until, ...(forces && { forces }) })
 }
 
 /** Ships whose time in port is over can sail again. */
@@ -46,20 +46,31 @@ const BETWEEN_VOYAGES = 'In port between voyages'
  * lot from all there, those between voyages among them. Those not hurt are counts again once it is over (`countInPort`).
  */
 export function nameInPort(state: SimState, world: World, base: BaseState, most: number): void {
-  const lots = [
+  const lots = ([
     ...Object.entries(base.shipping).map(([classId, count]) => ({ classId, count, until: state.time })),
     ...(base.turning ?? []).map(({ classId, count, until }) => ({ classId, count, until })),
-  ].filter(lot => lot.count > 0 && world.data.classes[lot.classId])
+    ...(base.visiting ?? []).map(visiting => ({ classId: visiting.classId, count: visiting.count, until: state.time, visiting })),
+  ] as { classId: string; count: number; until: number; visiting?: NonNullable<BaseState['visiting']>[number] }[]).filter(lot => lot.count > 0 && world.data.classes[lot.classId])
   let left = lots.reduce((sum, lot) => sum + lot.count, 0)
   for (let named = 0; named < most && left > 0; named++, left--) {
     let pick = nextRandom(state.random, state.seed, 'air') * left
     const lot = lots.find(each => (pick -= each.count) < 0) ?? lots.find(each => each.count > 0)
     if (!lot) return
     lot.count--
-    const turning = base.turning?.find(each => each.classId === lot.classId && each.until === lot.until)
-    if (turning) turning.count--
+    const { visiting } = lot
+    const turning = visiting ? undefined : base.turning?.find(each => each.classId === lot.classId && each.until === lot.until && each.count > 0)
+    const hold = visiting && { oilTons: visiting.oilTons / visiting.count, suppliesTons: visiting.suppliesTons / visiting.count, home: visiting.home, since: visiting.since }
+    if (visiting && hold) {
+      visiting.count--
+      visiting.oilTons -= hold.oilTons
+      visiting.suppliesTons -= hold.suppliesTons
+    } else if (turning) turning.count--
     else base.shipping[lot.classId] = (base.shipping[lot.classId] ?? 0) - 1
-    state.ships.push({ id: unnamedId(lot.classId, state.nextId++), side: base.side, fuelTons: world.data.classes[lot.classId]?.fuel.tons ?? 0, base: base.id, laidUp: { until: lot.until, why: BETWEEN_VOYAGES } })
+    state.ships.push({ id: unnamedId(lot.classId, state.nextId++), side: base.side, fuelTons: world.data.classes[lot.classId]?.fuel.tons ?? 0, base: base.id, laidUp: { until: lot.until, why: BETWEEN_VOYAGES }, ...(hold && { hold }) })
+  }
+  if (base.visiting) {
+    base.visiting = base.visiting.filter(each => each.count > 0)
+    if (base.visiting.length === 0) delete base.visiting
   }
   if (base.turning) {
     base.turning = base.turning.filter(each => each.count > 0)
@@ -75,7 +86,7 @@ export function merchantsLying(state: SimState, world: World, base: BaseState): 
     if (type && count > 0) types[type] = (types[type] ?? 0) + count
   }
   for (const [classId, count] of Object.entries(base.shipping)) add(classId, count)
-  for (const { classId, count } of base.turning ?? []) add(classId, count)
+  for (const { classId, count } of [...(base.turning ?? []), ...(base.visiting ?? [])]) add(classId, count)
   for (const ship of state.ships) if (ship.base === base.id && !ship.sunk && isUnnamed(ship.id)) add(unnamedClass(ship.id), 1)
   return types
 }
@@ -91,7 +102,15 @@ export function countInPort(state: SimState): void {
     const base = state.bases.find(each => each.id === ship.base)
     if (!base || base.side !== ship.side) continue
     const classId = unnamedClass(ship.id)
-    if (waits) {
+    if (ship.hold) {
+      const { home, oilTons, since, suppliesTons } = ship.hold
+      const same = base.visiting?.find(each => each.classId === classId && each.home === home && each.since === since)
+      if (same) {
+        same.count++
+        same.oilTons += oilTons
+        same.suppliesTons += suppliesTons
+      } else (base.visiting ??= []).push({ classId, count: 1, oilTons, suppliesTons, home, since })
+    } else if (waits) {
       const until = ship.laidUp?.until ?? state.time
       const same = base.turning?.find(each => each.classId === classId && each.until === until)
       if (same) same.count++

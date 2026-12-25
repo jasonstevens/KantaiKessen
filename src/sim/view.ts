@@ -1387,7 +1387,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           const shipClass = world.data.classes[classId]
           return shipClass && count > 0 ? [{ classId, name: shipClass.name, type: shipClass.type, count, ...carries(shipClass) }] : []
         }).sort((a, b) => a.name.localeCompare(b.name)),
-        turning: base.side === side ? (base.turning ?? []).reduce((sum, each) => sum + each.count, 0) : 0,
+        turning: base.side === side ? [...(base.turning ?? []), ...(base.visiting ?? [])].reduce((sum, each) => sum + each.count, 0) : 0,
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
         ...(base.side === side && { guns: gunsView(state, world, base) }),
         ...(base.side === side && base.fields && { fields: { each: fieldViews(world, base, state.time), aircraft: basedThere(state, world, base.id), room: fieldRoom(world, base) } }),

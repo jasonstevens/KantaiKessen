@@ -73,6 +73,8 @@ describe('the room a base will have', () => {
     const loaded = convoy.cargo!.oilTons
     const room = stockRoom(state, world.data, rabaul).oilTons
     rabaul.oilTons = room - 500
+    // It lies off: its ships are not to wait inside (`harbours.ts`).
+    rabaul.shunned = state.time
     convoy.position = { ...world.data.bases.rabaul!.position }
     convoy.route = []
     hourOfConvoys(state, world)

@@ -43,6 +43,9 @@ function craftOf(state: SimState, world: World, taskForce: TaskForce, record: Ba
 
 export const hasCargo = (taskForce: TaskForce): boolean => taskForce.cargo !== undefined && (taskForce.cargo.oilTons > 0 || taskForce.cargo.suppliesTons > 0 || menOf(taskForce.cargo.troops) > 0)
 
+/** What a base has room for as it stands. */
+export const spaceIn = (state: SimState, record: Base, base: BaseState): { oilTons: number; suppliesTons: number } => ({ oilTons: Math.max(0, roomOf(record).oilTons - base.oilTons), suppliesTons: Math.max(0, suppliesRoom(state, record, base) - base.suppliesTons) })
+
 /**
  * The tons of oil and stores a base can still take from a force: any that are over stay in the ships. Those of a force on its way
  * into the port are worked all the same, and what is over lies in the ships there, counted with the base's.
@@ -50,7 +53,13 @@ export const hasCargo = (taskForce: TaskForce): boolean => taskForce.cargo !== u
 const spaceFor = (state: SimState, record: Base, base: BaseState, taskForce: TaskForce): { oilTons: number; suppliesTons: number } =>
   taskForce.unloading?.enters
     ? { oilTons: Infinity, suppliesTons: Infinity }
-    : { oilTons: Math.max(0, roomOf(record).oilTons - base.oilTons), suppliesTons: Math.max(0, suppliesRoom(state, record, base) - base.suppliesTons) }
+    : spaceIn(state, record, base)
+
+/** Stores come ashore. At a port whose own supplies are ore and coal they are counted apart, to be sent on. */
+export function landedByShip(record: Base, base: BaseState, tons: number): void {
+  base.suppliesTons += tons
+  if (tons > 0 && record.suppliesFromTheGround) base.stores = (base.stores ?? 0) + tons
+}
 
 /** Whether a base of its side's has a use for anything a force lying off it carries: men, or oil or stores there is room for. */
 export function takes(state: SimState, world: World, taskForce: TaskForce, base: BaseState): boolean {
@@ -91,7 +100,7 @@ export function unloadHour(state: SimState, world: World, taskForce: TaskForce, 
   cargo.oilTons -= oil
   cargo.suppliesTons -= supplies
   base.oilTons += oil
-  base.suppliesTons += supplies
+  landedByShip(record, base, supplies)
   for (const each of cargo.troops) {
     const going = Math.min(each.men, men)
     if (going <= 0) continue

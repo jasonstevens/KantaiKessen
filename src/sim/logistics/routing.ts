@@ -46,7 +46,7 @@ const ROUNDS = 4
 /** A way more than this many times the shortest is not taken for its safety. */
 const STRETCH = 1.6
 /** Merchant ships are not sent where the enemy's fields alone make the danger so much, but for this near the end of it. */
-const NO_GO = 0.6
+export const NO_GO = 0.6
 const OWN_END_NMI = 300
 
 /** What a side has to fear at sea today, and where its own aircraft keep submarines down. */

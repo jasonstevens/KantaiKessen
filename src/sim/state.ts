@@ -53,9 +53,9 @@ import type { LandMask } from './world/landMask.ts'
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
- * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action); a save from another format is refused, not converted.
+ * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 72: merchant ships in forward harbours, 70 and 71 being other branches'); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 69
+export const STATE_FORMAT = 72
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -82,6 +82,8 @@ export interface ShipState {
   settled?: { how: 'beached' | 'sunk'; until: SimTime }
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
+  /** A merchant ship made out of a count for a raid while unloading: what is still aboard her, and where she came from (`logistics/harbours.ts`). */
+  hold?: { oilTons: number; suppliesTons: number; home: string; since: SimTime }
   /** What the yard has in hand of her while she is laid up with damage, and her being got ready to go on before it is mended (`logistics/passage.ts`). */
   repair?: Repair
   passage?: Passage
@@ -528,7 +530,17 @@ export interface BaseState {
   /** Merchant ships lying there, by class: a count, until a convoy takes them to sea. */
   shipping: Record<string, number>
   /** Those of the home trade lying in port after a voyage, and when each lot can sail again (`logistics/trade.ts`). */
-  turning?: { classId: string; count: number; until: SimTime }[]
+  turning?: { classId: string; count: number; until: SimTime; /** Back from a run for the forces, not in the trade. */ forces?: true }[]
+  /** Merchant ships in its harbour with a convoy the staff sent, unloading what is still aboard or waiting to sail home (`logistics/harbours.ts`). */
+  visiting?: { classId: string; count: number; oilTons: number; suppliesTons: number; home: string; since: SimTime; /** There is no more room ashore for what she has left, and it goes home with her. */ over?: true }[]
+  /** What its staff makes of it as a forward harbour, worked out each day: the cargo ships based there, those of them to be lying ready, and the stores it keeps for the bases it serves. */
+  based?: { ships: number; keep: number; tons: number }
+  /** Where the last convoy to its harbour came from: ships called back go there. */
+  rear?: string
+  /** When its staff last thought it too dangerous for merchant ships to wait in; unset, it is used. */
+  shunned?: SimTime
+  /** At a port whose supplies are ore and coal: the tons of them that are stores brought by sea. */
+  stores?: number
   /** At a port whose country uses supplies: the tons its forces have drawn there that aren't yet counted in what the country uses (`logistics/supply.ts`). */
   drawn?: number
   garrison: Troops[]

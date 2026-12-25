@@ -29,6 +29,13 @@ export function comingTo(state: SimState, side: Side, kind: Kind): Map<string, n
     const tons = kind === 'oil' ? taskForce.cargo.oilTons : taskForce.cargo.suppliesTons
     if (to !== undefined && tons > 0) coming.set(to, (coming.get(to) ?? 0) + tons)
   }
+  for (const base of state.bases) {
+    if (base.side !== side) continue
+    for (const lot of base.visiting ?? []) {
+      const tons = kind === 'oil' ? lot.oilTons : lot.suppliesTons
+      if (tons > 0 && !lot.over) coming.set(base.id, (coming.get(base.id) ?? 0) + tons)
+    }
+  }
   return coming
 }
 
