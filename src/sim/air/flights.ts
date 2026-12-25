@@ -544,11 +544,21 @@ const HARRIED_DIVERT = 2
 
 const hasSpecial = (flight: Flight): boolean => flight.parts.some(part => part.special && part.count > 0)
 
-/** Whether a flight with aircraft to be flown into ships turns on a force it passes that is not its target: asked once for each. */
+const UNARMED: ReadonlySet<ShipType> = new Set<ShipType>(['cargoShip', 'oiler', 'repairShip', 'seaplaneTender', 'tender', 'transport'])
+
+/**
+ * Whether a flight with aircraft to be flown into ships turns on a force it passes that is not its target: asked once for each. It is pickets and
+ * patrols that drew them so ("pickets or patrol vessels which lack fighter cover", COMINCH P-009, chapter III); merchantmen by themselves are passed by, but
+ * by a flight that fighters have been among, which takes "the nearest surface ship".
+ */
 function turnsOn(state: SimState, world: World, flight: Flight, taskForce: TaskForce, nmi: number): boolean {
   if (nmi > PASSES_NMI || flight.passed?.some(each => each.taskForceId === taskForce.id)) return false
   const crews = flight.parts.flatMap(part => (part.count > 0 ? squadronOf(state, part.squadronId)?.experience ?? [] : []))
   const harried = flight.met?.levels.some(level => level.kind === 'crash' && level.harried) ?? false
+  if (!harried && taskForce.shipIds.every(id => UNARMED.has(classOf(world.data, id)?.type ?? 'cargoShip'))) {
+    flight.passed = [...(flight.passed ?? []), { taskForceId: taskForce.id, position: { ...taskForce.position } }]
+    return false
+  }
   if (roll(state) < Math.min(...crews.map(crew => TURNS_ASIDE[crew])) * (harried ? HARRIED_DIVERT : 1)) {
     flight.target = { taskForceId: taskForce.id, position: { ...taskForce.position } }
     strikeMakesFor(state, world, flight, taskForce.id)

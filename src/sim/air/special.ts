@@ -46,7 +46,7 @@ export interface SpecialAttack {
   met?: SimTime
   /** Ships such an aircraft has struck in the last few days, and when it last did: those that sink are counted. */
   struck: Record<string, SimTime>
-  /** When each field last sent a flight of them, by its key; and the flights sent at small prey, by task force, on a day. */
+  /** When each field last sent a flight of them, by its key; and the flights sent at a force on a day, by task force. */
   flights: Record<string, SimTime>
   prey: Record<number, { day: number; flights: number }>
   /** The landing massed raids are gathered against, since when, when the last one began and until when it goes on. */

@@ -439,7 +439,8 @@ describe('the staff', () => {
     delete force.mission
     force.landing = { base: 'aparri' }
     advanceSeconds(state, world, 3 * 3600)
-    const patrol = state.flights.find(flight => flight.mission === 'cap' && flight.target?.taskForceId === force.id)!
+    // A carrier's may be over it too.
+    const patrol = state.flights.find(flight => flight.mission === 'cap' && flight.target?.taskForceId === force.id && 'baseId' in flight.home)!
     expect(patrol).toBeDefined()
     expect('baseId' in patrol.home && patrol.home.baseId).toBe('takao')
     expect(patrol.phase).toBe('onStation')

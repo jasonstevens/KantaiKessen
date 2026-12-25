@@ -177,6 +177,20 @@ describe('massed raids', () => {
     expect(gone.size).toBeGreaterThanOrEqual(MASS_LEAST / 5)
   })
 
+  it('are not all sent at the few ships lately seen there', () => {
+    const state = scene(crowd(MASS_LEAST), { ships: ['neosho'], seen: false })
+    const [squadron] = state.squadrons.filter(each => each.name === 'New Zeros')
+    squadron!.establishment = MASS_LEAST
+    dayOfSpecialAttack(state, world)
+    const gone = new Set<number>()
+    for (let step = 0; step < 30; step++) {
+      report(state)
+      advanceSeconds(state, world, 600)
+      for (const flight of special(state)) if (flight.target?.taskForceId === state.taskForces[0]?.id) gone.add(flight.id)
+    }
+    expect(gone.size).toBe(2)
+  })
+
   it('keep the new crews on the field until then, but for carriers near it', () => {
     const state = scene(crowd(MASS_LEAST), { ships: ['ammen', 'abbot'], seen: false })
     const [squadron] = state.squadrons.filter(each => each.name === 'New Zeros')
@@ -198,7 +212,7 @@ describe('massed raids', () => {
 
 describe('the first ships met', () => {
   /** How often in 100 a flight sent past two destroyers at a landing turns on them. */
-  function turned(experience: 'green' | 'veteran'): number {
+  function turned(experience: 'green' | 'veteran', ships = ['abbot', 'ammen']): number {
     let on = 0
     const trials = 60
     for (let seed = 1; seed <= trials; seed++) {
@@ -210,7 +224,7 @@ describe('the first ships met', () => {
         hours: 0,
         forces: [
           { side: 'allies', name: 'Transports', position: destination(home, 90, 130), heading: 0, speedKnots: 0, ships: ['kitkun-bay'] },
-          { side: 'allies', name: 'Pickets', position: destination(destination(home, 90, 60), 0, 6), heading: 0, speedKnots: 0, ships: ['abbot', 'ammen'] },
+          { side: 'allies', name: 'Pickets', position: destination(destination(home, 90, 60), 0, 6), heading: 0, speedKnots: 0, ships },
         ],
         bases: [{ id: 'cebu', side: 'japan' }],
         groups: [{ home: { baseId: 'cebu' }, side: 'japan', squadrons: [['Special', 'a6m5', 2, 'green'], ['Escort', 'a6m5', 2, experience]] }],
@@ -228,5 +242,7 @@ describe('the first ships met', () => {
   it('draw off half the flights with none but new crews, and few with an old hand to lead them', () => {
     expect(Math.abs(turned('green') - 50)).toBeLessThan(18)
     expect(turned('veteran')).toBeLessThan(22)
+    // Merchantmen by themselves are passed by.
+    expect(turned('green', ['neosho', 'cimarron'])).toBe(0)
   })
 })

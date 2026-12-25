@@ -19,7 +19,7 @@ import type { FlightPart, FlightTarget, Home } from './types.ts'
 const SPECIAL_LEAST = 2
 /** One flight follows another from a field after this long: groups came 5 to 30 minutes apart (P-009, chapter III). */
 const FLIGHTS_APART_SECONDS = 900
-/** Flights a day at a force with no carrier and no transport known in it (judgement). */
+/** Flights a day at a force with no carrier and no transport known in it, and at each ship of any other without a carrier (judgement). */
 const SMALL_PREY_FLIGHTS = 2
 /** While a raid is being gathered, single flights go only at carriers this near their field (judgement). */
 const CARRIERS_NEAR_NMI = 150
@@ -117,7 +117,7 @@ export function flySpecial(state: SimState, world: World, home: Home, info: Home
       const open = contacts.filter(contact => distanceNmi(contact.position, info.position) <= reach
         && (hasCarriers(contact.estimate) || places.some(at => distanceNmi(contact.position, at) <= FOR_LANDING_NMI))
         && (landing === undefined || (hasCarriers(contact.estimate) && distanceNmi(contact.position, info.position) <= CARRIERS_NEAR_NMI))
-        && (worthMany(contact) || smallPrey(special, contact, day) < SMALL_PREY_FLIGHTS))
+        && (hasCarriers(contact.estimate) || smallPrey(special, contact, day) < SMALL_PREY_FLIGHTS * (worthMany(contact) ? Math.max(1, contact.estimate.count) : 1)))
       let best: { contact: Contact; score: number } | undefined
       for (const contact of open) {
         const each = score(contact)
@@ -126,7 +126,7 @@ export function flySpecial(state: SimState, world: World, home: Home, info: Home
       const sent = best && nextFlight(ready, distanceNmi(info.position, best.contact.position), attackers, escortsPerAttacker)
       if (best && sent && send(state, world, info.side, info, ready, sent, best.contact)) {
         special.flights[key] = state.time
-        if (!worthMany(best.contact)) special.prey[best.contact.taskForceId] = { day, flights: smallPrey(special, best.contact, day) + 1 }
+        sentAt(special, best.contact, day)
       }
     }
   }
@@ -137,6 +137,10 @@ export function flySpecial(state: SimState, world: World, home: Home, info: Home
 const smallPrey = (special: SpecialAttack, contact: Contact, day: number): number => {
   const sent = special.prey[contact.taskForceId]
   return sent?.day === day ? sent.flights : 0
+}
+
+function sentAt(special: SpecialAttack, contact: Contact, day: number): void {
+  special.prey[contact.taskForceId] = { day, flights: smallPrey(special, contact, day) + 1 }
 }
 
 /** The landing a field so far off is keeping its new crews for, if any. */
@@ -150,9 +154,13 @@ function massingFor(world: World, special: SpecialAttack, from: Position, reach:
 function massed(state: SimState, world: World, info: HomeInfo, ready: Ready[], contacts: readonly Contact[], special: SpecialAttack, landing: { baseId: string; position: Position }, most: number, escortsEach: number): void {
   const off = contacts.filter(contact => state.time - contact.lastSeen <= REPORT_SECONDS && distanceNmi(contact.position, landing.position) <= OFF_LANDING_NMI && (contact.estimate.count > 1 || contact.estimate.types !== undefined))
   // The ships off the landing are the target, whichever they are: of the forces lately reported there, each flight has one by lot, by how many ships it has.
-  const newest = Math.max(...off.map(contact => contact.lastSeen))
-  const fresh = off.filter(contact => newest - contact.lastSeen <= SAME_REPORT_SECONDS)
+  // One that has had its flights for the day is left: a raid is not all sent at the one ship lately seen there.
+  const day = Math.floor(state.time / 86400)
+  const wants = (contact: Contact): boolean => smallPrey(special, contact, day) < SMALL_PREY_FLIGHTS * Math.max(1, contact.estimate.count)
+  const newest = Math.max(...off.filter(wants).map(contact => contact.lastSeen))
+  let fresh = off.filter(contact => wants(contact) && newest - contact.lastSeen <= SAME_REPORT_SECONDS)
   const pick = (): Contact | undefined => {
+    fresh = fresh.filter(wants)
     let lot = roll(state) * fresh.reduce((sum, contact) => sum + contact.estimate.count, 0)
     return fresh.find(contact => (lot -= contact.estimate.count) < 0) ?? fresh[0]
   }
@@ -179,6 +187,7 @@ function massed(state: SimState, world: World, info: HomeInfo, ready: Ready[], c
     const at = pick() ?? harbour
     if (!sent || !at || !send(state, world, info.side, info, ready, sent, at, true)) return
     special.flights[key] = state.time
+    if ('taskForceId' in at) sentAt(special, at, day)
   }
 }
 
