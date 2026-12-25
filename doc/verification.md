@@ -3115,21 +3115,35 @@ the same script had measured it in the same war.
 | 8 December 1941, seed 1 | None | 5 September 1944 | 15 December 1944, Leyte | 15 December 1944 | 15 December 1944 |
 | 8 December 1941, seed 2 | 165 of 258, to 1 April 1944 | 7 September 1944 | 29 November 1944, Leyte | 29 November 1944 | 29 November 1944 |
 | 8 June 1942, seed 1 | 160 of 301, to 1 February 1944 | By late August 1944 | 14 November 1944, Leyte | 14 November 1944 | 14 November 1944 |
+| 8 June 1942, seed 2 | One earlier half year | By late August 1944 | 17 December 1944 | 17 December 1944 | 17 December 1944 |
 
-The landing set the day in all three, and 100 or 150 made no difference, so 150 is kept. A fourth war (8 June 1942, seed 2) was still being played when this was written.
+The landing set the day in the first three, and 100 or 150 made no difference in any, so 150 is kept.
 In April 1942, when the enemy is counted inside the line in the first two, 2 in 100 were in squadrons of new crews and 23 aircraft had been sent: it can't begin, and a test holds that.
 
-**What follows, 75 days of the third war**, to 28 January 1945 (one war; nothing yet to compare it with where it is off):
+**What follows, about 90 days of each of the four wars** (26 December 2026; from the day it begins, both sides the staffs'), before and after the rules for whom crews are sent at
+and what cover a landing has (`specialStaff.ts`, `attack.ts`, `staff.ts`, `carriersStay` in `specialDefence/`):
 
-| | This war, 75 days | Record, October 1944 to August 1945 |
-| --- | --- | --- |
-| Aircraft sent | 1,165 | 2,550 |
-| Struck | 497 (43 in 100 of those sent) | 314 (12 in 100) |
-| Fell close aboard | 173 | 160 |
-| Ships sunk by them | 55 | 46 |
+| | Before, four wars | After, four wars | Record, October 1944 to August 1945 |
+| --- | --- | --- | --- |
+| Aircraft sent | 4,051 | 3,505 | 2,550 |
+| Came back | 122 | 453 | |
+| Struck | 1,357 (33 in 100 of those sent) | 504 (14 in 100) | 314 (12 in 100) |
+| Fell close aboard | 594 | 203 | 160 |
+| Did either | 48 in 100 | 20 in 100 | 18.6 in 100 |
+| Ships sunk by them | 192: 48 a war | 67: 17 a war | 46 in all |
+| Of those, merchantmen and transports | 135 | 25 | |
+| Fleet and light carriers | 3 | 12 | None |
+| Escort carriers | 2 | 5 | 3 |
 
-Of the ships sunk 44 were oilers, merchants and transports, 4 destroyers, 2 escorts, 2 light carriers and a battleship among the rest. **It does far too much**, as in the late war
-below, and no constant was turned to mend it. The cause found there, targets with no escort and no fighters over them, fits what was sunk but was not traced again here.
+**The causes were the targets and the cover.** Before, 1,063 went at merchantmen with no escort, where 4 in 100 of those that went in were stopped by guns, and 2,235 attacked with no
+fighter over the ships. After, 176 and 535; nearly a third of all sent now go at carriers, and 719 were met by fighters and never attacked.
+
+**Still wrong**
+
+- **Too many big carriers sink**: 7 fleet and 5 light in the four wars, where in history many were struck and none was lost. A crippled one lying adrift draws raid after raid (48 aircraft
+  at Victorious and 42 at Shah so). Whether the ships sink too easily, or it is how they are left and struck again, is not known.
+- **Cruisers and battleships by themselves** are struck by 48 in 100 of those sent at them, few with fighters over them.
+- **The wars differ much**: 192 sent in the fourth and 1,450 in the first, of which 338 came back.
 
 ### What follows, in a late war (24 December 2026)
 
