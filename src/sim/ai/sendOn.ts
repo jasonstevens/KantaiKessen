@@ -1,6 +1,7 @@
 import { portNow } from '../data/ports.ts'
 import type { ShipType } from '../data/schema.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
+import { CAPITAL_TYPES } from '../detect/weight.ts'
 import { foughtFor } from '../land/targets.ts'
 import { formTaskForce } from '../logistics/convoy.ts'
 import { classOf, rangeNmi } from '../logistics/fuel.ts'
@@ -45,7 +46,7 @@ const WAITS_SECONDS = 5 * SECONDS_PER_DAY
 /** Escorts for a ship: two for a large one, as Portland had. */
 const ESCORTS = 1
 const ESCORTS_LARGE = 2
-/** The port keeps at least this many of its own destroyers and escorts, unless it is falling. */
+/** The port keeps at least this many of its own destroyers and escorts, unless it is falling or a carrier or battleship wants them: one of those doesn't put to sea without. */
 const KEEPS_ESCORTS = 2
 
 /** How a staff sees a port of its own: likely to fall, under his aircraft with no fighters to speak of, or neither. */
@@ -146,9 +147,12 @@ function sendPatched(state: SimState, world: World, side: Side, from: BaseState,
     const tower = steaming ? undefined : towerAmong(world, fit.map(each => each.ship), ship)
     const large = SCREENED.has(classOf(world.data, ship.id)?.type as ShipType)
     const small = fit.filter(each => ESCORT_TYPES.has(each.type) && each.ship !== tower?.ship)
-    const escorts = take(small, ESCORT_TYPES, Math.max(0, Math.min(large ? ESCORTS_LARGE : ESCORTS, threat === 'falling' ? Infinity : small.length - KEEPS_ESCORTS)))
+    const capital = CAPITAL_TYPES.has(classOf(world.data, ship.id)?.type as ShipType)
+    const escorts = take(small, ESCORT_TYPES, Math.max(0, Math.min(large ? ESCORTS_LARGE : ESCORTS, threat === 'falling' || capital ? Infinity : small.length - KEEPS_ESCORTS)))
+    // Where there is none to go with her she waits in port for one, or till she is given back to the yard.
+    const alone = capital && escorts.length === 0 && threat !== 'falling'
     const going = [ship, ...(tower ? [tower.ship] : []), ...escorts]
-    const to = steaming || tower ? wayTo(state, world, side, from, going, portsFor(state, world, side, ship, from, { ...now, knots: own }, threatOf), threat, steaming ? own : (tower?.knots ?? 5), mendsIn(state, world, ship, from.id)) : undefined
+    const to = !alone && (steaming || tower) ? wayTo(state, world, side, from, going, portsFor(state, world, side, ship, from, { ...now, knots: own }, threatOf), threat, steaming ? own : (tower?.knots ?? 5), mendsIn(state, world, ship, from.id)) : undefined
     if (!to) {
       if (threat === 'none' && state.time - (ship.damage?.patched ?? state.time) > WAITS_SECONDS) {
         dock(state, world, ship, from.id)

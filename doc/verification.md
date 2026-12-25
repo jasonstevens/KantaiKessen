@@ -3215,10 +3215,44 @@ fighter over the ships. After, 176 and 535; nearly a third of all sent now go at
 
 **Still wrong**
 
-- **Too many big carriers sink**: 7 fleet and 5 light in the four wars, where in history many were struck and none was lost. A crippled one lying adrift draws raid after raid (48 aircraft
-  at Victorious and 42 at Shah so). Whether the ships sink too easily, or it is how they are left and struck again, is not known.
+- **Too many big carriers sank**: 7 fleet and 5 light in the four wars. Mended the same day ("Why the carriers sank", below).
 - **Cruisers and battleships by themselves** are struck by 48 in 100 of those sent at them, few with fighters over them.
 - **The wars differ much**: 192 sent in the fourth and 1,450 in the first, of which 338 came back.
+
+### Why the carriers sank (26 December 2026)
+
+The same four wars, played again with every hit, fire and look at a struck carrier written down. Of the 17 lost, five had been struck once and two twice.
+
+| Cause | Lost carriers it had a part in | Mended |
+| --- | --- | --- |
+| Every aircraft armed on the flight deck counted as a weapon in the hangar, so one crash had them all going off there | All 17; of the 19 not lost, 7 | `Readiness.onDeck`: one in eight goes down into the hangar fire |
+| Fire went down from the hangar to the machinery as readily as along it, though her hoses worked | Part of the 12 below | A fifth as readily where the main has water |
+| She was left with two destroyers, too light to tow her; her force and its fighters sailed on; an hour after her fires were out she was sunk | 12 | Her force closes round her, or leaves a ship to tow her; fighters over her |
+| She lay or sailed alone and was struck again, up to 41 times | 4 (Victorious, Princeton, Suwannee, a Hornet); two had been sent from port to a yard with no escort | As above; a carrier or battleship isn't sent on without an escort |
+| Britain's crews were a copy of America's of 1941; the armoured sides of British hangars were not there | 4 | `crews/britain-1944.json`; `armour.hangarSide` |
+
+One crash with a 250 kg bomb on an Essex with 30 armed on deck (60 seeds): no way on a day later in 52 in 100 before, 0 to 17 after, by how much there is to burn.
+
+| Four wars, about 90 days each | Before | After | Record, October 1944 to August 1945 |
+| --- | --- | --- | --- |
+| Fleet carriers struck, hits each, lost | 14, 6.5, 7 | 7, 1.7, none | 12 fleet carriers damaged, none lost |
+| Light carriers | 10, 4.9, 5 | 4, 3.5, none | 16 light and escort carriers damaged; no light carrier lost |
+| Escort carriers | 12, 3.8, 5 | 13, 2.6, 2 (and one to torpedoes) | 3 lost |
+| Struck twice or more and still afloat | 8 | 10 | Several |
+| Sent, and struck | 3,505; 14 in 100 | 3,223; 15 in 100 | 2,550; 12 in 100 |
+| Ships sunk by them | 64 | 50 | 46 |
+
+The last rule (no carrier sent on alone) was added after a first run of the rest, in which one light carrier, Bataan, sent from port by herself, was lost after some 30 hits, with
+no fleet carrier and two escort carriers, and 19 in 100 struck. So the figures move that much with the course of the wars, and the size of the change in the loss of carriers is beyond it.
+
+The carrier battles, 16 seeds each before and after: Japanese carriers lost a seed at Midway 3.38 and 3.31, Coral Sea 0.06 and 0.06, Santa Cruz 0.13 and 0.06, Eastern Solomons 0.75 and 0.69;
+American 0.13 and 0.13, 0.56 and 0.38, 0.50 and 0.50, none. Off Samar and Ormoc are the same to the figure, and 6 and 12 April within chance. Philippine Sea has no bench. The recorded cases of ships hit, 40
+seeds, score as they did: 0.154 and 0.155 for loss in those the model was set by, 0.162 and 0.166 in those held out (lower is better).
+
+**Still wrong**
+
+- **Transports with no escort** are struck by over half of those sent at them, and 314 were sent; it is most of what keeps the share above the record's.
+- **A small carrier force has nobody to tow with**: an escort carrier crippled with destroyers only is still sunk by them, and one was sunk sailing alone, her escort gone before.
 
 ### What follows, in a late war (24 December 2026)
 

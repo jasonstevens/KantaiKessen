@@ -242,6 +242,8 @@ export const classSchema = z.strictObject({
     conningTower: z.number().min(0),
     /** Carriers: an armoured flight deck. */
     flightDeck: z.number().min(0).optional(),
+    /** Carriers: the sides of an armoured hangar. */
+    hangarSide: z.number().min(0).optional(),
   }),
   /** What the damage model builds the ship's compartments from (`doc/simulation/damage.md`). */
   layout: z.strictObject({

@@ -1,0 +1,33 @@
+{
+  "navy": "britain",
+  "from": "1944-06-01",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 0,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "electricPumps": {
+      "capital": 5.2,
+      "cruiser": 3.5,
+      "destroyer": 1.7
+    },
+    "fireSchooled": 0.5,
+    "flightDeckHours": 1.5,
+    "fogAndFoam": true,
+    "hangarSprinklers": true,
+    "loopedFireMain": false,
+    "portablePumps": {
+      "capital": 6.6,
+      "cruiser": 4.4,
+      "destroyer": 2.2
+    },
+    "seaValveCounterFlooding": false,
+    "stripped": false,
+    "tanksProtected": false
+  },
+  "sources": [
+    "The War Years, \"HMS Formidable: Uncle Bert, Kamikaze, and Learning Under Fire\" (thewaryears.co.uk, read 26 December 2026): on 4 May 1945 the flight deck's fire parties fought burning petrol with foam from generator nozzles, 1,000 gallons of compound being aboard (2,000 after), and had the fires under control in twenty minutes; on 9 May they were out in ten; the hangar had sprays and fire curtains."
+  ],
+  "notes": "Sourced, second hand and of one carrier: foam and the men trained to it, and the hangar's sprays. Judgement: the day (the British Pacific Fleet was formed that year), and the share of a ship's company taught, put at the United States Navy's of 1943. The rest is as in 1941, and UNSURE."
+}
