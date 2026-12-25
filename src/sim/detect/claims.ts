@@ -135,30 +135,34 @@ export function claimOnHits(state: SimState, world: World, side: Side, ship: Shi
   if (taken && enough(taken.type, hits.torpedoes, hits.bombs)) claim(state, world, side, ship, { by, grounds: 'claimed', position }, contact, of)
 }
 
-/** The hits each ship's attackers in an air strike believed they had made on her, true and false. */
-function hitsClaimed(sections: readonly AttackSection[]): Map<string, { torpedoes: number; bombs: number; position: Position }> {
-  const hits = new Map<string, { torpedoes: number; bombs: number; position: Position }>()
+/** The hits each ship's attackers in an air strike believed they had made on her, true and false. One struck by an aircraft flown into her is reckoned towards sinking her as by a bomb. */
+function hitsClaimed(sections: readonly AttackSection[]): Map<string, { torpedoes: number; bombs: number; crashes: number; position: Position }> {
+  const hits = new Map<string, { torpedoes: number; bombs: number; crashes: number; position: Position }>()
   for (const { kind, run } of sections) {
     if (run?.shipId === undefined) continue
-    const on = hits.get(run.shipId) ?? { torpedoes: 0, bombs: 0, position: run.position }
+    const on = hits.get(run.shipId) ?? { torpedoes: 0, bombs: 0, crashes: 0, position: run.position }
+    hits.set(run.shipId, on)
+    if (kind === 'crash') {
+      on.crashes += run.claimed
+      continue
+    }
     const falsely = run.claimed - run.bombHits - run.torpedoHits
     const torpedoes = run.claimedTorpedoes ?? run.torpedoHits + (kind === 'torpedo' ? falsely : 0)
     on.torpedoes += torpedoes
     on.bombs += run.claimed - torpedoes
-    hits.set(run.shipId, on)
   }
   return hits
 }
 
 /** What a strike's crews say of each ship they went for. */
 export function attackedFromAir(state: SimState, world: World, sections: readonly AttackSection[], contact: Contact | undefined): EnemyAttacked[] {
-  return [...hitsClaimed(sections)].flatMap(([shipId, { bombs, torpedoes }]) => {
+  return [...hitsClaimed(sections)].flatMap(([shipId, { bombs, crashes, torpedoes }]) => {
     const ship = state.ships.find(each => each.id === shipId)
     const taken = ship && takenFor(world, contact, ship)
     if (!ship || !taken) return []
     const looked = looks(ship)
-    const claimed = looked === 'sunk' ? 'seen' : !UNCOUNTED.has(taken.type) && enough(taken.type, torpedoes, bombs) ? 'claimed' : undefined
-    return [{ of: shipId, ...taken, bombs, shells: 0, torpedoes, seen: state.time, looked, ...(claimed && { claim: claimed }) }]
+    const claimed = looked === 'sunk' ? 'seen' : !UNCOUNTED.has(taken.type) && enough(taken.type, torpedoes, bombs + crashes) ? 'claimed' : undefined
+    return [{ of: shipId, ...taken, bombs, ...(crashes > 0 && { crashes }), shells: 0, torpedoes, seen: state.time, looked, ...(claimed && { claim: claimed }) }]
   })
 }
 
@@ -170,28 +174,30 @@ const counted = (count: number, what: string): string => `${count} ${what}${coun
  * less: "2 bomb hits and 1 torpedo hit claimed on a carrier, left burning; no hits claimed on 2 destroyers".
  */
 export function hitsClaimedText(world: World, attacked: readonly EnemyAttacked[]): string {
-  const by = new Map<string, { type: ShipType; name?: string; ships: number; bombs: number; torpedoes: number; sunk: number; burning: number; stopped: number }>()
-  for (const { type, shipId, bombs, torpedoes, looked } of attacked) {
-    const hit = bombs + torpedoes > 0
+  const by = new Map<string, { type: ShipType; name?: string; ships: number; bombs: number; crashes: number; torpedoes: number; sunk: number; burning: number; stopped: number }>()
+  for (const { type, shipId, bombs, crashes = 0, torpedoes, looked } of attacked) {
+    const hit = bombs + crashes + torpedoes > 0
     const name = shipId === undefined ? undefined : shipRecord(world.data, shipId)?.name
     const key = `${name ?? type} ${hit}`
-    const line = by.get(key) ?? { type, ...(name !== undefined && { name }), ships: 0, bombs: 0, torpedoes: 0, sunk: 0, burning: 0, stopped: 0 }
+    const line = by.get(key) ?? { type, ...(name !== undefined && { name }), ships: 0, bombs: 0, crashes: 0, torpedoes: 0, sunk: 0, burning: 0, stopped: 0 }
     by.set(key, line)
     line.ships++
     line.bombs += bombs
+    line.crashes += crashes
     line.torpedoes += torpedoes
     if (looked === 'sunk') line.sunk++
     else if (looked === 'burning') line.burning++
     else if (hit && looked === 'stopped') line.stopped++
   }
-  const lines = [...by.values()].toSorted((a, b) => Number(b.bombs + b.torpedoes > 0) - Number(a.bombs + a.torpedoes > 0) || WARSHIP_VALUE[b.type] - WARSHIP_VALUE[a.type])
+  const lines = [...by.values()].toSorted((a, b) => Number(b.bombs + b.crashes + b.torpedoes > 0) - Number(a.bombs + a.crashes + a.torpedoes > 0) || WARSHIP_VALUE[b.type] - WARSHIP_VALUE[a.type])
   if (lines.length === 0) return 'No hits claimed'
   const text = lines.map(line => {
     // Those of a type that were missed, beside others of it that were hit.
     const others = lines.some(each => each !== line && each.type === line.type && each.name === undefined && lines.indexOf(each) < lines.indexOf(line))
     const what = CALLED[line.type].replace(/^An? /, '')
     const on = line.name ?? (line.ships > 1 ? `${line.ships} ${others ? 'other ' : ''}${what}s` : others ? `another ${what}` : `${CALLED[line.type].charAt(0).toLowerCase()}${CALLED[line.type].slice(1)}`)
-    const hits = [line.torpedoes > 0 ? counted(line.torpedoes, 'torpedo hit') : '', line.bombs > 0 ? counted(line.bombs, 'bomb hit') : ''].filter(Boolean).join(' and ') || 'no hits'
+    const made = [line.torpedoes > 0 ? counted(line.torpedoes, 'torpedo hit') : '', line.bombs > 0 ? counted(line.bombs, 'bomb hit') : '', line.crashes > 0 ? `${counted(line.crashes, 'hit')} by ${line.crashes === 1 ? 'a kamikaze' : 'kamikazes'}` : ''].filter(Boolean)
+    const hits = made.length === 0 ? 'no hits' : made.length === 3 ? `${made[0]}, ${made[1]} and ${made[2]}` : made.join(' and ')
     // One they didn't hit was burning before they came.
     const how = ([['sunk', 'seen to sink'], ['burning', hits === 'no hits' ? 'already burning' : 'left burning'], ['stopped', 'left stopped']] as const).flatMap(([key, words]) => (line[key] === 0 ? [] : [line.ships === 1 ? words : `${line[key]} ${words}`]))
     return `${hits} claimed on ${on}${how.length > 0 ? `, ${how.join(', ')}` : ''}`
@@ -202,18 +208,18 @@ export function hitsClaimedText(world: World, attacked: readonly EnemyAttacked[]
 /** What an air strike claims of the ships it went for, in what each is worth: sunk, or a share of her by the hits. */
 export function claimedWorth(state: SimState, world: World, sections: readonly AttackSection[]): number {
   let worth = 0
-  for (const [shipId, { torpedoes, bombs }] of hitsClaimed(sections)) {
+  for (const [shipId, { torpedoes, bombs, crashes }] of hitsClaimed(sections)) {
     const type = state.ships.some(each => each.id === shipId) ? classOf(world.data, shipId)?.type : undefined
-    if (type) worth += WARSHIP_VALUE[type] * Math.min(1, (torpedoes + BOMB_AS_TORPEDO * bombs) / (SINKS[type] ?? 1))
+    if (type) worth += WARSHIP_VALUE[type] * Math.min(1, (torpedoes + BOMB_AS_TORPEDO * (bombs + crashes)) / (SINKS[type] ?? 1))
   }
   return worth
 }
 
 /** An air strike's claims of ships sunk. */
 export function claimFromAir(state: SimState, world: World, side: Side, sections: readonly AttackSection[], contact: Contact | undefined, of: Pick<Message, 'report'> = {}): void {
-  for (const [shipId, on] of hitsClaimed(sections)) {
+  for (const [shipId, { torpedoes, bombs, crashes, position }] of hitsClaimed(sections)) {
     const ship = state.ships.find(candidate => candidate.id === shipId)
-    if (ship) claimOnHits(state, world, side, ship, 'aircraft', on, on.position, contact, of)
+    if (ship) claimOnHits(state, world, side, ship, 'aircraft', { torpedoes, bombs: bombs + crashes }, position, contact, of)
   }
 }
 

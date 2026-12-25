@@ -17,6 +17,8 @@
     "count": 1
   },
   "torpedo": "ijn-45cm-type-91",
+  "loadedKg": 4400,
+  "fuelKg": 1020,
   "fixedGuns": [],
   "flexibleGuns": 2,
   "armour": false,
@@ -26,5 +28,5 @@
     "J. P. J. Matsuura, \"B6N\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/b6n.htm",
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 302B (Jill 12): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: a quarter of its range with its load (1,512 at 123 knots with a torpedo and full tanks, TAIC)."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: a quarter of its range with its load (1,512 at 123 knots with a torpedo and full tanks, TAIC).  Weight fuelled and manned, without its bombs: 5,200 kg loaded (combinedfleet.com) less its usual load. Petrol: the 374 US gallons carried with a torpedo on the TAIC sheet for the Jill 12, at 0.72 kg a litre."
 }

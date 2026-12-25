@@ -5,7 +5,7 @@ import { formatDuration } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { tip } from '../help/tip.ts'
 import { useCloseKey } from '../help/useCloseKey.ts'
-import { attackedRows, enemyInWords, hitsInWords, nameOf, ownInWords, reportTitle, timeOn, worstFirst } from '../intel/report.ts'
+import { type AttackedRow, attackedRows, enemyInWords, hitsInWords, nameOf, ownInWords, reportTitle, timeOn, worstFirst } from '../intel/report.ts'
 
 interface ActionReportProps {
   entry: DiaryView
@@ -37,13 +37,27 @@ function Attacked({ report }: { report: ReportView }) {
   )
 }
 
+type StrikeView = ReportView['strikes'][number]
+
+/** The ships a strike went for; of one from which nobody came back, only that. */
+function rowsOf(strike: StrikeView, day: number): AttackedRow[] {
+  const rows = attackedRows(strike.attacked, day)
+  if (rows.length > 0 || !strike.special) return rows
+  return [{ ship: 'Not known', hits: strike.special.silent ? 'None returned to report' : 'None', seen: '', claim: '' }]
+}
+
+/** Those lost, and apart from them those flown into ships. */
+function lostOf({ lost, special }: StrikeView): string {
+  return special ? `${special.wentIn} as kamikazes${lost > 0 ? `, ${lost === 1 ? '1 other' : `${lost} others`}` : ''}` : `${lost}`
+}
+
 /** The day's strikes, each with the ships it went for. */
 function Strikes({ report }: { report: ReportView }) {
   return (
     <Table heads={['Strike', 'Aircraft', 'Lost', 'Ship attacked', 'Hits claimed', 'How she looked', 'Claim']}>
-      {report.strikes.flatMap((strike, at) => attackedRows(strike.attacked, report.ended).map((row, index, rows) => (
+      {report.strikes.flatMap((strike, at) => rowsOf(strike, report.ended).map((row, index, rows) => (
         <tr key={`${at} ${index}`} className={index === 0 ? 'report-first' : undefined}>
-          {index === 0 && <><td rowSpan={rows.length}>{timeOn(strike.time, report.ended)}, {nameOf(strike.from)}</td><td rowSpan={rows.length}>{strike.aircraft}</td><td rowSpan={rows.length}>{strike.lost}</td></>}
+          {index === 0 && <><td rowSpan={rows.length}>{timeOn(strike.time, report.ended)}, {nameOf(strike.from)}</td><td rowSpan={rows.length}>{strike.aircraft}</td><td rowSpan={rows.length}>{lostOf(strike)}</td></>}
           <td>{row.ship}</td><td>{row.hits}</td><td>{row.seen.split(', ').at(-1)}</td><td className="report-claim">{row.claim}</td>
         </tr>
       )))}
@@ -56,7 +70,7 @@ function Raids({ report }: { report: ReportView }) {
     <Table heads={['Raid', 'Aircraft', 'Shot down', 'Your fighters', 'Hits']}>
       {report.raids.map((raid, index) => (
         <tr key={index} className="report-first">
-          <td>{timeOn(raid.time, report.ended)}</td><td>{raid.aircraft}</td><td>{raid.shotDown}</td>
+          <td>{timeOn(raid.time, report.ended)}</td><td>{raid.aircraft}{raid.special ? `, ${raid.special} of them ${raid.special === 1 ? 'a kamikaze' : 'kamikazes'}` : ''}</td><td>{raid.shotDown}</td>
           <td>{raid.met === 0 ? 'None met it' : `${raid.met} met it, ${raid.fightersLost === 0 ? 'none' : raid.fightersLost} lost`}</td>
           <td>{raid.hits.length === 0 ? 'None' : raid.hits.map(hit => `${hit.name}: ${hitsInWords({ ...hit, shells: 0 }, false)}`).join('; ')}</td>
         </tr>

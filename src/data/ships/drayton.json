@@ -3,6 +3,13 @@
   "class": "mahan",
   "navy": "unitedStates",
   "commissioned": "1936-09-01",
+  "refits": [
+    {
+      "class": "mahan-1944",
+      "from": "1944-01-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -20,7 +27,8 @@
   "sources": [
     "Wikipedia, \"USS Drayton (DD-366)\", and the works it cites: commissioning and fate, read from the article's summary box.",
     "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026).",
-    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"Battle of Tassafaronga\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Tassafaronga/index.html (read 22 December 2026)."
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"Battle of Tassafaronga\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Tassafaronga/index.html (read 22 December 2026).",
+    "Her refit: the sources and rule of the class file mahan-1944.json."
   ],
   "notes": "Navypedia: SC and SG in 1942-44. She had an SG at Tassafaronga on 30 November 1942 (ONI Combat Narrative), so it is dated to that day, the first it is on record. UNSURE: the day of the SC is by rule (doc/data/sources.md, \"Radar\")."
 }

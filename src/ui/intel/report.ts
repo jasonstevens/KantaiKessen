@@ -4,6 +4,8 @@ import type { AttackedView, DiaryName, DiaryView, OwnHurtView, ReportView } from
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { describeEstimate, forceCalled } from './describe.ts'
 
+type Hits = Pick<AttackedView, 'bombs' | 'crashes' | 'shells' | 'torpedoes'>
+
 /** The words of the war diary and of the report of an action (`doc/interface.md`, "Being told what happened"): a claim is always called one. */
 
 export const nameOf = ({ name, navy }: Pick<DiaryName, 'name' | 'navy'>): string => `${navy ? SHIP_PREFIXES[navy] : ''} ${name}`.trim()
@@ -33,14 +35,15 @@ function shipsInWords(ships: readonly Pick<AttackedView, 'name' | 'type'>[]): st
   ])
 }
 
-const hit = ({ bombs, shells, torpedoes }: Pick<AttackedView, 'bombs' | 'shells' | 'torpedoes'>): number => bombs + shells + torpedoes
+const hit = ({ bombs, crashes = 0, shells, torpedoes }: Hits): number => bombs + crashes + shells + torpedoes
 
-/** The hits on a ship, of each kind: shells believed to have hit are given to the nearest five where they are many. */
-export function hitsInWords({ bombs, shells, torpedoes }: Pick<AttackedView, 'bombs' | 'shells' | 'torpedoes'>, believed: boolean): string {
+/** The hits on a ship, of each kind: shells believed to have hit are given to the nearest five where they are many. Aircraft flown into ships are called what each side calls them. */
+export function hitsInWords({ bombs, crashes = 0, shells, torpedoes }: Hits, believed: boolean): string {
   const about = believed && shells > 10
   return listed([
     torpedoes > 0 ? many(torpedoes, 'torpedo hit') : '',
     bombs > 0 ? many(bombs, 'bomb hit') : '',
+    crashes > 0 ? (believed ? `${many(crashes, 'hit')} by ${crashes === 1 ? 'a kamikaze' : 'kamikazes'}` : `struck by ${crashes === 1 ? 'a kamikaze' : `${crashes} kamikazes`}`) : '',
     shells > 0 ? `${about ? 'about ' : ''}${many(about ? Math.round(shells / 5) * 5 : shells, 'shell hit')}` : '',
   ].filter(Boolean))
 }
@@ -71,7 +74,7 @@ export function attackedRows(attacked: readonly AttackedView[], day: number, ene
       continue
     }
     const hits = hitsInWords(each, true)
-    const gone = each.claim === 'claimed' && each.looked === 'underWay' && each.bombs + each.torpedoes === 0
+    const gone = each.claim === 'claimed' && each.looked === 'underWay' && each.bombs + (each.crashes ?? 0) + each.torpedoes === 0
     rows.push({
       ship: each.name ?? SHIP_TYPE_LABELS[each.type].one,
       hits: hits === '' ? 'None' : `${capital(hits)}${(each.by ?? 0) > 1 ? `, by ${each.by} of your ships` : ''}`,
@@ -158,10 +161,15 @@ export function reportSummary(entry: DiaryView): string {
   if (entry.kind === 'action') return `${claimsInWords(report)} ${lossesInWords(report.own)}`
   if (entry.kind === 'strike') {
     const lost = report.strikes.reduce((sum, strike) => sum + strike.lost, 0)
-    return `${claimsInWords(report)} ${lost === 0 ? 'No aircraft lost over the target.' : `${many(lost, 'aircraft', 'aircraft')} lost over the target.`}`
+    const wentIn = report.strikes.reduce((sum, strike) => sum + (strike.special?.wentIn ?? 0), 0)
+    // Nothing is claimed where nobody came back to claim it.
+    const claims = report.strikes.every(strike => strike.special?.silent) ? 'None returned to report.' : claimsInWords(report)
+    if (wentIn > 0) return `Kamikaze attack: ${wentIn} went in. ${claims}${lost === 0 ? '' : ` ${lost === 1 ? '1 other' : `${lost} others`} lost over the target.`}`
+    return `${claims} ${lost === 0 ? 'No aircraft lost over the target.' : `${many(lost, 'aircraft', 'aircraft')} lost over the target.`}`
   }
   const down = report.raids.reduce((sum, raid) => sum + raid.shotDown, 0)
-  return `${lossesInWords(report.own)} ${down === 0 ? 'None shot down.' : `${many(down, 'aircraft', 'aircraft')} shot down.`}`
+  const special = report.raids.reduce((sum, raid) => sum + (raid.special ?? 0), 0)
+  return `${lossesInWords(report.own)}${special === 0 ? '' : ` ${many(special, 'kamikaze')}.`} ${down === 0 ? 'None shot down.' : `${many(down, 'aircraft', 'aircraft')} shot down.`}`
 }
 
 /** An entry of the war diary as a line. */

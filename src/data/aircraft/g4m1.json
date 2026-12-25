@@ -17,6 +17,7 @@
     "count": 3
   },
   "torpedo": "ijn-45cm-type-91",
+  "loadedKg": 8750,
   "fixedGuns": [],
   "flexibleGuns": 5,
   "armour": false,
@@ -27,5 +28,5 @@
     "Wikipedia, \"Mitsubishi G4M\", revision 1377929011.",
     "Wikipedia, \"Guadalcanal campaign\", revision 1392354689."
   ],
-  "notes": "Radius: three-eighths of its range with its load (1,540); Rabaul to Guadalcanal is 561."
+  "notes": "Radius: three-eighths of its range with its load (1,540); Rabaul to Guadalcanal is 561.  Weight fuelled and manned, without its bombs: 9,500 kg loaded (combinedfleet.com) less its usual load."
 }

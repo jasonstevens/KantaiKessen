@@ -13,9 +13,11 @@ import { sortieFlown } from './effort.ts'
 import { FALLBACK_NMI, HUNT_LEGS_NMI, briefLeader, huntLegs, offWayNmi } from './navigation.ts'
 import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
+import { meetOverField } from './attack.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, comeBack, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, isReequipping, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
+import { type HomeInfo, available, cannotOperate, chance, comeBack, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, isReequipping, lose, partsOf, roll, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
+import { TURNS_ASIDE, canBeSpecial, mayFlySpecial, specialPractice, specialReach, strikeEnded, strikeMakesFor, strikeSent } from './special.ts'
 import type { StrikePace } from './aim.ts'
 import { drawTorpedoes } from './torpedoStock.ts'
 import { lostInOperations } from './wear.ts'
@@ -91,7 +93,7 @@ function ago(seconds: number): string {
 function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
   const miles = Math.round((flight.hunted ?? 0) / 10) * 10
   const reasons = [huntDone ? `It hunted round where they should have been, ${miles} nautical miles in all, and ${flight.target?.carriers ? 'found no carriers' : 'saw no one'}.` : `Its fuel turned it home before its hunt was done${miles > 0 ? `, ${miles} nautical miles into it` : ''}.`]
-  if (flight.passed) reasons.push('It passed a force with no carriers in it.')
+  if (flight.passed) reasons.push(flight.target?.carriers ? 'It passed a force with no carriers in it.' : 'It passed another force on its way.')
   const report = flight.target?.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === flight.side && contact.taskForceId === flight.target?.taskForceId)
   if (report && !report.held) reasons.push(`The last sighting of them is ${ago(state.time - report.lastSeen)} old.`)
   return reasons.join(' ')
@@ -192,6 +194,8 @@ export interface FlightPlan {
   /** A transfer's new home. */
   transferTo?: Home
   staff?: boolean
+  /** How aircraft to be flown into ships come in; by lot unless given. */
+  approach?: 'high' | 'low'
   /** A patrol's height, its navy's practice unless given; or a low patrol. */
   altitudeFt?: number
   low?: true
@@ -223,7 +227,12 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     if (!info) return 'Its ship or base is not in the theatre.'
     const why = cannotOperate(state, world, info, aircraft, false, false, to !== undefined)
     if (why) return why
-    if (!Number.isInteger(part.count) || part.count > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
+    if (part.special) {
+      if (!mayFlySpecial(state, world, side)) return 'Kamikaze attacks have not been authorised.'
+      if (!canBeSpecial(aircraft)) return `${squadron.name}'s aircraft can't be flown so.`
+      if (plan.hold || !(plan.mission === 'strike' || (plan.mission === 'baseAttack' && plan.target?.what === 'ships'))) return 'Kamikaze attacks are flown only against ships.'
+    }
+    if (!Number.isInteger(part.count) || parts.reduce((sum, each) => sum + (each.squadronId === part.squadronId ? each.count : 0), 0) > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
     if (plan.mission === 'cap' && aircraft.role !== 'fighter' && !(plan.low && aircraft.role === 'diveBomber')) return 'Only fighters fly a combat air patrol.'
     if (to) {
       if (to.kind === 'catapult') return 'A ship with catapults takes only her own aircraft.'
@@ -231,11 +240,11 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
       if (there) return there
       if (to.kind === 'base' && !fromWater(aircraft)) landing += part.count
     }
-    if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
+    if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo && !part.special) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
     diving ||= aircraft.role === 'diveBomber'
     arm = Math.max(arm, armSeconds(aircraft.role, plan.mission))
     knots = Math.min(knots, aircraft.cruiseKnots)
-    radius = Math.min(radius, aircraft.radiusNmi)
+    radius = Math.min(radius, part.special ? specialReach(aircraft) : aircraft.radiusNmi)
   }
   if (!home || !info) return 'No aircraft were chosen.'
   if (landing > 0 && to?.kind === 'base' && landing > roomLeft(state, world, to.base)) return 'The fields there are full.'
@@ -263,6 +272,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     ...(plan.search && { search: { ...plan.search, ...(plan.search.bearings && { bearings: [...plan.search.bearings] }) } }),
     ...(to && plan.transferTo && { transferTo: { ...plan.transferTo } }),
     ...(plan.staff && { staff: true }),
+    ...(parts.some(part => part.special) && { approach: plan.approach ?? (roll(state) < (specialPractice(world.data, state.time)?.approach.highShare ?? 1) ? 'high' : 'low') }),
     ...(plan.mission === 'cap' && { altitudeFt: plan.low ? LOW_PATROL_FT : plan.altitudeFt ?? practiceFor(state, world, home).patrol.capFt }),
     ...(plan.low && { low: true as const }),
     ...(plan.low && diving && { dive: true as const }),
@@ -302,6 +312,7 @@ function formUp(state: SimState, world: World, flight: Flight): void {
   flight.phase = 'formingUp'
   flight.phaseEnds = state.time + FORM_UP_SECONDS
   flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
+  strikeSent(state, world, flight)
 }
 
 /** A ship has entered port or been abandoned: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
@@ -488,6 +499,7 @@ function warnNoDeck(state: SimState, world: World, flight: Flight, info: HomeInf
 /** A flight's aircraft are lost: out of fuel, or with nowhere to come down. */
 function ditch(state: SimState, flight: Flight, why: string): void {
   const count = flightCount(flight)
+  strikeEnded(state, flight, false)
   for (const part of flight.parts) {
     const squadron = squadronOf(state, part.squadronId)
     if (!squadron) continue
@@ -525,10 +537,56 @@ function withDeck(world: World, taskForce: TaskForce): boolean {
   return taskForce.shipIds.some(id => classOf(world.data, id)?.aircraft.flightDeck !== undefined)
 }
 
+/** Aircraft on their way to be flown into ships see a force they pass within this far: as far as ships see aircraft by day (`direction.ts`). */
+const PASSES_NMI = 12
+/** They turn on one (`TURNS_ASIDE`) so many times as often once the patrol has been among them. */
+const HARRIED_DIVERT = 2
+
+const hasSpecial = (flight: Flight): boolean => flight.parts.some(part => part.special && part.count > 0)
+
+const UNARMED: ReadonlySet<ShipType> = new Set<ShipType>(['cargoShip', 'oiler', 'repairShip', 'seaplaneTender', 'tender', 'transport'])
+
+/**
+ * Whether a flight with aircraft to be flown into ships turns on a force it passes that is not its target: asked once for each. It is pickets and
+ * patrols that drew them so ("pickets or patrol vessels which lack fighter cover", COMINCH P-009, chapter III); merchantmen by themselves are passed by, but
+ * by a flight that fighters have been among, which takes "the nearest surface ship".
+ */
+function turnsOn(state: SimState, world: World, flight: Flight, taskForce: TaskForce, nmi: number): boolean {
+  if (nmi > PASSES_NMI || flight.passed?.some(each => each.taskForceId === taskForce.id)) return false
+  const crews = flight.parts.flatMap(part => (part.count > 0 ? squadronOf(state, part.squadronId)?.experience ?? [] : []))
+  const harried = flight.met?.levels.some(level => level.kind === 'crash' && level.harried) ?? false
+  if (!harried && taskForce.shipIds.every(id => UNARMED.has(classOf(world.data, id)?.type ?? 'cargoShip'))) {
+    flight.passed = [...(flight.passed ?? []), { taskForceId: taskForce.id, position: { ...taskForce.position } }]
+    return false
+  }
+  if (roll(state) < Math.min(...crews.map(crew => TURNS_ASIDE[crew])) * (harried ? HARRIED_DIVERT : 1)) {
+    flight.target = { taskForceId: taskForce.id, position: { ...taskForce.position } }
+    strikeMakesFor(state, world, flight, taskForce.id)
+    flight.waypoints = []
+    return true
+  }
+  flight.passed = [...(flight.passed ?? []), { taskForceId: taskForce.id, position: { ...taskForce.position } }]
+  return false
+}
+
+/** The first force such a flight comes on and turns on, on its way to a base. */
+function metOnTheWay(state: SimState, world: World, flight: Flight): void {
+  if (!hasSpecial(flight)) return
+  for (const taskForce of state.taskForces) {
+    if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) * 60 > PASSES_NMI) continue
+    if (turnsOn(state, world, flight, taskForce, distanceNmi(flight.position, taskForce.position))) return
+  }
+}
+
+/** Whether all that is left of a flight is to be flown into ships, and needs petrol one way only. One that carries a piloted bomb comes home. */
+function oneWay(state: SimState, world: World, flight: Flight): boolean {
+  return hasSpecial(flight) && flight.parts.every(part => part.count <= 0 || (part.special === true && world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.carries === undefined))
+}
+
 /**
  * The enemy force in sight that a strike makes for, if any: the nearest. One sent for carriers goes for the nearest it
  * can tell has them, or closes the nearest it can't yet tell of; one it can tell has none it notes, and passes by.
- * `told` is whether it is one to attack. A boat under water is not seen, nor a force under a rain squall.
+ * `told` is whether it is one to attack. One with aircraft to be flown into ships, on its way, keeps to its target but as `turnsOn` has it. A boat under water is not seen, nor a force under a rain squall.
  */
 function sighted(state: SimState, world: World, flight: Flight): { taskForce: TaskForce; told: boolean } | undefined {
   const sight = airSightNmi(state, flight.position)
@@ -536,11 +594,16 @@ function sighted(state: SimState, world: World, flight: Flight): { taskForce: Ta
   // Contact aircraft fly a sight out on either side and see as far again.
   const reach = sight * (flight.mission === 'strike' && practiceFor(state, world, flight.home).strike.contactAircraft > 0 ? 2 : 1)
   const choosy = flight.target?.carriers === true
+  const bound = flight.phase === 'outbound' && !flight.lastLook && flight.target?.taskForceId !== undefined && hasSpecial(flight)
   let best: { taskForce: TaskForce; nmi: number; told: boolean } | undefined
   for (const taskForce of state.taskForces) {
     if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) * 60 > reach) continue
     const nmi = distanceNmi(flight.position, taskForce.position)
     if (nmi > reach || (nmi > SQUALL_SIGHT_NMI && squallOver(state, state.time, taskForce.position))) continue
+    if (bound && taskForce.id !== flight.target?.taskForceId) {
+      if (turnsOn(state, world, flight, taskForce, nmi)) return { taskForce, told: true }
+      continue
+    }
     const told = !choosy || nmi <= tell
     if (choosy) {
       const passed = flight.passed?.find(each => each.taskForceId === taskForce.id)
@@ -562,7 +625,7 @@ function sighted(state: SimState, world: World, flight: Flight): { taskForce: Ta
  * A strike sent for carriers that has found none goes back for the first force it passed, if that lies near enough
  * and its fuel will take it there and home. True if it has.
  */
-function lastLook(state: SimState, flight: Flight, home: Position, fuelLeft: number): boolean {
+function lastLook(state: SimState, world: World, flight: Flight, home: Position, fuelLeft: number): boolean {
   const back = flight.passed?.[0]
   if (!back || flight.lastLook || !flight.armed) return false
   const nmi = distanceNmi(flight.position, back.position)
@@ -570,13 +633,15 @@ function lastLook(state: SimState, flight: Flight, home: Position, fuelLeft: num
   if (fuelLeft < ((nmi + distanceNmi(back.position, home)) / flight.knots) * 3600 + LAST_LOOK_RESERVE_SECONDS) return false
   flight.lastLook = true
   flight.target = { taskForceId: back.taskForceId, position: { ...back.position } }
+  strikeMakesFor(state, world, flight, back.taskForceId)
   flight.waypoints = []
   flight.phase = 'outbound'
   return true
 }
 
 /** Whether a flight has no more fuel than takes it home with some in hand. */
-function mustTurnHome(flight: Flight, home: Position, fuelLeft: number): boolean {
+function mustTurnHome(state: SimState, world: World, flight: Flight, home: Position, fuelLeft: number): boolean {
+  if (oneWay(state, world, flight)) return fuelLeft < RESERVE_SECONDS
   return fuelLeft < (flight.lastLook ? LAST_LOOK_RESERVE_SECONDS : RESERVE_SECONDS) + (distanceNmi(flight.position, home) / flight.knots) * 3600
 }
 
@@ -640,6 +705,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   if (count <= 0) {
     // None left, but their torpedoes are still running.
     if (torpedoesRunning(state, flight)) return
+    strikeEnded(state, flight, false)
     state.flights = state.flights.filter(candidate => candidate !== flight)
     return
   }
@@ -726,6 +792,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       if (info) flight.position = { ...info.position }
       if (state.time < (flight.phaseEnds ?? 0)) return
       if (flight.wave !== undefined && waitsForWave(state, flight)) return
+      meetOverField(state, world, flight)
+      if (flightCount(flight) <= 0) return
       flight.departed = { position: { ...flight.position }, time: state.time }
       if (flight.search) fanOut(state, flight, flight.position)
       else if (flight.transferTo && homeInfo(state, world, flight.transferTo)?.side !== flight.side) {
@@ -764,13 +832,14 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const found = flight.armed ? sighted(state, world, flight) : undefined
       if (found?.told) {
         flight.target = { taskForceId: found.taskForce.id, position: { ...found.taskForce.position }, ...(flight.target?.carriers && { carriers: true }) }
+        strikeMakesFor(state, world, flight, found.taskForce.id)
         flight.phase = 'outbound'
         flight.waypoints = []
         return
       }
       const next = flight.waypoints[0]
       const home = info?.position ?? flight.position
-      const short = mustTurnHome(flight, home, fuelLeft)
+      const short = mustTurnHome(state, world, flight, home, fuelLeft)
       if (found && !short) {
         // Something in sight it can't yet tell the ships of: it closes to see, and takes up its hunt again if there are no carriers.
         flight.hunted = (flight.hunted ?? 0) + (flight.knots * seconds) / 3600
@@ -778,7 +847,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         return
       }
       if (!next || short) {
-        if (lastLook(state, flight, home, fuelLeft)) return
+        if (lastLook(state, world, flight, home, fuelLeft)) return
         tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined), staff: flight.staff === true })
         flight.report = 'Found nothing and brought its bombs home.'
         turnHome(flight)
@@ -790,8 +859,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     }
     case 'outbound': {
       const home = info?.position ?? flight.position
-      if (mustTurnHome(flight, home, fuelLeft)) {
-        if (lastLook(state, flight, home, fuelLeft)) return
+      if (mustTurnHome(state, world, flight, home, fuelLeft)) {
+        if (lastLook(state, world, flight, home, fuelLeft)) return
         if (flight.armed) flight.report = 'Turned back short of fuel.'
         if (flight.shadowing) flight.shadowDone = true
         turnHome(flight)
@@ -823,11 +892,17 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         // Fighters sent to patrol over a force of their own side's: they make for where it is now.
         const over = state.taskForces.find(taskForce => taskForce.id === target.taskForceId && taskForce.side === flight.side)
         if (over) target.position = { ...over.position }
-        if (fly(flight, target.position, seconds)) flight.phase = 'onStation'
+        // Those that have come to stand over a field of the enemy's fight whatever patrol is over it already.
+        if (fly(flight, target.position, seconds)) {
+          if (target.baseId !== undefined) meetOverField(state, world, flight)
+          flight.phase = 'onStation'
+        }
         return
       }
       if (target.baseId !== undefined) {
         // Met by the base's fighters on the way in once it is seen coming; then in to attack (`strike.ts`).
+        metOnTheWay(state, world, flight)
+        if (flight.target !== target) return
         approach(state, world, flight, target.position)
         if (fly(flight, target.position, seconds) || distanceNmi(flight.position, target.position) < ATTACK_NMI) beginBaseAttack(state, world, flight, target.baseId, target.what ?? 'airfield')
         return
@@ -861,6 +936,11 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         } else if (!info) ditch(state, flight, 'lost with nowhere to land.')
         if (!info) return
       }
+      // Sent further than they had petrol to come back from, they come down in the sea on the way.
+      if (fuelLeft < 0 && oneWay(state, world, flight)) {
+        ditch(state, flight, 'lost on their way back, out of fuel.')
+        return
+      }
       if (fly(flight, info.position, seconds) || distanceNmi(flight.position, info.position) < 3) flight.phase = 'circling'
       return
     }
@@ -880,6 +960,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         if (fuelLeft < -DITCH_AFTER_SECONDS) ditch(state, flight, 'ditched out of fuel, waiting for the deck.')
         return
       }
+      if (flight.mission !== 'cap') meetOverField(state, world, flight)
       flight.phase = 'landing'
       flight.moved = 0
       return
@@ -899,6 +980,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count - crashed - wrecked} aircraft back${flight.report ? `. ${flight.report}` : '.'}${down}`, ...homeFields(flight.home), staff: flight.staff === true })
       lookHome(state, flight)
       if (flight.armed) drawTorpedoes(state, world, flight, true)
+      strikeEnded(state, flight, true)
       stand(state, flight, SERVICE_SECONDS)
       return
     }

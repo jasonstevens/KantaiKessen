@@ -1,6 +1,6 @@
 import type { SimTime } from './core/clock.ts'
 import { isUnnamed } from './data/ships.ts'
-import { type AfterAction, type EnemyAttacked, type EnemyMadeOut, type RaidReport, type StrikeReport, alight, oneEach } from './detect/afterAction.ts'
+import { type AfterAction, type EnemyAttacked, type EnemyMadeOut, type RaidReport, type StrikeReport, alight, hitsOn, oneEach } from './detect/afterAction.ts'
 import type { Message } from './detect/messages.ts'
 import { shipsById } from './logistics/fuel.ts'
 import type { SimState } from './state.ts'
@@ -58,6 +58,8 @@ export interface OwnHurt {
   shells: number
   bombs: number
   torpedoes: number
+  /** Aircraft flown into her on purpose. */
+  crashes?: number
   afire?: true
 }
 
@@ -94,10 +96,10 @@ const WORSE: readonly OwnHurt['how'][] = ['hit', 'crippled', 'lost']
 const dayThere = (time: SimTime, position: Position | undefined): number => Math.floor((time + ((position?.lon ?? 0) / 360) * SECONDS_A_DAY) / SECONDS_A_DAY)
 
 /** What a ship has in her of the enemy's. */
-function hitsIn(state: SimState, shipId: string): Pick<OwnHurt, 'afire' | 'bombs' | 'shells' | 'torpedoes'> {
+function hitsIn(state: SimState, shipId: string): Pick<OwnHurt, 'afire' | 'bombs' | 'crashes' | 'shells' | 'torpedoes'> {
   const ship = shipsById(state).get(shipId)
-  const { shellHits = 0, bombHits = 0, torpedoHits = 0, ownHits } = ship?.damage ?? {}
-  return { shells: shellHits - (ownHits?.shells ?? 0), bombs: bombHits, torpedoes: torpedoHits - (ownHits?.torpedoes ?? 0), ...(ship && !ship.sunk && alight(ship) && { afire: true }) }
+  const { crashes, ...hits } = ship?.damage ? hitsOn(ship.damage) : { bombs: 0, crashes: 0, shells: 0, torpedoes: 0 }
+  return { ...hits, ...(crashes > 0 && { crashes }), ...(ship && !ship.sunk && alight(ship) && { afire: true }) }
 }
 
 /** What the side was told of its own ships in an action: the worst of each. */

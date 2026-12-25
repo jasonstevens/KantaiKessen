@@ -17,6 +17,7 @@
     "count": 3
   },
   "torpedo": "ijn-45cm-type-91",
+  "loadedKg": 13015,
   "fixedGuns": [],
   "flexibleGuns": 5,
   "armour": true,
@@ -24,7 +25,8 @@
   "airCombat": 0,
   "sources": [
     "Wikipedia, \"Mitsubishi Ki-67\", revision 1367491096.",
-    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 554A (Peggy 1): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 554A (Peggy 1): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Wikipedia, \"Mitsubishi Ki-67\", revision 1367491096, gross weight."
   ],
-  "notes": "Radius: three-eighths of its range with its load (1,512)."
+  "notes": "Radius: three-eighths of its range with its load (1,512).  Weight fuelled and manned, without its bombs: 13,765 kg gross (Wikipedia) less its usual load."
 }

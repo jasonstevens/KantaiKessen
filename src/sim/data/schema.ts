@@ -96,6 +96,7 @@ export const AIRCRAFT_ROLES = [
   'floatplane',
   'flyingBoat',
   'levelBomber',
+  'pilotedBomb',
   'torpedoBomber',
 ] as const
 
@@ -123,6 +124,13 @@ export const aircraftSchema = z.strictObject({
   bombs: z.strictObject({ kg: z.number().positive(), count: z.number().int().positive() }).optional(),
   /** The torpedo it could carry in place of bombs. */
   torpedo: id.optional(),
+  /** The piloted bomb it carries under it and lets go: a `pilotedBomb` in aircraft/. */
+  carries: id.optional(),
+  /** The bomb hung on a fighter flown into ships (`air/special.ts`). */
+  specialBombKg: z.number().positive().optional(),
+  /** What it weighed fuelled and manned, without bombs or torpedo; and the petrol it left with. The simulation has a figure for those with none (`air/crash.ts`). */
+  loadedKg: z.number().positive().optional(),
+  fuelKg: z.number().min(0).optional(),
   fixedGuns: z.array(z.strictObject({ calibreMm: z.number().positive(), count: z.number().int().positive() })),
   /** Guns its crew could train: a bomber's defence. */
   flexibleGuns: z.number().int().min(0),
@@ -753,6 +761,49 @@ export const airPracticeSchema = z.strictObject({
   ...sourced,
 })
 
+/**
+ * How a navy flew special attack from a day (`doc/kamikaze-design.md`), once its side had come to it: a day's practice is the
+ * latest entry on or before it, else the earliest. A navy with none never comes to it.
+ */
+export const specialAttackSchema = z.strictObject({
+  navy,
+  from: date,
+  /** What was to be held at all costs: boxes on the chart, by name. A base inside any of them is inside the line. */
+  line: z.array(z.strictObject({ name: z.string().min(1), south: z.number(), north: z.number(), west: z.number(), east: z.number() })).min(1),
+  /** A flight: the most special aircraft in it, and the escorts sent with each. */
+  flight: z.strictObject({ attackers: z.number().int().min(1), escortsPerAttacker: z.number().min(0) }),
+  /** The heights flights go in at, in feet, and the share that go in high. */
+  approach: z.strictObject({ highFt: z.number().positive(), lowFt: z.number().positive(), highShare: z.number().min(0).max(1) }),
+  ...sourced,
+})
+
+/**
+ * What a navy did about special attack, by the days since its side's ships first met it. The entry in force is the one with
+ * the most days not over those gone; before it is met there is none.
+ */
+export const specialDefenceSchema = z.strictObject({
+  navy,
+  /** Days since its ships were first struck that this comes into force. */
+  afterDays: z.number().int().min(0),
+  /** Fighters over the ships: the least share of those ready, their height in feet, and the share of them kept low. */
+  patrol: z.strictObject({ share: z.number().min(0).max(1), capFt: z.number().positive(), lowShare: z.number().min(0).max(1) }),
+  /** Destroyers on picket: with a carrier force, and round a landing. */
+  pickets: z.strictObject({
+    force: z.strictObject({ ships: z.number().int().min(1), nmi: z.number().positive() }).optional(),
+    landing: z.strictObject({ stations: z.number().int().min(1), ships: z.number().int().min(1), nmi: z.number().positive() }).optional(),
+  }).optional(),
+  /** Its carriers go with every landing his aircraft reach, and stay by it until there are fighters ashore to take it over. */
+  carriersStay: z.boolean().optional(),
+  /** Fighters kept over the enemy's airfields by day: the share of those not on patrol. */
+  blanket: z.strictObject({ share: z.number().min(0).max(1) }).optional(),
+  /** What its ships' guns have come to, in rounds to stop one aircraft by calibre (`crash.ts`); the heavy ones' with proximity fuzes, and the share fired so. */
+  gunnery: z.strictObject({
+    proximity: z.strictObject({ rounds: z.number().positive(), share: z.number().min(0).max(1) }),
+    rounds: z.strictObject({ close: z.number().positive(), heavy: z.number().positive(), machineGun: z.number().positive(), medium: z.number().positive(), threeInch: z.number().positive() }),
+  }).optional(),
+  ...sourced,
+})
+
 /** How a base's gun was emplaced. One per line, in name order. */
 export const EMPLACEMENTS = [
   /** Under concrete or rock, firing through an embrasure: a cave gun, a casemated battery. */
@@ -1094,6 +1145,7 @@ const scenarioAirGroup = z.strictObject({
 /** One per line, in name order. */
 export const CRAFT_KINDS = [
   'barge',
+  'explosiveMotorBoat',
   'landingCraft',
   'landingShip',
   'minesweeper',
@@ -1114,6 +1166,8 @@ export const craftSchema = z.strictObject({
   guns: z.array(z.strictObject({ gun: id, barrels: z.number().int().positive() })),
   torpedoes: z.strictObject({ torpedo: id, tubes: z.number().int().positive() }).optional(),
   depthCharges: z.number().int().positive().optional(),
+  /** The charge an explosive boat carries in her bow. */
+  chargeKg: z.number().positive().optional(),
   sonar: z.boolean().optional(),
   /** What one craft lands or carries. */
   carries: z.strictObject({ troops: z.number().int().positive().optional(), cargoTons: z.number().positive().optional() }).optional(),
@@ -1149,6 +1203,8 @@ export const airUnitSchema = z.strictObject({
    * or other air units. Their aircraft are not counted twice (`air/arrivals.ts`).
    */
   formedFrom: z.array(z.string().min(1)).min(1).optional(),
+  /** Formed for special attack: it comes on its day, or once its side has authorised that if later. */
+  special: z.literal(true).optional(),
   ...sourced,
 })
 
@@ -1339,6 +1395,8 @@ export type PatrolArea = z.infer<typeof patrolAreaSchema>
 export type SubmarinePractice = z.infer<typeof submarinePracticeSchema>
 export type CarrierPractice = z.infer<typeof carrierPracticeSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
+export type SpecialAttackPractice = z.infer<typeof specialAttackSchema>
+export type SpecialDefence = z.infer<typeof specialDefenceSchema>
 export type SurrenderPractice = z.infer<typeof surrenderPracticeSchema>
 export type Navy = (typeof NAVIES)[number]
 export type ShipType = (typeof SHIP_TYPES)[number]
@@ -1370,6 +1428,8 @@ export interface GameData {
   sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
   shippingPractice: Record<string, ShippingPractice>
+  specialAttack: Record<string, SpecialAttackPractice>
+  specialDefence: Record<string, SpecialDefence>
   submarinePractice: Record<string, SubmarinePractice>
   surrenderPractice: Record<string, SurrenderPractice>
   torpedoes: Record<string, Torpedo>
@@ -1405,6 +1465,8 @@ export const DATA_KINDS = {
   sensors: sensorSchema,
   ships: shipSchema,
   shippingPractice: shippingPracticeSchema,
+  specialAttack: specialAttackSchema,
+  specialDefence: specialDefenceSchema,
   submarinePractice: submarinePracticeSchema,
   surrenderPractice: surrenderPracticeSchema,
   torpedoes: torpedoSchema,

@@ -1,4 +1,4 @@
-import type { AttackView, MeetingView, SectionView } from '../../sim/air/strikeView.ts'
+import type { AttackView, CrashFate, MeetingView, SectionView } from '../../sim/air/strikeView.ts'
 import type { FlightView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../../sim/world/geometry.ts'
 import type { ChartName } from './battle.ts'
@@ -26,11 +26,15 @@ const BURST_SECONDS = 45
 const SMOKE_SECONDS = 150
 /** Aircraft wrecked on the ground burn this long. */
 export const BURNING_SECONDS = 600
+/** What became of an aircraft flown into a ship stays marked this long: enough to see a whole raid's at once. */
+export const FATE_SECONDS = 300
 /** An aircraft shot down falls for this long. */
 const FALL_SECONDS = 25
 
 /** How each kind of run is drawn: where it begins, how far out the aircraft are when they let go, how long it takes. */
 const RUNS = {
+  // Down and into her from a mile and a half out: none pull away.
+  crash: { startNmi: 1.5, releaseNmi: 0, seconds: 40 },
   // From the point where they tip over, about a mile and a half out, straight down onto her: at sea, for as long as the model has them in it.
   dive: { startNmi: 1.5, releaseNmi: 0.15, seconds: 45 },
   // In at wave height from two miles, dropping at under half a mile; their torpedoes are the war's own (`battle.ts`).
@@ -53,6 +57,8 @@ export type StrikeFigure =
   /** Aircraft circling a place: taking off and forming up, escorts over a target, a dogfight. */
   | { kind: 'orbit'; centre: Position; radiusNmi: number; count: number; angle: number; own: boolean; /** A patrol over its force: drawn only close in, with its height by it, one kept low as a smaller ring inside. */ patrol?: { label: string } }
   | { kind: 'plane'; position: Position; heading: number; own: boolean }
+  /** What became of an aircraft flown into a ship: its way in, and the mark and words where it ended. */
+  | { kind: 'fate'; fate: CrashFate; from: Position; position: Position; own: boolean }
   | { kind: 'falling'; position: Position; heading: number; age: number; own: boolean }
   | { kind: 'track'; points: Position[]; own: boolean; dashed: boolean }
   | { kind: 'flak'; position: Position; age: number; heavy: boolean }
@@ -129,6 +135,7 @@ function run(figures: StrikeFigure[], section: SectionView, centre: Position, no
   const target = berth ?? (spread > 0 ? destination(aim, scatter(seed + 5) * 360, spread * Math.sqrt(scatter(seed + 6))) : aim)
   // At a ship under way, from when it settled on her: her turning turns its line with her.
   const begins = section.began ?? section.at - shape.seconds
+  if (section.fate && now >= section.at && now <= section.at + FATE_SECONDS) figures.push(fateFigure(section, section.fate, target, ownStrike, seed))
   const lets = section.at
   if (now < begins || now > section.at + (ground === 'land' ? BURNING_SECONDS : SMOKE_SECONDS)) return
   const known = section.position !== undefined && now >= section.at
@@ -139,7 +146,7 @@ function run(figures: StrikeFigure[], section: SectionView, centre: Position, no
   /** Where the section is at a moment of its run: in from where it begins to where it lets go, then away past her. */
   const where = (time: number): Position => (time < lets ? interpolateNmi(start, release, (time - begins) / (lets - begins)) : destination(release, inbound, Math.min(1, (time - lets) / 40) * 1.2))
   const left = section.count - downed
-  if (now < section.at + 30) {
+  if (now < section.at + (section.kind === 'crash' ? 0 : 30)) {
     const at = where(now)
     for (let plane = 0; plane < Math.max(0, left); plane++) figures.push({ kind: 'plane', position: destination(at, inbound + 90, (plane - (left - 1) / 2) * 0.12), heading: inbound, own: ownStrike })
     const bursts = known ? Math.max(1, Math.min(24, Math.round((section.fire ?? 0) / 5))) : 4
@@ -183,6 +190,15 @@ function run(figures: StrikeFigure[], section: SectionView, centre: Position, no
   if (now - section.at <= BURST_SECONDS) {
     for (let each = 0; each < wide; each++) figures.push({ kind: 'splash', position: destination(target, scatter(seed + 70 + each) * 360, 0.08 + scatter(seed + 80 + each) * 0.25), age: (now - section.at) / BURST_SECONDS })
   }
+}
+
+const YARDS_A_NMI = 2025.4
+
+/** Where one ended: on her, by her side, or short of her where her guns stopped it. */
+function fateFigure(section: SectionView, fate: CrashFate, target: Position, own: boolean, seed: number): StrikeFigure {
+  // How far off it was stopped where that is known; one that fell clear is drawn a little beyond her side.
+  const off = fate === 'struck' ? 0 : fate === 'close' ? 0.04 : fate === 'clear' ? 0.12 : section.stoppedYards !== undefined ? section.stoppedYards / YARDS_A_NMI : 0.3 + scatter(seed + 40) * 0.2
+  return { kind: 'fate', fate, from: destination(target, section.from, RUNS.crash.startNmi), position: destination(target, section.from, Math.min(off, RUNS.crash.startNmi)), own }
 }
 
 /** A point part of the way along a short line. */
@@ -291,6 +307,7 @@ const COLOURS = {
   halo: 'rgba(12, 36, 54, 0.85)',
   flakHeavy: 'rgba(38, 38, 42, ',
   flakLight: 'rgba(255, 214, 120, ',
+  fates: { clear: '#a3acb3', close: '#e3b64a', down: '#a3acb3', struck: '#ff8f7a' } satisfies Record<CrashFate, string>,
   splash: 'rgba(235, 248, 255, ',
   hit: 'rgba(255, 170, 60, ',
   smoke: 'rgba(60, 56, 54, ',
@@ -322,6 +339,70 @@ function plane(context: CanvasRenderingContext2D, x: number, y: number, angle: n
   context.restore()
 }
 
+/** The words beside each mark, for the side attacked and for the side that flew them, which has only what its crews believe. */
+const FATE_WORDS: Record<CrashFate, { ours: string; theirs: string }> = {
+  clear: { ours: 'missed', theirs: 'missed' },
+  close: { ours: 'fell close aboard', theirs: 'fell close aboard' },
+  down: { ours: 'shot down', theirs: 'shot down' },
+  struck: { ours: 'claimed to have struck', theirs: 'struck her' },
+}
+
+/** Words this near each other would be written over each other, in pixels: along the line, and from line to line. */
+const WORDS_APART = { x: 130, y: 14 }
+
+/** The first line at a height or below it that is clear of the words already written. */
+export function clearLine(written: readonly { x: number; y: number }[], x: number, y: number): number {
+  for (const each of [...written].sort((one, other) => one.y - other.y)) if (Math.abs(each.x - x) < WORDS_APART.x && Math.abs(each.y - y) < WORDS_APART.y) y = each.y + WORDS_APART.y
+  return y
+}
+
+/** A mark for one aircraft flown into a ship: a ring where it fell close aboard, a cross where it was lost clear of her, both where it struck her. Its words go below those already written there. */
+function drawFate(context: CanvasRenderingContext2D, view: ChartView, figure: Extract<StrikeFigure, { kind: 'fate' }>, written: { x: number; y: number }[]): void {
+  const at = project(view, figure.position)
+  const from = project(view, figure.from)
+  if (!at) return
+  if (from) {
+    context.beginPath()
+    context.moveTo(from.x, from.y)
+    context.lineTo(at.x, at.y)
+    context.setLineDash([5, 4])
+    context.lineWidth = 1.4
+    context.strokeStyle = figure.own ? 'rgba(255, 255, 255, 0.55)' : 'rgba(255, 143, 122, 0.8)'
+    context.stroke()
+    context.setLineDash([])
+  }
+  const { fate } = figure
+  context.beginPath()
+  if (fate === 'close' || fate === 'struck') context.arc(at.x, at.y, 8, 0, Math.PI * 2)
+  if (fate !== 'close') {
+    context.moveTo(at.x - 6, at.y - 6)
+    context.lineTo(at.x + 6, at.y + 6)
+    context.moveTo(at.x + 6, at.y - 6)
+    context.lineTo(at.x - 6, at.y + 6)
+  }
+  context.lineWidth = 4.5
+  context.strokeStyle = COLOURS.halo
+  context.stroke()
+  context.lineWidth = 2.2
+  context.strokeStyle = COLOURS.fates[fate]
+  context.stroke()
+  // Away from her, on the side it came in from.
+  const right = from !== undefined && from.x > at.x
+  context.font = '12px system-ui, sans-serif'
+  context.textAlign = right ? 'left' : 'right'
+  context.lineWidth = 3
+  context.lineJoin = 'round'
+  context.strokeStyle = COLOURS.halo
+  context.fillStyle = '#e9ecee'
+  const words = FATE_WORDS[fate][figure.own ? 'ours' : 'theirs']
+  const x = at.x + (right ? 12 : -12)
+  const y = clearLine(written, x, at.y + 18)
+  written.push({ x, y })
+  context.strokeText(words, x, y)
+  context.fillText(words, x, y)
+  context.textAlign = 'left'
+}
+
 /** Draws the figures, and names its formations among the chart's other names. */
 export function drawStrikeFigures(context: CanvasRenderingContext2D, view: ChartView, figures: readonly StrikeFigure[], names: ChartName[]): void {
   const perNmi = view.camera.scale / 60
@@ -341,9 +422,13 @@ export function drawStrikeFigures(context: CanvasRenderingContext2D, view: Chart
     context.stroke()
     context.setLineDash([])
   }
+  const written: { x: number; y: number }[] = []
   for (const figure of figures) {
     switch (figure.kind) {
       case 'track':
+        break
+      case 'fate':
+        if (detail) drawFate(context, view, figure, written)
         break
       case 'burning': {
         const at = project(view, figure.position)

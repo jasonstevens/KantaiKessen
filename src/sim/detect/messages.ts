@@ -68,6 +68,7 @@ export const MESSAGE_KINDS = [
   'shortOfFuel',
   'signalsIntelligence',
   'shoreFire',
+  'specialAttackProposed',
   'squadronReequipped',
   'staffOrder',
   'storesLow',
@@ -100,6 +101,8 @@ export const SPLIT_KINDS = {
   contactRegained: 'contactSighted',
   /** The enemy's men going ashore at a base of the side's. */
   enemyLanding: 'landingBegun',
+  /** Aircraft flown at the side's ships on purpose, for the first time in the war (`air/special.ts`). */
+  firstSpecialAttack: 'airAttack',
   /** A large enemy force: new, first made out as one, or found again after a day or more. */
   largeForceSighted: 'contactSighted',
   /** A cruiser or larger. */
@@ -171,7 +174,12 @@ export interface Message {
   proposal?: { withId?: number; fromBase?: string; name: string; at: Position }
 }
 
-/** A side's log keeps this many messages; older ones go. */
+/** Whether a message asks the player something they have not yet answered: the special attack the staff proposed (`air/special.ts`). */
+function awaitsAnswer(state: SimState, message: Message): boolean {
+  return message.kind === 'specialAttackProposed' && state.special?.proposed === message.time && state.special.askAgain === undefined && state.special.authorised === undefined
+}
+
+/** A side's log keeps this many messages; older ones go, but one that awaits an answer stays until it has it. */
 const LOG_LENGTH = 400
 /** And this many of the daily word of the fights ashore, kept apart so that they push nothing else out: the staffs read the log. */
 const FIGHTS_LENGTH = 60
@@ -214,7 +222,7 @@ export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>, fac
   const daily = message.kind === 'fightAshore'
   const own = state.messages.filter(candidate => candidate.side === message.side && (candidate.kind === 'fightAshore') === daily)
   if (own.length > (daily ? FIGHTS_LENGTH : LOG_LENGTH)) {
-    const drop = own[0] as Message
+    const drop = own.find(candidate => !awaitsAnswer(state, candidate)) ?? (own[0] as Message)
     state.messages.splice(state.messages.indexOf(drop), 1)
   }
   return told

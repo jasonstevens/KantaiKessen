@@ -83,12 +83,12 @@ export function strikersFor(contact: Contact, worthOf: Record<ShipType, number>,
   return Math.ceil(needed * (byCarrier ? CARRIER_SENDS : 1))
 }
 
-/** The bombers of a side already ordered at a force and not yet in on it. */
+/** The bombers of a side, and the aircraft it means to fly into ships, already ordered at a force and not yet in on it. */
 export function strikersSent(state: SimState, world: World, side: Side, taskForceId: number): number {
   let sent = 0
   for (const flight of state.flights) {
     if (flight.side !== side || flight.mission !== 'strike' || !flight.armed || flight.attack || flight.phase === 'returning' || flight.target?.taskForceId !== taskForceId) continue
-    for (const part of flight.parts) if (world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role !== 'fighter') sent += part.count
+    for (const part of flight.parts) if (part.special || world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role !== 'fighter') sent += part.count
   }
   return sent
 }

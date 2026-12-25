@@ -3,6 +3,13 @@
   "class": "portland",
   "navy": "unitedStates",
   "commissioned": "1933-02-23",
+  "refits": [
+    {
+      "class": "portland-1944",
+      "from": "1944-07-01",
+      "days": 45
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -34,7 +41,8 @@
     "Wikipedia, \"USS Portland (CA-33)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Portland\" (CA-33), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
     "Navypedia, https://www.navypedia.org/ships/usa/us_cr_portland.htm (read through the Internet Archive, 22 December 2026).",
-    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"The Battle of Guadalcanal\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Guadalcanal/USN-CN-Guadalcanal-1.html (read 22 December 2026)."
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"The Battle of Guadalcanal\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Guadalcanal/USN-CN-Guadalcanal-1.html (read 22 December 2026).",
+    "Her refit: the sources and rule of the class file portland-1944.json."
   ],
   "notes": "Navypedia: SC, Mark 3 and Mark 4 early in 1942, for which 1 March stands; SG, and SK for SC, in May 1943. She was one of the five ships with SG in the night action of 12-13 November 1942 (ONI Combat Narrative), so it is dated to the first of those days, the first it is on record."
 }

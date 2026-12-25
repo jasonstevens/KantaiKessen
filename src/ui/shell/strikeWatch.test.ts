@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AttackView } from '../../sim/air/strikeView.ts'
+import type { AttackView, CrashFate } from '../../sim/air/strikeView.ts'
 import type { FlightView, RaidView, SideView } from '../../sim/view.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { CLOSE_RATE, WATCH_RATE, type WatchStage, atStage, stageOf, watchedStrike } from './strikeWatch.ts'
@@ -25,7 +25,7 @@ const flight = (overrides: Partial<FlightView>): FlightView => ({
 })
 
 const MIDWAY: Position = { lat: 28.2, lon: -177.37 }
-const sideView = (flights: FlightView[], raids: RaidView[] = []): SideView => ({ side: 'allies', time: 1000, flights, raids, taskForces: [], bases: [{ id: 'midway', name: 'Midway', side: 'allies', position: MIDWAY }, { id: 'wake', name: 'Wake', side: 'japan', position: { lat: 19.3, lon: 166.6 } }] }) as unknown as SideView
+const sideView = (flights: FlightView[], raids: RaidView[] = []): SideView => ({ side: 'allies', time: 1000, flights, raids, taskForces: [], war: {}, bases: [{ id: 'midway', name: 'Midway', side: 'allies', position: MIDWAY }, { id: 'wake', name: 'Wake', side: 'japan', position: { lat: 19.3, lon: 166.6 } }] }) as unknown as SideView
 
 describe('watching a strike', () => {
   it('follows it out, comes in close as it nears its target, and is done once its attack is over', () => {
@@ -48,6 +48,30 @@ describe('watching a strike', () => {
       expect(speed('close')).toBe(Math.min(compression, CLOSE_RATE))
       expect(speed('done')).toBe(Math.min(compression, WATCH_RATE))
     }
+  })
+})
+
+describe('watching aircraft flown into ships', () => {
+  const crash = (id: number, fate?: CrashFate): AttackView['sections'][number] => ({ id, kind: 'crash', count: 1, at: 1000, from: 90, ...(fate && { position: FORCE, fate }) })
+  const attack = (...sections: AttackView['sections']): AttackView => ({ began: 900, approach: 90, taskForceId: 4, sections })
+  const raid = (sections: AttackView['sections']): RaidView => ({ id: 3, position: FORCE, heading: 270, aircraft: 9, knots: 200, levels: [{ altitudeFt: 23000, aircraft: 9, kind: 'high', attack: 'crash' }], attack: attack(...sections) })
+  const view = (sections: AttackView['sections'], met = false): SideView => ({ ...sideView([], [raid(sections)]), taskForces: [{ id: 4, name: 'Taffy 3', position: FORCE }], war: met ? { special: { met: {} } } : {} }) as unknown as SideView
+
+  it('counts what became of each', () => {
+    const strike = watchedStrike(view([crash(0, 'struck'), crash(1, 'close'), crash(2, 'down'), crash(3), crash(4)]), { kind: 'raid', id: 3 })!
+    expect(strike.title).toBe('Raid on Taffy 3, 9 aircraft')
+    expect(strike.status).toBe('3 of 5 in: 1 struck, 1 close aboard, 1 shot down')
+    expect(strike.heights).toMatch(/^Kamikazes at 23,000 ft/)
+  })
+
+  it('does not say what they are for before the first has gone in, unless the side has met it before', () => {
+    expect(watchedStrike(view([crash(0)]), { kind: 'raid', id: 3 })!.heights).toMatch(/^Aircraft at 23,000 ft/)
+    expect(watchedStrike(view([crash(0)], true), { kind: 'raid', id: 3 })!.heights).toMatch(/^Kamikazes/)
+  })
+
+  it('has for the side that flew them only what its crews believe', () => {
+    const own = watchedStrike({ ...sideView([flight({ phase: 'attacking', attack: attack(crash(0, 'struck'), crash(1, 'down'), crash(2)) })]), war: {} } as unknown as SideView, { kind: 'flight', id: 7 })!
+    expect(own.status).toBe('2 of 3 in: 1 claimed to have struck, 1 shot down')
   })
 })
 

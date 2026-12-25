@@ -5,6 +5,7 @@ import { openFields } from '../land/fields.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfAirArrivals } from './arrivals.ts'
+import { emptyLedger } from './special.ts'
 
 const world = loadWorld()
 const { data } = world
@@ -37,6 +38,8 @@ describe('air units that arrive', () => {
     const state = warOn('1941-12-08')
     // VMSB-231 left the Lexington that December, long before it came to Guadalcanal.
     state.squadrons = state.squadrons.filter(each => each.name !== 'VMSB-231')
+    // Those formed for special attack come only where it is authorised.
+    state.special = { authorised: state.time, asked: [], struck: {}, flights: {}, prey: {}, ledger: emptyLedger() }
     const units = Object.entries(data.airUnits).sort((a, b) => a[1].from.localeCompare(b[1].from))
     for (const [id, unit] of units) {
       asOn(state, unit.from)

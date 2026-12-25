@@ -161,6 +161,7 @@ function wordsOf(given: MessageView, groups: number): string {
     case 'shortOfFuel': return `${message.taskForceName}: ${message.detail ?? 'not enough fuel to get there.'}`
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'
     case 'shoreFire': return `${message.taskForceName ? `${message.taskForceName} at ` : ''}${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'specialAttackProposed': return message.detail ?? 'The staff proposes kamikaze attacks.'
     case 'squadronReequipped': return `${home}: ${message.detail}`
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
     case 'stormDamage': return `Storm damage: ${message.detail ?? 'a ship has been damaged by the weather.'}`
@@ -244,6 +245,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   shortOfFuel: 'movement',
   signalsIntelligence: 'contacts',
   shoreFire: 'engagement',
+  specialAttackProposed: 'air',
   squadronReequipped: 'air',
   staffOrder: 'movement',
   storesLow: 'bases',
@@ -303,6 +305,7 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   enemyLanding: 'Enemy landing',
   enemyShipSunk: 'Enemy ship sunk',
   fightAshore: 'The day ashore',
+  firstSpecialAttack: 'First kamikaze attack',
   flightLost: 'Aircraft lost',
   flightOperations: 'Into the wind for flight operations',
   flotillaAttacked: 'Small craft in action',
@@ -338,6 +341,7 @@ export const KIND_LABELS: Record<AlertKind, string> = {
   shortOfFuel: 'Task force short of fuel',
   signalsIntelligence: 'Signals intelligence',
   shoreFire: 'Coast guns firing',
+  specialAttackProposed: 'Kamikaze attacks proposed',
   squadronReequipped: 'Squadron re-equipped',
   staffOrder: 'Order from the staff',
   storesLow: 'Stores low',
@@ -417,6 +421,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   shortOfFuel: 'notable',
   signalsIntelligence: 'notable',
   shoreFire: 'urgent',
+  specialAttackProposed: 'notable',
   squadronReequipped: 'routine',
   staffOrder: 'routine',
   storesLow: 'notable',

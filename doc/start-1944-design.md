@@ -686,7 +686,7 @@ What follows:
   Japanese losses in seven months.
 - **The Allies are scored against a history that lost almost nothing in the first four months** (3.5 points). An
   Allied player who loses one fleet carrier in June is 10 points down at once.
-- **Eighteen of the sixty Allied ships, 22.3 of the 51.4 points, went to special attack** by the fates' own words
+- **Eighteen of the sixty Allied ships, 22.3 of the 51.4 points, went to kamikaze attacks** by the fates' own words
   in the data. Without kamikazes built the Allies can be expected to finish that much ahead for nothing (12.1).
 - **Three faults in the ledger this start exposes.** Hiyo is not in it (10 points Japan lost in history and
   cannot be scored for). Chitose and Chiyoda are scored as seaplane carriers, 2.5 points each and not 7, because
@@ -729,7 +729,7 @@ Where a rule here and a rule there differ, theirs wins in their own subject; thi
 | --- | --- | --- |
 | Theatre staff (`staff-build`) | Forces' `troops`, `merchants`, `suppliesTons`, `mission`, `ashore` are its shapes, used as they are. `landed` (4.4) changes the day its staff counts from. With 958 American ships it will run far more forces than it has been measured with. | The staff design, except that `landed` is asked of it here. |
 | Bases (`bases-build`) | Ports by date (4.9) and opening stocks (4.5) touch what it owns. It already opens a field part built. Its `amphibious` craft carry the landing. Fields and guns are dated in its data and need nothing. | The bases design. |
-| Kamikazes (`doc/kamikaze-design.md`) | Its test for special attack looks back 180 days at aircraft sent against ships and lost (`strikeDays`), and at how many squadrons are of new crews. A war opening in 1944 has no half year behind it, and the design says so (its section 11). The scenario must seed it: `scenario.json` may carry history's `strikeDays` for the half year before, in the shape that design gives the state. The figures are to research. Its third test (the enemy ashore inside Japan's last line) cannot be met at the Marianas, so no seed can bring it early. | The kamikaze design. |
+| Kamikazes (`doc/kamikaze-design.md`) | Its test for kamikaze attacks looks back 180 days at aircraft sent against ships and lost (`strikeDays`), and at how many squadrons are of new crews. A war opening in 1944 has no half year behind it, and the design says so (its section 11). The scenario must seed it: `scenario.json` may carry history's `strikeDays` for the half year before, in the shape that design gives the state. The figures are to research. Its third test (the enemy ashore inside Japan's last line) cannot be met at the Marianas, so no seed can bring it early. | The kamikaze design. |
 | Submarines (`doc/submarine-design.md`) | Boats the scenario opens at sea need `patrolFrom`, and by that design a home and a task. Its score of Japan's tonnage against history by year needs the tonnage afloat at the opening (3.7). Tenders' places on the day are asked of the scenario. | The submarine design. |
 | Intelligence (`doc/intelligence-design.md`) | What each side reads is by date in its data, so June 1944 is served if its entries reach it. Nothing is asked of the scenario. | The intelligence design. |
 | Mines (`doc/mines-design.md`) | Fields laid before a scenario opens are made at the opening. Nothing is asked. It notes a late start would let its second stage be played. | The mines design. |
@@ -789,7 +789,7 @@ Nothing was run for this design. When step 2 is in, and again at 3 and 4, with `
 | Oil and stores at Majuro and Eniwetok, and the days Task Force 58 spends away from the front | It did not go back to Pearl Harbor (memory) | Call 5. |
 | The war with Japan's fleet kept in port | | Call 3. |
 | Men left at Rabaul and Truk at the end | Both held out to the surrender (memory) | 4.5. |
-| The day special attack comes, once built | 19 to 25 October 1944 (`doc/kamikaze-design.md`) | The seed (8). |
+| The day kamikaze attacks come, once built | 19 to 25 October 1944 (`doc/kamikaze-design.md`) | The seed (8). |
 | Japan's merchant tonnage sunk in 1944 from June | 4.1 million tons in the whole year (3.7) | The submarine war from a late start. |
 | The result over the seeds, each side played by its staff | A draw is the aim | Thresholds (call 3). |
 

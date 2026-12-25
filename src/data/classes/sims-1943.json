@@ -1,0 +1,116 @@
+{
+  "name": "Sims (1943)",
+  "navy": "unitedStates",
+  "type": "destroyer",
+  "asOf": "1943-07-01",
+  "displacement": {
+    "standardTons": 1570,
+    "fullLoadTons": 2293
+  },
+  "dimensions": {
+    "lengthM": 106.15,
+    "beamM": 10.97,
+    "depthM": 6.05,
+    "draughtM": 3.91
+  },
+  "machinery": {
+    "shaftHorsepower": 50000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 525,
+    "enduranceNmi": 6500,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "2",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "4",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "5",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 192,
+  "sources": [
+    "Wikipedia, \"Sims-class destroyer\", revision 1377045136 (read 24 December 2026): two twin 40 mm and four 20 mm within 18 months of Pearl Harbor. Mustin, Morris and Russell had four twins, and no tubes, in 1945.",
+    "Wikipedia, \"Sims-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered.",
+    "US Navy, \"U.S.S. Hughes DD-410, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/dd410bogp1945 (read 23 December 2026): 19 ft 10 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
+  ],
+  "notes": "The class \"sims\" as her light guns were by the middle and last years of the war; each ship comes to it by a minor refit dated on her ship file. No. 3 mount was landed for them. The fits of 1945 are not in the data. The day is judged (UNSURE): no source opened dates each ship's refit, so all open on the same day by rule, for the first stay at a yard after it, and take 30 days, as the first Fletchers' do. Everything else is as \"sims\", with its sources and caveats: With eight tubes on the centreline, as altered in 1941 from the twelve of their design. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

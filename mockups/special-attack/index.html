@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kamikaze attacks: mockups</title>
+    <link rel="stylesheet" href="../../src/ui/app.css" />
+    <style>
+      html, body { height: auto; overflow: auto; }
+      main { max-width: 900px; margin: 0 auto; padding: 28px 20px 80px; font-size: 14.5px; line-height: 1.5; }
+      h2 { margin-top: 34px; }
+      .box { width: 380px; padding: 6px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+      .line { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+      .line > span { flex: 1; }
+      .line .hint { display: block; margin: 0; }
+      .line button { flex: none; width: 92px; }
+      .line button:disabled, .line.dim > span { opacity: 0.55; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kamikaze attacks: mockups</h1>
+      <p>For step 7 of <code>doc/kamikaze-design.md</code> (4.13). Each page is the game's own page and stylesheet with what is proposed drawn in; nothing in them works, the figures are made up, and it has since been built (<code>doc/interface.md</code>, "Kamikaze attacks"). The words were changed to "kamikaze" on 25 December 2026, after the pages were approved. They are laid out for 1440 by 900.</p>
+      <ol>
+        <li><a href="1-proposal.html">The proposal, as an alert</a> (<a href="1-proposal-flat.html">flat chart</a>). It pauses, gives the three reasons with their figures, and can't be dismissed unanswered; the clock goes on at the answer. "Refuse" and "Authorise" are one size.</li>
+        <li><a href="2-air-operations.html">Air operations</a>, with the line "Kamikaze attacks" under the patrol's.</li>
+        <li><a href="3-ordering-a-strike.html">Ordering a strike</a>: a second count, "Kamikaze", beside each squadron's, and "High" or "Low" for the flight.</li>
+        <li><a href="4-strike-watch.html">The strike watch and the alert</a> (<a href="4-strike-watch-flat.html">flat chart</a>), as the Allies see them: a mark for each aircraft that went in, and what became of it.</li>
+        <li><a href="5-war-summary.html">The war beside history</a> (<a href="5-war-summary-flat.html">flat chart</a>): four plain counts.</li>
+      </ol>
+      <h2>The line in Air operations, as it stands at each time</h2>
+      <p>Its room is kept from the war's first day, and the button is one width whatever it says.</p>
+      <div class="box">
+        <div class="line dim"><span>Kamikaze attacks<span class="hint">Not proposed</span></span><button type="button" disabled>Authorise</button></div>
+        <div class="line"><span>Kamikaze attacks<span class="hint">Proposed 20 October 1944</span></span><button type="button">Authorise</button></div>
+        <div class="line"><span>Kamikaze attacks<span class="hint">Refused 20 October 1944</span></span><button type="button">Authorise</button></div>
+        <div class="line"><span>Kamikaze attacks<span class="hint">Authorised 20 October 1944</span></span><button type="button">Withdraw</button></div>
+      </div>
+      <h2>What was asked</h2>
+      <ul>
+        <li>Whether the proposal is an alert, as here, or a dialog across the page.</li>
+        <li>Whether the marks on the chart carry words, or only their shapes with the words in the strip above.</li>
+        <li>Whether the counts belong in "War" from the first attack, as here, or only once the war is over.</li>
+      </ul>
+    </main>
+  </body>
+</html>

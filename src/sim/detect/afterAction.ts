@@ -1,7 +1,7 @@
 import type { Home } from '../air/types.ts'
 import type { SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
-import type { ShipState } from '../state.ts'
+import type { ShipDamage, ShipState } from '../state.ts'
 import type { Estimate } from './messages.ts'
 
 /**
@@ -22,6 +22,8 @@ export interface EnemyAttacked {
   shipId?: string
   /** The hits believed to have been made on her. */
   bombs: number
+  /** Aircraft of the side's believed flown into her. */
+  crashes?: number
   shells: number
   torpedoes: number
   /** How many ships fired on her and saw it. */
@@ -45,7 +47,10 @@ export interface StrikeReport {
   time: SimTime
   from: Home
   aircraft: number
+  /** But for those flown into ships. */
   lost: number
+  /** Those sent to be flown into ships that went in, and whether nobody came back to tell of it. */
+  special?: { wentIn: number; silent?: true }
   attacked: EnemyAttacked[]
 }
 
@@ -57,7 +62,9 @@ export interface RaidReport {
   /** Fighters of the side's that met it, and those of them lost. */
   met: number
   fightersLost: number
-  hits: { shipId: string; bombs: number; torpedoes: number }[]
+  /** Kamikazes among them, once the side knows of such attacks. */
+  special?: number
+  hits: { shipId: string; bombs: number; torpedoes: number; crashes?: number }[]
 }
 
 export interface AfterAction {
@@ -71,6 +78,12 @@ export interface AfterAction {
 /** A ship well alight, as anyone in sight of her can tell. */
 export const alight = (ship: ShipState): boolean => ship.damage?.fire.some(fire => fire > 0.5) ?? false
 
+/** The enemy's hits on a ship, since she was last mended. An aircraft flown into her is one of those, whatever the repair bill counts it as. */
+export function hitsOn({ bombHits, shellHits, torpedoHits, crashHits, ownHits }: ShipDamage): { bombs: number; crashes: number; shells: number; torpedoes: number } {
+  const { bombs = 0, torpedoes = 0 } = crashHits ?? {}
+  return { bombs: bombHits - bombs, crashes: bombs + torpedoes, shells: shellHits - (ownHits?.shells ?? 0), torpedoes: torpedoHits - torpedoes - (ownHits?.torpedoes ?? 0) }
+}
+
 /** How a ship looks from near enough to see her; by radar only whether she moves. */
 export function looks(ship: ShipState, by: 'eye' | 'radar' = 'eye'): Looked {
   if (ship.sunk?.seen) return 'sunk'
@@ -82,8 +95,9 @@ export function looks(ship: ShipState, by: 'eye' | 'radar' = 'eye'): Looked {
 export function oneAccount(a: EnemyAttacked, b: EnemyAttacked): EnemyAttacked {
   const last = b.seen > a.seen ? b : a
   const claim = a.claim === 'seen' || b.claim === 'seen' ? 'seen' : (a.claim ?? b.claim)
+  const crashes = Math.max(a.crashes ?? 0, b.crashes ?? 0)
   const by = (a.by ?? 0) + (b.by ?? 0)
-  return { ...last, bombs: Math.max(a.bombs, b.bombs), shells: Math.max(a.shells, b.shells), torpedoes: Math.max(a.torpedoes, b.torpedoes), ...(by > 0 && { by }), ...(claim && { claim }) }
+  return { ...last, bombs: Math.max(a.bombs, b.bombs), shells: Math.max(a.shells, b.shells), torpedoes: Math.max(a.torpedoes, b.torpedoes), ...(crashes > 0 && { crashes }), ...(by > 0 && { by }), ...(claim && { claim }) }
 }
 
 /** Accounts of enemy ships, one to a ship. */

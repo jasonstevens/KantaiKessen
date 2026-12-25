@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { specialOf } from '../air/special.ts'
 import { hourOfFlotillas, moveFlotillas } from '../logistics/flotilla.ts'
 import { menOf, strengthOf } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
@@ -265,6 +266,26 @@ describe('flotillas', () => {
     expect(state.messages.some(message => message.kind === 'flotillaAttacked' && message.side === 'allies')).toBe(true)
     expect(state.messages.some(message => message.kind === 'flotillaAttacked' && message.side === 'japan' && message.taskForceId === taskForce.id)).toBe(true)
     expect(boats.count).toBeLessThanOrEqual(6)
+  })
+
+  it('of explosive boats go only once special attack is authorised, by night, and none of them comes back', () => {
+    const state = war()
+    state.flotillas = [{ id: 900, side: 'japan', name: 'Boats', craft: 'ijn-shinyo', count: 40, base: 'manila' }]
+    const manila = state.bases.find(base => base.id === 'manila')!
+    manila.side = 'japan'
+    const at = world.data.bases.manila!.position
+    const target = state.taskForces.find(each => each.side === 'allies' && each.submerged === undefined)!
+    target.position = { ...at }
+    state.time = Math.ceil(state.time / 3600) * 3600
+    while (lightAt(state.time, at).daylight >= 0.5) state.time += 3600
+    const told = () => state.messages.filter(message => message.kind === 'flotillaAttacked')
+    for (let hour = 0; hour < 40; hour++) hourOfFlotillas(state, world)
+    expect(told()).toEqual([])
+    specialOf(state).authorised = state.time
+    for (let hour = 0; hour < 40 && told().length === 0; hour++) hourOfFlotillas(state, world)
+    expect(state.flotillas[0]!.count).toBe(34)
+    expect(told().map(message => message.side).toSorted()).toEqual(['allies', 'japan'])
+    for (const message of told()) expect(message.detail).toContain('explosive boat')
   })
 
   it('left without their task force make the nearest base, or are lost', () => {

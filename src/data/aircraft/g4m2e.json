@@ -1,0 +1,27 @@
+{
+  "name": "Mitsubishi G4M2e Type 1 land attack bomber Model 24J",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1945-03-21",
+  "crew": 7,
+  "cruiseKnots": 150,
+  "maxKnots": 236,
+  "rangeNmi": 1540,
+  "radiusNmi": 580,
+  "carries": "mxy7-ohka-11",
+  "loadedKg": 11500,
+  "fuelKg": 1565,
+  "fixedGuns": [],
+  "flexibleGuns": 6,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "J. P. J. Matsuura, \"G4M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/g4m.htm",
+    "Wikipedia, \"Mitsubishi G4M\", revision 1377929011.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 502B (Betty 22): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Wikipedia, \"Yokosuka MXY-7 Ohka\", revision 1391678440, the type, its load and its first use."
+  ],
+  "notes": "The bomber that carried the Ohka, entered as the G4M2 with nothing else to drop. UNSURE, from memory: its cruising speed with the load. Service from the day it first flew with one."
+}

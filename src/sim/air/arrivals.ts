@@ -20,6 +20,8 @@ export function dayOfAirArrivals(state: SimState, world: World): void {
     const from = timeOfDate(unit.from)
     // One there when the war opened is among its opening groups.
     if (from <= state.startTime || from > state.time || state.airUnitsIn?.includes(id)) continue
+    // One formed for special attack comes once its side has authorised that.
+    if (unit.special && state.special?.authorised === undefined) continue
     const aircraft = data.aircraft[unit.aircraft]
     const record = data.bases[unit.base]
     const base = state.bases.find(each => each.id === unit.base)

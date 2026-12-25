@@ -17,6 +17,8 @@
     "count": 4
   },
   "torpedo": "ijn-45cm-type-91",
+  "loadedKg": 11500,
+  "fuelKg": 1565,
   "fixedGuns": [],
   "flexibleGuns": 6,
   "armour": false,
@@ -27,5 +29,5 @@
     "Wikipedia, \"Mitsubishi G4M\", revision 1377929011.",
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 502B (Betty 22): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "Radius: three-eighths of its range with its load (1,540). The range is read between the TAIC sheet's 2,670 at 116 knots and 1,016 at 195, at the 170 knots it cruised."
+  "notes": "Radius: three-eighths of its range with its load (1,540). The range is read between the TAIC sheet's 2,670 at 116 knots and 1,016 at 195, at the 170 knots it cruised.  Weight fuelled and manned, without its bombs: 12,500 kg loaded (combinedfleet.com) less its usual load. Petrol: the 575 US gallons of normal fuel on the TAIC sheet (502B), at 0.72 kg a litre."
 }

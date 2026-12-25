@@ -15,7 +15,7 @@ import { type Position, bearingDegrees, distanceNmi, interpolate } from '../worl
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
-import { NO_GO, type Way, dangerAt, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
+import { NO_GO, type Way, dangerAt, isShutOff, safestWay, sailSafely, sailShort, shippingPracticeFor, wayAbout } from './routing.ts'
 import { endPatrol } from './patrols.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, takes, unloadHour } from './unloading.ts'
 import { landingOver } from '../land/invasion.ts'
@@ -645,7 +645,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
       continue
     }
     if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) {
-      if (!sailTo(world, taskForce, record.position)) delete taskForce.convoy
+      if (!sailShort(state, world, taskForce, record.position)) delete taskForce.convoy
       continue
     }
     if (convoy.back) {

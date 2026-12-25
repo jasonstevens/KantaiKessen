@@ -35,6 +35,7 @@ export function describeMission(mission: Mission, baseName: (id: string) => stri
     case 'intercept': return `Intercepting contact ${mission.contactId}, then back to ${baseName(mission.home)}.`
     case 'invade': return `Landing troops at ${baseName(mission.base)}.`
     case 'leave': return `Leaving the theatre ${mission.by}.`
+    case 'picket': return `On picket ${mission.nmi} miles toward ${baseName(mission.toward)}, then back to ${baseName(mission.home)}.`
     case 'raid': return `Raiding ${baseName(mission.base)} with its aircraft, then back to ${baseName(mission.home)}.`
     case 'reinforce': return `Taking troops to ${baseName(mission.base)}.`
     case 'retire': return `Returning to ${baseName(mission.base)}.`

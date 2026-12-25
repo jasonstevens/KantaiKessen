@@ -12,6 +12,9 @@
   "maxKnots": 288,
   "rangeNmi": 1675,
   "radiusNmi": 560,
+  "specialBombKg": 250,
+  "loadedKg": 2410,
+  "fuelKg": 375,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -31,7 +34,8 @@
     "J. P. J. Matsuura, \"A6M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/a6m.htm",
     "Wikipedia, \"Mitsubishi A6M Zero\", revision 1392516636.",
     "Wikipedia, \"Guadalcanal campaign\", revision 1392354689, the eight-hour flight from Rabaul to Guadalcanal and back, 561 nautical miles each way between the two bases in this data.",
-    "US Army Air Forces, Materiel Command, memorandum of 23 October 1942 on tests of a captured A6M2 (291 knots, 1,021 nautical miles on internal fuel): wwiiaircraftperformance.org/japan/a6m2-oct2342.pdf"
+    "US Army Air Forces, Materiel Command, memorandum of 23 October 1942 on tests of a captured A6M2 (291 knots, 1,021 nautical miles on internal fuel): wwiiaircraftperformance.org/japan/a6m2-oct2342.pdf",
+    "Wikipedia, \"Kamikaze\", revision 1390988903, the 250 kg bomb on a Zero."
   ],
-  "notes": "Climb: 20,000 feet in 7 minutes 27 seconds (Wikipedia, \"Mitsubishi A6M Zero\", specifications). UNSURE, still from memory: armour and tank protection. Radius: the longest it regularly flew to fight, Rabaul to Guadalcanal; so the range is the one with a drop tank. \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Climb: 20,000 feet in 7 minutes 27 seconds (Wikipedia, \"Mitsubishi A6M Zero\", specifications). UNSURE, still from memory: armour and tank protection. Radius: the longest it regularly flew to fight, Rabaul to Guadalcanal; so the range is the one with a drop tank. \"airCombat\" is worked out by the formula in doc/data/sources.md. Weight fuelled and manned: 2,410 kg loaded (combinedfleet.com). Petrol: 518 litres inside (Wikipedia), at 0.72 kg a litre."
 }

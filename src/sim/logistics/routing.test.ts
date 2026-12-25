@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { dayOfEstimates } from '../ai/estimate.ts'
+import { gunsKnown } from '../combat/shore.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { SimState } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { type Position, distanceNmi, interpolate } from '../world/geometry.ts'
+import { findRoute } from '../world/pathfinding.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfConvoys } from './convoy.ts'
-import { dangerAt, dangersOf, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
+import { clearOfGuns, dangerAt, dangersOf, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 
 const world = loadWorld()
 const war = (scenario = '1941-12-08'): SimState => createWar(world, scenario, 6)
@@ -16,11 +18,11 @@ const baseOf = (state: SimState, id: string) => state.bases.find(base => base.id
 const refresh = (state: SimState, side: Side): void => void Object.assign(state.estimates[side], dangersOf(state, world, side))
 
 /** The nearest a way comes to a place, in miles. */
-function nearest(from: Position, route: readonly Position[], to: Position): number {
+function nearest(from: Position, route: readonly Position[], to: Position, every = 20): number {
   let last = from
   let least = Infinity
   for (const point of route) {
-    const steps = Math.max(1, Math.ceil(distanceNmi(last, point) / 20))
+    const steps = Math.max(1, Math.ceil(distanceNmi(last, point) / every))
     for (let step = 0; step <= steps; step++) least = Math.min(least, distanceNmi(interpolate(last, point, step / steps), to))
     last = point
   }
@@ -181,5 +183,38 @@ describe('approaches shut off by the enemy\'s airfields', () => {
     dayOfConvoys(state, world)
     expect(convoysFor(state, to)).toHaveLength(0)
     expect(baseOf(state, to).shipStopped?.japan).toEqual({ time: state.time, how: 'held' })
+  })
+})
+
+describe('coast guns by the way', () => {
+  /** How near the shortest way comes to a base's guns, and the way taken, with the guns' reach. */
+  const past = (state: SimState, side: Side, from: string, to: string, guns: string): { shortest: number; taken: number; reach: number; longer: number } => {
+    const straight = findRoute(world.mask, at(from), at(to))!
+    const route = clearOfGuns(state, world, side, at(from), straight)
+    const long = (way: readonly Position[]): number => way.reduce((sum, point, index) => sum + distanceNmi(way[index - 1] ?? at(from), point), 0)
+    const battery = world.data.bases[guns]!.marker ?? at(guns)
+    return { shortest: nearest(at(from), straight, battery, 1), taken: nearest(at(from), route, battery, 1), reach: gunsKnown(state, world, baseOf(state, guns)).nmi, longer: long(route) - long(straight) }
+  }
+
+  it('are passed out of their reach, on both sides: convoys for Majuro went three miles off Mili', () => {
+    const allies = war('1942-06-08')
+    allies.time = Date.parse('1944-03-01') / 1000
+    for (const id of ['tarawa', 'majuro']) baseOf(allies, id).side = 'allies'
+    const mili = past(allies, 'allies', 'tarawa', 'majuro', 'mili')
+    expect(mili.shortest).toBeLessThan(mili.reach)
+    expect(mili.taken).toBeGreaterThan(mili.reach + 1)
+    expect(mili.longer).toBeLessThan(20)
+    const japan = war()
+    baseOf(japan, 'penang').side = 'japan'
+    const singapore = past(japan, 'japan', 'saigon', 'penang', 'singapore')
+    expect(singapore.taken).toBeGreaterThan(singapore.reach + 1)
+    expect(singapore.longer).toBeLessThan(20)
+  })
+
+  it('are nothing to go round where they reach the place itself', () => {
+    const state = war('1942-06-08')
+    state.time = Date.parse('1944-03-01') / 1000
+    const way = findRoute(world.mask, at('tarawa'), at('mili'))!
+    expect(clearOfGuns(state, world, 'allies', at('tarawa'), way)).toBe(way)
   })
 })

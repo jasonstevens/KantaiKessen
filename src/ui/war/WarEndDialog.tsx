@@ -3,7 +3,7 @@ import type { ShipType } from '../../sim/data/schema.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import { type Comparison, type Ledger, basesHeld } from '../../sim/war/comparison.ts'
 import { WAR_ENDS } from '../../sim/war/ending.ts'
-import { CompareHead, CompareRow } from './WarPanel.tsx'
+import { CompareHead, CompareRow, SpecialAttack } from './WarPanel.tsx'
 
 interface WarEndDialogProps {
   war: Comparison
@@ -65,6 +65,7 @@ export function WarEndDialog({ war, ended, onClose, onNewWar }: WarEndDialogProp
             <CompareRow of="The enemy's men" now={war.enemy.prisoners} then={war.enemyInHistory.prisoners} />
           </tbody>
         </table>
+        {war.special && <SpecialAttack of={war.special} />}
         <p className="hint">{early ? `History's figures are for ${date} too. ` : ''}"War" has every type of ship, and what the figures leave out.</p>
         <div className="dialog-buttons">
           <button type="button" onClick={onNewWar}>New war</button>

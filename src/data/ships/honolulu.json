@@ -3,6 +3,13 @@
   "class": "brooklyn",
   "navy": "unitedStates",
   "commissioned": "1938-06-15",
+  "refits": [
+    {
+      "class": "brooklyn-1944",
+      "from": "1944-07-01",
+      "days": 45
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-fc",
@@ -29,7 +36,8 @@
   "sources": [
     "Wikipedia, \"USS Honolulu (CL-48)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Honolulu\" (CL-48), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_brooklyn.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_brooklyn.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file brooklyn-1944.json."
   ],
   "notes": "Navypedia: Mark 3 in December 1941; SC, SG and two Mark 4 late in 1942, for which 1 November stands."
 }

@@ -14,6 +14,8 @@
     "count": 2
   },
   "torpedo": "ijn-45cm-type-91",
+  "loadedKg": 7500,
+  "fuelKg": 2790,
   "fixedGuns": [],
   "flexibleGuns": 4,
   "armour": false,
@@ -21,7 +23,8 @@
   "airCombat": 0,
   "sources": [
     "J. P. J. Matsuura, \"G3M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/g3m.htm",
-    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 501A (Nell 23): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 501A (Nell 23): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Wikipedia, \"Mitsubishi G3M\", revision 1386862747, weight and fuel."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-eighths of its range with its load (1,845 with 500 kg, TAIC); it reached Wake from Kwajalein, 634."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-eighths of its range with its load (1,845 with 500 kg, TAIC); it reached Wake from Kwajalein, 634.  Weight fuelled and manned, without its bombs: 8,000 kg gross (Wikipedia) less its usual load. Petrol: 3,874 litres (Wikipedia), at 0.72 kg a litre."
 }

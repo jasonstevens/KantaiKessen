@@ -1,0 +1,15 @@
+{
+  "name": "Shinyo explosive motor boat",
+  "navy": "japan",
+  "kind": "explosiveMotorBoat",
+  "tons": 2.2,
+  "speedKnots": 30,
+  "enduranceNmi": 100,
+  "guns": [],
+  "chargeKg": 300,
+  "crew": 1,
+  "sources": [
+    "Wikipedia, \"Shinyo (suicide motorboat)\", revision 1358992984."
+  ],
+  "notes": "The Type 5's weight and speed. UNSURE: how far it could go, which is judgement. The army's boats, which dropped depth charges alongside, go as these."
+}

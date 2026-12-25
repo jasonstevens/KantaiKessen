@@ -11,6 +11,13 @@
   "canal": {
     "date": "1945-02-01"
   },
+  "refits": [
+    {
+      "class": "gleaves-1943",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -32,7 +39,8 @@
   "sources": [
     "Wikipedia, \"USS Shubrick (DD-639)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Shubrick (DD-639)\").",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file gleaves-1943.json."
   ],
   "notes": "She is given Pearl Harbor on 20 February 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Shubrick (DD-639)\"). Navypedia: SC, SG and Mark 4 as built."
 }

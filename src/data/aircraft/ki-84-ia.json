@@ -12,6 +12,9 @@
   "maxKnots": 370,
   "rangeNmi": 1225,
   "radiusNmi": 460,
+  "specialBombKg": 250,
+  "loadedKg": 3601,
+  "fuelKg": 505,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -28,7 +31,9 @@
   "airCombat": 10,
   "sources": [
     "Wikipedia, \"Nakajima Ki-84\", revision 1378784786.",
-    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 156A (Frank 1): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 156A (Frank 1): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Headquarters of the Commander in Chief, United States Fleet, \"Antiaircraft Action Summary: Suicide Attacks\", COMINCH P-009, 30 April 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary/, chapter III.",
+    "Wikipedia, \"Nakajima Ki-84\", revision 1378784786, gross weight."
   ],
-  "notes": "Radius: three-eighths of its range (1,225 with drop tanks, TAIC). The TAIC sheet calculates 370 knots and the article gives 371; the 341 of the 1944 Japanese tests was from memory and is not used. \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "Radius: three-eighths of its range (1,225 with drop tanks, TAIC). The TAIC sheet calculates 370 knots and the article gives 371; the 341 of the 1944 Japanese tests was from memory and is not used. \"airCombat\" is worked out by the formula in doc/data/sources.md. The 250 kg bomb for kamikaze attacks: one was the fighter-bombers' load; that this type was among them is UNSURE. Weight fuelled and manned: 3,601 kg gross (Wikipedia). Petrol: the 185 US gallons of normal fuel on the TAIC sheet (156A), at 0.72 kg a litre."
 }
