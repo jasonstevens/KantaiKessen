@@ -395,7 +395,7 @@ there was nothing in Truk or Palau for a raid to find.
   long it will take to unload; and, with "Convoys" left to the staff, a message when ships are called back. With "Convoys" unticked nothing is based or called
   back, and ships that have unloaded are the player's to send. A player's own force enters port and unloads as before.
 - **What it gets wrong.** Oil is not kept at a harbour for others, and no tankers are based. Ships of the fleet's train, ships with building stores and aircraft, and
-  ships waiting for orders are not there. A man ashore uses 4 kg a day.
+  ships waiting for orders are not there, and a man ashore uses 4 kg a day; so Truk has 3 to 10 merchantmen, not the numbers of February 1944 (`doc/verification.md`, "Forward harbours").
 
 ## Bases that grow (23 December 2026)
 

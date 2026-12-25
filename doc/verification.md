@@ -2624,7 +2624,7 @@ From that save, 1 and 2 give 68 and 55 in the halves of 1944 where main gives 50
 
 - **Nothing lies in the forward harbours**, about seven tenths of the gap. In June 1944 Truk has 2 and 3 merchantmen, Palau 1 and 1, Manila 3 and 7, while Osaka and Kobe hold 743 and 738 of about 1,150 in port. One raid on Truk sank 26. Not mended, for it is
   larger than a fault: `logistics/trade.ts` and `convoy.ts` send ships out and home again, and those not wanted gather at the largest home ports. What it wants is ships in number lying at the
-  forward and Philippine ports, waiting for escort, cargo or orders, as they did.
+  forward and Philippine ports, waiting for escort, cargo or orders, as they did. Begun on 25 December 2026 ("Forward harbours").
 - **Aircraft from land**, about three tenths. In January and February 1944 (seed 1) 469 forces with merchantmen were at sea, 85 came within reach of a bomber's field, 41 were found there and 22 attacked. In July to September
   1942, 97 of 1,100 came within reach, 52 were found there and 22 attacked. So most are never in reach, half of the rest aren't found, and half of those found aren't struck.
 - **Carriers raid once in 14 days**, at one place, and with torpedo planes that only bomb. A torpedo sank Aikoku Maru in Truk lagoon (Wikipedia, "Operation Hailstone", revision 1382433105). With nothing in
@@ -2645,6 +2645,37 @@ to the end of 1944, strikes on carriers lost 32 to 50 in a hundred, those on eve
 
 **The carrier benches.** Sizing strikes changed nothing in the first 30 seeds of 8 May or of Santa Cruz, not one figure, and 16 of the 30 at Midway. Over 120 seeds, before the air war's changes and after: Lexington sinks in 27 and 24 in a
 hundred, Yorktown at Midway 21 and 28, Enterprise at Santa Cruz 56 and 44. The last is not sizing, and 120 seeds don't settle whether it is chance.
+
+### Forward harbours (25 December 2026)
+
+The rules are in `doc/simulation/logistics.md`, "Forward harbours". Sixty days from three saved states, main at `880e1d87` first and the branch second. A is the December war, seed 1, from
+27 January 1944; B the June war, seed 2, from 29 January 1944; C the December war, seed 1, from 4 September 1942. One run each, and the battles go differently in each, so losses are no measure of the rules.
+C on the branch was played before the last change (ships come only from ports out of the enemy airfields' reach).
+
+| | A | B | C |
+| --- | --- | --- | --- |
+| Merchantmen at Truk, average day | 2.8; 3.6 | 7.6; 3.0 | 5.9; 4.9 |
+| At Palau | 4.3; 3.4 | 8.2; 5.5 | 7.4; 7.4 |
+| At Hollandia | 0; 9.1 | 0; 7.8 | 2.0; 3.2 |
+| At Truk, Palau, Saipan, Kwajalein, Hollandia, Ambon, Rabaul and Manila together | 12.4; 24.7 | 35.2; 36.8 | 23.3; 29.6 |
+| Tons landed at Truk | 26,667; 61,682 | 55,017; 55,808 | 25,000; 47,467 |
+| Tons landed outside the home ports, both sides | 1,097,000; 1,640,000 | 998,000; 1,394,000 | 513,000; 553,000 |
+| Tons Japan's staff sent to its bases | 220,000; 309,000 | 234,000; 348,000 | 118,000; 242,000 |
+| Days of bases with men and no stores | 101; 144 | 25; 12 | 0; 0 |
+| Japan's merchantmen sunk | 73; 80 | 95; 112 | 20; 30 |
+| ...inside a harbour | 0; 0 | 0; 0 | 0; 0 |
+| ...lying off a base | 6; 9 | 7; 7 | 0; 0 |
+| ...by torpedo, at sea | 41; 53 | 69; 75 | 11; 24 |
+| ...by bomb, at sea | 18; 14 | 18; 28 | 9; 6 |
+
+- **Short of the record.** On 17 February 1944 about 50 auxiliaries, merchantmen and small craft were at Truk (Naval History and Heritage Command, H-Gram 026-3). The game has 3 to 10 merchantmen there.
+  The needs hold it down, not the rules. A base sends for one ship about every 30 days whatever its size, so those Truk serves keep 5 to 13 ships, many of them at sea at any time;
+  and 1,000 tons a day into Truk is one or two ships unloading. A man ashore uses 4 kg a day, all told, and nothing is carried for building or for the fleet, or as aircraft.
+- **No raid sank a merchantman inside a harbour** in these 60 days, before or after. Whether raids now find more wants a whole war.
+- **A's bases without stores** are Finschhafen (17 days; 57), Buna (10; 41), Torokina (59; 27), Cape Gloucester (15; 15) and Salamaua (0; 5). Japan took Finschhafen on 15 February in main's run and supplied it and
+  Buna; in the branch's the Allies kept it, with nothing in it from the first day, and nobody's convoys reached either. That this is the battle and not the rules is a reading, not proved.
+- **More is lost at sea**, as more ships sail.
+- **Processor time.** C side by side on one machine: 5.01 seconds a day and 5.20, 4% more. A 10.43 and 10.45, B 9.16 and 9.76, at different times on a busy machine.
 
 ### Small warships lost early (23 December 2026)
 
