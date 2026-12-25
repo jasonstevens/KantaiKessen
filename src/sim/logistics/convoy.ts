@@ -364,10 +364,10 @@ function sentOn(from: BaseState, { cargo }: TaskForce): void {
   if (from.stores !== undefined) from.stores = Math.max(0, from.stores - (cargo?.suppliesTons ?? 0))
 }
 
-/** What a base can send another: what it has over what it keeps, or, from a forward harbour to a base that is none, all it has over the half at which it asks for more itself. */
-function spareFor(state: SimState, world: World, from: BaseState, to: BaseState, kind: Kind): number {
+/** What a base can send another: what it has over what it keeps, or, to a base on short stores or from a forward harbour to a base that is none, all it has over the half at which it asks for more itself. */
+function spareFor(state: SimState, world: World, from: BaseState, to: BaseState, kind: Kind, hungry = false): number {
   if (heldApart(world, from, kind)) return Math.min(from.stores ?? 0, from.suppliesTons)
-  if (kind === 'supplies' && from.based && !to.based) return from.suppliesTons - (wanted(state, world, from, kind) - from.based.tons) * ASK_BELOW
+  if (kind === 'supplies' && ((from.based && !to.based) || hungry)) return from.suppliesTons - (wanted(state, world, from, kind) - (from.based?.tons ?? 0)) * ASK_BELOW
   return stockOf(from, kind) - keptBack(state, world, from, kind)
 }
 
@@ -411,7 +411,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         .map(each => ({ ...each, first: kind === 'supplies' && !world.data.bases[each.base.id]?.suppliesFromTheGround && each.have < SHORT_DAYS * dailyUse(state, world.data, each.base) ? (foughtFor(each.base) ? 0 : 1) : 2 }))
         .sort((a, b) => a.first - b.first || a.have / a.want - b.have / b.want)
       let sent = 0
-      for (const { base: to, want, have } of short) {
+      for (const { base: to, want, have, first } of short) {
         if (sent >= SHIPS_A_DAY) break
         const toRecord = world.data.bases[to.id]
         if (!toRecord) continue
@@ -428,7 +428,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
           const fromRecord = world.data.bases[from.id]
           // Ore and coal are no stores for a garrison: they go home, and its stores come from there.
           if (from === to || !fromRecord) continue
-          const spare = spareFor(state, world, from, to, kind)
+          const spare = spareFor(state, world, from, to, kind, first < 2)
           const off = distanceNmi(fromRecord.position, toRecord.position)
           if (spare <= 0 || off > CONVOY_REACH_NMI) continue
           const { most } = shippingPracticeFor(world, holderNavy(fromRecord, state.time) ?? (side === 'japan' ? 'japan' : 'unitedStates'), state.time).shipsPerSailing

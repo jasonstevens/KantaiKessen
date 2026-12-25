@@ -3,6 +3,7 @@ import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfFields } from '../land/fields.ts'
 import type { SimState } from '../state.ts'
+import { dayOfConvoys, hourOfUnloading, keptBack } from './convoy.ts'
 import { crewTons, lyingTonsPerHour, manTons, menTons, ratesAt } from './needs.ts'
 import { SHORT_DAYS, dailyUse, dayOfSupply, daysLeftAt, fleetOil, hourOfPort, keptFor, menOf } from './supply.ts'
 
@@ -109,5 +110,60 @@ describe('what is built', () => {
     expect(dailyUse(state, data, base)).toBeCloseTo(men + rate)
     state.time = Date.parse('1944-02-01T00:00Z') / 1000
     expect(dailyUse(state, data, base)).toBeCloseTo(men)
+  })
+})
+
+describe('when there aren\'t the ships or stores for all', () => {
+  /** Two American bases that are short, one port with ships and stores to send, and nobody else. */
+  function two(menAtA: number, tonsAtA: number, tonsAtB: number, spare: 'little' | 'plenty') {
+    const state = createWar(world, '1941-12-08', 1)
+    state.squadrons = []
+    state.taskForces = []
+    state.bases = state.bases.filter(base => ['pearl-harbor', 'palmyra', 'johnston-island'].includes(base.id))
+    const at = (id: string) => state.bases.find(base => base.id === id)!
+    for (const [id, men, tons] of [['palmyra', menAtA, tonsAtA], ['johnston-island', 100, tonsAtB]] as const) {
+      at(id).garrison = [{ unitId: unit('unitedStates'), men }]
+      at(id).suppliesTons = tons
+      at(id).oilTons = 4000
+      at(id).shipping = {}
+    }
+    const pearl = at('pearl-harbor')
+    for (const ship of state.ships) delete ship.base
+    pearl.garrison = []
+    pearl.shipping = { 'liberty-ship': 1 }
+    pearl.suppliesTons = keptBack(state, world, pearl, 'supplies') + (spare === 'plenty' ? 30_000 : -5000)
+    return state
+  }
+
+  it('sends the one ship to men who would be on short stores, before a place that is emptier but has enough to eat', () => {
+    // Palmyra has a greater share of what it is to keep, but fewer days of it.
+    const state = two(5000, 1500, 500, 'plenty')
+    dayOfConvoys(state, world)
+    expect(state.taskForces.map(force => force.convoy?.to)).toEqual(['palmyra'])
+  })
+
+  it('has a port send what it would keep to men on short stores, and to nobody else', () => {
+    // Hilo is a harbour itself, so Pearl Harbor keeps nothing for it as one that serves it.
+    const hilo = (men: number, tons: number) => {
+      const state = two(men, tons, 5000, 'little')
+      const base = createWar(world, '1941-12-08', 1).bases.find(each => each.id === 'hilo')!
+      state.bases = [state.bases.find(each => each.id === 'pearl-harbor')!, { ...base, garrison: [{ unitId: unit('unitedStates'), men }], suppliesTons: tons, oilTons: 30_000, shipping: {} }]
+      dayOfConvoys(state, world)
+      return state.taskForces.map(force => force.convoy?.to)
+    }
+    expect(hilo(5000, 1500)).toEqual(['hilo'])
+    expect(hilo(100, 5000)).toEqual([])
+  })
+
+  it('keeps a full tanker in port as a tank only where the fleet there wants more oil than the tanks hold', () => {
+    for (const drawn of [0, 1e6]) {
+      const { state, base } = quiet('truk', 'japan', 0, 20_000)
+      base.oilTons = 1e6
+      if (drawn > 0) base.fleet = { oilTons: drawn, suppliesTons: 0 }
+      base.visiting = [{ classId: 'japanese-tanker', count: 1, oilTons: 9000, suppliesTons: 0, home: 'kure', since: state.time }]
+      hourOfUnloading(state, world)
+      expect(base.visiting[0]?.over ?? false).toBe(drawn === 0)
+      expect(base.visiting[0]?.oilTons).toBe(9000)
+    }
   })
 })
