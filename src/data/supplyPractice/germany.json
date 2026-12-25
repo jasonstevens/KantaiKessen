@@ -1,0 +1,37 @@
+{
+  "navy": "germany",
+  "men": {
+    "garrison": {
+      "ammunitionKg": 0.2,
+      "foodKg": 2,
+      "fuelKg": 2,
+      "storesKg": 2
+    },
+    "battle": {
+      "ammunitionKg": 2.2,
+      "foodKg": 2,
+      "fuelKg": 2,
+      "storesKg": 2
+    }
+  },
+  "groundMen": 25,
+  "runwayTons": 1000,
+  "buildTonsPerDay": 100,
+  "lyingOilTonsPerDay": {
+    "battleship": 23,
+    "battlecruiser": 23,
+    "escort": 4.5,
+    "destroyer": 6.8,
+    "escortCarrier": 14,
+    "fleetCarrier": 31,
+    "heavyCruiser": 15,
+    "lightCarrier": 15.6,
+    "lightCruiser": 15.6,
+    "other": 5
+  },
+  "sources": [
+    "The Pacific War Online Encyclopedia, \"Logistics\" (http://www.kgbudge.com/pwencycl/L/o/Logistics.htm, read 26 December 2026): IV Corps at Imphal needed 540 tons a day, about 18 pounds a man.",
+    "FTP 218, War Service Fuel Consumption of U.S. Naval Surface Vessels (1945; https://www.ibiblio.org/hyperwar/USN/ref/Fuel/, read 26 December 2026), Table III of each class, \"Not underway\": barrels a day, at 6.75 to the ton."
+  ],
+  "notes": "JUDGEMENTS: how the 18 pounds divide, and all but the total; ammunition with no enemy ashore; 25 men on the ground for each aircraft; half the American weight for a runway and two fifths for a base being built up. No British or Dominion figure was found for them. Lying in port, their ships are taken to burn what American ones did. No source opened for this navy: these are the British figures."
+}

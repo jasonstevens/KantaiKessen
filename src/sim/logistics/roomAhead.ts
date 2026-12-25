@@ -4,7 +4,7 @@ import type { GameData } from '../data/schema.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { classOf, rangeNmi } from './fuel.ts'
-import { dailyUse, homeUse, roomOf, suppliesRoom } from './supply.ts'
+import { dailyUse, fleetOil, homeUse, roomOf, suppliesRoom } from './supply.ts'
 
 /**
  * What a base will have room for when a convoy gets there, and the ships to load for it (`doc/simulation/logistics.md`,
@@ -44,9 +44,10 @@ export function roomAhead(state: SimState, world: World, base: BaseState, kind: 
   const written = world.data.bases[base.id]
   const record = written && recordNow(written, base, state.time)
   const oil = kind === 'oil'
-  const room = oil ? roomOf(record).oilTons : suppliesRoom(state, record, base)
+  // Where the tanks hold less than the ships that use the port want, tankers lie there as tanks.
+  const room = oil ? Math.max(roomOf(record).oilTons, fleetOil(base)) : suppliesRoom(state, world.data, record, base)
   // What the forces draw is counted in the country's use, not on top of it (`dayOfSupply`).
-  const use = oil ? homeUse(record, kind) : Math.max(homeUse(record, kind), dailyUse(state, base))
+  const use = oil ? homeUse(record, kind) + (base.fleet?.oilTons ?? 0) / 7 : Math.max(homeUse(record, kind), dailyUse(state, world.data, base))
   const made = (oil ? record?.oil?.perDay : record?.suppliesPerDay) ?? 0
   const thirsty = oil ? state.ships.reduce((sum, ship) => sum + (ship.base === base.id && !ship.sunk && !ship.elsewhere ? Math.max(0, (classOf(world.data, ship.id)?.fuel.tons ?? 0) - ship.fuelTons) : 0), 0) : 0
   return Math.max(0, room - Math.max(0, (oil ? base.oilTons : base.suppliesTons) + coming - thirsty - (use - made) * days))

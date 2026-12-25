@@ -11,7 +11,7 @@ import { CONVOY_KNOTS_MADE, berth, formTaskForce, sailHome, staffRunsConvoys } f
 import { NO_GO, dangerAt, shippingPracticeFor } from './routing.ts'
 import { fitShips } from '../ai/theatre.ts'
 import { staffTakes } from '../air/squadrons.ts'
-import { DAYS_KEPT, capacityOf, keptFor } from './supply.ts'
+import { DAYS_KEPT, capacityOf, fleetOil, keptFor, roomOf } from './supply.ts'
 import { PORT_SECONDS, loadOf } from './turning.ts'
 import { type HourLeft, landedByShip, spaceIn } from './unloading.ts'
 
@@ -93,7 +93,7 @@ export function planHarbours(state: SimState, world: World, side: Side): void {
   for (const base of mine) {
     const record = world.data.bases[base.id]
     if (!record || record.home || harbours.includes(base)) continue
-    const kept = keptFor(state, base)
+    const kept = keptFor(state, world.data, base)
     if (kept <= 0) continue
     let near: { base: BaseState; record: Base; nmi: number } | undefined
     for (const harbour of harbours) {
@@ -208,7 +208,7 @@ export const isDone = (lot: Visiting): boolean => lot.over === true || lot.oilTo
 export function hourInHarbour(state: SimState, world: World, base: BaseState, record: Base, left: HourLeft): void {
   for (const lot of [...(base.visiting ?? [])]) {
     if (isDone(lot)) continue
-    const space = spaceIn(state, record, base)
+    const space = spaceIn(state, world.data, record, base)
     const oil = Math.min(lot.oilTons, left.oilTons, space.oilTons)
     const supplies = Math.min(lot.suppliesTons, left.suppliesTons, space.suppliesTons, (lot.count * SHIP_TONS_A_DAY[record.unloading.over]) / 24)
     left.oilTons -= oil
@@ -217,6 +217,8 @@ export function hourInHarbour(state: SimState, world: World, base: BaseState, re
     lot.suppliesTons = lot.suppliesTons - supplies < 0.01 ? 0 : lot.suppliesTons - supplies
     base.oilTons += oil
     landedByShip(record, base, supplies)
+    // A tanker lies as a tank where those ashore hold less than the ships that use the port want.
+    if (lot.oilTons > 0 && fleetOil(base) > roomOf(record).oilTons) continue
     // Oil and stores there is no room for go back with them.
     if ((lot.oilTons > 0 && space.oilTons - oil > 0.01) || (lot.suppliesTons > 0 && space.suppliesTons - supplies > 0.01)) continue
     if (lot.oilTons + lot.suppliesTons > 0) lot.over = true

@@ -101,7 +101,7 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
   }
   let free = all * practice.tradeShare[kind] - busy
 
-  const homes = landed.map(({ base, record }): Home => ({ base, record, have: stockOf(base, kind) + (coming.get(base.id) ?? 0), room: kind === 'oil' ? roomOf(record).oilTons : suppliesRoom(state, record, base) }))
+  const homes = landed.map(({ base, record }): Home => ({ base, record, have: stockOf(base, kind) + (coming.get(base.id) ?? 0), room: kind === 'oil' ? roomOf(record).oilTons : suppliesRoom(state, world.data, record, base) }))
   const sources = ports
     .flatMap(({ base, record }): Source[] => {
       const output = homeUse(record, kind) > 0 ? 0 : outputOf(record, kind)

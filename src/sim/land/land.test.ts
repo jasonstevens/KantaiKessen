@@ -56,7 +56,7 @@ describe('the day ashore', () => {
     const state = war()
     const truk = baseOf(state, 'truk')
     truk.garrison = [{ unitId: 'ija-sakaguchi-detachment-56th-infantry-group', men: 5000 }]
-    truk.ashore = { side: 'allies', troops: [{ unitId: Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!, men: 5000 }], suppliesTons: 400, since: state.time, attacks: true }
+    truk.ashore = { side: 'allies', troops: [{ unitId: Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!, men: 5000 }], suppliesTons: 1700, since: state.time, attacks: true }
     state.messages = Array.from({ length: 400 }, (_, id) => ({ id, time: state.time, side: 'allies' as const, kind: 'strikeAttacked' as const, contactId: 1 }))
     for (let day = 0; day < 3; day++) {
       dayOfLand(state, world)

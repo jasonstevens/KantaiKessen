@@ -1,0 +1,38 @@
+{
+  "navy": "unitedStates",
+  "men": {
+    "garrison": {
+      "ammunitionKg": 0.4,
+      "foodKg": 2.8,
+      "fuelKg": 4.8,
+      "storesKg": 4.9
+    },
+    "battle": {
+      "ammunitionKg": 4.4,
+      "foodKg": 2.8,
+      "fuelKg": 4.8,
+      "storesKg": 4.9
+    }
+  },
+  "groundMen": 25,
+  "runwayTons": 2000,
+  "buildTonsPerDay": 250,
+  "lyingOilTonsPerDay": {
+    "battleship": 23,
+    "battlecruiser": 23,
+    "escort": 4.5,
+    "destroyer": 6.8,
+    "escortCarrier": 14,
+    "fleetCarrier": 31,
+    "heavyCruiser": 15,
+    "lightCarrier": 15.6,
+    "lightCruiser": 15.6,
+    "other": 5
+  },
+  "sources": [
+    "The Pacific War Online Encyclopedia, \"Logistics\" (http://www.kgbudge.com/pwencycl/L/o/Logistics.htm, read 26 December 2026): 45 pounds a man a day overseas: 6.22 of rations, 3.11 of clothing and general supplies, 10.67 of fuel, 15.46 of medical, motor, construction and other stores, 9.58 of ammunition. Of what went to the South Pacific in the first half of 1943 (856,645 tons), 30% was for construction.",
+    "Air & Space Forces Magazine, April 1989, \"Marston Mat\" (https://www.airandspaceforces.com/article/0489marston/): 1,986 tons of steel plank for a runway of 5,000 by 150 feet.",
+    "FTP 218, War Service Fuel Consumption of U.S. Naval Surface Vessels (1945; https://www.ibiblio.org/hyperwar/USN/ref/Fuel/, read 26 December 2026), Table III of each class, \"Not underway\": barrels a day, at 6.75 to the ton."
+  ],
+  "notes": "Half of the 15.46 pounds is taken as building stores, which are counted where there is something to build. JUDGEMENTS: ammunition with no enemy ashore, a tenth of the figure; 25 men on the ground for each aircraft; 250 tons a day for a base being built up (30% of 856,645 tons in 181 days is 1,420 a day, over some half a dozen bases)."
+}

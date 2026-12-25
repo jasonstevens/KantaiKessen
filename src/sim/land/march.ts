@@ -1,3 +1,4 @@
+import { menTons } from '../logistics/needs.ts'
 import { landingSeen } from '../ai/estimate.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import type { LandRoute } from '../data/schema.ts'
@@ -354,7 +355,7 @@ export function dayOfMarches(state: SimState, world: World): void {
     const { ashore } = base
     const road = ashore?.byRoad === undefined ? undefined : roadBetween(world.data, base.id, ashore.byRoad)
     // Its day's eating comes after, in the fight (`dayOfLand`).
-    if (ashore?.byRoad !== undefined && road) ashore.suppliesTons += draw(state, ashore.side, ashore.byRoad, road.id, road.route.nmi, menOf(ashore.troops) * TONS_PER_MAN, ashore.suppliesTons - menOf(ashore.troops) * TONS_PER_MAN)
+    if (ashore?.byRoad !== undefined && road) ashore.suppliesTons += draw(state, ashore.side, ashore.byRoad, road.id, road.route.nmi, menTons(world.data, ashore.troops, 'battle'), ashore.suppliesTons - menTons(world.data, ashore.troops, 'battle'))
   }
   if (state.marches.length === 0) return
   for (const march of state.marches) {

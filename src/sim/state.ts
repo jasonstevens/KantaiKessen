@@ -559,6 +559,8 @@ export interface BaseState {
   batteries?: BatteryState[]
   /** What its aircraft have drawn from its stores in about a week, in tons (`logistics/supply.ts`). */
   flownTons?: number
+  /** What ships have drawn from it in about a week, in tons: oil for their tanks and what they burn lying there, and stores and ammunition. */
+  fleet?: { oilTons: number; suppliesTons: number }
   /** The fire that has fallen on each side's men here since the last day's fight, in bombers that bomb well (`land/targets.ts`). */
   fire?: Partial<Record<Side, number>>
   /** When its guns last fired on each task force, by id: the two are told once an action (`combat/shore.ts`). */

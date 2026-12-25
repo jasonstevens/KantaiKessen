@@ -19,7 +19,7 @@ import { NO_GO, type Way, dangerAt, isShutOff, safestWay, sailSafely, sailShort,
 import { endPatrol } from './patrols.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, takes, unloadHour } from './unloading.ts'
 import { landingOver } from '../land/invasion.ts'
-import { OFF_BASE_NMI, capacityOf, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { OFF_BASE_NMI, SHORT_DAYS, capacityOf, dailyUse, fleetOil, keptFor, dock, drawSupplies, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { type Kind, type Lift, comingTo, roomAhead, shipsFor } from './roomAhead.ts'
 import { enterHarbour, hourInHarbour, hoursInHarbour, isDone, planHarbours, sailHomeward, shipsShort, shipsToSpare } from './harbours.ts'
 import { lieInPort, loadOf } from './turning.ts'
@@ -341,8 +341,8 @@ function wanted(state: SimState, world: World, base: BaseState, kind: Kind): num
   const written = world.data.bases[base.id]
   const record = written && recordNow(written, base, state.time)
   const port = record?.port ?? 'anchorage'
-  if (kind === 'oil') return record?.oil?.perDay !== undefined && record.oil.depotTons === undefined ? OIL_WANTED.anchorage : Math.max(OIL_WANTED[port], (record?.oil?.depotTons ?? 0) * 0.6)
-  return SUPPLIES_WANTED[port] + keptFor(state, base) + (base.based?.tons ?? 0)
+  if (kind === 'oil') return record?.oil?.perDay !== undefined && record.oil.depotTons === undefined ? OIL_WANTED.anchorage : Math.max(OIL_WANTED[port], (record?.oil?.depotTons ?? 0) * 0.6, fleetOil(base))
+  return SUPPLIES_WANTED[port] + keptFor(state, world.data, base) + (base.based?.tons ?? 0)
 }
 
 export const stockOf = (base: BaseState, kind: Kind): number => (kind === 'oil' ? base.oilTons : base.suppliesTons)
@@ -406,8 +406,10 @@ export function dayOfConvoys(state: SimState, world: World): void {
           return { base, want: apart ? (base.based?.tons ?? 0) : wanted(state, world, base, kind), have: (apart ? (base.stores ?? 0) : stockOf(base, kind)) + (coming.get(base.id) ?? 0) }
         })
         // What a country wants of its own is the trade's to bring (`trade.ts`).
-        .filter(each => each.have < asksAt(each.base, kind, each.want) && !(kind === 'supplies' && world.data.bases[each.base.id]?.home) && (portNow(world.data, each.base, state.time) !== 'anchorage' || keptFor(state, each.base) > 0))
-        .sort((a, b) => a.have / a.want - b.have / b.want)
+        .filter(each => each.have < asksAt(each.base, kind, each.want) && !(kind === 'supplies' && world.data.bases[each.base.id]?.home) && (portNow(world.data, each.base, state.time) !== 'anchorage' || keptFor(state, world.data, each.base) > 0))
+        // Food and ammunition first: the places that would be on short stores, those being fought for before the rest; then the emptiest.
+        .map(each => ({ ...each, first: kind === 'supplies' && !world.data.bases[each.base.id]?.suppliesFromTheGround && each.have < SHORT_DAYS * dailyUse(state, world.data, each.base) ? (foughtFor(each.base) ? 0 : 1) : 2 }))
+        .sort((a, b) => a.first - b.first || a.have / a.want - b.have / b.want)
       let sent = 0
       for (const { base: to, want, have } of short) {
         if (sent >= SHIPS_A_DAY) break

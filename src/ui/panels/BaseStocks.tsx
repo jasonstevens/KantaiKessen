@@ -200,7 +200,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, landing, 
                     {shipping.count} × {shipping.name} ({(shipping.count === 1 ? SHIP_TYPE_LABELS[shipping.type].one : SHIP_TYPE_LABELS[shipping.type].many).toLowerCase()})
                   </li>
                 ))}
-                {base.turning > 0 && <li>{base.turning} more in port between voyages of the home trade</li>}
+                {base.turning > 0 && <li>{base.turning} more unloading, waiting to sail or between voyages</li>}
               </ul>
             </>
           )}

@@ -38,7 +38,7 @@ for (let day = 0; day < Number(days); day++) {
   for (const base of state.bases) {
     if (!base.ashore && !watched.has(base.id)) continue
     const { ashore } = base
-    const own = `${base.side} ${menOf(base.garrison)} (${Math.round(strengthOf(world.data, base.garrison))}), ${Math.round(base.suppliesTons)} t of ${dailyUse(state, base).toFixed(0)} a day, ${doing(base.defence)}, thinks ${Math.round(facing(state, world, base.side, base))}${bound(base, base.side)}`
+    const own = `${base.side} ${menOf(base.garrison)} (${Math.round(strengthOf(world.data, base.garrison))}), ${Math.round(base.suppliesTons)} t of ${dailyUse(state, world.data, base).toFixed(0)} a day, ${doing(base.defence)}, thinks ${Math.round(facing(state, world, base.side, base))}${bound(base, base.side)}`
     const theirs = ashore ? ` | ${ashore.side} ${menOf(ashore.troops)} (${Math.round(strengthOf(world.data, ashore.troops))}), ${Math.round(ashore.suppliesTons)} t, ${doing(ashore)}, thinks ${Math.round(facing(state, world, ashore.side, base))}${ashore.fellBack ? ', fell back' : ''}${bound(base, ashore.side)}` : ''
     console.log(`${formatTime(state.time).replace(', 00:00', '')} ${base.id}: ${own}${theirs}${pressed(world.data, base) ? ' | pressed' : ''}`)
   }

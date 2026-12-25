@@ -1385,7 +1385,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         navy: navyAt(record, base.side, state.time),
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
-        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: Math.round(suppliesRoom(state, record, base)), usedDaily: dailyUse(state, base) } }),
+        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: Math.round(suppliesRoom(state, world.data, record, base)), usedDaily: dailyUse(state, world.data, base) } }),
         ...(base.side === side && record.home && { home: { oilTons: homeUse(record, 'oil'), suppliesTons: homeUse(record, 'supplies') } }),
         ...(base.side === side && record.suppliesFromTheGround && trading.has(side) && { fromTheGround: outputOf(record, 'supplies') }),
         shipping: base.side !== side ? [] : Object.entries(base.shipping).flatMap(([classId, count]): ShippingView[] => {
@@ -1400,7 +1400,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           ashore: {
             side: base.ashore.side,
             ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }),
-            ...((base.side === side || base.ashore.side === side) && { storesDays: storesDaysAshore(base, side) }),
+            ...((base.side === side || base.ashore.side === side) && { storesDays: storesDaysAshore(world.data, base, side) }),
             attacks: base.ashore.attacks === true,
             sallies: base.defence?.attacks === true,
             heldOut: !foughtFor(base),

@@ -1,5 +1,5 @@
 import { GENERATED_UNLOADING, recordNow } from '../data/ports.ts'
-import type { Base, UnloadingOver } from '../data/schema.ts'
+import type { Base, GameData, UnloadingOver } from '../data/schema.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { addTroops, menOf, roomOf, settleCargo, suppliesRoom } from './supply.ts'
@@ -44,16 +44,16 @@ function craftOf(state: SimState, world: World, taskForce: TaskForce, record: Ba
 export const hasCargo = (taskForce: TaskForce): boolean => taskForce.cargo !== undefined && (taskForce.cargo.oilTons > 0 || taskForce.cargo.suppliesTons > 0 || menOf(taskForce.cargo.troops) > 0)
 
 /** What a base has room for as it stands. */
-export const spaceIn = (state: SimState, record: Base, base: BaseState): { oilTons: number; suppliesTons: number } => ({ oilTons: Math.max(0, roomOf(record).oilTons - base.oilTons), suppliesTons: Math.max(0, suppliesRoom(state, record, base) - base.suppliesTons) })
+export const spaceIn = (state: SimState, data: GameData, record: Base, base: BaseState): { oilTons: number; suppliesTons: number } => ({ oilTons: Math.max(0, roomOf(record).oilTons - base.oilTons), suppliesTons: Math.max(0, suppliesRoom(state, data, record, base) - base.suppliesTons) })
 
 /**
  * The tons of oil and stores a base can still take from a force: any that are over stay in the ships. Those of a force on its way
  * into the port are worked all the same, and what is over lies in the ships there, counted with the base's.
  */
-const spaceFor = (state: SimState, record: Base, base: BaseState, taskForce: TaskForce): { oilTons: number; suppliesTons: number } =>
+const spaceFor = (state: SimState, data: GameData, record: Base, base: BaseState, taskForce: TaskForce): { oilTons: number; suppliesTons: number } =>
   taskForce.unloading?.enters
     ? { oilTons: Infinity, suppliesTons: Infinity }
-    : spaceIn(state, record, base)
+    : spaceIn(state, data, record, base)
 
 /** Stores come ashore. At a port whose own supplies are ore and coal they are counted apart, to be sent on. */
 export function landedByShip(record: Base, base: BaseState, tons: number): void {
@@ -66,7 +66,7 @@ export function takes(state: SimState, world: World, taskForce: TaskForce, base:
   const written = world.data.bases[base.id]
   const { cargo } = taskForce
   if (!cargo || !written) return false
-  const space = spaceFor(state, recordNow(written, base, state.time), base, taskForce)
+  const space = spaceFor(state, world.data, recordNow(written, base, state.time), base, taskForce)
   return menOf(cargo.troops) > 0 || Math.min(cargo.oilTons, space.oilTons) >= 1 || Math.min(cargo.suppliesTons, space.suppliesTons) >= 1
 }
 
@@ -77,7 +77,7 @@ export function hoursToUnload(state: SimState, world: World, taskForce: TaskForc
   const hour = hourAt(record)
   const craft = craftOf(state, world, taskForce, record)
   const base = state.bases.find(each => each.id === taskForce.unloading?.base)
-  const space = base && spaceFor(state, recordNow(record, base, state.time), base, taskForce)
+  const space = base && spaceFor(state, world.data, recordNow(record, base, state.time), base, taskForce)
   const supplies = Math.min(cargo.suppliesTons, space?.suppliesTons ?? Infinity)
   const oil = Math.min(cargo.oilTons, space?.oilTons ?? Infinity)
   return Math.ceil(Math.max(menOf(cargo.troops) / (hour.men + craft.men), oil / hour.oilTons, supplies / (hour.suppliesTons + craft.suppliesTons)))
@@ -91,7 +91,7 @@ export function unloadHour(state: SimState, world: World, taskForce: TaskForce, 
   if (!cargo || !written) return true
   const record = recordNow(written, base, state.time)
   const craft = craftOf(state, world, taskForce, record)
-  const space = spaceFor(state, record, base, taskForce)
+  const space = spaceFor(state, world.data, record, base, taskForce)
   const oil = Math.min(cargo.oilTons, left.oilTons, space.oilTons)
   const supplies = Math.min(cargo.suppliesTons, left.suppliesTons + craft.suppliesTons, space.suppliesTons)
   let men = Math.floor(left.men + craft.men)

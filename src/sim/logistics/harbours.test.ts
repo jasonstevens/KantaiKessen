@@ -63,7 +63,7 @@ describe('forward harbours', () => {
     one!.garrison = [{ unitId: Object.keys(world.data.groundUnits)[0]!, men: 5000 }]
     planHarbours(state, world, 'japan')
     const hub = state.bases.find(base => base.side === 'japan' && base.based)!
-    expect(hub.based!.tons).toBeCloseTo(keptFor(state, one!) / 2)
+    expect(hub.based!.tons).toBeCloseTo(keptFor(state, world.data, one!) / 2)
     expect(hub.based!.ships).toBeGreaterThanOrEqual(1)
   })
 

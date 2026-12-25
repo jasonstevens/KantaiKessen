@@ -1,3 +1,4 @@
+import { manTons } from './needs.ts'
 import { describe, expect, it } from 'vitest'
 import { planFlight, stepFlights } from '../air/flights.ts'
 import { cannotOperate, homeInfo } from '../air/squadrons.ts'
@@ -22,6 +23,10 @@ function midway(tons: number): { state: SimState; base: BaseState } {
 }
 const patrol = (state: SimState) => planFlight(state, world, 'allies', { mission: 'cap', parts: [{ squadronId: 1, count: 4 }] })
 
+const RATES = world.data.supplyPractice.unitedStates!
+/** What the men on the ground of one American aircraft use in a day. */
+const GROUND = RATES.groundMen * manTons(RATES, 'garrison')
+
 describe('a field\'s stores', () => {
   it('fall by what each aircraft that takes off draws, and not before', () => {
     const { state, base } = midway(1000)
@@ -33,7 +38,7 @@ describe('a field\'s stores', () => {
     }
     expect(base.suppliesTons).toBeCloseTo(1000 - 4 * sortieTons(world.data, world.data.aircraft[FIGHTER]!, false))
     expect(base.flownTons).toBeCloseTo(2)
-    expect(dailyUse(state, base)).toBeCloseTo(20 * 0.15 + 2 / 7)
+    expect(dailyUse(state, world.data, base)).toBeCloseTo(20 * GROUND + 2 / 7)
   })
 
   it('that are empty ground everything there, but never turn away an aircraft coming down', () => {
@@ -51,7 +56,7 @@ describe('a field\'s stores', () => {
     state.taskForces = []
     dayOfSupply(state, world)
     expect(base.oilTons).toBeGreaterThanOrEqual(oil)
-    expect(base.suppliesTons).toBeCloseTo(1000 - 3, 0)
+    expect(base.suppliesTons).toBeCloseTo(1000 - 20 * GROUND, 0)
   })
 
   it('go faster to bombers, and faster still with bombs aboard', () => {

@@ -57,7 +57,7 @@ function malaya(): { state: SimState; army: Position } {
   at('moulmein').side = 'japan'
   at('moulmein').garrison = [{ unitId: 'ija-5th-division', men: 5000 }]
   at('rangoon').garrison = [{ unitId: '17th-indian-division', men: 5000 }]
-  at('rangoon').suppliesTons = 4.5 * dailyUse(state, at('rangoon'))
+  at('rangoon').suppliesTons = 4.5 * dailyUse(state, world.data, at('rangoon'))
   at('hong-kong').suppliesTons = 10_000
   at('hong-kong').ashore = { side: 'japan', troops: [{ unitId: 'ija-18th-division', men: 300 }], since: state.time - SECONDS_PER_DAY, suppliesTons: 100 }
   // Men of ours who came to Penang by the road, and can go back by it.

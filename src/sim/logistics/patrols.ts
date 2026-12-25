@@ -407,7 +407,7 @@ function sailStores(state: SimState, world: World, side: Side, ready: Ready[]): 
   const out = state.taskForces.filter(force => force.side === side && force.patrol)
   let supplying = out.filter(force => force.patrol?.task === 'supply').length
   let sailed = 0
-  const short = state.bases.filter(base => base.side === side && base.garrison.length > 0 && daysOfSupplies(state, side, base) < SHORT_DAYS && !foughtFor(base) && cutOff(state, world, side, base) !== undefined)
+  const short = state.bases.filter(base => base.side === side && base.garrison.length > 0 && daysOfSupplies(state, world.data, side, base) < SHORT_DAYS && !foughtFor(base) && cutOff(state, world, side, base) !== undefined)
   for (const base of short) {
     if (sailed >= PATROLS_A_DAY || supplying >= Math.max(1, (out.length + sailed) * MOST_SUPPLYING)) break
     const at = world.data.bases[base.id]?.position

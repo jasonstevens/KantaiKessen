@@ -18,5 +18,5 @@ export function airStep(state: SimState, world: World, seconds: number): void {
     stepLooks(state, world)
   }
   if (state.time % STAFF_EVERY_SECONDS === 0) airStaff(state, world)
-  if (state.time % 3600 === 0) repairAirfields(state, 1)
+  if (state.time % 3600 === 0) repairAirfields(state, world.data, 1)
 }
