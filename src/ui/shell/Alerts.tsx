@@ -235,8 +235,9 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
             )}
             {port && (
               <button type="button" className="primary" onClick={() => {
+                // The clock stays as it is: her port is where the next orders are given.
                 onEnterPort(message, port.id)
-                answered(alert)
+                onDismiss([alert.key])
               }}>Enter port at {port.name}{port.repairs === undefined ? '' : `: ${repairsInWords(port.repairs)}`}</button>
             )}
             {beach && (
