@@ -54,9 +54,9 @@ import type { LandMask } from './world/landMask.ts'
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
- * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70:
- * special attack, whether Japan has come to it and what it has cost and done, the strikes each side has flown at ships and lost
- * by the day, and aircraft crashing into ships and reported so; 71: those strikes only at forces with a carrier, for a year and a half); a save from another format is refused, not converted.
+ * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70: a landing that waits for the guns over its beach to be shelled; 71:
+ * kamikaze attacks, whether Japan has come to them and what they have cost and done, the strikes each side has flown at forces with a carrier
+ * and lost by the day, for a year and a half, and aircraft crashing into ships and reported so); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 71
 

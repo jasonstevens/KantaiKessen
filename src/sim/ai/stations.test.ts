@@ -4,9 +4,10 @@ import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
+import { distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { dayOfContests } from './contest.ts'
-import { dayOfOilers, dayOfScreens, dayOfStations, gatherHeavies, stationFor } from './stations.ts'
+import { dayOfOilers, dayOfScreens, dayOfStations, gatherEscortCarriers, gatherHeavies, stationFor } from './stations.ts'
 import { fitShips } from './theatre.ts'
 
 const world = loadWorld()
@@ -141,6 +142,26 @@ describe('a landing held for want of ships', () => {
     gatherHeavies(state, world, 'japan', target!, staging!)
     expect(going()).toHaveLength(1)
   })
+
+  it('and where no port near has oil for many, one with less gets those its oil would fill twice', () => {
+    const state = fighting()
+    for (const ship of state.ships) {
+      const type = typeOf(ship.id)
+      if (ship.side !== 'japan' || ship.sunk || ship.laidUp || ship.elsewhere || (type !== 'battleship' && type !== 'heavyCruiser' && type !== 'destroyer')) continue
+      for (const taskForce of state.taskForces) taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)
+      delete ship.taskForceId
+      ship.base = 'hashirajima'
+      ship.fuelTons = classOf(world.data, ship.id)!.fuel.tons
+    }
+    state.taskForces = state.taskForces.filter(taskForce => taskForce.shipIds.length > 0)
+    for (const base of state.bases) base.oilTons = base.id === 'hashirajima' ? 200_000 : base.id === 'rabaul' ? 12_000 : 0
+    const [target, staging] = ['port-moresby', 'rabaul'].map(id => state.bases.find(each => each.id === id)!)
+    gatherHeavies(state, world, 'japan', target!, staging!)
+    const [force] = state.taskForces.filter(taskForce => taskForce.side === 'japan' && taskForce.name.endsWith('heavy force'))
+    const heavies = force!.shipIds.filter(id => typeOf(id) === 'battleship' || typeOf(id) === 'heavyCruiser')
+    expect(heavies.length).toBeGreaterThan(0)
+    expect(heavies.reduce((sum, id) => sum + classOf(world.data, id)!.fuel.tons, 0)).toBeLessThanOrEqual(6000)
+  })
 })
 
 describe('heavy ships in port without a screen', () => {
@@ -213,5 +234,23 @@ describe('heavy ships in port without a screen', () => {
     const state = lying('japan', { kobe: [['battleship', 2], ['destroyer', 2]], truk: [['destroyer', 12]] })
     dayOfScreens(state, world, 'japan')
     expect(screens(state)).toEqual([])
+  })
+
+  it('and escort carriers are brought up to where a landing waits for cover, until a division of them is there', () => {
+    const state = lying('allies', { 'pearl-harbor': [['escortCarrier', 1], ['destroyer', 4]] })
+    const [carrier] = state.ships.filter(ship => ship.base === 'pearl-harbor' && typeOf(ship.id) === 'escortCarrier')
+    const squadron = createWar(world, '1942-06-08', 3).squadrons.find(each => each.side === 'allies' && 'shipId' in each.home)!
+    const target = state.bases.find(each => each.id === 'tarawa')!
+    state.estimates.allies.fields = {}
+    state.bases.find(each => each.id === 'suva')!.oilTons = 80_000
+    // One with no aircraft of its own is no cover.
+    gatherEscortCarriers(state, world, 'allies', target)
+    expect(state.taskForces).toEqual([])
+    state.squadrons = [{ ...squadron, strength: 12, home: { shipId: carrier!.id } }]
+    for (let day = 0; day < 2; day++) gatherEscortCarriers(state, world, 'allies', target)
+    expect(state.taskForces.map(each => each.name.endsWith('escort carrier force'))).toEqual([true])
+    const [force] = state.taskForces
+    expect(force!.shipIds.map(typeOf)).toContain('destroyer')
+    expect(distanceNmi(world.data.bases[(force!.mission as { base: string }).base]!.position, world.data.bases.tarawa!.position)).toBeLessThanOrEqual(1500)
   })
 })

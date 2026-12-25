@@ -455,6 +455,33 @@ What that did to the opening is in `doc/verification.md` ("The theatre staff, st
 - **Cover is one fighter for each two of his aircraft in reach**, those far off counting for what they can send so far; it was one for
   each four, however far (`COVER_FOR_EACH` in `risk.ts`).
 
+25 December 2026: what the landings of 1944 waited for (`doc/verification.md`, "Landings that came late"). The same rules for both sides, and
+Claude's calls but where a source is named:
+
+- **Guns over a beach** (`src/sim/ai/gunfire.ts`). Where the enemy's coast guns cover every beach of a place, as far as they are known, no landing sails without a covering force
+  (or carriers' escorts already there) that could silence them: ships whose main guns are heavier than his, with fire to spare for as much on each mounting as a bomber that bombs well brings (`couldSilence`).
+  - The covering force goes in to three miles by day, or by night where he holds the day from the air, and fires at the guns before anything else (`mission.shelled`). It does so
+    again after 20 hours if they have fired since.
+  - The transports keep on until they are 20 miles outside the guns' reach and beat there until it has. After three days, or with no ship left that could do it, they go home.
+  - In history: at Tarawa the battleships and cruisers fired before the landing, and "the coast defense guns on Betio were silent, the guns destroyed or their crews killed"
+    (Stockman, *The Battle for Tarawa*); seven fast battleships shelled Saipan and Tinian two days before the landing there (Crowl, *Campaign in the Marianas*, ch. V).
+- **Reserves** (`src/sim/ai/reserves.ts`). Each day, for the landings of the next 60 days in the order they are due, the men within 1,440 miles of each are counted, those for the
+  earlier ones first. For the first that is short, men come from the nearest base beyond that has 800 or more to spare: one convoy a day, to the nearest port out of
+  his aircraft's reach (an anchorage if there is no port). They go only in ships that carry men between ports and can't land them, the Liberty ship and the KPM steamer, so the
+  troopships are left for the beach; such ships are sent for where the men have none. Japan's cargo ships carry none in the data, so for her this does nothing.
+  - In history a division of Liberty ships was made up to bring the 106th Infantry to Saipan, for want of Navy transports; the 77th Division waited in Hawaii for Guam (Crowl, ch. III, XV).
+- **Every way goes round his coast guns** (`clearOfGuns`; `doc/simulation/logistics.md`, "Routed by danger").
+- **Empty troopships leave a port his aircraft reach by day**, though the way out is as long under them (`ferryGoes`): staying is no safer. Heavy ships believed near still hold them.
+- **Heavy ships for a landing held for want of them** (`gatherHeavies`). Where no port near has 30,000 tons of oil, one with 10,000 gets the ships its oil would fill twice. A port in
+  reach of his aircraft will do where the side's own hold the air there (`heldFromTheAir`), as it does for carriers. The oil they need is reckoned for the way there, not there and back.
+- **Escort carriers** are brought up from the rear, up to four, to a port 300 to 1,500 miles from a landing held for want of cover (`gatherEscortCarriers`). Eight of them were lent for
+  Hollandia (Smith, *The Approach to the Philippines*, ch. II), and three went to Kwajalein (Crowl and Love, ch. XI).
+- **Ships and cover are brought up while the men are.** A landing that waits for men is weighed as if it had them, and what it would lack is sent for.
+- **Stations are at sea** (`standOff`). A force stands so far off a base towards its own port; where that point is land it takes the nearest sea to either side at the same
+  distance. Biak from Port Moresby had been a point in the hills of New Guinea, and carriers sent to it stayed in harbour.
+- **What was weighed is what sails** (`launch`). The carriers a landing or relief is weighed with are reckoned from the destroyers its own escort leaves in port, and are formed before
+  the covering force.
+
 ### Overland
 
 Built 23 December 2026 (`src/sim/ai/overland.ts`; `overland-design.md`, 4.11; Claude's calls but where it says the user's).

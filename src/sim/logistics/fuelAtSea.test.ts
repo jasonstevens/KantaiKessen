@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ensureDamage, modelOf } from '../combat/damage.ts'
 import { applyCommand } from '../command.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
@@ -132,6 +133,28 @@ describe('a force lying idle', () => {
     fill(0.5)
     hourOfFuelWatch(state, world)
     expect(told()).toHaveLength(2)
+  })
+
+  it('is not told of for a ship that can\'t steam, alone or with company that has its fuel', () => {
+    const state = december()
+    const striking = only(state, 'Carrier Striking Force', ['akagi', 'urakaze'])
+    striking.route = []
+    striking.position = { ...force(state, '1st Supply Group').position }
+    const told = () => state.messages.filter(message => message.kind === 'shortOfFuel' && message.taskForceId === striking.id)
+    ship(state, 'urakaze').fuelTons = classOf(world.data, 'urakaze')!.fuel.tons
+    ship(state, 'akagi').fuelTons = classOf(world.data, 'akagi')!.fuel.tons * 0.1
+    ensureDamage(ship(state, 'akagi'), modelOf(world.data, 'akagi')!.model).abandoned = state.time
+    hourOfFuelWatch(state, world)
+    expect(told()).toHaveLength(0)
+    // Her company is still told of when its own tanks are low.
+    ship(state, 'urakaze').fuelTons = classOf(world.data, 'urakaze')!.fuel.tons * 0.2
+    hourOfFuelWatch(state, world)
+    expect(told()).toHaveLength(1)
+    expect(told()[0]!.detail).toMatch(/Urakaze has 20% of hers/)
+    striking.shipIds = ['akagi']
+    delete striking.shortOfFuel
+    hourOfFuelWatch(state, world)
+    expect(told()).toHaveLength(1)
   })
 })
 

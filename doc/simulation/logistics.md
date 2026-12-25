@@ -150,6 +150,9 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   two count half within 300 miles of an airfield of its own with 12 aircraft.
   - The way it sends its shipping is the chain of its own bases that comes cheapest, each mile dearer by twice the
     danger on it, passing each base 30 miles off, and never more than 1.6 times the shortest way.
+  - **Round coast guns** (25 December 2026, `clearOfGuns`). The way, and that of any other force the staff sends from place to place, is taken three miles outside the reach of the
+    enemy's coast guns, as far as they are known, by the shorter side. Guns that reach either end of it are not gone round, nor those with no water past them. Until then ships sunk by
+    gunfire counted for nothing and the guns were not looked at: the shortest way from Tarawa to Majuro goes 3.8 miles off Mili, whose guns reach nine, and convoy after convoy went that way.
   - Convoys, transports, oilers, forces moving from port to port, carriers on a raid and covering forces go so. Forces
     sent after a contact, or to be off a base by a set hour, go the shortest way.
   - No convoy or oiler is sent by a way where the enemy's airfields alone make the danger 0.6, but for a convoy's last

@@ -2255,6 +2255,75 @@ above, and those with the fault mended. A force's ships that fall out and sink l
   those two islands, so what did nothing was sent and what sank them was met less.
 - Seed 3 gains nothing to speak of in those two months, for few dive bombers were in reach. Dive bombers now sink merchantmen everywhere, for both sides, so every war's shipping losses will change: not played yet.
 
+### Landings that came late (25 December 2026)
+
+Why some Allied landings of 1944 came months late or never: Guam in none of four staff-against-staff wars, though Saipan fell in time. The rules made for it are in `doc/ai.md`
+("25 December 2026: what the landings of 1944 waited for"). **Before**: four whole wars on `b4c4273d` (December 1941 and June 1942, seeds 1 and 2). **After**: the same four from their states of
+the end of September 1943, on `6eda75c6`, to the end of 1944. The opening and 1942 were played again from the first day.
+
+History beside the wars before and after (– never, by 31 December 1944). Over the nine places, never counted as 31 December: 85 days off on average before, 47 after; within a month of history 14 of 36, then 21. Not all of it is better: Saipan came two months later in December seed 1, Leyte was not reached in either June war, and Guam still never fell in two.
+
+| Day taken by the Allies | History | Before: December seeds 1; 2, June seeds 1; 2 | After |
+| --- | --- | --- | --- |
+| Tarawa | 23 November 1943 | 4 February; 19 November; 16 November; 9 May | 12 December; 15 November; 16 November; 2 December |
+| Kwajalein | 4 February 1944 | 17 February; 2 February; 31 January; – | 7 February; 9 March; 5 February; 25 March |
+| Manus | 29 February | 2 May; 7 March; 29 December; 25 April | 5 March; 29 February; 12 June; – |
+| Hollandia | 22 April | –; 23 April; 8 May; 24 August | 15 April; 19 April; 10 September; 24 April |
+| Biak | 22 June | 26 December; 22 November; 2 June; – | 6 June; 23 July; 11 June; 31 October |
+| Saipan | 9 July | 12 July; 17 July; 1 September; 25 July | 15 September; 11 July; 23 August; 26 July |
+| Guam | 10 August | –; –; –; – | 8 August; –; –; 23 August |
+| Ulithi | 23 September | –; 19 November; 18 October; 27 September | 18 September; 23 October; 15 December; 30 October |
+| Leyte | 20 October | 16 December; 29 November; –; 17 December | 20 October; 25 December; –; – |
+| Places Japan took back, January to December 1944 | | 26 in the four | 21 in the four |
+
+**What had to hold still**, played from the first day on `6eda75c6`:
+
+| | Before | After |
+| --- | --- | --- |
+| Bases Japan took by 31 May 1942, December seeds 1; 2 | main today 82; 83 | 80; 79 |
+| Mean days to take the 70 that all of these wars took | main today 74.3; 67.2 | 65.5; 67.7 |
+| Guadalcanal, December seeds 1; 2, June seeds 1; 2 | 12, 28, 19, 30 August | 13, 16, 23, 16 August |
+| Buna, June seeds 1; 2 | 20 April 1943; – | 8 January, lost 28 January; 2 January, lost 21 March |
+| Japanese merchantmen sunk by Allied boats, 8 June 1942 to 15 August 1943, June seeds | 197; 224 | 205; 232 |
+| Allied transports sunk, the same months | 13; 15 | 6; 8 |
+
+In December seed 2 Japan took neither Rangoon nor Bataan by June, and Manila on 9 February; on main it took them on 19 March, 27 April and 12 January. The two wars had parted by 10 December, with Force Z
+still at sea in the second. It was chance: seeds 3 and 4, played to the end of May 1942 on both, gave Japan 83 and 84 bases against main's 79 and 83, and Singapore on 28 February and 1 March against 1 March in both.
+
+**The causes, the largest first**, followed back through the saved states. A landing the staff wanted and did not send stood held for a stated reason; the days so held, from September 1943 to the
+end of 1944 in the four wars before, were 11,203 for want of men or the ships for them, 1,168 for his fleet and aircraft together, 934 for his fleet and 408 for his aircraft.
+
+1. **The men were in the rear and nobody brought them forward.** Guam wanted 13,218 on 24 August 1944 (December, seed 1), while Pearl Harbor held 127,000, 3,300 miles off, and 735 Liberty ships lay idle.
+   In history the 77th Division waited in Hawaii for Guam, and the III Amphibious Corps staged through Kwajalein (Crowl, *Campaign in the Marianas*, ch. III, XV). Mended (`reserves.ts`).
+2. **The troopships had been sunk.** Betio's guns sank about 30 in five landings one after another (June, seed 2), which is why Kwajalein never fell there. In history the guns were silenced first (Stockman,
+   *The Battle for Tarawa*). And shipping went three or four miles past the guns of islands left behind, for the router knew of aircraft, ships and submarines but not of guns: 21 merchantmen were
+   lost off Mili alone in half a year of one trial war. Both mended (`gunfire.ts`, `clearOfGuns`).
+3. **Carriers a force was weighed with never sailed.** A station 170 miles off a base towards the carriers' port was on land for 2,500 of the 11,778 pairs of bases 260 to 1,500 miles apart, and the carriers
+   were put back in harbour. The landing or relief had gone on their strength, was weighed again six hours out without them, and turned back. Biak in June 1944 (December, seed 2): nine reliefs
+   sailed and turned back, 56,700 men with those sent twice, and Biak fell to 5,647 Japanese. The same 40 days replayed: 17 reliefs sent to places being fought for, 11 of them back within seven hours; mended, five sent and
+   four landed. Mended (`standOff`, `launch`).
+4. **Troopships lay stranded** in ports under his aircraft, 22 of 31 in December seed 1: the way out was as dangerous as staying, and so they stayed. Mended (`ferryGoes`).
+5. **Heavy ships and escort carriers were not where the landings were.** Battleships lay in ones and twos, for in 32 of 51 held plans looked at no port within 1,000 miles had the 30,000 tons of oil asked
+   for; escort carriers never came forward at all. At Kwajalein there were four old battleships and three escort carriers (Crowl and Love, ch. XI). Mended (`gatherHeavies`, `gatherEscortCarriers`).
+6. **Japan's fleet is whole**, at Guam or Truk, where in history it was spent or in Japanese and Philippine waters. That is so and not a wrong belief: the Allied staff put it at 55 to 173 where 79 to 175
+   was fit. Not changed.
+
+**One landing at a time** was how it went, but not by rule. A side may have eight landing forces out at once (`INVASIONS_AT_ONCE`); in 66 states saved a month apart in the wars before that was reached
+once, and mostly there was one or none, held for the causes above. History had Saipan, Biak, Guam and Sansapor within ten weeks.
+
+**Five recaptures followed**: Hollandia and Manus (December, seed 2), Manus (December, seed 1), Saipan and Biak (June, seed 1). In each a guard of about 3,300 men was landed on by 3,500 to 18,760 in convoys nobody met, and the
+reliefs' men were in the rear or turned back at sea (causes 1 and 3).
+
+**Still wrong**
+
+- **Garrisons run short where the reserves don't look**, for they are sent only for landings to come. In December seed 2, part played, Manus held 5,272 men beside 2,406 Japanese still inland when 10,000 more landed in
+  May 1944 and took it back; Hollandia held 3,424 of the 6,761 wanted a month before it fell.
+- **Japan's convoys to such places are seldom met** by ships.
+- **Landing ships carry nobody between bases.**
+- **A carrier group is left behind for want of destroyers** where the men's escort takes them. The landing is now held for that and says so, where it sailed on their strength before.
+
+**Claude's calls**: three miles outside the guns and 45 degrees at a turn, 60 days and one convoy a day for reserves, 10,000 tons of oil for a lesser port, four escort carriers, three days' wait for the guns to be shelled.
+
 ### When a garrison is cut off (24 December 2026)
 
 The rule the user changed on 23 December 2026 (`overland-design.md`, 4.7): only where ships can't get through or supplies are running out,

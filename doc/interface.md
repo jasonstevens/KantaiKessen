@@ -485,6 +485,7 @@ The rest are Claude's calls:
   a slowing and a watched strike hold the clock under it and never change it. Several stops on one tick are one stop.
   "Resume at 1 hr a second" is on every card that is holding the clock, last in its row; Space does the same. An answer given
   on such a card sets the clock going too, unless another card is still holding it. A button that only opens something doesn't.
+  Nor does "Enter port at ...": the ships are in at once, and their port is where the next orders are given.
 - **One event, one card** (`src/ui/shell/alertStack.ts`): a raid and what it did, a ship's hits, crippling and loss, and
   the sightings of one minute (a line each, three at most, then "And 2 more.") share a card. Later news takes its words and
   keeps its place.
