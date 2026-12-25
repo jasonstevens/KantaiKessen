@@ -3,6 +3,13 @@
   "class": "colorado",
   "navy": "unitedStates",
   "commissioned": "1923-08-30",
+  "refits": [
+    {
+      "class": "colorado-1944",
+      "from": "1944-02-23",
+      "days": 52
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -24,7 +31,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Colorado (BB-45)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_colorado.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_colorado.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file colorado-1944.json."
   ],
   "notes": "Navypedia: SC and two Mark 3 with the refit of June 1941 to January 1942. UNSURE: Navypedia lists no SG for her; the one of January 1943 is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -5,7 +5,7 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers } from './direction.ts'
 import { LOW_FT, levelsOf, seesLevel, stationOf } from './height.ts'
 import { flightCount } from './squadrons.ts'
-import type { AttackKind, AttackSection, Flight, MetLevel } from './types.ts'
+import type { AttackKind, AttackSection, Flight, MetLevel, SectionRun } from './types.ts'
 import type { BaseTarget } from '../land/targets.ts'
 
 /**
@@ -42,6 +42,13 @@ export interface RaidLevel {
   attack: AttackKind
 }
 
+/** What became of an aircraft flown into a ship. One per line, in name order: went into the sea clear of her unstopped, fell close aboard, was shot down, or struck her. */
+export type CrashFate =
+  | 'clear'
+  | 'close'
+  | 'down'
+  | 'struck'
+
 /** One section's run as the viewing side sees it. */
 export interface SectionView {
   /** Which of the strike's sections it is: the same from view to view. */
@@ -69,6 +76,9 @@ export interface SectionView {
   hits?: number
   /** Bombs that fell close alongside the viewing side's own ships. */
   nearMisses?: number
+  /** An aircraft flown to crash into her, once it has gone in: what became of it, as the viewing side saw it, and how far off her guns stopped it, in yards. */
+  fate?: CrashFate
+  stoppedYards?: number
   /**
    * On an airfield: the aircraft wrecked on the ground, as its crews claimed them for the side that flew it, and as
    * the field counted them for the side it fell on.
@@ -162,7 +172,7 @@ export function ownAttack(state: SimState, world: World, flight: Flight): Attack
       at: section.at,
       from: section.commit?.from ?? section.from,
       ...runView(state, section),
-      ...(section.run && { position: { ...section.run.position }, fire: section.run.fire, downed: section.run.downed, ...(field ? { wrecked: section.run.claimed } : { hits: section.run.claimed }) }),
+      ...(section.run && { position: { ...section.run.position }, fire: section.run.fire, downed: section.kind === 'crash' && section.run.claimed > 0 ? 0 : section.run.downed, ...(field ? { wrecked: section.run.claimed } : { hits: section.run.claimed }), ...(section.kind === 'crash' && { fate: section.run.claimed > 0 ? 'struck' as const : section.run.downed > 0 ? 'down' as const : 'clear' as const }) }),
     })),
   }
 }
@@ -193,11 +203,13 @@ export function theirAttack(state: SimState, world: World, flight: Flight, side:
         from: commit?.from ?? section.from,
         ...runView(state, section),
         ...(commit && !run && { shipId: commit.shipId }),
-        ...(run && { position: { ...run.position }, ...(run.shipId !== undefined && { shipId: run.shipId }), fire: run.fire, downed: run.downed, ...(run.wrecked !== undefined ? { wrecked: run.wrecked } : { hits: run.bombHits + run.torpedoHits, nearMisses: run.nearMisses }) }),
+        ...(run && { position: { ...run.position }, ...(run.shipId !== undefined && { shipId: run.shipId }), fire: run.fire, downed: run.downed, ...(run.wrecked !== undefined ? { wrecked: run.wrecked } : { hits: run.bombHits + run.torpedoHits + (run.crashed ?? 0), nearMisses: run.nearMisses }), ...(section.kind === 'crash' && { fate: fateOf(run), ...(run.stoppedYards !== undefined && { stoppedYards: run.stoppedYards }) }) }),
       }]
     }),
   }
 }
+
+const fateOf = (run: SectionRun): CrashFate => ((run.crashed ?? 0) > 0 ? 'struck' : run.nearMisses > 0 ? 'close' : run.downed > 0 ? 'down' : 'clear')
 
 /** How long after a strike's attack has ended the side it fell on still has it on the plot, to see it go. */
 export const ATTACK_SHOWN_SECONDS = 600

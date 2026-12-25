@@ -3,6 +3,13 @@
   "class": "mahan",
   "navy": "unitedStates",
   "commissioned": "1936-09-19",
+  "refits": [
+    {
+      "class": "mahan-1944",
+      "from": "1944-01-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -19,7 +26,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Smith (DD-378)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file mahan-1944.json."
   ],
   "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

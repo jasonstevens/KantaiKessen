@@ -37,15 +37,15 @@ const DECK_M = 2.5
 /** The chance her hangar's sprinklers are got on at a hit: they were in Enterprise in 1942 and 1945, not in Princeton. */
 const SPRINKLERS_ON = 0.5
 /** Where a navy left a holed flight deck to a yard it is out of action for this long, which is to say until she is repaired. */
-const TILL_REPAIRED_HOURS = 5 * 365 * 24
+export const TILL_REPAIRED_HOURS = 5 * 365 * 24
 /**
  * The share of shells bursting in a magazine's part of the ship that find its powder, and not the handling rooms, shell and passages round it: one
  * magazine burned, Boise's, of the 200 hits or so on her, Atlanta, Quincy, San Francisco, South Dakota and Vincennes, where every such burst lighting it gave four.
  */
 const FINDS_POWDER = 0.25
 /** Fuelled aircraft among which a bomb bursts are alight at once: this fiercely, and by so much more with a hangar full of them (judgement; Princeton's six had it out of hand in minutes). */
-const AIRCRAFT_FIRE = 0.6
-const AIRCRAFT_FIRE_FULL = 0.4
+export const AIRCRAFT_FIRE = 0.6
+export const AIRCRAFT_FIRE_FULL = 0.4
 /** The chance a bomb bursting in a magazine sets it off, before the size of its burst is added. */
 const MAGAZINE_RISK = 0.03
 
@@ -55,14 +55,14 @@ function burstKg(shell: { kind: string; weightKg: number; burstingChargeKg?: num
 }
 
 /** A ship's damage as something strikes her, with her petrol as it stood when the first did. */
-function struck(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, warned = false): ShipDamage {
+export function struck(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, warned = false): ShipDamage {
   const damage = ensureDamage(ship, model)
   fixPetrol(context, ship, shipClass, model, damage, warned)
   findDoors(context, ship, model, damage)
   return damage
 }
 
-const controlOf = ({ state, world }: Context, ship: ShipState, shipClass: ShipClass): DamageControl => damageControlOf(world.data, shipRecord(world.data, ship.id)?.navy ?? shipClass.navy, state.time)
+export const controlOf = ({ state, world }: Context, ship: ShipState, shipClass: ShipClass): DamageControl => damageControlOf(world.data, shipRecord(world.data, ship.id)?.navy ?? shipClass.navy, state.time)
 
 export interface ShellHit {
   gun: string
@@ -162,7 +162,7 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
 }
 
 /** What stands in a carrier's hangar for a fire to feed on, and the weapons in it, which are returned. */
-function loadHangar(damage: ShipDamage, { armed, fireLoad, loose }: Readiness): number {
+export function loadHangar(damage: ShipDamage, { armed, fireLoad, loose }: Readiness): number {
   if (fireLoad > 0) damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, fireLoad)
   const ordnance = armed + loose
   if (ordnance > 0) damage.ordnance = Math.max(damage.ordnance ?? 0, ordnance)
@@ -180,12 +180,20 @@ export interface BombHit {
   /** What a carrier had aboard, and whether the raid was seen coming. */
   readiness?: Readiness
   warned?: boolean
+  /** The share of its piercing left to a bomb still on the aircraft that carried it, which struck at the aircraft's angle. */
+  slant?: number
 }
 
-/** How much deck armour a bomb goes through, in millimetres: by its weight, and more from a height. */
-export function bombPenetrationMm(bombKg: number, level: boolean): number {
-  return 4.5 * Math.sqrt(bombKg) * (level ? 1.25 : 1)
+/** How much deck armour a bomb goes through, in millimetres: by its weight, and more from a height; `slant`, the share of it left to one carried in at an angle. */
+export function bombPenetrationMm(bombKg: number, level: boolean, slant = 1): number {
+  return 4.5 * Math.sqrt(bombKg) * (level ? 1.25 : 1) * slant
 }
+
+/**
+ * A bomb's burst as `burst` counts it. About a third of its weight is its filling, which bursts in the open or in large spaces: it does there what
+ * a shell's much smaller burster does shut inside a compartment, so it is counted at a seventh.
+ */
+export const bombCharge = (bombKg: number): number => Math.min(25, bombKg * 0.3 * 0.15)
 
 /** A bomb strikes a ship's deck: whether it gets through, and what it does where it bursts. */
 export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): 'deck' | 'hold' | undefined {
@@ -200,10 +208,8 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
   const inCitadel = section >= model.citadel[0] && section <= model.citadel[1]
   const deckIndex = deckOf(model, section).index
   const centreIndex = inboard(model, section, roll(context) < 0.5 ? 'port' : 'starboard').index
-  // About a third of a bomb's weight is its filling, which bursts in the open or in large spaces: it does there what
-  // a shell's much smaller burster does shut inside a compartment, so it is counted at a seventh.
-  const charge = Math.min(25, hit.bombKg * 0.3 * 0.15)
-  const penetration = bombPenetrationMm(hit.bombKg, hit.level)
+  const charge = bombCharge(hit.bombKg)
+  const penetration = bombPenetrationMm(hit.bombKg, hit.level, hit.slant)
   let result: 'deck' | 'hold' = 'deck'
   if (shipClass.aircraft.flightDeck) {
     if (penetration >= (shipClass.armour.flightDeck ?? 0)) {

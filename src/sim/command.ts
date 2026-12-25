@@ -6,6 +6,7 @@ import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, str
 import { PATROL_FT } from './air/height.ts'
 import { holdStrike, planStrike } from './air/planStrike.ts'
 import { isHeld } from './air/readiness.ts'
+import { setSpecialAttack } from './air/special.ts'
 import { flownByStaff, homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { armsFor } from './air/torpedoStock.ts'
@@ -70,11 +71,11 @@ export type Command =
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'March'; base: string; to: string; units?: string[] }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number; men?: number }
-  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
+  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget; approach?: 'high' | 'low' }
   | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
   | { type: 'OrderLook'; squadronId: number; aircraft: number; baseId: string }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
-  | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
+  | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number; approach?: 'high' | 'low' }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
   | { type: 'PatchShip'; shipId: string; patch: boolean }
   | { type: 'PromoteAdmiral'; admiralId: string }
@@ -97,6 +98,7 @@ export type Command =
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
   /** `base`: sent to a base, and not to a point at sea; off an enemy's it stops short (`logistics/standOff.ts`), but for `rightIn`. */
   | { type: 'SetRoute'; taskForceId: number; destination: Position; base?: string; rightIn?: true }
+  | { type: 'SetSpecialAttack'; authorised: boolean }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
   | { type: 'SetStaff'; what: keyof SimState['staff']; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
@@ -199,7 +201,7 @@ function done(reason: string | undefined): CommandResult {
 }
 
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
-  if ('squadrons' in command && new Set(command.squadrons.map(part => part.squadronId)).size !== command.squadrons.length) return refuse('The same squadron was named twice.')
+  if ('squadrons' in command && new Set(command.squadrons.map(part => `${part.squadronId}${part.special ? ' special' : ''}`)).size !== command.squadrons.length) return refuse('The same squadron was named twice.')
   switch (command.type) {
     case 'AppointFleetCommander':
       return done(appointFleetCommander(state, world, side, command.fleetId, command.admiralId, command.flag))
@@ -364,7 +366,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       // At a base of the side's own, only the enemy's men ashore on it.
       if (base.side === side && (command.what !== 'troops' || !base.ashore)) return refuse('That is not an enemy base.')
       if (command.what === 'locks' && !record.canal) return refuse('There are no locks there.')
-      const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
+      if (command.what === 'patrol') {
+        if (!record.airfield) return refuse('There is no airfield there.')
+        const patrol = planFlight(state, world, side, { mission: 'cap', parts: command.squadrons, target: { baseId: command.baseId, what: 'patrol', position: { ...record.position } } })
+        return typeof patrol === 'string' ? refuse(patrol) : { ok: true }
+      }
+      const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, ...(command.approach && { approach: command.approach }), target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderBombardment': {
@@ -402,7 +409,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const later = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds + arms.seconds)
       const inTime = arms.torpedoes && (arms.seconds === 0 || sunAltitude(state.time + pace.deckSeconds + arms.seconds + (distanceNmi(from.position, later) / pace.knots) * 3600, later) > 0)
       const position = inTime ? later : bombs
-      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, ...(arms.torpedoes && { torpedoes: inTime ? 'all' as const : 'atHand' as const }), target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
+      const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, ...(command.approach && { approach: command.approach }), ...(arms.torpedoes && { torpedoes: inTime ? 'all' as const : 'atHand' as const }), target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
     }
     case 'OrderTransfer': {
@@ -629,6 +636,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete taskForce.awaitingOil
       return warned(state, world, taskForce)
     }
+    case 'SetSpecialAttack': return done(setSpecialAttack(state, world, side, command.authorised))
     case 'SetSpeed': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')

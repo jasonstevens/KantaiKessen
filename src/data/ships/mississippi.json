@@ -4,6 +4,18 @@
   "navy": "unitedStates",
   "commissioned": "1917-12-18",
   "canal": {},
+  "refits": [
+    {
+      "class": "new-mexico-1943",
+      "from": "1943-08-15",
+      "days": 50
+    },
+    {
+      "class": "mississippi-1944",
+      "from": "1944-03-25",
+      "days": 60
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -26,7 +38,8 @@
   "sources": [
     "Wikipedia, \"USS Mississippi (BB-41)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
     "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_mexico.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_mexico.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file new-mexico-1943.json/mississippi-1944.json."
   ],
   "notes": "Navypedia: SC and Mark 3 between December 1941 and January 1942; SG in November 1942, for which the 1st stands."
 }

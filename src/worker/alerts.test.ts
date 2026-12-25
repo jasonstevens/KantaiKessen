@@ -47,9 +47,11 @@ describe('alert settings', () => {
     expect(does({ kind: 'shipHit', staff: true })).toBe('log')
   })
 
-  it('stops for what asks something, and for the staff\'s forces for nothing but those three', () => {
-    for (const kind of ['battleBegins', 'decisionNeeded', 'leavingAdvised', 'outOfFuel', 'shipDisabled', 'shipRunningDry'] as const) expect(does({ kind })).toBe('pause')
-    expect(ALERT_KINDS.filter(kind => INSTALLED.staff[kind] === 'pause')).toEqual(['capitalShipHit', 'largeShipCrippled', 'largeShipSunk'])
+  it('stops for what asks something, and for the staff\'s forces for nothing but those three and the first special attack', () => {
+    for (const kind of ['battleBegins', 'decisionNeeded', 'leavingAdvised', 'outOfFuel', 'shipDisabled', 'shipRunningDry', 'specialAttackProposed'] as const) expect(does({ kind })).toBe('pause')
+    expect(ALERT_KINDS.filter(kind => INSTALLED.staff[kind] === 'pause')).toEqual(['capitalShipHit', 'firstSpecialAttack', 'largeShipCrippled', 'largeShipSunk'])
+    expect(does({ kind: 'airAttack', alertKind: 'firstSpecialAttack' })).toBe('pause')
+    expect(does({ kind: 'airAttack' })).toBe('show')
   })
 
   it('takes the staff\'s setting for an event about a force left to the staff', () => {

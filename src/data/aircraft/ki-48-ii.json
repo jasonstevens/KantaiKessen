@@ -16,6 +16,8 @@
     "kg": 50,
     "count": 8
   },
+  "loadedKg": 6100,
+  "fuelKg": 1215,
   "fixedGuns": [],
   "flexibleGuns": 4,
   "armour": true,
@@ -25,5 +27,5 @@
     "Wikipedia, \"Kawasaki Ki-48\", revision 1313801504, maximum speed.",
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 552A (Lily 2): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-eighths of its range with its load (1,055 with 400 kg, TAIC)."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-eighths of its range with its load (1,055 with 400 kg, TAIC).  Weight fuelled and manned, without its bombs: 6,500 kg gross (Wikipedia) less its usual load. Petrol: the 445 US gallons of normal fuel on the TAIC sheet (552A), at 0.72 kg a litre."
 }

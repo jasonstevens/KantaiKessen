@@ -3,6 +3,13 @@
   "class": "portland",
   "navy": "unitedStates",
   "commissioned": "1932-11-15",
+  "refits": [
+    {
+      "class": "indianapolis-1944",
+      "from": "1944-07-01",
+      "days": 45
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -33,7 +40,8 @@
   "sources": [
     "Wikipedia, \"USS Indianapolis (CA-35)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Indianapolis\" (CA-35), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_portland.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_portland.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file indianapolis-1944.json."
   ],
   "notes": "Navypedia: SC, Mark 3 and Mark 4 early in 1942, for which 1 March stands; SG, and SK for SC, in May 1943."
 }

@@ -110,7 +110,7 @@ function shareOut(state: SimState, world: World, parts: readonly FlightPart[], s
   let left = stock
   for (const part of parts.toSorted((a, b) => b.count - a.count)) {
     const aircraft = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']
-    if (!takesTorpedoes(aircraft)) continue
+    if (part.special || !takesTorpedoes(aircraft)) continue
     const most = which === 'all' || !exchanges(aircraft) ? part.count : Math.min(part.count, on(part.squadronId))
     const count = left >= most ? most : Math.floor(left / SECTION) * SECTION
     shares.set(part, count)

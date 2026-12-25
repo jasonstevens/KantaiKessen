@@ -3,6 +3,7 @@ import { moveShip, offsetNmi, rangeYards, turnTo } from '../combat/kinematics.ts
 import type { ShipClass } from '../data/schema.ts'
 import type { ShipState, SimState, Torpedo, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
+import { HIGH_DIVE_DEGREES } from './crash.ts'
 import { DIVE_SECONDS } from './drop.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
 import type { AttackSection } from './types.ts'
@@ -58,7 +59,7 @@ export function headingClearOf(ship: ShipState, shipClass: ShipClass, maxKnots: 
   return best?.heading ?? battle.heading
 }
 
-/** Orders the helm of each ship of a force that is under attack and that the player doesn't conn: from torpedoes in the water first, then from torpedo planes coming in, then from dive bombers coming down. */
+/** Orders the helm of each ship of a force that is under attack and that the player doesn't conn: from torpedoes in the water first, then from torpedo planes coming in, then from aircraft being flown into her, then from dive bombers coming down. */
 export function helmUnderAttack(state: SimState, world: World, taskForce: TaskForce, ships: readonly ShipState[]): void {
   if (state.time % HELM_EVERY_SECONDS !== 0) return
   const coming: AttackSection[] = state.flights.flatMap(flight => (flight.attack?.taskForceId === taskForce.id ? flight.attack.sections.filter(section => section.commit && !section.run) : []))
@@ -74,11 +75,18 @@ export function helmUnderAttack(state: SimState, world: World, taskForce: TaskFo
       heading = headingClearOf(ship, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, torpedoes)
     } else {
       const torpedoPlanes = on.filter(section => section.kind === 'torpedo').toSorted((a, b) => a.at - b.at)[0]
+      const crashing = on.filter(section => section.kind === 'crash').toSorted((a, b) => a.at - b.at)[0]
       const divers = on.filter(section => section.kind === 'dive' && state.time >= section.at - Math.min(DIVE_SECONDS, PUSH_OVER_SECONDS)).toSorted((a, b) => a.at - b.at)[0]
       if (torpedoPlanes?.commit) {
         // Right ahead or right astern of her, whichever is the smaller turn.
         const from = torpedoPlanes.commit.from
         heading = Math.abs(turnTo(battle.heading, from)) <= 90 ? from : (from + 180) % 360
+      } else if (crashing?.commit) {
+        // Beam on to one coming down from a height: the narrow target is then along his dive, and most guns bear ("a single diver abeam",
+        // COMINCH P-009, chapter VII); end on to one coming in low, whose line she then crosses narrowest.
+        const from = crashing.commit.from
+        const [one, other] = (crashing.diveDegrees ?? 0) >= HIGH_DIVE_DEGREES ? [from + 90, from - 90] : [from, from + 180]
+        heading = ((Math.abs(turnTo(battle.heading, one)) <= Math.abs(turnTo(battle.heading, other)) ? one : other) + 360) % 360
       } else if (divers?.commit) {
         // Full helm towards the side they come down from.
         heading = (battle.heading + (turnTo(battle.heading, divers.commit.from) >= 0 ? 170 : -170) + 360) % 360

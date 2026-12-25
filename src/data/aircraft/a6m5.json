@@ -12,6 +12,9 @@
   "maxKnots": 305,
   "rangeNmi": 1037,
   "radiusNmi": 360,
+  "specialBombKg": 250,
+  "loadedKg": 2733,
+  "fuelKg": 425,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -28,7 +31,9 @@
   "airCombat": 7.5,
   "sources": [
     "J. P. J. Matsuura, \"A6M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/a6m.htm",
-    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 102D (Zeke 52): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 102D (Zeke 52): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
+    "Wikipedia, \"Kamikaze\", revision 1390988903, the 250 kg bomb on a Zero.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheet for the Zeke 52: archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE, still from memory: the day it entered service. Radius: 0.28 of its range with a drop tank (1,283 at 172 knots, TAIC). \"airCombat\" is worked out by the formula in doc/data/sources.md."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: 0.28 of its range with a drop tank (1,283 at 172 knots, TAIC). \"airCombat\" is worked out by the formula in doc/data/sources.md. Weight fuelled and manned: 2,733 kg loaded (combinedfleet.com; 6,026 lb on the TAIC sheet). Petrol: the 156 US gallons of normal fuel on the TAIC sheet (Zeke 52), at 0.72 kg a litre."
 }

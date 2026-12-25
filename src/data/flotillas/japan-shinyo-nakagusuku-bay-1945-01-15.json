@@ -1,0 +1,12 @@
+{
+  "name": "Explosive boats, Nakagusuku Bay",
+  "navy": "japan",
+  "craft": "ijn-shinyo",
+  "count": 62,
+  "base": "nakagusuku-bay",
+  "from": "1945-01-15",
+  "sources": [
+    "B. Hackett and S. Kingsepp, \"Explosive Motorboats based at Okinawa 1944-1945\": combinedfleet.com/OkinawaEMB.htm."
+  ],
+  "notes": "The 22nd Squadron, 45 boats, from 15 January 1945 near Chinen; and the 42nd, 17 fit for use, from 1 March, counted with it here. The army's boats at the Keramas, over 300, were taken before any went out and are left out."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Explosive boats, Lingayen Gulf",
+  "navy": "japan",
+  "craft": "ijn-shinyo",
+  "count": 50,
+  "base": "lingayen",
+  "from": "1944-12-01",
+  "sources": [
+    "Wikipedia, \"Shinyo (suicide motorboat)\", revision 1358992984."
+  ],
+  "notes": "They attacked in Lingayen Gulf on 10 January 1945. UNSURE: how many there were and the day they came."
+}

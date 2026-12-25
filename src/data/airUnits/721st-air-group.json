@@ -1,0 +1,14 @@
+{
+  "name": "721st Air Group",
+  "navy": "japan",
+  "aircraft": "g4m2e",
+  "count": 36,
+  "experience": "trained",
+  "base": "kagoshima",
+  "from": "1945-03-21",
+  "special": true,
+  "sources": [
+    "Wikipedia, \"Yokosuka MXY-7 Ohka\", revision 1391678440."
+  ],
+  "notes": "Eighteen flew on 21 March 1945. UNSURE: its strength, and its crews' experience, which is judged. It flew from Kanoya, which is not a base here: Kagoshima stands for it."
+}

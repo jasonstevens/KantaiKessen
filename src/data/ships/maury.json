@@ -3,6 +3,13 @@
   "class": "gridley",
   "navy": "unitedStates",
   "commissioned": "1938-08-05",
+  "refits": [
+    {
+      "class": "gridley-1943",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -20,7 +27,8 @@
   "sources": [
     "Wikipedia, \"USS Maury (DD-401)\", and the works it cites: commissioning and fate, read from the article's summary box.",
     "Navypedia, https://www.navypedia.org/ships/usa/us_dd_gridley.htm (read through the Internet Archive, 22 December 2026).",
-    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"Battle of Tassafaronga\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Tassafaronga/index.html (read 22 December 2026)."
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"Battle of Tassafaronga\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Tassafaronga/index.html (read 22 December 2026).",
+    "Her refit: the sources and rule of the class file gridley-1943.json."
   ],
   "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\"). She had no SG on 30 November 1942 (ONI Combat Narrative, \"Battle of Tassafaronga\")."
 }

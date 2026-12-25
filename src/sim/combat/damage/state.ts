@@ -1,6 +1,7 @@
 import { nextRandom } from '../../core/random.ts'
 import { carries, hasHold } from '../../data/lift.ts'
 import type { GameData, ShipClass } from '../../data/schema.ts'
+import { hitsOn } from '../../detect/afterAction.ts'
 import { claim } from '../../detect/claims.ts'
 import { tell } from '../../detect/messages.ts'
 import { CAPITAL_TYPES, LARGE_TYPES } from '../../detect/weight.ts'
@@ -105,13 +106,14 @@ const STRUCK_AGAIN_SECONDS = 12 * 3600
 export function struck({ state, world }: Context, ship: ShipState): { detail: string } | undefined {
   const damage = ship.damage
   if (!damage) return undefined
-  const { ownHits, toldStruck } = damage
-  const now = { bombs: damage.bombHits, shells: damage.shellHits - (ownHits?.shells ?? 0), torpedoes: damage.torpedoHits - (ownHits?.torpedoes ?? 0) }
-  const since = { bombs: now.bombs - (toldStruck?.bombs ?? 0), shells: now.shells - (toldStruck?.shells ?? 0), torpedoes: now.torpedoes - (toldStruck?.torpedoes ?? 0) }
-  if (since.bombs + since.shells + since.torpedoes <= 0 || !CAPITAL_TYPES.has(classOf(world.data, ship.id)?.type ?? 'cargoShip')) return undefined
+  const { toldStruck } = damage
+  const now = hitsOn(damage)
+  const since = { bombs: now.bombs - (toldStruck?.bombs ?? 0), crashes: now.crashes - (toldStruck?.crashes ?? 0), shells: now.shells - (toldStruck?.shells ?? 0), torpedoes: now.torpedoes - (toldStruck?.torpedoes ?? 0) }
+  if (since.bombs + since.crashes + since.shells + since.torpedoes <= 0 || !CAPITAL_TYPES.has(classOf(world.data, ship.id)?.type ?? 'cargoShip')) return undefined
   if (toldStruck && state.time - toldStruck.time < STRUCK_AGAIN_SECONDS) return undefined
   damage.toldStruck = { time: state.time, ...now }
   const parts = ([['torpedoes', 'torpedo'], ['bombs', 'bomb'], ['shells', 'shell']] as const).flatMap(([what, one]) => (since[what] <= 0 ? [] : [since[what] === 1 ? `a ${one}` : `${since[what]} ${what}`]))
+  if (since.crashes > 0) parts.push(`${since.crashes === 1 ? 'an' : since.crashes} aircraft flown into her`)
   return { detail: `by ${parts.join(' and ')}` }
 }
 

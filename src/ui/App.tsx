@@ -39,6 +39,7 @@ import { SetupScreen } from './setup/SetupScreen.tsx'
 import type { WarChosen } from './setup/WarChoice.tsx'
 import { AlertSettingsDialog } from './shell/AlertSettingsDialog.tsx'
 import { Alerts } from './shell/Alerts.tsx'
+import { PROPOSAL, withProposal } from './shell/alertStack.ts'
 import { CLEAR_SIZE_START, type ChartLayer, ChartLayers, DEFAULT_LAYERS } from './shell/ChartLayers.tsx'
 import { ForcesTree } from './shell/ForcesTree.tsx'
 import { MessageLog } from './shell/MessageLog.tsx'
@@ -134,6 +135,8 @@ export function App() {
   const [logAsked, setLogAsked] = useState<{ times: number; for: 'all' | 'diary' }>({ times: 0, for: 'all' })
   /** The report open, as it was when it was opened. */
   const [reading, setReading] = useState<DiaryView>()
+  /** The staff's proposal of special attack has been answered, though the view does not show it yet. */
+  const [answered, setAnswered] = useState(false)
   /** How far the watched strike had got at the last view, to set the clock again only as it reaches the next stage. */
   const watchStage = useRef<WatchStage>(undefined)
 
@@ -447,6 +450,10 @@ export function App() {
       </Suspense>
     )
   }
+  // Until the view has the answer, the proposal is not shown again; from then, another may be.
+  const proposed = view?.specialAttack?.standing === 'proposed'
+  if (answered && !proposed) setAnswered(false)
+
   if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} {...saves} onGallery={() => setGallery(true)} />
 
   const current = view
@@ -531,6 +538,23 @@ export function App() {
   // What has happened since it was opened is in it: another strike, a ship gone down.
   const report = reading && (view.diary.latest.find(entry => entry.id === reading.id) ?? reading)
   const watchingFlight = watching?.kind === 'flight' ? watching.id : undefined
+
+  const waiting = proposed && !answered
+  const alerts = withProposal(sim.alerts, waiting, view.messages)
+  const answerSpecial = (authorised: boolean): void => {
+    setAnswered(true)
+    sim.send({ type: 'SetSpecialAttack', authorised })
+  }
+  /** Authorised or withdrawn under Air operations: where the proposal still waits, that is its answer, and a clock it was holding goes on. */
+  const orderSpecial = (authorised: boolean): void => {
+    if (!waiting) {
+      sim.send({ type: 'SetSpecialAttack', authorised })
+      return
+    }
+    answerSpecial(authorised)
+    sim.dismissAlerts([PROPOSAL])
+    if (alerts.some(alert => alert.key === PROPOSAL && alert.holding) && !alerts.some(alert => alert.key !== PROPOSAL && alert.holding)) setPaused(false)
+  }
 
   return (
     <HelpProvider value={{ openManual }}>
@@ -715,7 +739,7 @@ export function App() {
                   for (const home of air.homes) sim.send({ type: 'SetAirOrders', home, staff: on })
                 }} />,
               })}
-              air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
+              air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} special={view.specialAttack} onSpecial={orderSpecial} />}
               fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}
               fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
               landing={selected.landingParty && landingBlock(selected, selected.landingParty.at, { onBase: id => select(undefined, id) })}
@@ -781,7 +805,7 @@ export function App() {
               time={view.time}
               aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               onClose={() => select(undefined, undefined)}
-              air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} name={selectedBase.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
+              air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} name={selectedBase.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} special={view.specialAttack} onSpecial={orderSpecial} />}
               {...(selectedBase.side !== view.side && {
                 look: <LookOrder base={selectedBase} places={view.enemyFleet.places.filter(place => place.baseId === selectedBase.id)} lookers={lookers(view, selectedBase)} why={whyNoLook(view, selectedBase)} time={view.time} onCommand={sim.send} />,
               })}
@@ -889,7 +913,7 @@ export function App() {
             />
           )}
           <Alerts
-            alerts={sim.alerts}
+            alerts={alerts}
             reportFor={reportFor}
             onReport={setReading}
             side={view.side}
@@ -913,6 +937,7 @@ export function App() {
               return base && { id: base.id, name: base.name, ...(repairs !== undefined && { repairs }) }
             }}
             unansweredFor={message => {
+              if (message.kind === 'specialAttackProposed') return `It is yours to decide. Refusing costs nothing, and either answer can be changed later under Air operations.${alerts.some(alert => alert.key === PROPOSAL && alert.holding) ? ' The clock goes on when you have answered.' : ''}`
               const disabled = message.kind === 'shipDisabled' ? view.taskForces.find(each => each.id === message.taskForceId)?.disabled : undefined
               if (!disabled?.told || disabled.shipId !== message.shipId || disabled.choice !== undefined || disabled.left !== undefined) return undefined
               return `The staff decides at ${formatTime(disabled.deadline).split(', ')[1]} GMT if you don't.`
@@ -932,6 +957,7 @@ export function App() {
             stopped={sim.stopped ? { onLoad: () => setDialog('load') } : undefined}
             newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}
             choicesFor={message => {
+              if (message.kind === 'specialAttackProposed') return waiting ? [{ label: 'Refuse', onChoose: () => answerSpecial(false) }, { label: 'Authorise', onChoose: () => answerSpecial(true) }] : []
               const due = message.kind === 'rotationDue' ? view.fleets.find(fleet => fleet.id === message.fleetId) : undefined
               if (due) return [{ label: `Open ${due.name}`, opens: true, onChoose: () => openFleet(due.id) }]
               const leaving = message.kind === 'leavingAdvised' ? view.plans.find(plan => plan.id === message.planId) : undefined

@@ -101,6 +101,8 @@ export type Mission =
   | { kind: 'invade'; base: string; home: string; dawn?: number; gunfire?: number }
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
+  /** Destroyers out toward an enemy field, so far from the carrier force they came from, or from a base with a landing on it (`ai/pickets.ts`). */
+  | { kind: 'picket'; taskForceId?: number; base?: string; toward: string; nmi: number; home: string }
   /** `on`: with a landing, the hour it is wanted off the base; until then it waits further out. `looked`: the day it looked into the harbour before striking, and `expected` what the ships there were thought to be worth. */
   | { kind: 'raid'; base: string; expected?: number; home: string; looked?: number; until?: number; struck?: number; field?: number; stay?: number; on?: number; sailed?: number }
   /** Men or stores for a base of the side's; `arrive`: when it was to be there as it sailed, which it was weighed for. */

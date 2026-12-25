@@ -22,6 +22,8 @@ export type BaseTarget =
   | 'airfield'
   | 'guns'
   | 'locks'
+  /** Its field, for fighters to stand over (`air/specialDefence.ts`): nothing is dropped. */
+  | 'patrol'
   | 'ships'
   | 'stores'
   | 'troops'

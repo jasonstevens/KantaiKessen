@@ -17,6 +17,8 @@
     "count": 2
   },
   "torpedo": "ijn-45cm-type-91",
+  "loadedKg": 9500,
+  "fuelKg": 2670,
   "fixedGuns": [],
   "flexibleGuns": 2,
   "armour": false,
@@ -27,5 +29,5 @@
     "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 303A (Frances 11): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\".",
     "Wikipedia, \"Yokosuka P1Y Ginga\", revision 1389399957, service."
   ],
-  "notes": "Radius: three-eighths of its range with its load (1,330). The range is read between the TAIC sheet's 2,110 at 142 knots and 770 at 242, at the 200 knots it cruised."
+  "notes": "Radius: three-eighths of its range with its load (1,330). The range is read between the TAIC sheet's 2,110 at 142 knots and 770 at 242, at the 200 knots it cruised.  Weight fuelled and manned, without its bombs: 10,500 kg loaded (combinedfleet.com) less its usual load. Petrol: the 980 US gallons carried with bombs on the TAIC sheet for the Frances 11, at 0.72 kg a litre."
 }

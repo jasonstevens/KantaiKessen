@@ -31,6 +31,7 @@ export interface OwnHurtView extends DiaryName {
   shells: number
   bombs: number
   torpedoes: number
+  crashes?: number
   afire?: true
   /** When she went down, where it was within days of the action and not in it. */
   sank?: SimTime
@@ -48,8 +49,8 @@ export interface ReportView {
   enemy: (Omit<EnemyMadeOut, 'estimate'> & { estimate: Omit<EnemyMadeOut['estimate'], 'shipIds'>; names?: string[] })[]
   attacked: AttackedView[]
   own: OwnHurtView[]
-  strikes: { time: SimTime; from: DiaryName; aircraft: number; lost: number; attacked: AttackedView[] }[]
-  raids: { time: SimTime; aircraft: number; shotDown: number; met: number; fightersLost: number; hits: { name: string; bombs: number; torpedoes: number }[] }[]
+  strikes: { time: SimTime; from: DiaryName; aircraft: number; lost: number; special?: { wentIn: number; silent?: true }; attacked: AttackedView[] }[]
+  raids: { time: SimTime; aircraft: number; shotDown: number; met: number; fightersLost: number; special?: number; hits: { name: string; bombs: number; torpedoes: number; crashes?: number }[] }[]
 }
 
 /** One entry of a side's war diary, with the names it is read by. */
@@ -76,9 +77,9 @@ function reportView(world: World, ships: ReadonlyMap<string, ShipState>, report:
     return { ...told, ...(shipId !== undefined && { name: nameOf(shipId) }) }
   }
   const hurt = new Map(report.own.map(each => [each.shipId, each]))
-  for (const { shipId, bombs, torpedoes } of report.raids.flatMap(raid => raid.hits)) {
+  for (const { shipId, bombs, crashes = 0, torpedoes } of report.raids.flatMap(raid => raid.hits)) {
     const known = hurt.get(shipId) ?? { shipId, how: 'hit' as const, shells: 0, bombs: 0, torpedoes: 0 }
-    hurt.set(shipId, { ...known, bombs: known.bombs + bombs, torpedoes: known.torpedoes + torpedoes })
+    hurt.set(shipId, { ...known, bombs: known.bombs + bombs, torpedoes: known.torpedoes + torpedoes, ...((known.crashes ?? 0) + crashes > 0 && { crashes: (known.crashes ?? 0) + crashes }) })
   }
   return {
     ...(report.engagementId !== undefined && { engagementId: report.engagementId }),

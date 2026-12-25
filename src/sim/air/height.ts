@@ -2,6 +2,7 @@ import type { SimTime } from '../core/clock.ts'
 import type { Aircraft, Torpedo } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { practiceFor } from './practice.ts'
+import { specialPractice } from './special.ts'
 import { flightCount, partsOf } from './squadrons.ts'
 import type { AttackKind, Flight, FlightPart } from './types.ts'
 
@@ -39,8 +40,9 @@ export interface Level {
   escorts: number
 }
 
-/** The bomb or torpedo a section carries, and how it attacks with it. */
-export function weaponOf(world: World, aircraft: Aircraft, stationary: boolean, arms?: FlightPart['arms']): { kind: AttackKind; torpedo: Torpedo | undefined } {
+/** The bomb or torpedo a section carries, and how it attacks with it; one to be flown into a ship attacks with itself. */
+export function weaponOf(world: World, aircraft: Aircraft, stationary: boolean, { arms, special }: Pick<FlightPart, 'arms' | 'special'> = {}): { kind: AttackKind; torpedo: Torpedo | undefined } {
+  if (special) return { kind: 'crash', torpedo: undefined }
   const torpedo = !stationary && arms !== 'bombs' && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
   return { kind: torpedo ? 'torpedo' : aircraft.role === 'diveBomber' ? 'dive' : 'level', torpedo }
 }
@@ -48,17 +50,18 @@ export function weaponOf(world: World, aircraft: Aircraft, stationary: boolean, 
 /** A strike's or a raid's aircraft by the height their kind of attack is flown at, the highest first; its fighters are shared among them. */
 export function levelsOf(state: SimState, world: World, flight: Flight): Level[] {
   const { strike } = practiceFor(state, world, flight.home)
-  const heights: Record<AttackKind, number> = { dive: strike.diveFt, level: strike.levelFt, strafe: strike.diveFt, torpedo: strike.torpedoFt }
+  const special = specialPractice(world.data, state.time)?.approach
+  const heights: Record<AttackKind, number> = { crash: flight.approach === 'low' ? special?.lowFt ?? strike.torpedoFt : special?.highFt ?? strike.levelFt, dive: strike.diveFt, level: strike.levelFt, strafe: strike.diveFt, torpedo: strike.torpedoFt }
   const levels = new Map<AttackKind, Level>()
   let escorts = 0
   let bombers = 0
   for (const part of partsOf(state, world, flight)) {
     if (part.count <= 0) continue
-    if (part.aircraft.role === 'fighter') {
+    if (part.aircraft.role === 'fighter' && !part.special) {
       escorts += part.count
       continue
     }
-    const { kind } = weaponOf(world, part.aircraft, flight.mission === 'baseAttack', part.arms)
+    const { kind } = weaponOf(world, part.aircraft, flight.mission === 'baseAttack', part)
     const level = levels.get(kind) ?? { altitudeFt: heights[kind], kind, parts: [], bombers: 0, escorts: 0 }
     level.parts.push(part.index)
     level.bombers += part.count

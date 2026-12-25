@@ -1008,6 +1008,22 @@ or protected tanks, as TAIC found.
   now have sources where any was found ("Bases" at the
   end), the ship sets not.
 
+## Kamikaze attacks (24 December 2026)
+
+What was opened, all of it on 22 to 24 December 2026: COMINCH P-009 and Information Bulletin No. 29 (the US Fleet's antiaircraft summaries, at
+ibiblio.org/hyperwar); Wikipedia's "Kamikaze", "Yokosuka MXY-7 Ohka", "Shinyo (suicide motorboat)", "Operation Kikusui", "Big blue blanket",
+"Radar picket", "Battle of Ormoc Bay", "Battle of Okinawa" and "Battle of Leyte Gulf", by revision; J. P. J. Matsuura's pages at
+combinedfleet.com, with the same site's Okinawa boats; and the TAIC manual. The design's section 13 has the addresses.
+
+- **`specialAttack/`**: the size of a flight, its escorts and how many come high are P-009's, chapter III. The line is the four Sho
+  plans' areas, with the home islands and Bonins added by judgement, as boxes whose edges are judgement.
+- **`specialDefence/`**: the days are counted from 25 October 1944 to the Mindoro landing and to Okinawa. The shares and the stations'
+  distance are judgement.
+- **Aircraft**: `specialBombKg` is what a type carried on such a flight; `loadedKg` and `fuelKg` are for what a crash does, left out where
+  no source gave them. The Ohka and its G4M2e are new types.
+- **Flotillas**: five of Shinyo, at Manila Bay, Lingayen, Takao, Nakagusuku Bay and Amami Oshima. Their counts and days are UNSURE.
+- **721st Air Group**: its strength and crews are UNSURE; Kagoshima stands for Kanoya.
+
 ### Air operations (24 December 2026)
 
 `airOperations/`, by navy and the day it holds from. The American entries are counted from the *Army Air Forces Statistical Digest,
@@ -1052,13 +1068,22 @@ be opened: the Navy's site refused every request, and the other two that hold it
   `west-virginia-rebuilt`, `nevada-rebuilt`, `saratoga-rebuilt`, `maya-anti-aircraft`, `isuzu-anti-aircraft`,
   `kitakami-transport`, `kitakami-kaiten`) or from a like ship with the remembered size and speed (`taigei`,
   `argentina-maru`, `scharnhorst-liner`), and where Taigei and Argentina Maru lay on each opening day.
-- **Minor refits** (`refits` on 2 ships, 11 December 2026): Canberra's from Wikipedia, "HMAS Canberra (D33)"
+- **Minor refits** (the first 2 ships, 11 December 2026): Canberra's from Wikipedia, "HMAS Canberra (D33)"
   (a refit at Sydney "from February to May 1942"; the multiple pom-poms and five Oerlikons of 1942; four
   2-pounders as built) and Navypedia's Kent class page; Australia's from Navypedia (two eight-barrelled pom-poms for
   her quadruple one in October 1942), Wikipedia, "HMAS Australia (D84)", giving no refit then. The months are
   sourced; the opening days and the days taken are judged and marked UNSURE in the ships' notes. The two classes
   for December 1941 (`canberra-1941`, `australia-1941`) are the 1942 classes with that refit's guns taken off, as
   their notes say, with the sources' conflict over Australia's torpedo tubes there too.
+- **American light guns of 1943 and 1944** (24 December 2026): 21 fits (`farragut-1943`, `mahan-1944`, `gridley-1943`, `bagley-1943`, `benham-1943`,
+  `sims-1943`, `benson-1943`, `gleaves-1943`, `porter-1943`, `brooklyn-1944`, `st-louis-1944`, `northampton-1944`, `pensacola-1944`,
+  `salt-lake-city-1944`, `portland-1944`, `indianapolis-1944`, `colorado-1944`, `new-mexico-1943`, `mississippi-1944`, `pennsylvania-1943`,
+  `enterprise-1943`) and the refits of 142 ships to them. The guns are from Wikipedia's articles on the classes and ships, each quoted with its
+  revision in the class file. The days are recorded for Colorado, Maryland, Idaho and Enterprise, and nearly so for New Mexico, Mississippi and
+  Pennsylvania; for the rest they are by rule: 1 July 1943 for destroyers (the Mahans 1 January 1944) and 1 July 1944 for cruisers. **Still with their guns
+  of December 1941** for want of figures: the Clemson, Wickes, Somers, New Orleans (and Tuscaloosa) and Omaha classes, the North Carolinas, the
+  Atlantas (Oakland and her three sisters had other guns from the start), and most British ships. Not entered either: the four-funnel conversions, the destroyers made
+  minesweepers, and the 1945 refits that took off the tubes.
 - **Nelson and Rodney's war fits** (13 December 2026): Nelson's class, entered from memory, replaced by her fit from
   her Rosyth repair of April 1942 and three minor refits (October 1942, June 1943, January 1945), Rodney's by three
   (September 1942, June 1943, March 1944): the guns each added from Brown and Brown's Rodney and Nelson (2015) as

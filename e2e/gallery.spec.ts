@@ -23,10 +23,17 @@ test('the ship gallery shows a class beside her plan, finds her by a ship, and c
   await entry.getByLabel('Wipe between the plan and the render').fill('20')
 
   // A class whose fit changed in the war shows each fit beside its own plan.
-  await index.getByLabel('Search classes and ships').fill('Arizona')
-  await index.getByRole('button', { name: /^Pennsylvania class/ }).click()
-  const pennsylvania = page.getByRole('article', { name: 'Pennsylvania class' })
-  await pennsylvania.getByRole('group', { name: 'Fit' }).getByRole('button', { name: 'From February 1943' }).click()
+  await index.getByLabel('Search classes and ships').fill('Musashi')
+  await index.getByRole('button', { name: /^Yamato class/ }).click()
+  const yamato = page.getByRole('article', { name: 'Yamato class' })
+  await yamato.getByRole('group', { name: 'Fit' }).getByRole('button', { name: 'February to November 1944' }).click()
+  await expect(yamato.getByRole('img', { name: /as the game draws her/ })).toBeVisible()
+  await expect(yamato).toContainText('as Musashi was at her loss on 24 October 1944')
+
+  // A fit that is a class of its own, as a ship was rebuilt, has its own entry and plan.
+  await index.getByLabel('Search classes and ships').fill('Pennsylvania (1943)')
+  await index.getByRole('button', { name: /^Pennsylvania \(1943\)/ }).click()
+  const pennsylvania = page.getByRole('article', { name: 'Pennsylvania (1943)' })
   await expect(pennsylvania.getByRole('img', { name: /as drawn in Wikimedia Commons/ })).toBeVisible()
   await expect(pennsylvania).toContainText('as rebuilt in 1942-43')
 

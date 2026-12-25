@@ -52,7 +52,7 @@ export function plotTrack(contact: Contact, reported: Position, time: number): v
 /** The strike's aim worked out again, from where it is, on the contact as it stands. */
 export function reckonAgain(state: SimState, flight: Flight, contact: Contact): void {
   if (!flight.target) return
-  flight.target.position = strikeAim(contact, state.time, flight.position, flight.knots, 0)
+  flight.target.position = flight.target.staying ? { ...contact.position } : strikeAim(contact, state.time, flight.position, flight.knots, 0)
   flight.heard = contact.lastSeen
 }
 

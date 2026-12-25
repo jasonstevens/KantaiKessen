@@ -3,6 +3,13 @@
   "class": "pensacola",
   "navy": "unitedStates",
   "commissioned": "1929-12-11",
+  "refits": [
+    {
+      "class": "salt-lake-city-1944",
+      "from": "1944-07-01",
+      "days": 45
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -30,7 +37,8 @@
     "Wikipedia, \"USS Salt Lake City (CA-25)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Salt Lake City\" (CA-25), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
     "Navypedia, https://www.navypedia.org/ships/usa/us_cr_pensacola.htm (read through the Internet Archive, 22 December 2026).",
-    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"The Battle of Cape Esperance\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Esperance/USN-CN-Esperance-5.html (read 22 December 2026)."
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"The Battle of Cape Esperance\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Esperance/USN-CN-Esperance-5.html (read 22 December 2026).",
+    "Her refit: the sources and rule of the class file salt-lake-city-1944.json."
   ],
   "notes": "Navypedia: SC, SG, Mark 3 and Mark 4 in 1943, the day by rule. She had SC, SG and FC (the Mark 3) at Cape Esperance on 11 October 1942 (ONI Combat Narrative), so the SG and FC are dated to that day, the first they are on record. UNSURE: her SC is kept from June 1942, as the data had it; the day is not given."
 }

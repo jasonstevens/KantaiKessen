@@ -1,0 +1,141 @@
+{
+  "name": "Colorado (1944)",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1944-04-15",
+  "displacement": {
+    "standardTons": 32600,
+    "fullLoadTons": 33590
+  },
+  "dimensions": {
+    "lengthM": 190.3,
+    "beamM": 29.7,
+    "depthM": 14.1,
+    "draughtM": 9.3,
+    "weatherDeckM": {
+      "forward": 16.8,
+      "amidships": 16.5,
+      "aft": 14.4
+    }
+  },
+  "machinery": {
+    "shaftHorsepower": 28900,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 4570,
+    "enduranceNmi": 8000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 343,
+    "deck": 89,
+    "turretFace": 457,
+    "barbette": 330,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 5.3,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.69,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 8,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 39,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1080,
+  "sources": [
+    "Wikipedia, \"Colorado-class battleship\", revision 1373234515 (read 24 December 2026): in November 1943 six quadruple and two twin 40 mm; from the refits of 1944 eight quadruple and two twin, a quadruple 20 mm and 39 singles in Colorado at the last. \"USS Colorado (BB-45)\": to Puget Sound from 23 February 1944. \"USS Maryland (BB-46)\": to Bremerton from 15 February 1944, her guns replaced.",
+    "Wikipedia, \"Colorado-class battleship\": 32,600 tons normal and 33,590 deep load, 624 ft 3 in overall, beam 97 ft 4 in, draught 30 ft 6 in, turbo-electric drive of 28,900 shp on four shafts, eight boilers each in a compartment of its own to port and starboard, 21 knots, 4,570 tons of oil at most, 8,000 nmi at 10 knots (design), belt 13.5 in, deck 3.5 in, turret faces 18 in, barbettes 13 in, conning tower 16 in, five layers of side protection behind 0.75 in bulkheads, turrets to 30 degrees, 5 in/51 reduced to twelve in 1922, eight 5 in/25 from 1928-29, complement 1,080; Maryland bulged by 1 August 1941 and Colorado by 26 February 1942.",
+    "Wikipedia, \"USS West Virginia (BB-48)\": eleven 0.50 in machine guns by December 1941, old 3 in guns put back in 1941, no 1.1 in mounts yet.",
+    "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
+    "NavWeaps (navweaps.com), \"USA 16\"/45 (40.6 cm) Mark 5 and Mark 8\" (WNUS_16-45_mk5.php): 30 degrees of elevation and 100 rounds a gun.",
+    "US Navy, \"U.S.S. Colorado BB-45, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/bb45bogp1953 (read 24 December 2026): weather deck above the base line measured on the centre line by its frames of 4 ft, to about a foot: 55 ft forward and 54 ft amidships (the upper deck), 47 ft aft (the main deck, 46 ft 6 in amidships)."
+  ],
+  "notes": "The class \"colorado\" as her light guns were by the middle and last years of the war; each ship comes to it by a minor refit dated on her ship file. Two of the twelve 5-inch 51-calibre guns had gone by November 1943. The quadruple 20 mm is not in the data. Maryland is given Colorado's fit (UNSURE: sources give her ten or eleven quadruple mounts, after her refit of May to August 1945). The six quadruple 1.1 in and 48 20 mm of February 1943 are not in the data. The refit's length is judged from both ships being back with the fleet in May. Everything else is as \"colorado\", with its sources and caveats: Colorado, Maryland and West Virginia before their wartime refits, largely as built, since they were never modernised between the wars. Displacement is normal and deep load as built; by 1941 they were heavier. Beam is without bulges: Maryland had been bulged in 1941, for which no beam was found. Endurance is the design figure, which the class article sets against Breyer's 10,000 nmi. Crew is the as-built complement. The 0.50 in count is West Virginia's; she also had 3 in/50 guns put back in 1941, left out because no count was found. Two catapults and three floatplanes are as for the other battleships; the class article gives none. Engine rooms are the two turbo-generator rooms, as in the Tennessee class this one repeats. The depth of the torpedo defence (17 ft 3 in, as in the Tennessee class) is as remembered from Friedman and was not re-read for this file. Turret stations are judged from profile drawings, not measured from plans."
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttackView, MeetingView, SectionView } from '../../sim/air/strikeView.ts'
 import type { FlightView, RaidView } from '../../sim/view.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../../sim/world/geometry.ts'
-import { FIGHT_SECONDS, type StrikeFigure, strikeFigures } from './strikes.ts'
+import { clearLine, FATE_SECONDS, FIGHT_SECONDS, type StrikeFigure, strikeFigures } from './strikes.ts'
 
 const FORCE: Position = { lat: 30, lon: -178 }
 const HOME: Position = { lat: 31, lon: -175 }
@@ -35,6 +35,20 @@ const numbered = (sections: SectionView[]): SectionView[] => sections.map((each,
 const attackOf = (sections: SectionView[]): AttackView => ({ began: 800, approach: 90, sections: numbered(sections) })
 const figuresAt = (now: number, flights: FlightView[], raids: RaidView[] = []): StrikeFigure[] => strikeFigures({ now, flights, raids, taskForces: [] })
 const ofKind = <K extends StrikeFigure['kind']>(figures: StrikeFigure[], kind: K): Extract<StrikeFigure, { kind: K }>[] => figures.filter((figure): figure is Extract<StrikeFigure, { kind: K }> => figure.kind === kind)
+
+describe('aircraft flown into ships', () => {
+  it('leave a mark each where they ended: on her, by her side, or short of her where they were stopped', () => {
+    const gone = { kind: 'crash' as const, count: 1, position: FORCE }
+    const raid: RaidView = { id: 3, position: FORCE, heading: 270, aircraft: 4, knots: 200, levels: [], attack: attackOf([section({ ...gone, fate: 'struck' }), section({ ...gone, fate: 'close' }), section({ ...gone, fate: 'down', stoppedYards: 1000 }), section({ kind: 'crash', count: 1, at: 1100 })]) }
+    const marks = ofKind(figuresAt(1010, [], [raid]), 'fate')
+    expect(marks.map(mark => mark.fate)).toEqual(['struck', 'close', 'down'])
+    const off = marks.map(mark => distanceNmi(FORCE, mark.position))
+    expect(off[0]).toBeCloseTo(0)
+    expect(off[1]).toBeLessThan(0.1)
+    expect(off[2]).toBeCloseTo(0.494, 2)
+    expect(ofKind(figuresAt(1001 + FATE_SECONDS, [], [raid]), 'fate')).toHaveLength(0)
+  })
+})
 
 describe('a strike drawn on its way', () => {
   it('is drawn where the chart has carried it to', () => {
@@ -194,5 +208,14 @@ describe('a raid on a base drawn as it goes in', () => {
     const raid: RaidView = { id: 9, position: destination(BASE, 0, 40), heading: 140, aircraft: 30, knots: 0, levels: [], attack: onField([section({ from: 320 })]) }
     const group = ofKind(figuresAt(900, [], [raid]), 'group')[0]!
     expect(distanceNmi(group.position, BASE)).toBeLessThan(0.01)
+  })
+})
+
+describe('the words beside the marks', () => {
+  it('are kept a line apart where the marks are together, and left where they are alone', () => {
+    const written = [{ x: 100, y: 114 }, { x: 100, y: 100 }]
+    expect(clearLine(written, 105, 106)).toBe(128)
+    expect(clearLine(written, 105, 80)).toBe(80)
+    expect(clearLine(written, 400, 106)).toBe(106)
   })
 })

@@ -1,0 +1,14 @@
+{
+  "navy": "unitedStates",
+  "afterDays": 0,
+  "carriersStay": true,
+  "patrol": {
+    "share": 0.33,
+    "capFt": 20000,
+    "lowShare": 0.25
+  },
+  "sources": [
+    "Headquarters of the Commander in Chief, United States Fleet, \"Antiaircraft Action Summary: Suicide Attacks\", COMINCH P-009, 30 April 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary/, chapters I and VII."
+  ],
+  "notes": "The escort carriers' patrols to be raised from 8 to 12 and the most fighter cover at once. The shares are judgement, and the height is judgement from the heights they came in at."
+}

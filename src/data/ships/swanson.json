@@ -9,6 +9,13 @@
     "fix": "estimated"
   },
   "canal": {},
+  "refits": [
+    {
+      "class": "gleaves-1943",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-fd",
@@ -30,7 +37,8 @@
   "sources": [
     "Wikipedia, \"USS Swanson (DD-443)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Swanson (DD-443)\"); the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benson.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benson.htm (read through the Internet Archive, 22 December 2026).",
+    "Her refit: the sources and rule of the class file gleaves-1943.json."
   ],
   "notes": "She is given Nouméa on 5 February 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Swanson (DD-443)\"). Navypedia: SC and Mark 4 as built, SG added in 1942-44. UNSURE: the day of the SG is by rule (doc/data/sources.md, \"Radar\")."
 }

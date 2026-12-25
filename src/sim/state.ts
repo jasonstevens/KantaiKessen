@@ -1,5 +1,6 @@
 import type { SimTime } from './core/clock.ts'
 import type { RandomState } from './core/random.ts'
+import type { SpecialAttack } from './air/special.ts'
 import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
 import type { GameData, ShipType } from './data/schema.ts'
@@ -53,9 +54,11 @@ import type { LandMask } from './world/landMask.ts'
  * work a patched ship still wants; 61: what each side's last carrier raid on a base found and cost; 63: the air war's new
  * records (`doc/simulation/air.md`); 66: the submarine war as `doc/simulation/submarines.md` has it: boats' approaches, attacks
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
- * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70: a landing that waits for the guns over its beach to be shelled); a save from another format is refused, not converted.
+ * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70: a landing that waits for the guns over its beach to be shelled; 71:
+ * kamikaze attacks, whether Japan has come to them and what they have cost and done, the strikes each side has flown at forces with a carrier
+ * and lost by the day, for a year and a half, and aircraft crashing into ships and reported so); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 70
+export const STATE_FORMAT = 71
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -265,6 +268,8 @@ export interface ShipDamage {
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true
+  /** Of her bomb and torpedo hits, those that were an aircraft flown into her on purpose. */
+  crashHits?: { bombs: number; torpedoes: number }
   /** Of the shells and torpedoes that have hit her, those her own side fired to sink her. */
   ownHits?: { shells: number; torpedoes: number }
   /** Her sea valves were opened to sink her. */
@@ -277,7 +282,7 @@ export interface ShipDamage {
   toldHit?: SimTime
   toldCrippled?: boolean
   /** Of a carrier, battleship or battlecruiser: when her side was last told so as news of its own, and the enemy's hits on her by then. */
-  toldStruck?: { time: SimTime; bombs: number; shells: number; torpedoes: number }
+  toldStruck?: { time: SimTime; bombs: number; crashes?: number; shells: number; torpedoes: number }
   log: { time: SimTime; text: string }[]
 }
 
@@ -683,6 +688,10 @@ export interface SimState {
   drawOut?: { base: string; time: number; known: boolean }
   /** The ships rebuilt or refitted in this war and the class each now is, by ship (`logistics/rebuild.ts`, `logistics/refit.ts`). */
   rebuilt?: Record<string, string>
+  /** Special attack: whether the side whose practice has it has come to it (`air/special.ts`). Unset until there is something to keep. */
+  special?: SpecialAttack
+  /** The aircraft each side sent against forces with a carrier and did not get back, by the day their flights ended, for the last year and a half (`air/special.ts`). */
+  strikeDays: { day: number; side: Side; sent: number; lost: number }[]
   squadrons: Squadron[]
   /** The air units that have come into the theatre during this war, by id (`air/arrivals.ts`). */
   airUnitsIn?: string[]
@@ -707,5 +716,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], diary: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], submarineActions: [], spreads: [], patrolLog: { allies: {}, japan: {} }, effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], marches: [], roads: {}, prisoners: { allies: 0, japan: 0 }, admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], looks: [], plans: [], messages: [], diary: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], submarineActions: [], spreads: [], patrolLog: { allies: {}, japan: {} }, effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, looks: false, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: startTime, japan: startTime }, strikeDays: [], squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

@@ -71,9 +71,9 @@ export function onHull(battle: Pick<ShipBattle, 'heading' | 'position'>, at: Pos
   return { along: (east * Math.sin(h) + north * Math.cos(h)) * METRES_PER_NMI, across: (east * Math.cos(h) - north * Math.sin(h)) * METRES_PER_NMI }
 }
 
-/** Where a dive bomber's sight comes off a ship: on the place she will be if she holds on. */
-export function sightOn(state: SimState, battle: ShipBattle): Position {
-  return destination(battle.position, battle.heading, ((battle.speedKnots * BOMB_LAG_SECONDS) / 3600) * (1 + LEAD_ERROR * bellRoll(state)))
+/** Where a pilot's sight comes off a ship so many seconds before he strikes, a dive bomber's unless given: on the place she will be if she holds on. */
+export function sightOn(state: SimState, battle: Pick<ShipBattle, 'heading' | 'position' | 'speedKnots'>, lagSeconds = BOMB_LAG_SECONDS): Position {
+  return destination(battle.position, battle.heading, ((battle.speedKnots * lagSeconds) / 3600) * (1 + LEAD_ERROR * bellRoll(state)))
 }
 
 /** A section's bombs fall at a ship: each about its pilot's mark, hits and near misses where her hull is now. `steady` is 1 for a trained crew nothing has spoiled the aim of. */

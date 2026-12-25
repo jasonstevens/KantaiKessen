@@ -2639,7 +2639,7 @@ aircraft (Joint Army-Navy Assessment Committee), whole half years. The rest was 
 - **Merchantmen sunk by Allied aircraft** come near the record to the end of 1943, but for the second half of 1942, about half. In 1944 they are a third of it, then a quarter. Before, they were about
   right in the second half of 1942 and two to five times too many in the first half and in 1943. What sank the rest in 1944 is in the next part.
 - **Japan's crews.** Green among those of its bombers and fighters: 42 and 50 in a hundred in June 1944 (35 and 44 before), 50 and 51 in December (41 and 44 before). None are green in June 1943.
-- **The condition for special attack** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
+- **The condition for kamikaze attacks** (half lost of 150 or more sent at ships in 180 days, six in ten crews green, and the inner line broken) is met in no war, before or after. Over 180 days no
   more than about 3 in 10 are lost after, and at most 57 in a hundred crews are green.
 - **Processor time**: the June wars take 4,592 and 4,753 seconds for 5,897 and 5,661 before. The December ones 675, 614 and 619 for 873, 816 and 563.
 
@@ -2699,7 +2699,7 @@ From that save, 1 and 2 give 68 and 55 in the halves of 1944 where main gives 50
 - **Carriers raid once in 14 days**, at one place, and with torpedo planes that only bomb. A torpedo sank Aikoku Maru in Truk lagoon (Wikipedia, "Operation Hailstone", revision 1382433105). With nothing in
   the harbours neither can be measured yet.
 
-**The condition for special attack**, all three mended. Over 180 days no more than 29 and 32 in a hundred of the aircraft sent at ships are lost (50 needed), and at most 52 and 48 in a hundred crews are green (60 needed).
+**The condition for kamikaze attacks**, all three mended. Over 180 days no more than 29 and 32 in a hundred of the aircraft sent at ships are lost (50 needed), and at most 52 and 48 in a hundred crews are green (60 needed).
 
 | | Lost on all missions, both services | Lost by the Navy alone, recorded: in combat, in operations |
 | --- | --- | --- |
@@ -2974,3 +2974,214 @@ From the run of seed 1 before these changes:
   in the first 120 days, 33 never had a warship with them, against 88 before.
 - 0.6 million of the war's 52 million seconds had some force in action, and the run took 307 seconds. The time
   is measured, not a target (`CLAUDE.md`).
+
+## Kamikaze attacks (24 December 2026)
+
+Four benches in `src/sim/air/airBench.ts`, each a recorded day's forces with the staffs left to fly it (`node scripts/airBench.ts taffy3`,
+`ormocBay`, `kikusui1`, `ohka12April`). The brackets are the design's (`doc/kamikaze-design.md`, 9), set before anything was run. **No constant was
+turned to meet one**; what falls outside is given with the cause found.
+
+| Bench | Seeds | Measured | Bracket | Record |
+| --- | --- | --- | --- | --- |
+| `taffy3`, 25 October 1944 | 200 | Of five, 43 in 100 struck and 16 fell close aboard; 41 stopped by the guns | 25 to 60 struck | Two of five struck, two shot down |
+| | | An escort carrier lost in 1 seed of 200 | **10 to 50** | St. Lo |
+| `ormocBay`, 7 December 1944 | 48 | 13.2 of 20.8 reached the guns; 4.1 struck | **5 to 14 struck** | Eight struck six ships |
+| | | 0.8 ships lost | **1 to 5** | Two |
+| `kikusui1`, 6 April 1945 | 24 | 281 sent, 40 in 100 reached the guns | 35 to 60 | |
+| | | Of those, 31 in 100 struck, 17 close aboard | 18 to 35, 10 to 25 | April: 25 and 18 |
+| | | 64 in 100 went for destroyers and smaller | **65 to 95** | 86 off Okinawa, 61 in the Philippines |
+| | | 2.8 ships lost, 2.5 of them destroyers | | Three destroyers, and three ships not in the bench |
+| | | 19 in 100 of those sent did damage | | 18.6 over the whole campaign |
+| `ohka12April`, 12 April 1945 | 48 | 35 in 100 let go | 5 to 35 | That day at least four of nine (Mannert L. Abele, Jeffers, Stanly twice) |
+| | | 37 in 100 of those struck | 15 to 45 | 4 of 13 |
+
+Outside in bold. Why:
+
+- **St. Lo.** Her fires were beaten by her crew in minutes in most seeds: the 1944 American crews' damage control is good and there was little armed in the
+  hangar. What sank her was her own torpedoes and bombs below.
+- **Ormoc.** The landing craft that took part of the attack aren't in the data, and fewer got past the fighters than did.
+
+### Why too many struck, cause by cause (24 December 2026)
+
+First built, 55 in 100 of those that reached the guns off Okinawa struck. Each suspected cause was tried by itself, `kikusui1`, 16 seeds each:
+
+| Changed | Struck, of 100 | Close aboard | Stopped | At destroyers and smaller |
+| --- | --- | --- | --- | --- |
+| Each ship as rebuilt by then (the bench had Tennessee and West Virginia as of 1941) | 52 | 12 | 39 | 27 |
+| and the light guns of 1943-45 | 44 | 13 | 54 | 28 |
+| and those, with fighters over the gunfire ships and the pickets | 40 | 17 | 48 | 49 |
+| and those, with crews that turn aside to the nearest ship | 38 | 18 | 43 | 66 |
+| and those, with the guns as well served as in 1945 | 33 | 16 | 59 | 62 |
+| and fighters over them too | 30 | 19 | 55 | 71 |
+
+Tried on the light guns' row and not taken up: no sharing of fire among those that come together (35, the most any change to that could do); every neighbour
+firing as if she were the target (36; the record has each a third as good as the ship attacked, and the rule 0.3); half as wide an aim again (37); twice the lag on
+the controls (43); a slower run by a fifth (39). None has a record that says the present figure is wrong.
+
+- **Light guns.** The largest single cause with a record. Some 140 American ships kept their guns of December 1941 for the whole war; 21 dated fits are
+  now in the data (`doc/data/sources.md`). The earlier account here, that Tennessee had only her guns of 1941 in the data, was wrong: the data had her
+  rebuilt and the bench did not use it.
+- **Whom they go for.** 61 in 100 went for destroyers and smaller in the Philippines and 86 off Okinawa, "partly due to opportunity". The rule already had
+  crews turn aside to another force by their experience; it now holds within a force too, by the same chances.
+- **How well the guns were served.** The rounds for one aircraft were the Philippines' (COMINCH P-009). The fleet's totals for 1945 are 1,508 of 40 mm against 2,272, and
+  4,398 of 20 mm against 8,972. They come into force on the 99th day after such attack is first met, with the other answers.
+- **Fighters over them.** In the bench nothing stood over the gunfire ships or the pickets, and 757 of the 875 that reached the guns in eight seeds were there. **No rule puts carriers'
+  fighters over another force**, in the bench or the war; it is worth three in the 100 and is left for the user, below.
+- **Merchant ships' guns** are right as they are: the data's Liberty ship has the armed guard's typical 3-inch gun and eight 20 mm.
+- **The Ohka.** The bracket was made from the whole campaign (13 of 74), in which whole flights were shot down on the way (all 18 on 21 March). On 12 April
+  itself at least four of nine were let go, so 41 in 100 was no fault.
+
+Of the aircraft the guns stopped at `taffy3`, 5-inch stopped 6 in 100, 40 mm and the like 59 and 20 mm 35 (the record: 19 and 3 for the heavier, 50 and 27).
+25 in 100 of those stopped still did damage (the record 28). The five older carrier benches, 12 seeds each, move by no more than seeds do, with each ship as she was that day (Ryujo sunk in 75 of 100, 92 before; Japan's carriers lost at Midway 3.1, 2.9 before). Without fighters over Kyushu's fields 77 to 84 in 100 reached the guns on 6 April.
+
+### In whole wars: it never came (24 December 2026)
+
+Two wars with both sides the staff's, `node scripts/headless.ts 1350 1941-12-08 --seed=1` and `1160 1942-06-08 --seed=2`, to August 1945.
+**Kamikaze attacks were proposed in neither.** Of the three things it hangs on:
+
+- **The enemy inside the line:** met, from late October 1944 (Leyte, thrown back within the month) and for good from March 1945 in the second war,
+  and from March 1945 in the first.
+- **New crews:** 46 in 100 at most in the second war, in April 1945, and 49 in the first, in July 1944; 60 are wanted.
+- **Half its strikes lost:** not reached. By October 1944 about one aircraft in ten did not come back, and fewer later. The most was 48 in 100, in the
+  second war's half year to July 1943, and 27 in the first.
+
+Why the losses are so few: Japan's staff sends 11,000 to 30,000 aircraft at ships in a half year. A tally of the second war's in the half year
+to 25 October 1944, by what they were sent at (11,392, a few more than the war's own count of 11,072, which goes by whole days):
+
+| Sent at | Aircraft | Not back |
+| --- | --- | --- |
+| Carrier forces | 647 | 28 in 100 (35 of those that got there) |
+| Forces of more than three ships, no carrier | 5,069 | 9 in 100 |
+| One to three ships | 5,501 | 7 in 100 |
+| Forces gone when they came | 175 | 7 in 100 |
+
+COMINCH's 220 lost of 300, which the rule's half was guided by, are raids on forces under fighters. The rule counts every aircraft sent at any ship, as it was
+approved, and most of these go at ships with no fighters over them. Counting only strikes on carrier forces would not have been enough
+either in that half year. **The rule stays as approved**; the cause is traced next.
+
+### Why it never comes: Japan's strikes on ships (24 December 2026)
+
+Traced flight by flight for 45 days from the second war's save of 25 October 1944 (state format 54, before the light guns; the same save with them
+gave the same picture, 144 lost of 2,548):
+
+| Where the target was | Aircraft sent | Lost | To fighters | To guns |
+| --- | --- | --- | --- | --- |
+| No enemy carrier or fighter field near | 1,063 | 25 (2 in 100) | 0 | 25 |
+| An enemy fighter field near | 1,363 | 82 (6 in 100) | 64 | 18 |
+| An enemy carrier near | 91 | 34 (37 in 100) | 30 | 4 |
+| All | 2,517 | 141 (6 in 100) | 94 | 47 |
+
+- **Who sends them, and at what.** Land bases left behind the front: Tinian (797 aircraft), Wewak (670), Wotje (294), Guam (230), Truk (142). They go at convoys of
+  one to four ships and lone ships in their reach: 179 aircraft in two flights at a destroyer and a freighter bound for Saipan, 113 at one freighter adrift. The 2,517
+  aircraft made 47 hits.
+- **What defends the targets.** Nothing but their own guns. Allied carriers keep their fighters over their own force, land bases only over themselves and landings,
+  and a convoy sails unescorted if no escort is free in three days.
+- **Against fighters the losses are right.** At carriers 35 in 100 of those that arrived were lost in the half year. COMINCH's P-009 works from 300 sorties with 220 lost, 60 in 100 of
+  them to fighters, for raids on forces under patrol. In April 1943 Japan's own offensive, "I-Go", lost 55 of roughly 680, 8 in 100, so a tenth is no
+  freak where the target is weakly held.
+- **Too many are sent.** The US Navy counted 7,500 to 8,000 aircraft that got through to attack its ships in the whole war (COMINCH, *Antiaircraft Action Summary*,
+  October 1945). The model's Japan sends 11,392 in this one half year. Off Leyte the enemy flew under 100 sorties a day (USSBS, Pacific summary).
+- **Nothing wears its air arm but the enemy.** Of some 50,000 aircraft Japan lost, under 40 in 100 were in combat, and of 27,000 American, 8,700 (USSBS). In the model a flight by day loses
+  none to weather, engines or landing. So Japan's squadrons stay stronger and older than they did, which bears on the rule's new crews too.
+
+**A war played anew** (from 8 June 1942, seed 2, with the light guns and main's changes of 24 December; one seed, so the difference isn't all theirs). In the half year to 25 October 1944
+Japan sent 8,369 and lost 1,251, 15 in 100 where it was 10 (19 in the half year to April). Merchants in ones to threes were still the most gone for (2,765 aircraft, 20 in 100 lost), carriers cost
+23 in 100. Over 30 days from 25 April 1944 fighters took 284 of the 309 lost and guns 25. **The Allies sent 56,515 in the half year to April and lost 246, and 31,654 for 180 in the next.** Over ten days
+from 25 April, 764 of their 1,636 went at ships in Shortland's harbour with no hit, and 380 at one freighter and her escort.
+
+**It is not one small fault, so nothing was built.** It changes the whole war for both sides (in six days the Allies sent 1,197 at ships and lost none, 725 of them at one
+starved harbour). Recommended, in this order, each measured by itself:
+
+1. **What a target is worth.** `strikeParts` (`src/sim/air/staff.ts`) sends all that can reach at anything worth more than nothing, every time. Send what the target needs
+   to sink it, and keep the rest for what is worth more.
+2. **Losses in operations**, for every sortie of both sides, by crew, weather and field. The totals above are sourced; a rate for each sortie is not yet, and must
+   be found first (the *Army Air Forces Statistical Digest* and naval aviation's combat statistics give sorties beside losses).
+3. **Cover for ships in reach of enemy bombers**: fighters from fields and carriers over convoys and other forces, and convoys that wait for an escort there, or go round. This
+   is also what is missing over the gunfire ships and the pickets of 6 April.
+4. **Fields left behind** are never starved of petrol or beaten down enough to stop: Wewak, Tinian and Wotje still flew in force at the end of 1944. Not traced here.
+
+1 and 2 pull against each other for the rule: fewer sent at freighters raises the share lost, while losses in operations raise it directly and bring new crews. Whether both
+bring the rule to pass in late 1944 can't be said without building them. The rule itself was changed the next day ("By the changed rule", below).
+
+### By the changed rule (25 December 2026)
+
+The rule: half lost of 150 or more sent at forces with a carrier, over any 180 days that ended within the past year; 40 in 100 in squadrons of new crews; the enemy
+ashore inside the line. Played by `scripts/specialWatch.ts` from the saved states of long wars, both sides the staffs'. No state goes a year back with
+strikes counted this way, so the first war was played from 26 May 1944 with none, and the others from late August 1944 with one earlier half year carried in, as
+the same script had measured it in the same war.
+
+| War | Carried in | New crews at 40 | Enemy inside the line | Begins, least 100 | Begins, least 150 |
+| --- | --- | --- | --- | --- | --- |
+| 8 December 1941, seed 1 | None | 5 September 1944 | 15 December 1944, Leyte | 15 December 1944 | 15 December 1944 |
+| 8 December 1941, seed 2 | 165 of 258, to 1 April 1944 | 7 September 1944 | 29 November 1944, Leyte | 29 November 1944 | 29 November 1944 |
+| 8 June 1942, seed 1 | 160 of 301, to 1 February 1944 | By late August 1944 | 14 November 1944, Leyte | 14 November 1944 | 14 November 1944 |
+| 8 June 1942, seed 2 | One earlier half year | By late August 1944 | 17 December 1944 | 17 December 1944 | 17 December 1944 |
+
+The landing set the day in the first three, and 100 or 150 made no difference in any, so 150 is kept.
+In April 1942, when the enemy is counted inside the line in the first two, 2 in 100 were in squadrons of new crews and 23 aircraft had been sent: it can't begin, and a test holds that.
+
+**What follows, about 90 days of each of the four wars** (26 December 2026; from the day it begins, both sides the staffs'), before and after the rules for whom crews are sent at
+and what cover a landing has (`specialStaff.ts`, `attack.ts`, `staff.ts`, `carriersStay` in `specialDefence/`):
+
+| | Before, four wars | After, four wars | Record, October 1944 to August 1945 |
+| --- | --- | --- | --- |
+| Aircraft sent | 4,051 | 3,505 | 2,550 |
+| Came back | 122 | 453 | |
+| Struck | 1,357 (33 in 100 of those sent) | 504 (14 in 100) | 314 (12 in 100) |
+| Fell close aboard | 594 | 203 | 160 |
+| Did either | 48 in 100 | 20 in 100 | 18.6 in 100 |
+| Ships sunk by them | 192: 48 a war | 67: 17 a war | 46 in all |
+| Of those, merchantmen and transports | 135 | 25 | |
+| Fleet and light carriers | 3 | 12 | None |
+| Escort carriers | 2 | 5 | 3 |
+
+**The causes were the targets and the cover.** Before, 1,063 went at merchantmen with no escort, where 4 in 100 of those that went in were stopped by guns, and 2,235 attacked with no
+fighter over the ships. After, 176 and 535; nearly a third of all sent now go at carriers, and 719 were met by fighters and never attacked.
+
+**Still wrong**
+
+- **Too many big carriers sink**: 7 fleet and 5 light in the four wars, where in history many were struck and none was lost. A crippled one lying adrift draws raid after raid (48 aircraft
+  at Victorious and 42 at Shah so). Whether the ships sink too easily, or it is how they are left and struck again, is not known.
+- **Cruisers and battleships by themselves** are struck by 48 in 100 of those sent at them, few with fighters over them.
+- **The wars differ much**: 192 sent in the fourth and 1,450 in the first, of which 338 came back.
+
+### What follows, in a late war (24 December 2026)
+
+Since no war came to it, the second war was saved on 25 October 1944, when Leyte had fallen, kamikaze attacks were authorised by hand, though the war's
+state did not call for it, and it was played on for 100 days, to 2 February 1945. Twice: as first built, and again from a war played anew with the light guns, the
+crews that turn aside and the gunnery of 1945 (which comes in on the 99th day, so it hardly bore on this).
+
+| | As first built | After the changes | Record, October 1944 to August 1945 |
+| --- | --- | --- | --- |
+| Aircraft sent | 1,818 | 1,510 | 2,550 |
+| Went in on ships / came back / lost on the way | 1,207 / 121 / 490 | 1,025 / 67 / 418 | |
+| Struck | 611 | 535 | 314 |
+| Fell close aboard | 253 | 197 | 160 |
+| Did damage, of those sent | 48 in 100 | 48 in 100 | 18.6 |
+| Ships sunk within three days of being struck | 84 | 75 | 46 |
+| Claimed by Japan | 185 | 294 | |
+
+- **It still does far too much, and the changes that mended the bench did not mend the war.** The first 60 days of the second run, by what they went at:
+
+  | Target | Sent | Lost to fighters | Reached the guns | Struck | Close aboard | Stopped by guns |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Force with a carrier | 232 | 107 | 145 | 48 | 26 | 60 |
+  | More than three warships | 60 | 1 | 59 | 22 | 15 | 16 |
+  | One to three warships | 173 | 18 | 154 | 72 | 36 | 18 |
+  | No warship at all | 423 | 66 | 361 | 214 | 70 | 15 |
+  | Never attacked | 261 | 108 | | | | |
+  | All | 1,149 | 300 | 719 | 356 | 147 | 109 |
+
+  **The cause is the targets.** Half of those that reached a ship went at merchants and transports with no warship by them, where the guns stopped 4 in 100 and 59 struck;
+  at carrier forces the guns stopped 41 and 33 struck, near the record. And 816 of the 1,149 met no fighter: 57 in 100 of those did damage, against 12 in 100 of
+  the 333 that met any. It is the same want of escort and cover as in "Why it never comes", above, and has the same remedy.
+- **A flight with no survivors reports nothing**, so its hits are not claimed.
+- **Massed raids** were gathered against Leyte for the first month, until the new crews left in reach were under 60 (in the second run, under three weeks).
+- **The answers came**: fighters over Japan's fields from the 50th day or soon after, on 32 days of 100 (46 in the second run). Pickets were few, three at once at most (one), for few
+  forces have eight destroyers. Nothing after 150 days was seen in a whole war.
+- **A player who is Japan.** From the same save, with the three conditions made true by hand: the staff proposed it, nothing was formed, and the war ran
+  its five days. The log keeps 400 messages, but the proposal stays in it until it is answered.
+- **Processor time**: 27.3 and 26.8 s for four days of December 1941 and six of June 1942, against 28.7 and 29.5 before, on a less busy machine: no
+  increase to be seen.
+
+The saved state and the two throwaway scripts are not in the repository.

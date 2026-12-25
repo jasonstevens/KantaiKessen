@@ -124,6 +124,8 @@ export interface AdmiralState {
   killed?: { time: SimTime; how: string }
   /** 0 to 1: what the war at sea has taken out of him. A strained admiral is more cautious. */
   strain: number
+  /** The last days ships of his force, and his own flagship, were struck or closely missed from the air: each tells on him once a day. */
+  underAir?: { force?: number; flagship?: number }
   directive: Directive
   record: { daysAtSea: number; actions: ActionRecord[]; shipsLost: string[] }
 }
@@ -732,6 +734,23 @@ export function actionGoesOn(state: SimState, world: World, engagement: Engageme
         continue
       }
       admiral.record.actions.push({ engagementId: engagement.id, from: state.time, position: { ...engagement.at }, taskForceName: taskForce.name, lost: [], sunk: [] })
+      addStrain(state, world, admiral, STRAIN_OF_ACTION * nerveFactor(world, admiral))
+    }
+  }
+}
+
+/**
+ * Ships of a force have been struck or closely missed from the air: it tells on the admirals with it as an action does, once
+ * a day, and again where their own flagship was one of them (`doc/admirals.md`, "Strain").
+ */
+export function struckFromAir(state: SimState, world: World, taskForce: TaskForce, shipIds: ReadonlySet<string>): void {
+  if (shipIds.size === 0 || state.admirals.length === 0) return
+  const day = Math.floor(state.time / SECONDS_PER_DAY)
+  for (const admiral of flagsIn(state, taskForce)) {
+    const under = (admiral.underAir ??= {})
+    for (const which of ['force', 'flagship'] as const) {
+      if (under[which] === day || (which === 'flagship' && !shipIds.has(admiral.flagship ?? ''))) continue
+      under[which] = day
       addStrain(state, world, admiral, STRAIN_OF_ACTION * nerveFactor(world, admiral))
     }
   }

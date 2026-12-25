@@ -52,3 +52,36 @@ describe('fighters over a convoy', () => {
     expect(over(setup('japan', 1943, { danger: true, nmi: 600 })).flights).toBe(0)
   })
 })
+
+describe('fighters over a landing', () => {
+  const landing = (danger: boolean): SimState => {
+    const beach = world.data.bases['naha']!.position
+    const state = airBenchState(world, 1, {
+      name: 'test', recorded: '', time: timeFromGmt(1945, 4, 6, 0, 0), hours: 0,
+      forces: [
+        { side: 'allies', name: 'Gunfire', position: destination(beach, 250, 15), heading: 180, speedKnots: 10, ships: ['abbot'] },
+        { side: 'allies', name: 'Passing', position: destination(beach, 250, 180), heading: 180, speedKnots: 10, ships: ['ammen'] },
+        { side: 'allies', name: 'Escort carriers', position: destination(beach, 160, 70), heading: 180, speedKnots: 15, ships: ['kitkun-bay'] },
+      ],
+      bases: [{ id: 'naha', side: 'japan', landed: 60000 }],
+      groups: [{ home: { shipId: 'kitkun-bay' }, side: 'allies', squadrons: [['Fighters', 'f4f-4', 18, 'trained']] }],
+      opening: [],
+    })
+    state.taskForces[0]!.mission = { kind: 'retire', base: 'leyte' }
+    state.estimates.allies.dangers = danger ? [{ at: beach, kind: 'field', size: 1, reachNmi: 600 }] : []
+    return state
+  }
+
+  it('are a carrier\'s too, and over the ships that lie off it whatever they are there for, but not over those that pass', () => {
+    const state = landing(true)
+    airStaff(state, world)
+    const over = state.flights.flatMap(flight => (flight.mission === 'cap' && flight.target?.taskForceId !== undefined ? [state.taskForces.find(each => each.id === flight.target?.taskForceId)?.name] : []))
+    expect(over).toEqual(['Gunfire'])
+  })
+
+  it('are not wanted where his aircraft do not reach', () => {
+    const state = landing(false)
+    airStaff(state, world)
+    expect(state.flights.filter(flight => flight.mission === 'cap' && flight.target?.taskForceId !== undefined)).toEqual([])
+  })
+})

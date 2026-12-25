@@ -56,6 +56,8 @@ export function cardKey(message: MessageView): string {
     case 'decisionNeeded':
     case 'shipDisabled':
       return `question:${message.shipId}`
+    case 'specialAttackProposed':
+      return PROPOSAL
     default:
       return `message:${message.id}`
   }
@@ -111,6 +113,24 @@ export function withTold(alerts: readonly Alert[], told: Told): Alert[] {
   return next
 }
 
+/** The card of the staff's proposal of special attack: it can't be dismissed, only answered. */
+export const PROPOSAL = 'question:specialAttack'
+
+/** The stack with the staff's proposal on it for as long as it waits for an answer, whatever the player has done with their alerts or whichever save they have opened, and gone from it once it doesn't. */
+export function withProposal(alerts: readonly Alert[], waiting: boolean, messages: readonly MessageView[]): readonly Alert[] {
+  const card = alerts.some(alert => alert.key === PROPOSAL)
+  if (!waiting) return card ? alerts.filter(alert => alert.key !== PROPOSAL) : alerts
+  const message = card ? undefined : messages.findLast(each => each.kind === 'specialAttackProposed')
+  return message ? [...alerts, { key: PROPOSAL, messages: [message], stopped: true, holding: false }] : alerts
+}
+
+/** The proposal's words, a line each: what is proposed, then its reasons. */
+export function proposalLines(text: string): { proposed: string; reasons: string[] } {
+  const at = text.indexOf('. ')
+  if (at < 0) return { proposed: text, reasons: [] }
+  return { proposed: text.slice(0, at + 1), reasons: text.slice(at + 2).replace(/\.$/, '').split('; ').map(reason => `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`) }
+}
+
 /** The stack once the clock is going again at the speed chosen: nothing holds it, whichever way it was started. */
 export function letGo(alerts: Alert[]): Alert[] {
   return alerts.some(alert => alert.holding) ? alerts.map(alert => (alert.holding ? { ...alert, holding: false } : alert)) : alerts
@@ -123,7 +143,8 @@ export function letGo(alerts: Alert[]): Alert[] {
 export function shownOf(alerts: readonly Alert[], asks: (alert: Alert) => boolean): Alert[] {
   const holding = alerts.filter(alert => alert.holding)
   const rest = alerts.filter(alert => !alert.holding)
-  const staying = rest.filter(alert => alert.stopped || asks(alert))
+  // The staff's proposal is the last of them to give up its place.
+  const staying = rest.filter(alert => alert.stopped || asks(alert)).toSorted((a, b) => Number(a.key === PROPOSAL) - Number(b.key === PROPOSAL))
   const news = rest.filter(alert => !staying.includes(alert))
   const room = Math.max(0, SHOWN - holding.length)
   const kept = Math.min(staying.length, room - (news.length > 0 && room > 1 ? 1 : 0))

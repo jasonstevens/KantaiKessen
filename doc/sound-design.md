@@ -320,7 +320,7 @@ three to five at once at 1 s a second, fourteen new a second at 10 s a second.
 the loudest three. Its level goes with the square root of the count (to 36 aircraft); its distance is the slant one,
 with the height the view gives (`altitudeFt`, or 8,000 feet where it gives none; 6,076 feet to the nautical mile);
 earshot 5 nmi. A section in its run within 2 nmi is one pass: the same engine rising 12% and falling 10% through its
-moment (`SectionView.at`), two at once at most. No dive scream, and no difference for a special attack (section 8).
+moment (`SectionView.at`), two at once at most. No dive scream, and no difference for a kamikaze (section 8).
 
 **Anti-aircraft fire** is one texture, as thick as the chart draws it: its level follows the number of bursts the chart
 gives each section in its run (`strikes.ts`: `fire / 5`, between 1 and 24, or 4 before the model has weighed the
@@ -572,7 +572,7 @@ If you want it all the same: the front page only, off until asked for, one recor
 | --- | --- | --- |
 | Alerts (`doc/interface.md`) | Whether an event is an alert at all, and what it does to the clock | **Alert settings win.** Sound follows the action it is given and adds no setting for a kind; the alert settings' shape (`kantai-kessen.alerts`) is unchanged |
 | Every design that adds a message kind | `SIGNAL_OF` | The branch adding the kind adds its line; section 4.2 has the signal for each kind planned so far |
-| Kamikazes (`doc/kamikaze-design.md`, section 10) | "no sound or picture that makes a show of it" | **Theirs wins.** A special attack's aircraft sound as any aircraft; its hit as any hit; `specialAttackProposed` is `attention` |
+| Kamikazes (`doc/kamikaze-design.md`, section 10) | "no sound or picture that makes a show of it" | **Theirs wins.** A kamikaze sounds as any aircraft; its hit as any hit; `specialAttackProposed` is `attention` |
 | Mines (`doc/mines-design.md`, call 5) | "Mine or torpedo, cause not known" | **Theirs wins.** One `underwaterExplosion` for both; `mineStruck` is `damage` |
 | Damage (`doc/damage-design.md`; `damage-build`) | Explosions aboard, fires | Nothing heard until the damage work puts an effect for them in the view (section 12); `damageReport` is `damage` |
 | Bases (`doc/bases-design.md`; `bases-build`) | Coast guns, bombardment | Their salvoes sound as any gun's if they are in `battle.shells`; `shoreFire` is `actionAlarm` |

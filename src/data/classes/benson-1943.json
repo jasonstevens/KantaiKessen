@@ -1,0 +1,119 @@
+{
+  "name": "Benson (1943)",
+  "navy": "unitedStates",
+  "type": "destroyer",
+  "asOf": "1943-07-01",
+  "displacement": {
+    "standardTons": 1620,
+    "fullLoadTons": 2525
+  },
+  "dimensions": {
+    "lengthM": 106.0,
+    "beamM": 11,
+    "depthM": 6.25,
+    "draughtM": 5.3
+  },
+  "machinery": {
+    "shaftHorsepower": 50000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 37.5
+  },
+  "fuel": {
+    "tons": 505,
+    "enduranceNmi": 5430,
+    "atKnots": 15.3
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false,
+    "emergencyDiesels": 0
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "2",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "4",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.786,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "5",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.838,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 7,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 1,
+      "tubes": 5,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 276,
+  "sources": [
+    "Wikipedia, \"Benson-class destroyer\", revision 1374275788 (read 24 December 2026): most spent most of the war with five tubes, for two twin 40 mm and seven 20 mm; four 5-inch. In 1945 a number had two quadruple and two twin 40 mm and no tubes, and others had been made minesweepers with three 5-inch.",
+    "Wikipedia, \"Benson-class destroyer\" (read 22 December 2026): 1,620 tons; 50,000 shp on two shafts, four boilers, 37.5 knots; alternating boiler and engine rooms; as designed five 5 in/38, six 0.50 in and ten tubes in two quintuple mounts; 208 men, 276 in the war.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Benson 347 ft 10 in by 36 ft 1 in, 17 ft 6 in at most, 2,525 tons full, 36.7 knots on trial; 16 officers and 260 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD421 and DD459 classes: 5,430 nmi at 15.3 knots on 505 tons of oil, as steamed in the war.",
+    "Bureau of Ships, War Damage Report 50, on destroyers hit by torpedo and mine, Naval History and Heritage Command (history.navy.mil, read 22 December 2026): \"1630-tonners have no emergency diesel\".",
+    "US Navy, \"DD-492, Booklet of General Plans\", inboard profile, public domain, https://archive.org/details/dd492bogp1942 (read 23 December 2026): 20 ft 6 in from the base line to the main deck at the side amidships, measured on the drawing by its frames, with the deck's camber, taken as a foot, left out; good to about half a foot."
+  ],
+  "notes": "The class \"benson\" as her light guns were by the middle and last years of the war; each ship comes to it by a minor refit dated on her ship file. No. 3 mount was landed for them. The fits of 1945 and the minesweepers' are not in the data. The day is judged (UNSURE): no source opened dates each ship's refit, so all open on the same day by rule, for the first stay at a yard after it, and take 30 days, as the first Fletchers' do. Everything else is as \"benson\", with its sources and caveats: The guns and tubes are the design's, as she went to war; one 5 in and one set of tubes came off later, which is not modelled here. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
+}

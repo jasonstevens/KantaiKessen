@@ -104,6 +104,7 @@ export const SIDE_LABELS: Record<Side, string> = {
 /** Kinds of small craft, as one and as many. One per line, in name order. */
 export const CRAFT_KIND_LABELS: Record<CraftKind, { one: string; many: string }> = {
   barge: { one: 'Barge', many: 'Barges' },
+  explosiveMotorBoat: { one: 'Explosive boat', many: 'Explosive boats' },
   landingCraft: { one: 'Landing craft', many: 'Landing craft' },
   landingShip: { one: 'Landing ship', many: 'Landing ships' },
   minesweeper: { one: 'Minesweeper', many: 'Minesweepers' },

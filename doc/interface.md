@@ -473,7 +473,7 @@ The rest are Claude's calls:
   battleship or battlecruiser), when it is new, when a contact is first made out as one, and when it is found again after a day; the enemy landing at a base of the
   side's; a cruiser or larger lost or crippled, whoever runs her; a raid coming in on a force or a base's air the player runs;
   out of fuel; aircraft in the air with no deck left; and what asks something ("Ship disabled", "Ship running dry", "Captain's decision needed", "Battle begins",
-  "Fleet advised to leave"). For the staff's forces only the loss, crippling or hit of a large ship does.
+  "Fleet advised to leave", "Kamikaze attacks proposed"). For the staff's forces only the loss, crippling or hit of a large ship does, and the first kamikaze attack.
 - **Shown:** small enemy forces, the side's own landings, raids already overhead, other ships hit, crippled and sunk, enemy
   ships sunk, bases lost, coast guns, a landing of the player's own at its end, men taken off. **Only logged:** the day's word of a fight
   ashore; a staff convoy's stores that had no room ashore; a contact lost, identified, or found again within a day; aircraft sighted;
@@ -1801,6 +1801,35 @@ groups to build from the mockups; what each does beyond its mockup is Claude's c
 - **A raid in groups is one card** and one stop: those found in one minute by one force or base within 15 degrees of the
   first (`src/worker/raids.ts`), "about 69 aircraft in 3 groups", with the distance and time of the nearest. What each does
   then has a line of its own on the card, and those that have not attacked are counted under them. "Messages" still has a line for each group.
+
+## Being told of kamikaze attacks (25 December 2026)
+
+In the cards, the report and the diary, by Claude's calls and in plain figures; the screens of their own are under "Kamikaze attacks" below.
+
+- **The first attack that strikes a ship of the player's or falls close to her** stops the clock, whoever runs her, on the raid's own card: "First kamikaze attack" (`firstSpecialAttack`, `src/worker/alerts.ts`). It happens once in a war. After it these are told as any raid is.
+- **The raid's card** gives how many of the aircraft were kamikazes and which ships were struck by how many; the report has the
+  same in "Aircraft" and "Hits", and beside each ship.
+- **The other side's strike** says how many went in, apart from the others lost, and what its escorts claim: "2 hits by kamikazes". Where none came back it
+  says so and claims nothing.
+- Both sides read "kamikaze" (the user, 25 December 2026; `doc/kamikaze-design.md`, "The word").
+
+## Kamikaze attacks (25 December 2026)
+
+The user approved the mockups in `mockups/special-attack/` ("Yeah, approve the special attack mockups"), and it is built as they are drawn. The details they leave
+open are Claude's.
+
+- **The proposal** (`src/ui/shell/Alerts.tsx`) is an alert card for a player who is Japan, which stops the clock. It gives what is proposed, what
+  Japan called it (the characters marked `lang="ja"`), and each of the three reasons on a line, with "Refuse" and "Authorise" at one size, side by side, and neither marked as the one to take. It can't be dismissed, nor by "Dismiss all"; at the answer the clock goes on at the speed the
+  player had. It is there for as long as it waits: in a save opened again, whatever the alert settings say, and before any other card that has stopped the clock (`withProposal`,
+  `src/ui/shell/alertStack.ts`). The player may start the clock without answering.
+- **"Kamikaze attacks" in "Air operations"**, under the patrol's orders of each of Japan's ships and airfields, is there from the war's first day: "Not proposed", dimmed; then
+  "Proposed", "Refused" or "Authorised" and the day, with "Authorise" or "Withdraw" on a button of one width. It is one order for the whole side. Authorising it there is an answer to the proposal.
+- **Ordering one:** "Strike" has a second count, "Kamikaze", beside each squadron's "Send", and "High" or "Low" for how they come in. Both keep their place, disabled, until it is authorised,
+  and for a type that can't be flown so or a target that isn't ships. For a squadron with only a kamikaze count the radius is the one-way one, and the ring and the targets follow it.
+- **The strike watch:** each aircraft that went in leaves a mark for five minutes, with its way in and words beside it: "struck her", "fell close aboard", "shot down", "missed". The bar counts them: "3 of 5 in:
+  1 struck, 1 close aboard, 1 shot down". Until the first has gone in the side attacked reads "aircraft" at their height, not "kamikazes", unless it has met them before. The side that flew them has only what its crews believe: "claimed to have struck".
+- **"War"** has a table, "Kamikaze attacks", from the first attack: for Japan the aircraft sent and those claimed to have struck; for the Allies those that struck a ship and fell close aboard, and
+  the ships sunk by them; beside history's for the whole of it, and under them a note of what the word means and what Japan called it. The dialog at the war's end has all of them for both.
 
 ## Being told what happened (24 December 2026)
 

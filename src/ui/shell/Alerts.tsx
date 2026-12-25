@@ -4,12 +4,12 @@ import type { DiaryView } from '../../sim/diaryView.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
 import { ALERT_ACTIONS, type AlertAction, type AlertSettings, alertAction } from '../../worker/alerts.ts'
-import { tip } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 import { WEIGHT_OF, headingOf, linesOf } from '../intel/describe.ts'
 import { repairsInWords } from '../panels/TaskForceMission.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { ACTION_LABELS, ACTION_ORDER } from './alertActions.ts'
-import { type Ages, type Alert, aged, latestOf, shownOf } from './alertStack.ts'
+import { type Ages, type Alert, PROPOSAL, aged, latestOf, proposalLines, shownOf } from './alertStack.ts'
 import { speedName } from './speeds.ts'
 
 /** An answer an alert offers. One that only opens something to look at doesn't answer it, and leaves the clock as it is. */
@@ -94,6 +94,18 @@ function Lines({ lines, onGoTo }: { lines: ReturnType<typeof linesOf>; onGoTo: (
   )
 }
 
+/** The staff's proposal of kamikaze attacks: what it proposes, what Japan called it, each of its reasons, and that the answer is the player's. */
+function Proposal({ text }: { text: string }) {
+  const { proposed, reasons } = proposalLines(text)
+  return (
+    <>
+      <p>{proposed}</p>
+      <p className="hint">Kamikaze (<span lang="ja">神風</span>): "divine wind". Japan's official term: <span lang="ja-Latn">tokubetsu kōgeki</span> (<span lang="ja">特別攻撃</span>).</p>
+      <p>{reasons.map(reason => <span key={reason} className="alert-reason">{reason}</span>)}</p>
+    </>
+  )
+}
+
 /**
  * What the player is being told of, at the chart's bottom left, the latest lowest, one event to a card. News leaves by
  * itself after twenty seconds, but not under the pointer or the keyboard; a card that stopped the clock stays until it is
@@ -166,6 +178,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
 
   if (!shown) return null
   const more = alerts.length - cards.length
+  const onlyAsked = notices.length === 0 && alerts.every(alert => alert.key === PROPOSAL)
 
   /** An alert has been answered on its card. If it was holding the clock, and nothing else is, the clock goes on. */
   const answered = (alert: Alert): void => {
@@ -186,6 +199,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
     const lines = linesOf(alert.messages, report)
     // Several things on one card each go to their own place from their own line.
     const place = message.position && lines.length === 1
+    const proposal = alert.key === PROPOSAL
     return (
       <div key={alert.key} className={alert.stopped ? 'alert stopping' : 'alert'} role="alert">
         <div className="alert-head">
@@ -196,11 +210,11 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
           <button type="button" className="alert-icon" aria-label="What these do" {...tip("What these do")} aria-expanded={picking === alert.key} onClick={() => setPicking(picking === alert.key ? undefined : alert.key)}>
             <Icon><path d="M12 2.3a1.6 1.6 0 0 1 1.6 1.8A6.2 6.2 0 0 1 18.2 10v5.2l2.3 3.3H3.5l2.3-3.3V10A6.2 6.2 0 0 1 10.4 4.1 1.6 1.6 0 0 1 12 2.3ZM9.7 19.7h4.6a2.3 2.3 0 0 1-4.6 0Z" /></Icon>
           </button>
-          <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={() => onDismiss([alert.key])}>
+          <button type="button" className="alert-icon" aria-label="Dismiss" disabled={proposal} {...(proposal ? whyTip('Dismiss', 'It waits for your answer.') : tip('Dismiss'))} onClick={() => onDismiss([alert.key])}>
             <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
           </button>
         </div>
-        <Lines lines={lines} onGoTo={onGoTo} />
+        {proposal ? <Proposal text={lines[0]?.text ?? ''} /> : <Lines lines={lines} onGoTo={onGoTo} />}
         {unanswered && <p className="hint">{unanswered}</p>}
         {picking === alert.key && (
           <div className="alert-buttons">
@@ -213,7 +227,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
           </div>
         )}
         {choices.length > 0 && (
-          <div className="alert-buttons alert-choices">
+          <div className={proposal ? 'alert-buttons alert-choices two' : 'alert-buttons alert-choices'}>
             {choices.map(({ label, opens, onChoose }) => (
               <button key={label} type="button" onClick={() => {
                 onChoose()
@@ -246,7 +260,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
                 answered(alert)
               }}>Land troops at {beach.name}</button>
             )}
-            {alert.holding && (
+            {alert.holding && !proposal && (
               <button type="button" className={port || beach ? undefined : 'primary'} aria-label="Dismiss and resume" onClick={() => {
                 onDismiss([alert.key])
                 onResume()
@@ -263,8 +277,8 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, resumesAt, onResume, o
       {alerts.length + notices.length > 1 && (
         <div className="alert-all">
           {more > 0 && <button type="button" className="link alert-more" {...tip('Open Messages')} onClick={onMore}>{more} more</button>}
-          <button type="button" onClick={() => {
-            onDismiss(alerts.map(alert => alert.key))
+          <button type="button" disabled={onlyAsked} {...whyTip('Dismiss all', onlyAsked && 'What is left waits for your answer.')} onClick={() => {
+            onDismiss(alerts.flatMap(alert => (alert.key === PROPOSAL ? [] : [alert.key])))
             for (const notice of notices) notice.onDismiss()
           }}>Dismiss all</button>
         </div>

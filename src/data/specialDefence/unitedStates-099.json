@@ -1,0 +1,38 @@
+{
+  "navy": "unitedStates",
+  "afterDays": 99,
+  "carriersStay": true,
+  "patrol": {
+    "share": 0.5,
+    "capFt": 20000,
+    "lowShare": 0.25
+  },
+  "pickets": {
+    "force": {
+      "ships": 4,
+      "nmi": 50
+    }
+  },
+  "blanket": {
+    "share": 0.5
+  },
+  "gunnery": {
+    "proximity": {
+      "rounds": 366,
+      "share": 0.41
+    },
+    "rounds": {
+      "close": 4398,
+      "heavy": 627,
+      "machineGun": 11285,
+      "medium": 1508,
+      "threeInch": 359
+    }
+  },
+  "sources": [
+    "Wikipedia, \"Big blue blanket\", revision 1331049828.",
+    "The same headquarters, Information Bulletin No. 29, \"Antiaircraft Action Summary, World War II\", 8 October 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary-1045/, chapter III.",
+    "The same headquarters, Information Bulletin No. 29, \"Antiaircraft Action Summary, World War II\", 8 October 1945: ibiblio.org/hyperwar/USN/rep/Kamikaze/AAA-Summary-1045/, chapter II, \"Totals for 1945\": rounds per aircraft shot down, 5-inch common 627 and with proximity fuzes 366, 3-inch 50 calibre 359, 40 mm 1,508, 20 mm 4,398, .50 calibre 11,285; 75,961 of 184,477 5-inch rounds with proximity fuzes. Chapter V: \"the greater skill with which our antiaircraft was used, as a result of previous battle experience, especially in the Philippines campaign\"."
+  ],
+  "notes": "1 February 1945, 99 days after 25 October 1944, where the counts of COMINCH P-009 end, which the guns go by until then (`crash.ts`): the guns as they were served in 1945. That year's figures are for all aircraft shot down, not only those flown into ships. The rest is the entry before it."
+}

@@ -171,11 +171,11 @@ low. An entry is an attack, not a hit: the number of hits is not known. The Bure
 | Submarine torpedo, 1941 to 1943 | 16, 8 (50%) | 12, 9 (75%), the first two years [B44] |
 | Submarine torpedo, 1944 and 1945 | 35, 28 (80%) | 1, 1 |
 | Air attack without torpedoes: bombs, near misses, strafing | 175, 44 (25%); of the 84 worse than "minor", 52% | Bombs: 33, 9 (27%) to December 1944 [B44]. The Bureau's entries include trifling near misses, as Nevitt's do, and leave out most strafing |
-| Gunfire, bombs and suicide aircraft together | 203, 56 (28%) | 192, 30 (16%) to August 1945 [W51] |
+| Gunfire, bombs and kamikazes together | 203, 56 (28%) | 192, 30 (16%) to August 1945 [W51] |
 
 Air attack by year, the share of entries that are sinkings: Japan 1942, 4 of 45 (9%); 1943, 12 of 46 (26%); 1944,
 17 of 53 (32%); 1945, 9 of 23 (39%). United States, bombs only, by the Bureau's war years [B44]: first, 5 of 10
-(50%); second, 3 of 12 (25%); third, 1 of 11 (9%), and 2 of 10 to suicide aircraft.
+(50%); second, 3 of 12 (25%); third, 1 of 11 (9%), and 2 of 10 to kamikazes.
 
 The Japanese destroyers that came home after a submarine's torpedo were nearly all hit at an end: Kasumi and
 Shiranuhi (July 1942, both towed home), Amatsukaze (bow off, January 1944), Suzutsuki (bow and stern, January
@@ -369,7 +369,7 @@ flight deck by 1944 (Zuikaku [JW]). Nothing read says Japanese fuel lines were p
 ### 6.6 What is not modelled, and the gap that is left
 
 - **Bombs and gunfire on destroyers.** By all recorded entries Japan lost 25% to bombs and the United States 27%;
-  with gunfire and suicide aircraft, 28% against 16%. The entries are not hits, and American attacks of 1944 and
+  with gunfire and kamikazes, 28% against 16%. The entries are not hits, and American attacks of 1944 and
   1945 were heavier than Japanese ones of the same years by more than these sources measure. The gap that cannot
   be explained from what was opened is therefore between nothing and about 12 points of loss share on some 200
   events a side. No number is added for it.

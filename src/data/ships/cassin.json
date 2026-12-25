@@ -3,6 +3,13 @@
   "class": "mahan",
   "navy": "unitedStates",
   "commissioned": "1936-08-21",
+  "refits": [
+    {
+      "class": "mahan-1944",
+      "from": "1944-01-01",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -20,7 +27,8 @@
   "sources": [
     "Wikipedia, \"USS Cassin (DD-372)\", and the works it cites: commissioning and fate, read from the article's summary box.",
     "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026).",
-    "Wikipedia, \"USS Cassin (DD-372)\" (read 22 December 2026)."
+    "Wikipedia, \"USS Cassin (DD-372)\" (read 22 December 2026).",
+    "Her refit: the sources and rule of the class file mahan-1944.json."
   ],
   "notes": "Navypedia: SC and SG, \"presumably\", as rebuilt after Pearl Harbor. She was recommissioned at Mare Island on 5 February 1944 (Wikipedia), which dates both."
 }

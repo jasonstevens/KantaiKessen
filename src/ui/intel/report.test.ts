@@ -44,6 +44,23 @@ describe('the report of an action', () => {
   })
 })
 
+describe('the report of special attack', () => {
+  const from = { id: 'cebu', name: 'Cebu', navy: 'japan' as const }
+  it('counts those who went in apart from the others lost, and claims nothing where none came back', () => {
+    const strike = { time: at(13), from, aircraft: 10, lost: 1, special: { wentIn: 8 }, attacked: [enemy({ type: 'escortCarrier', crashes: 2, looked: 'burning' })] }
+    expect(describeEntry(entry({ kind: 'strike', contactId: 41, report: report({ strikes: [strike] }) }))).toContain('Kamikaze attack: 8 went in. Claimed hit: 1 escort carrier. 1 other lost over the target.')
+    expect(attackedRows(strike.attacked, at(13))[0]).toMatchObject({ hits: '2 hits by kamikazes', claim: 'Damaged' })
+    expect(describeEntry(entry({ kind: 'strike', contactId: 41, report: report({ strikes: [{ ...strike, aircraft: 8, lost: 0, special: { wentIn: 8, silent: true }, attacked: [] }] }) }))).toContain('Kamikaze attack: 8 went in. None returned to report.')
+  })
+
+  it('says as plainly what they did to the side attacked', () => {
+    const raid = { time: at(13), aircraft: 10, shotDown: 6, met: 4, fightersLost: 0, special: 8, hits: [{ name: 'Suwannee', bombs: 0, torpedoes: 0, crashes: 1 }] }
+    const hurt = own('Suwannee', { navy: 'unitedStates', type: 'escortCarrier', crashes: 1 })
+    expect(ownInWords(hurt, at(13))).toBe('struck by a kamikaze')
+    expect(describeEntry(entry({ kind: 'airAttack', taskForceName: 'Task Unit 77.4.1', report: report({ raids: [raid], own: [hurt] }) }))).toContain('Hit: Suwannee. 8 kamikazes. 6 aircraft shot down.')
+  })
+})
+
 describe('a line of the war diary', () => {
   it('calls a claim a claim, apart from what was seen', () => {
     const attacked = [enemy({ type: 'battleship', shells: 40, claim: 'claimed' }), enemy({ looked: 'sunk', claim: 'seen' }), enemy({ shells: 3 }), enemy({ shells: 1 })]

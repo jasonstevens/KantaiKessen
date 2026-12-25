@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AircraftRole } from '../../sim/data/schema.ts'
 import type { BaseView, ContactView, SquadronView } from '../../sim/view.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
-import { escortLine, fillSend, judgeTarget, shortfall, strikeReach, strikeTargets } from './strikeTargets.ts'
+import { escortLine, fillSend, judgeTarget, oneWay, shortfall, specialLine, strikeReach, strikeSquadrons, strikeTargets } from './strikeTargets.ts'
 
 const AT: Position = { lat: 31, lon: 179 }
 const NOW = 1_000_000
@@ -27,6 +27,32 @@ function contact(id: number, nmi: number, more: Partial<ContactView> = {}): Cont
 function base(id: string, nmi: number, more: Partial<BaseView> = {}): BaseView {
   return { id, name: id, position: destination(AT, 120, nmi), side: 'allies', port: 'minor', navy: 'usn', airfield: { land: true, seaplanes: true }, ships: [], shipping: [], garrison: [], ...more } as BaseView
 }
+
+describe('aircraft to be flown into ships', () => {
+  const zeros = { ...ABLE[0]!, specialNmi: 960 }
+  const able = [zeros, ABLE[2]!]
+
+  it('reach one way, and as the strike and not its escort, whatever they are', () => {
+    const special = new Map([[1, 5]])
+    const ways = [...able, ...oneWay(able, special)]
+    expect(strikeReach(ways, new Map([[-1, 5]]))).toMatchObject({ nmi: 960, kind: 'bombers' })
+    const [far] = strikeTargets([contact(1, 700)], [], 'japan', AT, NOW, PACE)
+    expect(judgeTarget(far!, ways, strikeReach(ways, new Map([[-1, 5]]))).ok).toBe(true)
+    expect(judgeTarget(far!, able, strikeReach(able, new Map([[1, 5]]))).ok).toBe(false)
+    expect(oneWay(able, new Map([[3, 5]]))).toEqual([])
+  })
+
+  it('are said as what they are, with the fighters going with them', () => {
+    expect(specialLine(able, new Map([[1, 4]]), new Map([[1, 5]]))).toEqual({ tone: 'good', text: '5 kamikazes and 4 fighters as escort.' })
+    expect(specialLine(able, new Map(), new Map([[1, 5]])).tone).toBe('warn')
+  })
+
+  it('can be sent from a squadron with nothing else to drop, which "Fill with all ready" leaves alone', () => {
+    const carriers = { ...squadron(9, '721st Air Group', 'Mitsubishi G4M2e', 'levelBomber', 580, 12), strikes: false, specialNmi: 580 }
+    expect(strikeSquadrons([carriers])).toHaveLength(1)
+    expect(fillSend([carriers], undefined).size).toBe(0)
+  })
+})
 
 describe('a strike\'s targets', () => {
   it('lists contacts and enemy bases within 1,000 miles, nearest first, contacts before bases', () => {

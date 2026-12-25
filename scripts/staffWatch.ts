@@ -93,6 +93,7 @@ function whereTo(taskForce: TaskForce): string {
   if (!mission) return ''
   const from = 'home' in mission ? `from ${baseName(mission.home)} ` : ''
   if ('base' in mission && mission.base !== undefined) return `${from}to ${baseName(mission.base)}`
+  if (mission.kind === 'picket') return `${from}toward ${baseName(mission.toward)}`
   if ('contactId' in mission) return `${from}after contact ${mission.contactId}`
   if ('taskForceId' in mission) return `${from}to ${watched.get(mission.taskForceId)?.name ?? 'a force'}`
   return from

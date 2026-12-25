@@ -115,7 +115,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   and landed again when it enters port), or is on passage alone to another of its side's bases within its craft's
   endurance, carrying supplies if its craft can. Landing craft in company speed a landing; craft with depth
   charges count as one more escort against a submarine; motor torpedo boats attack what comes within 25 nautical
-  miles of their base by night, and are lost to its guns as a count. A flotilla whose task force is sunk makes the
+  miles of their base by night, and are lost to its guns as a count. Explosive boats (Japan's Shinyo, 24 December 2026) do the same, but only
+  where kamikaze attacks are authorised: each does what half its charge would as a torpedo, by judgement, and none comes back. A flotilla whose task force is sunk makes the
   nearest base in reach, or is lost.
 - **Not built:** yard capacity and queues, the refits of every ship but Canberra and Australia (the mechanism is
   in: "Minor refits" below), flotillas fighting in a

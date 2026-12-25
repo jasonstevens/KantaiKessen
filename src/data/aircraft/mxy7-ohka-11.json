@@ -1,0 +1,28 @@
+{
+  "name": "Yokosuka MXY7 Ohka Model 11",
+  "navy": "japan",
+  "role": "pilotedBomb",
+  "carrier": false,
+  "from": "1945-03-21",
+  "crew": 1,
+  "cruiseKnots": 200,
+  "maxKnots": 502,
+  "rangeNmi": 40,
+  "radiusNmi": 20,
+  "bombs": {
+    "kg": 1200,
+    "count": 1
+  },
+  "loadedKg": 940,
+  "fuelKg": 0,
+  "fixedGuns": [],
+  "flexibleGuns": 0,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Wikipedia, \"Yokosuka MXY-7 Ohka\", revision 1391678440.",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheet 100A (Baka): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
+  ],
+  "notes": "Greatest speed: 930 km/h in its dive (Wikipedia; 620 mph on the TAIC sheet). Cruise: the 230 mph it glided at (TAIC). It went 37 km one way (Wikipedia), entered as its radius, for every radius here is half the range or less; it never came back. Weight: 2,140 kg less its 1,200 kg warhead. Its rockets burnt no petrol."
+}

@@ -807,7 +807,7 @@ export const DAMAGE_CASES: DamageCase[] = [
     id: 'zellars-hadley-stormes', name: 'Zellars, Hadley and Stormes', source: 'W51', heldOut: true, ship: 'zellars', time: day(1945, 5, 11),
     events: [{ atSeconds: 0, kind: 'bomb', weapon: '250 kg' }],
     recorded: { lost: false, firesOutHours: [0.25, 0.42] }, hours: 12,
-    note: 'Three ships in one case. Each suicide aircraft is run as a bomb.',
+    note: 'Three ships in one case. Each kamikaze is run as a bomb.',
   },
   {
     id: 'zuiho-engano', name: 'Zuiho (Cape Engano)', source: 'J3', heldOut: false, ship: 'zuiho', time: day(1944, 10, 25),

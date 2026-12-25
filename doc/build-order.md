@@ -63,7 +63,7 @@ features all finished, but otherwise, go for it."
    intelligence and radar; the data of ships, bases (with their anti-aircraft guns) and ground and air units.
 3. **Full headless wars to 1945** from both start dates, several seeds, set against `20c2e130`, and what they show put
    right.
-4. **Last:** kamikazes, guided orders, sound, more start dates, a battle replay, then the full wars again.
+4. **Last:** kamikazes (the rules built 24 December 2026, the screens and the changed rule for when it begins 25 December), guided orders, sound, more start dates, a battle replay, then the full wars again.
 
 The Field Manual's other pages wait until the main features are finished. Each job merges into local `main` by itself,
 the benches run again after each; the surface and carrier tuning is settled once the sourced figures are in.

@@ -660,3 +660,30 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
 Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.
+
+## Kamikaze attacks (24 December 2026)
+
+The rules of the flights are in `doc/simulation/air.md`, "Kamikaze attacks". The numbers here are judgement unless a source is given beside
+them in the code or in `doc/kamikaze-design.md`.
+
+- **Whether Japan has come to it** (`air/special.ts`, once a day). Three things on the same day: of at least 150 aircraft sent against forces with a
+  carrier in some 180 days that ended within the last year, half did not come back; four in ten of its fighters and bombers are in
+  squadrons of new crews (both the user's, 25 December 2026); and the enemy is ashore at, or has taken, a base inside the line (`specialAttack/`: the Philippines, Formosa, the
+  Ryukyus, the home islands, the Bonins, the Kuriles). No date is read.
+- **Who decides.** The staff's Japan authorises it the same day. A player who is Japan is told of the proposal with its three figures and nothing
+  is formed until they answer (`SetSpecialAttack`); refusing costs nothing, and the staff may ask again after 30 days and only for another
+  landing. It can be authorised or withdrawn later. `scripts/specialWatch.ts` measures how near a war comes to it, by this rule and by other ways of
+  counting; it changes nothing.
+- **Single flights** (`air/specialStaff.ts`). Its squadrons of new crews are kept for it. A field sends up to five, the oldest type that
+  reaches first, with the best fighters it has as escort, a quarter of an hour apart, by day; and no more than two flights a day at a force with no
+  carrier or transport known in it. None goes at a force that already has as many bombers on the way to it as it needs
+  (`doc/simulation/air.md`, "What a target is worth sending"), the ordinary strikes and these counted together. Trained crews go on striking in the ordinary way.
+- **Massed raids.** Where 60 or more are based in reach of a landing inside the line they are kept for the ships off it, and go together
+  when 60 are ready, or after ten days with fewer; meanwhile single flights go only at carriers within 150 miles. A raid lasts six hours. Each flight
+  has one of the forces lately reported off the landing by lot, by how many ships it has.
+- **The other side's answers** (`air/specialDefence.ts`, `ai/pickets.ts`; `src/data/specialDefence/`) count from the day its own ships were
+  first struck or closely missed. At once: a larger share of its fighters on patrol, at 20,000 feet, a quarter of them kept low. After 50 days: half on
+  patrol, half of a carrier's fighters over the enemy's fields that threaten its ships, and four destroyers 50 miles out from each
+  carrier force that has eight. After 99 days: guns served as well as in 1945. After 150 days: pairs of destroyers on up to fifteen stations round a landing, where there are the ships.
+- **Pickets** steam up and down on their stations, go home when the threat is gone, and rejoin a carrier force that goes out of its reach.
+- **Explosive boats** go only where kamikaze attacks are authorised (`doc/simulation/logistics.md`).
