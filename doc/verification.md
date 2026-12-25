@@ -3032,7 +3032,35 @@ starved harbour). Recommended, in this order, each measured by itself:
 4. **Fields left behind** are never starved of petrol or beaten down enough to stop: Wewak, Tinian and Wotje still flew in force at the end of 1944. Not traced here.
 
 1 and 2 pull against each other for the rule: fewer sent at freighters raises the share lost, while losses in operations raise it directly and bring new crews. Whether both
-bring the rule to pass in late 1944 can't be said without building them. The rule itself stays as approved.
+bring the rule to pass in late 1944 can't be said without building them. The rule itself was changed the next day ("By the changed rule", below).
+
+### By the changed rule (25 December 2026)
+
+The rule: half lost of 150 or more sent at forces with a carrier, over any 180 days that ended within the past year; 40 in 100 in squadrons of new crews; the enemy
+ashore inside the line. Played by `scripts/specialWatch.ts` from the saved states of long wars, both sides the staffs'. No state goes a year back with
+strikes counted this way, so the first war was played from 26 May 1944 with none, and the others from late August 1944 with one earlier half year carried in, as
+the same script had measured it in the same war.
+
+| War | Carried in | New crews at 40 | Enemy inside the line | Begins, least 100 | Begins, least 150 |
+| --- | --- | --- | --- | --- | --- |
+| 8 December 1941, seed 1 | None | 5 September 1944 | 15 December 1944, Leyte | 15 December 1944 | 15 December 1944 |
+| 8 December 1941, seed 2 | 165 of 258, to 1 April 1944 | 7 September 1944 | 29 November 1944, Leyte | 29 November 1944 | 29 November 1944 |
+| 8 June 1942, seed 1 | 160 of 301, to 1 February 1944 | By late August 1944 | 14 November 1944, Leyte | 14 November 1944 | 14 November 1944 |
+
+The landing set the day in all three, and 100 or 150 made no difference, so 150 is kept. A fourth war (8 June 1942, seed 2) was still being played when this was written.
+In April 1942, when the enemy is counted inside the line in the first two, 2 in 100 were in squadrons of new crews and 23 aircraft had been sent: it can't begin, and a test holds that.
+
+**What follows, 75 days of the third war**, to 28 January 1945 (one war; nothing yet to compare it with where it is off):
+
+| | This war, 75 days | Record, October 1944 to August 1945 |
+| --- | --- | --- |
+| Aircraft sent | 1,165 | 2,550 |
+| Struck | 497 (43 in 100 of those sent) | 314 (12 in 100) |
+| Fell close aboard | 173 | 160 |
+| Ships sunk by them | 55 | 46 |
+
+Of the ships sunk 44 were oilers, merchants and transports, 4 destroyers, 2 escorts, 2 light carriers and a battleship among the rest. **It does far too much**, as in the late war
+below, and no constant was turned to mend it. The cause found there, targets with no escort and no fighters over them, fits what was sunk but was not traced again here.
 
 ### What follows, in a late war (24 December 2026)
 

@@ -1261,6 +1261,5 @@ Where it differs from the sections above, all Claude's calls:
 - **A flight with no survivors reports nothing**, as built: escorts were sent to report on the results, and they are what comes back. That Japan also judged by
   radio or watchers was not found in a source.
 
-**In whole wars it does not come.** In the two wars run to August 1945 Japan never met the rule of section 1: about a tenth of the aircraft it sent at ships were
-lost, not half, and under half its aircraft were in squadrons of new crews, not six in ten. The rule stays as approved. The cause is in air operations at
-large, and what is recommended is in `doc/verification.md`, "Why it never comes".
+**In whole wars it came once the rule was changed** (section 1): by the rule as first approved, never. By the changed rule it began on 14 November, 29 November and
+15 December 1944 in the three long wars finished so far, each on the day the enemy was ashore inside the line (`doc/verification.md`, "By the changed rule").
