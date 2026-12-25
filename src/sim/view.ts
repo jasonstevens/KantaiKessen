@@ -719,7 +719,7 @@ export interface BaseView {
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
   ships: ShipView[]
   /** The rest only for the side that holds it. What it has in its tanks and dumps, and the room it has for them. */
-  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number; /** Tons a day, at this week's flying. */ usedDaily: number }
+  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number; /** Tons a day, at this week's use. */ usedDaily: number }
   /** What the country behind it uses of its oil and supplies in a day, before the forces have any; and what comes out of the ground behind it for the home islands (`logistics/trade.ts`). Only where there is any. */
   home?: { oilTons: number; suppliesTons: number }
   fromTheGround?: number

@@ -56,7 +56,7 @@ import type { LandMask } from './world/landMask.ts'
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
  * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70: a landing that waits for the guns over its beach to be shelled; 71:
  * kamikaze attacks, whether Japan has come to them and what they have cost and done, the strikes each side has flown at forces with a carrier
- * and lost by the day, for a year and a half, and aircraft crashing into ships and reported so; 72: merchant ships in forward harbours); a save from another format is refused, not converted.
+ * and lost by the day, for a year and a half, and aircraft crashing into ships and reported so; 72: merchant ships in forward harbours, and what ships draw from a base); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 72
 

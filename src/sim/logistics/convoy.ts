@@ -442,8 +442,9 @@ export function dayOfConvoys(state: SimState, world: World): void {
           return { ...source, at: at.position, practice, about: wayAbout(state, world, side, at.position, toRecord.position, practice.routesByLosses) }
         }).sort((a, b) => a.about - b.about || a.from.id.localeCompare(b.from.id))
         let shut = 0
+        let found = 0
         for (const source of ranked) {
-          if (best && source.about >= best.cost) break
+          if (best && (source.about >= best.cost || found >= WAYS_WEIGHED)) break
           if (isShutOff(state, world, side, source.at, toRecord.position)) {
             shut++
             continue
@@ -451,6 +452,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
           const way = wayFrom(source.from, to, source.practice.routesByLosses)
           if (way?.refused) shut++
           if (!way || way.refused || way.nmi > CONVOY_REACH_NMI) continue
+          found++
           const cost = way.nmi * (1 + 2 * way.mean)
           if (!best || cost < best.cost) best = { ...source, way, cost }
         }
@@ -502,6 +504,8 @@ function escortsFor(state: SimState, world: World, from: BaseState, to: BaseStat
 }
 
 const PORTS_TRIED = 2
+/** A convoy's port is the cheapest way of the nearest so many that have one: those further off are seldom better, and a way is long to look for. */
+const WAYS_WEIGHED = 2
 
 /** Forward harbours short of the ships to be based there (`harbours.ts`) are sent them from the nearest port with some to spare, with what stores that port has for them and they have room for. */
 function basedShips(state: SimState, world: World, side: Side, bases: readonly BaseState[], wayFrom: (from: BaseState, to: BaseState, byLosses: boolean) => Way | undefined): void {
