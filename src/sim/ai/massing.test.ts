@@ -7,7 +7,9 @@ import { raidTarget } from '../intel/staffLooks.ts'
 import type { SimState } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
-import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
+import { isLand } from '../world/landMask.ts'
+import { findRoute } from '../world/pathfinding.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { anotherWay, carrierGroups, carrierPracticeFor, fitForPassage, fitForward, flyingFrom, groupsWanted, screenFor, standClear } from './massing.ts'
 import type { Weighing } from './risk.ts'
@@ -123,6 +125,18 @@ describe('massing carriers', () => {
         return fitForward(state, world, groupsOf(state, side, base).map(group => ({ ...group, nmi })))
       }
       expect([goes(1, 20, 600), goes(1, 20, 1800), goes(4, 40, 1800), goes(1, 2, 600)]).toEqual([true, false, true, false])
+    }
+  })
+
+  it('stands off in the sea, though its port lies across land', () => {
+    for (const [base, home] of [['biak', 'port-moresby'], ['hollandia', 'port-moresby'], ['biak', 'cairns'], ['port-moresby', 'rabaul'], ['aparri', 'singapore']] as const) {
+      const straight = destination(at(base), bearingDegrees(at(base), at(home)), 170)
+      const stand = standOff(world, base, home, 170)
+      expect(isLand(world.mask, stand.lat, stand.lon), base).toBe(false)
+      expect(distanceNmi(stand, at(base))).toBeCloseTo(170, 0)
+      expect(findRoute(world.mask, at(home), stand), base).toBeDefined()
+      // It is the straight one where that is sea.
+      if (!isLand(world.mask, straight.lat, straight.lon)) expect(stand).toEqual(straight)
     }
   })
 

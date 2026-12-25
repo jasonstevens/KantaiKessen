@@ -20,6 +20,7 @@ import { lightAt } from '../world/sky.ts'
 import { duskOf, fieldsInUse, portSeen } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
 import { bombardTonight, convoyForDawn } from './bombardment.ts'
+import { shellsGuns } from './gunfire.ts'
 import { runTonight } from './runs.ts'
 import { DAY_DANGER_NMI, HOLDS_THE_DAY, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, lengthOf, typesOfShips, weigh } from './risk.ts'
 import { GUNSHIPS, aims, cruise, fightersAboard, fitShips, holdsCapitalShip, keepWay, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat, wayLeft } from './theatre.ts'
@@ -322,7 +323,8 @@ export function hourOffBase(state: SimState, world: World, taskForce: TaskForce,
   const night = lightAt(state.time, at).daylight < 0.5
   const nmi = distanceNmi(taskForce.position, at)
   const steady = (to: Position): number => cruise(state, world, taskForce, (distanceNmi(taskForce.position, to) + distanceNmi(to, world.data.bases[mission.home]?.position ?? to)) * 1.15, 18)
-  if (dayAir(state, world, side, mission.base) === 'theirs') {
+  const theirs = dayAir(state, world, side, mission.base) === 'theirs'
+  if (theirs) {
     const hours = nightHours(state.time, at, knots, riskAt(state, world, side, base, 'landing'))
     const approach = (Math.max(0, nmi - DAY_DANGER_NMI) / knots) * 3600
     if (!hours || state.time < hours.enter - approach || state.time >= hours.leave) {
@@ -332,7 +334,10 @@ export function hourOffBase(state: SimState, world: World, taskForce: TaskForce,
       if (goTo(world, taskForce, wait, 15, out ? knots : steady(wait))) keepWay(state, world, taskForce, wait, at, mission.home)
       return undefined
     }
-  } else if (mission.kind === 'cover' && !night) {
+  }
+  // The guns over the beach are shelled by day, or by night where that is the only time it can be there.
+  if (mission.kind === 'cover' && (theirs || !night) && shellsGuns(state, world, taskForce, mission, base, knots)) return undefined
+  if (!theirs && mission.kind === 'cover' && !night) {
     const stand = standOff(world, mission.base, mission.home, COVER_NMI)
     if (goTo(world, taskForce, stand, 15, steady(stand))) keepWay(state, world, taskForce, stand, at, mission.home)
     return undefined
