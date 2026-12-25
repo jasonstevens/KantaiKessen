@@ -253,6 +253,34 @@ describe('a port that falls', () => {
     expect(lightAt(state.time + 3600, world.data.bases.surabaya!.position).daylight).toBeLessThan(0.5)
   })
 
+  it('does not send a carrier on by herself: she waits for a destroyer or escort to go with her', () => {
+    const state = war('japan')
+    const ship = hurt(state, 'enterprise', 'surabaya')
+    const base = state.bases.find(each => each.id === 'surabaya')!
+    base.oilTons = 50_000
+    state.estimates.allies.groups = []
+    state.bases.find(each => each.id === 'makassar')!.side = 'japan'
+    for (const other of state.ships) if (other.base === 'surabaya' && other !== ship) other.sunk = { time: state.time, position: { lat: 0, lon: 0 }, how: 'Test' }
+    const wait = (): void => {
+      for (let hour = 0; hour < 8 * 24 && ship.taskForceId === undefined; hour++) {
+        state.time += 3600
+        state.estimates.allies.fields.makassar = { aircraft: 60, asOf: state.time, strikers: { aircraft: 40, asOf: state.time, reachNmi: 500 } }
+        hourOfPatching(state, world)
+        hourOfSendingOn(state, world)
+      }
+    }
+    wait()
+    expect(ship.damage?.patched).toBeDefined()
+    expect(ship.taskForceId).toBeUndefined()
+    const pope = state.ships.find(each => each.id === 'pope')!
+    for (const force of state.taskForces) force.shipIds = force.shipIds.filter(each => each !== 'pope')
+    for (const key of ['taskForceId', 'laidUp', 'elsewhere', 'sunk'] as const) delete pope[key]
+    pope.base = 'surabaya'
+    pope.fuelTons = 300
+    wait()
+    expect(state.taskForces.find(each => each.id === ship.taskForceId)?.shipIds.toSorted()).toEqual(['enterprise', 'pope'])
+  })
+
   it('leaves the player\'s ships to the player, unless the staff runs their operations', () => {
     const state = war('allies')
     const ship = hurt(state, 'marblehead', 'surabaya')

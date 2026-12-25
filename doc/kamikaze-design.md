@@ -1263,3 +1263,7 @@ Where it differs from the sections above, all Claude's calls:
 
 **In whole wars it came once the rule was changed** (section 1): by the rule as first approved, never. By the changed rule it began on 14 November, 29 November and
 15 December 1944 in the three long wars finished so far, each on the day the enemy was ashore inside the line (`doc/verification.md`, "By the changed rule").
+
+**Carriers struck and lost** (26 December 2026). As first built, 17 were lost in 90 days of each of four wars, 12 of them fleet and light carriers; in the record none of those was. The causes were not in the
+crash: weapons on the flight deck burned as if in the hangar, and cripples were left with two destroyers or sailed alone. What was changed, and before and after, is in `doc/verification.md`, "Why the
+carriers sank". Nothing makes a ship unsinkable and nothing is set to a number.

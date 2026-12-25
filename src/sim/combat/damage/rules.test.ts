@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import type { Readiness } from '../../air/readiness.ts'
 import { timeFromGmt } from '../../core/clock.ts'
 import { createState, type ShipDamage, type ShipState, type SimState } from '../../state.ts'
 import { fixWeather } from '../../world/weather.ts'
 import { loadWorld } from '../../world/testWorld.ts'
-import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, repairBill, stability, torpedoAlong } from '../damage.ts'
+import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, gutted, modelOf, repairBill, stability, torpedoAlong } from '../damage.ts'
 import { repairDays } from '../../logistics/supply.ts'
 import { type Compartment, type ShipModel, type SystemKind, deckOf } from '../shipModel.ts'
 import { damageControlOf } from '../crews.ts'
@@ -277,7 +278,7 @@ describe('a carrier', () => {
   const FULL = { fireLoad: 1, armed: 30, loose: 0, fuelling: false }
   const EMPTY = { fireLoad: 0, armed: 0, loose: 0, fuelling: false }
   /** Of 40 seeds in which one bomb bursts in the middle of her hangar, the share in which something holds a time after. */
-  const bombed = (readiness: typeof FULL, main: 0 | 1, seconds: number, holds: (each: Hull) => boolean): number => {
+  const bombed = (readiness: Readiness, main: 0 | 1, seconds: number, holds: (each: Hull) => boolean): number => {
     let burst = 0
     return times(40, seed => {
       const each = hull('enterprise', seed)
@@ -319,6 +320,33 @@ describe('a carrier', () => {
     expect(purged.exploded).toBeLessThan(16)
     // In use, the fire at the tanks finds the vapour in minutes, as Soryu's and Wasp's did.
     expect(inUse.exploded).toBeGreaterThan(30)
+  })
+
+  it('that arms on her flight deck has few of those weapons in a hangar fire', () => {
+    const [below, onDeck] = [FULL, { ...FULL, onDeck: 30 }].map(readiness => {
+      const each = hull('enterprise')
+      applyBombHit({ state: each.state, world }, each.ship, { bombKg: 250, along: 0.5, level: false, aircraft: 1, readiness })
+      return each.damage.ordnance
+    })
+    expect(below).toBe(30)
+    expect(onDeck).toBe(4)
+    const guttedBy = (onBoard: Partial<Readiness>): number => bombed({ ...FULL, fireLoad: 0.67, ...onBoard }, 1, 4 * 3600, each => gutted(each.model, each.damage))
+    expect(guttedBy({ onDeck: 30 })).toBeLessThan(guttedBy({}) * 0.75)
+  })
+
+  it('burning in her hangar has the fire go down to her machinery less where there are hoses to cool the deck over it', () => {
+    const reached = (main: 0 | 1): number => times(40, seed => {
+      const each = hull('independence', seed)
+      const from = each.model.compartments.find(c => c.kind === 'boilerRoom')!
+      const above = from.neighbours.find(n => each.model.compartments[n]!.level === 'deck')!
+      each.damage.fire[above] = 1
+      for (const system of each.model.systems) if (system.kind === 'fireMain') each.damage.systems[system.index] = main
+      for (const party of each.damage.parties) party.strength = 0
+      run(each, 900)
+      return each.model.compartments.some(c => c.level === 'hold' && each.damage.burnt[c.index]! > 0)
+    })
+    expect(reached(0)).toBeGreaterThan(8)
+    expect(reached(1)).toBeLessThan(reached(0) * 0.6)
   })
 
   it('torpedoed with armed aircraft aboard has them to feed a fire from below', () => {

@@ -161,10 +161,18 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
   return result
 }
 
+/**
+ * Of the weapons on aircraft armed on the flight deck, those over the place struck, which go down into the hangar with the burning petrol: a park
+ * covers about half a deck of sixteen sections (judgement). The rest go off in the open or go over the side. A single crash or bomb through a deck of
+ * armed and fuelled aircraft left Intrepid, Hancock and Ticonderoga, and Franklin in October 1944, to steam home.
+ */
+const DECK_WEAPONS_BELOW = 1 / 8
+
 /** What stands in a carrier's hangar for a fire to feed on, and the weapons in it, which are returned. */
-export function loadHangar(damage: ShipDamage, { armed, fireLoad, loose }: Readiness): number {
+export function loadHangar(damage: ShipDamage, { armed, fireLoad, loose, onDeck = 0 }: Readiness): number {
   if (fireLoad > 0) damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, fireLoad)
-  const ordnance = armed + loose
+  // What lies loose on a deck where they are armed is on that deck too.
+  const ordnance = onDeck > 0 ? Math.round((onDeck + loose) * DECK_WEAPONS_BELOW) + Math.max(0, armed - onDeck) : armed + loose
   if (ordnance > 0) damage.ordnance = Math.max(damage.ordnance ?? 0, ordnance)
   return ordnance
 }

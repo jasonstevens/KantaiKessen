@@ -115,6 +115,11 @@ attack among them. The rules and figures are Claude's calls.
 - **She is left behind.** Her force sails on. She lies where she is as a force of her own, "{ship}, disabled", with a
   destroyer or escort to stand by her where the force has one (two by a large ship, where it has four), and any admiral aboard her shifts his flag. Until
   something is done with her that force can't be given a route.
+- **A large ship the staff means to bring in is not left with destroyers only** (26 December 2026). If her force has another carrier that can fly, no landing or
+  stores to see to, and knows of no enemy carrier within reach, it closes round her and takes her out, as Franklin's did. Otherwise the heaviest ship fit to
+  tow her stays with her destroyers. A second cripple is parted with ships of her own. The player's own forces part as before.
+- **Fighters over her**: the side's fields and carriers in reach keep a patrol over a large ship stood by or in tow, as over a landing, where the enemy's
+  aircraft can come (`coverWanted` in `air/staff.ts`).
 - **Her admiral is asked** (the alert "Ship disabled", which stops the clock as installed), with an hour to answer:
   - **Sink her.** Half an hour to take off her men and stand clear. Then what is by her is used, the first there is: torpedoes, up to four, one
     every five minutes; else guns, 30 rounds every five minutes to 180; else, where men of hers were aboard, her own sea valves, which fill her
@@ -172,8 +177,11 @@ attack among them. The rules and figures are Claude's calls.
 - **Its petrol**, what is left after the flight, feeds the fire where it struck: 400 kg about as a 250 kg bomb does.
 - **Its bomb** strikes as a bomb at the aircraft's angle, so it goes through less armour than one dropped in a dive. One carried low into the side
   bursts there, and works on the hull under water as a near miss does.
-- **An armoured flight deck** (25 mm or more) keeps the airframe and petrol out. An unarmoured one is holed, and is out of use till it is plated over. Aircraft
-  in the hangar burn as they do for a bomb.
+- **An armoured flight deck** (25 mm or more) keeps the airframe and petrol out, and so does the armoured side of a hangar (`armour.hangarSide`: Illustrious's
+  114 mm). An unarmoured deck is holed, and is out of use till it is plated over. Aircraft in the hangar burn as they do for a bomb.
+- **Weapons on aircraft armed on the flight deck** (26 December 2026; `Readiness.onDeck`) are not in the hangar: one in eight goes down into a fire there, those
+  over the place struck. The rest go off in the open or over the side. This holds for bombs and torpedoes too, and for any navy that arms on deck.
+- **Hoses keep a fire above from going down**: where a third of the ship has water in its main, the space under a fire catches a fifth as readily.
 - **An Ohka's warhead** striking armour bursts as a bomb. Striking a ship without it, it goes through four times in ten, leaving two holes, and
   otherwise does what a torpedo of its filling would.
 - **Close aboard**, the bomb is a near miss and the petrol burns against her side.

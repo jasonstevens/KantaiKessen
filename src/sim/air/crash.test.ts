@@ -225,6 +225,13 @@ describe('what a crash does', () => {
     expect(struck('formidable', bare).ship.damage!.deckOutUntil).toBeUndefined()
   })
 
+  it('burns outside the armoured side of a hangar, and inside one of plate', () => {
+    const readiness = { fireLoad: 0.8, armed: 30, loose: 0, fuelling: true, onDeck: 30 }
+    const fire = (id: string): number => Math.max(...struck(id, { onto: 'side', diveDegrees: 8, aircraft: 0.8, readiness }).ship.damage!.fire)
+    expect(fire('illustrious')).toBeLessThan(0.1)
+    expect(fire('essex')).toBeGreaterThan(0.6)
+  })
+
   it('feeds the fire where it struck with its petrol', () => {
     const fire = (fuelKg: number): number => Math.max(...struck('abbot', { bombKg: undefined, fuelKg } as never).ship.damage!.fire)
     expect(fire(400) - fire(0)).toBeCloseTo(0.4, 1)

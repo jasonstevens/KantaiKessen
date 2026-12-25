@@ -29,7 +29,8 @@
     "turretFace": 0,
     "barbette": 0,
     "conningTower": 0,
-    "flightDeck": 76
+    "flightDeck": 76,
+    "hangarSide": 38
   },
   "layout": {
     "boilerRooms": 4,
@@ -91,5 +92,5 @@
   "sources": [
     "Wikipedia, \"Implacable-class aircraft carrier\" (read 22 December 2026): 32,110 tons deep, 766 ft 6 in by 95 ft 9 in, 29 ft 4 in; 148,000 shp on four shafts, eight boilers, 32.5 knots; 4,690-4,810 tons of oil for 6,720-6,900 nmi at 20 knots; belt 4.5 in, flight deck 3 in; flight deck 760 ft by 102 ft, two lifts, two hangars, one catapult; up to 81 aircraft with a deck park; eight twin 4.5 in, five octuple and one quadruple 2-pounders, 18-21 twin and 17-19 single 20 mm; 2,300 men in 1945."
   ],
-  "notes": "The 20 mm are the lower of the article's figures for the two ships. UNSURE, not found: the standard displacement, the 3 m of side protection and four boiler rooms and four engine rooms on the unit system."
+  "notes": "The 20 mm are the lower of the article's figures for the two ships. UNSURE, not found: the standard displacement, the 3 m of side protection and four boiler rooms and four engine rooms on the unit system. The hangar's side armour is put at Indomitable's (judgement)."
 }

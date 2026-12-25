@@ -159,7 +159,7 @@ function standsBy(world: World, taskForce: TaskForce, ships: Map<string, ShipSta
   for (const id of taskForce.shipIds) {
     const ship = ships.get(id)
     const type = classOf(world.data, id)?.type
-    if (id === hull.id || !ship || ship.sunk || (type !== 'destroyer' && type !== 'escort') || inTow(taskForce, id) || isDisabled(world, ship)) continue
+    if (id === hull.id || !ship || ship.sunk || (type !== 'destroyer' && type !== 'escort') || inTow(taskForce, id) || taskForce.tows?.some(tow => tow.byId === id) || isDisabled(world, ship)) continue
     able.push({ ship, score: ((ship.tubes ?? [1]).some(count => count > 0) ? 2 : 0) - (ship.damage ? 1 : 0) })
   }
   const count = !isSmall(world, hull) && able.length >= 2 * STAND_BY_LARGE ? STAND_BY_LARGE : 1
@@ -212,7 +212,7 @@ function hisCarrierNear(state: SimState, force: TaskForce): boolean {
 function coveredFromAir(state: SimState, world: World, force: TaskForce): boolean {
   if (hisCarrierNear(state, force)) return false
   const near = new Set(state.taskForces.filter(other => other.side === force.side && distanceNmi(other.position, force.position) <= COVER_NMI).map(other => other.id))
-  return state.ships.some(ship => ship.taskForceId !== undefined && near.has(ship.taskForceId) && !ship.sunk && classOf(world.data, ship.id)?.aircraft.flightDeck !== undefined && (ship.damage?.deckOutUntil ?? -Infinity) <= state.time && !isDisabled(world, ship))
+  return state.ships.some(ship => ship.taskForceId !== undefined && near.has(ship.taskForceId) && canFly(state, world, ship))
 }
 
 /** The nearest port of a force's side that could take a ship in, and how far. */
@@ -494,11 +494,34 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   return undefined
 }
 
-/** A disabled ship leaves her force, with a destroyer or two to stand by her, and her side is asked what to do with her. */
+/** Whether a ship is a carrier that can still fly her aircraft. */
+function canFly(state: SimState, world: World, ship: ShipState): boolean {
+  return !ship.sunk && classOf(world.data, ship.id)?.aircraft.flightDeck !== undefined && (ship.damage?.deckOutUntil ?? -Infinity) <= state.time && !isDisabled(world, ship)
+}
+
+/** Whether a force has work that it doesn't leave for a cripple: a landing, or what it carries to a base. */
+const boundToLand = (force: TaskForce): boolean => force.landing !== undefined || force.mission?.kind === 'invade' || force.mission?.kind === 'reinforce' || carryingTo(force) !== undefined
+
+/**
+ * Whom the staff keeps by a large ship it means to bring in, besides her destroyers. A force with another carrier to cover her closes round her
+ * and takes her out, as Franklin's did in March 1945; any other leaves her a ship that can tow her, as Birmingham stayed by Princeton and Wichita by
+ * Canberra. One that couldn't be brought in has her destroyers only.
+ */
+function staysToo(state: SimState, world: World, taskForce: TaskForce, hull: ShipState, ships: Map<string, ShipState>): ShipState[] {
+  if (isSmall(world, hull) || (taskForce.side === state.human && !taskForce.staff) || !couldBringIn(state, world, taskForce, enemyNear(state, taskForce.side, taskForce))) return []
+  const others = taskForce.shipIds.flatMap(id => ships.get(id) ?? []).filter(ship => ship !== hull && !ship.sunk)
+  if (!taskForce.disabled && !boundToLand(taskForce) && !hisCarrierNear(state, taskForce) && others.some(ship => canFly(state, world, ship))) return others
+  const tower = towerNear(state, world, taskForce, hull)
+  return tower?.force === taskForce ? [tower.ship] : []
+}
+
+/** A disabled ship leaves her force, with a destroyer or two to stand by her and whoever else stays, and her side is asked what to do with her. */
 function leaveBehind(state: SimState, world: World, taskForce: TaskForce, hull: ShipState, ships: Map<string, ShipState>): void {
   const name = nameOf(world, hull.id)
   let force = taskForce
-  const leaving = [hull, ...standsBy(world, taskForce, ships, hull)]
+  const leaving = [...new Set([hull, ...standsBy(world, taskForce, ships, hull), ...staysToo(state, world, taskForce, hull, ships)])]
+  // A force that lies by one ship already parts with another only while it has ships to leave with her.
+  if (taskForce.disabled && leaving.length >= taskForce.shipIds.length - 1) return
   // Where those are all there is, the force itself lies by her.
   if (leaving.length < taskForce.shipIds.length) {
     const position = shipPosition(state, hull) ?? taskForce.position
@@ -675,8 +698,8 @@ export function disabledShips(state: SimState, world: World): void {
   const ships = shipsById(state)
   const firing = new Set(state.engagements.filter(engagement => state.time - (engagement.lastFire ?? -Infinity) < QUIET_SECONDS).flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of [...state.taskForces]) {
-    if (taskForce.disabled || taskForce.submerged !== undefined || firing.has(taskForce.id)) continue
-    const hull = taskForce.shipIds.map(id => ships.get(id)).find(ship => ship && !inTow(taskForce, ship.id) && isDisabled(world, ship))
+    if (taskForce.disabled?.left !== undefined || taskForce.submerged !== undefined || firing.has(taskForce.id)) continue
+    const hull = taskForce.shipIds.map(id => ships.get(id)).find(ship => ship && ship.id !== taskForce.disabled?.shipId && !inTow(taskForce, ship.id) && isDisabled(world, ship))
     if (hull) leaveBehind(state, world, taskForce, hull, ships)
   }
   for (const force of [...state.taskForces]) {

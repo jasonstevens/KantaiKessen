@@ -83,8 +83,9 @@ export function applyCrash(context: Context, ship: ShipState, hit: CrashHit): vo
     }
   }
   note(state, damage, hit.delayed ? 'Struck by a piloted bomb.' : 'Struck by an aircraft.')
-  // An armoured flight deck keeps the airframe and its petrol out: they burn on top.
-  const keptOut = onDeck && flightDeck !== undefined && deckMm >= AIRFRAME_HOLES_MM
+  // An armoured flight deck, or the armoured side of a hangar, keeps the airframe and its petrol out: they burn outside.
+  const sideMm = shipClass.armour.hangarSide ?? 0
+  const keptOut = flightDeck !== undefined && (onDeck ? deckMm : sideMm) >= AIRFRAME_HOLES_MM
   if (keptOut) damage.fire[deck.index] = Math.min(1, (damage.fire[deck.index] as number) + SPLASH_FIRE)
   else {
     burst(context, model, damage, deck.index, airframeCharge(hit.weightKg, hit.knots))
@@ -108,7 +109,9 @@ export function applyCrash(context: Context, ship: ShipState, hit: CrashHit): vo
   } else if (bombKg > 0 && onDeck) {
     applyBombHit(context, ship, { bombKg, along: hit.along, level: false, aircraft: hit.aircraft, slant, ...(hit.readiness && { readiness: hit.readiness }), ...(hit.warned !== undefined && { warned: hit.warned }) })
   } else if (bombKg > 0) {
-    burst(context, model, damage, deck.index, bombCharge(bombKg))
+    // It gets into an armoured hangar if it can pierce the side as it would a deck.
+    if (keptOut && bombPenetrationMm(bombKg, false) < sideMm) note(state, damage, 'Bomb burst on the hangar\'s armoured side.')
+    else burst(context, model, damage, deck.index, bombCharge(bombKg))
     bombDone()
     if (hit.diveDegrees < LOW_DEGREES) applyNearMiss(context, ship, bombKg, hit.along, hit.from, undefined, hit.warned)
   } else bombDone()

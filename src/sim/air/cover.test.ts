@@ -29,6 +29,8 @@ function setup(side: Side, year: number, options: { danger: boolean; nmi?: numbe
   state.estimates[side].dangers = options.danger ? [{ at: position, kind: 'field', size: 1, reachNmi: 600 }] : []
   return { state, convoy: force.id }
 }
+/** The force the fighters would be over. */
+const state = ({ state: { taskForces }, convoy }: { state: SimState; convoy: number }): TaskForce => taskForces.find(each => each.id === convoy)!
 const over = ({ state, convoy }: { state: SimState; convoy: number }): { flights: number; fighters: number } => {
   airStaff(state, world)
   airStaff(state, world)
@@ -77,6 +79,20 @@ describe('fighters over a landing', () => {
     airStaff(state, world)
     const over = state.flights.flatMap(flight => (flight.mission === 'cap' && flight.target?.taskForceId !== undefined ? [state.taskForces.find(each => each.id === flight.target?.taskForceId)?.name] : []))
     expect(over).toEqual(['Gunfire'])
+  })
+
+  it('are over a large ship lying crippled with ships by her, and not over one that was left', () => {
+    const scene = setup('allies', 1945, { danger: true })
+    const force = state(scene)
+    delete force.convoy
+    expect(over(scene).flights).toBe(0)
+    force.shipIds.push('randolph')
+    scene.state.ships.push({ id: 'randolph', side: 'allies', fuelTons: 1000, taskForceId: force.id })
+    force.disabled = { id: 1, shipId: 'randolph', since: scene.state.time, deadline: scene.state.time, choice: 'standBy' }
+    expect(over(scene).fighters).toBeGreaterThan(4)
+    const left = setup('allies', 1945, { danger: true })
+    Object.assign(state(left), { convoy: undefined, disabled: { ...force.disabled, choice: 'leave', left: left.state.time } })
+    expect(over(left).flights).toBe(0)
   })
 
   it('are not wanted where his aircraft do not reach', () => {

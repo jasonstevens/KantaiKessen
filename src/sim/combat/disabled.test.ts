@@ -354,6 +354,46 @@ describe('a disabled ship', () => {
       state.bases = []
     })
 
+    const rabaul = { id: 'rabaul', side: 'japan', oilTons: 0, suppliesTons: 0, shipping: {}, garrison: [] } as unknown as SimState['bases'][number]
+
+    it('has her whole force close round her where another carrier in it can cover her, and is towed out by it', () => {
+      state.bases.push(rabaul)
+      const count = force.shipIds.length
+      wreck('zuiho')
+      wait(5)
+      expect(behind()!.id).toBe(force.id)
+      expect(force.shipIds).toHaveLength(count)
+      wait(10)
+      expect(force.tows).toMatchObject([{ shipId: 'zuiho', byId: 'kumano' }])
+      // A second is parted from them, with ships of her own.
+      wreck('shokaku')
+      wait(5)
+      const second = state.taskForces.find(each => each.shipIds.includes('shokaku'))!
+      expect(second.disabled?.shipId).toBe('shokaku')
+      expect(second.id).not.toBe(force.id)
+      expect(second.shipIds.length).toBeGreaterThan(1)
+      expect(force.shipIds).toEqual(expect.arrayContaining(['zuiho', 'kumano']))
+    })
+
+    it('keeps the ship that can tow her where the force has a landing to see to or no carrier to cover her', () => {
+      state.bases.push(rabaul)
+      force.mission = { kind: 'reinforce', base: 'rabaul', home: 'rabaul' }
+      wreck('zuiho')
+      disabledShips(state, world)
+      expect(behind()!.id).not.toBe(force.id)
+      expect(behind()!.shipIds).toEqual(expect.arrayContaining(['zuiho', 'kumano']))
+      expect(force.shipIds).toContain('shokaku')
+    })
+
+    it('has her destroyers only with his carriers about, as at Midway', () => {
+      state.bases.push(rabaul, { ...rabaul, id: 'buin', side: 'allies' })
+      state.contacts.push({ id: 999, side: 'japan', taskForceId: 998, level: 'identified', by: 'aircraft', firstSeen: state.time, lastSeen: state.time, held: false, position: { lat: AT.lat - 3, lon: AT.lon + 2 }, estimate: { count: 3, types: { fleetCarrier: 1 } } } as SimState['contacts'][number])
+      wreck('zuiho')
+      disabledShips(state, world)
+      expect(behind()!.id).not.toBe(force.id)
+      expect(behind()!.shipIds).not.toContain('kumano')
+    })
+
     it('is given up after an hour where no tow could bring her in', () => {
       wreck('zuiho')
       wait(50)
