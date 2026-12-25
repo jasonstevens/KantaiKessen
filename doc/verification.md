@@ -2261,20 +2261,20 @@ Why some Allied landings of 1944 came months late or never: Guam in none of four
 ("25 December 2026: what the landings of 1944 waited for"). **Before**: four whole wars on `b4c4273d` (December 1941 and June 1942, seeds 1 and 2). **After**: the same four from their states of
 the end of September 1943, on `6eda75c6`, to the end of 1944. The opening and 1942 were played again from the first day.
 
-**The wars after are still to come**: they were still playing on `6eda75c6` when this was written, so the column is open. History beside the wars before:
+History beside the wars before and after (– never, by 31 December 1944). Over the nine places, never counted as 31 December: 85 days off on average before, 47 after; within a month of history 14 of 36, then 21. Not all of it is better: Saipan came two months later in December seed 1, Leyte was not reached in either June war, and Guam still never fell in two.
 
 | Day taken by the Allies | History | Before: December seeds 1; 2, June seeds 1; 2 | After |
 | --- | --- | --- | --- |
-| Tarawa | 23 November 1943 | 4 February; 19 November; 16 November; 9 May | to come |
-| Kwajalein | 4 February 1944 | 17 February; 2 February; 31 January; – | to come |
-| Manus | 29 February | 2 May; 7 March; 29 December; 25 April | to come |
-| Hollandia | 22 April | –; 23 April; 8 May; 24 August | to come |
-| Biak | 22 June | 26 December; 22 November; 2 June; – | to come |
-| Saipan | 9 July | 12 July; 17 July; 1 September; 25 July | to come |
-| Guam | 10 August | –; –; –; – | to come |
-| Ulithi | 23 September | –; 19 November; 18 October; 27 September | to come |
-| Leyte | 20 October | 16 December; 29 November; –; 17 December | to come |
-| Places Japan took back, 1943 and 1944 | | 36 in the four | to come |
+| Tarawa | 23 November 1943 | 4 February; 19 November; 16 November; 9 May | 12 December; 15 November; 16 November; 2 December |
+| Kwajalein | 4 February 1944 | 17 February; 2 February; 31 January; – | 7 February; 9 March; 5 February; 25 March |
+| Manus | 29 February | 2 May; 7 March; 29 December; 25 April | 5 March; 29 February; 12 June; – |
+| Hollandia | 22 April | –; 23 April; 8 May; 24 August | 15 April; 19 April; 10 September; 24 April |
+| Biak | 22 June | 26 December; 22 November; 2 June; – | 6 June; 23 July; 11 June; 31 October |
+| Saipan | 9 July | 12 July; 17 July; 1 September; 25 July | 15 September; 11 July; 23 August; 26 July |
+| Guam | 10 August | –; –; –; – | 8 August; –; –; 23 August |
+| Ulithi | 23 September | –; 19 November; 18 October; 27 September | 18 September; 23 October; 15 December; 30 October |
+| Leyte | 20 October | 16 December; 29 November; –; 17 December | 20 October; 25 December; –; – |
+| Places Japan took back, January to December 1944 | | 26 in the four | 21 in the four |
 
 **What had to hold still**, played from the first day on `6eda75c6`:
 
@@ -2288,7 +2288,7 @@ the end of September 1943, on `6eda75c6`, to the end of 1944. The opening and 19
 | Allied transports sunk, the same months | 13; 15 | 6; 8 |
 
 In December seed 2 Japan took neither Rangoon nor Bataan by June, and Manila on 9 February; on main it took them on 19 March, 27 April and 12 January. The two wars had parted by 10 December, with Force Z
-still at sea in the second. That may be chance; two seeds don't show it, and it is not known.
+still at sea in the second. It was chance: seeds 3 and 4, played to the end of May 1942 on both, gave Japan 83 and 84 bases against main's 79 and 83, and Singapore on 28 February and 1 March against 1 March in both.
 
 **The causes, the largest first**, followed back through the saved states. A landing the staff wanted and did not send stood held for a stated reason; the days so held, from September 1943 to the
 end of 1944 in the four wars before, were 11,203 for want of men or the ships for them, 1,168 for his fleet and aircraft together, 934 for his fleet and 408 for his aircraft.
