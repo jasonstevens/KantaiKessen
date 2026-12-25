@@ -367,6 +367,36 @@ The user's call: unloading takes hours, at a rate that is each base's own. Code 
 - **What it gets wrong.** A port's rate changes only at the bases that grow (below), so Naha stays
   at a generated rate though 22,200 tons a day went ashore on Okinawa in 1945 once ports had been built.
 
+## Forward harbours (25 December 2026)
+
+The user approved the design that day ("let's do your design on the forward harbors"). Code in `src/sim/logistics/harbours.ts` and `convoy.ts`; the rules are the
+same for both sides, and the numbers are Claude's calls unless a source is named. Before, a staff convoy lay off a port to unload and took its ships home again, so
+there was nothing in Truk or Palau for a raid to find.
+
+- **Which.** A harbour or a fleet base as it stands today, or an anchorage with 20,000 tons of oil tanks on its file (Palau, Saipan, Kwajalein).
+- **Ships are based there for the bases round it.** Every base that is no such harbour, or one given up as below, is served by the nearest one, unless that is a home
+  port. A run goes to it each time it is down to half its stores. The cargo ships based at the harbour are as many as those runs keep busy: the time there and back at
+  11 knots, unloading, and 18 days in port after each run, as in the home trade. There is no table of ships by port, and no date.
+- **How they come.** Ships that arrive with a convoy stay while the harbour is short of them. Where it is still short the nearest port with some to spare sends them,
+  with what stores it has for them ("Ships for Truk"). The home trade leaves them alone.
+- **Its stores.** It keeps, over its own, the half of their stores that the bases it serves will next ask for, and sends them what it has over half its own wants. At a
+  port whose supplies are ore and coal, stores brought by sea are counted apart (`stores` on the base), and only those are sent on.
+- **They lie inside.** A staff convoy goes into such a harbour with its cargo aboard (`visiting` on the base) and its escorts tie up. The ships are worked first come,
+  first served at the port's rate, and no ship faster than 400 tons a day by lighter or 800 at a wharf: Cherbourg's ships gave 384 tons a day each and later 716,
+  Antwerp's 456 and later 1,100 (R. G. Ruppenthal, *Logistical Support of the Armies*, vol. II, chapter XIV, https://www.ibiblio.org/hyperwar/USA/USA-E-Logistics2/USA-E-Logistics2-14.html).
+  What there is no room for goes home in them.
+- **Then they wait for company**: as many as their navy sailed together, but no longer than it had ships wait for an escort (`shippingPractice/`).
+- **A raid** goes for them as for any merchantmen in port. One sunk takes what is still aboard with her.
+- **Called back.** On what it knows, a staff keeps ships from waiting in a harbour where the enemy's airfields alone make the danger 0.6 (the limit for sending a
+  convoy at all), or where five ships have been lost in 60 days. All that lie there empty sail for where the last convoy came from, not waiting for company. Stores for
+  the port's own men still come; those ships lie off and leave. It is used again a month after it was last too dangerous. That an enemy aircraft has looked at a harbour
+  does not send them away: at Truk in February 1944 it sent the fleet away and not the merchantmen.
+- **What the player sees.** Under "Stocks", a base's merchant ships, those unloading or waiting among the ones "more in port"; the message of a convoy's arrival with how
+  long it will take to unload; and, with "Convoys" left to the staff, a message when ships are called back. With "Convoys" unticked nothing is based or called
+  back, and ships that have unloaded are the player's to send. A player's own force enters port and unloads as before.
+- **What it gets wrong.** Oil is not kept at a harbour for others, and no tankers are based. Ships of the fleet's train, ships with building stores and aircraft, and
+  ships waiting for orders are not there. A man ashore uses 4 kg a day.
+
 ## Bases that grow (23 December 2026)
 
 The user's call: "we absolutely have to let forward bases grow". Code in `src/sim/data/ports.ts`; the days and sources are

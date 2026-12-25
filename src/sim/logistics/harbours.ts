@@ -25,7 +25,7 @@ export type Visiting = NonNullable<BaseState['visiting']>[number]
 
 /** An anchorage with as much oil in its recorded tanks as a harbour has is used as one: Palau, Saipan and Kwajalein were. */
 const HARBOUR_TANKS = 20_000
-/** What a ship's own gear and gangs work out of her in a day, by what it goes in over (`doc/data/sources.md`, "Unloading"). */
+/** What is worked out of one ship in a day, by what it goes in over: Cherbourg and Antwerp, 1944 and 1945 (`doc/simulation/logistics.md`, "Forward harbours"). */
 const SHIP_TONS_A_DAY: Readonly<Record<UnloadingOver, number>> = { beach: 400, lighters: 400, wharves: 800 }
 /** A harbour keeps for each base it serves the half of its stores that it asks for when it is down to the other half. */
 const ASKED_SHARE = 0.5
@@ -123,7 +123,7 @@ export function planHarbours(state: SimState, world: World, side: Side): void {
       delete base.based
       continue
     }
-    const ships = Math.ceil(sum.ships)
+    const ships = Math.round(sum.ships)
     const turning = cargoShipsIn(world, (base.turning ?? []).filter(each => each.forces).map(each => [each.classId, each.count] as const))
     base.based = { ships, tons: sum.tons, keep: Math.max(0, ships - turning - (out.get(base.id) ?? 0)) }
   }

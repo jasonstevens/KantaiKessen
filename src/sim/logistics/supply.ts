@@ -307,7 +307,8 @@ const TORPEDO_TO_WARHEAD = 4
 export function drawSupplies(data: GameData, base: BaseState, tons: number): void {
   const taken = Math.min(base.suppliesTons, tons)
   base.suppliesTons -= taken
-  if (base.stores !== undefined) base.stores = Math.max(0, base.stores - taken)
+  // Its own men live on what is made there before the stores brought to be sent on.
+  if (base.stores !== undefined) base.stores = Math.min(base.stores, base.suppliesTons)
   if (taken > 0 && homeUse(data.bases[base.id], 'supplies') > 0) base.drawn = (base.drawn ?? 0) + taken
 }
 
@@ -336,8 +337,11 @@ export function keptFor(state: SimState, base: BaseState): number {
   return DAYS_KEPT * (fedMen(state, base) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + Math.max((base.flownTons ?? 0) / 7, planes * FLYING_TONS))
 }
 
-/** The supplies a base has room for. */
-export const suppliesRoom = (state: SimState, record: Base | undefined, base: BaseState): number => Math.max(roomOf(record).suppliesTons, (keptFor(state, base) + (base.based?.tons ?? 0)) * ROOM)
+/** The supplies a base has room for: as a forward harbour, for those it keeps for others too, which at a port full of ore and coal lie beside them. */
+export const suppliesRoom = (state: SimState, record: Base | undefined, base: BaseState): number => {
+  const forOthers = base.based?.tons ?? 0
+  return record?.suppliesFromTheGround ? Math.max(roomOf(record).suppliesTons, keptFor(state, base) * ROOM) + forOthers * ROOM : Math.max(roomOf(record).suppliesTons, (keptFor(state, base) + forOthers) * ROOM)
+}
 
 /** What a base uses in a day: its men, its aircraft's upkeep, and a day of the week's flying. */
 export function dailyUse(state: SimState, base: BaseState): number {

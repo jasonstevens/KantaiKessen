@@ -129,11 +129,8 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
       return type === 'escort' && escort !== undefined && rangeNmi(escort, ship.fuelTons, Math.min(shipClass.machinery.maxSpeedKnots, escort.machinery.maxSpeedKnots)) >= way.nmi * ESCORT_RANGE
     }).slice(0, wanted).map(each => each.ship)
     escorts.push(...carrierWith(practice, ships, fit))
-    const { stores } = from.base
     const taskForce = formTaskForce(state, world, side, from.base.id, escorts, name, { merchants: { [classId]: ships }, ...(kind === 'oil' ? { oilTons: tons } : { suppliesTons: tons }) })
     if (typeof taskForce === 'string') return undefined
-    // It takes the ore, not the stores the forces had brought there.
-    if (stores !== undefined) from.base.stores = Math.min(stores, from.base.suppliesTons)
     staffTakes(state, taskForce)
     taskForce.route = way.route.map(point => ({ ...point }))
     free -= ships * loadOf(shipClass, kind)
