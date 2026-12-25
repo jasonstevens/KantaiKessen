@@ -2664,7 +2664,7 @@ C on the branch was played before the last change (ships come only from ports ou
 | Days of bases with men and no stores | 101; 144 | 25; 12 | 0; 0 |
 | Japan's merchantmen sunk | 73; 80 | 95; 112 | 20; 30 |
 | ...inside a harbour | 0; 0 | 0; 0 | 0; 0 |
-| ...lying off a base | 6; 9 | 7; 7 | 0; 0 |
+| ...lying off a base | 6; 8 | 7; 7 | 0; 0 |
 | ...by torpedo, at sea | 41; 53 | 69; 75 | 11; 24 |
 | ...by bomb, at sea | 18; 14 | 18; 28 | 9; 6 |
 
