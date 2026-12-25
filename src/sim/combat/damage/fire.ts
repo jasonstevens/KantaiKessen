@@ -27,6 +27,11 @@ const HANGAR_LOADED = 1.7
  */
 const HANGAR_CATCHES_A_MINUTE = 1
 const HANGAR_CATCHES_AT = 0.5
+/**
+ * With hoses on the deck over it to cool it, a fire takes the space beneath this much less readily (judgement). Where the main is dry it goes down as it
+ * goes anywhere: Bunker Hill, Intrepid and Franklin of October 1944 kept theirs, burned out above and steamed home; Akagi and Kaga did not.
+ */
+const GOES_DOWN = 0.2
 const flammability = (kind: CompartmentKind, damage: ShipDamage): number => FLAMMABILITY[kind] + (kind === 'hangar' ? HANGAR_LOADED * (damage.hangarLoad ?? 0) : 0)
 /**
  * What one repair party at full strength knocks a fire down in a second with fire main pressure. A fire grows by 0.002
@@ -156,6 +161,7 @@ const MAGAZINE_HEAT_SECONDS = 14400
 export function burn(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, now: Condition, control: DamageControl, seconds: number): boolean {
   const burns = (kind: CompartmentKind): number => flammability(kind, damage) * (control.stripped && (kind === 'quarters' || kind === 'stores') ? STRIPPED : 1)
   const armoured = shipClass.armour.deck >= KEEPS_OUT_MM
+  const cooled = [0, 1, 2].map(third => waterIn(model, shipClass, damage, control, now, third).hoses)
   for (const c of model.compartments) {
     const index = c.index
     let fire = damage.fire[index] as number
@@ -170,7 +176,8 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
         const other = model.compartments[n] as Compartment
         if ((damage.fire[n] as number) > 0 || (damage.burnt[n] as number) >= 1) continue
         const along = c.kind === 'hangar' && other.kind === 'hangar' ? (damage.hangarLoad ?? 0) : 0
-        if (roll(context) < Math.max(0.04 * burns(other.kind), HANGAR_CATCHES_A_MINUTE * along) * (seconds / 60)) damage.fire[n] = Math.max(0.1, HANGAR_CATCHES_AT * along)
+        const down = c.level === 'deck' && other.level === 'hold' && cooled[thirdOf(model, c.section)] ? GOES_DOWN : 1
+        if (roll(context) < Math.max(0.04 * burns(other.kind) * down, HANGAR_CATCHES_A_MINUTE * along) * (seconds / 60)) damage.fire[n] = Math.max(0.1, HANGAR_CATCHES_AT * along)
       }
       for (const system of model.systems) if (system.compartment === index && system.kind !== 'magazine' && (damage.systems[system.index] as number) > 0 && roll(context) < 0.1 * (seconds / 60)) damage.systems[system.index] = 0
     }

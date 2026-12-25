@@ -86,6 +86,8 @@ export interface Readiness {
   /** Aircraft aboard with their weapons on, and those of them whose load is being changed or lies about. */
   armed: number
   loose: number
+  /** How many of those stand on her flight deck, where her navy armed them: not among what a fire in her hangar sets off (`combat/damage/hits.ts`). */
+  onDeck?: number
   /** Whether aircraft are being fuelled: any just down being serviced, or a flight being armed or spotted. */
   fuelling: boolean
 }
@@ -122,7 +124,7 @@ export function readinessOf(state: SimState, world: World, shipId: string, warne
     armed += left
     if (about) loose += left
   }
-  return { fireLoad: Math.min(1, weight / FIRE_LOAD_WHOLE), armed: Math.round(armed), loose: Math.round(loose), fuelling }
+  return { fireLoad: Math.min(1, weight / FIRE_LOAD_WHOLE), armed: Math.round(armed), loose: Math.round(loose), fuelling, ...(practice.strike.armedIn === 'deck' && armed > 0 && { onDeck: Math.round(armed) }) }
 }
 
 /** How much of what would burn a carrier has aboard, 0 to 1. */
