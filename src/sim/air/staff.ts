@@ -3,6 +3,7 @@ import type { ShipType, SpecialDefence } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { fieldsInUse } from '../ai/estimate.ts'
 import { lookFound } from '../intel/looks.ts'
+import { LARGE_TYPES } from '../detect/weight.ts'
 import { foughtFor } from '../land/targets.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { dangerAt } from '../logistics/routing.ts'
@@ -406,8 +407,13 @@ interface ToCover {
 /** Ships are covered where the danger from the enemy's fields is this much: some 420 miles from one in use (`logistics/routing.ts`). */
 export const COVER_DANGER = 0.3
 
+/** Whether a force lies by a large disabled ship it hasn't left, or has her in tow. */
+function withCripple(world: World, { disabled }: TaskForce): boolean {
+  return disabled !== undefined && disabled.left === undefined && LARGE_TYPES.has(classOf(world.data, disabled.shipId)?.type ?? 'cargoShip')
+}
+
 /**
- * The forces a side's fields put fighters over: a landing, always; and where the enemy's aircraft can reach them, those with
+ * The forces a side's fields put fighters over: a landing, always; a large ship crippled; and where the enemy's aircraft can reach them, those with
  * troops or with stores for a base being fought for, and other convoys, as its air forces did by then (`src/data/airOperations/`).
  */
 function coverWanted(state: SimState, world: World, side: Side): ToCover[] {
@@ -422,6 +428,8 @@ function coverWanted(state: SimState, world: World, side: Side): ToCover[] {
     if (at && (taskForce.landing || distanceNmi(taskForce.position, at) <= COVER_BEACH_NMI)) return [{ taskForce, rank: 0, most: Infinity }]
     // Those that lie off a landing with it, or come away from it, have its fighters too: the ships that cover it, shell the shore or stand picket.
     if (landings.some(each => distanceNmi(taskForce.position, each) <= COVER_BEACH_NMI) && !withDeck(taskForce) && dangerAt(state, side, taskForce.position).fields >= COVER_DANGER) return [{ taskForce, rank: 0, most: Infinity }]
+    // So has a large ship lying crippled, or in tow, with ships by her: Cabot and Cowpens were kept over Canberra and Houston.
+    if (dangerAt(state, side, taskForce.position).fields >= COVER_DANGER && withCripple(world, taskForce)) return [{ taskForce, rank: 0, most: fightersOver.operation }]
     if (!at && !convoy) return []
     const to = state.bases.find(base => base.id === convoy?.to)
     const operation = at !== undefined || (to !== undefined && foughtFor(to))
