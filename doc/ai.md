@@ -539,7 +539,7 @@ Forces the player commands are the player's to keep clear: the messages warn of 
 - **Where to.** The port that would have her fit soonest, of those within her oil that are no anchorage and under neither threat; from a port likely to fall, failing those, one under his aircraft. The way there is weighed as any passage is
   (`weighPassage`), at the fleet's risk order. From under his aircraft it is a step bolder, and hours in their reach on the way count against going only where they are more than she would
   lie in it, mending: weighed as any passage is, nothing ever left such a port. From a port likely to fall she goes whatever it says, if there is a way.
-- **With whom.** A destroyer or escort, two for a heavy ship, of those the port has over two; from a port likely to fall, whatever there is. One that can't steam goes only
+- **With whom.** A destroyer or escort, two for a heavy ship, of those the port has over two (a carrier or battleship has the last two as well, and waits in port where there is none; 26 December 2026); from a port likely to fall, whatever there is. One that can't steam goes only
   with a ship to tow her, and no further than 1,800 miles. From a threatened port they sail as it gets dark.
 - **Sound ships leave** a port likely to fall, all but submarines, for the nearest that isn't.
 - One that has waited five days with no way it would risk goes back to the yard.
