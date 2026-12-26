@@ -68,6 +68,28 @@ features all finished, but otherwise, go for it."
 The Field Manual's other pages wait until the main features are finished. Each job merges into local `main` by itself,
 the benches run again after each; the surface and carrier tuning is settled once the sourced figures are in.
 
+## Paused work
+
+Two branches hold unfinished work that is not in `main`. As of 26 December 2026 both are local to the user's laptop, in `.claude/worktrees/`. Neither goes on until the user says so.
+
+### Japan's garrisons (branch `garrisons`, on hold since 26 December 2026)
+
+- **What it is:** Japan's missing base, guard, labour and garrison units, 131 of them, coming in where and when they did, and staff rules for what is held strongly. State format 73.
+- **Where it stands:** built. Over four whole wars Rabaul has 58,000 to 65,000 men in December 1943 (7,000 to 16,000 on `main`) and Truk 19,000 to 32,000 (400 to 3,000).
+- **Why it is not merged:** nine main landings came 115 days off history on average, where `main` has 66, and 14 of 36 never came, where `main` has 6. The likely cause, not yet proved, is that only
+  Japan's men were filled in: the Allies' bases are far under the record too (Noumea mostly under 2,000 men).
+- **Next:** the Allies' garrisons and base troops by the same method; whether their staff keeps too many men in the rear; four whole wars with both; then merge the two together.
+- **Notes, on the branch:** `doc/verification.md`, "Japan's garrisons"; `doc/data/sources.md`; `doc/ai.md`, "26 December 2026: what is held strongly".
+
+### Big ships' damage (branch `bigships`, paused since 25 December 2026)
+
+- **What it is:** how large ships flood, list, trim and founder, brought nearer the record.
+- **Where it stands:** lists, water taken in and sinkage are nearer the record than on `main`; trims are worse. The last rules put in have not been scored, and the tests have not been run through.
+- **Known wrong:** Ark Royal lists 2 degrees for 18; Houston takes 3,400 tons for 7,000; Kitakami is lost in 75% of runs, though she lived; `DamageControl.tsx` draws three rooms abreast wrongly.
+- **Next:** all the tests on a quiet machine; the quantities and the 230 cases again on the final code; then the fresh set scored once for `main` and the branch. Merging needs its state format settled
+  against `main`'s, which has moved on.
+- **Notes, on the branch:** `doc/damage-design.md`, section 16.4.
+
 ## Roadmapped for later
 
 - **Mines, and beaching a sinking ship** (the user, 22 December 2026, on leaving mines out: "we probably need to
