@@ -2790,6 +2790,20 @@ differ, so losses are no measure of the rules. Their stocks were filled by the o
 - **Processor time**, side by side with main on a busy machine: A 8.41 seconds a day on main and 8.68 here (3% more), C 3.81 and 4.23 (11% more). B, not side by side and before the last rule, 7.30 and 7.28. In C 9 of the 25
   seconds more are ways by sea looked for the first time, almost all in the first thirty days, which a long war pays once; the rest is more ships at sea and a war that goes otherwise. The limit asked for was 5%: C is over it.
 
+**Four whole wars to the end of 1944** (26 December 2026; December 1941 and June 1942, seeds 1 and 2, from the first day on `41b1d17a`, with everything on main: kamikazes, why the
+carriers sank, the late landings' rules). Before: `fullwars2`, on `b4c4273d`, whole wars too, without those.
+
+| | Before: December seeds 1; 2, June seeds 1; 2 | After | Record |
+| --- | --- | --- | --- |
+| Japanese merchantmen lost in harbour, 1944 | 13; 10; 16; 33 | 30; 20; 20; 24 | About 163, to carriers' aircraft |
+| Of them at Truk | 6; 0; 0; 4 | 26; 4; 9; 8 | About 30 in February |
+| Japanese merchantmen lost in 1944, all causes | 404; 477; 428; 569 | 550; 534; 589; 661 | |
+| Nine landings of 1943 and 1944, mean days off history | 85 | 66 | |
+| Within a month of it, of 36; never | 14; 9 | 17; 6 | |
+
+The late landings' own four wars, played from September 1943 of the wars before, were 47 days off, 21 within a month and 5 never. Whether the difference is supply, the kamikazes or the
+two years before, played anew, is not known. Truk still has 400 to 6,200 men ashore, where the record has tens of thousands, and few ships lie there for want of them.
+
 ### Small warships lost early (23 December 2026)
 
 In wars from 8 December 1941 the Allies lose 15 to 28 destroyers and escorts in the first month. History's ledger has six warships of every kind to
