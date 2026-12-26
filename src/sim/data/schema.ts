@@ -336,6 +336,23 @@ export const shippingPracticeSchema = z.strictObject({
   ...sourced,
 })
 
+const manUses = z.strictObject({ ammunitionKg: z.number().min(0), foodKg: z.number().positive(), fuelKg: z.number().min(0), storesKg: z.number().min(0) })
+
+/** What a navy's forces, and its army's, used in a day (`doc/simulation/logistics.md`, "What a base uses"): one file a navy, named for it. */
+export const supplyPracticeSchema = z.strictObject({
+  navy,
+  /** A man ashore: with no enemy ashore with him, and in battle. */
+  men: z.strictObject({ battle: manUses, garrison: manUses }),
+  /** Men on the ground for each aircraft at a field, who live as its garrison does. */
+  groundMen: z.number().min(0),
+  /** What goes into one runway, and what a place being built up into a bigger port takes in a day. */
+  runwayTons: z.number().min(0),
+  buildTonsPerDay: z.number().min(0),
+  /** The oil a ship burns in a day lying in port, by type; "other" for those not named. */
+  lyingOilTonsPerDay: z.partialRecord(z.enum([...SHIP_TYPES, 'other']), z.number().min(0)),
+  ...sourced,
+})
+
 const chargeStowage = z.strictObject({ aboard: z.number().int().min(0), pattern: z.number().int().positive() })
 
 /**
@@ -1397,6 +1414,7 @@ export type PatrolArea = z.infer<typeof patrolAreaSchema>
 export type SubmarinePractice = z.infer<typeof submarinePracticeSchema>
 export type CarrierPractice = z.infer<typeof carrierPracticeSchema>
 export type ShippingPractice = z.infer<typeof shippingPracticeSchema>
+export type SupplyPractice = z.infer<typeof supplyPracticeSchema>
 export type SpecialAttackPractice = z.infer<typeof specialAttackSchema>
 export type SpecialDefence = z.infer<typeof specialDefenceSchema>
 export type SurrenderPractice = z.infer<typeof surrenderPracticeSchema>
@@ -1433,6 +1451,7 @@ export interface GameData {
   specialAttack: Record<string, SpecialAttackPractice>
   specialDefence: Record<string, SpecialDefence>
   submarinePractice: Record<string, SubmarinePractice>
+  supplyPractice: Record<string, SupplyPractice>
   surrenderPractice: Record<string, SurrenderPractice>
   torpedoes: Record<string, Torpedo>
   whatIfs: Record<string, WhatIf>
@@ -1470,6 +1489,7 @@ export const DATA_KINDS = {
   specialAttack: specialAttackSchema,
   specialDefence: specialDefenceSchema,
   submarinePractice: submarinePracticeSchema,
+  supplyPractice: supplyPracticeSchema,
   surrenderPractice: surrenderPracticeSchema,
   torpedoes: torpedoSchema,
   whatIfs: whatIfSchema,

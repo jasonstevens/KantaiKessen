@@ -1,3 +1,4 @@
+import { menTons } from '../logistics/needs.ts'
 import { describe, expect, it } from 'vitest'
 import { menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
@@ -67,7 +68,7 @@ describe('a beaten garrison', () => {
     expect(left).toBeGreaterThan(1500)
     expect(base.ashore?.attacks).toBeUndefined()
     // Fourteen days' food and ammunition, taken before the dumps went up.
-    expect(base.ashore?.suppliesTons).toBeCloseTo(left * 0.004 * 14)
+    expect(base.ashore?.suppliesTons).toBeCloseTo(menTons(world.data, base.ashore!.troops, 'battle') * 14)
     expect(menOf(base.garrison)).toBeGreaterThan(9000)
     expect(state.messages.find(message => message.kind === 'baseLost')?.detail).toContain('fallen back inland')
     // And is worn down there like any men ashore, for whoever holds the base.

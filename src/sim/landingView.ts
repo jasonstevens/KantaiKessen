@@ -1,5 +1,6 @@
+import type { GameData } from './data/schema.ts'
 import { believedGarrison, type BelievedGarrison } from './ai/estimate.ts'
-import { TONS_PER_MAN } from './land/march.ts'
+import { menTons } from './logistics/needs.ts'
 import { whyNotLand } from './land/invasion.ts'
 import { foughtFor, menAt } from './land/targets.ts'
 import { MEN_PER_HOUR, menOffBeach, whyNotTakeOff } from './land/takeOff.ts'
@@ -51,9 +52,9 @@ function baseOf(state: SimState, world: World, taskForce: TaskForce): { base: Ba
 }
 
 /** How many days the stores of a side's men fighting at a base will last them. */
-export function storesDaysAshore(base: BaseState, side: TaskForce['side']): number {
+export function storesDaysAshore(data: GameData, base: BaseState, side: TaskForce['side']): number {
   const tons = base.side === side ? base.suppliesTons : base.ashore?.suppliesTons ?? 0
-  return Math.floor(tons / Math.max(0.001, menOf(menAt(base, side)) * TONS_PER_MAN))
+  return Math.floor(tons / Math.max(0.001, menTons(data, menAt(base, side), 'battle')))
 }
 
 export function landingPartyView(state: SimState, world: World, taskForce: TaskForce): { landingParty?: LandingPartyView } {
@@ -80,7 +81,7 @@ export function landingPartyView(state: SimState, world: World, taskForce: TaskF
         base: base.id,
         name: (world.data.bases[base.id]?.name ?? base.id).replace(/ \(.*/, ''),
         off,
-        ...(men > 0 && { ours: { men, storesDays: storesDaysAshore(base, side) } }),
+        ...(men > 0 && { ours: { men, storesDays: storesDaysAshore(world.data, base, side) } }),
         ...(enemy && { enemy: { men: enemy.men, asOf: enemy.asOf, from: enemy.from } }),
         ...(landRefused !== undefined && { landRefused }),
         ...(takeOffRefused !== undefined && { takeOffRefused }),

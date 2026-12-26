@@ -1,18 +1,21 @@
 import { modelOf } from '../combat/damage.ts'
 import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
 import { liftOf } from '../data/lift.ts'
-import { type BaseNow, grewSince, recordNow, recordsSoFar, repairsAs } from '../data/ports.ts'
+import { type BaseNow, beingBuilt, grewSince, recordNow, recordsSoFar, repairsAs } from '../data/ports.ts'
 import type { Aircraft, Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
-import { dayOfFields, openFields } from '../land/fields.ts'
+import { dayOfFields, fieldsTons, openFields } from '../land/fields.ts'
 import { dayOfGuns } from '../land/guns.ts'
 import { foughtFor } from '../land/targets.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Lift, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, shipsById } from './fuel.ts'
+import { crewTons, lyingTonsPerHour, manTons, menTons, ratesAt } from './needs.ts'
 import { takeInHand, workOwed } from './passage.ts'
 import { dayOfRecalls } from './recall.ts'
+import { TONS_PER_MAN } from '../land/march.ts'
+import { isUnnamed } from '../data/ships.ts'
 
 /**
  * What a base has and uses: oil, supplies (ammunition, stores and food as one), the merchant ships lying there, and
@@ -35,9 +38,6 @@ const DUMP_TONS: Record<Base['port'], number> = {
 
 /** A base's tanks and dumps hold this many times what they opened the war with. */
 const ROOM = 1.5
-/** A man ashore eats and shoots this much a day, in tons; an aircraft's ground crew and spares take this much, flying or not. */
-const TONS_PER_MAN = 0.004
-const SUPPLIES_PER_AIRCRAFT = 0.15
 /** A garrison with nothing coming in loses this share of its men a day to hunger and sickness. */
 export const STARVING = 0.003
 /** Filling a ship's magazines and store rooms takes this share of her standard displacement in supplies. */
@@ -307,6 +307,8 @@ const TORPEDO_TO_WARHEAD = 4
 export function drawSupplies(data: GameData, base: BaseState, tons: number): void {
   const taken = Math.min(base.suppliesTons, tons)
   base.suppliesTons -= taken
+  // Its own men live on what is made there before the stores brought to be sent on.
+  if (base.stores !== undefined) base.stores = Math.min(base.stores, base.suppliesTons)
   if (taken > 0 && homeUse(data.bases[base.id], 'supplies') > 0) base.drawn = (base.drawn ?? 0) + taken
 }
 
@@ -321,27 +323,67 @@ export const DAYS_KEPT = 60
 /** The staff reckons on at least this much a day for an aircraft, in tons, as one grounded for want of stores draws none. */
 const FLYING_TONS = 0.5
 
-/** The men a base feeds: its garrison, and those fed from it by road (`land/march.ts`). */
-export function fedMen(state: SimState, base: BaseState): number {
-  let men = menOf(base.garrison)
-  for (const march of state.marches) if (march.from === base.id && march.side === base.side) men += menOf(march.troops)
-  for (const { ashore } of state.bases) if (ashore?.byRoad === base.id && ashore.side === base.side) men += menOf(ashore.troops)
-  return men
+/** With less than this many days of all it uses, a base goes on short stores: food for its men, and ammunition if they are in battle, and nothing built. */
+export const SHORT_DAYS = 30
+
+/** What the men a base feeds use in a day, in tons: its garrison, and those fed from it by road (`land/march.ts`). */
+function fedTons(state: SimState, data: GameData, base: BaseState): number {
+  let tons = menTons(data, base.garrison, foughtFor(base) ? 'battle' : 'garrison')
+  for (const march of state.marches) if (march.from === base.id && march.side === base.side) tons += menOf(march.troops) * TONS_PER_MAN
+  for (const { ashore } of state.bases) if (ashore?.byRoad === base.id && ashore.side === base.side) tons += menTons(data, ashore.troops, 'battle')
+  return tons
 }
 
-/** What the staff keeps in a base for its men and aircraft, in tons: sixty days of what they use. */
-export function keptFor(state: SimState, base: BaseState): number {
-  const planes = state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
-  return DAYS_KEPT * (fedMen(state, base) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + Math.max((base.flownTons ?? 0) / 7, planes * FLYING_TONS))
+/** What an aircraft's men on the ground use in a day at a base, in tons. */
+const groundTons = (state: SimState, data: GameData, base: BaseState): number => {
+  const rates = ratesAt(data, data.bases[base.id], base, state.time)
+  return rates.groundMen * manTons(rates, 'garrison')
 }
 
-/** The supplies a base has room for. */
-export const suppliesRoom = (state: SimState, record: Base | undefined, base: BaseState): number => Math.max(roomOf(record).suppliesTons, keptFor(state, base) * ROOM)
+const planesAt = (state: SimState, base: BaseState): number => state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
 
-/** What a base uses in a day: its men, its aircraft's upkeep, and a day of the week's flying. */
-export function dailyUse(state: SimState, base: BaseState): number {
-  const planes = state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
-  return fedMen(state, base) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + (base.flownTons ?? 0) / 7
+/** What goes into building a base up into a bigger port in a day, in tons, while the work is on. */
+function buildTons(state: SimState, data: GameData, base: BaseState): number {
+  const record = data.bases[base.id]
+  return record?.ports && beingBuilt(record, base, state.time) ? ratesAt(data, record, base, state.time).buildTonsPerDay : 0
+}
+
+/** What the staff keeps in a base for its men, its aircraft, the ships that use it and what is being built, in tons: sixty days of what they use, and all that the fields it can work on will take. */
+export function keptFor(state: SimState, data: GameData, base: BaseState): number {
+  const planes = planesAt(state, base)
+  const record = data.bases[base.id]
+  return DAYS_KEPT * (fedTons(state, data, base) + planes * groundTons(state, data, base) + Math.max((base.flownTons ?? 0) / 7, planes * FLYING_TONS) + (base.fleet?.suppliesTons ?? 0) / 7 + buildTons(state, data, base)) + (record ? fieldsTons(data, record, base, state.time) : 0)
+}
+
+/** The oil the staff keeps in a base for the ships that use it, in tons: sixty days of what they draw. */
+export const fleetOil = (base: BaseState): number => (DAYS_KEPT * (base.fleet?.oilTons ?? 0)) / 7
+
+/** The supplies a base has room for: as a forward harbour, for those it keeps for others too, which at a port full of ore and coal lie beside them. */
+export const suppliesRoom = (state: SimState, data: GameData, record: Base | undefined, base: BaseState): number => {
+  const forOthers = base.based?.tons ?? 0
+  const own = keptFor(state, data, base)
+  return record?.suppliesFromTheGround ? Math.max(roomOf(record).suppliesTons, own * ROOM) + forOthers * ROOM : Math.max(roomOf(record).suppliesTons, (own + forOthers) * ROOM)
+}
+
+/** What a base uses in a day with stores enough: its men, those who keep its aircraft, a day of the week's flying and of what ships drew in it, and what is being built. */
+export function dailyUse(state: SimState, data: GameData, base: BaseState): number {
+  return fedTons(state, data, base) + planesAt(state, base) * groundTons(state, data, base) + ((base.flownTons ?? 0) + (base.fleet?.suppliesTons ?? 0)) / 7 + buildTons(state, data, base)
+}
+
+/** How many days a base's stores will last its men, who go on short stores when they run low. */
+export function daysLeftAt(state: SimState, data: GameData, base: BaseState): number {
+  const all = dailyUse(state, data, base)
+  if (base.suppliesTons <= 0 || all <= 0) return base.suppliesTons <= 0 ? 0 : Infinity
+  const low = Math.min(base.suppliesTons, all * SHORT_DAYS)
+  const food = menTons(data, base.garrison, foughtFor(base) ? 'shortInBattle' : 'short')
+  return (base.suppliesTons - low) / all + (food > 0 ? low / food : Infinity)
+}
+
+/** Ships in port draw oil or stores from a base, counted over about a week. */
+function drawnByFleet(base: BaseState, kind: 'oilTons' | 'suppliesTons', tons: number): void {
+  if (tons <= 0) return
+  const fleet = (base.fleet ??= { oilTons: 0, suppliesTons: 0 })
+  fleet[kind] += tons
 }
 
 /** Whether a date fell in the day just ended, in a war that opened before it. */
@@ -395,6 +437,12 @@ export function dayOfSupply(state: SimState, world: World): void {
   const aircraft = new Map<string, number>()
   for (const squadron of state.squadrons) if ('baseId' in squadron.home) aircraft.set(squadron.home.baseId, (aircraft.get(squadron.home.baseId) ?? 0) + squadron.strength)
   const trading = tradingSides(state, data)
+  const crews = new Map<string, number>()
+  for (const ship of state.ships) {
+    if (ship.base === undefined || ship.sunk || ship.elsewhere || isUnnamed(ship.id)) continue
+    const shipClass = classOf(data, ship.id)
+    if (shipClass) crews.set(ship.base, (crews.get(ship.base) ?? 0) + crewTons(data, shipClass))
+  }
   for (const base of state.bases) {
     const written = data.bases[base.id]
     if (!written) continue
@@ -416,10 +464,16 @@ export function dayOfSupply(state: SimState, world: World): void {
     if (record.suppliesFromTheGround ? trading.has(base.side) : local) base.suppliesTons = Math.min(Math.max(room.suppliesTons, base.suppliesTons), base.suppliesTons + (record.suppliesPerDay ?? 0))
     const planes = aircraft.get(base.id) ?? 0
     const men = menOf(base.garrison)
-    const need = men * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT
+    const fighting = foughtFor(base)
+    const crew = crews.get(base.id) ?? 0
+    const all = menTons(data, base.garrison, fighting ? 'battle' : 'garrison') + planes * groundTons(state, data, base) + crew + buildTons(state, data, base)
+    // Running low, it feeds its men and no more; ships live on what they have aboard, and nothing is built.
+    const kept = SHORT_DAYS * all
+    const short = base.suppliesTons < kept
+    const need = short ? menTons(data, base.garrison, fighting ? 'shortInBattle' : 'short') : all
     if (need > base.suppliesTons && men > 0) {
-      const short = 1 - base.suppliesTons / need
-      for (const each of base.garrison) each.men = Math.floor(each.men * (1 - STARVING * short))
+      const hungry = 1 - base.suppliesTons / need
+      for (const each of base.garrison) each.men = Math.floor(each.men * (1 - STARVING * hungry))
       base.garrison = base.garrison.filter(each => each.men > 0)
       if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
     }
@@ -427,7 +481,13 @@ export function dayOfSupply(state: SimState, world: World): void {
     // A week's flying, each day of it counting less as it goes by.
     if (base.flownTons !== undefined) base.flownTons *= 6 / 7
     if ((base.flownTons ?? 0) < 0.1) delete base.flownTons
-    dayOfFields(state, data, record, base)
+    if (base.fleet) {
+      base.fleet.oilTons *= 6 / 7
+      base.fleet.suppliesTons *= 6 / 7
+      if (base.fleet.oilTons + base.fleet.suppliesTons < 0.1) delete base.fleet
+    }
+    if (!short) drawnByFleet(base, 'suppliesTons', crew)
+    dayOfFields(state, data, record, base, kept)
     dayOfGuns(world, base, state.time)
   }
   arrivals(state, data)
@@ -462,11 +522,19 @@ export function hourOfPort(state: SimState, data: GameData): void {
     if (fuel > 0) {
       ship.fuelTons += fuel
       base.oilTons -= fuel
+      drawnByFleet(base, 'oilTons', fuel)
+    }
+    // What she burns lying there comes from the port while it has any; with none she lets her fires out.
+    if (!ship.laidUp && !isUnnamed(ship.id)) {
+      const burnt = Math.min(base.oilTons, lyingTonsPerHour(data, shipClass))
+      base.oilTons -= burnt
+      drawnByFleet(base, 'oilTons', burnt)
     }
     if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined || ship.depthCharges !== undefined) {
       const cost = shipClass.displacement.standardTons * REARM_SHARE
       if (base.suppliesTons >= cost) {
         drawSupplies(data, base, cost)
+        drawnByFleet(base, 'suppliesTons', cost)
         fillMagazines(ship)
       }
     }

@@ -1,3 +1,4 @@
+import { menTons } from '../logistics/needs.ts'
 import { sinkShip } from '../combat/damage.ts'
 import { PATROL_RADIUS_NMI, staffRunsSubmarines } from '../combat/submarine.ts'
 import { baseFell, believedGarrison, landingSeen, thrownBack } from '../ai/estimate.ts'
@@ -53,8 +54,7 @@ const REEF_CARGO = 0.25
 const CRAFT_LOSS = 2
 const REEF_CRAFT_LOSS = 10
 const CRAFT_LOSS_MOST = 0.5
-/** A man fights for this much a day, in tons, and each side loses this share of the other's strength a day. */
-const TONS_PER_MAN = 0.004
+/** Each side loses this share of the other's strength a day. */
 const DAILY_LOSS = 0.05
 /** A garrison with country behind it loses the base when it is worth less than this share of the men attacking it, and falls back with so many days' supplies. */
 export const FALLS = 0.5
@@ -161,11 +161,16 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   delete base.fire
   base.lostAt = { ...base.lostAt, [from]: state.time }
   base.garrison = troops.filter(each => each.men > 0)
-  const carried = Math.min(base.suppliesTons, menOf(survivors) * TONS_PER_MAN * FELL_BACK_DAYS)
+  const carried = Math.min(base.suppliesTons, menTons(world.data, survivors, 'battle') * FELL_BACK_DAYS)
   base.suppliesTons -= carried
   const pressed = base.ashore?.ordered
   base.shipping = {}
   delete base.turning
+  delete base.visiting
+  delete base.based
+  delete base.rear
+  delete base.shunned
+  delete base.stores
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.
   base.oilTons = Math.round(base.oilTons / 2)
   // And a garrison that has a field in use blows it up before it goes; one with nobody at it falls as it is.
@@ -411,7 +416,7 @@ function tellFight(state: SimState, world: World, base: BaseState, fights: Recor
     const holds = base.side === side
     const men = menOf(holds ? base.garrison : ashore.troops)
     const stores = holds ? base.suppliesTons : ashore.suppliesTons
-    const days = Math.floor(stores / Math.max(0.001, men * TONS_PER_MAN))
+    const days = Math.floor(stores / Math.max(0.001, menTons(world.data, holds ? base.garrison : ashore.troops, 'battle')))
     const believed = holds ? state.estimates[side].ashore[base.id] : believedGarrison(state, world, side, base.id)
     const how = attacks[side] ? (attacks[enemy] ? 'Both sides attacked' : 'Our men attacked') : attacks[enemy] ? 'The enemy attacked' : 'Neither side is attacking'
     const factors = factorsOf(base, [fights[side], fights[enemy]], side)
@@ -439,7 +444,7 @@ export function dayOfLand(state: SimState, world: World): void {
       capture(state, world, base, ashore.side, ashore.troops)
       continue
     }
-    const need = attackers * TONS_PER_MAN
+    const need = menTons(world.data, ashore.troops, 'battle')
     const fed = ashore.suppliesTons >= need
     const short = need > 0 ? 1 - Math.min(1, ashore.suppliesTons / need) : 0
     ashore.suppliesTons = Math.max(0, ashore.suppliesTons - need)

@@ -1,3 +1,4 @@
+import { storesDaysAshore } from '../landingView.ts'
 import { describe, expect, it } from 'vitest'
 import { dayOfOrdersAshore } from '../ai/ashore.ts'
 import { dayOfRuns } from '../ai/runs.ts'
@@ -102,7 +103,7 @@ describe('what a force\'s card says of a landing', () => {
     expect(party()).toMatchObject({
       aboard: 0,
       at: {
-        base: 'guadalcanal', off: true, ours: { men: 1500, storesDays: 16 }, enemy: { men: 2500, asOf: state.time - SECONDS_PER_DAY, from: 'patrols' },
+        base: 'guadalcanal', off: true, ours: { men: 1500, storesDays: storesDaysAshore(world.data, state.bases.find(each => each.id === 'guadalcanal')!, 'allies') }, enemy: { men: 2500, asOf: state.time - SECONDS_PER_DAY, from: 'patrols' },
         landRefused: 'The task force carries no troops.', takeOffHours: 3, attacking: { ours: false, theirs: false }, ordered: null,
       },
     })

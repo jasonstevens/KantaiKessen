@@ -163,7 +163,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, landing, 
             <dt>Supplies</dt>
             <dd>{tons(base.stocks.suppliesTons)} of {tons(base.stocks.roomSuppliesTons)}</dd>
             <dt>Supplies last</dt>
-            <dd>{suppliesUsed > 0 ? `${daysLeft(base.stocks.suppliesTons / suppliesUsed)} at this week's flying` : 'Nothing draws on them'}</dd>
+            <dd>{suppliesUsed > 0 ? `${daysLeft(base.stocks.suppliesTons / suppliesUsed)} at this week's use` : 'Nothing draws on them'}</dd>
             {base.home && (
               <>
                 <dt>The country uses</dt>
@@ -200,7 +200,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, landing, 
                     {shipping.count} × {shipping.name} ({(shipping.count === 1 ? SHIP_TYPE_LABELS[shipping.type].one : SHIP_TYPE_LABELS[shipping.type].many).toLowerCase()})
                   </li>
                 ))}
-                {base.turning > 0 && <li>{base.turning} more in port between voyages of the home trade</li>}
+                {base.turning > 0 && <li>{base.turning} more unloading, waiting to sail or between voyages</li>}
               </ul>
             </>
           )}

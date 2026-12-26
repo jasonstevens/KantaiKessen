@@ -1,3 +1,4 @@
+import { menTons } from '../logistics/needs.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import { portNow } from '../data/ports.ts'
@@ -32,7 +33,6 @@ const RUN_SCREEN_ONE_IN = 4
 const RUN_FEWEST = 2
 /** Stores go where the men there have less than this many days of them. */
 const STORES_DAYS = 7
-const TONS_PER_MAN_DAY = 0.004
 /** A first landing of no more men than this goes in by runs, where it can't go by day. */
 const FIRST_RUN_MEN = 1800
 const RUN_KNOTS = 28
@@ -55,7 +55,7 @@ export function wantsAt(state: SimState, world: World, side: Side, base: BaseSta
   const stock = base.side === side ? base.suppliesTons : base.ashore?.side === side ? base.ashore.suppliesTons : 0
   const faced = facing(state, world, side, base)
   const wanted = base.side === side ? (foughtFor(base) ? faced * MEN_FOR_EACH_OVERDUE : 0) : faced * MEN_FOR_EACH
-  return { men: Math.max(0, first, Math.ceil(wanted - strengthOf(world.data, own))), stores: Math.max(0, menOf(own) * TONS_PER_MAN_DAY * STORES_DAYS - stock) }
+  return { men: Math.max(0, first, Math.ceil(wanted - strengthOf(world.data, own))), stores: Math.max(0, menTons(world.data, own, 'battle') * STORES_DAYS - stock) }
 }
 
 /** Sends a run to a contested base if this is the hour to sail for the night to come. */

@@ -1,0 +1,38 @@
+{
+  "navy": "japan",
+  "men": {
+    "garrison": {
+      "ammunitionKg": 0.4,
+      "foodKg": 1.5,
+      "fuelKg": 1,
+      "storesKg": 1.6
+    },
+    "battle": {
+      "ammunitionKg": 1.9,
+      "foodKg": 1.5,
+      "fuelKg": 1,
+      "storesKg": 1.6
+    }
+  },
+  "groundMen": 25,
+  "runwayTons": 300,
+  "buildTonsPerDay": 50,
+  "lyingOilTonsPerDay": {
+    "battleship": 23,
+    "battlecruiser": 23,
+    "escort": 4.5,
+    "destroyer": 6.8,
+    "escortCarrier": 14,
+    "fleetCarrier": 31,
+    "heavyCruiser": 15,
+    "lightCarrier": 15.6,
+    "lightCruiser": 15.6,
+    "other": 5
+  },
+  "sources": [
+    "War Department, TM-E 30-480, Handbook on Japanese Military Forces (1944), chapter on supply (https://lonesentry.com/manuals/handbook-japanese-military/supply.html, read 26 December 2026): roughly 10 to over 30 pounds a man a day by the operation and what the country gives; ammunition 4.2 pounds in active operations by the Japanese's own estimate, as low as 1 in the South West Pacific by the Allies'; a field ration of 2.5 to 3.5 pounds in the South Pacific.",
+    "Department of Veterans' Affairs (Australia), \"The problem of supply\" (https://anzacportal.dva.gov.au/node/936, as quoted by a search, 26 December 2026): six tons a day for a thousand men on the Kokoda track, sometimes four.",
+    "FTP 218, War Service Fuel Consumption of U.S. Naval Surface Vessels (1945; https://www.ibiblio.org/hyperwar/USN/ref/Fuel/, read 26 December 2026), Table III of each class, \"Not underway\": barrels a day, at 6.75 to the ton."
+  ],
+  "notes": "The lowest of the Handbook's range is taken for a garrison, and what is left of it after food and ammunition is fuel and stores; in battle ammunition rises to the Japanese's own estimate, which comes to the six tons a thousand men. JUDGEMENTS: how fuel and stores divide; 25 men on the ground for each aircraft; 300 tons for a runway, laid in coral by hand without steel plank, and 50 a day for a base being built up. No Japanese figure was found for ships lying in port: they are taken to burn what American ones did."
+}

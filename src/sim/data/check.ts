@@ -277,6 +277,8 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`shippingPractice: ${navy} has ships and no entry from ${WAR_OPENS}.`)
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`shippingPractice: ${navy} has two entries from one day.`)
   }
+  // And what its men and ships use, in a file named for it.
+  for (const navy of new Set([...Object.values(data.ships), ...Object.values(data.groundUnits)].map(each => each.navy))) if (data.supplyPractice[navy]?.navy !== navy) problems.push(`supplyPractice: nothing for ${navy}.`)
   for (const [id, entry] of Object.entries(data.shippingPractice)) {
     const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
     if (!names.includes(id)) problems.push(`shippingPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)

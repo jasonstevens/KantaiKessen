@@ -336,6 +336,8 @@ describe('the staff and fuel', () => {
     convoy.convoy = { from: 'kure', to: 'kure' }
     const tanker = ship(state, convoy.shipIds[0]!)
     tanker.fuelTons = 100
+    // One that lies off, its ships not to wait inside (`harbours.ts`).
+    state.bases.find(base => base.id === 'kure')!.shunned = state.time
     hourOfConvoys(state, world)
     // Its oil goes ashore first.
     expect(convoy.unloading).toEqual({ base: 'kure' })

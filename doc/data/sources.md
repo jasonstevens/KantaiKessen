@@ -955,6 +955,8 @@ or protected tanks, as TAIC found.
   escorts are judgement, and no source was opened for any other navy. The ships in a sailing are sourced for Japan from July
   1943 (Wikipedia on the Hi and Take Ichi convoys) and judgement otherwise. `tradeShare` is worked out from the Survey's Report 54: the
   civilians' tons in service over all of Japan's.
+- **What each navy's forces used in a day** (`supplyPractice/`, 7 files, 26 December 2026): one file a navy. The totals for American, British and Japanese men, the weight of a steel runway and the oil ships burn in port are from
+  opened pages named in the files (the Kokoda figure and the runway's from what a search quoted of them); the rest is judgement, marked in the notes. Australia's, New Zealand's, the Netherlands' and Germany's are the British figures.
 - **Submarine practice** (`submarinePractice/`, 8 files, 24 December 2026): one file a navy and date. The American changes of 1943 and 1944
   rest on Frank (historynet.com), Dienesch (The Northern Mariner, 2004: lookouts finding ships at 6 to 9 miles, night attacks from 20 to 80 per
   cent of all, shots at 2,100 to 6,700 yards) and Milford (The Submarine Review, 1998: torpedoes a patrol, 6.3 in 1941 and 1942 and 11.5 in 1943). Salvoes, shares of

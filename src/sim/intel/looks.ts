@@ -104,6 +104,8 @@ function lying(state: SimState, world: World, baseId: string, side: Side): { typ
   }
   for (const ship of state.ships) if (ship.base === baseId && ship.side === side && !ship.sunk && !ship.elsewhere) add(classOf(world.data, ship.id)?.type, 1)
   for (const [classId, count] of Object.entries(state.bases.find(base => base.id === baseId)?.shipping ?? {})) add(world.data.classes[classId]?.type, count)
+  const { turning = [], visiting = [] } = state.bases.find(base => base.id === baseId) ?? {}
+  for (const { classId, count } of [...turning, ...visiting]) add(world.data.classes[classId]?.type, count)
   let aircraft = 0
   for (const squadron of state.squadrons) if (squadron.side === side && 'baseId' in squadron.home && squadron.home.baseId === baseId) aircraft += Math.max(0, squadron.strength - aloft(state, squadron))
   return { types: Object.fromEntries([...counts].sort(([a], [b]) => a.localeCompare(b))), aircraft }

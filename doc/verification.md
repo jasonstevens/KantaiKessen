@@ -2693,7 +2693,7 @@ From that save, 1 and 2 give 68 and 55 in the halves of 1944 where main gives 50
 
 - **Nothing lies in the forward harbours**, about seven tenths of the gap. In June 1944 Truk has 2 and 3 merchantmen, Palau 1 and 1, Manila 3 and 7, while Osaka and Kobe hold 743 and 738 of about 1,150 in port. One raid on Truk sank 26. Not mended, for it is
   larger than a fault: `logistics/trade.ts` and `convoy.ts` send ships out and home again, and those not wanted gather at the largest home ports. What it wants is ships in number lying at the
-  forward and Philippine ports, waiting for escort, cargo or orders, as they did.
+  forward and Philippine ports, waiting for escort, cargo or orders, as they did. Begun on 25 December 2026 ("Forward harbours").
 - **Aircraft from land**, about three tenths. In January and February 1944 (seed 1) 469 forces with merchantmen were at sea, 85 came within reach of a bomber's field, 41 were found there and 22 attacked. In July to September
   1942, 97 of 1,100 came within reach, 52 were found there and 22 attacked. So most are never in reach, half of the rest aren't found, and half of those found aren't struck.
 - **Carriers raid once in 14 days**, at one place, and with torpedo planes that only bomb. A torpedo sank Aikoku Maru in Truk lagoon (Wikipedia, "Operation Hailstone", revision 1382433105). With nothing in
@@ -2714,6 +2714,95 @@ to the end of 1944, strikes on carriers lost 32 to 50 in a hundred, those on eve
 
 **The carrier benches.** Sizing strikes changed nothing in the first 30 seeds of 8 May or of Santa Cruz, not one figure, and 16 of the 30 at Midway. Over 120 seeds, before the air war's changes and after: Lexington sinks in 27 and 24 in a
 hundred, Yorktown at Midway 21 and 28, Enterprise at Santa Cruz 56 and 44. The last is not sizing, and 120 seeds don't settle whether it is chance.
+
+### Forward harbours (25 December 2026)
+
+The rules are in `doc/simulation/logistics.md`, "Forward harbours". Sixty days from three saved states, main at `880e1d87` first and the branch second. A is the December war, seed 1, from
+27 January 1944; B the June war, seed 2, from 29 January 1944; C the December war, seed 1, from 4 September 1942. One run each, and the battles go differently in each, so losses are no measure of the rules.
+C on the branch was played before the last change (ships come only from ports out of the enemy airfields' reach).
+
+| | A | B | C |
+| --- | --- | --- | --- |
+| Merchantmen at Truk, average day | 2.8; 3.6 | 7.6; 3.0 | 5.9; 4.9 |
+| At Palau | 4.3; 3.4 | 8.2; 5.5 | 7.4; 7.4 |
+| At Hollandia | 0; 9.1 | 0; 7.8 | 2.0; 3.2 |
+| At Truk, Palau, Saipan, Kwajalein, Hollandia, Ambon, Rabaul and Manila together | 12.4; 24.7 | 35.2; 36.8 | 23.3; 29.6 |
+| Tons landed at Truk | 26,667; 61,682 | 55,017; 55,808 | 25,000; 47,467 |
+| Tons landed outside the home ports, both sides | 1,097,000; 1,640,000 | 998,000; 1,394,000 | 513,000; 553,000 |
+| Tons Japan's staff sent to its bases | 220,000; 309,000 | 234,000; 348,000 | 118,000; 242,000 |
+| Days of bases with men and no stores | 101; 144 | 25; 12 | 0; 0 |
+| Japan's merchantmen sunk | 73; 80 | 95; 112 | 20; 30 |
+| ...inside a harbour | 0; 0 | 0; 0 | 0; 0 |
+| ...lying off a base | 6; 8 | 7; 7 | 0; 0 |
+| ...by torpedo, at sea | 41; 53 | 69; 75 | 11; 24 |
+| ...by bomb, at sea | 18; 14 | 18; 28 | 9; 6 |
+
+- **Short of the record.** On 17 February 1944 about 50 auxiliaries, merchantmen and small craft were at Truk (Naval History and Heritage Command, H-Gram 026-3). The game has 3 to 10 merchantmen there.
+  The needs hold it down, not the rules. A base sends for one ship about every 30 days whatever its size, so those Truk serves keep 5 to 13 ships, many of them at sea at any time;
+  and 1,000 tons a day into Truk is one or two ships unloading. A man ashore uses 4 kg a day, all told, and nothing is carried for building or for the fleet, or as aircraft.
+- **No raid sank a merchantman inside a harbour** in these 60 days, before or after. Whether raids now find more wants a whole war.
+- **A's bases without stores** are Finschhafen (17 days; 57), Buna (10; 41), Torokina (59; 27), Cape Gloucester (15; 15) and Salamaua (0; 5). Japan took Finschhafen on 15 February in main's run and supplied it and
+  Buna; in the branch's the Allies kept it, with nothing in it from the first day, and nobody's convoys reached either. That this is the battle and not the rules is a reading, not proved.
+- **More is lost at sea**, as more ships sail.
+- **Processor time.** C side by side on one machine: 5.01 seconds a day and 5.20, 4% more. A 10.43 and 10.45, B 9.16 and 9.76, at different times on a busy machine.
+
+### What a base uses (26 December 2026)
+
+The rules and rates are in `doc/simulation/logistics.md`, "What a base uses". Sixty days from the same three saved states as "Forward harbours" above (A: 27 January 1944; B: 29 January 1944; C: 4 September 1942), the
+branch before these rules first and with them second. They are the wars of before 24 December, format 70, given the one list later formats added, empty, and played as format 72. One run each, and the battles
+differ, so losses are no measure of the rules. Their stocks were filled by the old rules: the first twenty days or so are bases filling up.
+
+| | A | B | C |
+| --- | --- | --- | --- |
+| Merchantmen at Truk, average day (most) | 4.4 (12); 5.9 (14) | 3.5 (16); 4.2 (13) | 4.8 (7); 5.7 (9) |
+| At Palau | 3.7; 4.7 | 5.5; 5.7 | 7.6; 6.3 |
+| At Manila | 1.4; 1.2 | 0.3; 0.3 | 3.3; 4.6 |
+| At Rabaul | 0; 0 | 3.0; 1.9 | 0; 0 |
+| At Noumea | 2.0; 0.8 | 8.3; 8.2 | 0.2; 0.9 |
+| At Espiritu Santo | 5.7; 8.6 | 12.8; 11.8 | 2.3; 3.3 |
+| At Majuro | 0.2; 3.0 | 0.1; 1.3 | not held |
+| Used a day at the end, Allies (tons) | 4,270; 10,461 | 4,434; 10,222 | 2,605; 6,709 |
+| Used a day at the end, Japan | 1,362; 1,926 | 1,344; 1,893 | 1,217; 1,656 |
+| Supplies the Allies' staff sent, in all (thousand tons) | 412; 961 | 427; 931 | 179; 467 |
+| Oil the Allies' staff sent | 669; 1,046 | 568; 913 | 123; 377 |
+| Supplies Japan's staff sent | 223; 285 | 310; 330 | 155; 202 |
+| Oil Japan's staff sent | 60; 118 | 73; 68 | 32; 89 |
+| Tons landed at Truk (thousands) | 56; 74 | 82; 103 | 28; 51 |
+| Oil at Truk, first day to last (thousands) | 124 to 111; to 113 | 77 to 64; to 57 | 75 to 79; to 92 |
+| Oil at Espiritu Santo | 67 to 0; to 96 | 2 to 70; to 103 | 16 to 27; to 28 |
+| Days of bases with men and no stores | 126; 92 | 62; 67 | 0; 0 |
+| Japan's merchantmen sunk, at sea and off a base | 74; 87 | 115; 139 | 27; 29 |
+| ...inside a harbour | 0; 0 | 0; 0 | 0; 0 |
+| The Allies' | 9; 6 | 7; 14 | 4; 8 |
+
+- **The Allies' traffic is now of the record's size.** The West Coast shipped 707,557 tons to the Central Pacific and 856,645 to the South in the first half of 1943, 520,000 in sixty days, and the Pacific drew
+  28 million barrels of fuel oil in 1943, 680,000 tons in sixty days (Pacific War Online Encyclopedia, "Logistics"). The game's 1944 is a year later and has Australia, India and the South West Pacific in it too.
+- **Truk is still far short**: 4 to 6 merchantmen for the record's 50 vessels of all kinds on 17 February 1944. The rates are not what holds it down, for a Japanese in garrison used about 4.5 kg, not the 4 there
+  was. **The men are missing.** At the end of the runs Truk has 800 to 1,100 men ashore and Rabaul 4,300 to 5,700, where Rabaul had about 60,000 of the Army alone (USSBS Interrogation Nav 52), and Japan has
+  166,000 to 198,000 in all its bases. Truk uses 70 to 170 tons a day, its warships' crews more than its garrison: a freighter's load in a month or two. Even the men of the record would by themselves
+  bring in a few ships a month. That the rest were the fleet's train, and ships on passage to the Marshalls and Rabaul with men, aircraft and building stores, is from memory: UNSURE.
+- **No raid sank a merchantman in harbour** in these sixty days, before or after.
+- **Who goes hungry.** Bases with men and nothing to eat are Finschhafen, Buna, Lae, Cape Gloucester and Buin, before and after: every way to them is under the enemy's airfields or his fleet. In a first try Torokina
+  went without for all of A, as Espiritu Santo now kept more for itself and had nothing to spare; a port now sends men on short stores all it has over the half at which it asks for more, and Torokina was without for two days.
+- **Men cut off**, by their stock at the end of March 1944 at the rate they would use it: Rabaul has 14 to 16 months, near to the war's end; it was fed in history, largely by its own farms, which aren't modelled. Wake
+  has 6 to 8 months; it starved, and about three quarters of its garrison died (Wikipedia, "Wake Island"). Ocean Island has about 6. The Marshalls' atolls and Truk have a year and more, for want of the men the
+  record had there; Truk ran short in history.
+- **Processor time**, side by side with main on a busy machine: A 8.41 seconds a day on main and 8.68 here (3% more), C 3.81 and 4.23 (11% more). B, not side by side and before the last rule, 7.30 and 7.28. In C 9 of the 25
+  seconds more are ways by sea looked for the first time, almost all in the first thirty days, which a long war pays once; the rest is more ships at sea and a war that goes otherwise. The limit asked for was 5%: C is over it.
+
+**Four whole wars to the end of 1944** (26 December 2026; December 1941 and June 1942, seeds 1 and 2, from the first day on `41b1d17a`, with everything on main: kamikazes, why the
+carriers sank, the late landings' rules). Before: `fullwars2`, on `b4c4273d`, whole wars too, without those.
+
+| | Before: December seeds 1; 2, June seeds 1; 2 | After | Record |
+| --- | --- | --- | --- |
+| Japanese merchantmen lost in harbour, 1944 | 13; 10; 16; 33 | 30; 20; 20; 24 | About 163, to carriers' aircraft |
+| Of them at Truk | 6; 0; 0; 4 | 26; 4; 9; 8 | About 30 in February |
+| Japanese merchantmen lost in 1944, all causes | 404; 477; 428; 569 | 550; 534; 589; 661 | |
+| Nine landings of 1943 and 1944, mean days off history | 85 | 66 | |
+| Within a month of it, of 36; never | 14; 9 | 17; 6 | |
+
+The late landings' own four wars, played from September 1943 of the wars before, were 47 days off, 21 within a month and 5 never. Whether the difference is supply, the kamikazes or the
+two years before, played anew, is not known. Truk still has 400 to 6,200 men ashore, where the record has tens of thousands, and few ships lie there for want of them.
 
 ### Small warships lost early (23 December 2026)
 

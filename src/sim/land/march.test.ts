@@ -1,10 +1,11 @@
+import { menTons } from '../logistics/needs.ts'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { setLandOrders } from '../ai/ashore.ts'
 import { applyCommand } from '../command.ts'
 import { sinkShip } from '../combat/damage/state.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { berth, formTaskForce } from '../logistics/convoy.ts'
-import { dailyUse, menOf } from '../logistics/supply.ts'
+import { menOf } from '../logistics/supply.ts'
 import { marchViews, siegeView } from '../marchView.ts'
 import type { BaseState, March, ShipState, SimState } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -115,7 +116,8 @@ describe('roads', () => {
   it('leave no base cut off that no ship has been sent to, while its supplies last', () => {
     pocket('allies')
     expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
-    const day = dailyUse(state, at(A))
+    // On short stores: food, and nothing else.
+    const day = menTons(data, at(A).garrison, 'short')
     at(A).suppliesTons = day * RUNNING_OUT_DAYS
     expect(cutOff(state, world, 'allies', at(A))).toBeUndefined()
     at(A).suppliesTons = day * (RUNNING_OUT_DAYS - 1)
@@ -560,7 +562,7 @@ describe('the view', () => {
     for (const road of roadsFrom(data, A)) at(road.to).side = 'japan'
     state.time += 20 * SECONDS_PER_DAY
     expect(siegeView(state, world, 'allies', base)).toEqual({})
-    base.suppliesTons = 3.5 * dailyUse(state, base)
+    base.suppliesTons = 3.5 * menTons(data, base.garrison, 'short')
     expect(siegeView(state, world, 'allies', base)?.cutOff).toMatchObject({ why: 'stores', days: 20 })
     shipStopped(state, A, 'allies', 'sunk')
     expect(siegeView(state, world, 'allies', base)?.cutOff).toMatchObject({ why: 'ships', days: 20 })

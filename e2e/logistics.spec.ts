@@ -102,7 +102,7 @@ test('a home port shows what the country uses, and a resource port what it sends
   await ports.getByRole('button', { name: /^Dairen/ }).click()
   await base.getByRole('tab', { name: 'Stocks' }).click()
   await expect(base).toContainText('For the home islands9,450 tons a day of ore, coal and food')
-  await expect(base).toContainText('4 more in port between voyages of the home trade')
+  await expect(base).toContainText('4 more unloading, waiting to sail or between voyages')
   await shoot('dairen')
   // The trade's ships are a group of their own, shut until it is wanted; one on her way to load says so.
   const trade = page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Home trade' })

@@ -1,3 +1,4 @@
+import { menTons } from '../logistics/needs.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { runOn } from '../air/aim.ts'
 import { isHeld } from '../air/readiness.ts'
@@ -99,7 +100,6 @@ export const DETACH_ABOVE = 2
 const TOGETHER_SPREAD_NMI = 1500
 /** The landing takes this many days of supplies for its men. */
 const DAYS_OF_SUPPLIES = 45
-const TONS_PER_MAN_DAY = 0.004
 /** A covering force comes from within this of the staging base, and stays this long. */
 export const COVER_FROM_NMI = 1000
 /**
@@ -451,9 +451,9 @@ function keepsItsMen(state: SimState, base: BaseState, kind: 'invade' | 'reinfor
   return foughtFor(base) || (kind === 'reinforce' && (lately(state, base.landedOn) || lately(state, base.taken)))
 }
 
-/** The supplies the staff loads for so many men. */
-export function suppliesFor(men: number): number {
-  return Math.round(men * TONS_PER_MAN_DAY * DAYS_OF_SUPPLIES + 300)
+/** The supplies the staff loads for men who are to fight. */
+export function suppliesFor(data: GameData, troops: readonly Troops[]): number {
+  return Math.round(menTons(data, troops, 'battle') * DAYS_OF_SUPPLIES + 300)
 }
 
 /** The mission of a force at sea when the war opens, as its staff would have given it: back afterwards to the port it would come in to. */
@@ -575,7 +575,7 @@ export function expedition(state: SimState, world: World, base: BaseState, targe
   const craftThere = state.flotillas.filter(flotilla => flotilla.base === base.id && flotilla.side === base.side && world.data.craft[flotilla.craft]?.carries?.troops !== undefined)
   const boats = craftThere.find(flotilla => !world.data.craft[flotilla.craft]?.amphibious)
   const craft = [...(boats ? [boats] : []), ...(reef ? craftThere.filter(flotilla => world.data.craft[flotilla.craft]?.amphibious) : [])]
-  return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: suppliesFor(men), ...(craft.length > 0 && { flotillas: craft.map(each => each.id) }) } }
+  return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: suppliesFor(world.data, units), ...(craft.length > 0 && { flotillas: craft.map(each => each.id) }) } }
 }
 
 /** The warships at a staging base that would go with a landing or a relief, and what they load for the way. */

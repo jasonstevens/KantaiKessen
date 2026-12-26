@@ -37,15 +37,14 @@ Code in `src/sim/logistics/` (`supply.ts`, `convoy.ts`, `flotilla.ts`) and `src/
 `src/sim/command.ts` (`FormTaskForce` with a loading, `EnterPort`, `MoveFlotilla`, `SetStaff`). Every rate below is
 a judgement (my call), not a figure from a source, and is a named constant in the code.
 
-- **Base stocks.** A base holds oil and supplies (ammunition, stores and food as one figure). A war opens with each
+- **Base stocks.** A base holds oil and supplies (ammunition, stores, food, vehicles' and aircraft's fuel and building stores as one figure). A war opens with each
   base at two thirds of the room its size of port gives it, or at its recorded depot (`oil.depotTons`). A day adds
   what its field or hinterland gives (`oil.perDay`, `suppliesPerDay` in `bases/`), for the side that held it first,
   or for whoever holds it where the oil comes out of the ground there. Those figures are from memory
   (`doc/data/sources.md`).
 - **What stocks are used for.** Ships in port fuel from the base's oil, and fill their magazines (main and
-  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft draw
-  on supplies ("A field's stores" below); a
-  garrison with nothing loses 0.3% of its men a day, and the side is told ("Stores low").
+  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. What men, aircraft, ships in port and building take is in "What a base uses"
+  below; a garrison with nothing loses 0.3% of its men a day, and the side is told ("Stores low").
 - **Merchant ships** lie at a base as a count by class (`merchants/`: a war's opening stock, or ships that arrive on
   a day). A task force formed there takes so many of a class, which become ships of their own (unnamed, hit and
   sunk one by one) until they enter a port, where they are counted in again.
@@ -371,6 +370,66 @@ The user's call: unloading takes hours, at a rate that is each base's own. Code 
 - **What it gets wrong.** A port's rate changes only at the bases that grow (below), so Naha stays
   at a generated rate though 22,200 tons a day went ashore on Okinawa in 1945 once ports had been built.
 
+## Forward harbours (25 December 2026)
+
+The user approved the design that day ("let's do your design on the forward harbors"). Code in `src/sim/logistics/harbours.ts` and `convoy.ts`; the rules are the
+same for both sides, and the numbers are Claude's calls unless a source is named. Before, a staff convoy lay off a port to unload and took its ships home again, so
+there was nothing in Truk or Palau for a raid to find.
+
+- **Which.** A harbour or a fleet base as it stands today, or an anchorage with 20,000 tons of oil tanks on its file (Palau, Saipan, Kwajalein).
+- **Ships are based there for the bases round it.** Every base that is no such harbour, or one given up as below, is served by the nearest one, unless that is a home
+  port. A run goes to it each time it is down to half its stores. The cargo ships based at the harbour are as many as those runs keep busy: the time there and back at
+  11 knots, unloading, and 18 days in port after each run, as in the home trade. There is no table of ships by port, and no date.
+- **How they come.** Ships that arrive with a convoy stay while the harbour is short of them. Where it is still short the nearest port with some to spare sends them,
+  with what stores it has for them ("Ships for Truk"). The home trade leaves them alone.
+- **Its stores.** It keeps, over its own, the half of their stores that the bases it serves will next ask for, and sends them what it has over half its own wants. At a
+  port whose supplies are ore and coal, stores brought by sea are counted apart (`stores` on the base), and only those are sent on.
+- **They lie inside.** A staff convoy goes into such a harbour with its cargo aboard (`visiting` on the base) and its escorts tie up. The ships are worked first come,
+  first served at the port's rate, and no ship faster than 400 tons a day by lighter or 800 at a wharf: Cherbourg's ships gave 384 tons a day each and later 716,
+  Antwerp's 456 and later 1,100 (R. G. Ruppenthal, *Logistical Support of the Armies*, vol. II, chapter XIV, https://www.ibiblio.org/hyperwar/USA/USA-E-Logistics2/USA-E-Logistics2-14.html).
+  What there is no room for goes home in them.
+- **Then they wait for company**: as many as their navy sailed together, but no longer than it had ships wait for an escort (`shippingPractice/`).
+- **A raid** goes for them as for any merchantmen in port. One sunk takes what is still aboard with her.
+- **Called back.** On what it knows, a staff keeps ships from waiting in a harbour where the enemy's airfields alone make the danger 0.6 (the limit for sending a
+  convoy at all), or where five ships have been lost in 60 days. All that lie there empty sail for where the last convoy came from (or the nearest home port), not waiting for company. Stores for
+  the port's own men still come; those ships lie off and leave. It is used again a month after it was last too dangerous. That an enemy aircraft has looked at a harbour
+  does not send them away: at Truk in February 1944 it sent the fleet away and not the merchantmen.
+- **What the player sees.** Under "Stocks", a base's merchant ships, those unloading or waiting among the ones "more in port"; the message of a convoy's arrival with how
+  long it will take to unload; and, with "Convoys" left to the staff, a message when ships are called back. With "Convoys" unticked nothing is based or called
+  back, and ships that have unloaded are the player's to send. A player's own force enters port and unloads as before.
+- **What it gets wrong.** Oil is not kept at a harbour for the bases round it, and tankers stay only where the tanks are too small for the fleet there. Ships of the fleet's train, ships
+  with aircraft and ships waiting for orders are not there, and the garrisons round Truk are a tenth of the record's or less; so Truk has 4 to 6 merchantmen, not the numbers of
+  February 1944 (`doc/verification.md`, "What a base uses").
+
+## What a base uses (26 December 2026)
+
+The user's call that day: bases call for what they really used, knowing that it makes supply harder for both sides and that Japan loses more ships at sea. Code in `src/sim/logistics/needs.ts` and
+`supply.ts`; the rates are each navy's own (`supplyPractice/`, one file a navy, its army's men with it), and the rules are the same for all.
+
+| A day | Japan | United States | Britain, the Dominions, the Netherlands |
+| --- | --- | --- | --- |
+| A man in garrison: food, fuel, stores, ammunition (kg) | 1.5, 1.0, 1.6, 0.4: 4.5 | 2.8, 4.8, 4.9, 0.4: 12.9 | 2.0, 2.0, 2.0, 0.2: 6.2 |
+| A man in battle: the same with more ammunition (kg) | 1.9: 6.0 | 4.4: 16.9 | 2.2: 8.2 |
+| Men on the ground for an aircraft, who live as a garrison does | 25 | 25 | 25 |
+| Laying a runway, in all (tons) | 300 | 2,000 | 1,000 |
+| A base being built up into a bigger port (tons) | 50 | 250 | 100 |
+
+- **Sources.** Japan: the American handbook of 1944 (10 to over 30 pounds a man, ammunition 1 to 4.2, a South Pacific ration of 2.5 to 3.5) and six tons a thousand men on the Kokoda track. The United
+  States: 45 pounds a man a day by class of supply, and 1,986 tons of steel plank to a runway. Britain: 18 pounds a man at Imphal. The addresses are in the files. Judgements: how the totals divide where
+  no source divides them, ammunition out of battle, the 25 men, the runways of Japan and Britain, and the tons for building up a base.
+- **Airfields.** What an aircraft draws when it takes off is as before ("A field's stores" below); the 0.15 tons a day it took standing is now its men's use.
+- **The fleet's bases.** A ship in port with steam up burns the port's oil: 23 tons a day for a battleship, 31 for a fleet carrier, 15 for a cruiser, 6.8 for a destroyer (American figures of 1945, "not under
+  way", used for every navy). Her crew takes food and stores. A base wants sixty days of the oil and stores that ships drew from it in the last week, where that is more than its kind of port keeps. Where its
+  tanks hold less, tankers lie there full until there is room, as oilers were anchored in Truk's lagoon.
+- **Building.** Work on a field takes the field's tons spread over its days, and filling craters a tenth of them; a base is sent building stores from the day its work began to the day it is done.
+- **Short stores.** With less than 30 days of all it uses, a base feeds its men, gives those in battle their ammunition, and nothing else: ships live on what they have aboard, and nothing is built. So men cut off
+  starve later than their stock divided by their use says, and "cut off" counts those days. The 30 days are a judgement.
+- **What goes first** when there aren't the ships: a base that would be on short stores before any other, and one being fought for before the rest; then the emptiest. The handbook calls ration and ammunition
+  "the principal items of daily requirements"; that ships were given out in that order is a judgement.
+- **Landings** carry 45 days at the rate of battle, and men ashore use it. Armies on the road still use 4 kg a man, what they can carry.
+- **What the player sees.** "Supplies last" under a base's Stocks counts all this; the merchant ships in port that can't sail yet are "unloading, waiting to sail or between voyages".
+- **What it gets wrong.** What a crew ate at sea is not made good in port. A building programme late for want of stores still ends on its day. Food grown on the spot is not modelled: Rabaul lasts on its stock.
+
 ## Bases that grow (23 December 2026)
 
 The user's call: "we absolutely have to let forward bases grow". Code in `src/sim/data/ports.ts`; the days and sources are
@@ -406,7 +465,7 @@ in `data/sources.md`, "Ports by date". The calls below are Claude's.
 
 The user's call: a field with no supplies flies nothing (`sortieTons` and `drawSortie` in `src/sim/logistics/supply.ts`).
 
-- An aircraft at a base takes 0.15 tons of supplies a day, flying or not. When it takes off it draws its fuel (0.5 tons with
+- An aircraft at a base takes what its men on the ground use, flying or not ("What a base uses" above). When it takes off it draws its fuel (0.5 tons with
   a crew of one, 1 with two or three, 3 with four to seven, 7 with more: a judgement) and the weight of its bombs or
   torpedo if it goes out armed. The quarter of a ton of ships' fuel oil that each drew every day is gone.
 - With less there than one sortie takes, "There is no fuel or ammunition at the field." Aircraft can always land.

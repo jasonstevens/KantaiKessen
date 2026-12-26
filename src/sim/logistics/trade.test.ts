@@ -46,6 +46,7 @@ describe('what the home islands use and what is made for them', () => {
     state.squadrons = []
     const kobe = baseOf(state, 'kobe')
     kobe.garrison = []
+    for (const ship of state.ships) if (ship.base === 'kobe') delete ship.base
     const use = homeUse(world.data.bases.kobe, 'supplies')
     const before = kobe.suppliesTons
     drawSupplies(world.data, kobe, use * 1.5)

@@ -56,9 +56,9 @@ import type { LandMask } from './world/landMask.ts'
  * with real torpedoes, hunts, crews and refits, 53 to 56, 59, 60, 62, 64 and 65 being other branches'; 67: what a side has been told of a contact and of a capital ship hit;
  * 68: the ship each claim was truly made on, what a ship in action believes of those she has fired on, where a force lay, the men taken off a beach and the war diary; 69: what the diary reports of each action; 70: a landing that waits for the guns over its beach to be shelled; 71:
  * kamikaze attacks, whether Japan has come to them and what they have cost and done, the strikes each side has flown at forces with a carrier
- * and lost by the day, for a year and a half, and aircraft crashing into ships and reported so); a save from another format is refused, not converted.
+ * and lost by the day, for a year and a half, and aircraft crashing into ships and reported so; 72: merchant ships in forward harbours, and what ships draw from a base); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 71
+export const STATE_FORMAT = 72
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -85,6 +85,8 @@ export interface ShipState {
   settled?: { how: 'beached' | 'sunk'; until: SimTime }
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
+  /** A merchant ship made out of a count for a raid while unloading: what is still aboard her, and where she came from (`logistics/harbours.ts`). */
+  hold?: { oilTons: number; suppliesTons: number; home: string; since: SimTime }
   /** What the yard has in hand of her while she is laid up with damage, and her being got ready to go on before it is mended (`logistics/passage.ts`). */
   repair?: Repair
   passage?: Passage
@@ -533,7 +535,17 @@ export interface BaseState {
   /** Merchant ships lying there, by class: a count, until a convoy takes them to sea. */
   shipping: Record<string, number>
   /** Those of the home trade lying in port after a voyage, and when each lot can sail again (`logistics/trade.ts`). */
-  turning?: { classId: string; count: number; until: SimTime }[]
+  turning?: { classId: string; count: number; until: SimTime; /** Back from a run for the forces, not in the trade. */ forces?: true }[]
+  /** Merchant ships in its harbour with a convoy the staff sent, unloading what is still aboard or waiting to sail home (`logistics/harbours.ts`). */
+  visiting?: { classId: string; count: number; oilTons: number; suppliesTons: number; home: string; since: SimTime; /** There is no more room ashore for what she has left, and it goes home with her. */ over?: true }[]
+  /** What its staff makes of it as a forward harbour, worked out each day: the cargo ships based there, those of them to be lying ready, and the stores it keeps for the bases it serves. */
+  based?: { ships: number; keep: number; tons: number }
+  /** Where the last convoy to its harbour came from: ships called back go there. */
+  rear?: string
+  /** When its staff last thought it too dangerous for merchant ships to wait in; unset, it is used. */
+  shunned?: SimTime
+  /** At a port whose supplies are ore and coal: the tons of them that are stores brought by sea. */
+  stores?: number
   /** At a port whose country uses supplies: the tons its forces have drawn there that aren't yet counted in what the country uses (`logistics/supply.ts`). */
   drawn?: number
   garrison: Troops[]
@@ -547,6 +559,8 @@ export interface BaseState {
   batteries?: BatteryState[]
   /** What its aircraft have drawn from its stores in about a week, in tons (`logistics/supply.ts`). */
   flownTons?: number
+  /** What ships have drawn from it in about a week, in tons: oil for their tanks and what they burn lying there, and stores and ammunition. */
+  fleet?: { oilTons: number; suppliesTons: number }
   /** The fire that has fallen on each side's men here since the last day's fight, in bombers that bomb well (`land/targets.ts`). */
   fire?: Partial<Record<Side, number>>
   /** When its guns last fired on each task force, by id: the two are told once an action (`combat/shore.ts`). */

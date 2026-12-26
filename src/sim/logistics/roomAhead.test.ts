@@ -16,12 +16,12 @@ describe('the room a base will have', () => {
   it('is what it holds and what is at sea for it, less what it uses on the way', () => {
     const state = war()
     const rabaul = baseOf(state, 'rabaul')
-    const room = suppliesRoom(state, world.data.bases.rabaul, rabaul)
+    const room = suppliesRoom(state, world.data, world.data.bases.rabaul, rabaul)
     rabaul.suppliesTons = room - 1000
     const now = roomAhead(state, world, rabaul, 'supplies', 0, 0)
     expect(now).toBeCloseTo(1000)
     expect(roomAhead(state, world, rabaul, 'supplies', 400, 0)).toBeCloseTo(600)
-    expect(roomAhead(state, world, rabaul, 'supplies', 400, 10)).toBeCloseTo(600 + 10 * (dailyUse(state, rabaul) - (world.data.bases.rabaul!.suppliesPerDay ?? 0)))
+    expect(roomAhead(state, world, rabaul, 'supplies', 400, 10)).toBeCloseTo(600 + 10 * (dailyUse(state, world.data, rabaul) - (world.data.bases.rabaul!.suppliesPerDay ?? 0)))
     // However long the way, no more than it can hold.
     expect(roomAhead(state, world, rabaul, 'supplies', 0, 1e6)).toBeLessThanOrEqual(room)
   })
@@ -55,9 +55,9 @@ describe('the room a base will have', () => {
     for (const side of ['allies', 'japan'] as const) for (const kind of ['oil', 'supplies'] as const) {
       for (const [id, tons] of comingTo(state, side, kind)) {
         const base = baseOf(state, id)
-        const room = kind === 'oil' ? stockRoom(state, world.data, base).oilTons - base.oilTons : suppliesRoom(state, world.data.bases[id], base) - base.suppliesTons
+        const room = kind === 'oil' ? stockRoom(state, world.data, base).oilTons - base.oilTons : suppliesRoom(state, world.data, world.data.bases[id], base) - base.suppliesTons
         // Forty days is longer than any convoy is at sea.
-        expect(tons).toBeLessThanOrEqual(room + 40 * dailyUse(state, base) + 1)
+        expect(tons).toBeLessThanOrEqual(room + 40 * dailyUse(state, world.data, base) + 1)
       }
     }
   })
@@ -73,6 +73,8 @@ describe('the room a base will have', () => {
     const loaded = convoy.cargo!.oilTons
     const room = stockRoom(state, world.data, rabaul).oilTons
     rabaul.oilTons = room - 500
+    // It lies off: its ships are not to wait inside (`harbours.ts`).
+    rabaul.shunned = state.time
     convoy.position = { ...world.data.bases.rabaul!.position }
     convoy.route = []
     hourOfConvoys(state, world)

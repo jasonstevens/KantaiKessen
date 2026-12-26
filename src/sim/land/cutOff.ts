@@ -1,9 +1,10 @@
+import type { GameData } from '../data/schema.ts'
 import { weigh } from '../ai/risk.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
-import { dailyUse, menOf } from '../logistics/supply.ts'
+import { menTons } from '../logistics/needs.ts'
+import { daysLeftAt } from '../logistics/supply.ts'
 import type { BaseState, March, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { TONS_PER_MAN } from './march.ts'
 import { carryingTo, lastShipAt, pocketOf } from './roads.ts'
 
 /**
@@ -50,8 +51,9 @@ function noneGetsThrough(state: SimState, world: World, side: Side, baseId: stri
 }
 
 /** The days of supplies a side's men at a base have left, at what they use. */
-export function daysOfSupplies(state: SimState, side: Side, base: BaseState): number {
-  const [tons, used] = base.side === side ? [base.suppliesTons, dailyUse(state, base)] : [base.ashore?.suppliesTons ?? 0, menOf(base.ashore?.troops ?? []) * TONS_PER_MAN]
+export function daysOfSupplies(state: SimState, data: GameData, side: Side, base: BaseState): number {
+  if (base.side === side) return daysLeftAt(state, data, base)
+  const [tons, used] = [base.ashore?.suppliesTons ?? 0, menTons(data, base.ashore?.troops ?? [], 'battle')]
   return tons <= 0 ? 0 : used > 0 ? tons / used : Infinity
 }
 
@@ -60,7 +62,7 @@ export function cutOff(state: SimState, world: World, side: Side, base: BaseStat
   const pocket = base.side === side ? pocketOf(state, world, side, base.id) : [base.id]
   const last = lastShipAt(state, side, pocket)
   if (state.time - last <= BLOCKADED_DAYS * SECONDS_PER_DAY) return undefined
-  const daysLeft = daysOfSupplies(state, side, base)
+  const daysLeft = daysOfSupplies(state, world.data, side, base)
   const why = pocket.every(id => noneGetsThrough(state, world, side, id)) ? 'ships' : daysLeft < RUNNING_OUT_DAYS || (base.side === side && base.waterCut !== undefined) ? 'stores' : undefined
   return why && { why, ...(last > state.startTime && { since: last }), daysLeft }
 }

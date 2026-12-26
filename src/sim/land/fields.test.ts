@@ -90,9 +90,9 @@ describe('building a field', () => {
     capture(state, world, base, 'allies', [{ unitId: 'unused', men: 5000 }])
     expect(roomNow(world, base)).toBe(0)
     base.suppliesTons = 1000
-    repairAirfields(state, 24)
+    repairAirfields(state, loaded.data, 24)
     expect(roomNow(world, base)).toBe(whole / 2)
-    repairAirfields(state, 24)
+    repairAirfields(state, loaded.data, 24)
     expect(roomNow(world, base)).toBe(whole)
   })
 
@@ -168,7 +168,7 @@ describe('a field\'s room and damage', () => {
       const { state, base } = scene([field()], { men })
       base.suppliesTons = suppliesTons
       base.airfieldDamage = 1
-      repairAirfields(state, 24)
+      repairAirfields(state, loaded.data, 24)
       return 1 - base.airfieldDamage
     }
     expect(mended(500, 100)).toBeCloseTo(0.5)

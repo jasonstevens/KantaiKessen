@@ -125,7 +125,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
       // Worked out from the classes, not the war's index of its ships, which is made once they are all placed (`shipsById`).
       const capacity = liftOf(taskForce.shipIds.flatMap(id => classOf(data, id) ?? []))
       const troops = troopsOf(data, force.troops)
-      const suppliesTons = force.suppliesTons ?? (troops.length > 0 ? suppliesFor(menOf(troops)) : 0)
+      const suppliesTons = force.suppliesTons ?? (troops.length > 0 ? suppliesFor(data, troops) : 0)
       taskForce.cargo = { oilTons: Math.min(force.oilTons ?? 0, capacity.oilTons), suppliesTons: Math.min(suppliesTons, capacity.suppliesTons), troops, capacity }
     }
     // No faster than its slowest ship, whatever the record's speed for the formation.
@@ -224,7 +224,7 @@ function openOrders(state: SimState, world: World, forces: GameData['scenarios']
     const position = base && world.data.bases[base.id]?.position
     if (!base || !position) continue
     const troops = troopsOf(world.data, force.ashore?.troops)
-    base.ashore = { side: force.side, troops, since: state.time, suppliesTons: suppliesFor(menOf(troops)) }
+    base.ashore = { side: force.side, troops, since: state.time, suppliesTons: suppliesFor(world.data, troops) }
     base.landedOn = state.time
     landingSeen(state, base, 'ashore')
     tell(state, { side: force.side, kind: 'landingBegun', baseId: base.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...position }, detail: `${menOf(troops).toLocaleString('en-GB')} men have gone ashore from ${taskForce.name}.` })

@@ -1,6 +1,6 @@
 import { type Page, expect, test } from '@playwright/test'
 import { SECONDS_PER_DAY } from '../src/sim/core/clock.ts'
-import { dailyUse } from '../src/sim/logistics/supply.ts'
+import { daysLeftAt } from '../src/sim/logistics/supply.ts'
 import type { BaseState, SimState } from '../src/sim/state.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import type { Position } from '../src/sim/world/geometry.ts'
@@ -57,7 +57,9 @@ function malaya(): { state: SimState; army: Position } {
   at('moulmein').side = 'japan'
   at('moulmein').garrison = [{ unitId: 'ija-5th-division', men: 5000 }]
   at('rangoon').garrison = [{ unitId: '17th-indian-division', men: 5000 }]
-  at('rangoon').suppliesTons = 4.5 * dailyUse(state, at('rangoon'))
+  // Four and a half days of what men on short stores eat.
+  at('rangoon').suppliesTons = 1
+  at('rangoon').suppliesTons = 4.5 / daysLeftAt(state, world.data, at('rangoon'))
   at('hong-kong').suppliesTons = 10_000
   at('hong-kong').ashore = { side: 'japan', troops: [{ unitId: 'ija-18th-division', men: 300 }], since: state.time - SECONDS_PER_DAY, suppliesTons: 100 }
   // Men of ours who came to Penang by the road, and can go back by it.

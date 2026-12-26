@@ -107,6 +107,15 @@ export function nextPort(record: Base, base: Held, time: number): { port: Base['
   return undefined
 }
 
+/** Whether a base is being built up into something more by the side that holds it: the work has begun and isn't done. */
+export function beingBuilt(record: Base, base: Held, time: number): boolean {
+  return (record.ports ?? []).some(grown => {
+    const each = workOut(record, grown)
+    const due = dueOn(base, each)
+    return each.side === base.side && due > time && due - each.after <= time
+  })
+}
+
 /** What a base has become in the time since: a bigger kind of port under the side that holds it. */
 export function grewSince(record: Base, base: Held, since: number, time: number): Base['port'] | undefined {
   if (!record.ports) return undefined

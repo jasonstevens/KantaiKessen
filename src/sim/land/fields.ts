@@ -2,7 +2,8 @@ import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { ownerAt, sideOf, timeOfDate } from '../data/check.ts'
 import type { Base, GameData } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
-import { menOf } from '../logistics/supply.ts'
+import { ratesAt } from '../logistics/needs.ts'
+import { drawSupplies, menOf } from '../logistics/supply.ts'
 import type { BaseState, FieldState, SimState, World } from '../state.ts'
 import { pressed } from './targets.ts'
 
@@ -23,6 +24,8 @@ const ROOM_A_RUNWAY = 60
 /** The share of a field's damage its crews mend a day, with `BUILDERS` men and supplies; and with no supplies, of that. */
 const MENDED_A_DAY = 0.5
 const MENDED_WITHOUT = 0.25
+/** Mending a field that was all craters would take this share of what went into laying it. */
+const MENDING_SHARE = 0.1
 
 /** A base's fields for land aircraft on record, or the one it is taken to have. */
 export function fieldsOf(record: Base): Pick<Field, 'aircraft' | 'begun' | 'from' | 'name' | 'navy' | 'runways' | 'until'>[] {
@@ -129,11 +132,14 @@ export function crowding(state: SimState, world: World, base: BaseState): number
 }
 
 /** A base's men fill the craters in its fields: half a field a day for `BUILDERS` of them with supplies. */
-export function repairAirfields(state: SimState, hours: number): void {
+export function repairAirfields(state: SimState, data: GameData, hours: number): void {
   for (const base of state.bases) {
     if (!base.airfieldDamage) continue
     const rate = MENDED_A_DAY * Math.min(1, menOf(base.garrison) / BUILDERS) * (base.suppliesTons > 0 ? 1 : MENDED_WITHOUT)
-    base.airfieldDamage = Math.max(0, base.airfieldDamage - (hours * rate) / 24)
+    const mended = Math.min(base.airfieldDamage, (hours * rate) / 24)
+    base.airfieldDamage -= mended
+    const record = data.bases[base.id]
+    if (record && mended > 0) drawSupplies(data, base, mended * MENDING_SHARE * ratesAt(data, record, base, state.time).runwayTons * fieldsOf(record).reduce((sum, field) => sum + (base.fields?.some(each => each.open && each.name === field.name) ? field.runways : 0), 0))
   }
 }
 
@@ -147,8 +153,15 @@ function unbuilt(record: Base, base: BaseState, time: SimTime): { field: FieldRe
     .sort((a, b) => a.first - b.first)
 }
 
-/** A day's work on a base's fields, by the men it has there. */
-export function dayOfFields(state: SimState, data: GameData, record: Base, base: BaseState): void {
+/** What the fields a base's men can work on will still take, in tons. */
+export function fieldsTons(data: GameData, record: Base, base: BaseState, time: SimTime): number {
+  if (!base.fields?.some(field => !field.open)) return 0
+  const { runwayTons } = ratesAt(data, record, base, time)
+  return unbuilt(record, base, time).reduce((sum, { field, now, first }) => sum + (first < time ? runwayTons * field.runways * Math.max(0, 1 - now.work / workOf(field)) : 0), 0)
+}
+
+/** A day's work on a base's fields, by the men it has there, with what it has over the stores it keeps back (`kept`). */
+export function dayOfFields(state: SimState, data: GameData, record: Base, base: BaseState, kept = 0): void {
   for (const field of fieldsOf(record)) {
     const now = base.fields?.find(each => each.name === field.name)
     if (now?.open && givenUp(field, base, state.time)) now.open = false
@@ -156,7 +169,9 @@ export function dayOfFields(state: SimState, data: GameData, record: Base, base:
   let parties = base.suppliesTons > 0 && !pressed(data, base) ? Math.floor(menOf(base.garrison) / BUILDERS) : 0
   for (const { field, now, first } of unbuilt(record, base, state.time)) {
     const work = workOf(field)
-    if (parties > 0 && first < state.time && now.work < work) {
+    const tons = (ratesAt(data, record, base, state.time).runwayTons * field.runways) / work
+    if (parties > 0 && first < state.time && now.work < work && base.suppliesTons - tons >= kept) {
+      drawSupplies(data, base, tons)
       now.work++
       parties--
     }

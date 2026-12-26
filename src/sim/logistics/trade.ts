@@ -13,6 +13,7 @@ import { classOf, rangeNmi } from './fuel.ts'
 import { type Kind, LOAD_LEAST, roomAhead } from './roomAhead.ts'
 import { type Way, isShutOff, safestWay, shippingPracticeFor } from './routing.ts'
 import { homeUse, outputOf, roomOf, suppliesRoom } from './supply.ts'
+import { shipsToSpare } from './harbours.ts'
 import { loadOf, readyAgain } from './turning.ts'
 
 /**
@@ -75,13 +76,13 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
     for (const [classId, count] of shipping) sum += loadOf(data.classes[classId], kind) * count
     return sum
   }
-  const turningIn = (base: BaseState): number => loadIn((base.turning ?? []).map(each => [each.classId, each.count] as const))
+  const turningIn = (base: BaseState): number => loadIn((base.turning ?? []).filter(each => !each.forces).map(each => [each.classId, each.count] as const))
 
   // The trade's share of the side's shipping, less what is on a voyage or in port after one.
   let all = 0
   let busy = 0
   for (const { base } of ports) {
-    all += loadIn(Object.entries(base.shipping)) + turningIn(base)
+    all += loadIn(Object.entries(base.shipping)) + loadIn([...(base.turning ?? []), ...(base.visiting ?? [])].map(each => [each.classId, each.count] as const))
     busy += turningIn(base)
   }
   const forces = state.taskForces.filter(taskForce => taskForce.side === side && taskForce.submerged === undefined)
@@ -100,7 +101,7 @@ function trade(state: SimState, world: World, side: Side, kind: Kind, ports: rea
   }
   let free = all * practice.tradeShare[kind] - busy
 
-  const homes = landed.map(({ base, record }): Home => ({ base, record, have: stockOf(base, kind) + (coming.get(base.id) ?? 0), room: kind === 'oil' ? roomOf(record).oilTons : suppliesRoom(state, record, base) }))
+  const homes = landed.map(({ base, record }): Home => ({ base, record, have: stockOf(base, kind) + (coming.get(base.id) ?? 0), room: kind === 'oil' ? roomOf(record).oilTons : suppliesRoom(state, world.data, record, base) }))
   const sources = ports
     .flatMap(({ base, record }): Source[] => {
       const output = homeUse(record, kind) > 0 ? 0 : outputOf(record, kind)
@@ -188,9 +189,12 @@ const short = (record: Base): string => record.name.replace(/ \(.*/, '')
 /** The merchant ships of one class to take from a port: the smallest for the near seas, the biggest otherwise. */
 function pick(world: World, base: BaseState, kind: Kind, near: boolean): { classId: string; count: number; load: number } | undefined {
   let best: { classId: string; count: number; load: number } | undefined
+  // Ships based at a forward harbour are the forces'.
+  const spare = kind === 'supplies' ? shipsToSpare(world, base) : Infinity
+  if (spare <= 0) return undefined
   for (const [classId, count] of Object.entries(base.shipping)) {
     const load = loadOf(world.data.classes[classId], kind)
-    if (load > 0 && count > 0 && (!best || (near ? load < best.load : load > best.load))) best = { classId, count, load }
+    if (load > 0 && count > 0 && (!best || (near ? load < best.load : load > best.load))) best = { classId, count: Math.min(count, spare), load }
   }
   return best
 }
